@@ -22,6 +22,38 @@ from .parser import parse_source
 from .typecheck import check_module
 
 CHAINS = ["solana", "bitcoin", "ethereum", "zcash", "cardano"]
+# Stateful `contract` sources (compiler/contract.py): Anchor, Solidity, Lean model, IR.
+CONTRACT_TARGETS = ["anchor", "solidity", "lean", "contract-ir"]
+
+
+def _compile_contract(args) -> int:
+    from .contract import dumps as contract_dumps, load_contract
+    try:
+        source = args.source.read_text(encoding="utf-8")
+    except (OSError, UnicodeError) as exc:
+        raise CompileError(f"cannot read UTF-8 source: {exc}")
+    ir = load_contract(source)
+    if args.command == "check":
+        print(f"{args.source}: ok (contract)")
+        return 0
+    if args.target not in CONTRACT_TARGETS:
+        raise CompileError(f"a contract source needs --target {'|'.join(CONTRACT_TARGETS)}")
+    if args.target == "anchor":
+        from .codegen_anchor import generate_anchor
+        output = generate_anchor(ir)
+    elif args.target == "solidity":
+        from .codegen_solidity import generate_solidity
+        output = generate_solidity(ir)
+    elif args.target == "lean":
+        from .codegen_lean_contract import generate_lean
+        output = generate_lean(ir)
+    else:
+        output = contract_dumps(ir)
+    if args.out.exists() and args.out.resolve() == args.source.resolve():
+        raise CompileError("output would overwrite the input")
+    args.out.write_text(output, encoding="utf-8", newline="\n")
+    print(f"{args.source}: compiled -> {args.out} ({args.target}, model-level)")
+    return 0
 
 
 def _load(path: Path):
@@ -102,7 +134,7 @@ def main(argv=None) -> int:
     p_check.add_argument("source", type=Path)
     p_compile = sub.add_parser("compile", help="compile a .crust file")
     p_compile.add_argument("source", type=Path)
-    p_compile.add_argument("--target", choices=["python", "ir-json"])
+    p_compile.add_argument("--target", choices=["python", "ir-json"] + CONTRACT_TARGETS)
     p_compile.add_argument("--out", type=Path)
     p_compile.add_argument("--chain", choices=CHAINS,
                            help="compile a chain spec into a verification "
@@ -115,6 +147,17 @@ def main(argv=None) -> int:
         parser.error("--with-compact requires --chain")
 
     try:
+        from .contract import is_contract_source
+        try:
+            _text = args.source.read_text(encoding="utf-8")
+        except (OSError, UnicodeError):
+            _text = ""
+        if is_contract_source(_text):
+            if args.command == "compile" and (args.chain or not args.out):
+                parser.error("contract sources compile with --target ... --out <path>")
+            return _compile_contract(args)
+        if args.command == "compile" and args.target in CONTRACT_TARGETS:
+            raise CompileError(f"--target {args.target} needs a contract source")
         if args.command == "compile" and args.chain:
             if not args.out_dir:
                 parser.error("--chain compilation requires --out-dir")
