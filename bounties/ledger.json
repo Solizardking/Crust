@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-23T23:38:00Z",
-  "synced_at": "2026-12-23T23:48:45Z",
+  "synced_at": "2026-12-23T23:49:19Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -261,6 +261,13 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/263",
           "author": "TANGJIE-0212"
+        },
+        {
+          "number": 265,
+          "title": "Accept TANGJIE-0212 on #259 (PR #263 merged)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/265",
+          "author": "Solizardking"
         }
       ]
     }
@@ -546,19 +553,22 @@
       "scope": "Independent reproduction of Solizardking/percolator-crust Evidence Check at fceb99c, with timings, at least three deliberate breakages and a review of the nine SPEC.md rules. Report via a PR from a fork.",
       "contributor": "TANGJIE-0212",
       "contributor_x": null,
-      "status": "active",
+      "status": "accepted",
       "stage": "activated_report_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-23T23:33:54Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-23",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); activated for TANGJIE-0212 6:33 PM ET Dec 23 for a native Apple M1 Pro run; report pending."
+      "note": "Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); activated for TANGJIE-0212 6:33 PM ET Dec 23 for a native Apple M1 Pro run; report pending.",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013491798",
+      "submission_url": "https://github.com/Solizardking/Crust/pull/263",
+      "notes": "Accepted (macOS arm64): PR #263 merged; 2 clean runs at fceb99c (6.56s cached), 4 controls caught R-6 spec-prose vs deadShares gap, proposed exact min(cap, pro_rata) rule. Payout by Dec 30, 2026."
     },
     {
       "slot_id": "crust-259-2",

@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-23T23:38:00Z",
-  "synced_at": "2026-12-23T23:37:55Z",
+  "synced_at": "2026-12-23T23:49:19Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -37,12 +37,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/235",
       "state": "open",
       "labels": [],
-      "comments": 7,
-      "updated_at": "2026-12-23T22:37:12Z",
+      "comments": 8,
+      "updated_at": "2026-12-23T23:39:36Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-23T22:37:12Z",
-        "url": "https://github.com/Solizardking/Crust/issues/235#issuecomment-8011545821"
+        "author": "rjrajput-web3",
+        "created_at": "2026-12-23T23:39:36Z",
+        "url": "https://github.com/Solizardking/Crust/issues/235#issuecomment-8013262010"
       },
       "linked_prs": [
         {
@@ -80,6 +80,13 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/257",
           "author": "Solizardking"
+        },
+        {
+          "number": 263,
+          "title": "Percolator Evidence Check on macOS arm64: four controls and an unlock boundary replay",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/263",
+          "author": "TANGJIE-0212"
         }
       ]
     },
@@ -132,12 +139,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/251",
       "state": "open",
       "labels": [],
-      "comments": 3,
-      "updated_at": "2026-12-23T23:23:39Z",
+      "comments": 4,
+      "updated_at": "2026-12-23T23:38:48Z",
       "last_comment": {
-        "author": "xiaogui917",
-        "created_at": "2026-12-23T23:23:39Z",
-        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8012837155"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-23T23:38:48Z",
+        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8013241808"
       },
       "linked_prs": [
         {
@@ -161,12 +168,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/252",
       "state": "open",
       "labels": [],
-      "comments": 3,
-      "updated_at": "2026-12-23T23:29:40Z",
+      "comments": 4,
+      "updated_at": "2026-12-23T23:38:49Z",
       "last_comment": {
-        "author": "qhuynguyen0812-cyber",
-        "created_at": "2026-12-23T23:29:40Z",
-        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8013000335"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-23T23:38:49Z",
+        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8013242180"
       },
       "linked_prs": []
     },
@@ -175,12 +182,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/253",
       "state": "open",
       "labels": [],
-      "comments": 3,
-      "updated_at": "2026-12-23T23:20:38Z",
+      "comments": 4,
+      "updated_at": "2026-12-23T23:38:50Z",
       "last_comment": {
-        "author": "rjrajput-web3",
-        "created_at": "2026-12-23T23:20:37Z",
-        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8012752890"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-23T23:38:50Z",
+        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8013242654"
       },
       "linked_prs": []
     },
@@ -189,12 +196,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/254",
       "state": "open",
       "labels": [],
-      "comments": 7,
-      "updated_at": "2026-12-23T23:37:36Z",
+      "comments": 8,
+      "updated_at": "2026-12-23T23:38:51Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-23T23:37:36Z",
-        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013210324"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-23T23:38:51Z",
+        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013243060"
       },
       "linked_prs": [
         {
@@ -211,28 +218,58 @@
       "url": "https://github.com/Solizardking/Crust/issues/258",
       "state": "open",
       "labels": [],
-      "comments": 4,
-      "updated_at": "2026-12-23T23:35:22Z",
+      "comments": 5,
+      "updated_at": "2026-12-23T23:40:00Z",
       "last_comment": {
-        "author": "rjrajput-web3",
-        "created_at": "2026-12-23T23:35:21Z",
-        "url": "https://github.com/Solizardking/Crust/issues/258#issuecomment-8013151159"
+        "author": "TranDuy-eth",
+        "created_at": "2026-12-23T23:39:59Z",
+        "url": "https://github.com/Solizardking/Crust/issues/258#issuecomment-8013272322"
       },
-      "linked_prs": []
+      "linked_prs": [
+        {
+          "number": 262,
+          "title": "Bounty board: add #258/#259 slots, #254 activation, fork claim note",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/262",
+          "author": "Solizardking"
+        }
+      ]
     },
     "259": {
       "title": "Independent reproduction bounty: Percolator Evidence Check (0.25 SOL)",
       "url": "https://github.com/Solizardking/Crust/issues/259",
       "state": "open",
       "labels": [],
-      "comments": 7,
-      "updated_at": "2026-12-23T23:36:50Z",
+      "comments": 9,
+      "updated_at": "2026-12-23T23:48:21Z",
       "last_comment": {
         "author": "Solizardking",
-        "created_at": "2026-12-23T23:36:50Z",
-        "url": "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013190370"
+        "created_at": "2026-12-23T23:48:21Z",
+        "url": "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013491798"
       },
-      "linked_prs": []
+      "linked_prs": [
+        {
+          "number": 262,
+          "title": "Bounty board: add #258/#259 slots, #254 activation, fork claim note",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/262",
+          "author": "Solizardking"
+        },
+        {
+          "number": 263,
+          "title": "Percolator Evidence Check on macOS arm64: four controls and an unlock boundary replay",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/263",
+          "author": "TANGJIE-0212"
+        },
+        {
+          "number": 265,
+          "title": "Accept TANGJIE-0212 on #259 (PR #263 merged)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/265",
+          "author": "Solizardking"
+        }
+      ]
     }
   },
   "slots": [
@@ -516,19 +553,22 @@
       "scope": "Independent reproduction of Solizardking/percolator-crust Evidence Check at fceb99c, with timings, at least three deliberate breakages and a review of the nine SPEC.md rules. Report via a PR from a fork.",
       "contributor": "TANGJIE-0212",
       "contributor_x": null,
-      "status": "active",
+      "status": "accepted",
       "stage": "activated_report_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-23T23:33:54Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-23",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); activated for TANGJIE-0212 6:33 PM ET Dec 23 for a native Apple M1 Pro run; report pending."
+      "note": "Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); activated for TANGJIE-0212 6:33 PM ET Dec 23 for a native Apple M1 Pro run; report pending.",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013491798",
+      "submission_url": "https://github.com/Solizardking/Crust/pull/263",
+      "notes": "Accepted (macOS arm64): PR #263 merged; 2 clean runs at fceb99c (6.56s cached), 4 controls caught R-6 spec-prose vs deadShares gap, proposed exact min(cap, pro_rata) rule. Payout by Dec 30, 2026."
     },
     {
       "slot_id": "crust-259-2",
