@@ -16,6 +16,7 @@
   · <a href="#benchmarks">Benchmarks</a>
   · <a href="docs/INDEX.md">Docs</a>
   · <a href="https://benchmarks.crust.trade">Live benchmarks</a>
+  · <a href="https://bounty.crust.trade"><strong>Bounties</strong></a> (<a href="BOUNTIES.md">board</a>)
   · <a href="https://crust.trade">Website</a>
   · <a href="https://discord.gg/GHHR4vXNk">Discord</a>
   · <a href="https://x.com/crustlanguage">X</a>
