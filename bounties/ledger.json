@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T01:50:08Z",
+  "synced_at": "2026-12-24T01:58:44Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -15,12 +15,12 @@
       "labels": [
         "help wanted"
       ],
-      "comments": 4,
-      "updated_at": "2026-12-24T00:58:02Z",
+      "comments": 5,
+      "updated_at": "2026-12-24T01:58:33Z",
       "last_comment": {
-        "author": "kevkaseeker-source",
-        "created_at": "2026-12-24T00:58:02Z",
-        "url": "https://github.com/Solizardking/Crust/issues/108#issuecomment-8015299538"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T01:58:33Z",
+        "url": "https://github.com/Solizardking/Crust/issues/108#issuecomment-8016847005"
       },
       "linked_prs": [
         {
@@ -224,6 +224,13 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/280",
           "author": "qhuynguyen0812-cyber"
+        },
+        {
+          "number": 286,
+          "title": "Bounty board: accept crust-252-1 (qhuynguyen0812-cyber, #252 / PR #280)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/286",
+          "author": "Solizardking"
         }
       ]
     },
@@ -314,7 +321,7 @@
         {
           "number": 285,
           "title": "launchpad: self-pay guard in claim_fees",
-          "state": "open",
+          "state": "closed",
           "url": "https://github.com/Solizardking/Crust/pull/285",
           "author": "4ever-delayed"
         }
@@ -572,6 +579,29 @@
       "paid_asset": null,
       "paid_amount": null,
       "note": "Tier 1 admission.crust -> OrderAdmission.lean refinement proof activated 6:11 PM ET Dec 23 on clawd/private-perps-dark-proof-pilot."
+    },
+    {
+      "slot_id": "crust-108-t3",
+      "issue": 108,
+      "title": "Tier 3: adapter abstraction proof (OrderAdmission.lean)",
+      "scope": "Prove the adapter's dict/set updates commute with OrderAdmission.step under abstraction and refusal leaves state unchanged. PR against clawd/private-perps-dark-proof-pilot (6fbabedb).",
+      "contributor": "kevkaseeker-source",
+      "contributor_id": 239245394,
+      "contributor_x": null,
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "decided_at": "2026-12-24T01:58:00Z",
+      "activated_at": "2026-12-24T01:58:00Z",
+      "accepted_at": null,
+      "payout_due": "2026-12-30",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/108",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/108#issuecomment-8016847005",
+      "acceptance_comment_url": null,
+      "pr_url": null,
+      "note": "Tier 3 adapter slot activated; awaiting PR from kevkaseeker-source/Crust branch adapter-tier3."
     },
     {
       "slot_id": "crust-250-t2",
