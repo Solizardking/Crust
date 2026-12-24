@@ -58,6 +58,9 @@ published transfer vector (`quantity` 18364758544493064720, `nonce` 128,
 `payer`/`operator`/`ledger`/`asset`, errors 16–18). The vault check uses the
 existing [`../v2/expected-vectors.json`](../v2/expected-vectors.json).
 
+`SHA256SUMS` lists the SHA-256 of every committed file in this fixture
+directory (all generated artifacts, manifests, vectors, clients and this README).
+
 `examples/rust` and `examples/ts/check.ts` drive the generated Rust and
 TypeScript clients through both vectors and through boundary inputs:
 `u64` 0, 1, 2^32, 2^53−1, 2^53, 2^53+1, 2^63, 18364758544493064720 and

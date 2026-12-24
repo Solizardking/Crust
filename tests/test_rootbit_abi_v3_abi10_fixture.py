@@ -140,6 +140,20 @@ class RootbitAbiV3Abi10FixtureTests(unittest.TestCase):
         rootbit = Path(os.environ["ROOTBIT"])
         vectors_path = rootbit / "protocols" / "rootbit-abi-1" / "vectors.json"
         self.assertEqual(sha256(vectors_path), ROOTBIT_VECTORS_SHA256)
+        vectors = load(vectors_path)
+        spec = load(V3 / "transfer" / "expected-vectors.json")["instructions"][0]
+        self.assertEqual(spec["inputs"]["quantity"], vectors["args"]["quantity"])
+        self.assertEqual(spec["inputs"]["nonce"], vectors["args"]["nonce"])
+        self.assertEqual(spec["inputs"]["recipient"]["hex"], vectors["args"]["recipient"])
+        self.assertEqual(spec["wire"]["hex"], vectors["wire"])
+        self.assertEqual(
+            [(row["name"], row["is_signer"], row["is_writable"]) for row in spec["accounts"]],
+            [(name, signer, writable) for name, signer, writable in vectors["metas"]],
+        )
+        self.assertEqual(
+            {row["name"]: row["code"] for row in load(V3 / "transfer" / "expected-vectors.json")["errors"]},
+            vectors["errors"],
+        )
         with tempfile.TemporaryDirectory() as tmp:
             for program in PROGRAMS:
                 out = Path(tmp) / f"{program}.json"
