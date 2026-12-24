@@ -1,0 +1,10 @@
+[package]
+name = "rootbit-abi-1-v3-abi10-example"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[dependencies]
+serde_json = "1"
+transfer-client = { path = "../../transfer/clients/rust" }
+vault-client = { path = "../../vault/clients/rust" }
