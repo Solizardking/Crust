@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T00:20:41Z",
+  "synced_at": "2026-12-24T00:25:43Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -146,12 +146,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/251",
       "state": "open",
       "labels": [],
-      "comments": 6,
-      "updated_at": "2026-12-24T00:20:30Z",
+      "comments": 7,
+      "updated_at": "2026-12-24T00:22:41Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T00:20:29Z",
-        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8014334938"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-24T00:22:41Z",
+        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8014392764"
       },
       "linked_prs": [
         {
@@ -182,12 +182,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/252",
       "state": "open",
       "labels": [],
-      "comments": 6,
-      "updated_at": "2026-12-24T00:17:42Z",
+      "comments": 7,
+      "updated_at": "2026-12-24T00:22:42Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T00:17:42Z",
-        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-24T00:22:42Z",
+        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014393146"
       },
       "linked_prs": [
         {
@@ -204,12 +204,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/253",
       "state": "open",
       "labels": [],
-      "comments": 6,
-      "updated_at": "2026-12-24T00:17:43Z",
+      "comments": 7,
+      "updated_at": "2026-12-24T00:22:43Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T00:17:43Z",
-        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605"
+        "author": "4ever-delayed",
+        "created_at": "2026-12-24T00:22:43Z",
+        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014393555"
       },
       "linked_prs": [
         {
@@ -226,12 +226,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/254",
       "state": "open",
       "labels": [],
-      "comments": 9,
-      "updated_at": "2026-12-23T23:50:37Z",
+      "comments": 11,
+      "updated_at": "2026-12-24T00:25:11Z",
       "last_comment": {
-        "author": "4ever-delayed",
-        "created_at": "2026-12-23T23:50:37Z",
-        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013550330"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:25:11Z",
+        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014456992"
       },
       "linked_prs": [
         {
@@ -580,19 +580,21 @@
       "contributor": "mrbuho-O",
       "contributor_id": 355083923,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_report_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-23T23:37:14Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-23",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Launchpad: independent replay & negative-control audit of examples/launchpad/check.sh; activated for mrbuho-O 6:37 PM ET Dec 23 for a native Windows 11 x64 replay, including the unbounded launch target / can_graduate stuck-curve finding; report pending."
+      "note": "Accepted: native Windows 11 replay of 20k cases, 17/17 tests, 35-step walk, 83/83 Z3 rules, 32k-step independent Python model, full negative controls, plus unbounded target / can_graduate ceiling (~95.994 SOL) and stale proof.json compiler hash findings. Payout by Dec 30, 2026.",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014456992",
+      "report_comment_url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014353307"
     },
     {
       "slot_id": "crust-258-1",
