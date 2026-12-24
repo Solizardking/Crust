@@ -275,6 +275,9 @@ def render_board(ledger: dict) -> str:
     a(f"Live board: **[{site}]({site})** · Payout deadline: **{deadline}** · "
       f"Payout coordination: **{channel}** (private)")
     a("")
+    a(f"⭐ **Star and fork [{repo}](https://github.com/{repo}) to claim any bounty.** "
+      f"The [claim page]({site}/claim) checks both before it takes your payout address.")
+    a("")
     a(f"Last GitHub sync: {synced}")
     a("")
     a("## Pool summary")

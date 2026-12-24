@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-24T19:59:20Z",
+  "updated_at": "2026-12-24T20:07:00Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -1875,7 +1875,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Maintainer acceptance: https://github.com/Solizardking/Crust/issues/332#issuecomment-8043650022. Scoped host-provenance note PR #356; four matching artifact hashes, nine parser tests and qualitative Linux/GCC reproduction. Exact macOS receipt author-reported. No payment; stars/social posts optional.",
+      "note": "Maintainer acceptance: https://github.com/Solizardking/Crust/issues/332#issuecomment-8043650022. Scoped host-provenance note PR #356; four matching artifact hashes, nine parser tests and qualitative Linux/GCC reproduction. Exact macOS receipt author-reported. No payment; social posts optional. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/332#issuecomment-8042575341"
     },
     {
@@ -1900,7 +1900,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Maintainer acceptance: https://github.com/Solizardking/Crust/issues/333#issuecomment-8043397678. PR #355 independently reproduced on pinned Z3 4.13.4.0; all five artifact hashes and both receipts match. Scoped mathematical model only; payout pending. No stars/social posts required.",
+      "note": "Maintainer acceptance: https://github.com/Solizardking/Crust/issues/333#issuecomment-8043397678. PR #355 independently reproduced on pinned Z3 4.13.4.0; all five artifact hashes and both receipts match. Scoped mathematical model only; payout pending. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/333#issuecomment-8042575992"
     },
     {
@@ -1925,7 +1925,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Maintainer activation posted; conditional on contributor confirming no other active slot; work must wait. Existing 0.25 SOL commitment, no new award or payout. No stars or social posts required.",
+      "note": "Maintainer activation posted; conditional on contributor confirming no other active slot; work must wait. Existing 0.25 SOL commitment, no new award or payout. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/334#issuecomment-8042576580"
     },
     {
@@ -1950,7 +1950,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Maintainer activation posted; conditional on contributor confirming no other active slot; work must wait. Existing 0.25 SOL commitment, no new award or payout. No stars or social posts required.",
+      "note": "Maintainer activation posted; conditional on contributor confirming no other active slot; work must wait. Existing 0.25 SOL commitment, no new award or payout. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/335#issuecomment-8042577286"
     },
     {
@@ -1975,7 +1975,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Accepted after independent replay of updated revision. Both artifact hashes match, all eight scoped numerical bounds pass, byte-identical receipt under pinned Z3 5.5.0. Payout pending; no stars/social posts required.",
+      "note": "Accepted after independent replay of updated revision. Both artifact hashes match, all eight scoped numerical bounds pass, byte-identical receipt under pinned Z3 5.5.0. Payout pending; no social posts required. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/336#issuecomment-8042578018",
       "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/336#issuecomment-8044235501",
       "pr_url": "https://github.com/Solizardking/Crust/pull/354"
@@ -2052,7 +2052,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL independent reproduction bounty. Request explicit activation on #348; submission deadline 2027-01-06. Private regtest/local fixtures only. Payment after review and acceptance; stars and social posts optional."
+      "note": "Owner-approved 0.25 SOL independent reproduction bounty. Request explicit activation on #348; submission deadline 2027-01-06. Private regtest/local fixtures only. Payment after review and acceptance; social posts optional. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim."
     },
     {
       "slot_id": "BTC-REVIEW-01",
@@ -2101,7 +2101,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved CUDA × Crust research slot; activated for flowval, PR pending. Payment follows review; no stars/social posts required. No GPU rental required.",
+      "note": "Owner-approved CUDA × Crust research slot; activated for flowval, PR pending. Payment follows review; no social posts required. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. No GPU rental required.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/363#issuecomment-8044755384"
     },
     {
@@ -2126,7 +2126,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved CUDA × Crust research slot; activated for 5200zlwz-droid, PR pending. Payment follows review; no stars/social posts required. No GPU rental required.",
+      "note": "Owner-approved CUDA × Crust research slot; activated for 5200zlwz-droid, PR pending. Payment follows review; no social posts required. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. No GPU rental required.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/364#issuecomment-8044755924"
     },
     {
@@ -2151,7 +2151,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved CUDA × Crust research slot; request maintainer activation. Payment follows review; no stars/social posts required. No GPU rental required."
+      "note": "Owner-approved CUDA × Crust research slot; request maintainer activation. Payment follows review; no social posts required. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. No GPU rental required."
     },
     {
       "slot_id": "CUDA-04",
@@ -2175,7 +2175,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved CUDA × Crust research slot; activated for TranDuy-eth, PR pending. Payment follows review; no stars/social posts required. No GPU rental required.",
+      "note": "Owner-approved CUDA × Crust research slot; activated for TranDuy-eth, PR pending. Payment follows review; no social posts required. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. No GPU rental required.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/366#issuecomment-8044756472"
     }
   ],
