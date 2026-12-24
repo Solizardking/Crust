@@ -236,6 +236,7 @@ statements.
 | [../alpha/BOROS-BENCH.md](../alpha/BOROS-BENCH.md) | Boros bench |
 | [../native/LAUNCHPAD.md](../native/LAUNCHPAD.md) | Native launchpad notes |
 | [../chains/starter/COMPRESSED-TOKENS.md](../chains/starter/COMPRESSED-TOKENS.md) | Compressed token starter |
+| [../examples/launchpad/DEVNET.md](../examples/launchpad/DEVNET.md) | The launchpad on Devnet: what is ready and the owner's steps |
 | [../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md](../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md) | Raydium graduation design |
 | [archive/](archive/) | Inactive drafts: two unfunded bounties and the first protocol challenge |
 

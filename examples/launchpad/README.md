@@ -12,7 +12,7 @@ post-quantum key can protect. Prices, fees and rounding match the curve program 
 Keep these three apart:
 
 - **The live site, [launch.crust.trade](https://launch.crust.trade),** lets people launch and trade test tokens. It is devnet only.
-- **The research program in this folder** has only run on EdgeNet, a test network that gets wiped. Moving it to devnet is still a plan ([next steps](NEXT-STEPS.md)).
+- **The research program in this folder** has only run on EdgeNet, a test network that gets wiped. It is prepared for devnet but not deployed there ([steps](DEVNET.md)).
 - **The earlier mainnet curve** ([`Ce7VhHqg…kHvxn`](https://explorer.solana.com/address/Ce7VhHqg6URfPTLqQHafQuZ2GVjE7mbys2Tq2H8kHvxn)) is a separate program. The research program replays its prices, fees and rounding, but its accounts, graduation and fee rules differ, so existing curves and clients do not carry over.
 
 `lock_fee_wallet` stores only the SHA-256 of an ML-DSA-44 key. That commitment limits who can move the fee wallet later. It is not post-quantum-secure custody, and trades, claims and fees still rely on Ed25519.
@@ -111,6 +111,7 @@ pip install -r requirements-pq.txt z3-solver==5.5.0 solders==0.29.0
 python3 -m native.launchpad_replay                                              # against the mainnet bytes
 python3 -m native.launchpad_walk                                                # without the PQ steps
 python3 -m native.launchpad_edgenet                                             # read-only, needs a network
+python3 -m native.launchpad_edgenet --network devnet                            # the same for devnet
 ```
 
 `examples/launchpad/check.sh` also builds the verifier and both Rust programs with pinned tools, and compares their
