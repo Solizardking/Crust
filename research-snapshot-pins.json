@@ -5,6 +5,18 @@
     "commit": "0a48c5bb0e06e9c346c5635406d912532f75fbc8",
     "full_tree": "739aa1662a9209304fb601d53178476b79103959"
   },
+  "snapshots": {
+    "crust-svm": {
+      "repository": "https://github.com/Solizardking/crust-svm",
+      "commit": "227bdf925efd327585ab422a1485e68c552bdb52",
+      "full_tree": "bbe89bc3577974ab47f483ea88f4c663bf420e2c"
+    },
+    "percolator-crust": {
+      "repository": "https://github.com/Solizardking/percolator-crust",
+      "commit": "f77efb26c50f09b6c74dbe256d1351c25029c7a7",
+      "full_tree": "dd2ec64ccf889ed162d174ef1bd73ad316705525"
+    }
+  },
   "selected_tree": "540e651a29a21249f9e4e0ede3d3a2e955bf63bc",
   "selected_files": 381,
   "selected_blob_bytes": 1751270,
