@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-23T23:38:00Z",
+  "updated_at": "2026-12-24T00:07:22Z",
   "synced_at": "2026-12-23T23:49:19Z",
   "issues": {
     "108": {
@@ -592,19 +592,19 @@
       "contributor": "mrbuho-O",
       "contributor_id": 355083923,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_report_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-23T23:36:00Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-24T00:07:22Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); 2nd slot activated for mrbuho-O 6:36 PM ET Dec 23 for a native Windows 11 run; report pending."
+      "note": "Native Windows 11 replay (PR #268): found that all 7 replays fail on Windows and fixed it (percolator-crust#26), plus two uncaught edits and four extra theorems. Payout by email or the claim page, not X."
     }
   ],
   "sync_source": "github:Solizardking/Crust"

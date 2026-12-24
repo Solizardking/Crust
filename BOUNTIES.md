@@ -12,8 +12,8 @@ Last GitHub sync: 2026-12-23T23:49:19Z
 | --- | ---: | ---: |
 | **Total pool** | 15 | **3.75 SOL** |
 | Available to earn (open, unclaimed) | 4 | 1.00 SOL |
-| Claimed / active (in progress or awaiting review) | 6 | 1.50 SOL |
-| Accepted, awaiting payout | 5 | 1.25 SOL |
+| Claimed / active (in progress or awaiting review) | 5 | 1.25 SOL |
+| Accepted, awaiting payout | 6 | 1.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 3.75 SOL is still committed and unpaid.
@@ -27,12 +27,12 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 3.75
 | `crust-243-1` | [#243](https://github.com/Solizardking/Crust/issues/243) | Crust + @solana/web3.js v4: 3× Linux clean-room replay | [@rjrajput-web3](https://github.com/rjrajput-web3) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-244-1` | [#244](https://github.com/Solizardking/Crust/issues/244) | Percolator-Crust proofs and ABI fixtures | [@TranDuy-eth](https://github.com/TranDuy-eth) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-259-1` | [#259](https://github.com/Solizardking/Crust/issues/259) | Percolator Evidence Check: native macOS replay (for Toly, unendorsed) | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>activated · report pending</sub> | — |
+| `crust-259-2` | [#259](https://github.com/Solizardking/Crust/issues/259) | Percolator Evidence Check: native Windows 11 replay (for Toly, unendorsed) | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-108-t1` | [#108](https://github.com/Solizardking/Crust/issues/108) | Tier 1: admission.crust refines OrderAdmission.lean (checked u64) | [@creasylol](https://github.com/creasylol) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-235-3` | [#235](https://github.com/Solizardking/Crust/issues/235) | Raydium quote benchmark: 300-case refusal-reason breakdown | [@5200zlwz-droid](https://github.com/5200zlwz-droid) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · report pending</sub> | — |
 | `crust-243-2` | [#243](https://github.com/Solizardking/Crust/issues/243) | Crust + @solana/web3.js v4: native macOS arm64 replay | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>report posted · awaiting review</sub> | — |
 | `crust-250-t2` | [#250](https://github.com/Solizardking/Crust/issues/250) | Tier 2: checked-u64 Lean codegen in compiler/codegen_lean.py | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-254-1` | [#254](https://github.com/Solizardking/Crust/issues/254) | Launchpad: independent replay & negative-control audit of examples/launchpad/check.sh | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · report pending</sub> | — |
-| `crust-259-2` | [#259](https://github.com/Solizardking/Crust/issues/259) | Percolator Evidence Check: native Windows 11 replay (for Toly, unendorsed) | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · report pending</sub> | — |
 | `crust-251-1` | [#251](https://github.com/Solizardking/Crust/issues/251) | Launchpad: multi-network pq-verifier build (devnet + edgenet genesis) | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `crust-252-1` | [#252](https://github.com/Solizardking/Crust/issues/252) | Launchpad: Lean 4 checked-u64 proof of launchpad.crust curve & fee claims | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `crust-253-1` | [#253](https://github.com/Solizardking/Crust/issues/253) | Launchpad: Raydium CPMM graduation LiteSVM harness & invariant tests | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
@@ -72,7 +72,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `crust-254-1` (#254): Launchpad: independent replay & negative-control audit of examples/launchpad/check.sh; activated for mrbuho-O 6:37 PM ET Dec 23 for a native Windows 11 x64 replay, including the unbounded launch target / can_graduate stuck-curve finding; report pending.
 - `crust-258-1` (#258): Claim verification gate for Crust bounties; open for activation; requires forking Solizardking/Crust to claim (a star is optional and not checked); activation requested by TranDuy-eth, rjrajput-web3.
 - `crust-259-1` (#259): Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); activated for TANGJIE-0212 6:33 PM ET Dec 23 for a native Apple M1 Pro run; report pending.
-- `crust-259-2` (#259): Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); 2nd slot activated for mrbuho-O 6:36 PM ET Dec 23 for a native Windows 11 run; report pending.
+- `crust-259-2` (#259): Native Windows 11 replay (PR #268): found that all 7 replays fail on Windows and fixed it (percolator-crust#26), plus two uncaught edits and four extra theorems. Payout by email or the claim page, not X.
 
 ## How to claim and get paid
 
