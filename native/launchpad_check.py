@@ -20,10 +20,10 @@ from native import launchpad_replay as replay
 ROOT = Path(__file__).resolve().parents[1]
 MODEL = ROOT / "native/Launchpad.lean"
 RECEIPT = "examples/launchpad/results/replay.json"
-BASE = "06263af48d13fd6f039760dfb5ad749e8a5d3564"
+BASE = "81843905c8e375709a5eb621da1b59fd3a9b5450"
 PINS = {
-    RECEIPT: "dfeac0cf45226b3ba227a74727dff8a113a8612c655b4319d318bfade105d723",
-    "examples/launchpad/launchpad.crust": "3295ec4294596a75e3db22f044f61119968e239d52ce4bbfb4e7a5fc14c6076b",
+    RECEIPT: "70ad70ea58256687698118e5188b8acf053afe50c16d374d22dc60903a6cc2e0",
+    "examples/launchpad/launchpad.crust": "edd82f5b993eba0db76d963f372dd768ef54acb3ce06edd172ecab4414cff1ba",
     "compiler/interp.py": "ff1f4ff668c94bea5424915c5764d663181d06c5db5d744bed7fc0e51482792b",
     "compiler/program.py": "4036c3e786f79e398ba943b7422b53e59f5a7d3b23a2b28370c74c24a3f7162f",
     "native/launchpad_replay.py": "53a7ae979fcf626fd4ee0c5e8a26a63cf7ee2b87474908e2122595989bae1dfc",

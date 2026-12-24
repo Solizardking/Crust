@@ -1,7 +1,7 @@
 # Launchpad accounting in Lean
 
 This is the numeric part of [launchpad.crust](../examples/launchpad/launchpad.crust)
-at `06263af48d13fd6f039760dfb5ad749e8a5d3564`. Start with a funded buy of 199
+at `81843905c8e375709a5eb621da1b59fd3a9b5450`. Start with a funded buy of 199
 lamports. The fee is 1 and the protocol receives all of it. At 200 the fee
 is 2 and each beneficiary gets 1. `split_boundary` checks the actual state
 updates. One negative control moves a single unit to the creator without
@@ -67,5 +67,5 @@ connection to the source. It does not prove parser, compiler, bytecode,
 runtime or on-chain equivalence. The two key comparisons are booleans.
 The model assumes distinct accounts and abstracts account loading, signer
 and token validation, creation and funding of the new pool. Other instructions
-such as allowance trades, wallet changes, redemption and pool swaps are
-outside the four-instruction model.
+such as `claim_protocol_fees`, allowance trades, wallet changes, redemption and
+pool swaps are outside the four-instruction model.
