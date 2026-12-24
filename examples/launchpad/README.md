@@ -7,6 +7,16 @@ bonding curve, a pool it graduates into, a spending limit for AI agents, and cre
 post-quantum key can protect. Prices, fees and rounding match the curve program on Solana mainnet,
 [`Ce7VhHqg…kHvxn`](https://explorer.solana.com/address/Ce7VhHqg6URfPTLqQHafQuZ2GVjE7mbys2Tq2H8kHvxn).
 
+## Three separate things
+
+Keep these three apart:
+
+- **The live site, [launch.crust.trade](https://launch.crust.trade),** lets people launch and trade test tokens. It is devnet only.
+- **The research program in this folder** has only run on EdgeNet, a test network that gets wiped. Moving it to devnet is still a plan ([next steps](NEXT-STEPS.md)).
+- **The earlier mainnet curve** ([`Ce7VhHqg…kHvxn`](https://explorer.solana.com/address/Ce7VhHqg6URfPTLqQHafQuZ2GVjE7mbys2Tq2H8kHvxn)) is a separate program. The research program replays its prices, fees and rounding, but its accounts, graduation and fee rules differ, so existing curves and clients do not carry over.
+
+`lock_fee_wallet` stores only the SHA-256 of an ML-DSA-44 key. That commitment limits who can move the fee wallet later. It is not post-quantum-secure custody, and trades, claims and fees still rely on Ed25519.
+
 ## Results
 
 | Check | Kind | Result |

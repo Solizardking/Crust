@@ -17,4 +17,4 @@ Our goal: turn small, precise claims into reproducible evidence that another dev
 
 Keep experiments synthetic and local. No live programs, private keys, signing, broadcasting or real funds. Submit source, provenance and reproducible receipts; describe limitations honestly, including disagreements and unproved statements.
 
-Original contributions in this directory are Apache-2.0. Referenced third-party material retains its own terms. The curated upstream corpus and its licenses are documented in [SYNC_PROVENANCE.md](../SYNC_PROVENANCE.md).
+Original contributions in this directory are Apache-2.0. Referenced third-party material retains its own terms. The curated upstream corpus and its licenses are documented in [SYNC_PROVENANCE.md](../docs/sync-provenance.md).

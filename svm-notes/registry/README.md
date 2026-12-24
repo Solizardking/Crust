@@ -1,6 +1,6 @@
 # Research Evidence Registry v0.1
 
-The registry is a curated, deterministic index of existing research notes. It accepts the reference-only note, the existing research receipt format and the SVM Notes evidence template format. The source list supplies exact repository snapshot pins; artifact hashes identify local bytes, not proof validity. A recorded verdict is not an independently replayed result. All independent reviews remain pending in this version.
+The registry is a curated, deterministic index of existing research notes. It accepts the reference-only note, the existing research receipt format and the SVM Notes evidence template format. The source list supplies exact repository snapshot pins; artifact hashes identify local bytes, not proof validity. A recorded verdict is not an independently replayed result. Independent review status is recorded per note in the index: SVMN-0001 and SVMN-0002 remain pending; SVMN-0333 records an independent reproduction.
 
 Run from the repository root:
 

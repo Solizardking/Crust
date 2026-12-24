@@ -69,16 +69,20 @@ def render(data):
         cards.append(f'<article class="card searchable"><small>GITHUB CONTRIBUTOR</small><h2><a href="https://github.com/{esc(user)}">@{esc(user)} ↗</a></h2><ul>{"".join(items)}</ul></article>')
     return f'''<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Crust Contributors</title><link rel="stylesheet" href="/research.css"><script defer src="/research.js"></script></head>
-<body><main><nav><a href="https://crust.trade">🦞 CRUST</a><a href="/research.html">Research</a><a href="https://bounty.crust.trade">Bounties</a></nav><header><p class="eyebrow">OPEN SOURCE / COMMUNITY</p><h1>Meet the<br><span>Crustaceans.</span></h1><p>{len(data["contributors"])} public contributor accounts across bounty assignments and credited challenge entries. Public records only, not proof certification. Snapshot: {esc(data["snapshot"] or "")}.</p></header><section><h2>Contributor directory</h2><label for="search">Search GitHub accounts and work</label><input id="search" type="search" placeholder="Search contributors or topics"><p id="search-status" aria-live="polite"></p><div class="grid">{"".join(cards)}</div></section><footer>Accepted means approved for payout coordination, not paid. Public records only; no private contact or wallet details. <a href="/contributors.json">Machine-readable directory ↗</a> · <a href="https://bounty.crust.trade">Live board ↗</a></footer></main></body></html>
+<body><main><nav><a href="https://crust.trade">🦞 CRUST</a><a href="/research.html">Research</a><a href="https://bounty.crust.trade">Bounties</a><a href="https://contribute.crust.trade">Contribute</a></nav><header><p class="eyebrow">OPEN SOURCE / COMMUNITY</p><h1>Meet the<br><span>Crustaceans.</span></h1><p>{len(data["contributors"])} public contributor accounts across bounty assignments and credited challenge entries. Public records only, not proof certification. Snapshot: {esc(data["snapshot"] or "")}.</p></header><section><h2>Contributor directory</h2><label for="search">Search GitHub accounts and work</label><input id="search" type="search" placeholder="Search contributors or topics"><p id="search-status" aria-live="polite"></p><div class="grid">{"".join(cards)}</div></section><footer>Accepted means approved for payout coordination, not paid. Public records only; no private contact or wallet details. <a href="/contributors.json">Machine-readable directory ↗</a> · <a href="https://bounty.crust.trade">Live board ↗</a></footer></main></body></html>
 '''
+
+def outputs():
+    data=build()
+    return {"contributors.json":json.dumps(data,indent=2,ensure_ascii=False)+"\n","contributors.html":render(data)}, len(data["contributors"])
 
 def main():
     p=argparse.ArgumentParser();p.add_argument("--check",action="store_true");args=p.parse_args()
-    data=build(); outputs={"contributors.json":json.dumps(data,indent=2,ensure_ascii=False)+"\n","contributors.html":render(data)}
-    for name, content in outputs.items():
+    files,count=outputs()
+    for name, content in files.items():
         path=ROOT/"site"/name
         if args.check:
             if path.read_text(encoding="utf-8")!=content:raise SystemExit("Stale "+name)
         else:path.write_text(content,encoding="utf-8")
-    print(len(data["contributors"]), "public contributor accounts")
+    print(count, "public contributor accounts")
 if __name__=="__main__":main()

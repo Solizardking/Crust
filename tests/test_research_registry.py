@@ -1,4 +1,7 @@
+import subprocess
+import sys
 import unittest
+from pathlib import Path
 from studio import toolchain
 
 
@@ -42,3 +45,11 @@ class ResearchRegistryTest(unittest.TestCase):
         self.assertIn("receipt.json", row["artifact_sha256"])
         self.assertTrue(row["receipt_url"].endswith("/svmn-0332-host-provenance/EVIDENCE.json"))
         self.assertFalse(row["proof_replayed"])
+
+
+class PublicPagesTest(unittest.TestCase):
+    def test_every_page_built_from_the_ledger_is_current(self):
+        root = Path(__file__).resolve().parents[1]
+        run = subprocess.run([sys.executable, str(root / "scripts" / "sync_bounty_board.py"), "--check"],
+                             capture_output=True, text=True)
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)

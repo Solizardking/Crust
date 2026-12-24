@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-24T19:38:00Z",
+  "snapshot": "2026-12-24T20:07:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -41,6 +41,16 @@
           "references": [
             "https://github.com/Solizardking/Crust/issues/235#issuecomment-8013939371",
             "https://github.com/Solizardking/Crust/issues/235#issuecomment-8015262238"
+          ]
+        },
+        {
+          "slot_id": "CUDA-02",
+          "title": "Bounded numerical equivalence",
+          "issue": "https://github.com/Solizardking/Crust/issues/364",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/364#issuecomment-8044755924"
           ]
         }
       ],
@@ -194,6 +204,22 @@
       "community_entries": []
     },
     {
+      "github": "flowval",
+      "bounties": [
+        {
+          "slot_id": "CUDA-01",
+          "title": "GPU integer kernel parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/363",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/363#issuecomment-8044755384"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "GalleylaCryptoCurrancy",
       "bounties": [
         {
@@ -232,6 +258,16 @@
             "https://github.com/Solizardking/Crust/pull/289",
             "https://github.com/Solizardking/Crust/issues/108#issuecomment-8018133900",
             "https://github.com/Solizardking/Crust/issues/108#issuecomment-8016847005"
+          ]
+        },
+        {
+          "slot_id": "PQ-02",
+          "title": "PqAI: SHRINCS independent evidence review",
+          "issue": "https://github.com/Solizardking/Crust/issues/339",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/339#issuecomment-8044628040"
           ]
         }
       ],
@@ -288,6 +324,22 @@
             "https://github.com/Solizardking/Crust/pull/280",
             "https://github.com/Solizardking/Crust/issues/252#issuecomment-8016629486",
             "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Rahulboss7788",
+      "bounties": [
+        {
+          "slot_id": "BTC-REVIEW-01",
+          "title": "Bitcoin policy prototype: independent expert review",
+          "issue": "https://github.com/Solizardking/Crust/issues/372",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/372#issuecomment-8044729941"
           ]
         }
       ],
@@ -351,6 +403,16 @@
             "https://github.com/Solizardking/percolator-crust/pull/32",
             "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750191",
             "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039061506"
+          ]
+        },
+        {
+          "slot_id": "PQ-01",
+          "title": "PqAI: SHRINCS signer-state model",
+          "issue": "https://github.com/Solizardking/Crust/issues/339",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/339#issuecomment-8044628040"
           ]
         }
       ],
@@ -507,6 +569,16 @@
             "https://github.com/Solizardking/Crust/issues/336#issuecomment-8044235501",
             "https://github.com/Solizardking/Crust/pull/354",
             "https://github.com/Solizardking/Crust/issues/336#issuecomment-8042578018"
+          ]
+        },
+        {
+          "slot_id": "CUDA-04",
+          "title": "Crust-to-GPU research bridge",
+          "issue": "https://github.com/Solizardking/Crust/issues/366",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/366#issuecomment-8044756472"
           ]
         }
       ],

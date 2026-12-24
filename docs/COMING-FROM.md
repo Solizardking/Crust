@@ -120,5 +120,5 @@ We'd rather you trust a smaller true claim than a bigger false one.
 
 ## Where to go next
 
-- [Language guide](language.md) · [Toolchain](crust-toolchain.md) · [Notebook](../notebook.md)
+- [Language guide](language.md) · [Toolchain](crust-toolchain.md) · [Notebook](notebook.md)
 - [Starters](../chains/starter/README.md) · [Native token](crust-token-native.md)
