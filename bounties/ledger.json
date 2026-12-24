@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-24T19:56:43Z",
+  "updated_at": "2026-12-24T19:58:08Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -847,8 +847,8 @@
       "labels": [
         "help wanted"
       ],
-      "comments": 4,
-      "updated_at": "2026-12-24T19:54:00Z",
+      "comments": 5,
+      "updated_at": "2026-12-24T19:58:08Z",
       "last_comment": null,
       "linked_prs": []
     },
@@ -2061,22 +2061,23 @@
       "round": 3,
       "title": "Bitcoin policy prototype: independent expert review",
       "scope": "Review the Bitcoin policy model against Bitcoin Core and BIPs 68, 112, 143 and 147, say what its theorems state, add at least 10 uncovered cases on a private test network, and point out claims that go too far. Pinned to Crust 9c5feca676225b57d58d315d35b11b52c693aaa1.",
-      "contributor": null,
-      "contributor_id": null,
+      "contributor": "Rahulboss7788",
+      "contributor_id": 355886118,
       "contributor_x": null,
-      "status": "open",
-      "stage": "open_for_activation",
+      "status": "active",
+      "stage": "activated_pr_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2027-01-06",
-      "activated_at": null,
+      "activated_at": "2026-12-24T19:58:08Z",
       "accepted_at": null,
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Slot BTC-REVIEW-01. Request activation on #372 with your Bitcoin Script experience. Whoever does #348 cannot also do this one. Private test network and test keys only. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Not an audit. Deadline 2027-01-06."
+      "note": "Slot BTC-REVIEW-01. Activated for Rahulboss7788; PR pending. Whoever does this one cannot also do #348. Private test network and test keys only. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Not an audit. Deadline 2027-01-06.",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/372#issuecomment-8044729941"
     },
     {
       "slot_id": "CUDA-01",
