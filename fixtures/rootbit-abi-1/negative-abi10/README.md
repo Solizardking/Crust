@@ -10,6 +10,8 @@ maps every file to the rule it breaks and records `"expected": "reject"`.
 - `01_error_code_below_16.json` (code 15) pairs with the positive v2 manifest
   (which has code 16) to pin the custom-error lower bound.
 
+`SHA256SUMS` lists the SHA-256 of every corpus manifest, `index.json` and this README.
+
 No Rootbit source is copied here. The reference validator is
 `protocols/rootbit-abi-1/check.py` in the pinned
 `SrMessiSOL/rootbit-tools@20ccc26835db8e7aab70d1988be633579abcb01f` checkout
