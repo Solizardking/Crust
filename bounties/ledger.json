@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T01:39:57Z",
+  "synced_at": "2026-12-24T01:50:08Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -203,12 +203,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/252",
       "state": "open",
       "labels": [],
-      "comments": 7,
-      "updated_at": "2026-12-24T00:22:42Z",
+      "comments": 8,
+      "updated_at": "2026-12-24T01:49:57Z",
       "last_comment": {
-        "author": "4ever-delayed",
-        "created_at": "2026-12-24T00:22:42Z",
-        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014393146"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T01:49:56Z",
+        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8016629486"
       },
       "linked_prs": [
         {
@@ -221,7 +221,7 @@
         {
           "number": 280,
           "title": "Prove checked-u64 launchpad accounting and fee claims in Lean",
-          "state": "open",
+          "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/280",
           "author": "qhuynguyen0812-cyber"
         }
@@ -268,12 +268,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/254",
       "state": "open",
       "labels": [],
-      "comments": 13,
-      "updated_at": "2026-12-24T01:07:13Z",
+      "comments": 14,
+      "updated_at": "2026-12-24T01:47:04Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T00:56:33Z",
-        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8015262538"
+        "author": "mrbuho-O",
+        "created_at": "2026-12-24T01:47:03Z",
+        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016557525"
       },
       "linked_prs": [
         {
@@ -303,6 +303,20 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/277",
           "author": "Solizardking"
+        },
+        {
+          "number": 284,
+          "title": "Launchpad: cap the graduation target and pay protocol fees separately",
+          "state": "open",
+          "url": "https://github.com/Solizardking/Crust/pull/284",
+          "author": "mrbuho-O"
+        },
+        {
+          "number": 285,
+          "title": "launchpad: self-pay guard in claim_fees",
+          "state": "open",
+          "url": "https://github.com/Solizardking/Crust/pull/285",
+          "author": "4ever-delayed"
         }
       ]
     },
@@ -339,6 +353,13 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/281",
           "author": "TranDuy-eth"
+        },
+        {
+          "number": 282,
+          "title": "Bounty board: accept crust-258-1 (TranDuy-eth, #258 / PR #281)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/282",
+          "author": "Solizardking"
         }
       ]
     },
@@ -606,20 +627,22 @@
       "contributor": "qhuynguyen0812-cyber",
       "contributor_id": 240412591,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-24T00:17:42Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-24T01:50:00Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Lean 4 checked-u64 proof of launchpad.crust curve & fee claims; activated for qhuynguyen0812-cyber 7:17 PM ET Dec 23 (199/200 fee-split boundary check; AI-assisted Codex work welcome with disclosure); PR pending.",
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
+      "note": "Accepted: PR #280 merged (37 Lean 4.36.0 theorems verified by leanchecker-paranoid, 45,202 differential comparisons, 0 mismatches, 8/8 mutations caught, exact SHA-256 match). Submit address at bounty.crust.trade/claim.",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8016629486",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/280"
     },
     {
       "slot_id": "crust-253-1",
