@@ -101,3 +101,11 @@ h1{margin:0;font-size:clamp(36px,5.6vw,64px);line-height:1.05;letter-spacing:-.0
 .actions{display:flex;gap:10px;flex-wrap:wrap}
 .warn{margin:0;color:var(--gold);font-size:14px}
 @media (max-width:640px){.claims{padding-left:16px;padding-right:16px}.claims dl{grid-template-columns:1fr}}
+.claims .checklist h2,.claims .share h2{margin:0;font-size:20px}
+.claims .checklist ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.claims .checklist li{font-size:15px}
+.claims .checklist .mark{display:inline-block;width:1.6em}
+.claims .checklist li.todo{color:var(--muted)}
+.claims .btn:disabled{opacity:.45;cursor:not-allowed}
+.claims .share-btn{font-size:16px;padding:11px 22px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

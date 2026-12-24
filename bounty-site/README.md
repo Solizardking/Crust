@@ -52,6 +52,13 @@ Winners of accepted bounties can claim at `/claim`, and the maintainer reviews c
 - A slot can be claimed only when it is `accepted` in the ledger on GitHub and its `contributor_id` equals the
   signed-in account's ID. Take the ID from the contributor's own comment on the issue (`user.id` in the GitHub API), so a
   renamed or reused username cannot claim.
+- Before claiming, the signed-in account must have starred and forked `Solizardking/Crust`. The server checks this
+  with GitHub (`/api/claims/me` returns `github_checks`; `?refresh=1` re-checks), and `POST /api/claims/...` answers 403
+  if either is missing. For this, the GitHub token (no scopes, public data only) is kept encrypted in the HttpOnly
+  session cookie for an hour and is never sent to the page. If the token cannot be used, the public starred list and
+  the repository's fork list are checked instead.
+- After a claim is submitted, `/claim` shows a **Share on X** link that tags @crustlanguage. It names the slots and
+  reward, never the payout address.
 - Claims are kept in one AES-256-GCM encrypted file and deleted 30 days after the slot is marked paid. Run one replica only.
 - If the file cannot be decrypted, the server stops instead of starting empty.
 - On Railway, a volume belongs to root and this image does not run as root, so set `RAILWAY_RUN_UID=0`.
