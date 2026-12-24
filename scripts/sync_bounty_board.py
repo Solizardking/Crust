@@ -5,7 +5,7 @@ Reads the canonical ledger `bounties/ledger.json`, refreshes live GitHub
 metadata (issue state, labels, comment counts, latest activity, linked PRs) for
 every bounty issue, and regenerates `BOUNTIES.md` at the repository root, the
 fallback ledger copy used by the `bounty.crust.trade` image, and the public
-contributor directory (`site/contributors.html` and `.json`).
+pages that show ledger data (`site/contributors.html` and `.json`, `site/research.html`).
 
 Manual fields are never changed here: slot `status`, `stage`, `contributor`,
 rewards, notes and every payout field (`tx_signature`, `paid_*`) are owned by
@@ -36,6 +36,9 @@ from pathlib import Path
 import build_contributors
 
 ROOT = Path(__file__).resolve().parent.parent
+sys.path.append(str(ROOT / "svm-notes" / "scripts"))
+import build_portal  # noqa: E402
+
 LEDGER = ROOT / "bounties" / "ledger.json"
 BOARD = ROOT / "BOUNTIES.md"
 SITE_COPY = ROOT / "bounty-site" / "data" / "ledger.json"
@@ -77,6 +80,8 @@ def validate_ledger(ledger: dict) -> None:
         if sid in ids:
             raise SystemExit(f"duplicate slot_id {sid}")
         ids.add(sid)
+        if "claim_require_star_and_fork" in slot and type(slot["claim_require_star_and_fork"]) is not bool:
+            raise SystemExit(f"{sid}: claim_require_star_and_fork must be a boolean")
         if slot["status"] not in STATUSES:
             raise SystemExit(f"{sid}: invalid status {slot['status']!r}")
         if slot["status"] == "paid" and not slot.get("tx_signature"):
@@ -278,6 +283,9 @@ def render_board(ledger: dict) -> str:
     a(f"Live board: **[{site}]({site})** · Payout deadline: **{deadline}** · "
       f"Payout coordination: **{channel}** (private)")
     a("")
+    a(f"⭐ **Star and fork [{repo}](https://github.com/{repo}) to support Crust.** "
+      f"The [claim page]({site}/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.")
+    a("")
     a(f"Last GitHub sync: {synced}")
     a("")
     a("## Pool summary")
@@ -332,8 +340,7 @@ def render_board(ledger: dict) -> str:
     a("")
     a("1. **Pick a slot.** Find an open bounty above, or a bounty issue open for activation, and read its scope and acceptance rules.")
     a("2. **Ask for activation first.** Comment on the issue with your plan before you start, so work is not duplicated. A slot counts as claimed only after a maintainer activates it in the issue. "
-      "**New bounty claims require forking [Solizardking/Crust](https://github.com/Solizardking/Crust)** and linking your fork in your claim comment. "
-      "You also need to star it: the claim page checks for your star and fork before it takes your payout address.")
+      "Follow the published terms for the slot; new star and fork requirements are disclosed before activation, not imposed retroactively.")
     a("3. **Submit your work.** Post your reproduction report on the issue, or open a PR against the target branch named in the issue, with exact pins, hashes, commands and honest scope limits.")
     a("4. **Review.** A maintainer reviews the submission and posts acceptance on the issue.")
     a(f"5. **Get paid.** After acceptance, {channel} with your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC. "
@@ -358,11 +365,16 @@ def write_if_changed(path: Path, content: str) -> bool:
     return True
 
 
+def site_pages() -> dict:
+    """Public pages built from the ledger. Call after the ledger is written."""
+    return {**build_contributors.outputs()[0], "research.html": build_portal.build()}
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--offline", action="store_true", help="do not call GitHub; regenerate from the ledger as stored")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or None, help="owner/name (default: ledger repo)")
-    ap.add_argument("--check", action="store_true", help="offline check: exit 1 if BOUNTIES.md, the site copy or the contributor directory is stale")
+    ap.add_argument("--check", action="store_true", help="offline check: exit 1 if BOUNTIES.md, the site copy or a public page is stale")
     ap.add_argument("--json", action="store_true", help="print totals as JSON")
     args = ap.parse_args(argv)
 
@@ -383,7 +395,7 @@ def main(argv=None) -> int:
             stale.append("BOUNTIES.md")
         if not SITE_COPY.exists() or SITE_COPY.read_text(encoding="utf-8") != ledger_text:
             stale.append("bounty-site/data/ledger.json")
-        for name, text in build_contributors.outputs()[0].items():
+        for name, text in site_pages().items():
             path = ROOT / "site" / name
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(f"site/{name}")
@@ -400,7 +412,7 @@ def main(argv=None) -> int:
         changed.append("BOUNTIES.md")
     if write_if_changed(SITE_COPY, ledger_text):
         changed.append("bounty-site/data/ledger.json")
-    for name, text in build_contributors.outputs()[0].items():
+    for name, text in site_pages().items():
         if write_if_changed(ROOT / "site" / name, text):
             changed.append(f"site/{name}")
 
