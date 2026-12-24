@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T01:58:44Z",
+  "synced_at": "2026-12-24T02:03:10Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -36,6 +36,13 @@
           "state": "open",
           "url": "https://github.com/Solizardking/Crust/pull/279",
           "author": "creasylol"
+        },
+        {
+          "number": 287,
+          "title": "Bounty board: activate crust-108-t3 (kevkaseeker-source, #108 Tier 3)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/287",
+          "author": "Solizardking"
         }
       ]
     },
@@ -275,12 +282,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/254",
       "state": "open",
       "labels": [],
-      "comments": 14,
-      "updated_at": "2026-12-24T01:47:04Z",
+      "comments": 15,
+      "updated_at": "2026-12-24T02:02:58Z",
       "last_comment": {
-        "author": "mrbuho-O",
-        "created_at": "2026-12-24T01:47:03Z",
-        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016557525"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T02:02:58Z",
+        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016960196"
       },
       "linked_prs": [
         {
@@ -731,19 +738,21 @@
       "contributor": "mrbuho-O",
       "contributor_id": 355083923,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_report_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-24T00:56:00Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-24T02:02:00Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Activated Dec 23 7:56 PM ET for combined launchpad follow-up fix PR (target upper bound + private security fix + regression tests + receipts)."
+      "note": "Accepted: PR #284 verified locally (103/103 Z3 rules, 8/8 size gate, 4/4 new regression tests, partial receipts match). Holding merge for maintainer receipt refresh. Submit address at bounty.crust.trade/claim.",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8016960196",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/284"
     },
     {
       "slot_id": "crust-258-1",
