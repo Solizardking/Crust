@@ -127,9 +127,16 @@ Full reference: https://github.com/Solizardking/Crust/blob/main/docs/language.md
 3. The programs are experimental and unaudited. Do not put real funds behind them.
 4. There is no official Crust token unless one is announced on crust.trade and in the repository.
 
-## Farming education preview (source only until deployed)
+## Farming education preview (read-only)
 
 See [Crust Solana Clawd Yield Farming Agent](https://github.com/Solizardking/Crust/blob/main/docs/farm-agent.md). The preview tools browse provider documentation, return manual review checklists and existing research links, and model fictional integer balances. They do not inspect live accounts, rank investments, construct transactions or simulate real farm actions.
+
+| Tool | What it does |
+| --- | --- |
+| `crust_farm_discover` | Lists provider documentation and educational resources, not live farms |
+| `crust_farm_permissions` | Returns a manual permission-review checklist, not on-chain inspection |
+| `crust_farm_evidence` | Lists relevant research evidence and its limitations |
+| `crust_farm_simulate` | Models fictional deposit and withdrawal balances; no real transactions |
 
 
 ## Install with MCP guidance

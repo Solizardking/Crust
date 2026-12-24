@@ -62,7 +62,10 @@ def research_wave() -> dict:
                   "activation_url", "activation_status", "review_status",
                   "reward_sol", "receipt_status")
         for row in data["slots"]:
-            slots.append({key: row[key] for key in fields})
+            item = {key: row[key] for key in fields}
+            if "acceptance_url" in row:
+                item["acceptance_url"] = row["acceptance_url"]
+            slots.append(item)
         if len({row["slot_id"] for row in slots}) != 5:
             raise ValueError("Duplicate slot")
     except (OSError, ValueError, KeyError, TypeError):
