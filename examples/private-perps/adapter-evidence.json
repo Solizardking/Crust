@@ -1,0 +1,57 @@
+{
+  "scope": "bounded exhaustive check of the replay adapter against OrderAdmission.step",
+  "lean": "Lean (version 4.36.0, x86_64-w64-windows-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "admission_crust_sha256": "c13514f109342f2ea2b57f38cbaa1dbba3dde4ecbc71738f83ff945799a3c2b9",
+  "order_admission_lean_sha256": "48d43854d1df4d8d637b9105022b5e791bb681aa3f2a28656ac1c16897ac5d77",
+  "adapter_sha256": "56ca17db08897e0c622165d4f1588ea7e5b10827f870222858bde75904cff857",
+  "cases": 53760,
+  "backends": 2,
+  "checks": 107520,
+  "outcomes": {
+    "accepted": 948,
+    "bad_params": 26112,
+    "collateral_evidence": 1104,
+    "envelope_unauthenticated": 2208,
+    "expired": 1104,
+    "insufficient_margin": 2940,
+    "invalid_pre_state": 1152,
+    "key_epoch": 1104,
+    "nonce_used": 792,
+    "notional_overflow": 1944,
+    "out_of_scope": 1104,
+    "stale_price": 1104,
+    "wrong_market": 12144
+  },
+  "unknown_authority_accepted": 0,
+  "proved_over_all_nat_inputs": {
+    "adapter_refines_step": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adapter_refusal_keeps_used": [
+      "Classical.choice",
+      "Quot.sound",
+      "propext"
+    ],
+    "adapter_refusal_keeps_accounts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "adapter_accept_accounts": [
+      "Quot.sound",
+      "propext"
+    ],
+    "unknown_authority_refused": [
+      "Quot.sound",
+      "propext"
+    ]
+  },
+  "negative_controls": {
+    "unknown authority defaults to (1, 0)": "rejected: 172368 failures, first: abstract state differs from lean step",
+    "refused replay discards the nonce": "rejected: 26880 failures, first: abstract state differs from lean step",
+    "refusal writes an account entry": "rejected: 116480 failures, first: refusal changed the dict state",
+    "post_reserved ignored": "rejected: 1896 failures, first: abstract state differs from lean step"
+  },
+  "live_execution": false
+}
