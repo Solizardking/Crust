@@ -5,7 +5,7 @@ from studio import toolchain
 class ResearchRegistryTest(unittest.TestCase):
     def test_catalog(self):
         data = toolchain.call_tool("crust_research_list", {})
-        self.assertEqual([r["id"] for r in data["notes"]], ["SVMN-0001", "SVMN-0002", "SVMN-0333"])
+        self.assertEqual([r["id"] for r in data["notes"]], ["SVMN-0001", "SVMN-0002", "SVMN-0332", "SVMN-0333"])
         self.assertEqual(data["notes"][0]["verification_status"], "reference_only")
 
     def test_search(self):
@@ -33,4 +33,12 @@ class ResearchRegistryTest(unittest.TestCase):
         row = toolchain.call_tool("crust_research_evidence", {"note_id": "SVMN-0333"})
         self.assertEqual(row["independent_review"]["status"], "reproduced")
         self.assertEqual(len(row["artifact_sha256"]), 7)
+        self.assertFalse(row["proof_replayed"])
+
+    def test_partly_checked_note_is_not_called_reproduced(self):
+        row = toolchain.call_tool("crust_research_evidence", {"note_id": "SVMN-0332"})
+        self.assertEqual(row["independent_review"], {"status": "pending"})
+        self.assertEqual(row["verification_status"], "committed_receipt_not_replayed")
+        self.assertIn("receipt.json", row["artifact_sha256"])
+        self.assertTrue(row["receipt_url"].endswith("/svmn-0332-host-provenance/EVIDENCE.json"))
         self.assertFalse(row["proof_replayed"])
