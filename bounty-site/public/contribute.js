@@ -42,9 +42,10 @@
     c.account(me.user.login);
     var g = me.github_checks || {};
     function check(ok, text, href) { return el("li", {}, [(ok ? "✓ " : "○ "), ok ? text + ": done" : out(href, text)]); }
-    var parts = [el("ul", { className: "checks" }, [
+    var parts = me.slots.some(function (s) { return s.status !== "paid" && s.requires_repo_support !== false; }) ? [
+      el("p", { className: "fine", textContent: "Needed to claim at least one of your slots:" }), el("ul", { className: "checks" }, [
       check(g.starred, "Star Solizardking/Crust", "https://github.com/Solizardking/Crust"),
-      check(g.forked, "Fork Solizardking/Crust", "https://github.com/Solizardking/Crust/fork")])];
+      check(g.forked, "Fork Solizardking/Crust", "https://github.com/Solizardking/Crust/fork")])] : [];
     if (me.slots.length) {
       parts.push(el("ul", { className: "mine" }, me.slots.map(function (s) {
         var full = board && board.slots.find(function (x) { return x.slot_id === s.slot_id; });

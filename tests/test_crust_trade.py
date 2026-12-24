@@ -183,6 +183,13 @@ class HostRoutingTests(unittest.TestCase):
         for host in ("studio.crust.trade", "crust-computer.onrender.com", "crust.trade.evil.example"):
             self.assertIn(b"Crust Studio", self.call(host, "/")[1])
 
+    def test_claim_redirect(self):
+        for host in ("crust.trade", "www.crust.trade"):
+            for path in ("/claim", "/claim/"):
+                status, body, headers = self.call(host, path)
+                self.assertEqual((status, body), (302, b""))
+                self.assertEqual(headers["Location"], "https://bounty.crust.trade/claim")
+
     def test_public_files(self):
         for path in ("/SKILL.md", "/skill.md", "/CRUST.md", "/llms.txt", "/robots.txt", "/sitemap.xml",
                      "/.well-known/mcp.json", "/install.sh", "/evidence", "/fonts/inter.woff2"):

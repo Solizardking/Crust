@@ -320,6 +320,7 @@ export function createClaims({ board, env = process.env, fetch = globalThis.fetc
     return "Please " + missing + " " + REPO + " on GitHub before claiming, then press Re-check GitHub.";
   }
 
+  const requiresRepoSupport = (slot) => slot.claim_require_star_and_fork !== false;
   const own = (slot, user) => Number.isSafeInteger(slot.contributor_id) && slot.contributor_id === user.id;
   const current = (slot) => {
     const c = claims[slot.slot_id];
@@ -339,7 +340,7 @@ export function createClaims({ board, env = process.env, fetch = globalThis.fetc
       share_url: claimed.length ? shareUrl(claimed) : null,
       contact_email: mine.some((s) => s.status === "accepted") ? env.CLAIMS_EMAIL || null : null,
       slots: mine.map((s) => ({
-        slot_id: s.slot_id, issue: s.issue, title: s.title, status: s.status, reward: s.reward_label, claim: current(s) })),
+        slot_id: s.slot_id, issue: s.issue, title: s.title, status: s.status, reward: s.reward_label, requires_repo_support: requiresRepoSupport(s), claim: current(s) })),
     });
   }
 
@@ -349,9 +350,11 @@ export function createClaims({ board, env = process.env, fetch = globalThis.fetc
     if (!slot || !own(slot, user)) throw new ClaimError(403, "This slot was not accepted for your GitHub account.");
     if (slot.status !== "accepted") throw new ClaimError(409, "This slot is not accepted and waiting for payment.");
     if (current(slot)?.status === "approved") throw new ClaimError(409, "This claim is already approved. Ask the maintainer to reopen it.");
-    const gate = await githubChecks(user, false);
-    const fresh = gate.eligible ? gate : await githubChecks(user, true);
-    if (!fresh.eligible) throw new ClaimError(403, gateMessage(fresh));
+    if (requiresRepoSupport(slot)) {
+      const gate = await githubChecks(user, false);
+      const fresh = gate.eligible ? gate : await githubChecks(user, true);
+      if (!fresh.eligible) throw new ClaimError(403, gateMessage(fresh));
+    }
     const { address, ordinary_wallet } = checkAddress(body.address);
     if (body.address_again !== address) throw new ClaimError(400, "The two addresses do not match.");
     if (body.asset !== "SOL" && body.asset !== "USDC") throw new ClaimError(400, "Choose SOL or USDC.");

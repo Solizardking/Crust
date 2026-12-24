@@ -39,16 +39,18 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: python3 scripts/sync_bounty_board.py --repo "$GITHUB_REPOSITORY"
+      - name: Rebuild the contributor directory from the same ledger
+        run: python3 scripts/build_contributors.py
       - name: Commit only when the board changed
         run: |
           set -euo pipefail
-          if git diff --quiet -- bounties/ledger.json BOUNTIES.md bounty-site/data/ledger.json; then
+          if git diff --quiet -- bounties/ledger.json BOUNTIES.md bounty-site/data/ledger.json site/contributors.json site/contributors.html; then
             echo "Board unchanged."
             exit 0
           fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add bounties/ledger.json BOUNTIES.md bounty-site/data/ledger.json
+          git add bounties/ledger.json BOUNTIES.md bounty-site/data/ledger.json site/contributors.json site/contributors.html
           git commit -m "bounty board: sync live GitHub state [skip ci]"
           for attempt in 1 2 3; do
             if git push origin "HEAD:${{ github.event.repository.default_branch }}"; then

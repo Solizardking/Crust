@@ -74,6 +74,8 @@ def validate_ledger(ledger: dict) -> None:
         if sid in ids:
             raise SystemExit(f"duplicate slot_id {sid}")
         ids.add(sid)
+        if "claim_require_star_and_fork" in slot and type(slot["claim_require_star_and_fork"]) is not bool:
+            raise SystemExit(f"{sid}: claim_require_star_and_fork must be a boolean")
         if slot["status"] not in STATUSES:
             raise SystemExit(f"{sid}: invalid status {slot['status']!r}")
         if slot["status"] == "paid" and not slot.get("tx_signature"):
@@ -275,6 +277,9 @@ def render_board(ledger: dict) -> str:
     a(f"Live board: **[{site}]({site})** · Payout deadline: **{deadline}** · "
       f"Payout coordination: **{channel}** (private)")
     a("")
+    a(f"⭐ **Star and fork [{repo}](https://github.com/{repo}) to support Crust.** "
+      f"The [claim page]({site}/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.")
+    a("")
     a(f"Last GitHub sync: {synced}")
     a("")
     a("## Pool summary")
@@ -329,8 +334,7 @@ def render_board(ledger: dict) -> str:
     a("")
     a("1. **Pick a slot.** Find an open bounty above, or a bounty issue open for activation, and read its scope and acceptance rules.")
     a("2. **Ask for activation first.** Comment on the issue with your plan before you start, so work is not duplicated. A slot counts as claimed only after a maintainer activates it in the issue. "
-      "**New bounty claims require forking [Solizardking/Crust](https://github.com/Solizardking/Crust)** and linking your fork in your claim comment. "
-      "You also need to star it: the claim page checks for your star and fork before it takes your payout address.")
+      "Follow the published terms for the slot; new star and fork requirements are disclosed before activation, not imposed retroactively.")
     a("3. **Submit your work.** Post your reproduction report on the issue, or open a PR against the target branch named in the issue, with exact pins, hashes, commands and honest scope limits.")
     a("4. **Review.** A maintainer reviews the submission and posts acceptance on the issue.")
     a(f"5. **Get paid.** After acceptance, {channel} with your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC. "

@@ -114,6 +114,8 @@ def respond(site: str, path: str, etag: str | None = None):
                 ("Content-Type", TYPES[".txt"])]
     if site == "benchmarks" and path == "/":
         path = "/benchmarks.html"
+    if site == "landing" and path in ("/claim", "/claim/"):
+        return 302, b"", [("Location", "https://bounty.crust.trade/claim"), ("Cache-Control", "no-store")]
     if path in REDIRECTS:
         return 302, b"", [("Location", REDIRECTS[path])]
     path = ALIASES.get(path, path)

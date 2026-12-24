@@ -1,9 +1,11 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { execFileSync } from "node:child_process";
 import fs from "node:fs";
 import http from "node:http";
 import os from "node:os";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { createClaims } from "../claims.mjs";
 import { listContributors, renderBoardSvg } from "../contributors.mjs";
 import { computeTotals, createBoard, createServer } from "../server.mjs";
@@ -20,8 +22,10 @@ async function listen(t, server) {
 }
 
 test("the card and the public directory name the same people with the same counts", () => {
+  // Built here from today's ledger, because the committed directory can be a sync behind.
+  const built = JSON.parse(execFileSync("python3", ["-c", "import json, build_contributors as b; print(json.dumps(b.build()))"], { cwd: fileURLToPath(new URL("scripts/", ROOT)) }));
   const count = (c) => c.bounties.reduce((n, b) => ({ ...n, [b.status]: (n[b.status] || 0) + 1 }), {});
-  const directory = Object.fromEntries(read("site/contributors.json").contributors.filter((c) => c.bounties.length).map((c) => [c.github, count(c)]));
+  const directory = Object.fromEntries(built.contributors.filter((c) => c.bounties.length).map((c) => [c.github, count(c)]));
   const mine = Object.fromEntries(listContributors(read("bounties/ledger.json")).map((p) =>
     [p.github, Object.fromEntries(["paid", "accepted", "active", "conditional"].filter((k) => p[k]).map((k) => [k, p[k]]))]));
   assert.deepEqual(mine, directory);

@@ -185,7 +185,7 @@ Before you quote a number:
 
 Bounties pay for independent replays, reviews and offline research. The card at the top is live. [contribute.crust.trade](https://contribute.crust.trade) shows open slots and, once you sign in with GitHub, your own. [BOUNTIES.md](BOUNTIES.md) is the copy in this repository, and the [contributor directory](https://crust.trade/contributors.html) links everyone's public work.
 
-1. **Ask first.** Star and fork this repository, then comment on the bounty issue with the slot, your plan and your fork. Wait for a maintainer to activate you. Work started before activation does not count toward payment.
+1. **Ask first.** Read the terms on the bounty issue, then comment with the slot and your plan. Some slots also ask you to star and fork this repository. Wait for a maintainer to activate you. Work started before activation does not count toward payment.
 2. **Submit evidence.** A maintainer reviews it and posts acceptance on the issue.
 3. **Claim.** After acceptance, send your payout address through the [claim page](https://bounty.crust.trade/claim) or a DM to @crustlanguage on X. Never post wallet addresses, keys or seed phrases publicly.
 
