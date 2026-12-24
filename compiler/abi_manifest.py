@@ -21,21 +21,34 @@ from .anchor_idl import (
 )
 from .rootbit_abi import (
     ROOTBIT_ABI_FORMAT,
+    ROOTBIT_PROFILE_ABI10,
     is_rootbit_manifest,
     looks_like_rootbit_abi,
+    normalize_rootbit_profile,
     rootbit_abi_to_manifest,
 )
 
 SCHEMA = "crust/anchor-abi/v1"
 
 
-def load_json(path: Path) -> dict:
+def _unique_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise AnchorIdlError(f"duplicate JSON key {key!r}")
+        result[key] = value
+    return result
+
+
+def load_json(path: Path, *, unique_keys: bool = False) -> dict:
     try:
         text = path.read_text(encoding="utf-8")
     except OSError as exc:
         raise AnchorIdlError(f"cannot read {path}: {exc}") from exc
     try:
-        data = json.loads(text)
+        data = json.loads(text, object_pairs_hook=_unique_object if unique_keys else None)
+    except AnchorIdlError:
+        raise
     except json.JSONDecodeError as exc:
         raise AnchorIdlError(f"{path} is not valid JSON: {exc}") from exc
     if not isinstance(data, dict):
@@ -49,22 +62,30 @@ def looks_like_idl(data: dict) -> bool:
     )
 
 
-def load_manifest(path: Path, abi_format: str | None = None) -> dict:
-    data = load_json(path)
+def load_manifest(path: Path, abi_format: str | None = None,
+                  profile: str | None = None) -> dict:
+    rootbit_profile = normalize_rootbit_profile(profile)
+    data = load_json(path, unique_keys=(rootbit_profile == ROOTBIT_PROFILE_ABI10))
     requested = (abi_format or "auto").strip().lower()
+    if rootbit_profile == ROOTBIT_PROFILE_ABI10 and requested not in ("auto", "rootbit-abi-1", "rootbit"):
+        raise AnchorIdlError("profile abi-1.0 applies only to rootbit-abi-1 manifests")
     if requested in ("rootbit-abi-1", "rootbit"):
         if not looks_like_rootbit_abi(data) and data.get("format") not in (None, ROOTBIT_ABI_FORMAT):
             raise AnchorIdlError(
                 f"{path} is not a {ROOTBIT_ABI_FORMAT} file")
         if not looks_like_rootbit_abi(data):
+            if rootbit_profile == ROOTBIT_PROFILE_ABI10:
+                raise AnchorIdlError(f"{path} is not a {ROOTBIT_ABI_FORMAT} file")
             data = dict(data)
             data["format"] = ROOTBIT_ABI_FORMAT
-        return validate_manifest(rootbit_abi_to_manifest(data))
+        return validate_manifest(rootbit_abi_to_manifest(data, profile=rootbit_profile))
     if requested not in ("auto", "anchor", "crust", SCHEMA):
         raise AnchorIdlError(
             f"unknown ABI format {abi_format!r}; use auto, rootbit-abi-1, or crust/anchor-abi/v1")
     if looks_like_rootbit_abi(data):
-        return validate_manifest(rootbit_abi_to_manifest(data))
+        return validate_manifest(rootbit_abi_to_manifest(data, profile=rootbit_profile))
+    if rootbit_profile == ROOTBIT_PROFILE_ABI10:
+        raise AnchorIdlError("profile abi-1.0 applies only to rootbit-abi-1 manifests")
     if data.get("schema") == SCHEMA:
         return validate_manifest(data)
     if looks_like_idl(data):

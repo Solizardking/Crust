@@ -1,0 +1,232 @@
+{
+  "schema": "crust/rootbit-abi-1-negative-corpus/v1",
+  "base": "../v2/manifest.rootbit-abi-1.json",
+  "profile": "rootbit-abi-1 ABI 1.0",
+  "cases": [
+    {
+      "file": "01_error_code_below_16.json",
+      "rule": "errors codes must be >= 16 (schema minimum)",
+      "expected": "reject"
+    },
+    {
+      "file": "02_error_code_too_large.json",
+      "rule": "errors codes must be <= 2147483647 (schema maximum)",
+      "expected": "reject"
+    },
+    {
+      "file": "03_error_code_bool.json",
+      "rule": "error codes must be integers, not booleans (schema type)",
+      "expected": "reject"
+    },
+    {
+      "file": "04_duplicate_error_codes.json",
+      "rule": "error codes must be distinct (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "05_errors_not_object.json",
+      "rule": "errors must be an object (schema type)",
+      "expected": "reject"
+    },
+    {
+      "file": "06_error_name_not_identifier.json",
+      "rule": "error names must be ASCII identifiers (schema propertyNames)",
+      "expected": "reject"
+    },
+    {
+      "file": "07_overlapping_inputs.json",
+      "rule": "input regions must not overlap (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "08_input_exceeds_instruction_bytes.json",
+      "rule": "inputs must fit instructionBytes (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "09_input_unsupported_type.json",
+      "rule": "input types are limited to u8, u64, pubkey (schema enum)",
+      "expected": "reject"
+    },
+    {
+      "file": "10_non_empty_pdas.json",
+      "rule": "ABI 1.0 requires pdas to be empty (schema maxItems 0)",
+      "expected": "reject"
+    },
+    {
+      "file": "11_account_field_named_owner.json",
+      "rule": "account fields may not be named owner or key (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "12_account_field_named_key.json",
+      "rule": "account fields may not be named owner or key (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "13_flags_disagree_signer.json",
+      "rule": "flags must agree with signer (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "14_flags_disagree_writable.json",
+      "rule": "flags must agree with writable (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "15_flags_unknown_value.json",
+      "rule": "flags are limited to signer, mut, owned (schema enum)",
+      "expected": "reject"
+    },
+    {
+      "file": "16_flags_duplicate_value.json",
+      "rule": "flags must be unique (schema uniqueItems)",
+      "expected": "reject"
+    },
+    {
+      "file": "17_flags_not_array.json",
+      "rule": "flags must be an array (schema type)",
+      "expected": "reject"
+    },
+    {
+      "file": "18_unknown_top_level_key.json",
+      "rule": "unknown top-level keys are rejected (schema additionalProperties)",
+      "expected": "reject"
+    },
+    {
+      "file": "19_unknown_input_key.json",
+      "rule": "input objects reject unknown keys (schema additionalProperties)",
+      "expected": "reject"
+    },
+    {
+      "file": "20_unknown_account_key.json",
+      "rule": "account objects reject unknown keys (schema additionalProperties)",
+      "expected": "reject"
+    },
+    {
+      "file": "21_missing_required_top_level.json",
+      "rule": "accounts is required (schema required)",
+      "expected": "reject"
+    },
+    {
+      "file": "22_wrong_format.json",
+      "rule": "format must be rootbit-abi-1 (schema const)",
+      "expected": "reject"
+    },
+    {
+      "file": "23_non_ascii_program_name.json",
+      "rule": "program and other names must be ASCII identifiers (schema pattern)",
+      "expected": "reject"
+    },
+    {
+      "file": "24_bad_program_identifier.json",
+      "rule": "names must start with a letter or underscore (schema pattern)",
+      "expected": "reject"
+    },
+    {
+      "file": "25_instruction_bytes_too_large.json",
+      "rule": "instructionBytes must be <= 32767 (schema maximum)",
+      "expected": "reject"
+    },
+    {
+      "file": "26_instruction_bytes_bool.json",
+      "rule": "instructionBytes must be an integer, not a boolean (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "27_instruction_bytes_float.json",
+      "rule": "instructionBytes must have exact int type (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "28_duplicate_input_names.json",
+      "rule": "input names must be distinct (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "29_duplicate_account_names.json",
+      "rule": "account names must be distinct (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "30_account_input_name_collision.json",
+      "rule": "account and input names must be disjoint (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "31_overlapping_account_fields.json",
+      "rule": "account field regions must not overlap (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "32_duplicate_account_fields.json",
+      "rule": "account field names must be distinct (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "33_account_size_too_small.json",
+      "rule": "account fields must fit within size (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "34_account_size_without_fields.json",
+      "rule": "accounts without fields must use size null or 0 (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "35_account_size_above_max.json",
+      "rule": "account size must be <= 32767 (schema maximum)",
+      "expected": "reject"
+    },
+    {
+      "file": "36_account_address_non_null.json",
+      "rule": "address must be null (schema type)",
+      "expected": "reject"
+    },
+    {
+      "file": "37_account_signer_not_bool.json",
+      "rule": "signer must be a boolean (schema type)",
+      "expected": "reject"
+    },
+    {
+      "file": "38_account_missing_writable.json",
+      "rule": "writable is required on accounts (schema required)",
+      "expected": "reject"
+    },
+    {
+      "file": "39_too_many_accounts.json",
+      "rule": "at most 32 accounts are allowed (schema maxItems)",
+      "expected": "reject"
+    },
+    {
+      "file": "40_input_missing_offset.json",
+      "rule": "inputs require offset (schema required)",
+      "expected": "reject"
+    },
+    {
+      "file": "41_input_negative_offset.json",
+      "rule": "input offsets must be >= 0 (schema minimum)",
+      "expected": "reject"
+    },
+    {
+      "file": "42_input_offset_float.json",
+      "rule": "input offsets must have exact int type (check.py)",
+      "expected": "reject"
+    },
+    {
+      "file": "43_account_field_unsupported_type.json",
+      "rule": "field types are limited to u8, u64, pubkey (schema enum)",
+      "expected": "reject"
+    },
+    {
+      "file": "44_account_fields_not_array.json",
+      "rule": "fields must be an array (schema type)",
+      "expected": "reject"
+    },
+    {
+      "file": "45_duplicate_json_key.json",
+      "rule": "JSON object keys must be unique (check.py object_pairs_hook)",
+      "expected": "reject"
+    }
+  ]
+}

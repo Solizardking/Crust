@@ -9,6 +9,7 @@ the converted manifest (``wire.instructionDiscriminator`` is false).
 """
 from __future__ import annotations
 
+import re
 from typing import Any
 
 from .anchor_idl import (
@@ -19,6 +20,16 @@ from .anchor_idl import (
 )
 
 ROOTBIT_ABI_FORMAT = "rootbit-abi-1"
+ROOTBIT_PROFILE_ADAPTER = "adapter"
+ROOTBIT_PROFILE_ABI10 = "abi-1.0"
+
+_ABI10_TOP_KEYS = {"format", "program", "instructionBytes", "inputs", "accounts", "pdas", "errors"}
+_ABI10_FIELD_KEYS = {"name", "offset", "type"}
+_ABI10_ACCOUNT_KEYS = {"name", "signer", "writable", "address", "fields", "size", "flags"}
+_ABI10_TYPES = {"u8": 1, "u64": 8, "pubkey": 32}
+_ABI10_FLAGS = {"signer", "mut", "owned"}
+_ABI10_IDENT = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*$")
+_ABI10_REQUIRED = {"format", "program", "instructionBytes", "inputs", "accounts"}
 
 _TYPE_SIZES = {
     "bool": 1,
@@ -90,7 +101,189 @@ def _layout_fields(fields: Any, size: int | None, what: str) -> list[dict]:
     return out
 
 
-def validate_rootbit_abi(data: dict) -> dict:
+def normalize_rootbit_profile(profile: str | None) -> str:
+    value = (profile or ROOTBIT_PROFILE_ADAPTER).strip().lower()
+    if value in (ROOTBIT_PROFILE_ADAPTER, "auto", "default"):
+        return ROOTBIT_PROFILE_ADAPTER
+    if value in (ROOTBIT_PROFILE_ABI10, "abi-1", "abi10"):
+        return ROOTBIT_PROFILE_ABI10
+    raise AnchorIdlError(
+        f"unknown rootbit-abi-1 profile {profile!r}; use adapter or abi-1.0")
+
+
+def _abi10_ident(value: Any, what: str) -> str:
+    if not isinstance(value, str) or not _ABI10_IDENT.fullmatch(value):
+        raise AnchorIdlError(f"{what} {value!r} is not an ASCII identifier")
+    return value
+
+
+def _abi10_field(item: Any, what: str) -> dict:
+    if not isinstance(item, dict):
+        raise AnchorIdlError(f"{what} must be an object")
+    extra = set(item) - _ABI10_FIELD_KEYS
+    if extra:
+        raise AnchorIdlError(f"{what} has unknown key {sorted(extra)[0]!r}")
+    for key in ("name", "offset", "type"):
+        if key not in item:
+            raise AnchorIdlError(f"{what} is missing {key!r}")
+    name = _abi10_ident(item["name"], f"{what} name")
+    offset = item["offset"]
+    if type(offset) is not int or offset < 0:
+        raise AnchorIdlError(f"{what} offset must be a non-negative integer")
+    type_name = item["type"]
+    if not isinstance(type_name, str) or type_name not in _ABI10_TYPES:
+        raise AnchorIdlError(f"{what} has unsupported ABI 1.0 type {type_name!r}")
+    width = _ABI10_TYPES[type_name]
+    return {"name": name, "type": type_name, "offset": offset,
+            "bytes": width, "variable": False}
+
+
+def _validate_rootbit_abi_1_0(data: dict) -> dict:
+    if not isinstance(data, dict):
+        raise AnchorIdlError("rootbit-abi-1 manifest must be a JSON object")
+    extra = set(data) - _ABI10_TOP_KEYS
+    if extra:
+        raise AnchorIdlError(f"unknown top-level key {sorted(extra)[0]!r}")
+    missing = _ABI10_REQUIRED - set(data)
+    if missing:
+        raise AnchorIdlError(f"missing required top-level key {sorted(missing)[0]!r}")
+    if data.get("format") != ROOTBIT_ABI_FORMAT:
+        raise AnchorIdlError(f"ABI format must be {ROOTBIT_ABI_FORMAT}")
+    program = _abi10_ident(data["program"], "program")
+    instruction_bytes = data["instructionBytes"]
+    if type(instruction_bytes) is not int or not (0 <= instruction_bytes <= 32767):
+        raise AnchorIdlError("instructionBytes must be an integer in 0..32767")
+    pdas = data.get("pdas", [])
+    if not isinstance(pdas, list) or pdas:
+        raise AnchorIdlError("ABI 1.0 requires pdas to be empty")
+    raw_errors = data.get("errors", {})
+    if not isinstance(raw_errors, dict):
+        raise AnchorIdlError("ABI 1.0 errors must be an object")
+    errors: dict[str, int] = {}
+    seen_codes: set[int] = set()
+    for name, code in raw_errors.items():
+        _abi10_ident(name, "error name")
+        if type(code) is not int or not (16 <= code <= 2147483647):
+            raise AnchorIdlError(f"error {name} code must be an integer in 16..2147483647")
+        if code in seen_codes:
+            raise AnchorIdlError(f"duplicate error code {code}")
+        seen_codes.add(code)
+        errors[name] = code
+    raw_inputs = data["inputs"]
+    if not isinstance(raw_inputs, list):
+        raise AnchorIdlError("ABI 1.0 inputs must be an array")
+    inputs: list[dict] = []
+    input_names: set[str] = set()
+    for index, item in enumerate(raw_inputs):
+        parsed = _abi10_field(item, f"input {index}")
+        if parsed["name"] in input_names:
+            raise AnchorIdlError(f"duplicate input name {parsed['name']!r}")
+        input_names.add(parsed["name"])
+        inputs.append(parsed)
+    end = 0
+    for item in sorted(inputs, key=lambda field: field["offset"]):
+        if item["offset"] < end:
+            raise AnchorIdlError(f"input {item['name']!r} overlaps the previous input")
+        end = item["offset"] + item["bytes"]
+        if end > instruction_bytes:
+            raise AnchorIdlError(
+                f"input {item['name']!r} exceeds instructionBytes {instruction_bytes}")
+    inputs.sort(key=lambda field: (field["offset"], field["name"]))
+    raw_accounts = data["accounts"]
+    if not isinstance(raw_accounts, list):
+        raise AnchorIdlError("ABI 1.0 accounts must be an array")
+    if len(raw_accounts) > 32:
+        raise AnchorIdlError("ABI 1.0 allows at most 32 accounts")
+    accounts: list[dict] = []
+    account_names: set[str] = set()
+    for index, account in enumerate(raw_accounts):
+        what = f"account {index}"
+        if not isinstance(account, dict):
+            raise AnchorIdlError(f"{what} must be an object")
+        extra = set(account) - _ABI10_ACCOUNT_KEYS
+        if extra:
+            raise AnchorIdlError(f"{what} has unknown key {sorted(extra)[0]!r}")
+        for key in ("name", "signer", "writable"):
+            if key not in account:
+                raise AnchorIdlError(f"{what} is missing {key!r}")
+        name = _abi10_ident(account["name"], "account name")
+        if name in account_names:
+            raise AnchorIdlError(f"duplicate account name {name!r}")
+        if name in input_names:
+            raise AnchorIdlError(f"account {name!r} shares a name with an input")
+        account_names.add(name)
+        signer = account["signer"]
+        writable = account["writable"]
+        if type(signer) is not bool or type(writable) is not bool:
+            raise AnchorIdlError(f"account {name} signer/writable must be booleans")
+        if "address" in account and account["address"] is not None:
+            raise AnchorIdlError(f"account {name} address must be null")
+        if "flags" in account:
+            flags = account["flags"]
+            if not isinstance(flags, list) or any(
+                    not isinstance(flag, str) or flag not in _ABI10_FLAGS for flag in flags):
+                raise AnchorIdlError(f"account {name} flags must use signer, mut or owned")
+            if len(set(flags)) != len(flags):
+                raise AnchorIdlError(f"account {name} repeats a flag")
+            if ("mut" in flags) != writable or ("signer" in flags) != signer:
+                raise AnchorIdlError(f"account {name} flags disagree with signer/writable")
+        else:
+            flags = []
+        size_present = "size" in account
+        size = account.get("size")
+        if size_present and size is not None and (
+                type(size) is not int or not (0 <= size <= 32767)):
+            raise AnchorIdlError(f"account {name} size must be null or an integer in 0..32767")
+        raw_fields = account.get("fields", [])
+        if not isinstance(raw_fields, list):
+            raise AnchorIdlError(f"account {name} fields must be an array")
+        fields: list[dict] = []
+        field_names: set[str] = set()
+        for field_index, raw_field in enumerate(raw_fields):
+            parsed = _abi10_field(raw_field, f"account {name} field {field_index}")
+            if parsed["name"] in field_names:
+                raise AnchorIdlError(f"account {name} repeats field {parsed['name']!r}")
+            if parsed["name"] in ("owner", "key"):
+                raise AnchorIdlError(
+                    f"account {name} field {parsed['name']!r} is reserved in ABI 1.0")
+            field_names.add(parsed["name"])
+            fields.append(parsed)
+        field_end = 0
+        for field_item in sorted(fields, key=lambda field: field["offset"]):
+            if field_item["offset"] < field_end:
+                raise AnchorIdlError(f"account {name} fields overlap")
+            field_end = field_item["offset"] + field_item["bytes"]
+        if fields:
+            if type(size) is not int or field_end > size:
+                raise AnchorIdlError(
+                    f"account {name} fields exceed its declared size")
+        elif size_present and size not in (None, 0):
+            raise AnchorIdlError(
+                f"account {name} has no fields and must use size null or 0")
+        fields.sort(key=lambda field: (field["offset"], field["name"]))
+        accounts.append({
+            "name": name,
+            "signer": signer,
+            "writable": writable,
+            "flags": list(flags),
+            "address": None,
+            "size": size,
+            "fields": fields,
+        })
+    return {
+        "format": ROOTBIT_ABI_FORMAT,
+        "program": program,
+        "accounts": accounts,
+        "inputs": inputs,
+        "instructionBytes": instruction_bytes,
+        "pdas": [],
+        "errors": errors,
+    }
+
+
+def validate_rootbit_abi(data: dict, profile: str = ROOTBIT_PROFILE_ADAPTER) -> dict:
+    if normalize_rootbit_profile(profile) == ROOTBIT_PROFILE_ABI10:
+        return _validate_rootbit_abi_1_0(data)
     if not looks_like_rootbit_abi(data):
         raise AnchorIdlError(f"ABI format must be {ROOTBIT_ABI_FORMAT}")
     program = _require_ident(data.get("program"), "program")
@@ -151,9 +344,9 @@ def validate_rootbit_abi(data: dict) -> dict:
     }
 
 
-def rootbit_abi_to_manifest(data: dict) -> dict:
+def rootbit_abi_to_manifest(data: dict, profile: str = ROOTBIT_PROFILE_ADAPTER) -> dict:
     """Convert a validated ``rootbit-abi-1`` object into ``crust/anchor-abi/v1``."""
-    abi = validate_rootbit_abi(data)
+    abi = validate_rootbit_abi(data, profile=profile)
     program = abi["program"]
     ix_name = program
     ix_disc = instruction_discriminator(ix_name)

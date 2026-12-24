@@ -1,0 +1,28 @@
+{
+  "errors": {
+    "unauthorized": 16,
+    "insufficient_funds": 17,
+    "invalid_amount": 18
+  },
+  "format": "rootbit-abi-1",
+  "program": "vault",
+  "inputs": [
+    {
+      "name": "amount",
+      "offset": 0,
+      "type": "u64"
+    },
+    {
+      "name": "bump",
+      "offset": 8,
+      "type": "u8"
+    },
+    {
+      "name": "owner",
+      "offset": 9,
+      "type": "pubkey"
+    }
+  ],
+  "instructionBytes": 41,
+  "pdas": []
+}

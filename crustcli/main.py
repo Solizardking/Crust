@@ -372,7 +372,9 @@ def _import_rootbit_abi(args) -> int:
     from compiler.abi_manifest import load_manifest
     from compiler.anchor_idl import AnchorIdlError
     try:
-        manifest = load_manifest(args.idl, abi_format="rootbit-abi-1")
+        manifest = load_manifest(
+            args.idl, abi_format="rootbit-abi-1",
+            profile=getattr(args, "profile", "adapter"))
     except AnchorIdlError as exc:
         print(f"crust: {exc}", file=sys.stderr)
         return 2
@@ -422,6 +424,10 @@ def _cmd_idl_import(args) -> int:
         return 3
     if looks_like_rootbit_abi(data):
         return _import_rootbit_abi(args)
+    if getattr(args, "profile", "adapter") == "abi-1.0":
+        print("crust: --profile abi-1.0 applies only to rootbit-abi-1 manifests",
+              file=sys.stderr)
+        return 2
     try:
         abi = load_idl(args.idl)
     except AnchorIdlError as exc:
@@ -1266,6 +1272,8 @@ def main(argv=None) -> int:
                    help="validate discriminators and layouts without writing files")
     p.add_argument("--json", action="store_true", help="print the recovered ABI manifest")
     p.add_argument("--force", action="store_true", help="overwrite files in --out-dir")
+    p.add_argument("--profile", choices=("adapter", "abi-1.0"), default="adapter",
+                   help="rootbit-abi-1 validation profile; abi-1.0 enables strict ABI 1.0 checks")
     p.set_defaults(func=_cmd_idl_import)
     p = sub.add_parser(
         "anchor-skeleton",
@@ -1275,6 +1283,7 @@ def main(argv=None) -> int:
     p.add_argument("--check", action="store_true")
     p.add_argument("--json", action="store_true")
     p.add_argument("--force", action="store_true")
+    p.add_argument("--profile", choices=("adapter", "abi-1.0"), default="adapter")
     p.set_defaults(func=_cmd_idl_import)
     p = sub.add_parser(
         "idl-export",

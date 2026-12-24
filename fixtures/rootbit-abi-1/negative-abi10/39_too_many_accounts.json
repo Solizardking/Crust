@@ -1,0 +1,327 @@
+{
+  "errors": {
+    "unauthorized": 16,
+    "insufficient_funds": 17,
+    "invalid_amount": 18
+  },
+  "format": "rootbit-abi-1",
+  "program": "vault",
+  "accounts": [
+    {
+      "name": "a0",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a1",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a2",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a3",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a4",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a5",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a6",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a7",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a8",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a9",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a10",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a11",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a12",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a13",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a14",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a15",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a16",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a17",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a18",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a19",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a20",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a21",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a22",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a23",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a24",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a25",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a26",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a27",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a28",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a29",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a30",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a31",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "a32",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    }
+  ],
+  "inputs": [
+    {
+      "name": "amount",
+      "offset": 0,
+      "type": "u64"
+    },
+    {
+      "name": "bump",
+      "offset": 8,
+      "type": "u8"
+    },
+    {
+      "name": "owner",
+      "offset": 9,
+      "type": "pubkey"
+    }
+  ],
+  "instructionBytes": 41,
+  "pdas": []
+}
