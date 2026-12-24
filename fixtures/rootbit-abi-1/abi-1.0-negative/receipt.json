@@ -22,11 +22,11 @@
     "rootbit_tools_commit": "20ccc26835db8e7aab70d1988be633579abcb01f",
     "rootbit_tools_url": "https://github.com/SrMessiSOL/rootbit-tools/tree/20ccc26835db8e7aab70d1988be633579abcb01f/protocols/rootbit-abi-1",
     "rootbit_files_sha256": {
-      "check.py": "35c230c729f7656e4325b19d3b7287b62262cd3bb662904cda5c7cff3afde69b",
-      "schema.json": "ccd6b77982c02874a4f22feb6f137b429c74df985f50385b6dd7b18856e25c32",
-      "README.md": "3475bfeb65ced2aadab90bc4ba299b44fbf4da11fbd4328a7afd87e1f8abf121",
-      "transfer.idl.json": "710242d3881c76b12f771441ada3e066ef355452de145e95485944721e61654d",
-      "vectors.json": "95963066ee0a4ac5ebe2ac33a53883c6b4e738cfdb5e9df66cf0bd90c94965ea"
+      "check.py": "e6549b3d99f002708e51ae5056f5ca53035d2b26e45124a6ac0dc3f7d918aad7",
+      "schema.json": "2b671725a62a65aca23557288bf3c02361dadca3fa7f6fd02da20f3bd378ad8f",
+      "README.md": "44d788d272aa872702a7525778e50ee9aa214f90857659a2649f1b3c5dd61ea3",
+      "transfer.idl.json": "75a57af1ed655f42a750ac0766779a666e7172c3f1e17d83c8bffc02255d5a99",
+      "vectors.json": "113d7ad9cdc6d48c4af3ab46881c9e22ae6378773e32f5e4d88522467377ce58"
     }
   },
   "counts": {
@@ -45,24 +45,24 @@
       "expected_rootbit": "reject",
       "rootbit_result": "reject",
       "rootbit_message": "Invalid native ABI manifest or fixture: [{'name': 'unauthorized', 'code': 1, 'msg': 'authority did not sign'}, {'name': 'insufficient_funds', 'code': 2, 'msg': 'vault balance is below the requested amount'}, {'name': 'invalid_amount', 'code': 3, 'msg': 'amount must be non-zero'}] is not of type 'object'",
-      "sha256": "4075e4c7970e7e8ba63ac1d72839501efd7a4105d8ec9df08595959920293d68"
+      "sha256": "dd1a7b9fb92949ed39465b86225740af4f23bc59a73720c15f2fd1edd1374a11"
     },
     {
       "file": "fixtures/rootbit-abi-1/v2/manifest.rootbit-abi-1.json",
       "expected_rootbit": "accept",
       "rootbit_result": "accept",
       "rootbit_message": "Valid native ABI 1.0 manifest",
-      "sha256": "26f3fa4cb1cfd1784799b995515bcdf13a3f1d5409f0651a7f8d85e796c34082"
+      "sha256": "5e0403671df2250ee5ce96f05740bb9e0979e336c6e620519879ed81519c522b"
     },
     {
       "file": "rootbit-tools/protocols/rootbit-abi-1/transfer.idl.json",
       "expected_rootbit": "accept",
       "rootbit_result": "accept",
       "rootbit_message": "Valid native ABI 1.0 manifest",
-      "sha256": "710242d3881c76b12f771441ada3e066ef355452de145e95485944721e61654d"
+      "sha256": "75a57af1ed655f42a750ac0766779a666e7172c3f1e17d83c8bffc02255d5a99"
     }
   ],
-  "corpus_sha256": "0d404effcaa918219d28d61ed3aa026c15e3900dc2a61a0aed4e3c7a6f5d894e",
+  "corpus_sha256": "eadbb02c5a2d17ec0fa570bba9f7b40b18873a78a0a31633e31a52742a0a89ca",
   "manifests_sha256": {
     "01-wrong-format.json": "9002ee8535df7e630dbecdd4acebd6846ee4f45c44b3e2c59d34f02a5b45c74c",
     "02-unknown-top-level-key.json": "2485aee3e98f2c7e0c3e578af9ad58e613b593a7231af7731c7f5f09899ccac8",

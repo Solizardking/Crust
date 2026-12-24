@@ -25,20 +25,20 @@ CORPUS_PATH = NEG_DIR / "corpus.json"
 RECEIPT_PATH = NEG_DIR / "receipt.json"
 
 PINNED_ROOTBIT_HASHES = {
-    "check.py": "35c230c729f7656e4325b19d3b7287b62262cd3bb662904cda5c7cff3afde69b",
-    "schema.json": "ccd6b77982c02874a4f22feb6f137b429c74df985f50385b6dd7b18856e25c32",
+    "check.py": "e6549b3d99f002708e51ae5056f5ca53035d2b26e45124a6ac0dc3f7d918aad7",
+    "schema.json": "2b671725a62a65aca23557288bf3c02361dadca3fa7f6fd02da20f3bd378ad8f",
 }
 
 PINNED_FIXTURE_HASHES = {
-    "v1/manifest.rootbit-abi-1.json": "4075e4c7970e7e8ba63ac1d72839501efd7a4105d8ec9df08595959920293d68",
-    "v1/expected-vectors.json": "75d2d832f2a41f8bd7ae4e0328c64f6c1bf2a517f3578853270d39c45f02794c",
-    "v2/manifest.rootbit-abi-1.json": "26f3fa4cb1cfd1784799b995515bcdf13a3f1d5409f0651a7f8d85e796c34082",
-    "v2/expected-vectors.json": "69e5983857c45235e96cfcb772647bef0e0bd1623d30c877814e1bc623297e91",
+    "v1/manifest.rootbit-abi-1.json": "dd1a7b9fb92949ed39465b86225740af4f23bc59a73720c15f2fd1edd1374a11",
+    "v1/expected-vectors.json": "aafef828db1b7bfcd174f3e6a0027bb99851c6cd04321230ea7128d6405c4644",
+    "v2/manifest.rootbit-abi-1.json": "5e0403671df2250ee5ce96f05740bb9e0979e336c6e620519879ed81519c522b",
+    "v2/expected-vectors.json": "728d1c83f023cd5df2fa7a262132a26beb7061aaaaba80c5b176e171390fac58",
 }
 
 
 def _sha256(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 def _load_corpus() -> dict:

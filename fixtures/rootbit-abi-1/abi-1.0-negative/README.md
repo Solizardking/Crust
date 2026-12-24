@@ -15,11 +15,11 @@ fixtures are copied into Crust.
 | `Solizardking/Crust` (issue #305 pin) | `53ea682ffc6f3803bda7235a50e9011fa25c064b` | [Crust@53ea682](https://github.com/Solizardking/Crust/tree/53ea682ffc6f3803bda7235a50e9011fa25c064b) |
 | `Solizardking/Crust` (HEAD at corpus generation) | `f7ec5ff17b86219b9f083a5e0c17cedcc84e4bb2` | Activation commit (#312) |
 | `SrMessiSOL/rootbit-tools` | `20ccc26835db8e7aab70d1988be633579abcb01f` | [protocols/rootbit-abi-1](https://github.com/SrMessiSOL/rootbit-tools/tree/20ccc26835db8e7aab70d1988be633579abcb01f/protocols/rootbit-abi-1) |
-| `protocols/rootbit-abi-1/check.py` | `20ccc26` | SHA-256 `35c230c729f7656e4325b19d3b7287b62262cd3bb662904cda5c7cff3afde69b` |
-| `protocols/rootbit-abi-1/schema.json` | `20ccc26` | SHA-256 `ccd6b77982c02874a4f22feb6f137b429c74df985f50385b6dd7b18856e25c32` |
-| `protocols/rootbit-abi-1/README.md` | `20ccc26` | SHA-256 `3475bfeb65ced2aadab90bc4ba299b44fbf4da11fbd4328a7afd87e1f8abf121` |
-| `protocols/rootbit-abi-1/transfer.idl.json` | `20ccc26` | SHA-256 `710242d3881c76b12f771441ada3e066ef355452de145e95485944721e61654d` |
-| `protocols/rootbit-abi-1/vectors.json` | `20ccc26` | SHA-256 `95963066ee0a4ac5ebe2ac33a53883c6b4e738cfdb5e9df66cf0bd90c94965ea` |
+| `protocols/rootbit-abi-1/check.py` | `20ccc26` | SHA-256 `e6549b3d99f002708e51ae5056f5ca53035d2b26e45124a6ac0dc3f7d918aad7` |
+| `protocols/rootbit-abi-1/schema.json` | `20ccc26` | SHA-256 `2b671725a62a65aca23557288bf3c02361dadca3fa7f6fd02da20f3bd378ad8f` |
+| `protocols/rootbit-abi-1/README.md` | `20ccc26` | SHA-256 `44d788d272aa872702a7525778e50ee9aa214f90857659a2649f1b3c5dd61ea3` |
+| `protocols/rootbit-abi-1/transfer.idl.json` | `20ccc26` | SHA-256 `75a57af1ed655f42a750ac0766779a666e7172c3f1e17d83c8bffc02255d5a99` |
+| `protocols/rootbit-abi-1/vectors.json` | `20ccc26` | SHA-256 `113d7ad9cdc6d48c4af3ab46881c9e22ae6378773e32f5e4d88522467377ce58` |
 
 ## Corpus summary
 
