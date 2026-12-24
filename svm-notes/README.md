@@ -8,10 +8,7 @@ Our goal: turn small, precise claims into reproducible evidence that another dev
 
 - [Contributing](CONTRIBUTING.md): the note and evidence format.
 - [SVMN-0001: Evidence before assurance](notes/svmn-0001-evidence-before-assurance/README.md): our first index of existing proof artifacts.
-<<<<<<< HEAD
 - [SVMN-0002: Which post-quantum signatures fit in a Solana transaction?](notes/svmn-0002-pq-signature-sizes/README.md): a worked example with Lean theorems, checked in CI.
-=======
->>>>>>> origin/main
 - [Bounties](BOUNTIES.md): five owner-approved research slots open for activation.
 - [Note template](templates/note/README.md) and [evidence template](templates/note/EVIDENCE.json).
 

@@ -931,7 +931,6 @@
         "url": "https://github.com/Solizardking/crust-svm/issues/7#issuecomment-8036210047"
       },
       "linked_prs": []
-<<<<<<< HEAD
     },
     "339": {
       "title": "Bounty: PqAI SHRINCS signer-state model and evidence review (2 slots × 0.25 SOL)",
@@ -944,8 +943,6 @@
       "updated_at": "2026-12-24T17:16:38Z",
       "last_comment": null,
       "linked_prs": []
-=======
->>>>>>> origin/main
     }
   },
   "slots": [
@@ -1913,7 +1910,6 @@
       "paid_asset": null,
       "paid_amount": null,
       "note": "Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required."
-<<<<<<< HEAD
     },
     {
       "slot_id": "PQ-01",
@@ -1962,8 +1958,6 @@
       "paid_asset": null,
       "paid_amount": null,
       "note": "PqAI slot PQ-02. Open for activation: comment on #339 naming the slot and wait for maintainer activation before starting. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06."
-=======
->>>>>>> origin/main
     }
   ],
   "sync_source": "github:Solizardking/Crust"

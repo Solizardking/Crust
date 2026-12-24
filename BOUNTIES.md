@@ -10,7 +10,6 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-<<<<<<< HEAD
 | **Total pool** | 41 | **10.25 SOL** |
 | Available to earn (open, unclaimed) | 7 | 1.75 SOL |
 | Claimed / active (in progress or awaiting review) | 10 | 2.50 SOL |
@@ -18,15 +17,6 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 10.25 SOL is still committed and unpaid.
-=======
-| **Total pool** | 39 | **9.75 SOL** |
-| Available to earn (open, unclaimed) | 7 | 1.75 SOL |
-| Claimed / active (in progress or awaiting review) | 11 | 2.75 SOL |
-| Accepted, awaiting payout | 21 | 5.25 SOL |
-| Paid out | 0 | 0.00 SOL |
-
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 9.75 SOL is still committed and unpaid.
->>>>>>> origin/main
 
 ## Slots
 
@@ -66,21 +56,13 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 9.75
 | `R3-01` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: joint invariant reference model (Crust × Percolator) | [@devtino2605](https://github.com/devtino2605) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `R3-03` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: compiler artifact reproducibility | [@s10822981-pixel](https://github.com/s10822981-pixel) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `R3-05` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: SIMD 0772 post-quantum finality evidence | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-<<<<<<< HEAD
-=======
-| `R3-01` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: joint invariant reference model (Crust × Percolator) | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `R3-03` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: compiler artifact reproducibility | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
->>>>>>> origin/main
 | `SVMN-B01` | [#332](https://github.com/Solizardking/Crust/issues/332) | SVM Notes: Deterministic receipt provenance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `SVMN-B02` | [#333](https://github.com/Solizardking/Crust/issues/333) | SVM Notes: Exact fee rounding | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `SVMN-B03` | [#334](https://github.com/Solizardking/Crust/issues/334) | SVM Notes: Portable checked arithmetic | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `SVMN-B04` | [#335](https://github.com/Solizardking/Crust/issues/335) | SVM Notes: Proof and fixture evidence taxonomy | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `SVMN-B05` | [#336](https://github.com/Solizardking/Crust/issues/336) | SVM Notes: Bounded numerical equivalence | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-<<<<<<< HEAD
 | `PQ-01` | [#339](https://github.com/Solizardking/Crust/issues/339) | PqAI: SHRINCS signer-state model | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `PQ-02` | [#339](https://github.com/Solizardking/Crust/issues/339) | PqAI: SHRINCS independent evidence review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-=======
->>>>>>> origin/main
 
 ## Live GitHub activity
 
@@ -108,10 +90,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 9.75
 | [#334 [SVM Notes bounty] SVMN-B03: Portable checked arithmetic (0.25 SOL)](https://github.com/Solizardking/Crust/issues/334) | open | 0 | — | — |
 | [#335 [SVM Notes bounty] SVMN-B04: Proof and fixture evidence taxonomy (0.25 SOL)](https://github.com/Solizardking/Crust/issues/335) | open | 0 | — | — |
 | [#336 [SVM Notes bounty] SVMN-B05: Bounded numerical equivalence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/336) | open | 0 | — | — |
-<<<<<<< HEAD
 | [#339 Bounty: PqAI SHRINCS signer-state model and evidence review (2 slots × 0.25 SOL)](https://github.com/Solizardking/Crust/issues/339) | open | 1 | — | — |
-=======
->>>>>>> origin/main
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 14 | [@1032311094](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8038231353) · 2026-12-24T15:41:34Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 11 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8039247088) · 2026-12-24T16:19:29Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (open, @TANGJIE-0212) |
@@ -156,11 +135,8 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `SVMN-B03` (#334): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
 - `SVMN-B04` (#335): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
 - `SVMN-B05` (#336): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
-<<<<<<< HEAD
 - `PQ-01` (#339): PqAI slot PQ-01. Open for activation: comment on #339 naming the slot and wait for maintainer activation before starting. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06.
 - `PQ-02` (#339): PqAI slot PQ-02. Open for activation: comment on #339 naming the slot and wait for maintainer activation before starting. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06.
-=======
->>>>>>> origin/main
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
