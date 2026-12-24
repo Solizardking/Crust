@@ -96,7 +96,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 ## How to claim and get paid
 
 1. **Pick a slot.** Find an open bounty above, or a bounty issue open for activation, and read its scope and acceptance rules.
-2. **Ask for activation first.** Comment on the issue with your plan before you start, so work is not duplicated. A slot counts as claimed only after a maintainer activates it in the issue. **New bounty claims require forking [Solizardking/Crust](https://github.com/Solizardking/Crust)** and linking your fork in your claim comment. A star is welcome but optional, and is never required or checked.
+2. **Ask for activation first.** Comment on the issue with your plan before you start, so work is not duplicated. A slot counts as claimed only after a maintainer activates it in the issue. **New bounty claims require forking [Solizardking/Crust](https://github.com/Solizardking/Crust)** and linking your fork in your claim comment. You also need to star it: the claim page checks for your star and fork before it takes your payout address.
 3. **Submit your work.** Post your reproduction report on the issue, or open a PR against the target branch named in the issue, with exact pins, hashes, commands and honest scope limits.
 4. **Review.** A maintainer reviews the submission and posts acceptance on the issue.
 5. **Get paid.** After acceptance, DM @crustlanguage on X with your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC. Never post wallet addresses, keys or seed phrases in a public thread. Nobody from Crust will ever ask you for a fee, deposit or seed phrase.
