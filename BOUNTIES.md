@@ -10,13 +10,13 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 46 | **11.50 SOL** |
-| Available to earn (open, unclaimed) | 7 | 1.75 SOL |
-| Claimed / active (in progress or awaiting review) | 12 | 3.00 SOL |
+| **Total pool** | 47 | **11.75 SOL** |
+| Available to earn (open, unclaimed) | 2 | 0.50 SOL |
+| Claimed / active (in progress or awaiting review) | 18 | 4.50 SOL |
 | Accepted, awaiting payout | 27 | 6.75 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 11.50 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 11.75 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -61,13 +61,14 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 11.5
 | `R3-05` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: SIMD 0772 post-quantum finality evidence | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `SVMN-B03` | [#334](https://github.com/Solizardking/Crust/issues/334) | SVM Notes: Portable checked arithmetic | [@creasylol](https://github.com/creasylol) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `SVMN-B04` | [#335](https://github.com/Solizardking/Crust/issues/335) | SVM Notes: Proof and fixture evidence taxonomy | [@xiaogui917](https://github.com/xiaogui917) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
-| `PQ-01` | [#339](https://github.com/Solizardking/Crust/issues/339) | PqAI: SHRINCS signer-state model | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `PQ-02` | [#339](https://github.com/Solizardking/Crust/issues/339) | PqAI: SHRINCS independent evidence review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `PQ-01` | [#339](https://github.com/Solizardking/Crust/issues/339) | PqAI: SHRINCS signer-state model | [@rjrajput-web3](https://github.com/rjrajput-web3) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `PQ-02` | [#339](https://github.com/Solizardking/Crust/issues/339) | PqAI: SHRINCS independent evidence review | [@kevkaseeker-source](https://github.com/kevkaseeker-source) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · report pending</sub> | — |
+| `CUDA-01` | [#363](https://github.com/Solizardking/Crust/issues/363) | GPU integer kernel parity | [@flowval](https://github.com/flowval) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `CUDA-02` | [#364](https://github.com/Solizardking/Crust/issues/364) | Bounded numerical equivalence | [@5200zlwz-droid](https://github.com/5200zlwz-droid) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `CUDA-04` | [#366](https://github.com/Solizardking/Crust/issues/366) | Crust-to-GPU research bridge | [@TranDuy-eth](https://github.com/TranDuy-eth) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `BTC-REVIEW-01` | [#372](https://github.com/Solizardking/Crust/issues/372) | Bitcoin policy prototype: independent expert review | [@Rahulboss7788](https://github.com/Rahulboss7788) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `BTC-CLARITY-R01` | [#348](https://github.com/Solizardking/Crust/issues/348) | Bitcoin policy and Clarity counter: independent reproduction | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `CUDA-01` | [#363](https://github.com/Solizardking/Crust/issues/363) | GPU integer kernel parity | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `CUDA-02` | [#364](https://github.com/Solizardking/Crust/issues/364) | Bounded numerical equivalence | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CUDA-03` | [#365](https://github.com/Solizardking/Crust/issues/365) | Reproducible PTX artifact provenance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `CUDA-04` | [#366](https://github.com/Solizardking/Crust/issues/366) | Crust-to-GPU research bridge | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -97,10 +98,11 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 11.5
 | [#336 [SVM Notes bounty] SVMN-B05: Bounded numerical equivalence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/336) | open | 0 | — | — |
 | [#339 Bounty: PqAI SHRINCS signer-state model and evidence review (2 slots × 0.25 SOL)](https://github.com/Solizardking/Crust/issues/339) | open | 1 | — | — |
 | [#348 [Bounty] Independent reproduction: Bitcoin policy and Clarity counter research (#342) (0.25 SOL)](https://github.com/Solizardking/Crust/issues/348) | open | 0 | — | — |
-| [#363 [CUDA × Crust bounty] CUDA-01: GPU integer kernel parity (0.25 SOL)](https://github.com/Solizardking/Crust/issues/363) | open | 0 | — | — |
-| [#364 [CUDA × Crust bounty] CUDA-02: Bounded numerical equivalence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/364) | open | 0 | — | — |
+| [#363 [CUDA × Crust bounty] CUDA-01: GPU integer kernel parity (0.25 SOL)](https://github.com/Solizardking/Crust/issues/363) | open | 8 | — | — |
+| [#364 [CUDA × Crust bounty] CUDA-02: Bounded numerical equivalence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/364) | open | 7 | — | — |
 | [#365 [CUDA × Crust bounty] CUDA-03: Reproducible PTX artifact provenance (0.25 SOL)](https://github.com/Solizardking/Crust/issues/365) | open | 0 | — | — |
-| [#366 [CUDA × Crust bounty] CUDA-04: Crust-to-GPU research bridge (0.25 SOL)](https://github.com/Solizardking/Crust/issues/366) | open | 0 | — | — |
+| [#366 [CUDA × Crust bounty] CUDA-04: Crust-to-GPU research bridge (0.25 SOL)](https://github.com/Solizardking/Crust/issues/366) | open | 8 | — | — |
+| [#372 Bounty: independent expert review of the Bitcoin policy prototype (0.25 SOL)](https://github.com/Solizardking/Crust/issues/372) | open | 5 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 14 | [@1032311094](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8038231353) · 2026-12-24T15:41:34Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 11 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8039247088) · 2026-12-24T16:19:29Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (open, @TANGJIE-0212) |
@@ -145,13 +147,14 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `SVMN-B03` (#334): Maintainer activation posted; conditional on contributor confirming no other active slot; work must wait. Existing 0.25 SOL commitment, no new award or payout. No stars or social posts required.
 - `SVMN-B04` (#335): Maintainer activation posted; conditional on contributor confirming no other active slot; work must wait. Existing 0.25 SOL commitment, no new award or payout. No stars or social posts required.
 - `SVMN-B05` (#336): Accepted after independent replay of updated revision. Both artifact hashes match, all eight scoped numerical bounds pass, byte-identical receipt under pinned Z3 5.5.0. Payout pending; no stars/social posts required.
-- `PQ-01` (#339): PqAI slot PQ-01. Open for activation: comment on #339 naming the slot and wait for maintainer activation before starting. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06.
-- `PQ-02` (#339): PqAI slot PQ-02. Open for activation: comment on #339 naming the slot and wait for maintainer activation before starting. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06.
+- `PQ-01` (#339): PqAI slot PQ-01. Activated for rjrajput-web3; submit PR to Solizardking/Crust. PR pending. Scope clarified on #339: ShrincsState.lean (#370) may be cited, but resubmitting it does not count. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06.
+- `PQ-02` (#339): PqAI slot PQ-02. Activated for kevkaseeker-source; submit to Solizardking/pqai. Report pending. Scope extended on #339 to docs/SHRINCS-EVIDENCE-MATRIX.md (pqai #40), ShrincsState.lean and bunker-mode docs/SHRINCS-STATE-REQUIREMENTS.md. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Deadline 2027-01-06.
 - `BTC-CLARITY-R01` (#348): Owner-approved 0.25 SOL independent reproduction bounty. Request explicit activation on #348; submission deadline 2027-01-06. Private regtest/local fixtures only. Payment after review and acceptance; stars and social posts optional.
-- `CUDA-01` (#363): Owner-approved CUDA × Crust research slot; request maintainer activation. Payment follows review; no stars/social posts required. No GPU rental required.
-- `CUDA-02` (#364): Owner-approved CUDA × Crust research slot; request maintainer activation. Payment follows review; no stars/social posts required. No GPU rental required.
+- `CUDA-01` (#363): Owner-approved CUDA × Crust research slot; activated for flowval, PR pending. Payment follows review; no stars/social posts required. No GPU rental required.
+- `CUDA-02` (#364): Owner-approved CUDA × Crust research slot; activated for 5200zlwz-droid, PR pending. Payment follows review; no stars/social posts required. No GPU rental required.
 - `CUDA-03` (#365): Owner-approved CUDA × Crust research slot; request maintainer activation. Payment follows review; no stars/social posts required. No GPU rental required.
-- `CUDA-04` (#366): Owner-approved CUDA × Crust research slot; request maintainer activation. Payment follows review; no stars/social posts required. No GPU rental required.
+- `CUDA-04` (#366): Owner-approved CUDA × Crust research slot; activated for TranDuy-eth, PR pending. Payment follows review; no stars/social posts required. No GPU rental required.
+- `BTC-REVIEW-01` (#372): Slot BTC-REVIEW-01. Activated for Rahulboss7788; PR pending. Whoever does this one cannot also do #348. Private test network and test keys only. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Not an audit. Deadline 2027-01-06.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
