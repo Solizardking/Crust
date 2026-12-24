@@ -1,0 +1,108 @@
+{
+  "rootbit": {
+    "commit": "20ccc26835db8e7aab70d1988be633579abcb01f",
+    "files": {
+      "protocols/rootbit-abi-1/vault.root": "34c99a4a3de7bc158024ac52708dd385f0c1630ea1f2eebf41e440ceb3ae4a1b",
+      "protocols/rootbit-abi-1/execute.rs": "3f2a363538763d557a001a6884f05a134109d63ff22c5752641e76bc79fa8041",
+      "reports/c03/execution.json": "55312c595e71c5812284d5cab49f2855cf15c9c1fe706a5f984f35f9381847f3"
+    },
+    "vault.so": "c359a2dffd7d9d0541b3da95b0de3c9b464ff25cbd4c8459ac48513f11fcc2db",
+    "manifest": "5e0403671df2250ee5ce96f05740bb9e0979e336c6e620519879ed81519c522b"
+  },
+  "runtime": "LiteSVM in solders 0.29.0",
+  "cases": {
+    "rootbit": 8,
+    "more": 1140,
+    "random_of_these": 1000,
+    "seed": 1
+  },
+  "statuses": {
+    "0": 439,
+    "16": 245,
+    "17": 244,
+    "18": 220
+  },
+  "clients": {
+    "typescript": {
+      "wire_sha256": "0df570d4e5a558f83eb580b3243e909f6332461d76c6d618100f5d31420a8792",
+      "rootbit_cases_wire_sha256": "102e27c6a0f18f888026c33e4c35a9195721bae7de4fccea45f1c204dd677def",
+      "differences": 0
+    },
+    "rust": {
+      "wire_sha256": "0df570d4e5a558f83eb580b3243e909f6332461d76c6d618100f5d31420a8792",
+      "rootbit_cases_wire_sha256": "102e27c6a0f18f888026c33e4c35a9195721bae7de4fccea45f1c204dd677def",
+      "differences": 0
+    }
+  },
+  "controls": {
+    "flip a bit of the amount": {
+      "noticed": 132,
+      "statuses": {
+        "0": 100,
+        "16": 11,
+        "17": 18,
+        "18": 3
+      }
+    },
+    "flip a bit of the owner": {
+      "noticed": 124,
+      "statuses": {
+        "16": 124
+      }
+    },
+    "swap the authority and the delegate": {
+      "noticed": 208,
+      "statuses": {
+        "4": 208
+      }
+    },
+    "swap the vault and the mint": {
+      "noticed": 208,
+      "statuses": {
+        "4": 208
+      }
+    },
+    "authority does not sign": {
+      "noticed": 208,
+      "statuses": {
+        "3": 208
+      }
+    },
+    "delegate does not sign": {
+      "noticed": 208,
+      "statuses": {
+        "3": 208
+      }
+    },
+    "vault is read-only": {
+      "noticed": 208,
+      "statuses": {
+        "4": 208
+      }
+    },
+    "one byte short": {
+      "noticed": 208,
+      "statuses": {
+        "8": 208
+      }
+    },
+    "one byte more": {
+      "noticed": 208,
+      "statuses": {
+        "8": 208
+      }
+    },
+    "without the mint": {
+      "noticed": 208,
+      "statuses": {
+        "1": 208
+      }
+    },
+    "expect 19 for insufficient_funds": {
+      "noticed": 51,
+      "statuses": {
+        "17": 51
+      }
+    }
+  }
+}
