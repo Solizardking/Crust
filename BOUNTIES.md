@@ -4,7 +4,7 @@
 
 Live board: **[https://bounty.crust.trade](https://bounty.crust.trade)** · Payout deadline: **2026-12-30** · Payout coordination: **DM @crustlanguage on X** (private)
 
-Last GitHub sync: 2026-12-24T00:25:43Z
+Last GitHub sync: 2026-12-24T00:39:33Z
 
 ## Pool summary
 
@@ -12,8 +12,8 @@ Last GitHub sync: 2026-12-24T00:25:43Z
 | --- | ---: | ---: |
 | **Total pool** | 15 | **3.75 SOL** |
 | Available to earn (open, unclaimed) | 0 | 0.00 SOL |
-| Claimed / active (in progress or awaiting review) | 6 | 1.50 SOL |
-| Accepted, awaiting payout | 9 | 2.25 SOL |
+| Claimed / active (in progress or awaiting review) | 5 | 1.25 SOL |
+| Accepted, awaiting payout | 10 | 2.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 3.75 SOL is still committed and unpaid.
@@ -28,6 +28,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 3.75
 | `crust-243-2` | [#243](https://github.com/Solizardking/Crust/issues/243) | Crust + @solana/web3.js v4: native macOS arm64 replay | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-244-1` | [#244](https://github.com/Solizardking/Crust/issues/244) | Percolator-Crust proofs and ABI fixtures | [@TranDuy-eth](https://github.com/TranDuy-eth) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-251-1` | [#251](https://github.com/Solizardking/Crust/issues/251) | Launchpad: multi-network pq-verifier build (devnet + edgenet genesis) | [@rjrajput-web3](https://github.com/rjrajput-web3) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `crust-253-1` | [#253](https://github.com/Solizardking/Crust/issues/253) | Launchpad: Raydium CPMM graduation LiteSVM harness & invariant tests | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-254-1` | [#254](https://github.com/Solizardking/Crust/issues/254) | Launchpad: independent replay & negative-control audit of examples/launchpad/check.sh | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-259-1` | [#259](https://github.com/Solizardking/Crust/issues/259) | Percolator Evidence Check: native macOS replay (for Toly, unendorsed) | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>activated · report pending</sub> | — |
 | `crust-259-2` | [#259](https://github.com/Solizardking/Crust/issues/259) | Percolator Evidence Check: native Windows 11 replay (for Toly, unendorsed) | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
@@ -35,7 +36,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 3.75
 | `crust-235-3` | [#235](https://github.com/Solizardking/Crust/issues/235) | Raydium quote benchmark: 300-case refusal-reason breakdown | [@5200zlwz-droid](https://github.com/5200zlwz-droid) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · report pending</sub> | — |
 | `crust-250-t2` | [#250](https://github.com/Solizardking/Crust/issues/250) | Tier 2: checked-u64 Lean codegen in compiler/codegen_lean.py | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-252-1` | [#252](https://github.com/Solizardking/Crust/issues/252) | Launchpad: Lean 4 checked-u64 proof of launchpad.crust curve & fee claims | [@qhuynguyen0812-cyber](https://github.com/qhuynguyen0812-cyber) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `crust-253-1` | [#253](https://github.com/Solizardking/Crust/issues/253) | Launchpad: Raydium CPMM graduation LiteSVM harness & invariant tests | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-258-1` | [#258](https://github.com/Solizardking/Crust/issues/258) | Claim verification gate for Crust bounties | [@TranDuy-eth](https://github.com/TranDuy-eth) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 
 ## Live GitHub activity
@@ -49,8 +49,8 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 3.75
 | [#250 Bounty: checked-u64 Lean codegen in compiler/codegen_lean.py (0.25 SOL)](https://github.com/Solizardking/Crust/issues/250) | open | 3 | [@Solizardking](https://github.com/Solizardking/Crust/issues/250#issuecomment-8012580905) · 2026-12-23T23:14:27Z | [#257](https://github.com/Solizardking/Crust/pull/257) (merged, @Solizardking) |
 | [#251 Launchpad bounty: multi-network pq-verifier build (devnet + edgenet genesis) (0.25 SOL)](https://github.com/Solizardking/Crust/issues/251) | open | 7 | [@4ever-delayed](https://github.com/Solizardking/Crust/issues/251#issuecomment-8014392764) · 2026-12-24T00:22:41Z | [#256](https://github.com/Solizardking/Crust/pull/256) (merged, @rjrajput-web3), [#257](https://github.com/Solizardking/Crust/pull/257) (merged, @Solizardking), [#270](https://github.com/Solizardking/Crust/pull/270) (merged, @Solizardking) |
 | [#252 Launchpad bounty: Lean 4 checked-u64 proof of launchpad.crust curve & fee claims (0.25 SOL)](https://github.com/Solizardking/Crust/issues/252) | open | 7 | [@4ever-delayed](https://github.com/Solizardking/Crust/issues/252#issuecomment-8014393146) · 2026-12-24T00:22:42Z | [#270](https://github.com/Solizardking/Crust/pull/270) (merged, @Solizardking) |
-| [#253 Launchpad bounty: Raydium CPMM graduation LiteSVM harness & invariant tests (0.25 SOL)](https://github.com/Solizardking/Crust/issues/253) | open | 7 | [@4ever-delayed](https://github.com/Solizardking/Crust/issues/253#issuecomment-8014393555) · 2026-12-24T00:22:43Z | [#270](https://github.com/Solizardking/Crust/pull/270) (merged, @Solizardking) |
-| [#254 Launchpad bounty: independent replay & negative-control audit of examples/launchpad/check.sh (0.25 SOL)](https://github.com/Solizardking/Crust/issues/254) | open | 11 | [@Solizardking](https://github.com/Solizardking/Crust/issues/254#issuecomment-8014456992) · 2026-12-24T00:25:11Z | [#257](https://github.com/Solizardking/Crust/pull/257) (merged, @Solizardking) |
+| [#253 Launchpad bounty: Raydium CPMM graduation LiteSVM harness & invariant tests (0.25 SOL)](https://github.com/Solizardking/Crust/issues/253) | open | 9 | [@Solizardking](https://github.com/Solizardking/Crust/issues/253#issuecomment-8014824249) · 2026-12-24T00:39:22Z | [#270](https://github.com/Solizardking/Crust/pull/270) (merged, @Solizardking), [#273](https://github.com/Solizardking/Crust/pull/273) (merged, @TANGJIE-0212) |
+| [#254 Launchpad bounty: independent replay & negative-control audit of examples/launchpad/check.sh (0.25 SOL)](https://github.com/Solizardking/Crust/issues/254) | open | 12 | [@mrbuho-O](https://github.com/Solizardking/Crust/issues/254#issuecomment-8014544028) · 2026-12-24T00:28:30Z | [#257](https://github.com/Solizardking/Crust/pull/257) (merged, @Solizardking), [#272](https://github.com/Solizardking/Crust/pull/272) (merged, @Solizardking), [#274](https://github.com/Solizardking/Crust/pull/274) (merged, @mrbuho-O) |
 | [#258 Bounty: claim verification gate for Crust bounties (0.25 SOL)](https://github.com/Solizardking/Crust/issues/258) | open | 9 | [@Solizardking](https://github.com/Solizardking/Crust/issues/258#issuecomment-8014262915) · 2026-12-24T00:17:43Z | [#262](https://github.com/Solizardking/Crust/pull/262) (merged, @Solizardking), [#270](https://github.com/Solizardking/Crust/pull/270) (merged, @Solizardking) |
 | [#259 Independent reproduction bounty: Percolator Evidence Check (0.25 SOL)](https://github.com/Solizardking/Crust/issues/259) | open | 11 | [@Solizardking](https://github.com/Solizardking/Crust/issues/259#issuecomment-8013985760) · 2026-12-24T00:07:20Z | [#262](https://github.com/Solizardking/Crust/pull/262) (merged, @Solizardking), [#263](https://github.com/Solizardking/Crust/pull/263) (merged, @TANGJIE-0212), [#265](https://github.com/Solizardking/Crust/pull/265) (merged, @Solizardking), [#267](https://github.com/Solizardking/Crust/pull/267) (merged, @Solizardking), [#268](https://github.com/Solizardking/Crust/pull/268) (merged, @mrbuho-O) |
 
@@ -68,7 +68,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `crust-250-t2` (#250): Tier 2 checked-u64 Lean codegen in compiler/codegen_lean.py on main (06263af4); activated 6:15 PM ET Dec 23.
 - `crust-251-1` (#251): Accepted: PR #256 merged; EdgeNet byte-for-byte identical (4de4383e...26cf), devnet/mainnet receipts verified via local SBF rebuilds, 19/19 tests pass. Payout by Dec 30, 2026.
 - `crust-252-1` (#252): Lean 4 checked-u64 proof of launchpad.crust curve & fee claims; activated for qhuynguyen0812-cyber 7:17 PM ET Dec 23 (199/200 fee-split boundary check; AI-assisted Codex work welcome with disclosure); PR pending.
-- `crust-253-1` (#253): Raydium CPMM graduation LiteSVM harness & invariant tests; activated for TANGJIE-0212 7:17 PM ET Dec 23 (one-unit beneficiary-shift and constant-LP lock-destination negative controls, local synthetic accounts only); PR pending.
+- `crust-253-1` (#253): Accepted: PR #273 merged; local LiteSVM replay of launchpad graduate (6043 refusals, reserve seeding, fee splits, LP burn/lock + misdirected transfer, 12/12 quote parity), receipt matches byte-for-byte, 32+19 tests pass. Payout by Dec 30, 2026.
 - `crust-254-1` (#254): Accepted: native Windows 11 replay of 20k cases, 17/17 tests, 35-step walk, 83/83 Z3 rules, 32k-step independent Python model, full negative controls, plus unbounded target / can_graduate ceiling (~95.994 SOL) and stale proof.json compiler hash findings. Payout by Dec 30, 2026.
 - `crust-258-1` (#258): Claim verification gate for Crust bounties; activated for TranDuy-eth 7:17 PM ET Dec 23 under the revised zero-star-check scope (fork, PR from fork, maintainer activation, commit sign-off); PR from fork pending.
 - `crust-259-1` (#259): Independent reproduction bounty: Percolator Evidence Check (for Toly, unendorsed); activated for TANGJIE-0212 6:33 PM ET Dec 23 for a native Apple M1 Pro run; report pending.

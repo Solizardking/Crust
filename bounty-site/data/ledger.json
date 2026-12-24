@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T00:25:43Z",
+  "synced_at": "2026-12-24T00:39:33Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -204,12 +204,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/253",
       "state": "open",
       "labels": [],
-      "comments": 7,
-      "updated_at": "2026-12-24T00:22:43Z",
+      "comments": 9,
+      "updated_at": "2026-12-24T00:39:22Z",
       "last_comment": {
-        "author": "4ever-delayed",
-        "created_at": "2026-12-24T00:22:43Z",
-        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014393555"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:39:22Z",
+        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014824249"
       },
       "linked_prs": [
         {
@@ -218,6 +218,13 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/270",
           "author": "Solizardking"
+        },
+        {
+          "number": 273,
+          "title": "Replay CPMM handoff in LiteSVM with recipient checks and both LP policies",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/273",
+          "author": "TANGJIE-0212"
         }
       ]
     },
@@ -226,12 +233,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/254",
       "state": "open",
       "labels": [],
-      "comments": 11,
-      "updated_at": "2026-12-24T00:25:11Z",
+      "comments": 12,
+      "updated_at": "2026-12-24T00:28:30Z",
       "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T00:25:11Z",
-        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014456992"
+        "author": "mrbuho-O",
+        "created_at": "2026-12-24T00:28:30Z",
+        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8014544028"
       },
       "linked_prs": [
         {
@@ -240,6 +247,20 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/257",
           "author": "Solizardking"
+        },
+        {
+          "number": 272,
+          "title": "Bounty board: accept crust-254-1 (mrbuho-O, #254)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/272",
+          "author": "Solizardking"
+        },
+        {
+          "number": 274,
+          "title": "Add the Windows launchpad check, report and output",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/274",
+          "author": "mrbuho-O"
         }
       ]
     },
@@ -557,20 +578,22 @@
       "contributor": "TANGJIE-0212",
       "contributor_id": 199713513,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-24T00:17:43Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-23",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Raydium CPMM graduation LiteSVM harness & invariant tests; activated for TANGJIE-0212 7:17 PM ET Dec 23 (one-unit beneficiary-shift and constant-LP lock-destination negative controls, local synthetic accounts only); PR pending.",
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605"
+      "note": "Accepted: PR #273 merged; local LiteSVM replay of launchpad graduate (6043 refusals, reserve seeding, fee splits, LP burn/lock + misdirected transfer, 12/12 quote parity), receipt matches byte-for-byte, 32+19 tests pass. Payout by Dec 30, 2026.",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014824249",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/273"
     },
     {
       "slot_id": "crust-254-1",
