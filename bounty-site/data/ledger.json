@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T00:18:08Z",
+  "synced_at": "2026-12-24T00:20:41Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -87,6 +87,13 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/263",
           "author": "TANGJIE-0212"
+        },
+        {
+          "number": 270,
+          "title": "Bounty board: accept TANGJIE-0212 on #243; activate #252, #253, #258",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/270",
+          "author": "Solizardking"
         }
       ]
     },
@@ -139,18 +146,18 @@
       "url": "https://github.com/Solizardking/Crust/issues/251",
       "state": "open",
       "labels": [],
-      "comments": 5,
-      "updated_at": "2026-12-23T23:50:38Z",
+      "comments": 6,
+      "updated_at": "2026-12-24T00:20:30Z",
       "last_comment": {
-        "author": "4ever-delayed",
-        "created_at": "2026-12-23T23:50:38Z",
-        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8013550701"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:20:29Z",
+        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8014334938"
       },
       "linked_prs": [
         {
           "number": 256,
           "title": "launchpad pq-verifier: multi-network GENESIS build (edgenet/devnet/mainnet) for #251",
-          "state": "open",
+          "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/256",
           "author": "rjrajput-web3"
         },
@@ -159,6 +166,13 @@
           "title": "Bounty board: living BOUNTIES.md, bounty.crust.trade site, guarded payout workflow",
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/257",
+          "author": "Solizardking"
+        },
+        {
+          "number": 270,
+          "title": "Bounty board: accept TANGJIE-0212 on #243; activate #252, #253, #258",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/270",
           "author": "Solizardking"
         }
       ]
@@ -175,7 +189,15 @@
         "created_at": "2026-12-24T00:17:42Z",
         "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
       },
-      "linked_prs": []
+      "linked_prs": [
+        {
+          "number": 270,
+          "title": "Bounty board: accept TANGJIE-0212 on #243; activate #252, #253, #258",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/270",
+          "author": "Solizardking"
+        }
+      ]
     },
     "253": {
       "title": "Launchpad bounty: Raydium CPMM graduation LiteSVM harness & invariant tests (0.25 SOL)",
@@ -189,7 +211,15 @@
         "created_at": "2026-12-24T00:17:43Z",
         "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605"
       },
-      "linked_prs": []
+      "linked_prs": [
+        {
+          "number": 270,
+          "title": "Bounty board: accept TANGJIE-0212 on #243; activate #252, #253, #258",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/270",
+          "author": "Solizardking"
+        }
+      ]
     },
     "254": {
       "title": "Launchpad bounty: independent replay & negative-control audit of examples/launchpad/check.sh (0.25 SOL)",
@@ -231,6 +261,13 @@
           "title": "Bounty board: add #258/#259 slots, #254 activation, fork claim note",
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/262",
+          "author": "Solizardking"
+        },
+        {
+          "number": 270,
+          "title": "Bounty board: accept TANGJIE-0212 on #243; activate #252, #253, #258",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/270",
           "author": "Solizardking"
         }
       ]
@@ -470,22 +507,24 @@
       "issue": 251,
       "title": "Launchpad: multi-network pq-verifier build (devnet + edgenet genesis)",
       "scope": "Parameterize GENESIS in examples/launchpad/pq-verifier/src/lib.rs for edgenet, devnet and mainnet, keep the EdgeNet build byte-for-byte, record per-network build receipts, and add genesis-consistency tests with negative controls. PR against main (06263af4).",
-      "contributor": null,
-      "contributor_id": null,
+      "contributor": "rjrajput-web3",
+      "contributor_id": 342037958,
       "contributor_x": null,
-      "status": "open",
-      "stage": "open_for_activation",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": null,
-      "accepted_at": null,
+      "accepted_at": "2026-12-23",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Launchpad: multi-network pq-verifier build (devnet + edgenet genesis); open for activation; activation requested by chenyiheng162-byte, rjrajput-web3, xiaogui917 (awaiting maintainer decision)"
+      "note": "Accepted: PR #256 merged; EdgeNet byte-for-byte identical (4de4383e...26cf), devnet/mainnet receipts verified via local SBF rebuilds, 19/19 tests pass. Payout by Dec 30, 2026.",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8014334938",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/256"
     },
     {
       "slot_id": "crust-252-1",
