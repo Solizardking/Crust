@@ -9,6 +9,7 @@ Our goal: turn small, precise claims into reproducible evidence that another dev
 - [Contributing](CONTRIBUTING.md): the note and evidence format.
 - [SVMN-0001: Evidence before assurance](notes/svmn-0001-evidence-before-assurance/README.md): our first index of existing proof artifacts.
 - [SVMN-0002: Which post-quantum signatures fit in a Solana transaction?](notes/svmn-0002-pq-signature-sizes/README.md): a worked example with Lean theorems, checked in CI.
+- [SVMN-0007 (`SVMN-B05`): Conservative rational error bounds for a synthetic two-stage fixed-point kernel](notes/svmn-0007-bounded-numerical-equivalence/README.md): Z3-checked universal bounds and witnessed negative counterexamples over a declared `u64`-safe domain (draft, review pending).
 - [Bounties](BOUNTIES.md): five owner-approved research slots.
 - [Research wave snapshot](research-wave.json): conditional activations, public issue references and review status. MCP clients can discover `crust_svm_research_wave` after deployment. The linked issues control current status; the snapshot does not certify proofs or payouts.
 - [Note template](templates/note/README.md) and [evidence template](templates/note/EVIDENCE.json).
