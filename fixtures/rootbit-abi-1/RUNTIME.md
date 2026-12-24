@@ -18,13 +18,26 @@ ROOTBIT=/tmp/rootbit-tools python3 -m unittest -v tests.test_rootbit_vault_runti
 After each call it compares the status, and the data, owner and lamports of all four accounts.
 Rootbit's own eight cases must also match the statuses, balances and wire hash in its
 [`execution.json`](https://github.com/SrMessiSOL/rootbit-tools/blob/20ccc26835db8e7aab70d1988be633579abcb01f/reports/c03/execution.json).
-[The receipt](../../native/receipts/rootbit-vault-runtime.json) has the hashes and counts.
+[The receipt](../../native/receipts/rootbit-vault-runtime.json) has the counts and the SHA-256
+of the ELF, the manifest and every generated client file.
 
 ## Found on the way
 
 The TypeScript client does not reject a `u8` outside 0 to 255. It packs `bump: 256` as 0 and
-`bump: -1` as 255. ABI 1.0 says that an encoder must reject both. The vault does not read
-`bump`, so no result here depends on it. The Rust client takes a `u8`, so it cannot be given such a value.
+`bump: -1` as 255, and `bump: 1.5` as 1. ABI 1.0 says that an encoder must reject out-of-range and
+lossy values. The vault does not read `bump`, so no result here depends on it. The Rust client takes
+a `u8`, so it cannot be given such a value. To repeat this with Node 22, from the repository root:
+
+```sh
+node --experimental-strip-types --input-type=module -e '
+import { vaultInstruction } from "./fixtures/rootbit-abi-1/v2/clients/ts/client.ts";
+const key = "1".repeat(32);
+const accounts = { authority: key, delegate: key, vault: key, mint: key };
+for (const bump of [256, -1, 1.5]) {
+  const ix = vaultInstruction(key, accounts, { amount: 1n, bump, owner: new Uint8Array(32) });
+  console.log("bump", bump, "is packed as", ix.data[8]);
+}'
+```
 
 ## Not covered
 

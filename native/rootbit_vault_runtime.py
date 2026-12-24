@@ -59,9 +59,16 @@ def require(condition, text):
         raise SystemExit("FAILED: " + text)
 
 
+def tree_hashes(folder):
+    """{relative path: SHA-256} of the files in a generated client folder. Leaves out build output."""
+    names = {p.relative_to(folder).as_posix(): p for p in folder.rglob("*") if p.is_file()}
+    return {name: sha(path.read_bytes()) for name, path in sorted(names.items())
+            if "target" not in name.split("/") and not name.endswith("Cargo.lock")}
+
+
 # --- the program and the clients -----------------------------------------------
 def compile_vault(rootbit, work):
-    """The ELF. Checks the pins, the manifest and the generated clients on the way."""
+    """(ELF, {client file: SHA-256}). Checks the pins, the manifest and the generated clients on the way."""
     for name, digest in PINS.items():
         require(sha((rootbit / name).read_bytes()) == digest, f"{name} is not the file at {ROOTBIT_COMMIT}")
     for kind in ("so", "idl"):
@@ -74,10 +81,10 @@ def compile_vault(rootbit, work):
     out = work / "clients"
     subprocess.run([sys.executable, "-B", "-m", "crustcli", "client-gen", str(work / "vault.idl"), "--out-dir", str(out)],
                    check=True, capture_output=True, cwd=ROOT)
-    for path in sorted(p for p in out.rglob("*") if p.is_file()):
-        rel = path.relative_to(out)
-        require(path.read_bytes() == (V2 / "clients" / rel).read_bytes(), f"clients/{rel} differs from the v2 fixture")
-    return elf
+    made, kept = tree_hashes(out), tree_hashes(V2 / "clients")
+    differ = sorted(name for name in made.keys() | kept.keys() if made.get(name) != kept.get(name))
+    require(not differ, f"generated clients differ from the v2 fixture: {', '.join(differ)}")
+    return elf, made
 
 
 CLIENTS = {
@@ -247,7 +254,7 @@ def run(rootbit, random_cases=1000, seed=1, clients=tuple(CLIENTS)):
     import solders
     with tempfile.TemporaryDirectory() as folder:
         work = Path(folder)
-        elf = compile_vault(rootbit, work)
+        elf, generated = compile_vault(rootbit, work)
         first = rootbit_cases()
         cases = first + list(more_cases(random_cases, seed))
         packed = {client: pack(client, cases, work) for client in clients}
@@ -267,6 +274,7 @@ def run(rootbit, random_cases=1000, seed=1, clients=tuple(CLIENTS)):
     require(len({json.dumps(r) for r in results.values()}) == 1, "the clients differ")
     return {
         "rootbit": {"commit": ROOTBIT_COMMIT, "files": PINS, "vault.so": SO_SHA256, "manifest": MANIFEST_SHA256},
+        "generated_clients": generated,
         "runtime": f"LiteSVM in solders {solders.__version__}",
         "cases": {"rootbit": len(first), "more": len(cases) - len(first), "random_of_these": random_cases, "seed": seed},
         "statuses": dict(sorted(Counter(str(outcome(c)[0]) for c in cases).items())),

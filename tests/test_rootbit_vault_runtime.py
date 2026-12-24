@@ -33,6 +33,13 @@ class Expectations(unittest.TestCase):
                          {"typescript": 0, "rust": 0})
         self.assertEqual(receipt["rootbit"]["files"], runtime.PINS)
 
+    def test_receipt_has_every_client_file(self):
+        receipt = json.loads(runtime.RECEIPT.read_text(encoding="utf-8"))
+        committed = runtime.tree_hashes(runtime.V2 / "clients")
+        self.assertIn("ts/client.ts", committed)
+        self.assertIn("rust/src/lib.rs", committed)
+        self.assertEqual(receipt["generated_clients"], committed)
+
 
 @unittest.skipUnless(READY, "needs ROOTBIT, solders and node")
 class Replay(unittest.TestCase):
