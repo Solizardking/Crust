@@ -1,17 +1,118 @@
 # SHRINCS signer copies: separate reserve and save, two copies, one counter
 
-PQ-01 submission for #339. Model: `ShrincsSignerCopies.lean` (repo root,
-next to `ShrincsState.lean`). Finite check:
-`docs/shrincs-signer-copies-check.py`.
+PQ-01 submission for #339. The deliverable is a native Crust program:
+`examples/programs/shrincs_signer.crust`, proved by `crust program`.
+Broken variants live in `examples/shrincs-signer/`, and
+`docs/shrincs-signer-check.py` runs the whole scoped check. A Lean model
+of the same design (`ShrincsSignerCopies.lean`) and an exhaustive finite
+check (`docs/shrincs-signer-copies-check.py`) are supporting references
+further down; they do not substitute for the Crust program.
 
-This is a model of counter handling only, with fictional counter values
-and no cryptography. It is separate from `ShrincsState.lean`, which is
-cited here but not resubmitted: that model has one signer and reserving
-durably advances the counter in a single step. This model splits reserve
-and save into separate steps and runs two copies of the same signer
-against one durable counter, which is where the extra failure modes live.
+This is a model of counter handling only, offline and synthetic, with
+fictional counter values and no cryptography: no keys, no signature
+implementation, no deployment. "Sign" in the program only records that a
+counter value was released, and "stateless_sign" only records that the
+larger recovery path was taken. It is separate from `ShrincsState.lean`,
+which is cited here but not resubmitted: that model has one signer and
+reserving durably advances the counter in a single step. This model
+splits reserve and save into separate steps and runs two copies of the
+same signer against one durable counter, which is where the extra
+failure modes live.
 
-## The design being modelled
+## The native Crust program
+
+One `Durable` account is the saved counter both copies race on. Each
+`Copy` account is one running copy of the signer, in state 0 idle,
+1 reserved, 2 saved, or 3 uncertain.
+
+- **reserve** records the value the durable counter currently holds and
+  saves nothing. Both copies may reserve the same value; that alone
+  releases nothing.
+- **save** is a compare-and-swap: it succeeds only while the durable
+  counter still holds the reserved value, and moves the counter one past
+  it. The copy that loses the race fails here.
+- **sign** releases a value only from state 2 (saved), only the value
+  that copy reserved, and only below the durable counter. Releases
+  happen in increasing counter order: `released_below` is the durable
+  record that every value below it is spent, released or burned. A copy
+  that saved a value but was overtaken by a later release can no longer
+  release its own; it must abandon it or go uncertain. That ordering is
+  an explicit assumption of this native model, and it is what
+  `once value per durable` counts on.
+- **crash** drops volatile state back to idle. A reserved value was
+  never released, so it may be reserved again; a saved value is burned,
+  because the durable counter already moved past it.
+- **crash_uncertain**, **restore_backup** and **lose_counter** all make
+  the copy uncertain (state 3). A restored backup's counter value is
+  recorded but never trusted.
+- **stateless_sign** is the only path open to an uncertain copy. It uses
+  no counter value. An uncertain copy cannot reserve, save or sign
+  statefully: those instructions require states 0, 1 and 2.
+
+Scope and assumptions, stated plainly: the durable counter itself is
+never rolled back (rewinding the only durable record while forgetting
+released signatures is outside any counter protocol); the compare-and-
+swap save is one atomic instruction; releases are in increasing order,
+as above; two copies share one durable counter, with no sync protocol,
+clock or device behaviour; and a proof about this model is not a proof
+about a wallet or a device.
+
+### Scoped verification evidence
+
+`crust program` compiles the program to sBPF and proves every stated
+rule on the compiled bytes, for all inputs. Result for this submission:
+
+```text
+shrincs_signer: PROVED. 46 of 46 rules, 6008 bytes
+```
+
+including `sign: once value per durable` (no counter value is ever
+released twice for the same durable counter, however the two copies
+interleave), `always next >= old(next)` and `always next <= cap` (the
+durable counter never moves backwards and never passes the budget),
+`sign: ensure old(copy.state) == 2` (only a saved copy releases), and
+`stateless_sign: ensure old(copy.state) == 3` (the stateless path is
+only for uncertain copies).
+
+Five broken variants keep exactly the same stated rules and break one
+mechanism each. The prover refuses every one, with a counterexample:
+
+| Variant | Broken mechanism | Rules the prover shows broken |
+| --- | --- | --- |
+| `broken_sign_before_save.crust` | sign releases a merely reserved value | `sign: ensure old(copy.state) == 2`, `always released_below <= next` |
+| `broken_save_without_cas.crust` | save writes reserved + 1 unchecked | `save: ensure durable.next == old(durable.next) + 1`, `always next >= old(next)` |
+| `broken_volatile_save.crust` | save never moves the durable counter | `save: ensure copy.reserved < durable.next` |
+| `broken_trusting_restore.crust` | restore rolls the counter back and trusts it | `restore_backup: ensure copy.state == 3`, `always next >= old(next)` |
+| `broken_uncertain_signs.crust` | uncertain copy signs statefully | `sign: ensure old(copy.state) == 2` |
+
+Reproduce (Python 3.12.3, z3-solver 5.5.0; about 90 seconds):
+
+```sh
+python3 -m pip install z3-solver==5.5.0
+python3 docs/shrincs-signer-check.py
+./crust program examples/programs/shrincs_signer.crust --out-dir build
+sha256sum examples/programs/shrincs_signer.crust examples/shrincs-signer/broken_*.crust docs/shrincs-signer-check.py
+```
+
+Expected hashes for this submission:
+
+```text
+4a42dceb8c06087b4ea2fef073c03477c7124ee50c285aebec057d4a458004cc  examples/programs/shrincs_signer.crust
+8fc27a4196e048c65c547c44c1f431af8df29b2c6bee984ddccb53409bbf6799  examples/shrincs-signer/broken_save_without_cas.crust
+738e9ede0a3d7bdd07d388cb9b9aecd9a2b40d5ec1798b5c4500a55c4c2a3909  examples/shrincs-signer/broken_sign_before_save.crust
+a371382f32c1e950dfeb880199f2640928e65e1a131baab0067458dfb53aa6af  examples/shrincs-signer/broken_trusting_restore.crust
+f899015bf2a2f10bc3c44238c14624976a53f61021eae786b478b5763a3113a2  examples/shrincs-signer/broken_uncertain_signs.crust
+690711d5a4d3a606443a372c87ad7885520b655bd0c02c977e9bc78ea3ed78e8  examples/shrincs-signer/broken_volatile_save.crust
+e5b2572d8c3e6e174037ed9c665b584675e9926688e37393343883255c02c1d5  docs/shrincs-signer-check.py
+```
+
+## Supporting reference: the same design as a Lean model
+
+The Lean model below states the same design without the in-order
+release restriction, for any budget and any event sequence. It is a
+supporting reference only; the Crust program above is the deliverable.
+
+### The design being modelled
 
 One durable counter, `saved`: the next value nobody has saved past yet.
 Each of the two copies is in one phase: `idle`, `reserved i`, `armed i`,
@@ -39,7 +140,7 @@ or `uncertain`.
 - **Stateless sign** is the recovery path. It is open only to an
   uncertain copy and releases no counter value.
 
-## What is proved (Lean, any budget, any event sequence)
+### What is proved (Lean, any budget, any event sequence)
 
 - `never_reuse`: no counter value is ever released twice, under any
   interleaving of both copies' reserves, saves, signs, crashes, restores
@@ -66,7 +167,7 @@ stateless-only (`restore_trace`).
 Axioms: the main theorems depend only on `propext` and `Quot.sound`
 (printed at the end of the Lean file). No `sorryAx`.
 
-## Broken signers (negative controls)
+### Broken signers in the Lean model (negative controls)
 
 Four variants, each changing exactly one rule, each shown reusing a
 counter value in Lean (`decide` on a concrete trace) and caught again by
@@ -83,7 +184,7 @@ the exhaustive checker below:
    memory, the durable counter never moves, and the same value is handed
    out again after signing.
 
-## Exhaustive finite check (separate from the proof)
+### Exhaustive finite check (separate from the proof)
 
 `docs/shrincs-signer-copies-check.py` mirrors the same rules in Python
 and explores every reachable state for `cap = 3` (both copies, restores
@@ -119,7 +220,7 @@ OK
   sign statelessly".
 - A proof about this model is not a proof about a wallet or a device.
 
-## Reproduce
+### Reproduce the supporting reference
 
 Versions used: Lean `leanprover/lean4:v4.36.0` (the repo
 `lean-toolchain`), Python 3.12.3 (standard library only).
