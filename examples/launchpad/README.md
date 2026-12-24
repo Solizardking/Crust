@@ -11,7 +11,7 @@ post-quantum key can protect. Prices, fees and rounding match the curve program 
 
 | Check | Kind | Result |
 | --- | --- | --- |
-| [`proof.json`](results/proof.json) | Z3, on the compiled bytes | The program does what the source says, and 83 of 83 rules hold |
+| [`proof.json`](results/proof.json) | Z3, on the compiled bytes | The program does what the source says, and 103 of 103 rules hold |
 | [`replay.json`](results/replay.json) | Executed in LiteSVM | 20,000 random trades against the exact mainnet bytes: 0 differences |
 | [`walk.json`](results/walk.json) | Executed in LiteSVM | Mint to graduation: 18 steps pass and 29 attacks are refused |
 | [`edgenet.json`](results/edgenet.json) | Read from Solana EdgeNet | The cluster has what the launchpad needs |
@@ -48,6 +48,14 @@ How to read this:
 | AI agents | A fee-free first buy | A balance the agent can only spend on one curve, for its owner |
 
 Swap routers do not know this pool, so a token that graduates here has less reach than one on Raydium.
+
+## Limits at launch, and who can claim
+
+- The graduation target must be between 6.1 and 95 SOL. Above about 95.99 SOL raised, too few tokens are left to
+  open the pool at the curve's last price, so a curve with a higher target could never fill up.
+- The creator's fee wallet and the protocol's wallet must differ. `launch`, `set_fee_wallet` and `set_fee_wallet_pq` check it.
+- `claim_fees` pays both sides at once. `claim_protocol_fees` pays the protocol alone, so it works even when the
+  creator's fee wallet can't receive SOL.
 
 ## Post-quantum creator fees
 
