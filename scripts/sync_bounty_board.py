@@ -3,8 +3,9 @@
 
 Reads the canonical ledger `bounties/ledger.json`, refreshes live GitHub
 metadata (issue state, labels, comment counts, latest activity, linked PRs) for
-every bounty issue, and regenerates `BOUNTIES.md` at the repository root plus
-the fallback ledger copy used by the `bounty.crust.trade` image.
+every bounty issue, and regenerates `BOUNTIES.md` at the repository root, the
+fallback ledger copy used by the `bounty.crust.trade` image, and the public
+contributor directory (`site/contributors.html` and `.json`).
 
 Manual fields are never changed here: slot `status`, `stage`, `contributor`,
 rewards, notes and every payout field (`tx_signature`, `paid_*`) are owned by
@@ -31,6 +32,8 @@ import urllib.error
 import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
+
+import build_contributors
 
 ROOT = Path(__file__).resolve().parent.parent
 LEDGER = ROOT / "bounties" / "ledger.json"
@@ -359,7 +362,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--offline", action="store_true", help="do not call GitHub; regenerate from the ledger as stored")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or None, help="owner/name (default: ledger repo)")
-    ap.add_argument("--check", action="store_true", help="offline check: exit 1 if BOUNTIES.md or the site copy is stale")
+    ap.add_argument("--check", action="store_true", help="offline check: exit 1 if BOUNTIES.md, the site copy or the contributor directory is stale")
     ap.add_argument("--json", action="store_true", help="print totals as JSON")
     args = ap.parse_args(argv)
 
@@ -380,6 +383,10 @@ def main(argv=None) -> int:
             stale.append("BOUNTIES.md")
         if not SITE_COPY.exists() or SITE_COPY.read_text(encoding="utf-8") != ledger_text:
             stale.append("bounty-site/data/ledger.json")
+        for name, text in build_contributors.outputs()[0].items():
+            path = ROOT / "site" / name
+            if not path.exists() or path.read_text(encoding="utf-8") != text:
+                stale.append(f"site/{name}")
         if stale:
             print("stale: " + ", ".join(stale))
             return 1
@@ -393,6 +400,9 @@ def main(argv=None) -> int:
         changed.append("BOUNTIES.md")
     if write_if_changed(SITE_COPY, ledger_text):
         changed.append("bounty-site/data/ledger.json")
+    for name, text in build_contributors.outputs()[0].items():
+        if write_if_changed(ROOT / "site" / name, text):
+            changed.append(f"site/{name}")
 
     t = totals(ledger)
     if args.json:
