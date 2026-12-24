@@ -63,7 +63,10 @@
   },
   "limitations": [
     "Local host object observations only. No arithmetic, compiler correctness or VM theorem.",
-    "The template records local results. Third-party reproduction and maintainer acceptance are pending.",
+    "The reproduction status, byte counts and digests describe the author's local Apple clang run. Independent review and maintainer acceptance remain pending.",
+    "At 6ca00eca0084f392d5071da968d0ccdee07bc007 the reviewer confirmed the four archived hashes, nine tests and archive validation. Report: https://github.com/Solizardking/Crust/pull/356#issuecomment-8043407701",
+    "Linux/GCC independently reproduced only the qualitative comparison: changing the comment changed source bytes while object bytes stayed equal within that host. No cross-host byte equality, Linux object size or digest is inferred.",
+    "Independent exact replay of the recorded Apple clang 21.0.0 arm64 macOS toolchain and all three object records is pending.",
     "The compiler digest identifies the driver executable, not the entire host environment."
   ]
 }

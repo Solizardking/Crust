@@ -1,14 +1,14 @@
 # SVMN-0332: Can identical host objects come from different source bytes?
 
-**Status** · Local replay complete. Independent review pending.
+**Status** · Linux/GCC reproduced the qualitative result. Independent replay of the exact macOS receipt is still pending.
 
 **Scope** · [SVMN-B01, issue #332](https://github.com/Solizardking/Crust/issues/332), host objects only.
 
 ## Claim and scope
 
-Yes, for this fixture. I appended one comment to a 253-byte C file. The
-source grew to 297 bytes and all 400 bytes of the compiled object stayed
-the same. A reviewer who only kept the object would lose that distinction.
+Yes, for this fixture. Using Apple clang on arm64 macOS, I appended one
+comment to a 253-byte C file. The source grew to 297 bytes. The compiler
+produced the same 400 object bytes in each case. A reviewer who only kept the object would lose that distinction.
 
 This is a build observation. It says nothing about the correctness of the
 arithmetic, the compiler or an executable on a VM.
@@ -40,9 +40,9 @@ executable. A matching digest alone does not identify every dependency.
 
 The [evidence record](EVIDENCE.json) follows the repository's
 `crust/svm-note-evidence/v1` template. The first commit pins the three
-inputs. The next adds the observations, avoiding a self-reference.
-From the repository root at the **submitted** revision, with both commits
-available, run the following in one shell.
+inputs. The second adds the observations, avoiding a self-reference.
+From the repository root at the PR head, with the input commit available,
+run the following in one shell.
 
 ```sh
 cd svm-notes/notes/svmn-0332-host-provenance
@@ -66,14 +66,14 @@ python3.13 -IB replay.py --cc "$compiler" --capture "$pin" > "$scratch/local.jso
 cmp receipt.json "$scratch/local.json"
 ```
 
-On another host, use the command below with a trusted compatible C compiler.
+On another host, use a trusted compatible C compiler, for example GCC on Linux.
 It checks the archive, tests repeatability on that host and reports whether
 the comment changed the object. Exact agreement with the archived compiler
 and object digests is a separate test. A different result for the comment
 is a valid observation to report.
 
 ```sh
-python3 -IB replay.py --local --cc clang
+python3 -IB replay.py --local --cc gcc
 ```
 
 Python 3.9+ and the standard library suffice. No network access, wallets,
@@ -104,6 +104,8 @@ The reader runs no commands from either JSON file.
 
 ## Results
 
+The table and digests describe the author's Apple clang run only.
+
 | Build | Source bytes | Source SHA-256 prefix | Object bytes | Object SHA-256 prefix | Byte comparison with first object |
 | --- | ---: | --- | ---: | --- | --- |
 | First | 253 | `1de9158160f2` | 400 | `af25c23b54b9` | Reference |
@@ -119,13 +121,31 @@ failed comparison.
 An unequal repeat or an exact replay mismatch returns 1. Malformed
 receipts, tool errors and timeouts return 2. No failed builds were observed
 in the recorded run. No executable checks, formal proofs, or on-chain
-claims were attempted. Independent reproduction remains open.
+claims were attempted.
 
 ## Independent review
 
-Please compare the pinned files, rerun the checks and report the compiler
-identity, target, both byte comparisons and any differences. The review
-field stays pending until an independent reviewer reports results.
+The [review report](https://github.com/Solizardking/Crust/pull/356#issuecomment-8043407701)
+covers the originally submitted revision
+[`6ca00eca`](https://github.com/Solizardking/Crust/commit/6ca00eca0084f392d5071da968d0ccdee07bc007).
+The three inputs and `receipt.json` are unchanged since that revision.
+
+| Check | Independent evidence | Limit |
+| --- | --- | --- |
+| Four file digests, nine reader tests, archive validation | All matched or passed | Archive validation reads the saved object metadata without rebuilding the objects. |
+| Comment-only change on Linux/GCC | Distinct source bytes produced equal object bytes within that build environment. | The comparison is between the Linux objects. It establishes no equality with the macOS object, its size or its digest. |
+| Exact Apple clang 21.0.0 replay on arm64 macOS | Pending | Only the author has reported matching the recorded toolchain and all three build records. |
+
+The Linux/GCC report supplies no exact compiler version, target triple or
+object digests. Its scope is the observed relationship between source and
+object bytes. The `reproduction` counts in [EVIDENCE.json](EVIDENCE.json)
+remain the author's local test counts.
+
+For an independent exact replay, use the pinned inputs and the macOS
+commands above. Please record the compiler identity and target, the result
+of the default check **without** `--local`, and the exit status of `cmp`.
+If toolchain identity differs, report that difference separately. Overall
+review and maintainer acceptance remain pending.
 
 **AI disclosure** · AI tools assisted with the design, implementation,
 testing and writing. The recorded counts and digests come from local runs.
