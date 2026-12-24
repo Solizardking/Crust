@@ -80,7 +80,7 @@ free test SOL. Both programs were read back from the network first and matched t
 
 | | Address on EdgeNet |
 | --- | --- |
-| Launchpad | `AmbSo6wLybpUSSWvKMzfWDGfWbCjfr4NJjTk3NgvzJr8` |
+| Launchpad | `FY1WvCaHgM9ZJTcJkh2C2s5x1h1WWnU9Tk2y2QtbaQMa` |
 | Verifier | `J39TqsyUvqPXnT717c9D2hxh1mezXqk6v1DStcUTsct3` |
 
 [`live.json`](results/live.json) has the transaction for every step. EdgeNet was started again that same day with a
