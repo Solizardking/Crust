@@ -5,8 +5,8 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-24T00:07:22Z",
-  "synced_at": "2026-12-23T23:49:19Z",
+  "updated_at": "2026-12-24T00:18:00Z",
+  "synced_at": "2026-12-24T00:18:08Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -37,12 +37,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/235",
       "state": "open",
       "labels": [],
-      "comments": 8,
-      "updated_at": "2026-12-23T23:39:36Z",
+      "comments": 9,
+      "updated_at": "2026-12-24T00:05:38Z",
       "last_comment": {
-        "author": "rjrajput-web3",
-        "created_at": "2026-12-23T23:39:36Z",
-        "url": "https://github.com/Solizardking/Crust/issues/235#issuecomment-8013262010"
+        "author": "5200zlwz-droid",
+        "created_at": "2026-12-24T00:05:38Z",
+        "url": "https://github.com/Solizardking/Crust/issues/235#issuecomment-8013939371"
       },
       "linked_prs": [
         {
@@ -66,12 +66,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/243",
       "state": "open",
       "labels": [],
-      "comments": 10,
-      "updated_at": "2026-12-23T23:11:26Z",
+      "comments": 11,
+      "updated_at": "2026-12-24T00:14:23Z",
       "last_comment": {
-        "author": "TANGJIE-0212",
-        "created_at": "2026-12-23T23:11:26Z",
-        "url": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:14:23Z",
+        "url": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8014174820"
       },
       "linked_prs": [
         {
@@ -139,12 +139,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/251",
       "state": "open",
       "labels": [],
-      "comments": 4,
-      "updated_at": "2026-12-23T23:38:48Z",
+      "comments": 5,
+      "updated_at": "2026-12-23T23:50:38Z",
       "last_comment": {
         "author": "4ever-delayed",
-        "created_at": "2026-12-23T23:38:48Z",
-        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8013241808"
+        "created_at": "2026-12-23T23:50:38Z",
+        "url": "https://github.com/Solizardking/Crust/issues/251#issuecomment-8013550701"
       },
       "linked_prs": [
         {
@@ -168,12 +168,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/252",
       "state": "open",
       "labels": [],
-      "comments": 4,
-      "updated_at": "2026-12-23T23:38:49Z",
+      "comments": 6,
+      "updated_at": "2026-12-24T00:17:42Z",
       "last_comment": {
-        "author": "4ever-delayed",
-        "created_at": "2026-12-23T23:38:49Z",
-        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8013242180"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:17:42Z",
+        "url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
       },
       "linked_prs": []
     },
@@ -182,12 +182,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/253",
       "state": "open",
       "labels": [],
-      "comments": 4,
-      "updated_at": "2026-12-23T23:38:50Z",
+      "comments": 6,
+      "updated_at": "2026-12-24T00:17:43Z",
       "last_comment": {
-        "author": "4ever-delayed",
-        "created_at": "2026-12-23T23:38:50Z",
-        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8013242654"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:17:43Z",
+        "url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605"
       },
       "linked_prs": []
     },
@@ -196,12 +196,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/254",
       "state": "open",
       "labels": [],
-      "comments": 8,
-      "updated_at": "2026-12-23T23:38:51Z",
+      "comments": 9,
+      "updated_at": "2026-12-23T23:50:37Z",
       "last_comment": {
         "author": "4ever-delayed",
-        "created_at": "2026-12-23T23:38:51Z",
-        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013243060"
+        "created_at": "2026-12-23T23:50:37Z",
+        "url": "https://github.com/Solizardking/Crust/issues/254#issuecomment-8013550330"
       },
       "linked_prs": [
         {
@@ -218,12 +218,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/258",
       "state": "open",
       "labels": [],
-      "comments": 5,
-      "updated_at": "2026-12-23T23:40:00Z",
+      "comments": 9,
+      "updated_at": "2026-12-24T00:17:43Z",
       "last_comment": {
-        "author": "TranDuy-eth",
-        "created_at": "2026-12-23T23:39:59Z",
-        "url": "https://github.com/Solizardking/Crust/issues/258#issuecomment-8013272322"
+        "author": "Solizardking",
+        "created_at": "2026-12-24T00:17:43Z",
+        "url": "https://github.com/Solizardking/Crust/issues/258#issuecomment-8014262915"
       },
       "linked_prs": [
         {
@@ -240,12 +240,12 @@
       "url": "https://github.com/Solizardking/Crust/issues/259",
       "state": "open",
       "labels": [],
-      "comments": 9,
-      "updated_at": "2026-12-23T23:48:21Z",
+      "comments": 11,
+      "updated_at": "2026-12-24T00:07:21Z",
       "last_comment": {
         "author": "Solizardking",
-        "created_at": "2026-12-23T23:48:21Z",
-        "url": "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013491798"
+        "created_at": "2026-12-24T00:07:20Z",
+        "url": "https://github.com/Solizardking/Crust/issues/259#issuecomment-8013985760"
       },
       "linked_prs": [
         {
@@ -268,6 +268,20 @@
           "state": "merged",
           "url": "https://github.com/Solizardking/Crust/pull/265",
           "author": "Solizardking"
+        },
+        {
+          "number": 267,
+          "title": "Mark TANGJIE-0212 #259 slot accepted (PR #263 merged)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/267",
+          "author": "Solizardking"
+        },
+        {
+          "number": 268,
+          "title": "Percolator Evidence Check on native Windows 11",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/268",
+          "author": "mrbuho-O"
         }
       ]
     }
@@ -391,19 +405,21 @@
       "contributor": "TANGJIE-0212",
       "contributor_id": 199713513,
       "contributor_x": null,
-      "status": "active",
-      "stage": "report_submitted",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
       "activated_at": "2026-12-23T23:04:47Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-23",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "2nd slot on #243 activated 6:05 PM ET Dec 23 for native macOS arm64 replay + swapped-lane control; report posted 6:11 PM ET (3 clean starts, 3 exact matches), awaiting review."
+      "note": "2nd slot on #243 (native macOS arm64) accepted for TANGJIE-0212 7:14 PM ET Dec 23: 3 clean checkouts at 1a268b3, exact deterministic match, swapped-lane control (+150 / -150), isolated the workingTreeHasChanges cause. Awaiting payout address via private DM; payout by Dec 30, 2026.",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8014174820",
+      "submission_url": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128"
     },
     {
       "slot_id": "crust-108-t1",
@@ -476,44 +492,46 @@
       "issue": 252,
       "title": "Launchpad: Lean 4 checked-u64 proof of launchpad.crust curve & fee claims",
       "scope": "Faithful checked-u64 Lean 4.36.0 model of launchpad.crust (buy, sell, claim_fees), proving no-trap, reserve/supply conservation, fee accounting bounds and no-stuck-funds invariants, with a differential check and negative controls. PR against main (06263af4).",
-      "contributor": null,
-      "contributor_id": null,
+      "contributor": "qhuynguyen0812-cyber",
+      "contributor_id": 240412591,
       "contributor_x": null,
-      "status": "open",
-      "stage": "open_for_activation",
+      "status": "active",
+      "stage": "activated_pr_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
-      "activated_at": null,
+      "activated_at": "2026-12-24T00:17:42Z",
       "accepted_at": null,
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Launchpad: Lean 4 checked-u64 proof of launchpad.crust curve & fee claims; open for activation; activation requested by chenyiheng162-byte, rjrajput-web3 (awaiting maintainer decision)"
+      "note": "Lean 4 checked-u64 proof of launchpad.crust curve & fee claims; activated for qhuynguyen0812-cyber 7:17 PM ET Dec 23 (199/200 fee-split boundary check; AI-assisted Codex work welcome with disclosure); PR pending.",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/252#issuecomment-8014262312"
     },
     {
       "slot_id": "crust-253-1",
       "issue": 253,
       "title": "Launchpad: Raydium CPMM graduation LiteSVM harness & invariant tests",
       "scope": "Local synthetic-input LiteSVM harness for the Raydium CPMM graduation handoff: reserve seeding, LP burn/lock accounting, fee splits, post-graduation quote parity, plus adversarial negative controls. PR against main (06263af4).",
-      "contributor": null,
-      "contributor_id": null,
+      "contributor": "TANGJIE-0212",
+      "contributor_id": 199713513,
       "contributor_x": null,
-      "status": "open",
-      "stage": "open_for_activation",
+      "status": "active",
+      "stage": "activated_pr_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
-      "activated_at": null,
+      "activated_at": "2026-12-24T00:17:43Z",
       "accepted_at": null,
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Launchpad: Raydium CPMM graduation LiteSVM harness & invariant tests; open for activation; activation requested by chenyiheng162-byte, TANGJIE-0212, rjrajput-web3 (awaiting maintainer decision)"
+      "note": "Raydium CPMM graduation LiteSVM harness & invariant tests; activated for TANGJIE-0212 7:17 PM ET Dec 23 (one-unit beneficiary-shift and constant-LP lock-destination negative controls, local synthetic accounts only); PR pending.",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/253#issuecomment-8014262605"
     },
     {
       "slot_id": "crust-254-1",
@@ -542,22 +560,23 @@
       "issue": 258,
       "title": "Claim verification gate for Crust bounties",
       "scope": "Build a reusable claim-verification step that checks the claimant has a fork of Solizardking/Crust, their PR comes from that fork, a maintainer activated them for the slot, and every PR commit is signed off. Stars are not checked. PR from a fork against main (06263af4).",
-      "contributor": null,
-      "contributor_id": null,
+      "contributor": "TranDuy-eth",
+      "contributor_id": 150023574,
       "contributor_x": null,
-      "status": "open",
-      "stage": "open_for_activation",
+      "status": "active",
+      "stage": "activated_pr_pending",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-30",
-      "activated_at": null,
+      "activated_at": "2026-12-24T00:17:43Z",
       "accepted_at": null,
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Claim verification gate for Crust bounties; open for activation; requires forking Solizardking/Crust to claim (a star is optional and not checked); activation requested by TranDuy-eth, rjrajput-web3."
+      "note": "Claim verification gate for Crust bounties; activated for TranDuy-eth 7:17 PM ET Dec 23 under the revised zero-star-check scope (fork, PR from fork, maintainer activation, commit sign-off); PR from fork pending.",
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/258#issuecomment-8014262915"
     },
     {
       "slot_id": "crust-259-1",
