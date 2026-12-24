@@ -6,7 +6,7 @@
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-24T00:18:00Z",
-  "synced_at": "2026-12-24T04:12:14Z",
+  "synced_at": "2026-12-24T04:28:36Z",
   "issues": {
     "108": {
       "title": "Bounty: prove admission.crust refines OrderAdmission.lean (checked u64, PR #107)",
@@ -490,12 +490,12 @@
       "labels": [
         "bounty"
       ],
-      "comments": 3,
-      "updated_at": "2026-12-24T03:28:36Z",
+      "comments": 4,
+      "updated_at": "2026-12-24T04:17:18Z",
       "last_comment": {
-        "author": "1032311094",
-        "created_at": "2026-12-24T03:28:36Z",
-        "url": "https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8019092425"
+        "author": "aaa264",
+        "created_at": "2026-12-24T04:17:18Z",
+        "url": "https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8020231765"
       },
       "linked_prs": []
     },
@@ -625,7 +625,15 @@
         "created_at": "2026-12-24T04:11:39Z",
         "url": "https://github.com/Solizardking/Crust/issues/296#issuecomment-8020099885"
       },
-      "linked_prs": []
+      "linked_prs": [
+        {
+          "number": 304,
+          "title": "Bounty board: activate crust-svm-5 (armigv, crust-svm#7), crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/304",
+          "author": "Solizardking"
+        }
+      ]
     },
     "297": {
       "title": "Bounty: prove the bitSOL VM lint is exact in Lean (0.25 SOL)",
@@ -641,6 +649,26 @@
         "created_at": "2026-12-24T04:11:40Z",
         "url": "https://github.com/Solizardking/Crust/issues/297#issuecomment-8020100164"
       },
+      "linked_prs": [
+        {
+          "number": 304,
+          "title": "Bounty board: activate crust-svm-5 (armigv, crust-svm#7), crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/304",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "305": {
+      "title": "Bounty: Rootbit × Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)",
+      "url": "https://github.com/Solizardking/Crust/issues/305",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-24T04:27:29Z",
+      "last_comment": null,
       "linked_prs": []
     }
   },
@@ -1272,6 +1300,75 @@
       "paid_amount": null,
       "note": "Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for armigv 11:11 PM ET Dec 23 on the optimizer validation speedup option: cut build/validation time on pool and vault by at least 50% with reproducible before/after timings, optimizer output still validated on every build, check_sound and verified_on_chain unweakened, standard axioms only, byte-identical ELFs for unchanged examples. PR pending. Deadline 2027-01-06.",
       "activation_comment_url": "https://github.com/Solizardking/crust-svm/issues/7#issuecomment-8020099641"
+    },
+    {
+      "slot_id": "crust-305-1",
+      "issue": 305,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/305",
+      "title": "Rootbit × Crust: rootbit-abi-1 ABI 1.0 positive conformance fixture",
+      "scope": "Add fixtures/rootbit-abi-1/v3-abi10/ from Rootbit 4.0.0 --emit idl output (transfer and vault), generate Crust manifest, Anchor/Codama IDLs and Rust, CPI and TypeScript clients, and match Rootbit vectors.json and v2 vault vectors for wire bytes, ordered metas and error codes, including u64/u8 boundaries. v1 and v2 stay byte-identical.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Rootbit × Crust collab slot pinned to Solizardking/Crust 53ea682 and Rootbit 4.0.0 (SrMessiSOL/rootbit-tools 20ccc26, rootbit-abi-1 1.0). Open for activation: comment your plan on #305. Deadline 2027-01-06."
+    },
+    {
+      "slot_id": "crust-305-2",
+      "issue": 305,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/305",
+      "title": "Rootbit × Crust: ABI 1.0 rejection parity and negative controls",
+      "scope": "Add an opt-in strict ABI 1.0 validation mode to the Crust rootbit-abi-1 import (default unchanged, v1 adapter coverage still imports), a corpus of at least 20 invalid manifests, and a differential test requiring the same accept/reject decision as Rootbit protocols/rootbit-abi-1/check.py, plus negative controls on the positive fixtures.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Rootbit × Crust collab slot pinned to Solizardking/Crust 53ea682 and Rootbit 4.0.0 (SrMessiSOL/rootbit-tools 20ccc26, rootbit-abi-1 1.0). Open for activation: comment your plan on #305. Deadline 2027-01-06."
+    },
+    {
+      "slot_id": "crust-305-3",
+      "issue": 305,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/305",
+      "title": "Rootbit × Crust: vault runtime parity in LiteSVM via Crust-generated clients",
+      "scope": "Compile Rootbit 4.0.0 protocols/rootbit-abi-1/vault.root, drive it in LiteSVM with instructions packed by the Crust-generated clients, and compare exit status and post-state bytes with Rootbit replay.py / execution.json cases (successes and custom errors 16, 17, 18). Report every divergence with a reproduction.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Rootbit × Crust collab slot pinned to Solizardking/Crust 53ea682 and Rootbit 4.0.0 (SrMessiSOL/rootbit-tools 20ccc26, rootbit-abi-1 1.0). Open for activation: comment your plan on #305. Deadline 2027-01-06."
     }
   ],
   "sync_source": "github:Solizardking/Crust"
