@@ -8,7 +8,7 @@ one command that can deploy; see the [README](../README.md#deployment).
 
 Start with the [README](../README.md) and the
 [quickstart](../README.md#quickstart).
-The same README links a [German translation](../README.de.md), a
+The same README links a [German translation](i18n/README.de.md), a
 [simple-English quickstart](../GETTING_STARTED.md), and localized pages for
 [Español](i18n/README.es.md), [Français](i18n/README.fr.md),
 [简体中文](i18n/README.zh-CN.md), [日本語](i18n/README.ja.md), and
@@ -52,7 +52,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [../BOUNTIES.md](../BOUNTIES.md) | Living Crust bounty board ([bounty.crust.trade](https://bounty.crust.trade)) and payout ledger |
 | [../CRUST.md](../CRUST.md) | Agent onboarding runbook: pinned CTC1 pipeline, language/CLI quick reference, operating rules, required report |
 | [../GETTING_STARTED.md](../GETTING_STARTED.md) | Simple-English quickstart: install, prove, verify, build and check, clients, bench |
-| [../README.de.md](../README.de.md) | German translation of the README |
+| [i18n/README.de.md](i18n/README.de.md) | German translation of the README |
 | [../research/lab/README.md](../research/lab/README.md) | Research Lab: `crust lab` replays every Lean proof and compares reports; how to record an independent reproduction |
 | [language.md](language.md) | Crust grammar, checked `u64` arithmetic, IR/Python backends, and the 14 native sBPF v3 targets |
 | [write-a-program.md](write-a-program.md) | `crust program`: write your own Solana program and prove its rules. No Lean needed |
@@ -79,7 +79,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [release-preview.md](release-preview.md) | Preview CLI packages and the VS Code extension |
 | [github-action.md](github-action.md) | Local GitHub Action for check / compile / gate / verify-artifact |
 | [../CONTRIBUTING.md](../CONTRIBUTING.md) | How to contribute, under Apache 2.0 with a sign-off |
-| [../notebook.md](../notebook.md) | Guided tour of the language, proofs, and Pinocchio comparison |
+| [notebook.md](notebook.md) | Guided tour of the language, proofs, and Pinocchio comparison |
 
 CLI entry points from the repository root:
 
@@ -150,8 +150,8 @@ matching document before quoting a CU or size figure.
 
 | Document | Scope |
 | --- | --- |
-| [../P0.md](../P0.md) | Original policy receipt and protection models |
-| [../P1.md](../P1.md) | Portable policy core |
+| [P0.md](P0.md) | Original policy receipt and protection models |
+| [P1.md](P1.md) | Portable policy core |
 | [../DESIGN.md](../DESIGN.md) | Language and product design notes |
 | [../INTEROP.md](../INTEROP.md) | Adapter and protection boundaries |
 | [crust-token.md](crust-token.md) | Compact token balance-cell preview |
@@ -219,6 +219,25 @@ statements.
 | [`editors/vscode/`](../editors/vscode/README.md) | VS Code language support |
 | [`e2b_runtime/`](../e2b_runtime/README.md) | Optional E2B sandbox runtime |
 | [`../DEVELOPER-PREVIEW.md`](../DEVELOPER-PREVIEW.md) | Preview setup, Studio, and Shield |
+
+## Repository and research notes
+
+| Document | Scope |
+| --- | --- |
+| [repository-map.md](repository-map.md) | What each top-level folder holds |
+| [sync-provenance.md](sync-provenance.md) | Pinned commits and licenses of the imported folders |
+| [audit-guide.md](audit-guide.md) | Scope and build steps for an independent reviewer |
+| [bitcoin-script-target.md](bitcoin-script-target.md) | Bitcoin Script target |
+| [devnet-program-catalog.md](devnet-program-catalog.md) | Devnet program catalog |
+| [mcp-portal-design.md](mcp-portal-design.md) | MCP portal design |
+| [pqai-privacy-comparison.md](pqai-privacy-comparison.md) | PqAI privacy comparison |
+| [vm-evaluation.md](vm-evaluation.md) | VM evaluation |
+| [web3-performance-acceptance.md](web3-performance-acceptance.md) | web3 performance acceptance |
+| [../alpha/BOROS-BENCH.md](../alpha/BOROS-BENCH.md) | Boros bench |
+| [../native/LAUNCHPAD.md](../native/LAUNCHPAD.md) | Native launchpad notes |
+| [../chains/starter/COMPRESSED-TOKENS.md](../chains/starter/COMPRESSED-TOKENS.md) | Compressed token starter |
+| [../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md](../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md) | Raydium graduation design |
+| [archive/](archive/) | Inactive drafts: two unfunded bounties and the first protocol challenge |
 
 ## Workflows
 

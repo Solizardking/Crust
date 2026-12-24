@@ -1,4 +1,4 @@
-# bounty.crust.trade
+# bounty.crust.trade and contribute.crust.trade
 
 Live Crust bounty board: backend API and frontend in one small Node.js 20+
 service with no runtime dependencies.
@@ -19,6 +19,8 @@ npm test
 | `GET /api/health` | `status`, `last_sync`, `source`, slot count |
 | `GET /api/bounties` | Pool totals (total, available, active, accepted, paid), all slots with live GitHub issue metadata. Filters: `?status=open|active|accepted|paid`, `?issue=235` |
 | `GET /api/bounties/:slotId` | One slot plus a summary of recent issue comments (`?comments=0` skips the GitHub call) |
+| `GET /api/contributors` | GitHub accounts holding a slot, with paid, accepted, active and requested counts. Same rules as `scripts/build_contributors.py`. |
+| `GET /api/board.svg` | The live card at the top of the main README. Sent with `no-store`, so GitHub fetches it again on each page load. Says `CACHED` when GitHub could not be read. |
 | `GET /api/verify-claim` | Fail-closed 4-gate claim check (`fork`, `pr_from_fork`, `activated`, `signoff`) returning `crust/bounty-claim-verification/v1` JSON (or SVG with `?format=svg`). Requires `?pr=<num>` and `?slot=<id>` or `?issue=<num>`; optional `?user=<login>`, `?refresh=1`. Zero star checks. |
 | `GET /api/verify-claim.svg` | Same query parameters and 4-gate verification as `/api/verify-claim`, always returning an XML-escaped SVG badge (`image/svg+xml; charset=utf-8`). |
 | `GET /api/events` | Server-Sent Events stream: `hello` on connect, `update` when the board changes |
@@ -79,6 +81,17 @@ Winners of accepted bounties can claim at `/claim`, and the maintainer reviews c
 - Claims are kept in one AES-256-GCM encrypted file and deleted 30 days after the slot is marked paid. Run one replica only.
 - If the file cannot be decrypted, the server stops instead of starting empty.
 - On Railway, a volume belongs to root and this image does not run as root, so set `RAILWAY_RUN_UID=0`.
+
+## contribute.crust.trade
+
+The same service answers on `contribute.crust.trade` and opens `/contribute` there: open slots, contributors, and the
+signed-in contributor's own slots. The page is also at `bounty.crust.trade/contribute`.
+
+GitHub sends a sign-in back only to the callback URL set in the OAuth app, or a subdomain of it. So by default, signing in from
+`contribute.crust.trade` moves the visitor to `SITE_URL`, where they stay signed in. To keep them on `contribute.crust.trade`:
+
+1. In the GitHub OAuth app, change the callback URL to `https://crust.trade/auth/callback`. That covers both subdomains.
+2. Set `CONTRIBUTE_LOGIN=1` on the service.
 
 ## Deploy
 

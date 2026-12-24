@@ -33,7 +33,7 @@ You don't need permission or a written agreement to change the open source part.
 
 1. Fork the repository and use a branch. For a large change, open an issue first so we can agree on the approach.
 2. Read [language semantics](docs/language.md), [interop boundaries](INTEROP.md),
-   [P0](P0.md), and [P1](P1.md).
+   [P0](docs/P0.md), and [P1](docs/P1.md).
 3. Start with a minimal synthetic fixture and explain the expected behavior.
 4. Preserve exact protection requirements, amount units, evidence categories,
    deterministic semantics, and the independent checker boundary.
@@ -54,7 +54,7 @@ To run what CI runs, in one command, see the [acceptance checks](RELEASE-CHECKLI
 
 For the PQ lane, install the pinned dependency in an isolated environment and
 run the Shield tests and detached demo in DEVELOPER-PREVIEW.md. For proof
-changes, replay the exact pinned Lean toolchain using P0.md and P1.md, audit
+changes, replay the exact pinned Lean toolchain using docs/P0.md and docs/P1.md, audit
 axioms, and retain the relevant logs/digests for review.
 
 ## Contribution priorities

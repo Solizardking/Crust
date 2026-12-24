@@ -207,4 +207,4 @@ CI では[金融の回帰テスト](https://github.com/Solizardking/Crust/action
 
 Copyright © 2026 Solana Clawd. 言語とツールは [Apache 2.0](../../LICENSING.md) で提供されます。名称、ロゴ、ウェブサイト、Studio は対象外です。Crust は Solana Foundation および Solana Labs から独立しています。
 
-**ほかの言語:** [English](../../README.md) · [Deutsch](../../README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [中文](README.zh-CN.md) · [한국어](README.ko.md)。このページは翻訳で、英語版より古い場合があります。内容が異なる場合は英語版が優先します。
+**ほかの言語:** [English](../../README.md) · [Deutsch](README.de.md) · [Español](README.es.md) · [Français](README.fr.md) · [中文](README.zh-CN.md) · [한국어](README.ko.md)。このページは翻訳で、英語版より古い場合があります。内容が異なる場合は英語版が優先します。
