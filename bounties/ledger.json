@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-24T00:18:00Z",
+  "updated_at": "2026-12-24T17:10:05Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -483,6 +483,301 @@
         }
       ]
     },
+    "295": {
+      "title": "Bounty: review whether the registry's Lean theorems say what their names claim (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/295",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 4,
+      "updated_at": "2026-12-24T03:36:24Z",
+      "last_comment": {
+        "author": "rumangsanya",
+        "created_at": "2026-12-24T03:36:24Z",
+        "url": "https://github.com/Solizardking/Crust/issues/295#issuecomment-8019283010"
+      },
+      "linked_prs": [
+        {
+          "number": 300,
+          "title": "Bounty board: activate crust-295-1 (rumangsanya, #295) and crust-298-1 (BobAshfordWorks, #298)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/300",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "296": {
+      "title": "Bounty: check the registry model's System Program assumptions in LiteSVM (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/296",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 5,
+      "updated_at": "2026-12-24T14:12:47Z",
+      "last_comment": {
+        "author": "Solizardking",
+        "created_at": "2026-12-24T14:12:47Z",
+        "url": "https://github.com/Solizardking/Crust/issues/296#issuecomment-8035738089"
+      },
+      "linked_prs": [
+        {
+          "number": 304,
+          "title": "Bounty board: activate crust-svm-5 (armigv, crust-svm#7), crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/304",
+          "author": "Solizardking"
+        },
+        {
+          "number": 306,
+          "title": "Bounty board: add Rootbit × Crust ABI 1.0 slots crust-305-1..3 (#305)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/306",
+          "author": "Solizardking"
+        },
+        {
+          "number": 314,
+          "title": "Bounty board: accept crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297 / pqai PR #36/#35)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/314",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "297": {
+      "title": "Bounty: prove the bitSOL VM lint is exact in Lean (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/297",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 6,
+      "updated_at": "2026-12-24T14:12:46Z",
+      "last_comment": {
+        "author": "Solizardking",
+        "created_at": "2026-12-24T14:12:46Z",
+        "url": "https://github.com/Solizardking/Crust/issues/297#issuecomment-8035737686"
+      },
+      "linked_prs": [
+        {
+          "number": 304,
+          "title": "Bounty board: activate crust-svm-5 (armigv, crust-svm#7), crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/304",
+          "author": "Solizardking"
+        },
+        {
+          "number": 306,
+          "title": "Bounty board: add Rootbit × Crust ABI 1.0 slots crust-305-1..3 (#305)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/306",
+          "author": "Solizardking"
+        },
+        {
+          "number": 314,
+          "title": "Bounty board: accept crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297 / pqai PR #36/#35)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/314",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "298": {
+      "title": "Bounty: independent replay of the PQ registry conformance and rebuild claims (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/298",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 5,
+      "updated_at": "2026-12-24T14:12:33Z",
+      "last_comment": {
+        "author": "Solizardking",
+        "created_at": "2026-12-24T14:12:33Z",
+        "url": "https://github.com/Solizardking/Crust/issues/298#issuecomment-8035730989"
+      },
+      "linked_prs": [
+        {
+          "number": 300,
+          "title": "Bounty board: activate crust-295-1 (rumangsanya, #295) and crust-298-1 (BobAshfordWorks, #298)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/300",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "305": {
+      "title": "Bounty: Rootbit × Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)",
+      "url": "https://github.com/Solizardking/Crust/issues/305",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 20,
+      "updated_at": "2026-12-24T15:01:37Z",
+      "last_comment": {
+        "author": "Solizardking",
+        "created_at": "2026-12-24T15:01:37Z",
+        "url": "https://github.com/Solizardking/Crust/issues/305#issuecomment-8037140618"
+      },
+      "linked_prs": [
+        {
+          "number": 306,
+          "title": "Bounty board: add Rootbit × Crust ABI 1.0 slots crust-305-1..3 (#305)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/306",
+          "author": "Solizardking"
+        },
+        {
+          "number": 309,
+          "title": "rootbit-abi-1 ABI 1.0: add v3 positive conformance fixture from Rootbit 4.0.0 (#305 Slot A)",
+          "state": "open",
+          "url": "https://github.com/Solizardking/Crust/pull/309",
+          "author": "boopy253"
+        },
+        {
+          "number": 310,
+          "title": "rootbit-abi-1: opt-in ABI 1.0 strict validation and rejection parity (#305 Slot B)",
+          "state": "open",
+          "url": "https://github.com/Solizardking/Crust/pull/310",
+          "author": "boopy253"
+        },
+        {
+          "number": 311,
+          "title": "Run Rootbit's vault in LiteSVM with the generated clients (crust-305-3)",
+          "state": "open",
+          "url": "https://github.com/Solizardking/Crust/pull/311",
+          "author": "chenyiheng162-byte"
+        },
+        {
+          "number": 312,
+          "title": "Bounty board: activate crust-305-1 (rumangsanya), crust-305-2 (TranDuy-eth) and crust-305-3 (aaa264) (#305)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/312",
+          "author": "Solizardking"
+        },
+        {
+          "number": 313,
+          "title": "feat(rootbit-abi-1): opt-in ABI 1.0 strict profile, 35-case negative corpus, and parity controls (crust-305-2)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/313",
+          "author": "TranDuy-eth"
+        },
+        {
+          "number": 317,
+          "title": "Bounty board: accept crust-305-2 (TranDuy-eth, #305 / PR #313)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/317",
+          "author": "Solizardking"
+        },
+        {
+          "number": 323,
+          "title": "docs(readme): add current bounties, Round 3 and the experimental Launchpad status",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/323",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "321": {
+      "title": "Bounty (Round 3): Crust × Percolator, Lean-SVM & SIMD 0772 offline research (5 slots × 0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/321",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 12,
+      "updated_at": "2026-12-24T16:15:37Z",
+      "last_comment": {
+        "author": "chenyiheng162-byte",
+        "created_at": "2026-12-24T16:15:37Z",
+        "url": "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039143431"
+      },
+      "linked_prs": [
+        {
+          "number": 322,
+          "title": "Bounty board: open Round 3 slots R3-01..R3-05 (#321, 5 × 0.25 SOL)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/322",
+          "author": "Solizardking"
+        },
+        {
+          "number": 323,
+          "title": "docs(readme): add current bounties, Round 3 and the experimental Launchpad status",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/323",
+          "author": "Solizardking"
+        },
+        {
+          "number": 324,
+          "title": "Bounty board: activate R3-02 (TranDuy-eth), R3-04 (rjrajput-web3) and R3-05 (chenyiheng162-byte) (#321)",
+          "state": "merged",
+          "url": "https://github.com/Solizardking/Crust/pull/324",
+          "author": "Solizardking"
+        }
+      ]
+    },
+    "332": {
+      "title": "[SVM Notes bounty] SVMN-B01: Deterministic receipt provenance (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/332",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-24T17:10:36Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
+    "333": {
+      "title": "[SVM Notes bounty] SVMN-B02: Exact fee rounding (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/333",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-24T17:10:47Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
+    "334": {
+      "title": "[SVM Notes bounty] SVMN-B03: Portable checked arithmetic (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/334",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-24T17:10:47Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
+    "335": {
+      "title": "[SVM Notes bounty] SVMN-B04: Proof and fixture evidence taxonomy (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/335",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-24T17:10:48Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
+    "336": {
+      "title": "[SVM Notes bounty] SVMN-B05: Bounded numerical equivalence (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/336",
+      "state": "open",
+      "labels": [
+        "help wanted"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-24T17:10:49Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
     "Solizardking/crust-svm#3": {
       "title": "[Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)",
       "url": "https://github.com/Solizardking/crust-svm/issues/3",
@@ -636,241 +931,6 @@
         "url": "https://github.com/Solizardking/crust-svm/issues/7#issuecomment-8036210047"
       },
       "linked_prs": []
-    },
-    "295": {
-      "title": "Bounty: review whether the registry's Lean theorems say what their names claim (0.25 SOL)",
-      "url": "https://github.com/Solizardking/Crust/issues/295",
-      "state": "open",
-      "labels": [
-        "help wanted"
-      ],
-      "comments": 4,
-      "updated_at": "2026-12-24T03:36:24Z",
-      "last_comment": {
-        "author": "rumangsanya",
-        "created_at": "2026-12-24T03:36:24Z",
-        "url": "https://github.com/Solizardking/Crust/issues/295#issuecomment-8019283010"
-      },
-      "linked_prs": [
-        {
-          "number": 300,
-          "title": "Bounty board: activate crust-295-1 (rumangsanya, #295) and crust-298-1 (BobAshfordWorks, #298)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/300",
-          "author": "Solizardking"
-        }
-      ]
-    },
-    "298": {
-      "title": "Bounty: independent replay of the PQ registry conformance and rebuild claims (0.25 SOL)",
-      "url": "https://github.com/Solizardking/Crust/issues/298",
-      "state": "open",
-      "labels": [
-        "help wanted"
-      ],
-      "comments": 5,
-      "updated_at": "2026-12-24T14:12:33Z",
-      "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T14:12:33Z",
-        "url": "https://github.com/Solizardking/Crust/issues/298#issuecomment-8035730989"
-      },
-      "linked_prs": [
-        {
-          "number": 300,
-          "title": "Bounty board: activate crust-295-1 (rumangsanya, #295) and crust-298-1 (BobAshfordWorks, #298)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/300",
-          "author": "Solizardking"
-        }
-      ]
-    },
-    "296": {
-      "title": "Bounty: check the registry model's System Program assumptions in LiteSVM (0.25 SOL)",
-      "url": "https://github.com/Solizardking/Crust/issues/296",
-      "state": "open",
-      "labels": [
-        "help wanted"
-      ],
-      "comments": 5,
-      "updated_at": "2026-12-24T14:12:47Z",
-      "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T14:12:47Z",
-        "url": "https://github.com/Solizardking/Crust/issues/296#issuecomment-8035738089"
-      },
-      "linked_prs": [
-        {
-          "number": 304,
-          "title": "Bounty board: activate crust-svm-5 (armigv, crust-svm#7), crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/304",
-          "author": "Solizardking"
-        },
-        {
-          "number": 306,
-          "title": "Bounty board: add Rootbit × Crust ABI 1.0 slots crust-305-1..3 (#305)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/306",
-          "author": "Solizardking"
-        },
-        {
-          "number": 314,
-          "title": "Bounty board: accept crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297 / pqai PR #36/#35)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/314",
-          "author": "Solizardking"
-        }
-      ]
-    },
-    "297": {
-      "title": "Bounty: prove the bitSOL VM lint is exact in Lean (0.25 SOL)",
-      "url": "https://github.com/Solizardking/Crust/issues/297",
-      "state": "open",
-      "labels": [
-        "help wanted"
-      ],
-      "comments": 6,
-      "updated_at": "2026-12-24T14:12:46Z",
-      "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T14:12:46Z",
-        "url": "https://github.com/Solizardking/Crust/issues/297#issuecomment-8035737686"
-      },
-      "linked_prs": [
-        {
-          "number": 304,
-          "title": "Bounty board: activate crust-svm-5 (armigv, crust-svm#7), crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/304",
-          "author": "Solizardking"
-        },
-        {
-          "number": 306,
-          "title": "Bounty board: add Rootbit × Crust ABI 1.0 slots crust-305-1..3 (#305)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/306",
-          "author": "Solizardking"
-        },
-        {
-          "number": 314,
-          "title": "Bounty board: accept crust-296-1 and crust-297-1 (rjrajput-web3, #296/#297 / pqai PR #36/#35)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/314",
-          "author": "Solizardking"
-        }
-      ]
-    },
-    "305": {
-      "title": "Bounty: Rootbit × Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)",
-      "url": "https://github.com/Solizardking/Crust/issues/305",
-      "state": "open",
-      "labels": [
-        "help wanted"
-      ],
-      "comments": 20,
-      "updated_at": "2026-12-24T15:01:37Z",
-      "last_comment": {
-        "author": "Solizardking",
-        "created_at": "2026-12-24T15:01:37Z",
-        "url": "https://github.com/Solizardking/Crust/issues/305#issuecomment-8037140618"
-      },
-      "linked_prs": [
-        {
-          "number": 306,
-          "title": "Bounty board: add Rootbit × Crust ABI 1.0 slots crust-305-1..3 (#305)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/306",
-          "author": "Solizardking"
-        },
-        {
-          "number": 309,
-          "title": "rootbit-abi-1 ABI 1.0: add v3 positive conformance fixture from Rootbit 4.0.0 (#305 Slot A)",
-          "state": "open",
-          "url": "https://github.com/Solizardking/Crust/pull/309",
-          "author": "boopy253"
-        },
-        {
-          "number": 310,
-          "title": "rootbit-abi-1: opt-in ABI 1.0 strict validation and rejection parity (#305 Slot B)",
-          "state": "open",
-          "url": "https://github.com/Solizardking/Crust/pull/310",
-          "author": "boopy253"
-        },
-        {
-          "number": 311,
-          "title": "Run Rootbit's vault in LiteSVM with the generated clients (crust-305-3)",
-          "state": "open",
-          "url": "https://github.com/Solizardking/Crust/pull/311",
-          "author": "chenyiheng162-byte"
-        },
-        {
-          "number": 312,
-          "title": "Bounty board: activate crust-305-1 (rumangsanya), crust-305-2 (TranDuy-eth) and crust-305-3 (aaa264) (#305)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/312",
-          "author": "Solizardking"
-        },
-        {
-          "number": 313,
-          "title": "feat(rootbit-abi-1): opt-in ABI 1.0 strict profile, 35-case negative corpus, and parity controls (crust-305-2)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/313",
-          "author": "TranDuy-eth"
-        },
-        {
-          "number": 317,
-          "title": "Bounty board: accept crust-305-2 (TranDuy-eth, #305 / PR #313)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/317",
-          "author": "Solizardking"
-        },
-        {
-          "number": 323,
-          "title": "docs(readme): add current bounties, Round 3 and the experimental Launchpad status",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/323",
-          "author": "Solizardking"
-        }
-      ]
-    },
-    "321": {
-      "title": "Bounty (Round 3): Crust × Percolator, Lean-SVM & SIMD 0772 offline research (5 slots × 0.25 SOL)",
-      "url": "https://github.com/Solizardking/Crust/issues/321",
-      "state": "open",
-      "labels": [
-        "help wanted"
-      ],
-      "comments": 12,
-      "updated_at": "2026-12-24T16:15:37Z",
-      "last_comment": {
-        "author": "chenyiheng162-byte",
-        "created_at": "2026-12-24T16:15:37Z",
-        "url": "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039143431"
-      },
-      "linked_prs": [
-        {
-          "number": 322,
-          "title": "Bounty board: open Round 3 slots R3-01..R3-05 (#321, 5 × 0.25 SOL)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/322",
-          "author": "Solizardking"
-        },
-        {
-          "number": 323,
-          "title": "docs(readme): add current bounties, Round 3 and the experimental Launchpad status",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/323",
-          "author": "Solizardking"
-        },
-        {
-          "number": 324,
-          "title": "Bounty board: activate R3-02 (TranDuy-eth), R3-04 (rjrajput-web3) and R3-05 (chenyiheng162-byte) (#321)",
-          "state": "merged",
-          "url": "https://github.com/Solizardking/Crust/pull/324",
-          "author": "Solizardking"
-        }
-      ]
     }
   },
   "slots": [
@@ -1710,6 +1770,126 @@
       "paid_amount": null,
       "note": "Round 3 slot R3-05. Activated for chenyiheng162-byte 11:12 AM ET Dec 24; submit PR against Solizardking/crypto-notes `main` branch (baseline 0a48c5b). PR pending. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline synthetic research only. Deadline 2027-01-06.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/321#issuecomment-8039061506"
+    },
+    {
+      "slot_id": "SVMN-B01",
+      "issue": 332,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/332",
+      "round": 3,
+      "title": "SVM Notes: Deterministic receipt provenance",
+      "scope": "Define a versioned receipt manifest for a new benign local arithmetic example. Record source, artifact and toolchain identity and independently compare two local builds. Focus on the manifest/schema and reproducible parsing; do not duplicate Round 3 compiler artifact work.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required."
+    },
+    {
+      "slot_id": "SVMN-B02",
+      "issue": 333,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/333",
+      "round": 3,
+      "title": "SVM Notes: Exact fee rounding",
+      "scope": "Model basis-point allocation on fictional balances, demonstrate conservation and explicit rounding remainder, and compare against an independent arithmetic oracle. This is a new standalone educational model, not a live protocol or existing launchpad bounty.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required."
+    },
+    {
+      "slot_id": "SVMN-B03",
+      "issue": 334,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/334",
+      "round": 3,
+      "title": "SVM Notes: Portable checked arithmetic",
+      "scope": "Create a new synthetic checked-add/sub corpus, compare Linux and macOS results, and document versions and limitations. No live programs or network requirements.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required."
+    },
+    {
+      "slot_id": "SVMN-B04",
+      "issue": 335,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/335",
+      "round": 3,
+      "title": "SVM Notes: Proof and fixture evidence taxonomy",
+      "scope": "Create a machine-readable claim index for benign sample programs, separating model, compiled-program check, fixture and author-reported claims. Independently verify citations and scope.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required."
+    },
+    {
+      "slot_id": "SVMN-B05",
+      "issue": 336,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/336",
+      "round": 3,
+      "title": "SVM Notes: Bounded numerical equivalence",
+      "scope": "Explore conservative rational error bounds for a small synthetic numerical kernel; document assumptions and distinguish mathematical bounds from sampled results. No financial execution.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required."
     }
   ],
   "sync_source": "github:Solizardking/Crust"

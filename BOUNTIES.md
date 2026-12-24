@@ -10,13 +10,13 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 34 | **8.50 SOL** |
-| Available to earn (open, unclaimed) | 2 | 0.50 SOL |
+| **Total pool** | 39 | **9.75 SOL** |
+| Available to earn (open, unclaimed) | 7 | 1.75 SOL |
 | Claimed / active (in progress or awaiting review) | 11 | 2.75 SOL |
 | Accepted, awaiting payout | 21 | 5.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 8.50 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 9.75 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -56,6 +56,11 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 8.50
 | `R3-05` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: SIMD 0772 post-quantum finality evidence | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `R3-01` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: joint invariant reference model (Crust × Percolator) | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `R3-03` | [#321](https://github.com/Solizardking/Crust/issues/321) | Round 3: compiler artifact reproducibility | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `SVMN-B01` | [#332](https://github.com/Solizardking/Crust/issues/332) | SVM Notes: Deterministic receipt provenance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `SVMN-B02` | [#333](https://github.com/Solizardking/Crust/issues/333) | SVM Notes: Exact fee rounding | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `SVMN-B03` | [#334](https://github.com/Solizardking/Crust/issues/334) | SVM Notes: Portable checked arithmetic | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `SVMN-B04` | [#335](https://github.com/Solizardking/Crust/issues/335) | SVM Notes: Proof and fixture evidence taxonomy | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `SVMN-B05` | [#336](https://github.com/Solizardking/Crust/issues/336) | SVM Notes: Bounded numerical equivalence | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -78,6 +83,11 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 8.50
 | [#298 Bounty: independent replay of the PQ registry conformance and rebuild claims (0.25 SOL)](https://github.com/Solizardking/Crust/issues/298) | open | 5 | [@Solizardking](https://github.com/Solizardking/Crust/issues/298#issuecomment-8035730989) · 2026-12-24T14:12:33Z | [#300](https://github.com/Solizardking/Crust/pull/300) (merged, @Solizardking) |
 | [#305 Bounty: Rootbit × Crust rootbit-abi-1 ABI 1.0 conformance and rejection parity (0.25 SOL per slot)](https://github.com/Solizardking/Crust/issues/305) | open | 20 | [@Solizardking](https://github.com/Solizardking/Crust/issues/305#issuecomment-8037140618) · 2026-12-24T15:01:37Z | [#306](https://github.com/Solizardking/Crust/pull/306) (merged, @Solizardking), [#309](https://github.com/Solizardking/Crust/pull/309) (open, @boopy253), [#310](https://github.com/Solizardking/Crust/pull/310) (open, @boopy253), [#311](https://github.com/Solizardking/Crust/pull/311) (open, @chenyiheng162-byte), [#312](https://github.com/Solizardking/Crust/pull/312) (merged, @Solizardking), [#313](https://github.com/Solizardking/Crust/pull/313) (merged, @TranDuy-eth), [#317](https://github.com/Solizardking/Crust/pull/317) (merged, @Solizardking), [#323](https://github.com/Solizardking/Crust/pull/323) (merged, @Solizardking) |
 | [#321 Bounty (Round 3): Crust × Percolator, Lean-SVM & SIMD 0772 offline research (5 slots × 0.25 SOL)](https://github.com/Solizardking/Crust/issues/321) | open | 12 | [@chenyiheng162-byte](https://github.com/Solizardking/Crust/issues/321#issuecomment-8039143431) · 2026-12-24T16:15:37Z | [#322](https://github.com/Solizardking/Crust/pull/322) (merged, @Solizardking), [#323](https://github.com/Solizardking/Crust/pull/323) (merged, @Solizardking), [#324](https://github.com/Solizardking/Crust/pull/324) (merged, @Solizardking) |
+| [#332 [SVM Notes bounty] SVMN-B01: Deterministic receipt provenance (0.25 SOL)](https://github.com/Solizardking/Crust/issues/332) | open | 0 | — | — |
+| [#333 [SVM Notes bounty] SVMN-B02: Exact fee rounding (0.25 SOL)](https://github.com/Solizardking/Crust/issues/333) | open | 0 | — | — |
+| [#334 [SVM Notes bounty] SVMN-B03: Portable checked arithmetic (0.25 SOL)](https://github.com/Solizardking/Crust/issues/334) | open | 0 | — | — |
+| [#335 [SVM Notes bounty] SVMN-B04: Proof and fixture evidence taxonomy (0.25 SOL)](https://github.com/Solizardking/Crust/issues/335) | open | 0 | — | — |
+| [#336 [SVM Notes bounty] SVMN-B05: Bounded numerical equivalence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/336) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 14 | [@1032311094](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8038231353) · 2026-12-24T15:41:34Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 11 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8039247088) · 2026-12-24T16:19:29Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (open, @TANGJIE-0212) |
@@ -117,6 +127,11 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `R3-03` (#321): Round 3 slot R3-03. Open for activation: comment on #321 naming the slot and wait for maintainer activation before opening a PR (one slot per contributor unless approved). Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline synthetic research only. Deadline 2027-01-06. Held open under the one-active-slot-per-contributor rule: all current requesters hold active slots.
 - `R3-04` (#321): Round 3 slot R3-04. Activated for rjrajput-web3 11:12 AM ET Dec 24; submit PR against Solizardking/percolator-crust `crust` branch (baseline 661d3f2). PR pending. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline synthetic research only. Deadline 2027-01-06.
 - `R3-05` (#321): Round 3 slot R3-05. Activated for chenyiheng162-byte 11:12 AM ET Dec 24; submit PR against Solizardking/crypto-notes `main` branch (baseline 0a48c5b). PR pending. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline synthetic research only. Deadline 2027-01-06.
+- `SVMN-B01` (#332): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
+- `SVMN-B02` (#333): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
+- `SVMN-B03` (#334): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
+- `SVMN-B04` (#335): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
+- `SVMN-B05` (#336): Owner-approved independent SVM Notes bounty. Comment on the issue to request activation. Submission deadline 2027-01-06; payment only after review and acceptance. No stars or social posts required.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for TANGJIE-0212 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
