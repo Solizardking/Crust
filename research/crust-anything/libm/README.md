@@ -61,3 +61,12 @@ LEAN_NUM_THREADS=1 lean research/crust-anything/libm/CA10Proofs.lean
 
 ## AI Assistance Disclosure
 This submission was built with AI assistance (Antigravity). Every script, inventory count, lowered `.crust` artifact, `rustc 1.101.0` differential check (`9,310 / 9,310` exact matches), and Lean 4.36.0 proof was executed and verified locally on the host listed above and committed with `git commit -s`.
+
+
+## Direct Unmodified `rust-lang/libm` Crate Verification
+In addition to `run_differential.py`, all **16 `f32`/`f64`** generated `.crust` functions were verified directly against the **unmodified `rust-lang/libm` crate** @ `8f7436d260f000f054042545bb6e4c0d99fe35b2`, compiled offline with:
+- `CARGO_NET_OFFLINE=true cargo build --release`
+- `default-features = false, features = ["force-soft-floats"]`
+- `rustc 1.101.0 (4fe83d837 2026-12-22)` / `x86_64-unknown-linux-gnu`
+- Result (`real_libm_crate_receipt.json`): **`7,012 / 7,012` exact bit-for-bit matches (`0` mismatches)**.
+- Module-graph audit (`libm/src/math/mod.rs`): `copysignf16.rs`, `copysignf.rs`, `fabsf16.rs`, and `fabsf.rs` are unreferenced legacy standalone files (active modules are `copysign.rs` and `fabs.rs`).
