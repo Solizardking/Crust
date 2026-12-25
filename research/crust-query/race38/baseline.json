@@ -1,0 +1,433 @@
+{
+  "schema": "crust/cq-race38-baseline/v1",
+  "scope": "one repeat on one machine; compare ratios within this run only",
+  "label": "2026-12-25, rough, one repeat. Blood 0.0.19, cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0, Go 1.27.5, kova 0.2.0 (commit d5fbf30f0f47), Rust 1.100.1. Cold release build and release runs. x = C CPU time / program CPU time. run_limited marks a 120 s cap.",
+  "machine": {
+    "started": "2026-12-25T16:18:08.045530+00:00",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+    "kernel": "6.18.44-fc-v5705",
+    "memory": "MemTotal:        8216088 kB",
+    "versions": {
+      "blood": [
+        "blood 0.0.19 (#5e13f0cd, store vintage #c0ae8ad1)",
+        "Ubuntu clang version 18.1.3 (1ubuntu1)"
+      ],
+      "cc": [
+        "cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0",
+        "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "GNU Make 4.3",
+        "cmake version 3.28.3"
+      ],
+      "go": [
+        "go version go1.27.5 linux/amd64"
+      ],
+      "kova": [
+        "kova 0.2.0 (commit d5fbf30f0f47)"
+      ],
+      "rust": [
+        "rustc 1.100.1 (20ddd0171 2026-11-25)",
+        "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+      ]
+    },
+    "kova_sha256": "dcced81dbe2981fb0fbe16b51a61c06509b7af4283fcc0d8d9b8eb7259345367"
+  },
+  "harness": {
+    "repo": "https://github.com/kovalang-org/kova",
+    "commit": "4078d4728f9b5678b01ef0569c4d5d72aaf2ef04"
+  },
+  "pins": {
+    "jq": [
+      "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz",
+      "34f7186b86743a083a589741b6cea95293524108",
+      "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"
+    ],
+    "jaq": [
+      "https://github.com/01mf02/jaq",
+      "6ff4cef8c8ed6ad4bcf6684771e5776786896cfc"
+    ],
+    "gojq": [
+      "https://github.com/itchyny/gojq",
+      "7e9ea742b9009479cef9c3154ab22c1a3c9f10eb"
+    ],
+    "kjq": [
+      "https://github.com/kovalang-org/kjq",
+      "78e87e75ca5d8719a857439f37249139fc09e627"
+    ],
+    "blood": [
+      "https://github.com/anomalyco/blood",
+      "2d107f137191b2c89b36998034017627a48fbf34"
+    ],
+    "zq": [
+      "https://github.com/Enriquefft/zq",
+      "794f544380df7be5ffae9ac192dbfffd5392580c"
+    ]
+  },
+  "ranking": [
+    {
+      "language": "C",
+      "program": "jq",
+      "build_s": 24.97,
+      "build_x": 1.0,
+      "run_s": 0.6867,
+      "run_x": 1.0,
+      "run_limited": false,
+      "build_memory_mb": 88.6
+    },
+    {
+      "language": "Rust",
+      "program": "jaq",
+      "build_s": 111.5,
+      "build_x": 0.2239,
+      "run_s": 0.3076,
+      "run_x": 2.233,
+      "run_limited": false,
+      "build_memory_mb": 413.9
+    },
+    {
+      "language": "Go",
+      "program": "gojq",
+      "build_s": 5.955,
+      "build_x": 4.192,
+      "run_s": 0.6388,
+      "run_x": 1.075,
+      "run_limited": true,
+      "build_memory_mb": 197.4
+    },
+    {
+      "language": "Blood",
+      "program": "bjq",
+      "build_s": 78.56,
+      "build_x": 0.3178,
+      "run_s": 0.3014,
+      "run_x": 2.278,
+      "run_limited": true,
+      "build_memory_mb": 654.7
+    },
+    {
+      "language": "Kova",
+      "program": "kjq",
+      "build_s": 0.636,
+      "build_x": 39.25,
+      "run_s": 0.09268,
+      "run_x": 7.41,
+      "run_limited": false,
+      "build_memory_mb": 108.0
+    }
+  ],
+  "checks": {
+    "jq": {
+      "own": 879,
+      "wrong": {
+        "defs": "exit 3"
+      }
+    },
+    "jaq": {
+      "own": 663,
+      "wrong": {}
+    },
+    "gojq": {
+      "own": 773,
+      "wrong": {
+        "reduce": "stopped"
+      }
+    },
+    "bjq": {
+      "own": 832,
+      "wrong": {
+        "upto": "exit 5",
+        "ex-implode": "exit 5",
+        "reduce": "stopped",
+        "repeat": "exit 5",
+        "from": "exit 5",
+        "pyramid": "exit 5"
+      }
+    },
+    "kjq": {
+      "own": 878,
+      "wrong": {}
+    }
+  },
+  "binaries_sha256": {
+    "jq": "fa9543d65186b87c5306baef1de673dfe908806d97bd2305165f8f0b711d13b0",
+    "jaq": "d0af6d9df6670a4d580b459924b4bfd80e315dccb802c1ead0a0b5f956a88af5",
+    "gojq": "eeb259e8f0c79d20a9293a1cc0cef4088acce321a02cef2cd206ec7d0267cc1c",
+    "bjq": "e6d91625f561456230434b4a4522ce7acffea0e42e4ed6bcc77fb5dc38f1b194",
+    "kjq": "6239623c3e7fe7d986bdaa2ca2d8a7aebb54b1413cd37bb927667df5d50a7f87"
+  },
+  "run_seconds": {
+    "empty": {
+      "jq": 1.0908,
+      "jaq": 1.0747,
+      "gojq": 0.7003,
+      "bjq": 0.4548,
+      "kjq": 0.0994
+    },
+    "bf-fib": {
+      "jq": 1.1013,
+      "jaq": 0.5759,
+      "gojq": 0.5917,
+      "bjq": 0.5784,
+      "kjq": 0.1552
+    },
+    "defs": {
+      "jq": 0.0142,
+      "jaq": 0.0578,
+      "gojq": 1.0886,
+      "bjq": 0.0629,
+      "kjq": 0.0381
+    },
+    "upto": {
+      "jq": 0.5634,
+      "jaq": 0.0085,
+      "gojq": 0.193,
+      "bjq": 0.1086,
+      "kjq": 0.0023
+    },
+    "reduce-update": {
+      "jq": 0.8238,
+      "jaq": 0.0127,
+      "gojq": 1.0637,
+      "bjq": 0.2434,
+      "kjq": 0.006
+    },
+    "reverse": {
+      "jq": 0.6363,
+      "jaq": 0.0514,
+      "gojq": 0.3118,
+      "bjq": 0.1262,
+      "kjq": 0.0359
+    },
+    "sort": {
+      "jq": 0.7402,
+      "jaq": 0.1273,
+      "gojq": 0.6632,
+      "bjq": 0.2552,
+      "kjq": 0.2342
+    },
+    "group-by": {
+      "jq": 2.5782,
+      "jaq": 0.3717,
+      "gojq": 1.3402,
+      "bjq": 0.8395,
+      "kjq": 0.302
+    },
+    "min-max": {
+      "jq": 0.2925,
+      "jaq": 0.1894,
+      "gojq": 0.3338,
+      "bjq": 0.1792,
+      "kjq": 0.0446
+    },
+    "add": {
+      "jq": 0.7776,
+      "jaq": 0.5197,
+      "gojq": 0.7079,
+      "bjq": 0.531,
+      "kjq": 0.1906
+    },
+    "kv": {
+      "jq": 0.1876,
+      "jaq": 0.1556,
+      "gojq": 0.1714,
+      "bjq": 0.0837,
+      "kjq": 0.0653
+    },
+    "kv-update": {
+      "jq": 0.537,
+      "jaq": 0.1851,
+      "gojq": 0.3674,
+      "bjq": 0.1006,
+      "kjq": 0.086
+    },
+    "kv-entries": {
+      "jq": 1.1359,
+      "jaq": 0.6689,
+      "gojq": 0.8575,
+      "bjq": 0.2009,
+      "kjq": 0.1336
+    },
+    "ex-implode": {
+      "jq": 1.1342,
+      "jaq": 0.7285,
+      "gojq": 0.5976,
+      "bjq": 0.1076,
+      "kjq": 0.1513
+    },
+    "reduce": {
+      "jq": 0.9189,
+      "jaq": 0.7902,
+      "gojq": 120,
+      "bjq": 120,
+      "kjq": 0.3803
+    },
+    "try-catch": {
+      "jq": 0.3222,
+      "jaq": 0.2894,
+      "gojq": 0.3912,
+      "bjq": 0.2965,
+      "kjq": 0.1035
+    },
+    "repeat": {
+      "jq": 0.8026,
+      "jaq": 0.2135,
+      "gojq": 0.6222,
+      "bjq": 0.0585,
+      "kjq": 0.0935
+    },
+    "from": {
+      "jq": 0.9043,
+      "jaq": 0.5315,
+      "gojq": 0.631,
+      "bjq": 0.3188,
+      "kjq": 0.196
+    },
+    "last": {
+      "jq": 0.219,
+      "jaq": 0.0418,
+      "gojq": 0.2543,
+      "bjq": 0.0736,
+      "kjq": 0.0367
+    },
+    "pyramid": {
+      "jq": 0.5005,
+      "jaq": 0.5245,
+      "gojq": 0.9053,
+      "bjq": 0.1551,
+      "kjq": 0.6153
+    },
+    "tree-contains": {
+      "jq": 1.4231,
+      "jaq": 0.1656,
+      "gojq": 0.3393,
+      "bjq": 12.5257,
+      "kjq": 0.2635
+    },
+    "tree-flatten": {
+      "jq": 0.3587,
+      "jaq": 0.8238,
+      "gojq": 0.0132,
+      "bjq": 0.0936,
+      "kjq": 0.0043
+    },
+    "tree-update": {
+      "jq": 1.1216,
+      "jaq": 0.45,
+      "gojq": 0.9197,
+      "bjq": 0.5935,
+      "kjq": 0.2037
+    },
+    "tree-paths": {
+      "jq": 0.3117,
+      "jaq": 0.2317,
+      "gojq": 0.564,
+      "bjq": 0.5163,
+      "kjq": 0.1405
+    },
+    "to-fromjson": {
+      "jq": 0.4572,
+      "jaq": 0.0822,
+      "gojq": 0.0637,
+      "bjq": 0.0132,
+      "kjq": 0.0104
+    },
+    "ack": {
+      "jq": 0.5872,
+      "jaq": 0.6896,
+      "gojq": 0.452,
+      "bjq": 0.644,
+      "kjq": 0.1489
+    },
+    "range-prop": {
+      "jq": 0.2926,
+      "jaq": 0.444,
+      "gojq": 0.2009,
+      "bjq": 0.1779,
+      "kjq": 0.1007
+    },
+    "cumsum": {
+      "jq": 0.3543,
+      "jaq": 0.2777,
+      "gojq": 0.5435,
+      "bjq": 0.3192,
+      "kjq": 0.0863
+    },
+    "cumsum-xy": {
+      "jq": 0.5322,
+      "jaq": 0.449,
+      "gojq": 0.7611,
+      "bjq": 0.467,
+      "kjq": 0.1404
+    },
+    "str-slice": {
+      "jq": 0.5982,
+      "jaq": 0.1698,
+      "gojq": 0.1542,
+      "bjq": 0.3958,
+      "kjq": 0.1737
+    },
+    "zq-tiny": {
+      "jq": 0.2008,
+      "jaq": 0.2602,
+      "gojq": 0.2082,
+      "bjq": 0.1291,
+      "kjq": 0.0331
+    },
+    "zq-id": {
+      "jq": 2.8501,
+      "jaq": 2.4189,
+      "gojq": 4.5514,
+      "bjq": 0.216,
+      "kjq": 0.3518
+    },
+    "zq-complex": {
+      "jq": 5.1779,
+      "jaq": 10.9424,
+      "gojq": 11.3671,
+      "bjq": 1.686,
+      "kjq": 1.0518
+    },
+    "zq-select": {
+      "jq": 2.0628,
+      "jaq": 2.2172,
+      "gojq": 5.4468,
+      "bjq": 0.132,
+      "kjq": 0.3704
+    },
+    "zq-select-wide": {
+      "jq": 2.3168,
+      "jaq": 1.3164,
+      "gojq": 3.2907,
+      "bjq": 0.1996,
+      "kjq": 0.3139
+    },
+    "blood-levels": {
+      "jq": 0.4394,
+      "jaq": 0.2658,
+      "gojq": 0.6644,
+      "bjq": 0.0272,
+      "kjq": 0.0353
+    },
+    "blood-select": {
+      "jq": 0.3292,
+      "jaq": 0.3518,
+      "gojq": 0.6741,
+      "bjq": 0.029,
+      "kjq": 0.0526
+    },
+    "blood-array": {
+      "jq": 0.3782,
+      "jaq": 0.3315,
+      "gojq": 0.6539,
+      "bjq": 0.0269,
+      "kjq": 0.0614
+    }
+  },
+  "cq": {
+    "correct": 0,
+    "of": 38,
+    "outcomes": {
+      "exit 64": 38
+    },
+    "ranked": false
+  }
+}
