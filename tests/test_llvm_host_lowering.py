@@ -10,6 +10,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 HERMETIC = ROOT / "research/llvm-host/hermetic"
 sys.path.insert(0, str(HERMETIC))
+import host  # noqa: E402
 import lower_u64  # noqa: E402
 
 sys.path.remove(str(HERMETIC))
@@ -49,6 +50,59 @@ class HostLoweringTests(unittest.TestCase):
         for view in (lower_u64.c_header, lower_u64.zig_interface):
             self.assertEqual(view(base), view("fn f(a: u64) -> u64 { a + 1 }"))
             self.assertNotEqual(view(base), view("fn f(a: u64, b: u64) -> u64 { a }"))
+
+
+HOST = "fn f(t: bytes, n: u64, out: mut bytes, w: mut words) -> u64 {{ {} }}"
+HOST_REFUSED = {
+    "write to a read-only slice": "t[0] = 1; 0",
+    "assignment to a plain let": "let a = 1; a = 2; a",
+    "assignment to a parameter": "n = 2; n",
+    "slice used as a number": "t + 1",
+    "index of a number": "n[0]",
+    "while without a limit": "while n > 0 { } 0",
+    "loop variable changed": "for i in 0 to n { i = 1; } 0",
+    "loop variable used after the loop": "for i in 0 to n { } i",
+    "unused value": "if n == 0 { 1 } else { 2 } n",
+    "missing result": "let a = 1;",
+    "code after return": "return 1; let a = 2; a",
+    "bool stored in a slice": "out[0] = true; 0",
+    "core-only builtin": "muldiv(n, n, 7)",
+    "recursion": "f(t, n, out, w)",
+}
+
+
+class HostDialectTests(unittest.TestCase):
+    def test_refuses_unsafe_or_meaningless_programs(self):
+        for name, body in HOST_REFUSED.items():
+            with self.subTest(name), self.assertRaises((lower_u64.Unsupported, host.CompileError)):
+                host.lower(HOST.format(body))
+
+    def test_a_mut_slice_cannot_be_passed_twice(self):
+        helper = "fn g(a: {}, b: mut bytes) -> u64 {{ b[0] = len(a); 0 }}\n"
+        for typ in ("bytes", "mut bytes"):
+            with self.assertRaises(host.CompileError):
+                host.lower(helper.format(typ) + HOST.format("g(out, out)"))
+        host.lower(helper.format("bytes") + HOST.format("g(t, out)"))
+
+    def test_reference_traps(self):
+        run = host.Interpreter(HOST.format("for i in 0 to n { out[i] = t[i] + 1; } w[0] = n; n")).call
+        out, words = bytearray(3), [0]
+        self.assertEqual((run("f", b"ab", 2, out, words), out, words), (2, bytearray(b"bc\0"), [2]))
+        for text, count in ((b"ab", 3), (b"abcd", 4), (b"a\xff", 2)):
+            with self.assertRaises(host.CrustTrap):
+                run("f", text, count, bytearray(3), [0])
+        loop = host.Interpreter("fn f(n: u64) -> u64 { let mut i = 0; while i < n limit 5 { i = i + 1; } i }").call
+        self.assertEqual(loop("f", 5), 5)
+        with self.assertRaises(host.CrustTrap):
+            loop("f", 6)
+
+    def test_core_language_still_rejects_the_dialect(self):
+        from compiler.errors import CompileError
+        from compiler.interp import load_module
+        for source in (HOST.format("0"), "fn f(n: u64) -> u64 { let mut a = n; a }",
+                       "fn f(n: u64) -> u64 { for i in 0 to n { } 0 }"):
+            with self.assertRaises(CompileError):
+                load_module(source)
 
 
 if __name__ == "__main__":

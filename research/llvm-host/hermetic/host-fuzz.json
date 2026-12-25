@@ -1,0 +1,26 @@
+{
+  "schema": "crust/host-dialect-fuzz/v1",
+  "zig_sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee",
+  "core_interpreter_parity": {
+    "programs": 400,
+    "inputs": 20000,
+    "traps": 14128,
+    "mismatches": 0
+  },
+  "compiled": {
+    "programs": 600,
+    "inputs": 36000,
+    "traps": 28945,
+    "inputs_that_changed_a_slice": 9776,
+    "source_sha256": "2561d2eea9366662b7d5b55e90dffa5203669a44760e313b93f13de4fce0dac0",
+    "ir_sha256": "048d1f322dca955659f7c114b1500e6b1a3dbd54ac47ac75f1405bd62dfa462a",
+    "mismatches": {
+      "O0": 0,
+      "O1": 0,
+      "O2": 0,
+      "O3": 0,
+      "Os": 0,
+      "Oz": 0
+    }
+  }
+}

@@ -66,6 +66,22 @@ byte-identical to a clean build of the same sources. The benchmark fails if it i
 It refuses policies, recursion, `match`, `trap()`, `muldiv`, `ceildiv` and strings. Overflow, underflow and division
 by zero trap as they do in the interpreter, and the output is left untouched.
 
+## Host Crust: slices and loops
+
+`host.py` is a separate dialect for host code. It adds `bytes`, `words` and their `mut` forms as parameters, `s[i]`, `s[i] = e`,
+`len(s)`, `let mut`, `for i in a to b { }` and `while c limit n { }`. Every index is checked, storing more than 255 in a byte traps, a `while`
+that passes its limit traps, and recursion is refused, so every call ends. It subclasses the core parser. The core language,
+the sBPF compiler and the Lean backend still reject all of this syntax.
+
+`fuzz_host.py` checks it, with results in `host-fuzz.json`:
+
+- The host interpreter matched the core Crust interpreter on 20,000 inputs that use only core syntax.
+- 600 random programs with slices and loops matched the host interpreter at all six optimization levels on 36,000 inputs, including slice
+  contents after a trap. Guard bytes around each slice were never touched.
+
+After a trap, earlier writes to a `mut` slice remain. C, C++ and Zig callers must not pass overlapping writable slices.
+There are no Lean proofs for this dialect.
+
 ## Limits
 
 - This is finite testing, not a proof about LLVM, Clang, Zig, the linker or the lowering.
