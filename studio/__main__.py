@@ -606,6 +606,12 @@ class LocalHandler(BaseHTTPRequestHandler):
         return
 
 
+class StudioServer(ThreadingHTTPServer):
+    # Windows lets two programs share a port when address reuse is on, so a second Studio would start
+    # instead of being told that the port is taken.
+    allow_reuse_address = os.name != "nt"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     default_port = int(os.environ.get("PORT", "8040"))
@@ -619,7 +625,7 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
-    with ThreadingHTTPServer((args.host, args.port), LocalHandler) as server:
+    with StudioServer((args.host, args.port), LocalHandler) as server:
         server.public_mode = bool(args.public)
         server.site = args.site
         mode = "public cloud" if server.public_mode else "local loopback"
