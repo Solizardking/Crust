@@ -36,9 +36,10 @@ Four slots, 1 SOL in total. MPL-09 leaves out hashing and Merkle proofs, because
 - The only network use allowed is a read-only download of the deployed program. No real wallets, funds, signing or deployment.
 - If a comparison seems to show a security problem in a live program, stop and tell the maintainer privately. Do not publish it.
 - One active slot per GitHub account across Crust. Disclose AI assistance and sign off each commit.
+- After acceptance, payouts go through [crust.trade/claim](https://crust.trade/claim) or
+  [contribute.crust.trade](https://contribute.crust.trade). Never post a wallet address on an issue.
 
 ## Before opening these
 
 - MPL-01 to MPL-05 are open and unclaimed.
-- On 2026-12-25 the ledger listed 55 accepted slots, 13.75 SOL in total, still waiting for a payout address.
 - The owner still needs to approve the 1 SOL and set a deadline.
