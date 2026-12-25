@@ -10,6 +10,8 @@ on:
       - verify/profiles.py
       - verify/sbpf.py
       - .github/workflows/action-smoke.yml
+  # Manual run, so every supported mode can be checked on a hosted runner before a release.
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -27,6 +29,20 @@ jobs:
       - uses: ./
         with:
           spec: chains/examples/solana_transfer.crust
+      - name: Install elan and the pinned Lean toolchain for gate mode
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh \
+            | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+          "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+      - uses: ./
+        id: gate
+        with:
+          mode: gate
+      - name: Check gate result category
+        env:
+          FIDELITY: ${{ steps.gate.outputs.fidelity }}
+        run: test "$FIDELITY" = model-level
       - uses: ./
         id: compile
         with:
