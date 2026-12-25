@@ -4,18 +4,57 @@
   "pinned_commit": "8f7436d260f000f054042545bb6e4c0d99fe35b2",
   "license": "MIT",
   "inventory_total_active_bodies": 443,
-  "generated_count": 24,
-  "type_checked_count": 24,
-  "blocked_count": 419,
+  "generated_count": 33,
+  "type_checked_count": 33,
+  "blocked_count": 410,
   "hand_ported_counted_as_automatic": 0,
   "artifact_path": "bounties/ca10_work/Crust/research/crust-anything/libm/generated/libm_core.crust",
-  "artifact_sha256": "87438f87d4ccdf312e7c9f6f1a78eb5ec292088fa259e99f185c56d61eeff370",
+  "artifact_sha256": "4ac1db974019cfae802a98928b6cee0d788ec867d97b2db0fba405298dd29280",
   "widths_emitted": [
     16,
     32,
     64
   ],
   "entries": [
+    {
+      "id": "libm/src/math/ceil.rs:6:ceilf16",
+      "name": "ceilf16",
+      "file": "libm/src/math/ceil.rs",
+      "line": 6,
+      "helper": "ceil",
+      "float_type": "f16",
+      "width": 16,
+      "arity": 1,
+      "source_body_sha256": "04e5543b2b1e312b5ce0d7360e0fe82c88822f38e49a5559829dfd8b0aaa1c02",
+      "crust_fn_sha256": "e2e75b65d73a3165931002505fac13d8a8472d14602b02b1533567bcba89a366",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/ceil.rs:14:ceilf",
+      "name": "ceilf",
+      "file": "libm/src/math/ceil.rs",
+      "line": 14,
+      "helper": "ceil",
+      "float_type": "f32",
+      "width": 32,
+      "arity": 1,
+      "source_body_sha256": "cc73ee5293082dae03ebe8f822f43cb4593eb19988e399746f0c543dc52895ca",
+      "crust_fn_sha256": "39a9e6a16b6d05cfdba6cb2d59c6c2c7b68790de39c7c04a9f821de6889b6db5",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/ceil.rs:28:ceil",
+      "name": "ceil",
+      "file": "libm/src/math/ceil.rs",
+      "line": 28,
+      "helper": "ceil",
+      "float_type": "f64",
+      "width": 64,
+      "arity": 1,
+      "source_body_sha256": "afd865a48008c6b803851139960749526d6eb25128f9d2d1fea64d87b54081d5",
+      "crust_fn_sha256": "9ae01fbfc8d142a7947ad6bac3927e212108174f8f5e8e24d47f9125a9056dde",
+      "type_checked": true
+    },
     {
       "id": "libm/src/math/copysign.rs:7:copysignf16",
       "name": "copysignf16",
@@ -92,6 +131,45 @@
       "arity": 1,
       "source_body_sha256": "2bba9c9f0a6b09d3e594e0c3f41aa1f80d8c9e301e8054b649f737aacf7a3054",
       "crust_fn_sha256": "bdc9533905efd372cdff79b5166bd28cfac812c239746ba9ff0b0b4a30fd7876",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/floor.rs:6:floorf16",
+      "name": "floorf16",
+      "file": "libm/src/math/floor.rs",
+      "line": 6,
+      "helper": "floor",
+      "float_type": "f16",
+      "width": 16,
+      "arity": 1,
+      "source_body_sha256": "9cf210973fd79eb054cafd02ad08f54a54c853077acd13fc3f21f18561bb42f1",
+      "crust_fn_sha256": "926602c7cea2c3d65ca70f09a364e3eb9bae508b650a1a8c33e6439cd5930481",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/floor.rs:14:floor",
+      "name": "floor",
+      "file": "libm/src/math/floor.rs",
+      "line": 14,
+      "helper": "floor",
+      "float_type": "f64",
+      "width": 64,
+      "arity": 1,
+      "source_body_sha256": "8c1fefe39b4f945b6bf2b1ba39ea5ce69ba041556aa9fca078780e620f7a1b33",
+      "crust_fn_sha256": "1700634aec2c6dc3d9fd974a8d89211992cf23de7563671aa6c4d8272bf45767",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/floor.rs:29:floorf",
+      "name": "floorf",
+      "file": "libm/src/math/floor.rs",
+      "line": 29,
+      "helper": "floor",
+      "float_type": "f32",
+      "width": 32,
+      "arity": 1,
+      "source_body_sha256": "ef49225285c375820c6f6329407ead5836cf7c51c09e7578fe38fdfc8e62c3ce",
+      "crust_fn_sha256": "d4539547011945ed32cf64e337ef3767ce6e74b80fed1f37b119a1806c5b67ce",
       "type_checked": true
     },
     {
@@ -326,6 +404,45 @@
       "arity": 2,
       "source_body_sha256": "4596f215f44bc6f0291ebb8aa40842a047cf8ae0d075f724cd47495117bd602b",
       "crust_fn_sha256": "6d916af298cd1881ada63f57fd1f179e2d19e3e0aa8dc614f899afde62911090",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/trunc.rs:6:truncf16",
+      "name": "truncf16",
+      "file": "libm/src/math/trunc.rs",
+      "line": 6,
+      "helper": "trunc",
+      "float_type": "f16",
+      "width": 16,
+      "arity": 1,
+      "source_body_sha256": "042f71ef03b13f7a6b987abc5a2d00ed190e9caddb2198644d2146213291fc24",
+      "crust_fn_sha256": "8d0477afd5b7fdb3a0daebcb4ef4254d6169ccb539191424d92a19f6334222d5",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/trunc.rs:14:truncf",
+      "name": "truncf",
+      "file": "libm/src/math/trunc.rs",
+      "line": 14,
+      "helper": "trunc",
+      "float_type": "f32",
+      "width": 32,
+      "arity": 1,
+      "source_body_sha256": "f114d733e2ff97ef009dfe5248d29a6c97a0123294d8317edb1b86a8e95b4ace",
+      "crust_fn_sha256": "6f4a8a44b64e6a230e788750a6d6274cdc7d0f06535149c277294e8b5efb82ae",
+      "type_checked": true
+    },
+    {
+      "id": "libm/src/math/trunc.rs:28:trunc",
+      "name": "trunc",
+      "file": "libm/src/math/trunc.rs",
+      "line": 28,
+      "helper": "trunc",
+      "float_type": "f64",
+      "width": 64,
+      "arity": 1,
+      "source_body_sha256": "e4941c9014cdef8faf6ac9e6f8a9a24ea333cd61cdf3715662b14c70fca69be4",
+      "crust_fn_sha256": "96674cb17f690e955809f9c43b8810c49a380a8efdcd566581da9a273d0d3691",
       "type_checked": true
     }
   ]

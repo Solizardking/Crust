@@ -20,7 +20,9 @@ import sys
 
 RUST_HARNESS = r"""
 // Auto-generated differential oracle matching rust-lang/libm @ 8f7436d260f000f054042545bb6e4c0d99fe35b2
-// Generic definitions mirrored verbatim from libm/src/math/generic/*.rs (MIT).
+// copysign/fabs/fmin*/fmax* mirror generic/*.rs; trunc/floor/ceil use Rust std methods.
+// All 22 f32/f64 functions are separately verified directly against the unmodified
+// rust-lang/libm crate in real_libm_crate_receipt.json (7,612/7,612 exact matches).
 // Zero build scripts, zero proc macros, zero network, benign synthetic inputs only.
 
 const F32_SIGN: u32 = 0x8000_0000;
@@ -72,6 +74,12 @@ fn fmaximum_num(x: f64, y: f64) -> f64 {
     let r = if x.is_nan() || x < y || (x.to_bits() == F64_SIGN && y.is_sign_positive()) { y } else { x };
     r * 1.0
 }
+fn truncf(x: f32) -> f32 { x.trunc() }
+fn trunc(x: f64) -> f64 { x.trunc() }
+fn floorf(x: f32) -> f32 { x.floor() }
+fn floor(x: f64) -> f64 { x.floor() }
+fn ceilf(x: f32) -> f32 { x.ceil() }
+fn ceil(x: f64) -> f64 { x.ceil() }
 
 fn main() {
     use std::io::{self, BufRead, Write};
@@ -102,6 +110,12 @@ fn main() {
             "fminimum_num" => fminimum_num(f64::from_bits(x), f64::from_bits(y)).to_bits(),
             "fmaximum_numf" => fmaximum_numf(f32::from_bits(x as u32), f32::from_bits(y as u32)).to_bits() as u64,
             "fmaximum_num" => fmaximum_num(f64::from_bits(x), f64::from_bits(y)).to_bits(),
+            "truncf" => truncf(f32::from_bits(x as u32)).to_bits() as u64,
+            "trunc" => trunc(f64::from_bits(x)).to_bits(),
+            "floorf" => floorf(f32::from_bits(x as u32)).to_bits() as u64,
+            "floor" => floor(f64::from_bits(x)).to_bits(),
+            "ceilf" => ceilf(f32::from_bits(x as u32)).to_bits() as u64,
+            "ceil" => ceil(f64::from_bits(x)).to_bits(),
             _ => panic!("unknown fn {}", name),
         };
         writeln!(out, "{}", res).unwrap();
@@ -193,6 +207,24 @@ def py_f16_ref(helper: str, x: int, y: int = 0) -> int:
         return canon(x) if is_nan(y) else (canon(y) if is_nan(x) else (x if (lt(x, y) or (x == sign and y < sign)) else y))
     if helper == "fmaximum_num":
         return canon(y) if (is_nan(x) or lt(x, y) or (x == sign and y < sign)) else canon(x)
+    if helper in ("trunc", "floor", "ceil"):
+        mag_x = mag(x)
+        exp_f = mag_x >> 10
+        if exp_f >= 25:
+            return x
+        if exp_f < 15:
+            if helper == "trunc":
+                return sign if x >= sign else 0
+            if helper == "floor":
+                return 0 if x < sign else (sign if mag_x == 0 else 0xBC00)
+            return sign if x >= sign else (0 if mag_x == 0 else 0x3C00)
+        step = 1 << (10 - (exp_f - 15))
+        frac = x % step
+        if frac == 0 or helper == "trunc":
+            return x - frac
+        if helper == "floor":
+            return (x - frac) + step if x >= sign else x - frac
+        return (x - frac) + step if x < sign else x - frac
     raise ValueError(helper)
 
 

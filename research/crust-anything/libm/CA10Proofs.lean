@@ -1,5 +1,5 @@
 /-
-  CA-10 Formal Equivalence Proofs (Lean 4.36.0, zero sorry, pure core).
+  CA-10 Formal Equivalence Proofs (Lean 4.36.0 + Std.Tactic.BVDecide, zero Mathlib, zero sorry).
   Proves that the checked-u64 arithmetic emitted by lower_libm.py for
   fabs (f16, f32, f64) and copysign (f16, f32, f64) equals the exact
   IEEE-754 bitwise specification for ALL in-width inputs.

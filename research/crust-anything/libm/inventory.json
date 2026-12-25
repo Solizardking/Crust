@@ -4,20 +4,53 @@
   "pinned_commit": "8f7436d260f000f054042545bb6e4c0d99fe35b2",
   "license": "MIT",
   "files_scanned": 168,
+  "unreferenced_top_level_files": [
+    "libm/src/math/copysignf.rs",
+    "libm/src/math/copysignf128.rs",
+    "libm/src/math/copysignf16.rs",
+    "libm/src/math/fabsf.rs",
+    "libm/src/math/fabsf128.rs",
+    "libm/src/math/fabsf16.rs",
+    "libm/src/math/fdimf.rs",
+    "libm/src/math/fdimf128.rs",
+    "libm/src/math/fdimf16.rs",
+    "libm/src/math/floorf.rs",
+    "libm/src/math/floorf128.rs",
+    "libm/src/math/floorf16.rs",
+    "libm/src/math/fmodf.rs",
+    "libm/src/math/fmodf128.rs",
+    "libm/src/math/fmodf16.rs",
+    "libm/src/math/ldexpf.rs",
+    "libm/src/math/ldexpf128.rs",
+    "libm/src/math/ldexpf16.rs",
+    "libm/src/math/roundf.rs",
+    "libm/src/math/roundf128.rs",
+    "libm/src/math/roundf16.rs",
+    "libm/src/math/scalbnf.rs",
+    "libm/src/math/scalbnf128.rs",
+    "libm/src/math/scalbnf16.rs",
+    "libm/src/math/sqrtf.rs",
+    "libm/src/math/sqrtf128.rs",
+    "libm/src/math/sqrtf16.rs",
+    "libm/src/math/truncf.rs",
+    "libm/src/math/truncf128.rs",
+    "libm/src/math/truncf16.rs"
+  ],
   "excluded_cfg_test_mod_blocks": 33,
   "total_active_bodies": 443,
   "status_counts": {
-    "blocked": 415,
-    "lowerable_ieee754_bits": 28
+    "blocked": 410,
+    "lowerable_ieee754_bits": 33
   },
   "blocked_reason_counts": {
-    "native_float_transcendental_or_bit_ops": 157,
     "support_trait_or_infra": 151,
+    "native_float_transcendental_or_bit_ops": 131,
+    "unreferenced_legacy_standalone_file": 30,
     "imperative_loop_unsupported_in_core_crust": 27,
     "arch_specific_backend": 24,
     "generic_template_source": 23,
-    "arch_dispatch_macro_with_transcendental_or_complex_body": 18,
-    "float_width_exceeds_u64_f128": 10,
+    "float_width_exceeds_u64_f128": 11,
+    "arch_dispatch_macro_with_transcendental_or_complex_body": 8,
     "generic_function_signature": 3,
     "macro_invocation_unsupported": 1,
     "non_scalar_or_unsupported_signature": 1
@@ -977,9 +1010,15 @@
         "super::generic::ceil"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "ceil",
+        "float_type": "f16",
+        "width": 16,
+        "arity": 1,
+        "has_select_implementation": false
+      }
     },
     {
       "id": "libm/src/math/ceil.rs:14:ceilf",
@@ -997,9 +1036,15 @@
         "super::generic::ceil"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "ceil",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/ceil.rs:28:ceil",
@@ -1018,9 +1063,15 @@
         "super::generic::ceil"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "ceil",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/ceil.rs:44:ceilf128",
@@ -1040,8 +1091,13 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "blocked_reason": "float_width_exceeds_u64_f128",
+      "lowering_meta": {
+        "helper": "ceil",
+        "float_type": "f128",
+        "width": 128,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/copysign.rs:7:copysignf16",
@@ -1161,15 +1217,9 @@
         "super::generic::copysign"
       ],
       "license": "MIT",
-      "status": "lowerable_ieee754_bits",
-      "blocked_reason": "",
-      "lowering_meta": {
-        "helper": "copysign",
-        "float_type": "f32",
-        "width": 32,
-        "arity": 2,
-        "has_select_implementation": false
-      }
+      "status": "blocked",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
+      "lowering_meta": null
     },
     {
       "id": "libm/src/math/copysignf128.rs:6:copysignf128",
@@ -1187,13 +1237,8 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "float_width_exceeds_u64_f128",
-      "lowering_meta": {
-        "helper": "copysign",
-        "float_type": "f128",
-        "width": 128,
-        "arity": 2
-      }
+      "blocked_reason": "unreferenced_legacy_standalone_file",
+      "lowering_meta": null
     },
     {
       "id": "libm/src/math/copysignf16.rs:6:copysignf16",
@@ -1210,15 +1255,9 @@
         "super::generic::copysign"
       ],
       "license": "MIT",
-      "status": "lowerable_ieee754_bits",
-      "blocked_reason": "",
-      "lowering_meta": {
-        "helper": "copysign",
-        "float_type": "f16",
-        "width": 16,
-        "arity": 2,
-        "has_select_implementation": false
-      }
+      "status": "blocked",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
+      "lowering_meta": null
     },
     {
       "id": "libm/src/math/cos.rs:49:cos",
@@ -1834,15 +1873,9 @@
         "super::generic::fabs"
       ],
       "license": "MIT",
-      "status": "lowerable_ieee754_bits",
-      "blocked_reason": "",
-      "lowering_meta": {
-        "helper": "fabs",
-        "float_type": "f32",
-        "width": 32,
-        "arity": 1,
-        "has_select_implementation": true
-      }
+      "status": "blocked",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
+      "lowering_meta": null
     },
     {
       "id": "libm/src/math/fabsf128.rs:6:fabsf128",
@@ -1860,13 +1893,8 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "float_width_exceeds_u64_f128",
-      "lowering_meta": {
-        "helper": "fabs",
-        "float_type": "f128",
-        "width": 128,
-        "arity": 1
-      }
+      "blocked_reason": "unreferenced_legacy_standalone_file",
+      "lowering_meta": null
     },
     {
       "id": "libm/src/math/fabsf16.rs:6:fabsf16",
@@ -1883,15 +1911,9 @@
         "super::generic::fabs"
       ],
       "license": "MIT",
-      "status": "lowerable_ieee754_bits",
-      "blocked_reason": "",
-      "lowering_meta": {
-        "helper": "fabs",
-        "float_type": "f16",
-        "width": 16,
-        "arity": 1,
-        "has_select_implementation": false
-      }
+      "status": "blocked",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
+      "lowering_meta": null
     },
     {
       "id": "libm/src/math/fdim.rs:11:fdimf16",
@@ -1989,7 +2011,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -2008,7 +2030,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -2027,7 +2049,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -2047,9 +2069,15 @@
         "super::generic::floor"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "floor",
+        "float_type": "f16",
+        "width": 16,
+        "arity": 1,
+        "has_select_implementation": false
+      }
     },
     {
       "id": "libm/src/math/floor.rs:14:floor",
@@ -2068,9 +2096,15 @@
         "super::generic::floor"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "floor",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/floor.rs:29:floorf",
@@ -2088,9 +2122,15 @@
         "super::generic::floor"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "floor",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/floor.rs:44:floorf128",
@@ -2110,8 +2150,13 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "blocked_reason": "float_width_exceeds_u64_f128",
+      "lowering_meta": {
+        "helper": "floor",
+        "float_type": "f128",
+        "width": 128,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/floorf.rs:5:floorf",
@@ -2130,7 +2175,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -2149,7 +2194,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -2168,7 +2213,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -3087,7 +3132,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -3106,7 +3151,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -3125,7 +3170,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -4596,7 +4641,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -4615,7 +4660,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -4634,7 +4679,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -5630,7 +5675,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -5649,7 +5694,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -5668,7 +5713,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -5767,7 +5812,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -5786,7 +5831,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -5805,7 +5850,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -6060,7 +6105,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -6079,7 +6124,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -6099,7 +6144,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -9207,9 +9252,15 @@
         "super::generic::trunc"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "trunc",
+        "float_type": "f16",
+        "width": 16,
+        "arity": 1,
+        "has_select_implementation": false
+      }
     },
     {
       "id": "libm/src/math/trunc.rs:14:truncf",
@@ -9227,9 +9278,15 @@
         "super::generic::trunc"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "trunc",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/trunc.rs:28:trunc",
@@ -9247,9 +9304,15 @@
         "super::generic::trunc"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "trunc",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/trunc.rs:43:truncf128",
@@ -9269,8 +9332,13 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "blocked_reason": "float_width_exceeds_u64_f128",
+      "lowering_meta": {
+        "helper": "trunc",
+        "float_type": "f128",
+        "width": 128,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/truncf.rs:5:truncf",
@@ -9289,7 +9357,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -9308,7 +9376,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     },
     {
@@ -9327,7 +9395,7 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
+      "blocked_reason": "unreferenced_legacy_standalone_file",
       "lowering_meta": null
     }
   ]

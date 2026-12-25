@@ -29,7 +29,7 @@ SIG_RE = re.compile(
     re.S,
 )
 GENERIC_DELEGATE_RE = re.compile(
-    r"super::generic::(?P<helper>fabs|copysign|fmin|fmax|fminimum|fmaximum|fminimum_num|fmaximum_num)\s*\("
+    r"super::generic::(?P<helper>fabs|copysign|fmin|fmax|fminimum|fmaximum|fminimum_num|fmaximum_num|trunc|floor|ceil)\s*\("
 )
 CALL_RE = re.compile(r"\b([a-zA-Z_][a-zA-Z0-9_:]*)!\s*\(|\b([a-zA-Z_][a-zA-Z0-9_:]*)\s*\(")
 FLOAT_WIDTH = {"f16": 16, "f32": 32, "f64": 64, "f128": 128}
@@ -42,7 +42,19 @@ SUPPORTED_HELPERS = {
     "fmaximum",
     "fminimum_num",
     "fmaximum_num",
+    "trunc",
+    "floor",
+    "ceil",
 }
+
+
+def parse_active_math_modules(libm_root: Path) -> set[str]:
+    """Read `mod <name>;` declarations from libm/src/math/mod.rs."""
+    mod_rs = libm_root / "libm" / "src" / "math" / "mod.rs"
+    if not mod_rs.is_file():
+        return set()
+    txt = mod_rs.read_text(encoding="utf-8", errors="replace")
+    return set(re.findall(r"(?m)^\s*(?:pub(?:\([^)]*\))?\s+)?mod\s+([A-Za-z_][A-Za-z0-9_]*)\s*;", txt))
 
 
 def sha256_text(text: str) -> str:
@@ -259,6 +271,8 @@ def build_inventory(libm_root: Path) -> dict:
         raise FileNotFoundError(f"Expected libm/src/math under {libm_root}")
 
     rs_files = sorted(math_dir.rglob("*.rs"))
+    active_top_mods = parse_active_math_modules(libm_root)
+    unreferenced_top_files = []
     records = []
     excluded_test_blocks = 0
     status_counts = Counter()
@@ -267,13 +281,23 @@ def build_inventory(libm_root: Path) -> dict:
 
     for path in rs_files:
         rel = path.relative_to(libm_root).as_posix()
+        rel_math = path.relative_to(math_dir)
+        is_unreferenced_top = (
+            len(rel_math.parts) == 1
+            and path.stem not in ("mod", *active_top_mods)
+        )
+        if is_unreferenced_top:
+            unreferenced_top_files.append(rel)
         raw_bytes = path.read_bytes()
         file_hashes[rel] = hashlib.sha256(raw_bytes).hexdigest()
         src = raw_bytes.decode("utf-8", errors="replace")
         active_src, n_test = strip_test_modules(src)
         excluded_test_blocks += n_test
         for fn in extract_fns(active_src, rel):
-            status, reason, meta = classify_fn(fn)
+            if is_unreferenced_top:
+                status, reason, meta = "blocked", "unreferenced_legacy_standalone_file", None
+            else:
+                status, reason, meta = classify_fn(fn)
             status_counts[status] += 1
             if reason:
                 reason_counts[reason] += 1
@@ -305,6 +329,7 @@ def build_inventory(libm_root: Path) -> dict:
         "pinned_commit": PINNED_COMMIT,
         "license": LICENSE_SPDX,
         "files_scanned": len(rs_files),
+        "unreferenced_top_level_files": sorted(unreferenced_top_files),
         "excluded_cfg_test_mod_blocks": excluded_test_blocks,
         "total_active_bodies": len(records),
         "status_counts": dict(sorted(status_counts.items())),
@@ -331,3 +356,4 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+

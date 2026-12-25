@@ -12,9 +12,13 @@ IEEE-754 representation policy:
 - f128 (128-bit) exceeds Crust's `u64` scalar type and stays explicitly blocked.
 - Arithmetic uses checked `u64` ops (`+`, `-`, `*`, `/`, `%`, `<`, `<=`, `>`, `>=`)
   with zero overflow/underflow paths for valid in-width bit patterns.
-- `fmin`/`fmax`/`fminimum`/`fmaximum`/`fminimum_num`/`fmaximum_num` canonicalize
-  NaNs by setting the IEEE-754 quiet bit (matching `res * 1.0` on x86-64 for qNaN
-  and sNaN payloads).
+- `fmin`/`fmax`/`fminimum`/`fmaximum`/`fminimum_num`/`fmaximum_num` return the
+  selected NaN bit pattern unchanged (matching `rustc 1.101.0 -O` on `x86_64`,
+  where `res * 1.0` preserves input NaN payloads/quiet bits; `libm` explicitly
+  excludes sNaN handling).
+- `trunc`/`floor`/`ceil` lower exact IEEE-754 bit rounding using pure checked
+  `u64` division/modulo by a recursive `pow2(k)` helper (zero bitwise ops, zero
+  loops, zero overflow/underflow paths for valid in-width bit patterns).
 """
 from __future__ import annotations
 
@@ -25,9 +29,9 @@ from pathlib import Path
 import sys
 
 IEEE_PARAMS = {
-    16: {"exp_bits": 5, "mant_bits": 10},
-    32: {"exp_bits": 8, "mant_bits": 23},
-    64: {"exp_bits": 11, "mant_bits": 52},
+    16: {"exp_bits": 5, "mant_bits": 10, "bias": 15, "max_exp": 31, "one_bits": 0x3C00, "neg_one_bits": 0xBC00},
+    32: {"exp_bits": 8, "mant_bits": 23, "bias": 127, "max_exp": 255, "one_bits": 0x3F800000, "neg_one_bits": 0xBF800000},
+    64: {"exp_bits": 11, "mant_bits": 52, "bias": 1023, "max_exp": 2047, "one_bits": 0x3FF0000000000000, "neg_one_bits": 0xBFF0000000000000},
 }
 
 
@@ -37,12 +41,20 @@ def ieee_consts(width: int) -> dict[str, int]:
     max_bits = (1 << width) - 1
     sign_mask = 1 << (width - 1)
     exp_mask = ((1 << exp_bits) - 1) << mant_bits
+    mant_mod = 1 << mant_bits
     quiet_bit = 1 << (mant_bits - 1)
     quiet_mod = 1 << mant_bits
     return {
         "max_bits": max_bits,
         "sign_mask": sign_mask,
         "exp_mask": exp_mask,
+        "exp_bits": exp_bits,
+        "mant_bits": mant_bits,
+        "mant_mod": mant_mod,
+        "bias": p["bias"],
+        "max_exp": p["max_exp"],
+        "one_bits": p["one_bits"],
+        "neg_one_bits": p["neg_one_bits"],
         "quiet_bit": quiet_bit,
         "quiet_mod": quiet_mod,
     }
@@ -200,6 +212,83 @@ def lower_function(name: str, helper: str, width: int) -> str:
             f"    }}\n"
             f"}}"
         )
+    if helper == "trunc":
+        return (
+            f"fn {name}(x: u64) -> u64 {{\n"
+            f"{guard_x}"
+            f"    let mag: u64 = _f{width}_mag(x);\n"
+            f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
+            f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
+            f"        x\n"
+            f"    }} else if exp_f < {c['bias']} {{\n"
+            f"        if x >= {c['sign_mask']} {{ {c['sign_mask']} }} else {{ 0 }}\n"
+            f"    }} else {{\n"
+            f"        let e: u64 = exp_f - {c['bias']};\n"
+            f"        let step: u64 = _pow2({c['mant_bits']} - e);\n"
+            f"        x - (x % step)\n"
+            f"    }}\n"
+            f"}}"
+        )
+    if helper == "floor":
+        return (
+            f"fn {name}(x: u64) -> u64 {{\n"
+            f"{guard_x}"
+            f"    let mag: u64 = _f{width}_mag(x);\n"
+            f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
+            f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
+            f"        x\n"
+            f"    }} else if exp_f < {c['bias']} {{\n"
+            f"        if x < {c['sign_mask']} {{\n"
+            f"            0\n"
+            f"        }} else if mag == 0 {{\n"
+            f"            {c['sign_mask']}\n"
+            f"        }} else {{\n"
+            f"            {c['neg_one_bits']}\n"
+            f"        }}\n"
+            f"    }} else {{\n"
+            f"        let e: u64 = exp_f - {c['bias']};\n"
+            f"        let step: u64 = _pow2({c['mant_bits']} - e);\n"
+            f"        let frac: u64 = x % step;\n"
+            f"        if frac == 0 {{\n"
+            f"            x\n"
+            f"        }} else if x >= {c['sign_mask']} {{\n"
+            f"            (x - frac) + step\n"
+            f"        }} else {{\n"
+            f"            x - frac\n"
+            f"        }}\n"
+            f"    }}\n"
+            f"}}"
+        )
+    if helper == "ceil":
+        return (
+            f"fn {name}(x: u64) -> u64 {{\n"
+            f"{guard_x}"
+            f"    let mag: u64 = _f{width}_mag(x);\n"
+            f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
+            f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
+            f"        x\n"
+            f"    }} else if exp_f < {c['bias']} {{\n"
+            f"        if x >= {c['sign_mask']} {{\n"
+            f"            {c['sign_mask']}\n"
+            f"        }} else if mag == 0 {{\n"
+            f"            0\n"
+            f"        }} else {{\n"
+            f"            {c['one_bits']}\n"
+            f"        }}\n"
+            f"    }} else {{\n"
+            f"        let e: u64 = exp_f - {c['bias']};\n"
+            f"        let step: u64 = _pow2({c['mant_bits']} - e);\n"
+            f"        let frac: u64 = x % step;\n"
+            f"        if frac == 0 {{\n"
+            f"            x\n"
+            f"        }} else if x < {c['sign_mask']} {{\n"
+            f"            (x - frac) + step\n"
+            f"        }} else {{\n"
+            f"            x - frac\n"
+            f"        }}\n"
+            f"    }}\n"
+            f"}}"
+        )
     raise ValueError(f"Unsupported helper: {helper}")
 
 
@@ -222,6 +311,17 @@ def main() -> int:
         f"// Source: rust-lang/libm @ {inv['pinned_commit']} (License: MIT)",
         "// Representation: exact IEEE-754 bit patterns encoded in checked u64.",
         "// Do NOT hand-edit; regenerate from inventory.json.",
+        """fn _pow2(k: u64) -> u64 {
+    assert(k <= 63);
+    if k == 0 {
+        1
+    } else if (k % 2) == 0 {
+        let h: u64 = _pow2(k / 2);
+        h * h
+    } else {
+        2 * _pow2(k - 1)
+    }
+}""",
     ]
     for w in widths_used:
         sections.append(_emit_helpers_for_width(w))
