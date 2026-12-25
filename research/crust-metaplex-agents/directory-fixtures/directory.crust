@@ -1,0 +1,104 @@
+// SPDX-License-Identifier: Apache-2.0
+// MPL-02: Inert agent directory fixtures (offline synthetic research only).
+// Bounded native Crust validator, lookup resolver, and service-filter rules.
+// No live registration, wallets, signing, execution authority, or network IO.
+
+fn is_valid_status(status: str) -> bool {
+    match status {
+        "active" => true,
+        "deprecated" => true,
+        "draft" => true,
+        _ => false,
+    }
+}
+
+fn is_valid_service(service: str) -> bool {
+    match service {
+        "metadata-lint" => true,
+        "fixture-diff" => true,
+        "receipt-verify" => true,
+        "schema-audit" => true,
+        _ => false,
+    }
+}
+
+fn is_inert_endpoint(endpoint_scheme: str) -> bool {
+    match endpoint_scheme {
+        "inert" => true,
+        _ => false,
+    }
+}
+
+fn validate_record(
+    has_id: bool,
+    has_name: bool,
+    revision: u64,
+    status: str,
+    service: str,
+    endpoint_scheme: str,
+    is_duplicate: bool,
+    digest_ok: bool
+) -> str {
+    assert(revision <= 1000000);
+    if !has_id {
+        "err_missing_id"
+    } else if is_duplicate {
+        "err_duplicate_id"
+    } else if !has_name {
+        "err_missing_name"
+    } else if revision == 0 {
+        "err_zero_revision"
+    } else if !is_valid_status(status) {
+        "err_bad_status"
+    } else if !is_valid_service(service) {
+        "err_unknown_service"
+    } else if !is_inert_endpoint(endpoint_scheme) {
+        "err_non_inert_endpoint"
+    } else if !digest_ok {
+        "err_digest_mismatch"
+    } else {
+        "ok"
+    }
+}
+
+fn lookup_verdict(found: bool, status: str, include_inactive: bool) -> str {
+    if !found {
+        "not_found"
+    } else if !is_valid_status(status) {
+        "err_bad_status"
+    } else {
+        match status {
+            "active" => "found_active",
+            "deprecated" => if include_inactive { "found_deprecated" } else { "hidden_inactive" },
+            "draft" => if include_inactive { "found_draft" } else { "hidden_inactive" },
+            _ => "err_bad_status",
+        }
+    }
+}
+
+fn filter_matches(
+    record_valid: bool,
+    status: str,
+    service: str,
+    want_service: str,
+    active_only: bool
+) -> bool {
+    if !record_valid {
+        false
+    } else if !is_valid_status(status) || !is_valid_service(service) {
+        false
+    } else if active_only && status != "active" {
+        false
+    } else if want_service == "*" {
+        true
+    } else {
+        service == want_service
+    }
+}
+
+// Teaching invariant: an inert directory entry never grants ownership,
+// credential access, signing rights, or execution delegation.
+fn grants_authority(status: str) -> bool {
+    assert(is_valid_status(status));
+    false
+}

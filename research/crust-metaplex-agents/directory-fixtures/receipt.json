@@ -1,0 +1,311 @@
+{
+  "schema_version": "mpl02-replay-receipt-v1",
+  "slot": "MPL-02 (#587)",
+  "pinned_references": {
+    "upstream_repo": "https://github.com/Solizardking/Crust",
+    "upstream_commit": "54f7112abdf0c8fc07a200c3fbe3aa8a4887ad6d",
+    "issue_slot": "https://github.com/Solizardking/Crust/issues/587",
+    "research_track": "https://github.com/Solizardking/Crust/issues/585",
+    "design_proposal": "https://github.com/Solizardking/Crust/issues/582",
+    "metaplex_registry_doc": "https://www.metaplex.com/docs/smart-contracts/mpl-agent",
+    "metaplex_register_doc": "https://www.metaplex.com/docs/agents/register-agent",
+    "retrieved_utc": "2026-12-25"
+  },
+  "artifact_sha256": {
+    "fixtures.json": "72c60daf4b98a110465a306d6198c548c3889c859f531a6f2925e146cbbef8da",
+    "directory.crust": "00ec1a3b7eafc4531f2a90cedd70ab8a12492090209663f81ad7d32bae869e6f",
+    "reference_checker.mjs": "c001ae2705e5600630fd325c2d04e0f2fbf007b55e4281c2baa02eda5104bbf5",
+    "replay.py": "c4a2279710424ef99c4e776cf2365fddbdc3bbce47c5051134566d5c2d29498b",
+    "generated_python_from_crust": "870da7804c8bac2b48126f0ab3dbe130c2d09c756a1f750f443b847606a294e9"
+  },
+  "summary": {
+    "valid_records_checked": 6,
+    "invalid_fixtures_checked": 8,
+    "lookup_queries_checked": 6,
+    "filter_queries_checked": 7,
+    "seeded_negative_controls_checked": 6,
+    "ordering_invariance_passed": true,
+    "all_valid_records_ok_and_zero_authority": true,
+    "all_invalid_fixtures_caught": true,
+    "all_seeded_negative_controls_passed": true,
+    "all_active_tracks_agreed": true,
+    "canonical_directory_root_sha256": "cf22076efcf52951823eb53c5b2abab7218684f96a0f878d2c84303182993d5e",
+    "comparison_output_sha256": "e07def8a2f248773e1b59b55459ea867aeac26951eabf61dcb24a661986522fd",
+    "nodejs_track_available": true
+  },
+  "differential_agreement": {
+    "crust_interpreter_matches_python_ref": true,
+    "crust_codegen_py_matches_python_ref": true,
+    "crust_interpreter_matches_crust_codegen_py": true,
+    "nodejs_reference_matches_python_ref": true,
+    "all_4_tracks_byte_identical": true
+  },
+  "boundary_gaps_disclosed": [
+    "Crust fn layer supports u64, bool, and str equality/match, without built-in JSON parsing, SHA-256, dynamic collections, or URI scheme slicing.",
+    "Consequently, canonical sorting, SHA-256 computation, duplicate-set membership, and endpoint scheme extraction run in the host projection adapter for the Crust tracks, while the Python and Node.js reference implementations execute all steps end-to-end independently.",
+    "All fixtures are offline fictional mock records; passing checks make no claim about live Metaplex discovery, on-chain registration, authentication, or execution authority."
+  ],
+  "results": {
+    "ordering_invariant": true,
+    "canonical_order": [
+      "mock:agent:alder-01",
+      "mock:agent:birch-02",
+      "mock:agent:cedar-03",
+      "mock:agent:dusk-04",
+      "mock:agent:elm-05",
+      "mock:agent:fern-06"
+    ],
+    "canonical_root_sha256": "cf22076efcf52951823eb53c5b2abab7218684f96a0f878d2c84303182993d5e",
+    "shuffled_root_sha256": "cf22076efcf52951823eb53c5b2abab7218684f96a0f878d2c84303182993d5e",
+    "valid_results": [
+      {
+        "agent_id": "mock:agent:alder-01",
+        "verdict": "ok",
+        "record_sha256": "43277c7c63bf903b65ec68a5917fc5aa6da19291dc02f200551456a7110f90d6",
+        "grants_authority": false
+      },
+      {
+        "agent_id": "mock:agent:birch-02",
+        "verdict": "ok",
+        "record_sha256": "96f2c6d027bc7d48a17765e6577bfbce1cc3ed14925b9dc4ce687ccce91b81ba",
+        "grants_authority": false
+      },
+      {
+        "agent_id": "mock:agent:cedar-03",
+        "verdict": "ok",
+        "record_sha256": "cb5aa923400a2c0de7378afa5aef785a41451d2e39269edf513ee9aadb388fd8",
+        "grants_authority": false
+      },
+      {
+        "agent_id": "mock:agent:dusk-04",
+        "verdict": "ok",
+        "record_sha256": "9d1d109d648c76c1ac36df3d662daa6e1c925a186bdad75d3a6fca7ed94c2201",
+        "grants_authority": false
+      },
+      {
+        "agent_id": "mock:agent:elm-05",
+        "verdict": "ok",
+        "record_sha256": "0655c76884a8061e4caa380c6c3939ee5c5c9d2703f4529ce8af34463d422ccb",
+        "grants_authority": false
+      },
+      {
+        "agent_id": "mock:agent:fern-06",
+        "verdict": "ok",
+        "record_sha256": "455270340b0c628d84b248db67355cffe0850cd8fe505456401fb0e3bc9c2c37",
+        "grants_authority": false
+      }
+    ],
+    "invalid_results": [
+      {
+        "case_id": "neg_01_missing_id",
+        "expected_verdict": "err_missing_id",
+        "verdict": "err_missing_id",
+        "matched_expected": true,
+        "record_sha256": "9a0c91f366f731039b15c97586defeb6f8b766bf08e60460c70bf31b36a9aa42"
+      },
+      {
+        "case_id": "neg_02_duplicate_id",
+        "expected_verdict": "err_duplicate_id",
+        "verdict": "err_duplicate_id",
+        "matched_expected": true,
+        "record_sha256": "7b7e3217398402620bd550119f7af62e786c44b54e5c3e528a647fad2baab83d"
+      },
+      {
+        "case_id": "neg_03_missing_name",
+        "expected_verdict": "err_missing_name",
+        "verdict": "err_missing_name",
+        "matched_expected": true,
+        "record_sha256": "6d053ed68e1a04e4e02b952cc1e77b50fc3b99f872cb0633fc6cc46c1ca9c223"
+      },
+      {
+        "case_id": "neg_04_zero_revision",
+        "expected_verdict": "err_zero_revision",
+        "verdict": "err_zero_revision",
+        "matched_expected": true,
+        "record_sha256": "5ca5cdb7d1a1c1df772ead5d38c62c322fefde80d6680a32dcb01adb686e3198"
+      },
+      {
+        "case_id": "neg_05_bad_status",
+        "expected_verdict": "err_bad_status",
+        "verdict": "err_bad_status",
+        "matched_expected": true,
+        "record_sha256": "a7c92e9649e267103e9ab3fc9a3ca66a56e3058553b3c1b6570cdabdff13c119"
+      },
+      {
+        "case_id": "neg_06_unknown_service",
+        "expected_verdict": "err_unknown_service",
+        "verdict": "err_unknown_service",
+        "matched_expected": true,
+        "record_sha256": "97ce1c73e7e317def78cf12853c7e0473159eb01a8b99e188972cb5cdfe3080d"
+      },
+      {
+        "case_id": "neg_07_non_inert_endpoint",
+        "expected_verdict": "err_non_inert_endpoint",
+        "verdict": "err_non_inert_endpoint",
+        "matched_expected": true,
+        "record_sha256": "30dde44843acc34464b919b9e2578e4df8de4e6a0ca76f62a211a00d1b221811"
+      },
+      {
+        "case_id": "neg_08_digest_mismatch",
+        "expected_verdict": "err_digest_mismatch",
+        "verdict": "err_digest_mismatch",
+        "matched_expected": true,
+        "record_sha256": "c8d698284505b8f5b8b72a6bc0c5dfac81facf9b9bf42d38948a840ffe123124"
+      }
+    ],
+    "lookup_results": [
+      {
+        "query_id": "q_01_active_hit",
+        "agent_id": "mock:agent:alder-01",
+        "include_inactive": false,
+        "verdict": "found_active"
+      },
+      {
+        "query_id": "q_02_deprecated_hidden",
+        "agent_id": "mock:agent:dusk-04",
+        "include_inactive": false,
+        "verdict": "hidden_inactive"
+      },
+      {
+        "query_id": "q_03_deprecated_shown",
+        "agent_id": "mock:agent:dusk-04",
+        "include_inactive": true,
+        "verdict": "found_deprecated"
+      },
+      {
+        "query_id": "q_04_draft_hidden",
+        "agent_id": "mock:agent:elm-05",
+        "include_inactive": false,
+        "verdict": "hidden_inactive"
+      },
+      {
+        "query_id": "q_05_draft_shown",
+        "agent_id": "mock:agent:elm-05",
+        "include_inactive": true,
+        "verdict": "found_draft"
+      },
+      {
+        "query_id": "q_06_unknown_miss",
+        "agent_id": "mock:agent:does-not-exist-99",
+        "include_inactive": true,
+        "verdict": "not_found"
+      }
+    ],
+    "filter_results": [
+      {
+        "query_id": "f_01_all_active",
+        "want_service": "*",
+        "active_only": true,
+        "matched_ids": [
+          "mock:agent:alder-01",
+          "mock:agent:birch-02",
+          "mock:agent:cedar-03",
+          "mock:agent:fern-06"
+        ]
+      },
+      {
+        "query_id": "f_02_all_entries",
+        "want_service": "*",
+        "active_only": false,
+        "matched_ids": [
+          "mock:agent:alder-01",
+          "mock:agent:birch-02",
+          "mock:agent:cedar-03",
+          "mock:agent:dusk-04",
+          "mock:agent:elm-05",
+          "mock:agent:fern-06"
+        ]
+      },
+      {
+        "query_id": "f_03_metadata_lint_active",
+        "want_service": "metadata-lint",
+        "active_only": true,
+        "matched_ids": [
+          "mock:agent:alder-01"
+        ]
+      },
+      {
+        "query_id": "f_04_metadata_lint_all",
+        "want_service": "metadata-lint",
+        "active_only": false,
+        "matched_ids": [
+          "mock:agent:alder-01",
+          "mock:agent:elm-05"
+        ]
+      },
+      {
+        "query_id": "f_05_schema_audit_active",
+        "want_service": "schema-audit",
+        "active_only": true,
+        "matched_ids": [
+          "mock:agent:fern-06"
+        ]
+      },
+      {
+        "query_id": "f_06_schema_audit_all",
+        "want_service": "schema-audit",
+        "active_only": false,
+        "matched_ids": [
+          "mock:agent:dusk-04",
+          "mock:agent:fern-06"
+        ]
+      },
+      {
+        "query_id": "f_07_unknown_service_empty",
+        "want_service": "nonexistent-service",
+        "active_only": false,
+        "matched_ids": []
+      }
+    ]
+  },
+  "seeded_negative_controls": [
+    {
+      "control_id": "ctrl_01_accept_duplicate_id",
+      "expected_catch_point": "neg_02_duplicate_id",
+      "caught_vs_reference_interp": true,
+      "caught_vs_reference_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    },
+    {
+      "control_id": "ctrl_02_accept_zero_revision",
+      "expected_catch_point": "neg_04_zero_revision",
+      "caught_vs_reference_interp": true,
+      "caught_vs_reference_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    },
+    {
+      "control_id": "ctrl_03_accept_https_endpoint",
+      "expected_catch_point": "neg_07_non_inert_endpoint",
+      "caught_vs_reference_interp": true,
+      "caught_vs_reference_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    },
+    {
+      "control_id": "ctrl_04_ignore_digest_mismatch",
+      "expected_catch_point": "neg_08_digest_mismatch",
+      "caught_vs_reference_interp": true,
+      "caught_vs_reference_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    },
+    {
+      "control_id": "ctrl_05_leak_draft_on_active_lookup",
+      "expected_catch_point": "q_04_draft_hidden",
+      "caught_vs_reference_interp": true,
+      "caught_vs_reference_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    },
+    {
+      "control_id": "ctrl_06_false_authority_grant",
+      "expected_catch_point": "mock:agent:alder-01:grants_authority",
+      "caught_vs_reference_interp": true,
+      "caught_vs_reference_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    }
+  ]
+}
