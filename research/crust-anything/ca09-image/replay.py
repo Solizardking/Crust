@@ -4,6 +4,8 @@ from collections import Counter
 import hashlib
 import json
 import os
+import platform
+import shlex
 from pathlib import Path
 import shutil
 import subprocess
@@ -41,20 +43,28 @@ def inputs(src):
             'lock': digest((HERE / 'Cargo.lock').read_bytes())}
 
 
-def build(src, work):
+def build(src, work, portable):
     env = {key: os.environ[key] for key in ('PATH', 'CARGO_HOME', 'TMPDIR', 'HOME') if key in os.environ}
     env.update(CARGO_TARGET_DIR=str(work / 'target'), CARGO_NET_OFFLINE='true',
                CARGO_PROFILE_DEV_DEBUG='0', CARGO_PROFILE_DEV_OVERFLOW_CHECKS='true', LC_ALL='C')
 
     def run(*args, dump=None):
         settings = dict(env, RUSTC_BOOTSTRAP='image') if dump else env
+        print('$', shlex.join(map(str, args)), flush=True)
         return subprocess.run(args, cwd=work, env=settings, check=True,
                               stdout=dump or subprocess.PIPE, text=True).stdout
 
+    target = None if portable else TARGET
     for tool, revision in TOOLS.items():
         version = run(tool, '-vV').splitlines()
-        if not {'commit-hash: ' + revision, 'release: 1.98.1', 'host: ' + TARGET}.issubset(version):
+        print(*version, sep='\n', flush=True)
+        if target is None:
+            target = next(line.removeprefix('host: ') for line in version if line.startswith('host: '))
+        if not {'commit-hash: ' + revision, 'release: 1.98.1', 'host: ' + target}.issubset(version):
             raise ValueError(f'wrong {tool} toolchain')
+    cfg = run('rustc', '--print', 'cfg', '--target', target).splitlines()
+    if 'target_pointer_width="64"' not in cfg or 'target_family="unix"' not in cfg:
+        raise ValueError('requires a native 64-bit Unix toolchain')
     crate = work / 'image'
     crate.mkdir()
     for name in ('src', 'examples', 'benches'):
@@ -62,7 +72,7 @@ def build(src, work):
     for name in ('Cargo.toml', 'README.md', 'LICENSE-MIT', 'LICENSE-APACHE'):
         shutil.copyfile(src / name, crate / name)
     shutil.copyfile(HERE / 'Cargo.lock', crate / 'Cargo.lock')
-    flags = ['--manifest-path', 'image/Cargo.toml', '--target', TARGET,
+    flags = ['--manifest-path', 'image/Cargo.toml', '--target', target,
              '--locked', '--offline', '--no-default-features']
     tree = run('cargo', 'tree', *flags, '-e', 'normal,build', '--prefix', 'none',
                '--no-dedupe', '--format', '{p}|{l}|{f}')
@@ -72,20 +82,25 @@ def build(src, work):
             'moxcms v0.8.2', 'num-traits v0.2.19', 'pic-scale-safe v0.1.13', 'pxfm v0.2.4']:
         raise ValueError('unexpected dependency graph')
     run('cargo', 'build', *flags, '--lib')
+    dumps = {}
     for filename, mode in [('hir.txt', 'hir-tree'), ('hygiene.txt', 'expanded,hygiene')]:
         with (work / filename).open('wb') as out:
             run('cargo', 'rustc', *flags, '--lib', '--', '-Zunpretty=' + mode, dump=out)
-    lib = Path('target') / TARGET / 'debug'
+        with (work / filename).open('rb') as data:
+            dumps[filename] = dict(bytes=os.fstat(data.fileno()).st_size,
+                                   sha256=hashlib.file_digest(data, 'sha256').hexdigest())
+        print(filename, dumps[filename], flush=True)
+    lib = Path('target') / target / 'debug'
     run('rustc', '--edition=2021', '-C', 'overflow-checks=yes', '-L', f'dependency={lib}/deps',
         '--extern', f'image={lib}/libimage.rlib', HERE / 'oracle.rs', '-o', 'oracle')
-    return dependencies
+    return dependencies, target, dumps
 
 
-def replay(src, work, check):
+def replay(src, work, check, portable=False):
     if inputs(src) != PIN:
         raise ValueError('source, compiler, inventory reader or lock mismatch')
     work.mkdir(parents=True, exist_ok=False)
-    deps = build(src, work)
+    deps, target, dumps = build(src, work, portable)
     sys.path[:0] = [str(ROOT), str(HERE.parent / 'imageproc')]
     from inventory import inventory
     from lower import METHODS, PREFIX, generate, parts
@@ -125,14 +140,23 @@ def replay(src, work, check):
         hashes[name] = digest((HERE / name).read_bytes())
     record = dict(image='e70e9fe5073f4b298a33b72993847241a8eaaca6',
                   crust='2ab44a56fe334e0df90a5f4fd11a43e3f42e4eca',
-                  target=TARGET, tools=TOOLS, dependencies=deps, features=[], pins=PIN,
+                  python=platform.python_version(), target=target, tools=TOOLS,
+                  dependencies=deps, features=[], pins=PIN,
                   active=len(rows), blocked=sum(reasons.values()), blocked_reasons=dict(reasons),
                   generated=n, type_checked=n, executable=n, runtime_tested=n, proved=0,
                   results=results, artifact_sha256=hashes)
     artifacts['receipt.json'] = json.dumps(record, indent=2, sort_keys=True) + '\n'
+    (work / 'dump-hashes.json').write_text(json.dumps(dumps, indent=2) + '\n')
     for name, text in artifacts.items():
         (work / name).write_text(text)
-        if check and (HERE / name).read_bytes() != text.encode():
+        if not check:
+            continue
+        if portable and name == 'receipt.json':
+            expected = json.loads((HERE / name).read_text())
+            expected.update(target=target, python=platform.python_version())
+            if expected != record:
+                raise ValueError('portable receipt differs beyond host and Python version')
+        elif (HERE / name).read_bytes() != text.encode():
             raise ValueError(f'artifact differs: {name}')
     print(f'{n}/{len(rows)} methods, {results["unique_inputs"]} layouts with coordinates and limits')
 
@@ -142,5 +166,6 @@ if __name__ == '__main__':
     parser.add_argument('source', type=Path)
     parser.add_argument('work', type=Path)
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--portable', action='store_true', help='use the native 64-bit Unix host')
     args = parser.parse_args()
-    replay(args.source.resolve(), args.work.resolve(), args.check)
+    replay(args.source.resolve(), args.work.resolve(), args.check, args.portable)

@@ -60,6 +60,18 @@ python3.14 -B -m compiler check "$P/layout.crust"
 (cd "$RUN" && python3.14 -B "$P/test_layout.py" -v)
 ~~~
 
+### Native evidence and portable replay
+
+[Native build transcript](native-build.txt) includes tool versions, commands, warnings and SHA-256 digests with byte counts for both compiler dumps. Temporary paths are replaced with $RUN and $ROOT and trailing whitespace removed. [Raw HIR excerpts](native-owners.txt) concatenate the eight complete OwnerNodes blocks from that run in inventory order, from each top-level DefId line up to the next. Both complete dumps remain in RUN after replay. Their raw bytes can vary between builds, so dump-hashes.json identifies the local run. The comparison checks the full extracted inventory and generated code instead of assuming a stable dump hash.
+
+For a native 64-bit Unix reviewer, prepare the Cargo cache for the host reported by rustc -vV and use a fresh RUN with the same pinned Rust and Cargo revisions:
+
+~~~sh
+python3.14 -B "$P/replay.py" "$SRC" "$RUN" --portable --check
+~~~
+
+This records the actual host and Python version and permits only those two receipt fields to differ. Tool revisions, dependency graph, inventory, generated code, numerical results and all artifact hashes must still agree. Both modes were exercised on macOS arm64. Other hosts remain unverified. A target-dependent inventory difference will fail the check and leave the generated files in RUN for inspection.
+
 ## Attribution
 
 The image project authors license the pinned inputs under MIT OR Apache-2.0. The generated translation uses the MIT option. Both upstream licence files are included unchanged. The dependency list is recorded for reproducibility. No dependency source is bundled. AI assistance (OpenAI Codex) was used for source analysis, implementation, test design, execution and documentation. This is independent research.
