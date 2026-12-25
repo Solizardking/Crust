@@ -13,8 +13,8 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 81 | **20.25 SOL** |
-| Available to earn (open, unclaimed) | 5 | 1.25 SOL |
-| Claimed / active (in progress or awaiting review) | 27 | 6.75 SOL |
+| Available to earn (open, unclaimed) | 4 | 1.00 SOL |
+| Claimed / active (in progress or awaiting review) | 28 | 7.00 SOL |
 | Accepted, awaiting payout | 49 | 12.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
@@ -93,6 +93,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 20.2
 | `WINDOWS-01` | [#485](https://github.com/Solizardking/Crust/issues/485) | Windows checkout and test portability | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DOCS-ID-01` | [#488](https://github.com/Solizardking/Crust/issues/488) | Indonesian README and getting started translation | [@FluxSurgeDreamer](https://github.com/FluxSurgeDreamer) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `DOCS-VI-01` | [#494](https://github.com/Solizardking/Crust/issues/494) | Vietnamese README and getting started translation | [@EL2244](https://github.com/EL2244) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `CA-01` | [#512](https://github.com/Solizardking/Crust/issues/512) | Crust Anything: TheAlgorithms/Rust automatic translation | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-02` | [#513](https://github.com/Solizardking/Crust/issues/513) | Crust Anything: image-rs/imageproc automatic translation | [@599665118](https://github.com/599665118) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-03` | [#514](https://github.com/Solizardking/Crust/issues/514) | Crust Anything: rust-itertools/itertools automatic translation | [@rjrajput-web3](https://github.com/rjrajput-web3) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-04` | [#515](https://github.com/Solizardking/Crust/issues/515) | Crust Anything: dtolnay/itoa automatic translation | [@Mamco1ntrg](https://github.com/Mamco1ntrg) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
@@ -102,7 +103,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 20.2
 | `CA-10` | [#521](https://github.com/Solizardking/Crust/issues/521) | Crust Anything: rust-lang/libm automatic translation | [@azadmancha](https://github.com/azadmancha) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CC-04` | [#407](https://github.com/Solizardking/Crust/issues/407) | Crust-C adversarial: find a wrong verdict in the supported matrix | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `ACT-REVIEW-01` | [#504](https://github.com/Solizardking/Crust/issues/504) | Deploy action: independent security review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open</sub> | — |
-| `CA-01` | [#512](https://github.com/Solizardking/Crust/issues/512) | Crust Anything: TheAlgorithms/Rust automatic translation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CA-06` | [#517](https://github.com/Solizardking/Crust/issues/517) | Crust Anything: rust-lang/regex automatic translation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CA-09` | [#520](https://github.com/Solizardking/Crust/issues/520) | Crust Anything: image-rs/image automatic translation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
@@ -230,7 +230,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `DOCS-ID-01` (#488): Owner-approved 0.25 SOL commitment. Payment follows independent review and acceptance; no escrow or payment. Conditional on confirming no other active assignment.
 - `DOCS-VI-01` (#494): Owner-approved 0.25 SOL commitment. Payment follows independent review and acceptance; no escrow or payment. Contributor confirmed no other active assignment in the proposal.
 - `ACT-REVIEW-01` (#504): Owner-approved 0.25 SOL commitment; no funds escrowed or paid. Ask for the slot on #504 and wait for activation. Local validator and throwaway keys only; report exploitable findings privately. Not an audit.
-- `CA-01` (#512): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds.
+- `CA-01` (#512): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated following CC-01 acceptance, conditional on confirmation of no other active assignment.
 - `CA-02` (#513): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
 - `CA-03` (#514): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
 - `CA-04` (#515): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
