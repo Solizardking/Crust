@@ -672,9 +672,11 @@
           "slot_id": "CA-05",
           "title": "Crust Anything: dtolnay/ryu automatic translation",
           "issue": "https://github.com/Solizardking/Crust/issues/516",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/620",
+            "https://github.com/Solizardking/Crust/pull/620#issuecomment-8078798749",
             "https://github.com/Solizardking/Crust/issues/516#issuecomment-8071798106"
           ]
         }
