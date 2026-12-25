@@ -676,9 +676,11 @@
           "slot_id": "CA-04",
           "title": "Crust Anything: dtolnay/itoa automatic translation",
           "issue": "https://github.com/Solizardking/Crust/issues/515",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/529",
+            "https://github.com/Solizardking/Crust/pull/529#issuecomment-8076363718",
             "https://github.com/Solizardking/Crust/issues/515#issuecomment-8071796759"
           ]
         }

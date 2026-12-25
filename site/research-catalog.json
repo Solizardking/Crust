@@ -451,12 +451,14 @@
       "contributor": "Mamco1ntrg",
       "issue_url": "https://github.com/Solizardking/Crust/issues/515",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/529",
+        "https://github.com/Solizardking/Crust/pull/529#issuecomment-8076363718",
         "https://github.com/Solizardking/Crust/issues/515#issuecomment-8071796759"
       ],
       "reward_sol": 0.25,
       "slot_id": "CA-04",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Anything: dtolnay/itoa automatic translation"
     },
     {
