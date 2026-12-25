@@ -363,12 +363,14 @@
       "contributor": "Consultant97-droid",
       "issue_url": "https://github.com/Solizardking/Crust/issues/551",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/575",
+        "https://github.com/Solizardking/Crust/pull/575#issuecomment-8074588410",
         "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242"
       ],
       "reward_sol": 0.25,
       "slot_id": "BTC-R1",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-Bitcoin amount and unit parity"
     },
     {
@@ -1563,5 +1565,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T19:52:28Z"
+  "snapshot": "2026-12-25T20:34:15Z"
 }
