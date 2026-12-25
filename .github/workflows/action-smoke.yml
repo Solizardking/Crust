@@ -35,6 +35,9 @@ jobs:
             | sh -s -- -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
           "$HOME/.elan/bin/elan" toolchain install "$(cat lean-toolchain)"
+          # The prover runs Lean outside the checkout, where elan's proxy has no
+          # toolchain to pick, so point gate mode at the pinned binary itself.
+          echo "CRUST_LEAN=$("$HOME/.elan/bin/elan" which lean)" >> "$GITHUB_ENV"
       - uses: ./
         id: gate
         with:
