@@ -1,8 +1,9 @@
 # Evidence catalog
 
-Every result that Crust has recorded, what it doesn't show, and who checked it. The
-[research page](https://crust.trade/research.html), the [Crust-C page](https://crust.trade/c) and the MCP tool
-`crust_evidence` all read this one catalog, so they can't disagree.
+Every result that Crust has recorded, what it doesn't show, and who checked it. Browse it at
+[crust.trade/evidence](https://crust.trade/evidence). That page, the [research page](https://crust.trade/research.html),
+the [Crust-C page](https://crust.trade/c) and the MCP tool `crust_evidence` all read this one catalog, so they can't
+disagree.
 
 | Level | What it means |
 | --- | --- |

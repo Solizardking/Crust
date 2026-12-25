@@ -119,16 +119,11 @@ def encoded() -> str:
 
 
 def card(r) -> str:
-    pinned = f"https://github.com/{r['repository']}/blob/{r['revision']}/"
-    checks = "".join(
-        f'<li><b>{"Maintainer" if c["by"] == MAINTAINER else "@" + esc(c["by"])}:</b> {esc(c["found"])} '
-        f'<a href="{esc(c["url"])}">Report ↗</a></li>' for c in r["checks"])
-    receipts = "".join(f' · <a href="{esc(pinned + x["path"])}" title="SHA-256 {x["sha256"]}">{esc(x["path"].rsplit("/", 1)[-1])} ↗</a>'
-                       for x in r["receipts"])
+    checks, source = links(r)
     return (f'<article class="card searchable ev" id="{r["id"].lower()}"><small>{r["id"]} · {esc(r["track"])} · {r["kind"]}</small>'
             f'<h3>{esc(r["title"])}</h3><p>{esc(r["claim"])}</p><p><b>Result:</b> {esc(r["result"])}</p>'
             + (f'<ul class="checks">{checks}</ul>' if checks else "")
-            + f'<p class="limit"><b>Limit:</b> {esc(r["limit"])}</p><p>By @{esc(r["author"])} · <a href="{esc(r["source"])}">Source ↗</a>{receipts}</p></article>')
+            + f'<p class="limit"><b>Limit:</b> {esc(r["limit"])}</p><p>{source}</p></article>')
 
 
 def stamp(catalog) -> str:
@@ -146,14 +141,46 @@ def groups(catalog, track=None) -> str:
     return "".join(out)
 
 
-def crust_c_page() -> str:
-    """The Crust-C page, with its results filled in from the catalog."""
-    catalog, page = build(), (ROOT / "site/c.html").read_text(encoding="utf-8")
-    body = f'<p>{stamp(catalog)}</p>{groups(catalog, "Crust-C")}'
+def links(r) -> tuple:
+    """A result's checks and its source and receipts, as HTML."""
+    pinned = f"https://github.com/{r['repository']}/blob/{r['revision']}/"
+    checks = "".join(
+        f'<li><b>{"Maintainer" if c["by"] == MAINTAINER else "@" + esc(c["by"])}:</b> {esc(c["found"])} '
+        f'<a href="{esc(c["url"])}">Report ↗</a></li>' for c in r["checks"])
+    receipts = "".join(f' · <a href="{esc(pinned + x["path"])}" title="SHA-256 {x["sha256"]}">{esc(x["path"].rsplit("/", 1)[-1])} ↗</a>'
+                       for x in r["receipts"])
+    return checks, f'By @{esc(r["author"])} · <a href="{esc(r["source"])}">Source ↗</a>{receipts}'
+
+
+def row(r) -> str:
+    """One result on the evidence page: a line that opens."""
+    checks, source = links(r)
+    return (f'<details class="ev" id="{r["id"].lower()}"><summary><b>{esc(r["title"])}</b><span>{esc(r["track"])} · {r["kind"]}</span></summary>'
+            f'<div><p>{esc(r["claim"])}</p><p><b>Result:</b> {esc(r["result"])}</p>' + (f'<ul>{checks}</ul>' if checks else "")
+            + f'<p><b>Limit:</b> {esc(r["limit"])}</p><p>{source} · <a href="#{r["id"].lower()}">{r["id"]}</a></p></div></details>')
+
+
+def fill(name, body) -> str:
+    page = (ROOT / "site" / name).read_text(encoding="utf-8")
     out, n = re.subn(r"(<!-- evidence -->).*?(<!-- /evidence -->)", lambda m: m[1] + body + m[2], page, flags=re.S)
     if n != 1:
-        raise ValueError("site/c.html must have one evidence block")
+        raise ValueError(f"site/{name} must have one evidence block")
     return out
+
+
+def crust_c_page() -> str:
+    """The Crust-C page, with its results filled in from the catalog."""
+    catalog = build()
+    return fill("c.html", f'<p>{stamp(catalog)}</p>{groups(catalog, "Crust-C")}')
+
+
+def evidence_page() -> str:
+    """The evidence page, with every result filled in from the catalog."""
+    catalog = build()
+    body = "".join(f'<div class="evl {key}" id="{key}"><h3>{info["label"]} <span>{info["count"]}</span></h3><p>{info["meaning"]}</p>'
+                   + "\n".join(row(r) for r in catalog["records"] if r["level"] == key) + "</div>\n"
+                   for key, info in catalog["levels"].items())
+    return fill("evidence.html", f'<p class="note">{stamp(catalog)}</p>\n{body}')
 
 
 def main():
@@ -173,7 +200,7 @@ def main():
                                  "records_sha256": now, "change": a.release})
         SOURCE.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     try:
-        outputs = {"evidence-catalog.json": encoded(), "c.html": crust_c_page()}
+        outputs = {"evidence-catalog.json": encoded(), "c.html": crust_c_page(), "evidence.html": evidence_page()}
     except ValueError as e:
         raise SystemExit(str(e))
     if a.pins and (bad := pin_problems(build()["records"])):

@@ -53,6 +53,7 @@ class EvidenceCatalogTest(unittest.TestCase):
     def test_published_files_are_current(self):
         self.assertEqual((ROOT / "site/evidence-catalog.json").read_text(encoding="utf-8"), ec.encoded())
         self.assertEqual((ROOT / "site/c.html").read_text(encoding="utf-8"), ec.crust_c_page())
+        self.assertEqual((ROOT / "site/evidence.html").read_text(encoding="utf-8"), ec.evidence_page())
 
     def test_the_site_and_mcp_read_the_same_version(self):
         stamp = ec.stamp(CATALOG)
@@ -61,6 +62,11 @@ class EvidenceCatalogTest(unittest.TestCase):
         self.assertIn(stamp, crust_c)
         ids = {r["id"].lower() for r in CATALOG["records"]}
         self.assertEqual(set(re.findall(r'id="(ev-\d+)"', portal)), ids)
+        page = (ROOT / "site/evidence.html").read_text(encoding="utf-8")
+        self.assertIn(stamp, page)
+        for level in CATALOG["levels"]:
+            group = page.split(f'<div class="evl {level}"')[1].split('<div class="evl ')[0]
+            self.assertEqual(re.findall(r'id="(ev-\d+)"', group), [r["id"].lower() for r in CATALOG["records"] if r["level"] == level])
         listed = toolchain.call_tool("crust_evidence", {})
         self.assertEqual((listed["catalog_version"], listed["records_sha256"]), (CATALOG["version"], CATALOG["records_sha256"]))
         self.assertEqual([(r["id"], r["level"]) for r in listed["records"]], [(r["id"], r["level"]) for r in CATALOG["records"]])

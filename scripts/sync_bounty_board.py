@@ -370,7 +370,8 @@ def write_if_changed(path: Path, content: str) -> bool:
 def site_pages() -> dict:
     """Public pages built from the ledger. Call after the ledger is written."""
     return {**build_contributors.outputs()[0], "research.html": build_portal.build(), "research-catalog.json": build_catalog.encoded(),
-            "evidence-catalog.json": evidence_catalog.encoded(), "c.html": evidence_catalog.crust_c_page()}
+            "evidence-catalog.json": evidence_catalog.encoded(), "c.html": evidence_catalog.crust_c_page(),
+            "evidence.html": evidence_catalog.evidence_page()}
 
 
 def main(argv=None) -> int:
