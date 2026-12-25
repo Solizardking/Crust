@@ -33,7 +33,7 @@ TYPES = {
     ".xml": "application/xml; charset=utf-8", ".json": "application/json",
 }
 SHORT_CACHE = "public, max-age=300, must-revalidate"
-ALIASES = {"/": "/index.html", "/skill.md": "/SKILL.md", "/install": "/install.sh",
+ALIASES = {"/": "/index.html", "/skill.md": "/SKILL.md", "/crust.md": "/CRUST.md", "/install": "/install.sh",
            "/favicon.ico": "/brand/favicon.svg"}
 REDIRECTS = {"/studio": STUDIO_URL, "/studio/": STUDIO_URL}
 # The benchmark page reads public GitHub data from the visitor's browser.

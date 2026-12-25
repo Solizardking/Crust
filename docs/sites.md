@@ -37,9 +37,11 @@ GitHub allows 60 anonymous API calls an hour for each network. If that runs out,
 
 ```sh
 cp SKILL.md install.sh site/
-cp CRUST.md site/CRUST.md && cp CRUST.md site/crust.md
+cp CRUST.md site/CRUST.md
 python3 -m studio.toolchain > site/programs.json
 ```
+
+There is one copy of each runbook, upper case only: a second `site/crust.md` would collide with `site/CRUST.md` on macOS and Windows checkouts. The gateway serves `/skill.md` and `/crust.md` as aliases; a plain file host serves only the upper-case paths.
 
 Served as plain files, the live build panel on the home page says that the compiler did not answer. The rest works.
 
