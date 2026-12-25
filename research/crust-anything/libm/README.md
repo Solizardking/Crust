@@ -52,8 +52,12 @@ Run from repo root (`Solizardking/Crust` fork), with `rust-lang/libm` checked ou
 python3 -I -B research/crust-anything/libm/inventory.py <path-to-libm> research/crust-anything/libm/inventory.json
 python3 -I -B research/crust-anything/libm/lower_libm.py research/crust-anything/libm/inventory.json research/crust-anything/libm/generated --crust-root .
 python3 -I -B research/crust-anything/libm/run_differential.py research/crust-anything/libm/generated/lowering_receipt.json research/crust-anything/libm/differential_report.json --crust-root .
+python3 -I -B research/crust-anything/libm/test_ca10.py -v
 LEAN_NUM_THREADS=1 lean research/crust-anything/libm/CA10Proofs.lean
 ```
+
+All artifact digests are recorded in `SHA256SUMS.txt` (verified by `test_ca10.py`).
+Lean axiom audit (`#print axioms`): zero `sorryAx`, zero Mathlib; each theorem uses `[propext, Classical.choice, Quot.sound]` plus the generated `Std.Tactic.BVDecide` SAT certificate axiom (`*.bv_decide.ax_1_5`).
 
 ## Limitations & Scope Caveats
 - Scoped subset (`33 / 413` `mod.rs`-referenced bodies = `8.0%`; `33 / 443` total inventoried non-test bodies = `7.4%`) covering pure IEEE-754 bit-level sign/magnitude/comparison/rounding functions (`copysign`, `fabs`, `fmin`, `fmax`, `fminimum`, `fmaximum`, `fminimum_num`, `fmaximum_num`, `trunc`, `floor`, `ceil` for `f16`/`f32`/`f64`). Transcendentals, loops, `arch/` intrinsics, `support/` traits, and `f128` remain blocked until Crust adds native floats, bitwise ops, loops, or wider integers.
