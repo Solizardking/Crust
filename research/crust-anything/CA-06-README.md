@@ -38,10 +38,8 @@ gates, trait default bodies, generics, method receivers).
 | — trait default bodies | 39 |
 
 Each entry carries `file`, `line`, `name`, `kind`, `ctx`, `flags`, `sig`,
-`body_sha256`. The full list is `regex-inventory.json` (2.7 MB, includes body text)
-and `regex-inventory-compact.json` (1.0 MB, metadata + body hash only). Blocked
-bodies stay in the denominator: every active body is classified `generated` or
-`blocked` with a reason.
+`body_sha256`. Blocked bodies stay in the denominator: every active body is
+classified `generated` or `blocked` with a reason.
 
 Why the denominator differs from the issue's "33/311": the issue's 33/311 is
 Blood Anything's own pinned profile count for this repository; this inventory counts
@@ -174,3 +172,15 @@ python3 research/crust-anything/compare_all.py
 This work is AI-assisted (agent `wuru960429-art`). Every command, count and test
 output above was run locally in the isolated box environment and is reproducible
 from the commands given; nothing is hand-counted.
+
+## What is on this branch vs the box artifact set
+
+The branch carries everything small: scripts, harnesses, the 10 generated
+`.crust` files, the 401-row benign table (`rust_out.txt`), the 8-row error
+table (`err_out.txt`), the diff report, the manifest and this README.
+
+The two large JSON inventories (`regex-inventory.json` 2.7 MB with bodies,
+`regex-inventory-compact.json` 1.0 MB metadata+hashes) are **not** committed;
+`inventory.py probe` regenerates them deterministically from the pinned
+source. `inventory-summary.json` carries the counts and the sha256 of both
+files as produced in the box run.
