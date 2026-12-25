@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T17:39:32Z",
+  "snapshot": "2026-12-25T17:45:30Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -869,9 +869,11 @@
           "slot_id": "MB-02",
           "title": "MagicBlock: check compiled settlements against the ledger",
           "issue": "https://github.com/Solizardking/Crust/issues/419",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/484",
+            "https://github.com/Solizardking/Crust/pull/484#issuecomment-8071602475",
             "https://github.com/Solizardking/Crust/issues/419#issuecomment-8051695913"
           ]
         }
