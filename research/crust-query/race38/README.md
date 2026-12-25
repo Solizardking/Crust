@@ -16,45 +16,64 @@ the harness's penalties for wrong answers. The last column is Kova's published f
 | jaq (Rust) | 111.5 | 0.3076 | 38 / 38 | 2.23× | 2.12× |
 | gojq (Go) | 5.955 | 0.6388 | 37 / 38 | ≤ 1.08× | ≤ 0.99× |
 | jq 1.8.2 (C) | 24.97 | 0.6867 | 37 / 38 | 1× | 1× |
-| **CQ (Crust)** | not timed | not ranked | **4 / 38** | none | none |
+| **CQ (Crust)** | not timed | not ranked | **9 / 38** | none | none |
 
 ≤ marks a program stopped at the 120 s limit in at least one case. Kova wrote both the harness and kjq. We ran its code unmodified,
 apart from passing proxy settings to downloads.
 
-CQ is not ranked. The harness charges the slowest right answer for every wrong one, so a score with 34 of 38 cases missing would
+CQ is not ranked. The harness charges the slowest right answer for every wrong one, so a score with 29 of 38 cases missing would
 mean nothing. The race's `add` case is `[range(.) | [.]] | add`, which builds arrays, so the integer sum in
 [`../native`](../native/README.md) does not count here.
 
-## The four cases CQ can enter
+## The nine cases CQ can enter
 
-Median CPU seconds of five repeats, from `partial.json`. Same machine, inputs and timing code as above, in one run:
+Median CPU milliseconds of 41 repeats against the two fastest rivals, from `head-to-head.json`:
 
-| Case | CQ | kjq | bjq | jaq | jq | gojq |
-|---|---:|---:|---:|---:|---:|---:|
-| `zq-id`: `.id` from 1,000,000 records | **0.130** | 0.256 | 0.133 | 1.619 | 1.753 | 4.210 |
-| `blood-levels`: `.level` from a log | **0.0216** | 0.0347 | 0.0267 | 0.232 | 0.284 | 0.643 |
-| `zq-tiny`: 100 starts on a small file | **0.0043** | 0.0206 | 0.0937 | 0.205 | 0.201 | 0.140 |
-| `empty`: 512 starts | **0.0176** | 0.0989 | 0.481 | 1.110 | 1.044 | 0.689 |
+| Case | CQ | bjq | kjq |
+|---|---:|---:|---:|
+| `empty` | **18.5** | 452 | 100 |
+| `zq-tiny` | **5.2** | 89.3 | 20.8 |
+| `zq-id` | **108** | 129 | 252 |
+| `zq-complex` | **284** | 1622 | 979 |
+| `zq-select` | **117** | 129 | 364 |
+| `zq-select-wide` | 152 | **136** | 276 |
+| `blood-levels` | **18.1** | 28.4 | 34.8 |
+| `blood-select` | **22.9** | 30.2 | 53.0 |
+| `blood-array` | **18.9** | 26.9 | 63.3 |
+
+The other three, from nine repeats of all five contenders in `partial.json`:
+
+| Case | jaq | jq | gojq |
+|---|---:|---:|---:|
+| `empty` | 1030 | 1098 | 711 |
+| `zq-tiny` | 204 | 204 | 140 |
+| `zq-id` | 1588 | 2329 | 4497 |
+| `zq-complex` | 10061 | 6262 | 6892 |
+| `zq-select` | 2032 | 2035 | 5052 |
+| `zq-select-wide` | 1320 | 2195 | 3432 |
+| `blood-levels` | 288 | 352 | 741 |
+| `blood-select` | 375 | 362 | 794 |
+| `blood-array` | 368 | 595 | 681 |
 
 Read these with care:
 
-- CQ knows two filters. The others are full jq engines that must be ready for any program.
-- `zq-id` is a tie with bjq: the samples overlap (0.128 to 0.140 against 0.129 to 0.137).
+- CQ supports a small part of jq. The others are full engines that must be ready for any program.
+- bjq wins `zq-select-wide` by about 11%.
 - `empty` and `zq-tiny` mostly measure process startup. `empty` runs no Crust.
+- This shared machine switches between a fast and a slow state about 2x apart. The nine-repeat run was hit by that, and
+  its medians put bjq ahead on `blood-levels` and `blood-array` too. The 41-repeat run was steady. Both are published with every sample.
 
 ## Entry plan
 
 | Stage | Cases | What CQ needs |
 |---|---|---|
 | 1, done | `zq-tiny`, `zq-id`, `blood-levels`, `empty` | jq's command line, stdin, JSON streams, `.field`, `-c`, `-r` |
-| 2 | `zq-select`, `zq-select-wide`, `blood-select`, `blood-array`, `zq-complex` | `select`, comparisons, `%`, `//`, `type`, object construction, `.[]` |
+| 2, done | `zq-select`, `zq-select-wide`, `blood-select`, `blood-array`, `zq-complex` | `select`, comparisons, `%`, `//`, `type`, object construction, `.[]` |
 | 3 | 13 cases such as `reverse`, `sort`, `add`, `kv`, `cumsum`, `min-max` | an evaluator with arrays, objects, `range`, `reduce`, `foreach`, `length` |
 | 4 | the other 16, such as `ack`, `pyramid`, `try-catch`, `tree-*`, `bf-fib` | recursion, function definitions, paths, updates, errors, string functions |
 
-Stage 2 is next. It scans real files too, where bjq rather than kjq is the fastest rival in most cases.
-
-Host Crust now has byte and word slices and bounded loops, which was enough for stage 1. Stage 3 needs a way to hold values of
-different types, and stage 4 needs recursion or an explicit stack.
+Stage 3 is next: a compact tagged value, an arena, `range`, `reduce`, `foreach`, sorting and grouping. Stage 4 adds functions on an
+explicit stack, strings, paths, updates and errors. Filters always go through CQ's own compiler. No case is recognized by name or text.
 
 For build time the mark is kjq's 0.636 CPU seconds on this machine.
 

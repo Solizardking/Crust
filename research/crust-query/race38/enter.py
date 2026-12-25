@@ -24,6 +24,7 @@ def main():
     parser.add_argument("--kova", required=True, type=Path)
     parser.add_argument("--cq", required=True, type=Path)
     parser.add_argument("--repeats", type=int, default=5)
+    parser.add_argument("--time", nargs="+", default=None, metavar="NAME", help="time only these contenders; jq still checks answers")
     options = parser.parse_args()
     builds.KOVA = options.kova.resolve()
     builds.CACHE.mkdir(parents=True, exist_ok=True)
@@ -31,7 +32,7 @@ def main():
         work, programs = Path(name), {"cq": [str(options.cq.resolve())]}
         stdout = os.dup(1)
         os.dup2(2, 1)  # build chatter goes to stderr
-        for contender in builds.SUITES["kjq"]:
+        for contender in [n for n in builds.SUITES["kjq"] if not options.time or n in ("jq", *options.time)]:
             builds.prepare(work, contender)
             programs[contender], _ = builds.build(work, contender)
         with checks.one_cpu():
@@ -40,14 +41,21 @@ def main():
             entered = [k for k in want if checks.answer(programs["cq"], cases[k]) == want[k]]
             for key in entered:
                 for contender, command in programs.items():
-                    assert checks.answer(command, cases[key]) == want[key], (contender, key)
-            times, names = {k: {n: [] for n in programs} for k in entered}, list(programs)
+                    got = checks.answer(command, cases[key])
+                    # gojq keeps no key order, so the harness also lets it match `jq -S`.
+                    assert got == want[key] or (contender == "gojq" and got == checks.answer([*programs["jq"], "-S"], cases[key])), \
+                        (contender, key)
+            times, names = {k: {} for k in entered}, [n for n in programs if n == "cq" or not options.time or n in options.time]
+            for row in times.values():
+                row.update({n: [] for n in names})
             for _ in range(options.repeats):
                 for key in entered:
                     for contender in names:
                         run = measure.timed_run("kjq", programs[contender], cases[key], None)
                         times[key][contender].append(round(run["seconds"], 5))
                     names = names[1:] + names[:1]
+        if options.time:
+            programs = {n: c for n, c in programs.items() if n in ("cq", *options.time)}
         sha = {n: builds.digest(c[0]) for n, c in programs.items()}
         os.dup2(stdout, 1)
     medians = {k: {n: median(v) for n, v in row.items()} for k, row in times.items()}

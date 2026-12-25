@@ -1,8 +1,9 @@
-// CQ stage 1: read a stream of JSON objects and print one field of each.
+// CQ: apply a small part of the jq language to a stream of JSON objects.
 // Host Crust (research/llvm-host/hermetic/host.py). Every assert or bad index refuses the input.
 // Positions are byte offsets into `t`, the whole input.
 
 fn space(t: bytes, at: u64) -> u64 {
+    if at < len(t) && t[at] > 32 { return at; }
     let mut p = at;
     while p < len(t) && (t[p] == 32 || t[p] == 10 || t[p] == 13 || t[p] == 9) limit len(t) { p = p + 1; }
     p
@@ -11,8 +12,7 @@ fn space(t: bytes, at: u64) -> u64 {
 fn digit(c: u64) -> u64 { if c >= 48 && c <= 57 { 1 } else { 0 } }
 
 fn digits(t: bytes, at: u64) -> u64 {
-    let mut p = at;
-    while p < len(t) && digit(t[p]) == 1 limit len(t) { p = p + 1; }
+    let p = seek(t, at, 0, 0, 48, 57); // the first byte that is not a digit
     assert(p > at);
     p
 }
@@ -50,9 +50,10 @@ fn escape(t: bytes, at: u64) -> u64 {
 
 // `at` follows an opening quote. Returns the position after the closing one.
 fn string(t: bytes, at: u64) -> u64 {
-    let mut p = at;
+    let mut p = seek(t, at, 34, 92, 32, 255);
     while t[p] != 34 limit len(t) {
-        if t[p] == 92 { p = escape(t, p + 1); } else { assert(t[p] >= 32); p = p + 1; }
+        assert(t[p] == 92); // not a raw control character
+        p = seek(t, escape(t, p + 1), 34, 92, 32, 255);
     }
     p + 1
 }
@@ -133,103 +134,630 @@ fn value(t: bytes, at: u64, open: mut bytes) -> u64 {
     if t[at] == 91 || t[at] == 123 { nested(t, at, open) } else { scalar(t, at) }
 }
 
-fn same(t: bytes, from: u64, end: u64, key: bytes) -> u64 {
-    if end - from != len(key) { return 0; }
-    for i in 0 to len(key) { if t[from + i] != key[i] { return 0; } }
+// Whether t[from..end] equals u[start..stop].
+fn same(t: bytes, from: u64, end: u64, u: bytes, start: u64, stop: u64) -> u64 {
+    if end - from != stop - start { return 0; }
+    for i in 0 to end - from { if t[from + i] != u[start + i] { return 0; } }
     1
 }
 
-// A top-level key may not hold an escape, since it could spell the wanted name another way.
+// The end of a string without escapes. Keys must be plain, since an escape could spell a name another way.
 fn plain_key(t: bytes, at: u64) -> u64 {
-    let mut p = at;
-    while t[p] != 34 limit len(t) { assert(t[p] >= 32 && t[p] != 92); p = p + 1; }
+    let p = seek(t, at, 34, 92, 32, 255);
+    assert(t[p] == 34);
     p
 }
 
-// Read one object. found = [start, end] of the last value stored under `key`; end is 0 if there is none.
-fn object(t: bytes, at: u64, key: bytes, open: mut bytes, found: mut words) -> u64 {
-    found[0] = 0;
-    found[1] = 0;
+// ---------------------------------------------------------------- filters
+// CQ compiles a small part of jq's language to a flat list of steps:
+//
+//   filter := [".[]" "|"] ["select(" expr ")" "|"] ("." | expr | "{" entry, ... "}")
+//   entry  := name | name ":" term
+//   expr   := expr "|" type | operators // or and == != < <= > >= % | term
+//   term   := .name | . | 123 | "text" | true | false | null | type | "(" expr ")"
+//
+// `text` holds the type names in 34 bytes, then the filter. Offsets into it name fields and literals.
+// `code` is [each, test from, test to, output kind, entries, next free, -, -], then up to 16 entries of
+// [key from, key to, steps from, steps to], then steps of three words from 72.
+// `slots` is [count, -, -, -], then four words per field used: [name from, name to, value from, value to].
+// `ops` is the stack of pending operators; 1 is an open parenthesis.
+
+// Steps
+fn op_field() -> u64 { 20 }
+fn op_int() -> u64 { 21 }
+fn op_text() -> u64 { 22 }
+fn op_const() -> u64 { 23 }
+fn op_self() -> u64 { 24 }
+fn op_type() -> u64 { 25 }
+// Operators: 2 //, 3 or, 4 and, 5 ==, 6 !=, 7 <, 8 <=, 9 >, 10 >=, 11 %
+
+fn strength(op: u64) -> u64 {
+    if op == 1 { return 0; }
+    if op <= 4 { return op - 1; }
+    if op <= 10 { return 4; }
+    5
+}
+
+fn letter(c: u64) -> u64 { if c == 95 || (c >= 65 && c <= 90) || (c >= 97 && c <= 122) { 1 } else { 0 } }
+
+fn name_end(f: bytes, at: u64) -> u64 {
+    assert(letter(f[at]) == 1);
+    let mut p = at;
+    while p < len(f) && (letter(f[p]) == 1 || digit(f[p]) == 1) limit len(f) { p = p + 1; }
+    p
+}
+
+// Whether f[from..end] is the word whose letters are the base-256 digits of `code`.
+fn is_word(f: bytes, from: u64, end: u64, code: u64) -> u64 {
+    if end - from > 7 { return 0; }
+    let mut n = 0;
+    for i in from to end { n = n * 256 + f[i]; }
+    if n == code { 1 } else { 0 }
+}
+
+fn step(code: mut words, op: u64, a: u64, b: u64) -> u64 {
+    let at = code[5];
+    code[at] = op;
+    code[at + 1] = a;
+    code[at + 2] = b;
+    code[5] = at + 3;
+    0
+}
+
+fn slot(f: bytes, from: u64, end: u64, slots: mut words) -> u64 {
+    let count = slots[0];
+    for i in 1 to count + 1 { if same(f, from, end, f, slots[4 * i], slots[4 * i + 1]) == 1 { return i; } }
+    slots[0] = count + 1;
+    slots[4 * count + 4] = from;
+    slots[4 * count + 5] = end;
+    count + 1
+}
+
+// The operator at `at`, or 0. Its length is 2 for //, or, <=, >=, ==, != and 3 for and.
+fn operator(f: bytes, at: u64) -> u64 {
+    let c = f[at];
+    let next = if at + 1 < len(f) { f[at + 1] } else { 0 };
+    if c == 37 { return 11; }
+    if c == 47 && next == 47 { return 2; }
+    if c == 61 && next == 61 { return 5; }
+    if c == 33 && next == 61 { return 6; }
+    if c == 60 { return if next == 61 { 8 } else { 7 }; }
+    if c == 62 { return if next == 61 { 10 } else { 9 }; }
+    if letter(c) == 1 {
+        let end = name_end(f, at);
+        if is_word(f, at, end, 28530) == 1 { return 3; }
+        if is_word(f, at, end, 6385252) == 1 { return 4; }
+    }
+    0
+}
+
+// Compile from `at` to the first text that cannot continue the expression. With one == 1, read a single term.
+fn compile(f: bytes, at: u64, one: u64, code: mut words, slots: mut words, ops: mut bytes) -> u64 {
+    let mut p = at;
+    let mut top = 0;
+    let mut depth = 0;
+    let mut piped = 0; // 1 + the depth of a `| type`; fields after it would not start from the input
+    let mut operand = true;
+    let mut going = true;
+    while going limit len(f) + 1 {
+        p = space(f, p);
+        let c = if p < len(f) { f[p] } else { 0 };
+        if operand {
+            operand = false;
+            if c == 40 {
+                ops[top] = 1;
+                top = top + 1;
+                depth = depth + 1;
+                p = p + 1;
+                operand = true;
+            } else if c == 46 {
+                assert(piped == 0);
+                if p + 1 < len(f) && letter(f[p + 1]) == 1 {
+                    let end = name_end(f, p + 1);
+                    step(code, op_field(), slot(f, p + 1, end, slots), 0);
+                    p = end;
+                } else {
+                    step(code, op_self(), 0, 0);
+                    p = p + 1;
+                }
+            } else if c == 34 {
+                let end = plain_key(f, p + 1);
+                for i in p + 1 to end { assert(f[i] < 127); }
+                step(code, op_text(), p + 1, end);
+                p = end + 1;
+            } else if digit(c) == 1 {
+                let end = digits(f, p);
+                assert(end - p <= 15 && (c != 48 || end - p == 1));
+                let mut n = 0;
+                for i in p to end { n = n * 10 + (f[i] - 48); }
+                step(code, op_int(), n, 0);
+                p = end;
+            } else {
+                let end = name_end(f, p);
+                if is_word(f, p, end, 1853189228) == 1 { step(code, op_const(), 0, 0); }
+                else if is_word(f, p, end, 439721161573) == 1 { step(code, op_const(), 1, 0); }
+                else if is_word(f, p, end, 1953658213) == 1 { step(code, op_const(), 2, 0); }
+                else {
+                    assert(is_word(f, p, end, 1954115685) == 1 && piped == 0);
+                    step(code, op_self(), 0, 0);
+                    step(code, op_type(), 0, 0);
+                }
+                p = end;
+            }
+            // `.a.b`, `.a[0]`, `.a?` and `1.5` are not supported and must not be read as something else.
+            if !operand && p < len(f) {
+                assert(f[p] != 46 && f[p] != 91 && f[p] != 63 && letter(f[p]) == 0 && digit(f[p]) == 0);
+            }
+        } else {
+            let op = if p < len(f) { operator(f, p) } else { 0 };
+            if op != 0 && (one == 0 || depth > 0) {
+                let mine = strength(op);
+                while top > 0 && (strength(ops[top - 1]) > mine || (strength(ops[top - 1]) == mine && mine != 1)) limit len(ops) {
+                    assert(mine != 4 || strength(ops[top - 1]) != 4); // comparisons do not chain
+                    step(code, ops[top - 1], 0, 0);
+                    top = top - 1;
+                }
+                ops[top] = op;
+                top = top + 1;
+                p = p + (if op == 4 { 3 } else { if op == 7 || op == 9 || op == 11 { 1 } else { 2 } });
+                operand = true;
+            } else if (c == 124 && (one == 0 || depth > 0)) || (c == 41 && depth > 0) {
+                while top > 0 && ops[top - 1] != 1 limit len(ops) {
+                    step(code, ops[top - 1], 0, 0);
+                    top = top - 1;
+                }
+                p = p + 1;
+                if c == 41 {
+                    top = top - 1;
+                    depth = depth - 1;
+                    if piped > depth + 1 { piped = 0; }
+                } else {
+                    p = space(f, p);
+                    let end = name_end(f, p);
+                    assert(is_word(f, p, end, 1954115685) == 1);
+                    step(code, op_type(), 0, 0);
+                    if piped == 0 { piped = depth + 1; }
+                    p = end;
+                }
+            } else {
+                going = false;
+            }
+        }
+    }
+    assert(depth == 0);
+    while top > 0 limit len(ops) { step(code, ops[top - 1], 0, 0); top = top - 1; }
+    p
+}
+
+// Skip spaces, then require the byte c. Returns the position after it.
+fn expect(f: bytes, at: u64, c: u64) -> u64 {
+    let p = space(f, at);
+    assert(f[p] == c);
+    p + 1
+}
+
+// Compile the filter in f[34..]. Refuses what CQ does not support.
+fn prepare(f: bytes, code: mut words, slots: mut words, ops: mut bytes) -> u64 {
+    for i in 0 to 8 { code[i] = 0; }
+    slots[0] = 0;
+    code[5] = 72;
+    let mut p = space(f, 34);
+    if p + 2 < len(f) && f[p] == 46 && f[p + 1] == 91 && f[p + 2] == 93 {
+        code[0] = 1;
+        p = space(f, p + 3);
+        if p == len(f) { return 1; }
+        p = space(f, expect(f, p, 124));
+    }
+    if p + 6 < len(f) && is_word(f, p, p + 6, 126879447475060) == 1 && letter(f[p + 6]) == 0 && digit(f[p + 6]) == 0 {
+        code[1] = code[5];
+        p = expect(f, compile(f, expect(f, p + 6, 40), 0, code, slots, ops), 41);
+        code[2] = code[5];
+        p = space(f, p);
+        if p == len(f) { return 1; }
+        p = space(f, expect(f, p, 124));
+    }
+    if f[p] == 123 {
+        code[3] = 2;
+        p = p + 1;
+        let mut count = 0;
+        let mut going = true;
+        while going limit 17 {
+            p = space(f, p);
+            let end = name_end(f, p);
+            for i in 0 to count { assert(same(f, p, end, f, code[8 + 4 * i], code[9 + 4 * i]) == 0); }
+            assert(count < 16);
+            code[8 + 4 * count] = p;
+            code[9 + 4 * count] = end;
+            code[10 + 4 * count] = code[5];
+            let after = space(f, end);
+            if f[after] == 58 {
+                p = compile(f, after + 1, 1, code, slots, ops);
+            } else {
+                step(code, op_field(), slot(f, p, end, slots), 0);
+                p = after;
+            }
+            code[11 + 4 * count] = code[5];
+            count = count + 1;
+            p = space(f, p);
+            if f[p] == 44 { p = p + 1; } else { going = false; }
+        }
+        code[4] = count;
+        p = expect(f, p, 125);
+    } else {
+        code[3] = 1;
+        code[4] = 1;
+        code[10] = code[5];
+        p = compile(f, p, 0, code, slots, ops);
+        code[11] = code[5];
+    }
+    assert(space(f, p) == len(f));
+    1
+}
+
+// ---------------------------------------------------------------- values
+// A value is four words: [kind, source, a, b]. Kinds follow jq's order of types:
+//   0 null, 1 false, 2 true, 3 number, 4 string, 5 array, 6 object
+// Source 0 is input text a..b, 1 is filter text a..b, and 2 is a computed integer with sign a and size b.
+// String ranges leave out the quotes.
+
+fn kind_of(t: bytes, at: u64) -> u64 {
+    let c = t[at];
+    if c == 34 { return 4; }
+    if c == 110 { return 0; }
+    if c == 102 { return 1; }
+    if c == 116 { return 2; }
+    if c == 91 { return 5; }
+    if c == 123 { return 6; }
+    3
+}
+
+fn put(v: mut words, at: u64, kind: u64, source: u64, a: u64, b: u64) -> u64 {
+    v[at] = kind;
+    v[at + 1] = source;
+    v[at + 2] = a;
+    v[at + 3] = b;
+    0
+}
+
+fn put_input(t: bytes, from: u64, end: u64, v: mut words, at: u64) -> u64 {
+    let kind = kind_of(t, from);
+    if kind == 4 { put(v, at, 4, 0, from + 1, end - 1) } else { put(v, at, kind, 0, from, end) }
+}
+
+// Turn a number read from the input into a computed integer. Only plain integers of up to 15 digits
+// are taken, so every later step is exact.
+fn whole(t: bytes, v: mut words, at: u64) -> u64 {
+    assert(v[at] == 3);
+    if v[at + 1] == 2 { return 1; }
+    let sign = if t[v[at + 2]] == 45 { 1 } else { 0 };
+    let first = v[at + 2] + sign;
+    assert(v[at + 3] - first <= 15);
+    let mut n = 0;
+    for i in first to v[at + 3] {
+        assert(digit(t[i]) == 1);
+        n = n * 10 + (t[i] - 48);
+    }
+    assert(sign == 0 || n > 0);
+    put(v, at, 3, 2, sign, n);
+    1
+}
+
+// Strings are compared only when every byte stands for itself.
+fn string_byte(t: bytes, f: bytes, source: u64, at: u64) -> u64 {
+    let c = if source == 0 { t[at] } else { f[at] };
+    assert(c >= 32 && c < 127 && c != 92);
+    c
+}
+
+// 0 when x < y, 1 when equal, 2 when x > y, in jq's order.
+fn order(t: bytes, f: bytes, v: mut words, x: u64, y: u64) -> u64 {
+    let kind = v[x];
+    if kind != v[y] { return if kind < v[y] { 0 } else { 2 }; }
+    if kind < 3 { return 1; }
+    if kind == 3 {
+        whole(t, v, x);
+        whole(t, v, y);
+        if v[x + 2] != v[y + 2] { return if v[x + 2] == 1 { 0 } else { 2 }; }
+        if v[x + 3] == v[y + 3] { return 1; }
+        return if (v[x + 3] < v[y + 3]) == (v[x + 2] == 0) { 0 } else { 2 };
+    }
+    assert(kind == 4);
+    let a = v[x + 2];
+    let b = v[y + 2];
+    let m = v[x + 3] - a;
+    let n = v[y + 3] - b;
+    let mut result = if m == n { 1 } else { if m < n { 0 } else { 2 } };
+    let mut going = true;
+    // Both strings are read to the end, so an unsupported byte anywhere refuses the input.
+    for i in 0 to (if m < n { n } else { m }) {
+        let c = if i < m { string_byte(t, f, v[x + 1], a + i) } else { 0 };
+        let d = if i < n { string_byte(t, f, v[y + 1], b + i) } else { 0 };
+        if going && i < m && i < n && c != d { result = if c < d { 0 } else { 2 }; going = false; }
+    }
+    result
+}
+
+fn type_name(v: mut words, at: u64) -> u64 {
+    let kind = v[at];
+    if kind == 0 { return put(v, at, 4, 1, 0, 4); }
+    if kind <= 2 { return put(v, at, 4, 1, 4, 11); }
+    if kind == 3 { return put(v, at, 4, 1, 11, 17); }
+    if kind == 4 { return put(v, at, 4, 1, 17, 23); }
+    if kind == 5 { return put(v, at, 4, 1, 23, 28); }
+    put(v, at, 4, 1, 28, 34)
+}
+
+fn flag(v: mut words, at: u64, yes: u64) -> u64 { put(v, at, 1 + yes, 0, 0, 0) }
+
+// Run steps from..end on the object at start..stop. The result is left in v[0..4].
+fn evaluate(t: bytes, start: u64, stop: u64, f: bytes, code: words, from: u64, end: u64, slots: words, v: mut words) -> u64 {
+    let mut n = 0; // words in use
+    for k in 0 to (end - from) / 3 {
+        let at = from + 3 * k;
+        let op = code[at];
+        if op == op_field() {
+            let i = 4 * code[at + 1];
+            if slots[i + 3] == 0 { put(v, n, 0, 0, 0, 0); } else { put_input(t, slots[i + 2], slots[i + 3], v, n); }
+            n = n + 4;
+        } else if op == op_int() { put(v, n, 3, 2, 0, code[at + 1]); n = n + 4; }
+        else if op == op_text() { put(v, n, 4, 1, code[at + 1], code[at + 2]); n = n + 4; }
+        else if op == op_const() { put(v, n, code[at + 1], 0, 0, 0); n = n + 4; }
+        else if op == op_self() { put(v, n, 6, 0, start, stop); n = n + 4; }
+        else if op == op_type() { type_name(v, n - 4); }
+        else {
+            let x = n - 8;
+            let y = n - 4;
+            n = y;
+            if op == 2 {
+                if v[x] < 2 { let a = v[y]; let b = v[y + 1]; let c = v[y + 2]; let d = v[y + 3]; put(v, x, a, b, c, d); }
+            } else if op == 3 { flag(v, x, if v[x] >= 2 || v[y] >= 2 { 1 } else { 0 }); }
+            else if op == 4 { flag(v, x, if v[x] >= 2 && v[y] >= 2 { 1 } else { 0 }); }
+            else if op == 11 {
+                whole(t, v, x);
+                whole(t, v, y);
+                let left = v[x + 3] % v[y + 3];
+                let sign = if left == 0 { 0 } else { v[x + 2] };
+                put(v, x, 3, 2, sign, left);
+            } else {
+                let r = order(t, f, v, x, y);
+                let yes = (op == 5 && r == 1) || (op == 6 && r != 1) || (op == 7 && r == 0) || (op == 8 && r != 2)
+                    || (op == 9 && r == 2) || (op == 10 && r != 0);
+                flag(v, x, if yes { 1 } else { 0 });
+            }
+        }
+    }
+    assert(n == 4);
+    1
+}
+
+// ---------------------------------------------------------------- output
+// Text is copied only when jq prints it exactly as written. Anything else is refused.
+
+fn copy_string(t: bytes, from: u64, end: u64, out: mut bytes, at: u64) -> u64 {
+    assert(seek(t, from, 34, 92, 32, 126) >= end);
+    copy(out, at, t, from, end)
+}
+
+// Integers of up to 15 digits, or decimals of up to 15 digits with at most 6 after the point.
+// jq keeps those as written; it reformats exponents, tiny values and long numbers. -0 is refused too.
+fn copy_number(t: bytes, from: u64, end: u64, out: mut bytes, at: u64) -> u64 {
+    let mut point = 0;
+    let mut zero = true;
+    let sign = if t[from] == 45 { 1 } else { 0 };
+    for i in from to end {
+        let c = t[i];
+        if c == 46 { point = i; }
+        else if i > from || sign == 0 { assert(digit(c) == 1); if c != 48 { zero = false; } }
+    }
+    let size = end - from - sign;
+    if point == 0 { assert(size <= 15); } else { assert(size <= 16 && end - point <= 7); }
+    assert(!(zero && sign == 1));
+    copy(out, at, t, from, end)
+}
+
+fn copy_integer(sign: u64, size: u64, out: mut bytes, at: u64) -> u64 {
+    let mut n = at;
+    if sign == 1 { out[n] = 45; n = n + 1; }
+    let mut unit = 1;
+    while size / unit >= 10 limit 20 { unit = unit * 10; }
+    let mut left = size;
+    while unit > 0 limit 20 {
+        out[n] = 48 + left / unit;
+        n = n + 1;
+        left = left % unit;
+        unit = unit / 10;
+    }
+    n
+}
+
+// Refuse a repeated key, because jq would drop the first one. `seen` is a hash table of 1024 entries of
+// [object number, key from, key to]. Numbers below `first` belong to earlier outputs and count as empty.
+fn check_key(t: bytes, from: u64, end: u64, owner: u64, first: u64, seen: mut words) -> u64 {
+    let mut h = owner % 1024;
+    for i in from to end { h = (h * 31 + t[i]) % 4294967296; }
+    let mut i = (h + h / 1024) % 1024;
+    while seen[3 * i] >= first limit 1023 {
+        if seen[3 * i] == owner { assert(same(t, from, end, t, seen[3 * i + 1], seen[3 * i + 2]) == 0); }
+        i = (i + 1) % 1024;
+    }
+    seen[3 * i] = owner;
+    seen[3 * i + 1] = from;
+    seen[3 * i + 2] = end;
+    1
+}
+
+// Print an array or object that value() has already checked, without spaces.
+// owners[0] counts the objects printed so far; owners[1..] holds the number of each open object, or 0 for an array.
+fn copy_nested(t: bytes, from: u64, out: mut bytes, at: u64, owners: mut words, seen: mut words) -> u64 {
+    let first = owners[0] + 1;
+    let mut p = from;
+    let mut n = at;
+    let mut depth = 0;
+    let mut key = false;
+    let mut going = true;
+    while going limit len(t) {
+        p = space(t, p);
+        let c = t[p];
+        if c == 91 || c == 123 {
+            out[n] = c;
+            n = n + 1;
+            if c == 123 { owners[0] = owners[0] + 1; }
+            owners[depth + 1] = if c == 123 { owners[0] } else { 0 };
+            depth = depth + 1;
+            key = c == 123;
+            p = p + 1;
+        } else if c == 93 || c == 125 || c == 44 {
+            out[n] = c;
+            n = n + 1;
+            if c == 44 { key = owners[depth] > 0; } else { depth = depth - 1; going = depth > 0; }
+            p = p + 1;
+        } else if c == 34 {
+            let start = p + 1;
+            p = seek(t, start, 34, 92, 32, 126);
+            assert(t[p] == 34);
+            n = copy(out, n, t, start - 1, p + 1);
+            if key {
+                check_key(t, start, p, owners[depth], first, seen);
+                key = false;
+                p = space(t, p + 1); // the colon
+                out[n] = 58;
+                n = n + 1;
+            }
+            p = p + 1;
+        } else {
+            let end = scalar(t, p);
+            n = if c == 45 || digit(c) == 1 { copy_number(t, p, end, out, n) } else { copy(out, n, t, p, end) };
+            p = end;
+        }
+    }
+    n
+}
+
+// Print the value in v[0..4].
+fn print(t: bytes, f: bytes, v: words, raw: u64, compact: u64, out: mut bytes, at: u64,
+         owners: mut words, seen: mut words) -> u64 {
+    let kind = v[0];
+    if kind == 0 { out[at] = 110; out[at + 1] = 117; out[at + 2] = 108; out[at + 3] = 108; return at + 4; }
+    if kind == 1 { out[at] = 102; out[at + 1] = 97; out[at + 2] = 108; out[at + 3] = 115; out[at + 4] = 101; return at + 5; }
+    if kind == 2 { out[at] = 116; out[at + 1] = 114; out[at + 2] = 117; out[at + 3] = 101; return at + 4; }
+    if kind == 3 {
+        return if v[1] == 2 { copy_integer(v[2], v[3], out, at) } else { copy_number(t, v[2], v[3], out, at) };
+    }
+    if kind == 4 {
+        let mut n = at;
+        if raw == 0 { out[n] = 34; n = n + 1; }
+        n = if v[1] == 0 { copy_string(t, v[2], v[3], out, n) } else { copy_string(f, v[2], v[3], out, n) };
+        if raw == 0 { out[n] = 34; n = n + 1; }
+        return n;
+    }
+    assert(compact == 1); // jq indents these without -c
+    copy_nested(t, v[2], out, at, owners, seen)
+}
+
+// ---------------------------------------------------------------- the stream
+// Check one object and record the last value stored under each name in `slots`.
+fn object(t: bytes, at: u64, f: bytes, slots: mut words, open: mut bytes) -> u64 {
+    let count = slots[0];
+    for i in 1 to count + 1 { slots[4 * i + 3] = 0; }
     assert(t[at] == 123);
     let mut p = space(t, at + 1);
     if t[p] == 125 { return p + 1; }
     let mut going = true;
     while going limit len(t) {
         assert(t[p] == 34);
-        let end = plain_key(t, p + 1);
-        let wanted = same(t, p + 1, end, key);
+        let from = p + 1;
+        let end = plain_key(t, from);
         p = space(t, end + 1);
         assert(t[p] == 58);
         p = space(t, p + 1);
         let after = value(t, p, open);
-        if wanted == 1 { found[0] = p; found[1] = after; }
+        for i in 1 to count + 1 {
+            if same(t, from, end, f, slots[4 * i], slots[4 * i + 1]) == 1 { slots[4 * i + 2] = p; slots[4 * i + 3] = after; }
+        }
         p = space(t, after);
         if t[p] == 44 { p = space(t, p + 1); } else { assert(t[p] == 125); going = false; }
     }
     p + 1
 }
 
-// Only text that jq prints exactly as written is copied. Anything else is refused.
-fn printable(t: bytes, from: u64, end: u64) -> u64 {
-    let c = t[from];
-    if c == 34 {
-        for i in from + 1 to end - 1 { assert(t[i] >= 32 && t[i] < 127 && t[i] != 92); }
-        return 1;
-    }
-    assert(c != 91 && c != 123);
-    if c == 45 || digit(c) == 1 {
-        // Plain integers of up to 15 digits: exact in a double, and never reformatted.
-        let first = if c == 45 { from + 1 } else { from };
-        assert(end - first <= 15 && !(c == 45 && t[first] == 48));
-        for i in first to end { assert(digit(t[i]) == 1); }
-    }
-    1
-}
+// The most bytes one object can print: each entry may hold the whole input object or one literal.
+fn bound(size: u64, f: bytes, entries: u64) -> u64 { (size + len(f) + 40) * (entries + 1) }
 
-fn emit(t: bytes, found: words, raw: u64, out: mut bytes, at: u64) -> u64 {
+// Apply the filter to the object at start..stop. Returns the new end of `out`.
+fn apply(t: bytes, start: u64, stop: u64, f: bytes, code: words, slots: words, raw: u64, compact: u64, out: mut bytes, at: u64,
+         v: mut words, owners: mut words, seen: mut words) -> u64 {
+    if code[2] > 0 {
+        evaluate(t, start, stop, f, code, code[1], code[2], slots, v);
+        if v[0] < 2 { return at; }
+    }
     let mut n = at;
-    if found[1] == 0 {
-        out[n] = 110; out[n + 1] = 117; out[n + 2] = 108; out[n + 3] = 108;
-        n = n + 4;
+    if code[3] == 0 {
+        put(v, 0, 6, 0, start, stop);
+        n = print(t, f, v, raw, compact, out, n, owners, seen);
+    } else if code[3] == 1 {
+        evaluate(t, start, stop, f, code, code[10], code[11], slots, v);
+        n = print(t, f, v, raw, compact, out, n, owners, seen);
     } else {
-        printable(t, found[0], found[1]);
-        let trim = if raw == 1 && t[found[0]] == 34 { 1 } else { 0 };
-        for i in found[0] + trim to found[1] - trim { out[n] = t[i]; n = n + 1; }
+        assert(compact == 1);
+        for i in 0 to code[4] {
+            out[n] = if i == 0 { 123 } else { 44 };
+            out[n + 1] = 34;
+            n = copy(out, n + 2, f, code[8 + 4 * i], code[9 + 4 * i]);
+            out[n] = 34;
+            out[n + 1] = 58;
+            evaluate(t, start, stop, f, code, code[10 + 4 * i], code[11 + 4 * i], slots, v);
+            n = print(t, f, v, 0, 1, out, n + 2, owners, seen);
+        }
+        out[n] = 125;
+        n = n + 1;
     }
     out[n] = 10;
     n + 1
 }
 
-// Process objects from `start`. Returns 0 at the end of the input, or 1 when `out` is full.
-// state = [offset of the next object, bytes ready in `out`], and stays valid after a refusal.
-fn filter(t: bytes, start: u64, key: bytes, raw: u64, open: mut bytes, found: mut words,
-          out: mut bytes, state: mut words) -> u64 {
-    let mut p = start;
+// Process the input from state[0]. Returns 0 at the end of the input, or 1 when `out` is full.
+// state = [offset of the next object, bytes ready in `out`, 1 inside a top-level array], valid after a refusal.
+fn filter(t: bytes, f: bytes, code: words, slots: mut words, raw: u64, compact: u64, open: mut bytes, out: mut bytes,
+          v: mut words, owners: mut words, seen: mut words, state: mut words) -> u64 {
+    let mut p = state[0];
     let mut n = 0;
+    let mut inside = state[2] == 1;
     while p < len(t) limit len(t) {
         p = space(t, p);
         state[0] = p;
         state[1] = n;
-        if p == len(t) { return 0; }
-        let after = object(t, p, key, open, found);
-        if n + (found[1] - found[0]) + 5 > len(out) {
-            assert(n > 0);
-            return 1;
+        state[2] = if inside { 1 } else { 0 };
+        if p == len(t) { assert(!inside); return 0; }
+        let mut skip = false;
+        if code[0] == 1 && !inside {
+            assert(t[p] == 91);
+            p = space(t, p + 1);
+            if t[p] == 93 { p = p + 1; skip = true; } else { inside = true; }
         }
-        n = emit(t, found, raw, out, n);
-        p = after;
+        if !skip {
+            let stop = object(t, p, f, slots, open);
+            let most = bound(stop - p, f, code[4]);
+            if n + most > len(out) {
+                assert(n > 0);
+                state[0] = p;
+                state[2] = if inside { 1 } else { 0 };
+                return 1;
+            }
+            n = apply(t, p, stop, f, code, slots, raw, compact, out, n, v, owners, seen);
+            p = stop;
+            state[0] = p;
+            state[1] = n;
+            state[2] = if inside { 1 } else { 0 };
+            if inside {
+                p = space(t, p);
+                if t[p] == 44 { p = space(t, p + 1); assert(t[p] == 123); } else { assert(t[p] == 93); inside = false; }
+                p = if inside { p } else { p + 1 };
+            }
+        }
     }
+    assert(!inside);
     state[0] = p;
     state[1] = n;
+    state[2] = 0;
     0
-}
-
-// Accepts `.name` for a plain identifier.
-fn field(f: bytes) -> u64 {
-    assert(f[0] == 46 && len(f) > 1 && digit(f[1]) == 0);
-    for i in 1 to len(f) {
-        let c = f[i];
-        assert(c == 95 || digit(c) == 1 || (c >= 65 && c <= 90) || (c >= 97 && c <= 122));
-    }
-    1
 }
