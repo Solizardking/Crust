@@ -47,18 +47,33 @@ Crust には、互いに独立した 3 つの役割があります。
 
 Python 3.10 以降を使ってください。コマンドはすべてリポジトリのルートで実行します。ウォレットも RPC エンドポイントも要りません。
 
-手順 2 と 3 には Lean 4.36.0 が必要です。バージョンは [`lean-toolchain`](../../lean-toolchain) に記載されています。
-
-手順 4 と 6 には、次のパッケージが必要です。
+手順 2、5、7 には、次のパッケージが必要です。
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+Lean 4.36.0 は、任意の仕様チェック手順(手順 3 と 4)でのみ必要です。バージョンは [`lean-toolchain`](../../lean-toolchain) に記載されています。
+
+<a id="new-program"></a>
+
+## 2. プログラムを作成して証明する
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+この手順に Lean は不要です。Crust がプログラムをコンパイルしてルールを証明し、`.so` ファイル、IDL、証明レシートを `/tmp/hello` に書き出します。
+
+Crust は 14 種類の固定プログラム形式もビルドできます。一覧は `./crust build --list-targets` で表示できます。
+
 <a id="prove"></a>
 
-## 2. 仕様を証明する
+## 3. 仕様を証明する (Lean)
+
+`.crust` 仕様を証明したい場合は、先に Lean 4.36.0 をインストールしてください。
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ python3 -m pip install z3-solver==5.5.0
 
 <a id="verify"></a>
 
-## 3. レシートを検証する
+## 4. レシートを検証する (Lean)
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 
 <a id="artifact"></a>
 
-## 4. プログラムをビルドし、バイト列を検査する
+## 5. プログラムをビルドし、バイト列を検査する
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust がビルドできるプログラム形式は 14 種類です。一覧は 
 
 <a id="export"></a>
 
-## 5. クライアントを生成する
+## 6. クライアントを生成する
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust は Anchor IDL と Rootbit マニフェストも読み込めます。[IDL 
 
 <a id="benchmark"></a>
 
-## 6. コンピュートユニットを測定する
+## 7. コンピュートユニットを測定する
 
 ```bash
 ./crust bench draft-amm
