@@ -202,6 +202,9 @@ class Program:
     instructions: list
     functions: dict
     requires: list
+    uses: list = field(default_factory=list)
+    modules: tuple = ()
+    package: dict = None
 
 
 def data_size(ins, kind, typ):
@@ -274,6 +277,8 @@ class _Parser(Parser):
             raise CompileError(f"{what} name {tok.text!r} is a reserved word", tok.line, tok.col)
         if not tok.text.isascii():
             raise CompileError(f"{what} name {tok.text!r} must be ASCII", tok.line, tok.col)
+        if tok.text.startswith("__mod__"):
+            raise CompileError(f"{what} names starting with '__mod__' are reserved", tok.line, tok.col)
         return tok
 
     def text_until_here(self, start):
@@ -305,9 +310,12 @@ class _Parser(Parser):
         self.expect_ident("program")
         name = self.name("program").text
         self.expect_punct(";")
-        accounts, instructions, functions = {}, [], {}
+        accounts, instructions, functions, uses = {}, [], {}, []
         while self.peek().kind != "EOF":
             t = self.peek()
+            if self.at_ident("use"):
+                uses.append(self.parse_use())
+                continue
             if self.at_ident("account"):
                 decl, table = self.account(), accounts
             elif self.at_ident("fast") or self.at_ident("instruction"):
@@ -320,7 +328,7 @@ class _Parser(Parser):
             elif self.at_ident("fn"):
                 decl, table = self.parse_fn(), functions
             else:
-                raise CompileError(f"expected 'account', 'instruction' or 'fn', found {t.text!r}", t.line, t.col)
+                raise CompileError(f"expected 'use', 'account', 'instruction' or 'fn', found {t.text!r}", t.line, t.col)
             if decl.name in table:
                 raise CompileError(f"{decl.name!r} is declared twice", t.line, t.col)
             if isinstance(decl, Instruction):
@@ -330,7 +338,7 @@ class _Parser(Parser):
                 table[decl.name] = decl
         if not instructions:
             raise CompileError("a program needs at least one instruction", 1, 1)
-        return Program(name, accounts, instructions, functions, self.requires)
+        return Program(name, accounts, instructions, functions, self.requires, uses=uses)
 
     def account(self):
         kw = self.next()
@@ -770,9 +778,12 @@ def check_program(program):
     return program
 
 
-def parse_program(source):
-    """Parse and check a ``program`` file."""
-    return check_program(_Parser(source).program())
+def parse_program(source, source_path=None, *, verify_lock=True):
+    """Parse and check a ``program`` file (resolving any ``use`` imports and ``Crust.lock``)."""
+    from .modules import resolve_program_imports
+    prog = _Parser(source).program()
+    resolve_program_imports(prog, source_path=source_path, reserved_names=RESERVED, verify_lock=verify_lock)
+    return check_program(prog)
 
 
 def idl(program):

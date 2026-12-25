@@ -12,24 +12,36 @@ from compiler.errors import CompileError
 ROOT = Path(__file__).resolve().parent.parent
 
 
+def _resolve_entry_source(path: Path) -> Path:
+    """Resolve a .crust file or a package directory containing Crust.toml to its entry file."""
+    if path.is_dir():
+        from compiler.packages import MANIFEST_NAME, load_manifest
+        return load_manifest(path / MANIFEST_NAME).entry
+    return path
+
+
 def _cmd_check(args) -> int:
     from compiler.__main__ import _load, _load_spec
     from compiler.spec import is_spec_source
     try:
-        source = args.source.read_text(encoding="utf-8")
+        entry = _resolve_entry_source(args.source)
+        source = entry.read_text(encoding="utf-8")
+    except CompileError as exc:
+        print(exc.format(str(args.source)), file=sys.stderr)
+        return 2
     except (OSError, UnicodeError) as exc:
         print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
         return 3
     from compiler.program import is_program, parse_program
     try:
         if is_program(source):
-            parse_program(source)
+            parse_program(source, source_path=entry)
         elif is_spec_source(source):
-            _load_spec(args.source)
+            _load_spec(entry)
         else:
-            _load(args.source)
+            _load(entry)
     except CompileError as exc:
-        print(exc.format(str(args.source)), file=sys.stderr)
+        print(exc.format(str(entry)), file=sys.stderr)
         return 2
     print(f"{args.source}: ok")
     return 0
@@ -176,11 +188,12 @@ def _sbpf_emitters():
 def _emit_sbpf(target, source, out, network="both") -> int:
     emit = _sbpf_emitters()[target]
     try:
+        entry = _resolve_entry_source(source)
         if target == "sbpf-program":
             from compiler.program_sbpf import compile_program_elf
-            artifact = compile_program_elf(source.read_text(encoding="utf-8"), network)
+            artifact = compile_program_elf(entry.read_text(encoding="utf-8"), network, source_path=entry)
         else:
-            artifact = emit(source.read_text(encoding="utf-8"))
+            artifact = emit(entry.read_text(encoding="utf-8"))
         # Exclusive creation avoids replacing input or an existing build.
         with out.open("xb") as dest:
             dest.write(artifact)
@@ -268,7 +281,7 @@ def _cmd_studio(args) -> int:
     return 0
 
 
-def _check_program_receipt(args, source) -> int:
+def _check_program_receipt(args, source, source_path=None) -> int:
     """Prove the program again and compare it with a saved receipt."""
     try:
         from verify.program import check_receipt
@@ -280,7 +293,7 @@ def _check_program_receipt(args, source) -> int:
     except (OSError, ValueError) as exc:
         print(f"crust: cannot read {args.receipt}: {exc}", file=sys.stderr)
         return 3
-    wrong = check_receipt(source, receipt)
+    wrong = check_receipt(source, receipt, source_path=source_path)
     if args.json:
         print(json.dumps({"matches": not wrong, "differences": wrong}, indent=2))
     elif wrong:
@@ -295,16 +308,18 @@ def _cmd_program(args) -> int:
     """Compile your own program, prove it, and write the results only if the proof holds."""
     from compiler.program import idl
     from compiler.program_sbpf import compile_program
+    entry = args.source
     try:
-        source = args.source.read_text(encoding="utf-8")
+        entry = _resolve_entry_source(args.source)
+        source = entry.read_text(encoding="utf-8")
         if args.receipt:
             if args.out_dir or args.no_proof or args.optimize or args.network != "both":
                 print("crust: --receipt takes the network and --optimize from the receipt and writes nothing", file=sys.stderr)
                 return 2
-            return _check_program_receipt(args, source)
-        build = compile_program(source, args.network, args.optimize)
+            return _check_program_receipt(args, source, source_path=entry)
+        build = compile_program(source, args.network, args.optimize, source_path=entry)
     except CompileError as exc:
-        print(exc.format(str(args.source)), file=sys.stderr)
+        print(exc.format(str(entry)), file=sys.stderr)
         return 2
     except (OSError, UnicodeError) as exc:
         print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
@@ -316,8 +331,8 @@ def _cmd_program(args) -> int:
         except ImportError:
             print(NEEDS_Z3, file=sys.stderr)
             return 3
-        row = prove_program(source, build, args.network, max(1, args.jobs), args.optimize)
-        print(json.dumps(row, indent=2) if args.json else report(row, str(args.source)))
+        row = prove_program(source, build, args.network, max(1, args.jobs), args.optimize, source_path=entry)
+        print(json.dumps(row, indent=2) if args.json else report(row, str(entry)))
     proved = row is None or row["status"] == "proved"
     if args.out_dir:
         files = {}
@@ -1082,6 +1097,142 @@ def _cmd_eval(args) -> int:
     return 0 if result.ok else 1
 
 
+def _resolve_package_modules(pkg_dir: Path):
+    from compiler.packages import MANIFEST_NAME, load_manifest
+    from compiler.parser import parse_source
+    from compiler.program import is_program, parse_program
+    from compiler.typecheck import check_module
+
+    manifest_path = (pkg_dir / MANIFEST_NAME) if pkg_dir.is_dir() else pkg_dir
+    manifest = load_manifest(manifest_path)
+    source = manifest.entry.read_text(encoding="utf-8")
+    if is_program(source):
+        prog = parse_program(source, source_path=manifest.entry, verify_lock=False)
+        modules = list(prog.modules)
+    else:
+        mod = parse_source(source)
+        check_module(mod, source_path=manifest.entry, verify_lock=False)
+        modules = list(getattr(mod, "modules", ()))
+    return manifest, modules
+
+
+def _cmd_lock(args) -> int:
+    """Write or verify Crust.lock for a Crust package directory."""
+    from compiler.packages import verify_lockfile, write_lockfile
+    try:
+        manifest, modules = _resolve_package_modules(args.dir)
+        if args.check:
+            lock_sha = verify_lockfile(manifest, modules, require_present=True, check_entry_sha=True)
+            if args.json:
+                print(json.dumps({"ok": True, "package": manifest.name, "lock_sha256": lock_sha, "modules": modules}, indent=2))
+            else:
+                print(f"{manifest.root / 'Crust.lock'}: up to date ({len(modules)} module(s), sha256 {lock_sha[:12]}…)")
+            return 0
+        lock_path, lock_sha = write_lockfile(manifest, modules)
+    except CompileError as exc:
+        print(exc.format(str(args.dir)), file=sys.stderr)
+        return 1 if args.check else 2
+    except OSError as exc:
+        print(f"crust: {exc}", file=sys.stderr)
+        return 3
+    if args.json:
+        print(json.dumps({"ok": True, "package": manifest.name, "lock_path": str(lock_path),
+                          "lock_sha256": lock_sha, "modules": modules}, indent=2))
+    else:
+        print(f"Wrote {lock_path} ({len(modules)} module(s), sha256 {lock_sha[:12]}…)")
+    return 0
+
+
+def _cmd_pkg(args) -> int:
+    """Initialize or inspect a multi-module Crust v0.1 package."""
+    from compiler.packages import MANIFEST_NAME, write_lockfile
+    if args.pkg_command == "init":
+        target = args.dir.resolve()
+        pkg_name = args.name or target.name.replace("-", "_")
+        manifest_path = target / MANIFEST_NAME
+        if manifest_path.exists() and not args.force:
+            print(f"crust: {manifest_path} already exists (pass --force to overwrite)", file=sys.stderr)
+            return 2
+        try:
+            (target / "src").mkdir(parents=True, exist_ok=True)
+            manifest_text = (
+                "[package]\n"
+                f'name = "{pkg_name}"\n'
+                'version = "0.1.0"\n'
+                'edition = "2026"\n'
+                'entry = "src/main.crust"\n'
+            )
+            entry_text = (
+                f"program {pkg_name};\n\n"
+                "use std::math::clamp;\n\n"
+                "account Vault {\n"
+                "    owner: key,\n"
+                "    cap: u64,\n"
+                "    balance: u64,\n"
+                "    always owner == old(owner);\n"
+                "    always balance <= cap;\n"
+                "}\n\n"
+                "instruction open(vault: new Vault, owner: signer, cap: u64) {\n"
+                "    vault.owner = owner;\n"
+                "    vault.cap = clamp(cap, 1, 1000000000);\n"
+                "    ensure vault.cap >= 1;\n"
+                "}\n\n"
+                "instruction deposit(vault: mut Vault, owner: signer, amount: u64) {\n"
+                "    require owner == vault.owner;\n"
+                "    require amount > 0 && amount <= vault.cap - vault.balance;\n"
+                "    vault.balance = vault.balance + amount;\n"
+                "    ensure vault.balance == old(vault.balance) + amount;\n"
+                "}\n"
+            )
+            manifest_path.write_text(manifest_text, encoding="utf-8", newline="\n")
+            (target / "src" / "main.crust").write_text(entry_text, encoding="utf-8", newline="\n")
+            manifest, modules = _resolve_package_modules(target)
+            lock_path, _ = write_lockfile(manifest, modules)
+        except CompileError as exc:
+            print(exc.format(str(target)), file=sys.stderr)
+            return 2
+        except OSError as exc:
+            print(f"crust: {exc}", file=sys.stderr)
+            return 3
+        print(f"Initialized Crust package {pkg_name!r} in {target} (with {lock_path.name})")
+        return 0
+
+    try:
+        manifest, modules = _resolve_package_modules(args.dir)
+    except CompileError as exc:
+        print(exc.format(str(args.dir)), file=sys.stderr)
+        return 2
+    info = {
+        "name": manifest.name,
+        "version": manifest.version,
+        "edition": manifest.edition,
+        "entry": manifest.entry_rel,
+        "manifest_sha256": manifest.manifest_sha256,
+        "dependencies": sorted(manifest.dependencies),
+        "modules": modules,
+    }
+    if args.json:
+        print(json.dumps(info, indent=2))
+    else:
+        print(f"{manifest.name} v{manifest.version} (edition {manifest.edition}, entry {manifest.entry_rel})")
+        for m in modules:
+            print(f"  {m['kind']:5}  {m['module']:24}  {m['sha256'][:12]}…  ({m['path']})")
+    return 0
+
+
+def _cmd_test(args) -> int:
+    """Run negative-test proof suites (good programs must prove, broken variants must be refused)."""
+    from tools import negative_tests
+    cmd = []
+    if args.manifest is not None:
+        cmd.extend(["--manifest", str(args.manifest)])
+    for case in args.case:
+        cmd.extend(["--case", case])
+    if args.json:
+        cmd.append("--json-report")
+    return negative_tests.main(cmd)
+
+
 def main(argv=None) -> int:
     parser = argparse.ArgumentParser(
         prog="crust",
@@ -1554,6 +1705,30 @@ def main(argv=None) -> int:
     a.add_argument("--note", type=Path, default=None,
                    help="note directory whose files must still match the receipt's hashes")
     a.set_defaults(func=_cmd_note)
+
+    p = sub.add_parser("lock", help="write or verify Crust.lock for a multi-module Crust package")
+    p.add_argument("dir", type=Path, nargs="?", default=Path("."), help="package directory (default: .)")
+    p.add_argument("--check", action="store_true", help="fail if Crust.lock is missing or out of date")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=_cmd_lock)
+
+    p = sub.add_parser("pkg", help="initialize or inspect multi-module Crust v0.1 packages (Crust.toml)")
+    pkg_sub = p.add_subparsers(dest="pkg_command", required=True)
+    a = pkg_sub.add_parser("init", help="scaffold Crust.toml, src/main.crust and Crust.lock")
+    a.add_argument("dir", type=Path, nargs="?", default=Path("."))
+    a.add_argument("--name", default=None)
+    a.add_argument("--force", action="store_true")
+    a.set_defaults(func=_cmd_pkg)
+    a = pkg_sub.add_parser("info", help="inspect resolved package manifest and module dependency hashes")
+    a.add_argument("dir", type=Path, nargs="?", default=Path("."))
+    a.add_argument("--json", action="store_true")
+    a.set_defaults(func=_cmd_pkg)
+
+    p = sub.add_parser("test", help="run negative-test proof suites (good programs prove, broken variants fail)")
+    p.add_argument("--manifest", type=Path, default=None, help="crust/negative-tests/v1 manifest")
+    p.add_argument("--case", action="append", default=[], help="specific case name(s) to run")
+    p.add_argument("--json", action="store_true")
+    p.set_defaults(func=_cmd_test)
 
     from crustcli import lab
     lab.add_parser(sub)

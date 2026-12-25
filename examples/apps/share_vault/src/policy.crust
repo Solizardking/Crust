@@ -1,0 +1,14 @@
+// Local fee policy module for share_vault.
+use std::math::{bps_down, net_after_bps};
+
+fn max_fee_bps() -> u64 {
+    500
+}
+
+fn deposit_fee(amount: u64, fee_bps: u64) -> u64 {
+    bps_down(amount, fee_bps)
+}
+
+fn deposit_net(amount: u64, fee_bps: u64) -> u64 {
+    net_after_bps(amount, fee_bps)
+}

@@ -271,9 +271,11 @@ class _FnChecker:
         return self._expr(block.tail, inner, fn)
 
 
-def check_module(module: A.Module) -> dict:
+def check_module(module: A.Module, source_path=None, *, verify_lock: bool = True) -> dict:
     """Type-check a module. Returns {policy_name: protections} for policies.
     Annotates every expression node with .typ."""
+    from .modules import resolve_module_imports
+    module.modules = tuple(resolve_module_imports(module, source_path=source_path, verify_lock=verify_lock))
     protections = {}
     signatures = {}
     for item in module.items:

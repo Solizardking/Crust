@@ -3,7 +3,7 @@ from dataclasses import dataclass
 
 from .errors import CompileError
 
-KEYWORDS = {"policy", "fn", "let", "return", "if", "else", "match", "true", "false"}
+KEYWORDS = {"policy", "fn", "use", "let", "return", "if", "else", "match", "true", "false"}
 
 # Reserved words from the P0 grammar (crust.KEYWORDS): a policy may not
 # be named with any of these.
@@ -12,7 +12,7 @@ P0_RESERVED = {"policy", "chain", "asset", "amount", "recipient", "finality", "b
                "pq_signature", "encryption", "boundary", "none", "pq_required",
                "aead_required", "pq_aead_required", "public_fixture", "isolated"}
 
-_TWO = {"->", "=>", "==", "!=", "<=", ">=", "&&", "||"}
+_TWO = {"->", "=>", "==", "!=", "<=", ">=", "&&", "||", "::"}
 _ONE = set("{}();:,.+-*/%<>=!")
 
 

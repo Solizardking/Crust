@@ -1,0 +1,8 @@
+[package]
+name = "amm_router"
+version = "0.1.0"
+edition = "2026"
+entry = "src/main.crust"
+
+[dependencies]
+shared_fees = { path = "../shared_fees" }

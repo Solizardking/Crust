@@ -19,9 +19,9 @@ class _Return(Exception):
         self.value = value
 
 
-def load_module(source: str):
+def load_module(source: str, source_path=None):
     module = parse_source(source)
-    check_module(module)
+    check_module(module, source_path=source_path)
     return module
 
 

@@ -1,0 +1,55 @@
+// Crust standard library: std::codec
+//
+// Deterministic fixed-width serialization of u32 pairs and versioned
+// (u16 version, u16 flags, u32 epoch) headers into u64 account words.
+//
+// Guarantees:
+//   * pack_u32_pair(hi, lo) traps if hi >= 2^32 or lo >= 2^32, and satisfies
+//     unpack_hi32(pack_u32_pair(hi, lo)) == hi and
+//     unpack_lo32(pack_u32_pair(hi, lo)) == lo.
+//   * pack_header_v1(version, flags, epoch) traps if version >= 2^16,
+//     flags >= 2^16 or epoch >= 2^32, and round-trips through
+//     header_version, header_flags and header_epoch.
+
+fn u8_limit() -> u64 {
+    256
+}
+
+fn u16_limit() -> u64 {
+    65536
+}
+
+fn u32_limit() -> u64 {
+    4294967296
+}
+
+fn pack_u32_pair(hi: u64, lo: u64) -> u64 {
+    let _ok = assert(hi < 4294967296 && lo < 4294967296);
+    hi * 4294967296 + lo
+}
+
+fn unpack_hi32(word: u64) -> u64 {
+    word / 4294967296
+}
+
+fn unpack_lo32(word: u64) -> u64 {
+    word % 4294967296
+}
+
+fn pack_header_v1(version: u64, flags: u64, epoch: u64) -> u64 {
+    let _ok = assert(version < 65536 && flags < 65536 && epoch < 4294967296);
+    let top = version * 65536 + flags;
+    top * 4294967296 + epoch
+}
+
+fn header_version(word: u64) -> u64 {
+    (word / 4294967296) / 65536
+}
+
+fn header_flags(word: u64) -> u64 {
+    (word / 4294967296) % 65536
+}
+
+fn header_epoch(word: u64) -> u64 {
+    word % 4294967296
+}

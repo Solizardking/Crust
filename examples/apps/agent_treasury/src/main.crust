@@ -1,0 +1,84 @@
+// Application 5: Policy-Guarded AI Agent Treasury with Replay Marks & Audit Ring.
+// Combines std::collections (action bitsets + ring counters), std::codec
+// (versioned header word), std::accounting (remaining_allowance), std::math (clamp),
+// and Crust's `once`/`mark` PDA replay protection.
+program agent_treasury;
+
+use guard;
+
+account Treasury {
+    owner: key,
+    agent: key,
+    total_limit: u64,
+    call_limit: u64,
+    spent: u64,
+    allowed_actions: u64,
+    frozen: u64,
+    header_word: u64,
+    audit_cap: u64,
+    audit_head: u64,
+    audit_len: u64,
+
+    always owner == old(owner);
+    always spent <= total_limit;
+    always frozen <= 1;
+    always audit_cap >= 1 && audit_head < audit_cap && audit_len <= audit_cap;
+}
+
+instruction open(treasury: new Treasury, owner: mut signer, agent: key,
+                 total_limit: u64, call_limit: u64, allowed_actions: u64,
+                 raw_audit_cap: u64, initial_funding: u64) {
+    require treasury.lamports >= guard::treasury_rent();
+    require total_limit > 0 && call_limit > 0 && call_limit <= total_limit;
+    require initial_funding > 0;
+
+    treasury.owner = owner;
+    treasury.agent = agent;
+    treasury.total_limit = total_limit;
+    treasury.call_limit = call_limit;
+    treasury.allowed_actions = allowed_actions;
+    treasury.header_word = guard::init_header(0);
+    treasury.audit_cap = guard::clamp_audit_capacity(raw_audit_cap);
+    send initial_funding from owner to treasury;
+
+    ensure treasury.spent == 0 && treasury.frozen == 0;
+    ensure owner.lamports == old(owner.lamports) - initial_funding;
+}
+
+instruction execute_spend(treasury: mut Treasury, agent: signer, operator: mut signer,
+                          recipient: mut wallet, nonce: u64, action_bit: u64, amount: u64) {
+    once nonce per treasury;
+    require agent == treasury.agent;
+    require treasury.frozen == 0;
+    require guard::action_permitted(treasury.allowed_actions, action_bit);
+    require guard::within_budget(treasury.total_limit, treasury.call_limit, treasury.spent, amount);
+    require treasury.lamports >= guard::treasury_rent() + amount;
+
+    mark nonce per treasury from operator;
+    treasury.spent = treasury.spent + amount;
+    treasury.audit_head = guard::next_head(treasury.audit_head, treasury.audit_cap);
+    treasury.audit_len = guard::next_len(treasury.audit_len, treasury.audit_cap);
+    send amount from treasury to recipient;
+
+    ensure old(treasury.frozen) == 0;
+    ensure treasury.spent == old(treasury.spent) + amount;
+    ensure recipient.lamports == old(recipient.lamports) + amount;
+}
+
+instruction set_frozen(treasury: mut Treasury, owner: signer, freeze: u64) {
+    require owner == treasury.owner;
+    require freeze <= 1;
+    require guard::current_flags(treasury.header_word) < 65536;
+    treasury.frozen = freeze;
+    treasury.header_word = guard::bump_header_epoch(treasury.header_word, freeze);
+
+    ensure treasury.frozen == freeze;
+    ensure treasury.spent == old(treasury.spent);
+}
+
+instruction rotate_agent(treasury: mut Treasury, owner: signer, next_agent: key) {
+    require owner == treasury.owner;
+    treasury.agent = next_agent;
+    ensure treasury.agent == next_agent;
+    ensure treasury.spent == old(treasury.spent) && treasury.total_limit == old(treasury.total_limit);
+}
