@@ -42,6 +42,13 @@ class Parser:
     def expect_punct(self, text):
         t = self.peek()
         if t.kind != "PUNCT" or t.text != text:
+            if text in (";", ",") and self.pos > 0:
+                prev = self.toks[self.pos - 1]
+                if prev.line < t.line:
+                    # The separator belongs at the end of the previous line, not at
+                    # whatever token happens to start the next one.
+                    raise CompileError(f"expected '{text}', found {t.text!r}",
+                                       prev.line, prev.col + len(prev.text))
             raise CompileError(f"expected '{text}', found {t.text!r}", t.line, t.col)
         return self.next()
 
