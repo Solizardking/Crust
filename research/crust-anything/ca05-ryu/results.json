@@ -1,0 +1,93 @@
+{
+ "sha256": {
+  "crust": "173ac0fd01b1485f7f4095b1393019a2185020edba15661a77e77825d7a29e75",
+  "normal": "ae34bdfea3cecf41996028cfb4837755cc0632e3a82c03e414eb0be460599169",
+  "traps": "c1d1477566a6dd99cf513229489683f121a2e7ee4a9385a85bf7ccef5ed51b40"
+ },
+ "backends": {
+  "interpreter": {
+   "equal": 671863,
+   "equal_by_function": {
+    "ceil_log2_pow5": 3529,
+    "decimal_length17": 2287,
+    "decimal_length9": 2146,
+    "div10": 2326,
+    "div100": 2326,
+    "div5": 2326,
+    "log10_pow2": 1651,
+    "log10_pow5": 2621,
+    "log2_pow5": 3529,
+    "mul_shift_32": 531099,
+    "multiple_of_power_of_2": 22800,
+    "multiple_of_power_of_2_32": 7056,
+    "multiple_of_power_of_5": 53350,
+    "multiple_of_power_of_5_32": 26806,
+    "pow5_factor": 2325,
+    "pow5bits": 3529,
+    "pow5factor_32": 2157
+   },
+   "trapped": 56,
+   "trapped_by_function": {
+    "ceil_log2_pow5": 3,
+    "decimal_length17": 3,
+    "decimal_length9": 3,
+    "log10_pow2": 3,
+    "log10_pow5": 3,
+    "log2_pow5": 3,
+    "mul_shift_32": 11,
+    "multiple_of_power_of_2": 8,
+    "multiple_of_power_of_2_32": 6,
+    "multiple_of_power_of_5": 4,
+    "multiple_of_power_of_5_32": 4,
+    "pow5_factor": 1,
+    "pow5bits": 3,
+    "pow5factor_32": 1
+   },
+   "negative_i32_not_representable": 12,
+   "mismatches": 0,
+   "first_mismatches": []
+  },
+  "python": {
+   "equal": 671863,
+   "equal_by_function": {
+    "ceil_log2_pow5": 3529,
+    "decimal_length17": 2287,
+    "decimal_length9": 2146,
+    "div10": 2326,
+    "div100": 2326,
+    "div5": 2326,
+    "log10_pow2": 1651,
+    "log10_pow5": 2621,
+    "log2_pow5": 3529,
+    "mul_shift_32": 531099,
+    "multiple_of_power_of_2": 22800,
+    "multiple_of_power_of_2_32": 7056,
+    "multiple_of_power_of_5": 53350,
+    "multiple_of_power_of_5_32": 26806,
+    "pow5_factor": 2325,
+    "pow5bits": 3529,
+    "pow5factor_32": 2157
+   },
+   "trapped": 56,
+   "trapped_by_function": {
+    "ceil_log2_pow5": 3,
+    "decimal_length17": 3,
+    "decimal_length9": 3,
+    "log10_pow2": 3,
+    "log10_pow5": 3,
+    "log2_pow5": 3,
+    "mul_shift_32": 11,
+    "multiple_of_power_of_2": 8,
+    "multiple_of_power_of_2_32": 6,
+    "multiple_of_power_of_5": 4,
+    "multiple_of_power_of_5_32": 4,
+    "pow5_factor": 1,
+    "pow5bits": 3,
+    "pow5factor_32": 1
+   },
+   "negative_i32_not_representable": 12,
+   "mismatches": 0,
+   "first_mismatches": []
+  }
+ }
+}
