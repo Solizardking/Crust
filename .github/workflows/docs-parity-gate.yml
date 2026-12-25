@@ -6,10 +6,9 @@ name: Docs parity gate
 # the JSON report, not gated. tools/docs_parity_gate.py has the
 # manifest format and the scope. Local replay only: no secret, no
 # RPC, no deployment.
-# NOTE: on the tree this workflow was added, the gate reports known
-# drift — the de, es, fr, ko and zh-CN READMEs predate the current
-# English README's section set — so this job is red until those five
-# pages are re-synced. That is the gate working, not a false alarm.
+# The de, es, fr, ko and zh-CN READMEs were re-synced to the English
+# README's section set on 2026-12-24; they are machine-written and
+# listed as review debt until a native speaker reviews them.
 on:
   pull_request:
     paths: &paths
