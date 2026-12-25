@@ -68,6 +68,10 @@ HOST_REFUSED = {
     "bool stored in a slice": "out[0] = true; 0",
     "core-only builtin": "muldiv(n, n, 7)",
     "recursion": "f(t, n, out, w)",
+    "seek with a variable byte": "seek(t, 0, n, 0, 0, 255)",
+    "seek in words": "seek(w, 0, 0, 0, 0, 255)",
+    "copy onto itself": "copy(out, 0, out, 0, 1)",
+    "copy into a read-only slice": "copy(t, 0, out, 0, 1)",
 }
 
 
@@ -95,6 +99,21 @@ class HostDialectTests(unittest.TestCase):
         self.assertEqual(loop("f", 5), 5)
         with self.assertRaises(host.CrustTrap):
             loop("f", 6)
+
+    def test_seek_and_copy_reference(self):
+        find = host.Interpreter(HOST.format("seek(t, n, 34, 92, 32, 126)")).call
+        for text, at, want in ((b'ab"c', 0, 2), (b"abc", 0, 3), (b"abc", 3, 3), (b"a\x1f", 0, 1), (b"a\x7f", 0, 1), (b"\\", 0, 0)):
+            self.assertEqual(find("f", text, at, bytearray(1), [0]), want)
+        with self.assertRaises(host.CrustTrap):
+            find("f", b"abc", 4, bytearray(1), [0])
+        move = host.Interpreter(HOST.format("copy(out, 1, t, 1, n)")).call
+        out = bytearray(b"....")
+        self.assertEqual((move("f", b"abcdef", 4, out, [0]), out), (4, bytearray(b".bcd")))
+        for end in (0, 5, 7):  # backwards, too long for out, past the end of t
+            before = bytearray(b"....")
+            with self.assertRaises(host.CrustTrap):
+                move("f", b"abcdef", end, before, [0])
+            self.assertEqual(before, b"....")
 
     def test_core_language_still_rejects_the_dialect(self):
         from compiler.errors import CompileError

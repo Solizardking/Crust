@@ -70,13 +70,14 @@ by zero trap as they do in the interpreter, and the output is left untouched.
 
 `host.py` is a separate dialect for host code. It adds `bytes`, `words` and their `mut` forms as parameters, `s[i]`, `s[i] = e`,
 `len(s)`, `let mut`, `for i in a to b { }` and `while c limit n { }`. Every index is checked, storing more than 255 in a byte traps, a `while`
-that passes its limit traps, and recursion is refused, so every call ends. It subclasses the core parser. The core language,
+that passes its limit traps, and recursion is refused, so every call ends. Two builtins cover the hot paths: `seek` finds the next
+byte of interest 16 at a time with a scalar tail, and `copy` checks both ranges once and then copies in bulk. It subclasses the core parser. The core language,
 the sBPF compiler and the Lean backend still reject all of this syntax.
 
 `fuzz_host.py` checks it, with results in `host-fuzz.json`:
 
 - The host interpreter matched the core Crust interpreter on 20,000 inputs that use only core syntax.
-- 600 random programs with slices and loops matched the host interpreter at all six optimization levels on 36,000 inputs, including slice
+- 1,200 random programs with slices, loops and both builtins matched the host interpreter at all six optimization levels on 72,000 inputs, including slice
   contents after a trap. Guard bytes around each slice were never touched.
 
 After a trap, earlier writes to a `mut` slice remain. C, C++ and Zig callers must not pass overlapping writable slices.
