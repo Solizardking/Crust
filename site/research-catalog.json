@@ -421,12 +421,14 @@
       "contributor": "599665118",
       "issue_url": "https://github.com/Solizardking/Crust/issues/513",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/532",
+        "https://github.com/Solizardking/Crust/pull/532#issuecomment-8074613474",
         "https://github.com/Solizardking/Crust/issues/513#issuecomment-8071796985"
       ],
       "reward_sol": 0.25,
       "slot_id": "CA-02",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Anything: image-rs/imageproc automatic translation"
     },
     {
