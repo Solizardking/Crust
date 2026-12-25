@@ -549,6 +549,36 @@
       "title": "Round 3: SIMD 0772 post-quantum finality evidence"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/444",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "RERUN-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Rerun three Crust results: C programs"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/444",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "RERUN-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Rerun three Crust results: post-quantum programs"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/444",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "RERUN-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Rerun three Crust results: models"
+    },
+    {
       "contributor": "zhang228837505-dev",
       "issue_url": "https://github.com/Solizardking/Crust/issues/332",
       "references": [
@@ -989,5 +1019,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T00:33:12Z"
+  "snapshot": "2026-12-25T01:33:21Z"
 }
