@@ -13,8 +13,8 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 98 | **24.50 SOL** |
-| Available to earn (open, unclaimed) | 11 | 2.75 SOL |
-| Claimed / active (in progress or awaiting review) | 31 | 7.75 SOL |
+| Available to earn (open, unclaimed) | 3 | 0.75 SOL |
+| Claimed / active (in progress or awaiting review) | 39 | 9.75 SOL |
 | Accepted, awaiting payout | 56 | 14.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
@@ -97,7 +97,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `PL-03` | [#471](https://github.com/Solizardking/Crust/issues/471) | Percolator-Lean × Crust: Market liveness and keeper assumptions | [@Yulius03](https://github.com/Yulius03) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `PL-04` | [#471](https://github.com/Solizardking/Crust/issues/471) | Percolator-Lean × Crust: Reproducible toy kernel CU measurement | [@honru09](https://github.com/honru09) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `WINDOWS-01` | [#485](https://github.com/Solizardking/Crust/issues/485) | Windows checkout and test portability | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
-| `DOCS-ID-01` | [#488](https://github.com/Solizardking/Crust/issues/488) | Indonesian README and getting started translation | [@FluxSurgeDreamer](https://github.com/FluxSurgeDreamer) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `DOCS-ID-01` | [#488](https://github.com/Solizardking/Crust/issues/488) | Indonesian README and getting started translation | [@FluxSurgeDreamer](https://github.com/FluxSurgeDreamer) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `ACT-REVIEW-01` | [#504](https://github.com/Solizardking/Crust/issues/504) | Deploy action: independent security review | [@cjc-0](https://github.com/cjc-0) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `CA-01` | [#512](https://github.com/Solizardking/Crust/issues/512) | Crust Anything: TheAlgorithms/Rust automatic translation | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-03` | [#514](https://github.com/Solizardking/Crust/issues/514) | Crust Anything: rust-itertools/itertools automatic translation | [@rjrajput-web3](https://github.com/rjrajput-web3) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
@@ -106,22 +106,22 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `CA-06` | [#517](https://github.com/Solizardking/Crust/issues/517) | Crust Anything: rust-lang/regex automatic translation | [@wuru960429-art](https://github.com/wuru960429-art) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-08` | [#519](https://github.com/Solizardking/Crust/issues/519) | Crust Anything: serde-rs/json automatic translation | [@Rahulboss7788](https://github.com/Rahulboss7788) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-10` | [#521](https://github.com/Solizardking/Crust/issues/521) | Crust Anything: rust-lang/libm automatic translation | [@azadmancha](https://github.com/azadmancha) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `STK-01` | [#547](https://github.com/Solizardking/Crust/issues/547) | Independent replay of the synthetic Crust stake model | [@truckmanacompany-stack](https://github.com/truckmanacompany-stack) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `STK-03` | [#549](https://github.com/Solizardking/Crust/issues/549) | Local stake bookkeeping accounting parity | [@miretti67](https://github.com/miretti67) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `STK-04` | [#550](https://github.com/Solizardking/Crust/issues/550) | Comparable local compute measurement methodology | [@afolabiii-apt](https://github.com/afolabiii-apt) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `BTC-R2` | [#552](https://github.com/Solizardking/Crust/issues/552) | Canonical encoding utilities for inert numeric fixtures | [@FandeadAlter](https://github.com/FandeadAlter) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-01` | [#557](https://github.com/Solizardking/Crust/issues/557) | Independent P0 client replay | [@creasylol](https://github.com/creasylol) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-02` | [#558](https://github.com/Solizardking/Crust/issues/558) | Portable synthetic account fixtures | [@imansetiadi27](https://github.com/imansetiadi27) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-03` | [#559](https://github.com/Solizardking/Crust/issues/559) | Deterministic synthetic replay transcripts | [@13914047962lyq-ops](https://github.com/13914047962lyq-ops) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-04` | [#560](https://github.com/Solizardking/Crust/issues/560) | Native host arithmetic research | [@mmajjd926-netizen](https://github.com/mmajjd926-netizen) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-05` | [#561](https://github.com/Solizardking/Crust/issues/561) | Crust Client onboarding and developer experience | [@satoshi891102](https://github.com/satoshi891102) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `MPL-01` | [#586](https://github.com/Solizardking/Crust/issues/586) | Crust × Metaplex: Registration metadata schema | [@EL2244](https://github.com/EL2244) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
+| `MPL-02` | [#587](https://github.com/Solizardking/Crust/issues/587) | Crust × Metaplex: Inert agent directory fixtures | [@rozetkaaaa](https://github.com/rozetkaaaa) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
+| `MPL-03` | [#588](https://github.com/Solizardking/Crust/issues/588) | Crust × Metaplex: Lifecycle teaching model | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
+| `MPL-05` | [#590](https://github.com/Solizardking/Crust/issues/590) | Crust × Metaplex: Developer onboarding | [@shiki8505-web](https://github.com/shiki8505-web) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CC-04` | [#407](https://github.com/Solizardking/Crust/issues/407) | Crust-C adversarial: find a wrong verdict in the supported matrix | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `STK-01` | [#547](https://github.com/Solizardking/Crust/issues/547) | Independent replay of the synthetic Crust stake model | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
-| `STK-03` | [#549](https://github.com/Solizardking/Crust/issues/549) | Local stake bookkeeping accounting parity | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
-| `STK-04` | [#550](https://github.com/Solizardking/Crust/issues/550) | Comparable local compute measurement methodology | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
-| `BTC-R2` | [#552](https://github.com/Solizardking/Crust/issues/552) | Canonical encoding utilities for inert numeric fixtures | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BTC-R3` | [#553](https://github.com/Solizardking/Crust/issues/553) | Inert Bitcoin data representation and round-trip evidence | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
-| `MPL-01` | [#586](https://github.com/Solizardking/Crust/issues/586) | Crust × Metaplex: Registration metadata schema | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `MPL-02` | [#587](https://github.com/Solizardking/Crust/issues/587) | Crust × Metaplex: Inert agent directory fixtures | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `MPL-03` | [#588](https://github.com/Solizardking/Crust/issues/588) | Crust × Metaplex: Lifecycle teaching model | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `MPL-04` | [#589](https://github.com/Solizardking/Crust/issues/589) | Crust × Metaplex: Cross-language evidence | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
-| `MPL-05` | [#590](https://github.com/Solizardking/Crust/issues/590) | Crust × Metaplex: Developer onboarding | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
