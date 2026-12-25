@@ -1,5 +1,8 @@
 import unittest
-from scripts import sync_bounty_board
+import sys
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import sync_bounty_board
 
 def slot(sid, account, login, status="active"):
     return {"slot_id": sid, "contributor_id": account, "contributor": login, "status": status}
