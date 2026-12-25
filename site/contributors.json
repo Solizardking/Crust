@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T18:14:12Z",
+  "snapshot": "2026-12-25T18:23:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -231,6 +231,16 @@
             "https://github.com/Solizardking/Crust/pull/480",
             "https://github.com/Solizardking/Crust/pull/480#issuecomment-8073138034",
             "https://github.com/Solizardking/Crust/issues/404#issuecomment-8050935635"
+          ]
+        },
+        {
+          "slot_id": "CA-01",
+          "title": "Crust Anything: TheAlgorithms/Rust automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/512",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/512#issuecomment-8073226720"
           ]
         }
       ],
