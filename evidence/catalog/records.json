@@ -829,7 +829,7 @@
       "claim": "A small policy language compiles to Bitcoin scripts that follow the policy.",
       "result": "Proved in a Lean model and compared with Bitcoin Core on a private test network.",
       "repository": "Solizardking/Crust",
-      "revision": "588602f982c368f76d7573661412d83fd40696c6",
+      "revision": "9c5feca676225b57d58d315d35b11b52c693aaa1",
       "source": "https://github.com/Solizardking/Crust/pull/342",
       "receipts": [
         {
@@ -1038,6 +1038,12 @@
       "date": "2026-12-25",
       "records_sha256": "9cf39026ce7e360955ec6df2823420261659eb419136ca6fdb8e7765676c9eb4",
       "change": "First version"
+    },
+    {
+      "version": 2,
+      "date": "2026-12-25",
+      "records_sha256": "7cdd803e2f8d3256ac1e09a1f7405f7c8ea7fb9a683be350dd731f051622da31",
+      "change": "Correct EV-0036 pin to reachable main-history commit with identical receipt bytes"
     }
   ]
 }
