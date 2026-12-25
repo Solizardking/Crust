@@ -79,7 +79,7 @@ python3 -m pip install z3-solver==5.5.0
 
 | Next step | Guide |
 | --- | --- |
-| New to Solana | [Beginner's guide](docs/beginners-guide.md), [five-minute guide](docs/FIVE-MINUTES.md), [simple-English quickstart](GETTING_STARTED.md) |
+| New to Solana | [Start here](https://crust.trade/start), [beginner's guide](docs/beginners-guide.md), [five-minute guide](docs/FIVE-MINUTES.md), [simple-English quickstart](GETTING_STARTED.md) |
 | Coming from another chain | [Start from the chain you know](docs/COMING-FROM.md) |
 | Building an app | [Python and TypeScript SDK](sdk/README.md) |
 | Working with an AI agent | [Runbook](CRUST.md), [skill file](SKILL.md), or the MCP server at `https://crust.trade/mcp` |

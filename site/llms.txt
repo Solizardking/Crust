@@ -6,6 +6,7 @@
 - [Agent runbook](https://crust.trade/CRUST.md): the longer, pinned workflow
 - [MCP server](https://crust.trade/mcp): Streamable HTTP, POST only, no key
 - [Installer](https://crust.trade/install.sh): a shell script for Linux and macOS
+- [Start here](https://crust.trade/start): for people new to Crust. Prove a program in a browser, check it on GitHub, send a report, then ask for a bounty
 - [Studio](https://studio.crust.trade): write and prove a program in a browser. `/#program=` opens an example: agent_budget, escrow, token_escrow, key_vault or launch_curve
 - [Terminal](https://crust.trade/terminal): the same check and prove in a terminal, with an AI helper and an optional 15-minute Linux desktop. For people; it needs a GitHub sign-in. Agents should use the MCP server
 - [Write a program](https://github.com/Solizardking/Crust/blob/main/docs/write-a-program.md): the program language, its rules and what a proof covers

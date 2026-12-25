@@ -3,6 +3,7 @@ import base64
 from http.client import HTTPConnection
 from http.server import ThreadingHTTPServer
 import hashlib
+import html
 import json
 from pathlib import Path
 import re
@@ -228,7 +229,7 @@ class HostRoutingTests(unittest.TestCase):
 
     def test_public_files(self):
         for path in ("/SKILL.md", "/skill.md", "/CRUST.md", "/llms.txt", "/robots.txt", "/sitemap.xml",
-                     "/.well-known/mcp.json", "/install.sh", "/evidence", "/competition", "/competition.png", "/fonts/inter.woff2"):
+                     "/.well-known/mcp.json", "/install.sh", "/evidence", "/start", "/start.js", "/competition", "/competition.png", "/fonts/inter.woff2"):
             with self.subTest(path=path):
                 self.assertEqual(self.call("crust.trade", path)[0], 200)
         self.assertEqual(self.call("studio.crust.trade", "/fonts/inter.woff2")[0], 200)
@@ -236,6 +237,14 @@ class HostRoutingTests(unittest.TestCase):
             self.assertEqual(self.call("crust.trade", path)[0], 404)
         etag = self.call("crust.trade", "/")[2]["ETag"]
         self.assertEqual(self.call("crust.trade", "/", **{"If-None-Match": etag})[:2], (304, b""))
+
+    def test_start_page_matches_the_guide_and_the_starter(self):
+        page = (SITE / "start.html").read_text(encoding="utf-8")
+        shown = {k: html.unescape(v) for k, v in re.findall(r'<code id="(c-\w+)">(.*?)</code>', page, re.S)}
+        self.assertEqual(shown["c-prog"], (ROOT / "examples/programs/agent_budget.crust").read_text(encoding="utf-8"))
+        guide = (ROOT / "docs/FIVE-MINUTES.md").read_text(encoding="utf-8")
+        self.assertIn("```yaml\n" + shown["c-flow"] + "```", guide)
+        self.assertEqual(len(set(re.findall(r"(?:Solizardking/Crust@|ref: )(\w+)", shown["c-flow"]))), 1)
 
     def test_head_has_no_body(self):
         for host in ("crust.trade", "install.crust.trade", "studio.crust.trade"):
