@@ -33,7 +33,7 @@ class Programs:
 
     def u64(self, depth):
         rng, kind = self.rng, self.pick(("name", 5), ("int", 3), *((k, w * bool(depth)) for k, w in (
-            ("math", 7), ("index", 6), ("len", 2), ("if", 2), ("call", 2))))
+            ("math", 7), ("index", 6), ("len", 2), ("seek", 2), ("copy", 2), ("if", 2), ("call", 2))))
         if kind == "name":
             return rng.choice(self.names)
         if kind == "len":
@@ -42,6 +42,21 @@ class Programs:
             name = rng.choice(self.slices)[0]
             at = self.u64(depth - 1)
             return f"{name}[{at}]" if rng.random() < .3 else f"{name}[({at}) % len({name})]"
+        if kind == "seek":
+            texts = [name for name, typ in self.slices if typ.endswith("bytes")]
+            if not texts:
+                return "0"
+            name, at = rng.choice(texts), self.u64(depth - 1)
+            x, y, low = rng.choice([0, 34, 255, rng.randrange(256)]), rng.choice([92, rng.randrange(256)]), rng.choice([0, 0, 1, 32, 255])
+            return f"seek({name}, {at if rng.random() < .3 else f'({at}) % (len({name}) + 1)'}, {x}, {y}, {low}, {rng.choice([255, 255, 126, 127, rng.randrange(256)])})"
+        if kind == "copy":
+            to = [name for name, typ in self.slices if typ == "mut bytes"]
+            source = [name for name, typ in self.slices if typ.endswith("bytes") and name != (to or [None])[0]]
+            if not to or not source:
+                return "1"
+            to, source = to[0], rng.choice(source)
+            first, end = rng.choice(["0", "0", "1", self.u64(1)]), rng.choice([f"len({source})", "2", self.u64(1)])
+            return f"copy({to}, {rng.choice(['0', '0', '1', self.u64(1)])}, {source}, {first}, {end})"
         if kind == "math":
             return f"({self.u64(depth - 1)} {rng.choice('+++-*/%')} {self.u64(depth - 1)})"
         if kind == "if":
@@ -220,7 +235,7 @@ def fuzz(zig, temp, count, inputs, seed=800, lower=host.lower):
         for _ in range(inputs):
             args = []
             for typ in params:
-                size, top = rng.choice([0, 1, 2, 3, 5, 8, 17]), 256 if typ.endswith("bytes") else 2 ** rng.choice([4, 16, 64])
+                size, top = rng.choice([0, 1, 2, 3, 5, 8, 17, 33, 50]), 256 if typ.endswith("bytes") else 2 ** rng.choice([4, 16, 64])
                 args.append((rng.randrange(20) if rng.random() < .6 else replay.values(rng)) if typ == "u64"
                             else [rng.randrange(top) for _ in range(size)])
             cases.append((index, args, run_reference(interpreter, f"f{index}", params, args)))

@@ -19,6 +19,13 @@ Added forms:
     for i in a to b { }         i runs from a up to b - 1; both ends are evaluated once
     while c limit n { }         traps if c still holds after n rounds; n is evaluated once
 
+    seek(s, at, x, y, low, high)    first i >= at with s[i] == x or y, or outside low..high, else len(s)
+    copy(to, at, s, from, end)      to[at..] = s[from..end]; returns the position after the copy
+
+Both work on bytes. seek reads 16 at a time where it can, traps if at > len(s), and takes literals
+from 0 to 255 for its last four arguments. copy traps unless from <= end and both ranges fit, before
+it writes anything.
+
 Every index is checked. Storing more than 255 in bytes traps. Recursion is refused and
 every loop is bounded, so every call ends. After a trap, writes already made to a `mut`
 slice remain, and the scalar result is untouched.
@@ -38,7 +45,7 @@ from compiler.typecheck import U64_MAX
 from lower_u64 import DATALAYOUT, TRIPLE, Unsupported, _COMPARE, _Function, _OVERFLOW
 
 SLICES = {"bytes": 1, "words": 8, "mut bytes": 1, "mut words": 8}
-RESERVED = KEYWORDS | {"mut", "for", "in", "to", "while", "limit", "len", "bytes", "words", "assert", "U64_MAX"}
+RESERVED = KEYWORDS | {"mut", "for", "in", "to", "while", "limit", "len", "seek", "copy", "bytes", "words", "assert", "U64_MAX"}
 ARITHMETIC, LOGIC = ("+", "-", "*", "/", "%"), ("&&", "||")
 
 
@@ -352,6 +359,22 @@ class _Checker:
                     or self.lookup(node, node.args[0].name, env)[0] not in SLICES:
                 _err(node, "len takes one slice")
             return "u64"
+        if node.name == "seek":
+            if len(node.args) != 6 or not isinstance(node.args[0], A.Ident) \
+                    or self.lookup(node, node.args[0].name, env)[0] not in ("bytes", "mut bytes") \
+                    or not all(isinstance(a, A.IntLit) and a.value <= 255 for a in node.args[2:]):
+                _err(node, "seek takes bytes, a position and four literals up to 255")
+            self.want(node.args[1], env, "u64")
+            return "u64"
+        if node.name == "copy":
+            to, source = (node.args[0], node.args[2]) if len(node.args) == 5 else (None, None)
+            if not isinstance(to, A.Ident) or not isinstance(source, A.Ident) or to.name == source.name \
+                    or self.lookup(node, to.name, env)[0] != "mut bytes" \
+                    or self.lookup(node, source.name, env)[0] not in ("bytes", "mut bytes"):
+                _err(node, "copy takes mut bytes, a position, different bytes and a range")
+            for at in (1, 3, 4):
+                self.want(node.args[at], env, "u64")
+            return "u64"
         if node.name not in self.functions:
             raise Unsupported(f"{node.name}() is not a function of this host module")
         params = self.functions[node.name].params
@@ -508,6 +531,19 @@ class Interpreter:
                 else self.block(node.otherwise, env, types)
         if node.name == "len":
             return len(env[node.args[0].name][0])
+        if node.name == "seek":
+            data, at = env[node.args[0].name][0], self.expr(node.args[1], env, types)
+            x, y, low, high = (a.value for a in node.args[2:])
+            if at > len(data):
+                raise CrustTrap("seek starts past the end")
+            return next((i for i in range(at, len(data)) if data[i] in (x, y) or not low <= data[i] <= high), len(data))
+        if node.name == "copy":
+            to, source = env[node.args[0].name][0], env[node.args[2].name][0]
+            at, first, end = (self.expr(node.args[i], env, types) for i in (1, 3, 4))
+            if first > end or end > len(source) or at > len(to) or end - first > len(to) - at:
+                raise CrustTrap("copy out of bounds")
+            to[at:at + end - first] = source[first:end]
+            return at + end - first
         args = [self.expr(arg, env, types) for arg in node.args]
         if node.name == "assert":
             if not args[0]:
@@ -766,6 +802,36 @@ class _HostFunction(_Function):
     def call(self, node, env):
         if node.name == "len":
             return env[node.args[0].name][2]
+        if node.name == "seek":
+            _, base, length, _ = env[node.args[0].name]
+            at = self.expr(node.args[1], env)
+            if at is None:
+                return None
+            outside, out = self.temp(), self.temp()
+            self.emit(f"{outside} = icmp ugt i64 {at}, {length}")
+            self.trap_if(outside)
+            x, y, low, high = (a.value for a in node.args[2:])
+            self.emit(f"{out} = call i64 @crust.seek(ptr {base}, i64 {length}, i64 {at}, i8 {x}, i8 {y}, i8 {low}, i8 {high})")
+            return out
+        if node.name == "copy":
+            (_, to, room, _), (_, source, length, _) = env[node.args[0].name], env[node.args[2].name]
+            at, first, end = values = [self.expr(node.args[i], env) for i in (1, 3, 4)]
+            if None in values:
+                return None
+            for left, right in ((first, end), (end, length), (at, room)):
+                bad = self.temp()
+                self.emit(f"{bad} = icmp ugt i64 {left}, {right}")
+                self.trap_if(bad)
+            size, free, full, target, start, after = (self.temp() for _ in range(6))
+            self.emit(f"{size} = sub nuw i64 {end}, {first}")
+            self.emit(f"{free} = sub nuw i64 {room}, {at}")
+            self.emit(f"{full} = icmp ugt i64 {size}, {free}")
+            self.trap_if(full)
+            self.emit(f"{target} = getelementptr inbounds i8, ptr {to}, i64 {at}")
+            self.emit(f"{start} = getelementptr inbounds i8, ptr {source}, i64 {first}")
+            self.emit(f"call void @llvm.memcpy.p0.p0.i64(ptr {target}, ptr {start}, i64 {size}, i1 false)")
+            self.emit(f"{after} = add nuw i64 {at}, {size}")
+            return after
         args = []
         params = [("", "u64")] if node.name == "assert" else self.functions[node.name].params
         for arg, (_, typ) in zip(node.args, params):
@@ -791,13 +857,76 @@ class _HostFunction(_Function):
         return out
 
 
+def _splat(name):
+    return (f"  %{name}.one = insertelement <16 x i8> poison, i8 %{name}, i64 0\n"
+            f"  %{name}.all = shufflevector <16 x i8> %{name}.one, <16 x i8> poison, <16 x i32> zeroinitializer\n")
+
+
+# Plain LLVM vector operations, so every target has a correct version. The tail is scalar.
+SEEK = """declare i16 @llvm.cttz.i16(i16, i1 immarg)
+
+define internal i64 @crust.seek(ptr nocapture readonly %s, i64 %n, i64 %at, i8 %x, i8 %y, i8 %low, i8 %high) alwaysinline nounwind {
+entry:
+""" + _splat("x") + _splat("y") + _splat("low") + _splat("high") + """  br label %blocks
+blocks:
+  %i = phi i64 [ %at, %entry ], [ %i.next, %miss ]
+  %left = sub nuw i64 %n, %i
+  %room = icmp uge i64 %left, 16
+  br i1 %room, label %block, label %tail
+block:
+  %p = getelementptr inbounds i8, ptr %s, i64 %i
+  %v = load <16 x i8>, ptr %p, align 1
+  %vx = icmp eq <16 x i8> %v, %x.all
+  %vy = icmp eq <16 x i8> %v, %y.all
+  %vl = icmp ult <16 x i8> %v, %low.all
+  %v1 = or <16 x i1> %vx, %vy
+  %vh = icmp ugt <16 x i8> %v, %high.all
+  %v3 = or <16 x i1> %vl, %vh
+  %v2 = or <16 x i1> %v1, %v3
+  %bits = bitcast <16 x i1> %v2 to i16
+  %none = icmp eq i16 %bits, 0
+  br i1 %none, label %miss, label %hit
+miss:
+  %i.next = add nuw i64 %i, 16
+  br label %blocks
+hit:
+  %first = call i16 @llvm.cttz.i16(i16 %bits, i1 true)
+  %first.wide = zext i16 %first to i64
+  %found = add nuw i64 %i, %first.wide
+  ret i64 %found
+tail:
+  %j = phi i64 [ %i, %blocks ], [ %j.next, %step ]
+  %end = icmp uge i64 %j, %n
+  br i1 %end, label %done, label %look
+look:
+  %q = getelementptr inbounds i8, ptr %s, i64 %j
+  %c = load i8, ptr %q, align 1
+  %cx = icmp eq i8 %c, %x
+  %cy = icmp eq i8 %c, %y
+  %cl = icmp ult i8 %c, %low
+  %c1 = or i1 %cx, %cy
+  %ch = icmp ugt i8 %c, %high
+  %c3 = or i1 %cl, %ch
+  %c2 = or i1 %c1, %c3
+  br i1 %c2, label %done, label %step
+step:
+  %j.next = add nuw i64 %j, 1
+  br label %tail
+done:
+  ret i64 %j
+}"""
+
+
 def lower(source, name="module"):
     functions = load(source)
     head = ["; host Crust: 0 success, 1 CrustTrap; scalar result unchanged on trap",
             f'source_filename = "{name}.crust"', f'target datalayout = "{DATALAYOUT}"',
             f'target triple = "{TRIPLE}"', ""]
     head += [f"declare {{ i64, i1 }} @llvm.{op}.with.overflow.i64(i64, i64)" for op in _OVERFLOW.values()]
+    head.append("declare void @llvm.memcpy.p0.p0.i64(ptr, ptr, i64, i1 immarg)")
     bodies = [_HostFunction(fn, functions).render() for fn in functions.values()]
+    if any("seek" in set(_called(fn.body)) for fn in functions.values()):
+        bodies.append(SEEK)
     return "\n".join(head) + "\n\n" + "\n\n".join(bodies) + "\n"
 
 

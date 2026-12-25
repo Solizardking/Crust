@@ -8,12 +8,12 @@
     "mismatches": 0
   },
   "compiled": {
-    "programs": 600,
-    "inputs": 36000,
-    "traps": 28945,
-    "inputs_that_changed_a_slice": 9776,
-    "source_sha256": "2561d2eea9366662b7d5b55e90dffa5203669a44760e313b93f13de4fce0dac0",
-    "ir_sha256": "048d1f322dca955659f7c114b1500e6b1a3dbd54ac47ac75f1405bd62dfa462a",
+    "programs": 1200,
+    "inputs": 72000,
+    "traps": 56020,
+    "inputs_that_changed_a_slice": 21745,
+    "source_sha256": "24c304c38c27b8acbbae8998cd3dfbebae88322070a7bc98d2c437989894bfab",
+    "ir_sha256": "1398b8c534dafd410c003221a36f372b2b9209763178eae68a08b5046f5aff18",
     "mismatches": {
       "O0": 0,
       "O1": 0,
