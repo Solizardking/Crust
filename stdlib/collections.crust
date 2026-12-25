@@ -1,0 +1,63 @@
+// Crust standard library: std::collections
+//
+// Zero-allocation fixed-capacity ring-buffer indices and 64-slot bitsets
+// stored in u64 account fields.
+//
+// Guarantees:
+//   * ring_next(index, capacity) requires 0 < capacity and index < capacity,
+//     returning an index strictly below capacity.
+//   * ring_push_len(length, capacity) saturates length at capacity.
+//   * bitset_set / bitset_clear / bitset_has operate on bit positions 0..63
+//     (trapping if bit >= 64) and are idempotent:
+//       bitset_has(bitset_set(m, b), b) == true
+//       bitset_has(bitset_clear(m, b), b) == false.
+
+fn ring_next(index: u64, capacity: u64) -> u64 {
+    let _ok = assert(capacity > 0 && index < capacity);
+    if index + 1 == capacity { 0 } else { index + 1 }
+}
+
+fn ring_push_len(length: u64, capacity: u64) -> u64 {
+    let _ok = assert(capacity > 0 && length <= capacity);
+    if length < capacity { length + 1 } else { capacity }
+}
+
+fn ring_is_full(length: u64, capacity: u64) -> bool {
+    let _ok = assert(capacity > 0 && length <= capacity);
+    length == capacity
+}
+
+fn ring_is_empty(length: u64) -> bool {
+    length == 0
+}
+
+fn pow2(bit: u64) -> u64 {
+    let _ok = assert(bit < 64);
+    let b5 = if bit >= 32 { 4294967296 } else { 1 };
+    let r5 = if bit >= 32 { bit - 32 } else { bit };
+    let b4 = if r5 >= 16 { 65536 } else { 1 };
+    let r4 = if r5 >= 16 { r5 - 16 } else { r5 };
+    let b3 = if r4 >= 8 { 256 } else { 1 };
+    let r3 = if r4 >= 8 { r4 - 8 } else { r4 };
+    let b2 = if r3 >= 4 { 16 } else { 1 };
+    let r2 = if r3 >= 4 { r3 - 4 } else { r3 };
+    let b1 = if r2 >= 2 { 4 } else { 1 };
+    let r1 = if r2 >= 2 { r2 - 2 } else { r2 };
+    let b0 = if r1 == 1 { 2 } else { 1 };
+    b5 * b4 * b3 * b2 * b1 * b0
+}
+
+fn bitset_has(mask: u64, bit: u64) -> bool {
+    let p = pow2(bit);
+    ((mask / p) % 2) == 1
+}
+
+fn bitset_set(mask: u64, bit: u64) -> u64 {
+    let p = pow2(bit);
+    if ((mask / p) % 2) == 1 { mask } else { mask + p }
+}
+
+fn bitset_clear(mask: u64, bit: u64) -> u64 {
+    let p = pow2(bit);
+    if ((mask / p) % 2) == 1 { mask - p } else { mask }
+}

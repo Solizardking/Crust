@@ -729,15 +729,16 @@ class _Gen:
         return Divider(entry, start, split, normal, done, overflow, (done + 1, overflow + 1))
 
 
-def compile_program(source, network="both", optimize=False):
+def compile_program(source, network="both", optimize=False, source_path=None):
     """Compile checked source. Returns a ``Build`` with the ELF and hints for the prover.
 
     ``network`` is the compile-time target: "both" (the default) emits a layout
     for each System Program account size; "devnet" or "mainnet" emits only that
     network's layout, so the ELF is smaller and runs only there.
     ``optimize`` keeps values in registers; see ``program_opt``.
+    ``source_path`` enables resolving local/package ``use`` imports and ``Crust.lock``.
     """
-    program = parse_program(source)
+    program = parse_program(source, source_path=source_path)
     gen = _Gen(program, network_sizes(network), optimize)
     divider = gen.build()
     try:
@@ -746,5 +747,5 @@ def compile_program(source, network="both", optimize=False):
         raise CompileError("this program is too large for one build") from None
 
 
-def compile_program_elf(source, network="both"):
-    return compile_program(source, network).elf
+def compile_program_elf(source, network="both", source_path=None):
+    return compile_program(source, network, source_path=source_path).elf

@@ -15,6 +15,14 @@ class Module(Node):
 
 
 @dataclass
+class UseDecl(Node):
+    path: tuple = ()         # e.g. ("std", "math") or ("std", "math", "clamp")
+    kind: str = "path"       # "path" | "items" | "glob"
+    items: list = field(default_factory=list)  # [(name, alias, line, col)] for kind == "items"
+    alias: str = None        # optional alias for kind == "path"
+
+
+@dataclass
 class PolicyDecl(Node):
     name: str = ""
     chain: str = ""          # e.g. "solana.edgenet"

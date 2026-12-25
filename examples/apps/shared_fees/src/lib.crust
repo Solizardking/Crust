@@ -1,0 +1,6 @@
+// Shared fee-tier library package imported across Crust applications via [dependencies].
+use tiers::{valid_tier, tier_total_bps, protocol_cut_bps};
+
+fn default_tier() -> u64 {
+    1
+}

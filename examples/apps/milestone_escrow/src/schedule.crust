@@ -1,0 +1,39 @@
+// Milestone schedule, bitset tracking and packed count helpers.
+use std::math::{bps_down, net_after_bps};
+use std::codec::{pack_u32_pair, unpack_hi32, unpack_lo32};
+
+fn max_milestones() -> u64 {
+    8
+}
+
+fn max_arbiter_bps() -> u64 {
+    1000
+}
+
+fn escrow_rent() -> u64 {
+    2004480
+}
+
+fn pack_counts(total_steps: u64, done_steps: u64) -> u64 {
+    pack_u32_pair(total_steps, done_steps)
+}
+
+fn total_steps_of(word: u64) -> u64 {
+    unpack_hi32(word)
+}
+
+fn done_steps_of(word: u64) -> u64 {
+    unpack_lo32(word)
+}
+
+fn arbiter_fee(step_amount: u64, arbiter_bps: u64) -> u64 {
+    bps_down(step_amount, arbiter_bps)
+}
+
+fn worker_payout(step_amount: u64, arbiter_bps: u64) -> u64 {
+    net_after_bps(step_amount, arbiter_bps)
+}
+
+fn can_rescue(now: u64, deadline: u64, funded: u64, released: u64) -> bool {
+    now >= deadline && funded > released
+}

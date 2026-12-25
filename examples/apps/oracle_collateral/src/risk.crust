@@ -1,0 +1,29 @@
+// Local risk & valuation module for oracle_collateral.
+use std::oracle::{is_fresh, conf_within_bps, conservative_bid, quote_value_down};
+use std::math::bps_down;
+
+fn price_scale() -> u64 {
+    1000000
+}
+
+fn max_ltv_cap() -> u64 {
+    8000
+}
+
+fn max_conf_cap() -> u64 {
+    200
+}
+
+fn position_rent() -> u64 {
+    1614720
+}
+
+fn oracle_ready(price: u64, conf: u64, published_at: u64, now: u64, max_age: u64) -> bool {
+    price > conf && is_fresh(published_at, now, max_age) && conf_within_bps(price, conf, max_conf_cap())
+}
+
+fn max_debt(collateral: u64, price: u64, conf: u64, ltv_bps: u64) -> u64 {
+    let bid = conservative_bid(price, conf);
+    let valued = quote_value_down(collateral, bid, price_scale());
+    bps_down(valued, ltv_bps)
+}

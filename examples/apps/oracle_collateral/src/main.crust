@@ -1,0 +1,79 @@
+// Application 2: Oracle-Gated Collateral Vault & Conservative Borrow Controller.
+// Reads a foreign oracle feed account and enforces freshness, confidence band
+// and conservative-bid LTV bounds via std::oracle and local risk module.
+program oracle_collateral;
+
+use risk;
+
+account OracleFeed from "FsJ3A3u2vn5cTVofAjvy6y5kwABJAqYWpe4975bi2epH" tagged "crustorc" {
+    price: u64,
+    conf: u64,
+    published_at: u64,
+}
+
+account CollateralVault {
+    owner: key,
+    feed: key,
+    collateral: u64,
+    debt: u64,
+    ltv_bps: u64,
+    max_age: u64,
+
+    always owner == old(owner) && feed == old(feed);
+    always ltv_bps <= risk::max_ltv_cap();
+    always lamports >= risk::position_rent() + collateral;
+}
+
+instruction open(vault: new CollateralVault, owner: signer, feed: OracleFeed,
+                 ltv_bps: u64, max_age: u64) {
+    require vault.lamports >= risk::position_rent();
+    require ltv_bps > 0 && ltv_bps <= risk::max_ltv_cap();
+    require max_age > 0;
+    vault.owner = owner;
+    vault.feed = feed.address;
+    vault.ltv_bps = ltv_bps;
+    vault.max_age = max_age;
+    ensure vault.collateral == 0 && vault.debt == 0;
+}
+
+instruction add_collateral(vault: mut CollateralVault, owner: mut signer, amount: u64) {
+    require owner == vault.owner;
+    require amount > 0;
+    vault.collateral = vault.collateral + amount;
+    send amount from owner to vault;
+    ensure vault.collateral == old(vault.collateral) + amount;
+    ensure owner.lamports == old(owner.lamports) - amount;
+}
+
+instruction borrow(vault: mut CollateralVault, owner: signer, feed: OracleFeed,
+                   amount: u64, now: u64) {
+    require owner == vault.owner;
+    require feed.address == vault.feed;
+    require amount > 0;
+    require risk::oracle_ready(feed.price, feed.conf, feed.published_at, now, vault.max_age);
+    let ceiling = risk::max_debt(vault.collateral, feed.price, feed.conf, vault.ltv_bps);
+    require vault.debt + amount <= ceiling;
+
+    vault.debt = vault.debt + amount;
+
+    ensure risk::oracle_ready(feed.price, feed.conf, feed.published_at, now, vault.max_age);
+    ensure vault.debt <= risk::max_debt(vault.collateral, feed.price, feed.conf, vault.ltv_bps);
+}
+
+instruction repay(vault: mut CollateralVault, payer: signer, amount: u64) {
+    require amount > 0 && amount <= vault.debt;
+    vault.debt = vault.debt - amount;
+    ensure vault.debt == old(vault.debt) - amount;
+    ensure vault.collateral == old(vault.collateral);
+}
+
+instruction withdraw_collateral(vault: mut CollateralVault, owner: mut signer,
+                                amount: u64) {
+    require owner == vault.owner;
+    require vault.debt == 0;
+    require amount > 0 && amount <= vault.collateral;
+    vault.collateral = vault.collateral - amount;
+    send amount from vault to owner;
+    ensure vault.debt == 0;
+    ensure owner.lamports == old(owner.lamports) + amount;
+}

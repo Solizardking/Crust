@@ -56,16 +56,72 @@ class Parser:
     def parse_module(self):
         items = []
         while self.peek().kind != "EOF":
-            if self.at_ident("policy"):
+            if self.at_ident("use"):
+                items.append(self.parse_use())
+            elif self.at_ident("policy"):
                 items.append(self.parse_policy())
             elif self.at_ident("fn"):
                 items.append(self.parse_fn())
             else:
                 t = self.peek()
                 raise CompileError(
-                    f"expected 'policy' or 'fn' declaration, found {t.text!r}",
+                    f"expected 'use', 'policy' or 'fn' declaration, found {t.text!r}",
                     t.line, t.col)
         return A.Module(items=items, line=1, col=1)
+
+    def parse_use(self):
+        kw = self.expect_ident("use")
+        first = self._use_segment("module")
+        segments = [first.text]
+        while self.at_punct("::"):
+            self.next()
+            if self.at_punct("*"):
+                star = self.next()
+                if self.at_ident("as"):
+                    t = self.peek()
+                    raise CompileError("wildcard import '*' cannot use 'as'", t.line, t.col)
+                self.expect_punct(";")
+                return A.UseDecl(path=tuple(segments), kind="glob",
+                                 line=kw.line, col=kw.col)
+            if self.at_punct("{"):
+                open_tok = self.next()
+                items = []
+                while not self.at_punct("}"):
+                    item_tok = self._use_segment("imported item")
+                    alias = item_tok.text
+                    if self.at_ident("as"):
+                        self.next()
+                        alias = self._use_segment("import alias").text
+                    items.append((item_tok.text, alias, item_tok.line, item_tok.col))
+                    if self.at_punct(","):
+                        self.next()
+                        continue
+                    break
+                if not items:
+                    raise CompileError("empty import list '{}'", open_tok.line, open_tok.col)
+                self.expect_punct("}")
+                self.expect_punct(";")
+                return A.UseDecl(path=tuple(segments), kind="items", items=items,
+                                 line=kw.line, col=kw.col)
+            seg = self._use_segment("module or item")
+            segments.append(seg.text)
+        alias = None
+        if self.at_ident("as"):
+            self.next()
+            alias = self._use_segment("import alias").text
+        self.expect_punct(";")
+        return A.UseDecl(path=tuple(segments), kind="path", alias=alias,
+                         line=kw.line, col=kw.col)
+
+    def _use_segment(self, what):
+        tok = self.expect_ident()
+        if tok.text in KEYWORDS:
+            raise CompileError(f"{what} name {tok.text!r} is a reserved word",
+                               tok.line, tok.col)
+        if not tok.text.isascii() or tok.text.startswith("__mod__"):
+            raise CompileError(f"invalid {what} name {tok.text!r}",
+                               tok.line, tok.col)
+        return tok
 
     # -- policy declarations (P0 grammar, fixed order) ----------------------
     def parse_policy(self):
@@ -122,6 +178,9 @@ class Parser:
         name_tok = self.expect_ident()
         if name_tok.text in KEYWORDS:
             raise CompileError(f"function name {name_tok.text!r} is a reserved word",
+                               name_tok.line, name_tok.col)
+        if name_tok.text.startswith("__mod__"):
+            raise CompileError("function names starting with '__mod__' are reserved",
                                name_tok.line, name_tok.col)
         fn = A.FnDecl(name=name_tok.text, line=kw.line, col=kw.col)
         self.expect_punct("(")
@@ -269,6 +328,17 @@ class Parser:
             if t.text == "match":
                 return self._parse_match()
             self.next()
+            call_name = t.text
+            if self.at_punct("::"):
+                parts = [t.text]
+                while self.at_punct("::"):
+                    self.next()
+                    seg = self._use_segment("qualified path")
+                    parts.append(seg.text)
+                if not self.at_punct("("):
+                    nxt = self.peek()
+                    raise CompileError("expected '(' after module function path", nxt.line, nxt.col)
+                call_name = "::".join(parts)
             if self.at_punct("("):
                 self.next()
                 args = []
@@ -280,7 +350,7 @@ class Parser:
                             continue
                         break
                 self.expect_punct(")")
-                return A.Call(name=t.text, args=args, line=t.line, col=t.col)
+                return A.Call(name=call_name, args=args, line=t.line, col=t.col)
             return A.Ident(name=t.text, line=t.line, col=t.col)
         if t.kind == "PUNCT" and t.text == "(":
             self.next()

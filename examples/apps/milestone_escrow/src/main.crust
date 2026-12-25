@@ -1,0 +1,92 @@
+// Application 3: Multi-Milestone Bitset Escrow with Deadline Rescue Refund.
+// Tracks milestone payouts in a std::collections bitset, packs (total, done)
+// counts via std::codec, splits arbiter fees via std::math, and refunds
+// unpaid balance after deadline.
+program milestone_escrow;
+
+use std::collections::{bitset_has, bitset_set};
+use schedule;
+
+account Escrow {
+    buyer: key,
+    worker: key,
+    arbiter: key,
+    deadline: u64,
+    step_amount: u64,
+    arbiter_bps: u64,
+    funded: u64,
+    released: u64,
+    paid_mask: u64,
+    counts_word: u64,
+
+    always buyer == old(buyer) && worker == old(worker) && arbiter == old(arbiter);
+    always deadline == old(deadline) && step_amount == old(step_amount);
+    always arbiter_bps <= schedule::max_arbiter_bps();
+    always released <= funded;
+    always lamports >= schedule::escrow_rent() + (funded - released);
+}
+
+instruction open(escrow: new Escrow, buyer: mut signer, worker: key, arbiter: key,
+                 total_steps: u64, step_amount: u64, arbiter_bps: u64, deadline: u64) {
+    require escrow.lamports >= schedule::escrow_rent();
+    require total_steps > 0 && total_steps <= schedule::max_milestones();
+    require step_amount > 0;
+    require arbiter_bps <= schedule::max_arbiter_bps();
+    let total_funding = total_steps * step_amount;
+
+    escrow.buyer = buyer;
+    escrow.worker = worker;
+    escrow.arbiter = arbiter;
+    escrow.deadline = deadline;
+    escrow.step_amount = step_amount;
+    escrow.arbiter_bps = arbiter_bps;
+    escrow.funded = total_funding;
+    escrow.counts_word = schedule::pack_counts(total_steps, 0);
+    send total_funding from buyer to escrow;
+
+    ensure schedule::total_steps_of(escrow.counts_word) == total_steps;
+    ensure schedule::done_steps_of(escrow.counts_word) == 0;
+    ensure buyer.lamports == old(buyer.lamports) - total_funding;
+}
+
+instruction release_milestone(escrow: mut Escrow, approver: signer,
+                              worker: mut wallet, arbiter: mut wallet,
+                              idx: u64) {
+    require approver == escrow.buyer || approver == escrow.arbiter;
+    require worker == escrow.worker && arbiter == escrow.arbiter;
+    let total = schedule::total_steps_of(escrow.counts_word);
+    let done = schedule::done_steps_of(escrow.counts_word);
+    require total <= schedule::max_milestones() && done < total;
+    require idx < total;
+    require !bitset_has(escrow.paid_mask, idx);
+    require escrow.funded - escrow.released >= escrow.step_amount;
+
+    let fee = schedule::arbiter_fee(escrow.step_amount, escrow.arbiter_bps);
+    let payout = schedule::worker_payout(escrow.step_amount, escrow.arbiter_bps);
+
+    escrow.paid_mask = bitset_set(escrow.paid_mask, idx);
+    escrow.counts_word = schedule::pack_counts(total, done + 1);
+    escrow.released = escrow.released + escrow.step_amount;
+    if payout > 0 {
+        send payout from escrow to worker;
+    }
+    if fee > 0 {
+        send fee from escrow to arbiter;
+    }
+
+    ensure !bitset_has(old(escrow.paid_mask), idx);
+    ensure bitset_has(escrow.paid_mask, idx);
+    ensure worker.lamports + arbiter.lamports == old(worker.lamports) + old(arbiter.lamports) + escrow.step_amount;
+}
+
+instruction rescue_remaining(escrow: mut Escrow, buyer: mut signer, now: u64) {
+    require buyer == escrow.buyer;
+    require schedule::can_rescue(now, escrow.deadline, escrow.funded, escrow.released);
+    let refund = escrow.funded - escrow.released;
+    escrow.released = escrow.funded;
+    send refund from escrow to buyer;
+
+    ensure now >= old(escrow.deadline);
+    ensure escrow.released == escrow.funded;
+    ensure buyer.lamports == old(buyer.lamports) + (old(escrow.funded) - old(escrow.released));
+}

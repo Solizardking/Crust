@@ -1,0 +1,92 @@
+// Crust standard library: std::math
+//
+// Checked, saturating, clamping, ceiling-division and 128-bit basis-point
+// arithmetic for on-chain sBPF programs and off-chain models.
+//
+// Guarantees:
+//   * Every u64 operator (+, -, *, /, %) traps on overflow, underflow or
+//     zero divisor rather than wrapping.
+//   * clamp(x, lo, hi) traps if lo > hi; otherwise returns v with lo <= v <= hi.
+//   * div_up(a, d) computes exact ceil(a / d) without (a + d - 1) u64 overflow.
+//   * muldiv_down(a, b, d) computes exact floor((a * b) / d) using a 128-bit
+//     intermediate product and traps only if d == 0 or the quotient exceeds u64.
+//   * bps_down / bps_up / net_after_bps enforce bps <= 10000 and satisfy
+//     bps_down(amount, bps) + net_after_bps(amount, bps) == amount.
+
+fn bps_scale() -> u64 {
+    10000
+}
+
+fn wad_scale() -> u64 {
+    1000000000
+}
+
+fn min_u64(a: u64, b: u64) -> u64 {
+    if a <= b { a } else { b }
+}
+
+fn max_u64(a: u64, b: u64) -> u64 {
+    if a >= b { a } else { b }
+}
+
+fn clamp(x: u64, lo: u64, hi: u64) -> u64 {
+    let _ok = assert(lo <= hi);
+    if x < lo {
+        lo
+    } else if x > hi {
+        hi
+    } else {
+        x
+    }
+}
+
+fn abs_diff(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { b - a }
+}
+
+fn add_within(a: u64, b: u64) -> bool {
+    a <= U64_MAX - b
+}
+
+fn sub_within(a: u64, b: u64) -> bool {
+    a >= b
+}
+
+fn saturating_add(a: u64, b: u64) -> u64 {
+    if a <= U64_MAX - b { a + b } else { U64_MAX }
+}
+
+fn saturating_sub(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+fn div_up(a: u64, d: u64) -> u64 {
+    let q = a / d;
+    let r = a % d;
+    if r > 0 { q + 1 } else { q }
+}
+
+fn muldiv_down(a: u64, b: u64, d: u64) -> u64 {
+    muldiv(a, b, d)
+}
+
+fn muldiv_floor(a: u64, b: u64, d: u64) -> u64 {
+    muldiv(a, b, d)
+}
+
+fn bps_down(amount: u64, bps: u64) -> u64 {
+    let _ok = assert(bps <= 10000);
+    muldiv(amount, bps, 10000)
+}
+
+fn bps_up(amount: u64, bps: u64) -> u64 {
+    let _ok = assert(bps <= 10000);
+    let q = muldiv(amount, bps, 10000);
+    let rem = ((amount % 10000) * bps) % 10000;
+    if rem > 0 { q + 1 } else { q }
+}
+
+fn net_after_bps(amount: u64, bps: u64) -> u64 {
+    let fee = bps_down(amount, bps);
+    amount - fee
+}

@@ -1,0 +1,23 @@
+// Constant-product swap curve and exact protocol/LP fee split.
+use std::math::muldiv_down;
+use std::accounting::{split_fee_first, split_fee_second, net_after_split};
+use shared_fees::tiers::{tier_total_bps, protocol_cut_bps};
+
+fn protocol_fee(amount: u64, tier: u64) -> u64 {
+    let total_bps = tier_total_bps(tier);
+    split_fee_first(amount, total_bps, protocol_cut_bps())
+}
+
+fn lp_fee(amount: u64, tier: u64) -> u64 {
+    let total_bps = tier_total_bps(tier);
+    split_fee_second(amount, total_bps, protocol_cut_bps())
+}
+
+fn swap_net(amount: u64, tier: u64) -> u64 {
+    let total_bps = tier_total_bps(tier);
+    net_after_split(amount, total_bps)
+}
+
+fn quote_out(net_in: u64, reserve_in: u64, reserve_out: u64) -> u64 {
+    muldiv_down(net_in, reserve_out, reserve_in + net_in)
+}

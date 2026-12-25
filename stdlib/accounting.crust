@@ -1,0 +1,61 @@
+// Crust standard library: std::accounting
+//
+// Tokenized vault share pricing, exact-conservation fee splitting and
+// solvency / allowance helpers. Composes directly with std::math.
+//
+// Guarantees:
+//   * shares_for_deposit and assets_for_shares both round down in favor of
+//     existing pool depositors: a deposit followed by a withdrawal can never
+//     extract more assets than deposited or lower remaining holders' share value.
+//   * split_fee_first + split_fee_second + net_after_split == amount for all
+//     amount: u64, total_bps <= 10000 and first_share_bps <= 10000.
+
+use std::math::{bps_down, muldiv_floor};
+
+fn shares_for_deposit(assets: u64, total_assets: u64, total_shares: u64) -> u64 {
+    if total_shares == 0 {
+        let _ok = assert(total_assets == 0);
+        assets
+    } else {
+        let _ok = assert(total_assets > 0);
+        muldiv_floor(assets, total_shares, total_assets)
+    }
+}
+
+fn assets_for_shares(shares: u64, total_assets: u64, total_shares: u64) -> u64 {
+    let _ok = assert(total_shares > 0 && shares <= total_shares);
+    muldiv_floor(shares, total_assets, total_shares)
+}
+
+fn total_fee_bps(amount: u64, total_bps: u64) -> u64 {
+    bps_down(amount, total_bps)
+}
+
+fn split_fee_first(amount: u64, total_bps: u64, first_share_bps: u64) -> u64 {
+    let fee = bps_down(amount, total_bps);
+    bps_down(fee, first_share_bps)
+}
+
+fn split_fee_second(amount: u64, total_bps: u64, first_share_bps: u64) -> u64 {
+    let fee = bps_down(amount, total_bps);
+    let first = bps_down(fee, first_share_bps);
+    fee - first
+}
+
+fn net_after_split(amount: u64, total_bps: u64) -> u64 {
+    let fee = bps_down(amount, total_bps);
+    amount - fee
+}
+
+fn solvency_holds(backing: u64, liabilities: u64, reserve_floor: u64) -> bool {
+    if backing < reserve_floor {
+        false
+    } else {
+        backing - reserve_floor >= liabilities
+    }
+}
+
+fn remaining_allowance(limit: u64, spent: u64) -> u64 {
+    let _ok = assert(spent <= limit);
+    limit - spent
+}

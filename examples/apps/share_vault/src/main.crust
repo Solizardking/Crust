@@ -1,0 +1,102 @@
+// Application 1: Tokenized Share Vault with Protocol Fee Split.
+// Multi-module Crust application importing std::accounting and local policy.
+program share_vault;
+
+use std::accounting::{shares_for_deposit, assets_for_shares};
+use vault_policy;
+
+account Vault {
+    owner: key,
+    treasury: key,
+    pool_tokens: key,
+    fee_bps: u64,
+    total_assets: u64,
+    total_shares: u64,
+    accrued_fees: u64,
+
+    always owner == old(owner) && treasury == old(treasury) && pool_tokens == old(pool_tokens);
+    always fee_bps <= vault_policy::max_fee_bps();
+}
+
+account Position {
+    vault: key,
+    holder: key,
+    shares: u64,
+
+    always vault == old(vault) && holder == old(holder);
+}
+
+instruction open_vault(vault: new Vault, owner: signer, treasury: key,
+                       pool: mut tokens of vault, fee_bps: u64) {
+    require pool.amount == 0;
+    require fee_bps <= vault_policy::max_fee_bps();
+    vault.owner = owner;
+    vault.treasury = treasury;
+    vault.pool_tokens = pool.address;
+    vault.fee_bps = fee_bps;
+    ensure vault.total_assets == 0 && vault.total_shares == 0 && vault.accrued_fees == 0;
+}
+
+instruction open_position(vault: Vault, pos: new Position, holder: signer) {
+    pos.vault = vault.address;
+    pos.holder = holder;
+    ensure pos.shares == 0;
+}
+
+instruction deposit(vault: mut Vault, pos: mut Position, holder: signer,
+                    from_tokens: mut tokens of holder, pool: mut tokens of vault,
+                    amount: u64, min_shares: u64) {
+    require pos.vault == vault.address && pos.holder == holder;
+    require pool.address == vault.pool_tokens;
+    require (vault.total_shares == 0 && vault.total_assets == 0) || (vault.total_shares > 0 && vault.total_assets > 0);
+    require amount > 0;
+    let fee = vault_policy::deposit_fee(amount, vault.fee_bps);
+    let net = vault_policy::deposit_net(amount, vault.fee_bps);
+    require net > 0;
+    let minted = shares_for_deposit(net, vault.total_assets, vault.total_shares);
+    require minted > 0 && minted >= min_shares;
+
+    vault.total_assets = vault.total_assets + net;
+    vault.total_shares = vault.total_shares + minted;
+    vault.accrued_fees = vault.accrued_fees + fee;
+    pos.shares = pos.shares + minted;
+    send amount from from_tokens to pool;
+
+    ensure fee + net == amount;
+    ensure pos.shares >= old(pos.shares) + min_shares;
+    ensure pool.amount == old(pool.amount) + amount;
+}
+
+instruction withdraw(vault: mut Vault, pos: mut Position, holder: signer,
+                     pool: mut tokens of vault, to_tokens: mut tokens of holder,
+                     burn_shares: u64, min_assets: u64) {
+    require pos.vault == vault.address && pos.holder == holder;
+    require pool.address == vault.pool_tokens;
+    require burn_shares > 0 && burn_shares <= pos.shares && burn_shares <= vault.total_shares;
+    let out = assets_for_shares(burn_shares, vault.total_assets, vault.total_shares);
+    require out > 0 && out >= min_assets && out <= vault.total_assets;
+    require pool.amount >= vault.accrued_fees + out;
+
+    pos.shares = pos.shares - burn_shares;
+    vault.total_shares = vault.total_shares - burn_shares;
+    vault.total_assets = vault.total_assets - out;
+    send out from pool to to_tokens;
+
+    ensure to_tokens.amount >= old(to_tokens.amount) + min_assets;
+    ensure vault.accrued_fees == old(vault.accrued_fees);
+}
+
+instruction claim_fees(vault: mut Vault, treasury: signer,
+                       pool: mut tokens of vault, to_tokens: mut tokens of treasury) {
+    require treasury == vault.treasury;
+    require pool.address == vault.pool_tokens;
+    let due = vault.accrued_fees;
+    require due > 0;
+    require pool.amount >= vault.total_assets + due;
+
+    vault.accrued_fees = 0;
+    send due from pool to to_tokens;
+
+    ensure vault.total_assets == old(vault.total_assets) && vault.total_shares == old(vault.total_shares);
+    ensure to_tokens.amount == old(to_tokens.amount) + old(vault.accrued_fees);
+}

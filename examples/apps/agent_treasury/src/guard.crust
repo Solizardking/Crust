@@ -1,0 +1,52 @@
+// Agent spend guard, replay-epoch header encoding and audit ring helpers.
+use std::collections::{bitset_has, ring_next, ring_push_len};
+use std::codec::{pack_header_v1, header_version, header_flags, header_epoch};
+use std::accounting::remaining_allowance;
+use std::math::clamp;
+
+fn treasury_rent() -> u64 {
+    1893120
+}
+
+fn max_action_slots() -> u64 {
+    16
+}
+
+fn max_audit_capacity() -> u64 {
+    1024
+}
+
+fn clamp_audit_capacity(raw_cap: u64) -> u64 {
+    clamp(raw_cap, 1, max_audit_capacity())
+}
+
+fn init_header(flags: u64) -> u64 {
+    pack_header_v1(1, flags, 0)
+}
+
+fn bump_header_epoch(word: u64, new_flags: u64) -> u64 {
+    let ver = header_version(word);
+    let ep = header_epoch(word);
+    let next_ep = if ep + 1 < 4294967296 { ep + 1 } else { ep };
+    pack_header_v1(ver, new_flags, next_ep)
+}
+
+fn current_flags(word: u64) -> u64 {
+    header_flags(word)
+}
+
+fn action_permitted(allowed_mask: u64, action_bit: u64) -> bool {
+    action_bit < max_action_slots() && bitset_has(allowed_mask, action_bit)
+}
+
+fn within_budget(total_limit: u64, call_limit: u64, spent: u64, amount: u64) -> bool {
+    amount > 0 && amount <= call_limit && amount <= remaining_allowance(total_limit, spent)
+}
+
+fn next_head(head: u64, cap: u64) -> u64 {
+    ring_next(head, cap)
+}
+
+fn next_len(length: u64, cap: u64) -> u64 {
+    ring_push_len(length, cap)
+}

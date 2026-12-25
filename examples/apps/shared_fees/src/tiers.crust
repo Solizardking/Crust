@@ -1,0 +1,17 @@
+// Fee-tier schedule: 0 => 5 bps, 1 => 30 bps, 2 => 100 bps; 20% protocol cut.
+fn valid_tier(tier: u64) -> bool {
+    tier <= 2
+}
+
+fn tier_total_bps(tier: u64) -> u64 {
+    match tier {
+        0 => 5,
+        1 => 30,
+        2 => 100,
+        _ => trap("unknown fee tier"),
+    }
+}
+
+fn protocol_cut_bps() -> u64 {
+    2000
+}

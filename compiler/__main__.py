@@ -61,7 +61,7 @@ def _load(path: Path):
     except (OSError, UnicodeError) as exc:
         raise CompileError(f"cannot read UTF-8 source: {exc}")
     module = parse_source(source)
-    protections = check_module(module)
+    protections = check_module(module, source_path=path)
     return module, protections
 
 

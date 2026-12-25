@@ -1,0 +1,113 @@
+// Application 4: Constant-Product Fee-Splitting Swap Pool with SPL Vaults.
+// Imports fee-tier schedule from external Crust package `shared_fees`
+// (declared in Crust.toml [dependencies]) and math/accounting from Crust std.
+program amm_router;
+
+use shared_fees::tiers::valid_tier;
+use curve;
+
+account Pool {
+    admin: key,
+    treasury: key,
+    vault_a: key,
+    vault_b: key,
+    tier: u64,
+    reserve_a: u64,
+    reserve_b: u64,
+    protocol_fees_a: u64,
+    protocol_fees_b: u64,
+
+    always admin == old(admin) && treasury == old(treasury);
+    always vault_a == old(vault_a) && vault_b == old(vault_b);
+    always valid_tier(tier);
+    always reserve_a > 0 && reserve_b > 0;
+}
+
+instruction initialize(pool: new Pool, admin: signer, treasury: key,
+                       seed_a: mut tokens of admin, seed_b: mut tokens of admin,
+                       vault_a: mut tokens of pool, vault_b: mut tokens of pool,
+                       amount_a: u64, amount_b: u64, tier: u64) {
+    require amount_a > 0 && amount_b > 0;
+    require vault_a.amount == 0 && vault_b.amount == 0;
+    require valid_tier(tier);
+
+    pool.admin = admin;
+    pool.treasury = treasury;
+    pool.vault_a = vault_a.address;
+    pool.vault_b = vault_b.address;
+    pool.tier = tier;
+    pool.reserve_a = amount_a;
+    pool.reserve_b = amount_b;
+
+    send amount_a from seed_a to vault_a;
+    send amount_b from seed_b to vault_b;
+
+    ensure vault_a.amount == amount_a && vault_b.amount == amount_b;
+    ensure pool.protocol_fees_a == 0 && pool.protocol_fees_b == 0;
+}
+
+instruction swap_a_for_b(pool: mut Pool, trader: signer,
+                         user_a: mut tokens of trader, user_b: mut tokens of trader,
+                         vault_a: mut tokens of pool, vault_b: mut tokens of pool,
+                         amount_in: u64, min_out: u64) {
+    require vault_a.address == pool.vault_a && vault_b.address == pool.vault_b;
+    require amount_in > 0;
+
+    let proto = curve::protocol_fee(amount_in, pool.tier);
+    let lp = curve::lp_fee(amount_in, pool.tier);
+    let net = curve::swap_net(amount_in, pool.tier);
+    require net > 0;
+    let out = curve::quote_out(net, pool.reserve_a, pool.reserve_b);
+    require out > 0 && out >= min_out && out < pool.reserve_b;
+    require vault_b.amount >= pool.protocol_fees_b + pool.reserve_b;
+
+    pool.reserve_a = pool.reserve_a + net + lp;
+    pool.reserve_b = pool.reserve_b - out;
+    pool.protocol_fees_a = pool.protocol_fees_a + proto;
+
+    send amount_in from user_a to vault_a;
+    send out from vault_b to user_b;
+
+    ensure proto + lp + net == amount_in;
+    ensure user_b.amount >= old(user_b.amount) + min_out;
+    ensure pool.reserve_a * pool.reserve_b >= old(pool.reserve_a) * old(pool.reserve_b);
+}
+
+instruction swap_b_for_a(pool: mut Pool, trader: signer,
+                         user_b: mut tokens of trader, user_a: mut tokens of trader,
+                         vault_b: mut tokens of pool, vault_a: mut tokens of pool,
+                         amount_in: u64, min_out: u64) {
+    require vault_a.address == pool.vault_a && vault_b.address == pool.vault_b;
+    require amount_in > 0;
+
+    let proto = curve::protocol_fee(amount_in, pool.tier);
+    let lp = curve::lp_fee(amount_in, pool.tier);
+    let net = curve::swap_net(amount_in, pool.tier);
+    require net > 0;
+    let out = curve::quote_out(net, pool.reserve_b, pool.reserve_a);
+    require out > 0 && out >= min_out && out < pool.reserve_a;
+    require vault_a.amount >= pool.protocol_fees_a + pool.reserve_a;
+
+    pool.reserve_b = pool.reserve_b + net + lp;
+    pool.reserve_a = pool.reserve_a - out;
+    pool.protocol_fees_b = pool.protocol_fees_b + proto;
+
+    send amount_in from user_b to vault_b;
+    send out from vault_a to user_a;
+
+    ensure proto + lp + net == amount_in;
+    ensure user_a.amount >= old(user_a.amount) + min_out;
+    ensure pool.reserve_a * pool.reserve_b >= old(pool.reserve_a) * old(pool.reserve_b);
+}
+
+instruction collect_fees_a(pool: mut Pool, treasury: signer,
+                           vault_a: mut tokens of pool, dest_a: mut tokens of treasury) {
+    require treasury == pool.treasury && vault_a.address == pool.vault_a;
+    let due = pool.protocol_fees_a;
+    require due > 0 && vault_a.amount >= pool.reserve_a + due;
+    pool.protocol_fees_a = 0;
+    send due from vault_a to dest_a;
+
+    ensure pool.reserve_a == old(pool.reserve_a) && pool.reserve_b == old(pool.reserve_b);
+    ensure dest_a.amount == old(dest_a.amount) + old(pool.protocol_fees_a);
+}
