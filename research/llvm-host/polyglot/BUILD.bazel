@@ -10,7 +10,7 @@ genrule(
     name = "zig_object",
     srcs = ["leaf.zig"],
     outs = ["zig.o"],
-    cmd = "ZIG_GLOBAL_CACHE_DIR=$(@D)/zig-global ZIG_LOCAL_CACHE_DIR=$(@D)/zig-local \"$$CRUST_ZIG\" build-obj $(location leaf.zig) -O ReleaseFast -fPIC -femit-bin=$@",
+    cmd = "ZIG_GLOBAL_CACHE_DIR=$(@D)/zig-global ZIG_LOCAL_CACHE_DIR=$(@D)/zig-local \"$$CRUST_ZIG\" build-obj $(location leaf.zig) -O ReleaseFast -fPIC -fstrip -femit-bin=$@",
 )
 genrule(
     name = "cpp_object",
