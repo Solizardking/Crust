@@ -8,7 +8,7 @@
     activated_report_pending: "Activated: report pending",
     activated_pr_pending: "Activated: PR pending",
     report_submitted: "Report posted: awaiting review",
-    accepted_awaiting_address: "Accepted: awaiting payout address (private DM)",
+    accepted_awaiting_address: "Accepted: claims open at 100 accepted bounties",
     paid: "Paid"
   };
   var LABEL = { open: "Open", active: "Active", accepted: "Accepted · payout pending", paid: "Paid" };
