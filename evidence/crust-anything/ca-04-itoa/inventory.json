@@ -1,0 +1,231 @@
+{
+  "crate": "dtolnay/itoa",
+  "pinned_commit": "9339ca99a43c550b5ee36e2afe524d1c90413461",
+  "version": "1.0.19",
+  "license": "MIT OR Apache-2.0",
+  "profile": {
+    "target": "x86_64-unknown-linux-gnu",
+    "target_pointer_width": 64,
+    "features": "default (no-panic off)",
+    "dependencies_active": [],
+    "dev_dependencies_not_built": [
+      "criterion (bench only)"
+    ]
+  },
+  "source_sha256": {
+    "src/lib.rs": "4289a1fc5c20e8927f4ce27d1d0f085ae0f9fe7b666462dce92bd36466e89829",
+    "src/u128_ext.rs": "498cc94f13805e551248fd82f47cc318f51d953a5002a9f8698858cd12fbae3c",
+    "Cargo.toml": "e5c0e93914f73b0e0473f59b24c7f2a82370bd474b5aa6dbf3be1c76c1f79827"
+  },
+  "max_str_len": {
+    "u8": 3,
+    "u16": 5,
+    "u32": 10,
+    "u64": 20,
+    "u128": 39,
+    "i8": 4,
+    "i16": 6,
+    "i32": 11,
+    "i64": 20,
+    "i128": 40
+  },
+  "counts": {
+    "active_bodies_denominator": 26,
+    "generated": 15,
+    "blocked": 11,
+    "blocked_reason_counts": {
+      "constructs Buffer struct (MaybeUninit array)": 3,
+      "generic over Integer trait; unsafe pointer cast; returns &str": 1,
+      "u128 exceeds Crust u64; buffer slice conversion": 1,
+      "i128/u128 exceeds Crust u64; buffer slice conversion": 1,
+      "unsafe MaybeUninit slice to &str conversion; no Crust equivalent": 1,
+      "u128 exceeds Crust u64; buffer writes": 1,
+      "writes digit bytes into buffer; no numeric return value to lower": 1,
+      "u128 exceeds Crust u64": 2
+    }
+  },
+  "bodies": [
+    {
+      "id": "Buffer::default",
+      "kind": "impl",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "constructs Buffer struct (MaybeUninit array)"
+    },
+    {
+      "id": "Clone::clone for Buffer",
+      "kind": "impl",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "constructs Buffer struct (MaybeUninit array)"
+    },
+    {
+      "id": "Buffer::new",
+      "kind": "impl",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "constructs Buffer struct (MaybeUninit array)"
+    },
+    {
+      "id": "Buffer::format",
+      "kind": "impl",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "generic over Integer trait; unsafe pointer cast; returns &str"
+    },
+    {
+      "id": "Sealed::write for u8",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for i8",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for u16",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for i16",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for u32",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for i32",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for u64",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for i64",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for u128",
+      "kind": "macro-expansion",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "u128 exceeds Crust u64; buffer slice conversion"
+    },
+    {
+      "id": "Sealed::write for i128",
+      "kind": "macro-expansion",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "i128/u128 exceeds Crust u64; buffer slice conversion"
+    },
+    {
+      "id": "Sealed::write for isize (as i64)",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "Sealed::write for usize (as u64)",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R3",
+      "blocked_reason": null
+    },
+    {
+      "id": "divmod100",
+      "kind": "free-fn",
+      "status": "generated",
+      "rule": "R1",
+      "blocked_reason": null
+    },
+    {
+      "id": "slice_buffer_to_str",
+      "kind": "free-fn",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "unsafe MaybeUninit slice to &str conversion; no Crust equivalent"
+    },
+    {
+      "id": "Unsigned::fmt for u8",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R2",
+      "blocked_reason": null
+    },
+    {
+      "id": "Unsigned::fmt for u16",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R2",
+      "blocked_reason": null
+    },
+    {
+      "id": "Unsigned::fmt for u32",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R2",
+      "blocked_reason": null
+    },
+    {
+      "id": "Unsigned::fmt for u64",
+      "kind": "macro-expansion",
+      "status": "generated",
+      "rule": "R2",
+      "blocked_reason": null
+    },
+    {
+      "id": "Unsigned::fmt for u128",
+      "kind": "impl",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "u128 exceeds Crust u64; buffer writes"
+    },
+    {
+      "id": "enc_16lsd",
+      "kind": "free-fn",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "writes digit bytes into buffer; no numeric return value to lower"
+    },
+    {
+      "id": "div_rem_1e16",
+      "kind": "free-fn",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "u128 exceeds Crust u64"
+    },
+    {
+      "id": "u128_ext::mulhi",
+      "kind": "free-fn",
+      "status": "blocked",
+      "rule": null,
+      "blocked_reason": "u128 exceeds Crust u64"
+    }
+  ]
+}
