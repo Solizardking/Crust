@@ -1,0 +1,10 @@
+// Offline teaching model only: no passwords, keys, tokens or real identities.
+fn can_view_notes(member: bool, opted_in: bool) -> bool {
+    member && opted_in
+}
+fn can_submit_draft(member: bool, active_assignment: bool, opted_in: bool) -> bool {
+    member && active_assignment && opted_in
+}
+fn can_display_award(member: bool, accepted: bool, opted_in: bool) -> bool {
+    member && accepted && opted_in
+}
