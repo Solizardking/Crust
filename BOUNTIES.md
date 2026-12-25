@@ -12,13 +12,13 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 81 | **20.25 SOL** |
-| Available to earn (open, unclaimed) | 5 | 1.25 SOL |
-| Claimed / active (in progress or awaiting review) | 27 | 6.75 SOL |
+| **Total pool** | 88 | **22.00 SOL** |
+| Available to earn (open, unclaimed) | 11 | 2.75 SOL |
+| Claimed / active (in progress or awaiting review) | 28 | 7.00 SOL |
 | Accepted, awaiting payout | 49 | 12.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 20.25 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 22.00 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -93,6 +93,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 20.2
 | `WINDOWS-01` | [#485](https://github.com/Solizardking/Crust/issues/485) | Windows checkout and test portability | [@mrbuho-O](https://github.com/mrbuho-O) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `DOCS-ID-01` | [#488](https://github.com/Solizardking/Crust/issues/488) | Indonesian README and getting started translation | [@FluxSurgeDreamer](https://github.com/FluxSurgeDreamer) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `DOCS-VI-01` | [#494](https://github.com/Solizardking/Crust/issues/494) | Vietnamese README and getting started translation | [@EL2244](https://github.com/EL2244) | 0.25 SOL | 🟡 Active<br><sub>activated · PR pending</sub> | — |
+| `CA-01` | [#512](https://github.com/Solizardking/Crust/issues/512) | Crust Anything: TheAlgorithms/Rust automatic translation | [@chenyiheng162-byte](https://github.com/chenyiheng162-byte) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-02` | [#513](https://github.com/Solizardking/Crust/issues/513) | Crust Anything: image-rs/imageproc automatic translation | [@599665118](https://github.com/599665118) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-03` | [#514](https://github.com/Solizardking/Crust/issues/514) | Crust Anything: rust-itertools/itertools automatic translation | [@rjrajput-web3](https://github.com/rjrajput-web3) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-04` | [#515](https://github.com/Solizardking/Crust/issues/515) | Crust Anything: dtolnay/itoa automatic translation | [@Mamco1ntrg](https://github.com/Mamco1ntrg) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
@@ -102,9 +103,15 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 20.2
 | `CA-10` | [#521](https://github.com/Solizardking/Crust/issues/521) | Crust Anything: rust-lang/libm automatic translation | [@azadmancha](https://github.com/azadmancha) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CC-04` | [#407](https://github.com/Solizardking/Crust/issues/407) | Crust-C adversarial: find a wrong verdict in the supported matrix | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `ACT-REVIEW-01` | [#504](https://github.com/Solizardking/Crust/issues/504) | Deploy action: independent security review | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open</sub> | — |
-| `CA-01` | [#512](https://github.com/Solizardking/Crust/issues/512) | Crust Anything: TheAlgorithms/Rust automatic translation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CA-06` | [#517](https://github.com/Solizardking/Crust/issues/517) | Crust Anything: rust-lang/regex automatic translation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `CA-09` | [#520](https://github.com/Solizardking/Crust/issues/520) | Crust Anything: image-rs/image automatic translation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `STK-01` | [#547](https://github.com/Solizardking/Crust/issues/547) | Independent replay of the synthetic Crust stake model | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `STK-02` | [#548](https://github.com/Solizardking/Crust/issues/548) | Synthetic stake lifecycle reference model | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `STK-03` | [#549](https://github.com/Solizardking/Crust/issues/549) | Local stake bookkeeping accounting parity | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `STK-04` | [#550](https://github.com/Solizardking/Crust/issues/550) | Comparable local compute measurement methodology | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BTC-R1` | [#551](https://github.com/Solizardking/Crust/issues/551) | Crust-Bitcoin amount and unit parity | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BTC-R2` | [#552](https://github.com/Solizardking/Crust/issues/552) | Canonical encoding utilities for inert numeric fixtures | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BTC-R3` | [#553](https://github.com/Solizardking/Crust/issues/553) | Inert Bitcoin data representation and round-trip evidence | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -155,6 +162,13 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 20.2
 | [#520 [Crust Anything bounty] CA-09: image-rs/image automatic translation (0.25 SOL)](https://github.com/Solizardking/Crust/issues/520) | open | 0 | — | — |
 | [#521 [Crust Anything bounty] CA-10: rust-lang/libm automatic translation (0.25 SOL)](https://github.com/Solizardking/Crust/issues/521) | open | 0 | — | — |
 | [#524 [Bounty] CQ-01: independent Crust Query native add replay (0.25 SOL)](https://github.com/Solizardking/Crust/issues/524) | open | 0 | — | — |
+| [#547 [Bounty] STK-01: Independent replay of the synthetic Crust stake model (0.25 SOL)](https://github.com/Solizardking/Crust/issues/547) | open | 0 | — | — |
+| [#548 [Bounty] STK-02: Synthetic stake lifecycle reference model (0.25 SOL)](https://github.com/Solizardking/Crust/issues/548) | open | 0 | — | — |
+| [#549 [Bounty] STK-03: Local stake bookkeeping accounting parity (0.25 SOL)](https://github.com/Solizardking/Crust/issues/549) | open | 0 | — | — |
+| [#550 [Bounty] STK-04: Comparable local compute measurement methodology (0.25 SOL)](https://github.com/Solizardking/Crust/issues/550) | open | 0 | — | — |
+| [#551 [Bounty] BTC-R1: Crust-Bitcoin amount and unit parity (0.25 SOL)](https://github.com/Solizardking/Crust/issues/551) | open | 0 | — | — |
+| [#552 [Bounty] BTC-R2: Canonical encoding utilities for inert numeric fixtures (0.25 SOL)](https://github.com/Solizardking/Crust/issues/552) | open | 0 | — | — |
+| [#553 [Bounty] BTC-R3: Inert Bitcoin data representation and round-trip evidence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/553) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 14 | [@1032311094](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8038231353) · 2026-12-24T15:41:34Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 11 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8039247088) · 2026-12-24T16:19:29Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (open, @TANGJIE-0212) |
@@ -230,7 +244,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `DOCS-ID-01` (#488): Owner-approved 0.25 SOL commitment. Payment follows independent review and acceptance; no escrow or payment. Conditional on confirming no other active assignment.
 - `DOCS-VI-01` (#494): Owner-approved 0.25 SOL commitment. Payment follows independent review and acceptance; no escrow or payment. Contributor confirmed no other active assignment in the proposal.
 - `ACT-REVIEW-01` (#504): Owner-approved 0.25 SOL commitment; no funds escrowed or paid. Ask for the slot on #504 and wait for activation. Local validator and throwaway keys only; report exploitable findings privately. Not an audit.
-- `CA-01` (#512): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds.
+- `CA-01` (#512): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated following CC-01 acceptance, conditional on confirmation of no other active assignment.
 - `CA-02` (#513): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
 - `CA-03` (#514): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
 - `CA-04` (#515): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
@@ -241,6 +255,13 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `CA-09` (#520): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds.
 - `CA-10` (#521): Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.
 - `CQ-01` (#524): Owner-approved 0.25 SOL commitment; not escrowed or paid. One active slot per contributor; existing assignment must finish and be accepted before activation. No deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment. Accepted pinned independent native-add replay; both fixture hashes and sums and four sample medians independently reviewed. Finite tests and CPU comparison only; RSS exploratory, no general jq superiority or proof. Payout pending.
+- `STK-01` (#547): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
+- `STK-02` (#548): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
+- `STK-03` (#549): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
+- `STK-04` (#550): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
+- `BTC-R1` (#551): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
+- `BTC-R2` (#552): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
+- `BTC-R3` (#553): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
