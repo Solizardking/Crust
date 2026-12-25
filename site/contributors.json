@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T17:45:30Z",
+  "snapshot": "2026-12-25T18:08:11Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -292,9 +292,11 @@
           "slot_id": "CQ-01",
           "title": "CQ-01: independent Crust Query native add replay",
           "issue": "https://github.com/Solizardking/Crust/issues/524",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/539",
+            "https://github.com/Solizardking/Crust/pull/539#issuecomment-8073047554",
             "https://github.com/Solizardking/Crust/issues/524#issuecomment-8071799902"
           ]
         }
