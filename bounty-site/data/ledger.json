@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-25T19:24:32Z",
+  "updated_at": "2026-12-25T19:28:36Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -3553,21 +3553,23 @@
       "contributor": "Consultant97-droid",
       "contributor_id": 373620971,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activation_requested",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-25T18:59:45Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-25T19:28:10Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work. Maintainer activation conditional on confirmation of no other active slot.",
+      "note": "Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work. Maintainer activation conditional on confirmation of no other active slot. Independently rebuilt pinned rust-bitcoin with rustc 1.90.0 on Linux, 3145 outputs 0 disagreements, TSV hash identical to Windows. Owner accepted scoped finite arithmetic; no proof or payout.",
       "claim_require_star_and_fork": false,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/575",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/575#issuecomment-8074588410"
     },
     {
       "slot_id": "BTC-R2",
