@@ -12,7 +12,7 @@ crust.o: checked_add.crust lower.py compile_host.py crust-src/compiler/__init__.
 	PYTHONPATH=crust-src $(PYTHON) lower.py checked_add.crust crust.ll
 	$(PYTHON) compile_host.py crust.ll $@ O3
 zig.o: leaf.zig
-	ZIG_GLOBAL_CACHE_DIR=$(CURDIR)/zig-global ZIG_LOCAL_CACHE_DIR=$(CURDIR)/zig-local $(ZIG) build-obj $< -O ReleaseFast -fPIC -femit-bin=$@
+	ZIG_GLOBAL_CACHE_DIR=$(CURDIR)/zig-global ZIG_LOCAL_CACHE_DIR=$(CURDIR)/zig-local $(ZIG) build-obj $< -O ReleaseFast -fPIC -fstrip -femit-bin=$@
 cpp.o: main.cc
 	$(CXX) -std=c++17 -O3 -c $< -o $@
 polyglot.bin: crust.o zig.o cpp.o
