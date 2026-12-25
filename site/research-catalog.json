@@ -603,23 +603,27 @@
       "title": "Independent P0 client replay"
     },
     {
-      "contributor": null,
+      "contributor": "imansetiadi27",
       "issue_url": "https://github.com/Solizardking/Crust/issues/558",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Portable synthetic account fixtures"
     },
     {
-      "contributor": null,
+      "contributor": "13914047962lyq-ops",
       "issue_url": "https://github.com/Solizardking/Crust/issues/559",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/559#issuecomment-8074289846"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Deterministic synthetic replay transcripts"
     },
     {
@@ -635,13 +639,15 @@
       "title": "Native host arithmetic research"
     },
     {
-      "contributor": null,
+      "contributor": "satoshi891102",
       "issue_url": "https://github.com/Solizardking/Crust/issues/561",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust Client onboarding and developer experience"
     },
     {
@@ -1011,13 +1017,17 @@
       "title": "Independent replay of the synthetic Crust stake model"
     },
     {
-      "contributor": null,
+      "contributor": "oppo2357",
       "issue_url": "https://github.com/Solizardking/Crust/issues/548",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/573",
+        "https://github.com/Solizardking/Crust/pull/573#issuecomment-8074453634",
+        "https://github.com/Solizardking/Crust/issues/548#issuecomment-8074290300"
+      ],
       "reward_sol": 0.25,
       "slot_id": "STK-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Synthetic stake lifecycle reference model"
     },
     {
@@ -1495,5 +1505,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T19:08:41Z"
+  "snapshot": "2026-12-25T19:21:15Z"
 }
