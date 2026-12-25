@@ -47,3 +47,13 @@ Keep service earnings separate from token speculation. The existing [Crust launc
 ### 5. Upstream collaboration
 
 Offer Metaplex a small stand-alone, dependency-light evidence example: a fictional registration metadata fixture, compact serialization comparison and scoped Crust receipt for one pure mathematical function. Include pinned versions, licenses, reproducible commands, timing methodology and honest limitations. Ask maintainers whether a documentation example or test fixture would be welcome before proposing an upstream integration. No official partnership implied.
+
+## Revelation / RAT-1 reference (proposed follow-on)
+
+The public [Revelation documentation](https://revelation.lean.trading/) reports a deployed RAT-1 curve upgrade on 2026-12-17 and 28/28 scoped Lean 4.34.0 theorems. It separately identifies independent security review as outstanding and distinguishes a superseded evidence-bundle ELF from its reported deployed artifact. These are publisher-reported facts, not new independent verification performed here.
+
+Use historical Revelation artifacts and the separately maintained Crust launchpad as reference inputs only. First identify the exact source revisions, licenses, proof statements, compiler revisions, and receipt-to-artifact relationships in each evidence bundle. Catalogue overlaps and gaps without treating a theorem count as a deployed-program audit.
+
+Study a fictional agent-service economy offline: explicit cost and revenue accounts, optional synthetic curve funding, consistent fee arithmetic, transparent reserve accounting and testable assumptions; compare against a simple direct-payments-only service model. A future native Crust implementation should initially cover only pure mathematical functions on synthetic values. Require scoped proof receipts, independent reproduction, and like-for-like performance measurements. Do not claim that agent identity, service quality, revenues, liquidity, returns, or external contracts have been verified.
+
+For a first contribution upstream, ask whether Metaplex welcomes a small educational evidence/metadata fixture; provide benchmarks and limitations, not a token-launch proposal requiring production integration. Their current [agent-finance documentation](https://www.metaplex.com/docs/agents/agent-finance) notes retirement of the native agent-token creation service; no assumption is made about support for external curve tokens or revival of that service. No new bounty funding, wallet operations, launches, on-chain interaction, signing, spending, or deployments under this follow-on.
