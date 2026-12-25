@@ -12,13 +12,13 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 93 | **23.25 SOL** |
-| Available to earn (open, unclaimed) | 6 | 1.50 SOL |
+| **Total pool** | 98 | **24.50 SOL** |
+| Available to earn (open, unclaimed) | 11 | 2.75 SOL |
 | Claimed / active (in progress or awaiting review) | 33 | 8.25 SOL |
 | Accepted, awaiting payout | 54 | 13.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 23.25 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.50 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -117,6 +117,11 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 23.2
 | `STK-04` | [#550](https://github.com/Solizardking/Crust/issues/550) | Comparable local compute measurement methodology | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BTC-R2` | [#552](https://github.com/Solizardking/Crust/issues/552) | Canonical encoding utilities for inert numeric fixtures | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BTC-R3` | [#553](https://github.com/Solizardking/Crust/issues/553) | Inert Bitcoin data representation and round-trip evidence | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MPL-01` | [#586](https://github.com/Solizardking/Crust/issues/586) | Crust × Metaplex: Registration metadata schema | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MPL-02` | [#587](https://github.com/Solizardking/Crust/issues/587) | Crust × Metaplex: Inert agent directory fixtures | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MPL-03` | [#588](https://github.com/Solizardking/Crust/issues/588) | Crust × Metaplex: Lifecycle teaching model | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MPL-04` | [#589](https://github.com/Solizardking/Crust/issues/589) | Crust × Metaplex: Cross-language evidence | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MPL-05` | [#590](https://github.com/Solizardking/Crust/issues/590) | Crust × Metaplex: Developer onboarding | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -179,6 +184,11 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 23.2
 | [#559 [Crust Client bounty] CL-03: Deterministic synthetic replay transcripts (0.25 SOL)](https://github.com/Solizardking/Crust/issues/559) | open | 0 | — | — |
 | [#560 [Crust Client bounty] CL-04: Native host arithmetic research (0.25 SOL)](https://github.com/Solizardking/Crust/issues/560) | open | 0 | — | — |
 | [#561 [Crust Client bounty] CL-05: Crust Client onboarding and developer experience (0.25 SOL)](https://github.com/Solizardking/Crust/issues/561) | open | 0 | — | — |
+| [#586 [Crust × Metaplex bounty] MPL-01: Registration metadata schema (0.25 SOL)](https://github.com/Solizardking/Crust/issues/586) | open | 0 | — | — |
+| [#587 [Crust × Metaplex bounty] MPL-02: Inert agent directory fixtures (0.25 SOL)](https://github.com/Solizardking/Crust/issues/587) | open | 0 | — | — |
+| [#588 [Crust × Metaplex bounty] MPL-03: Lifecycle teaching model (0.25 SOL)](https://github.com/Solizardking/Crust/issues/588) | open | 0 | — | — |
+| [#589 [Crust × Metaplex bounty] MPL-04: Cross-language evidence (0.25 SOL)](https://github.com/Solizardking/Crust/issues/589) | open | 0 | — | — |
+| [#590 [Crust × Metaplex bounty] MPL-05: Developer onboarding (0.25 SOL)](https://github.com/Solizardking/Crust/issues/590) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 14 | [@1032311094](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8038231353) · 2026-12-24T15:41:34Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 11 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8039247088) · 2026-12-24T16:19:29Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (open, @TANGJIE-0212) |
@@ -277,6 +287,11 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `CL-03` (#559): Owner-approved 0.25 SOL commitment, not escrowed or paid. Wait for activation; one active assignment per account. Offline synthetic research only; no live network or funds. Maintainer activation conditional on confirmation of no other active slot.
 - `CL-04` (#560): Owner-approved 0.25 SOL commitment, not escrowed or paid. Wait for activation; one active assignment per account. Offline synthetic research only; no live network or funds. Maintainer activation conditional on confirmation of no other active slot.
 - `CL-05` (#561): Owner-approved 0.25 SOL commitment, not escrowed or paid. Wait for activation; one active assignment per account. Offline synthetic research only; no live network or funds. Maintainer activation conditional on confirmation of no other active slot.
+- `MPL-01` (#586): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
+- `MPL-02` (#587): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
+- `MPL-03` (#588): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
+- `MPL-04` (#589): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
+- `MPL-05` (#590): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
