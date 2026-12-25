@@ -16,6 +16,8 @@ python3 research/crust-query/race.py --library /tmp/cq.so --jq /usr/bin/jq --rou
 
 The harness accepts optional absolute executable paths for --gojq, --jaq, --bjq, and --kjq. Pin official source revisions and executable hashes, review/unpack in an isolated environment, then run all against the exact same data. Missing competitors are explicitly listed as not_run. The first result uses jq 1.7 and 100,000 seeded integers: seven trials each match 498563538. End-to-end median CPU: CQ hybrid 76.43ms, jq 63.23ms. CQ is slower on this fixture; no compile comparison measured. Five accepted and six out-of-scope conformance cases pass. See receipt.json.
 
+A native version of the same query, with the parser in Crust, is in [`native/`](native/README.md). It is a separate, specialized lane.
+
 ## Race roadmap
 
 - Obtain the exact original 38-case corpus and tool revisions; until found, a separate reproducible corpus can follow the public jaq benchmark (https://github.com/01mf02/jaq/blob/main/bench.sh).
