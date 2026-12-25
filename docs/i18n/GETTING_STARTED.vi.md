@@ -47,18 +47,33 @@ Hãy làm [hướng dẫn năm phút](../../docs/FIVE-MINUTES.md). Bạn viết 
 
 Dùng Python 3.10 trở lên. Chạy mọi lệnh từ thư mục gốc của kho. Bạn không cần ví hay điểm cuối RPC.
 
-Cài Lean 4.36.0 cho bước 2 và bước 3. Phiên bản nằm trong [`lean-toolchain`](../../lean-toolchain).
-
-Cài các gói sau cho bước 4 và bước 6:
+Cài các gói sau cho bước 2, bước 5 và bước 7:
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+Bạn chỉ cần Lean 4.36.0 cho các bước đặc tả tuỳ chọn (bước 3 và bước 4). Phiên bản nằm trong [`lean-toolchain`](../../lean-toolchain).
+
+<a id="new-program"></a>
+
+## 2. Tạo và chứng minh một chương trình
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+Bạn không cần Lean cho bước này. Crust biên dịch chương trình, chứng minh các quy tắc của nó và ghi tệp `.so`, IDL và biên nhận chứng minh vào `/tmp/hello`.
+
+Crust cũng có thể xây dựng 14 dạng chương trình cố định. Để xem chúng, hãy chạy `./crust build --list-targets`.
+
 <a id="prove"></a>
 
-## 2. Chứng minh một đặc tả
+## 3. Chứng minh một đặc tả (Lean)
+
+Cài Lean 4.36.0 trước nếu bạn muốn chứng minh một đặc tả `.crust`.
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ Dòng cuối phải nói `VERIFIED: 3/3 obligations proved (model-level)`. "Mode
 
 <a id="verify"></a>
 
-## 3. Xác minh biên nhận
+## 4. Xác minh biên nhận (Lean)
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ Lệnh này chạy lại bước kiểm tra của Lean. Mã thoát 0 nghĩa là 
 
 <a id="artifact"></a>
 
-## 4. Xây dựng một chương trình và kiểm tra byte của nó
+## 5. Xây dựng một chương trình và kiểm tra byte của nó
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust có thể xây dựng 14 dạng chương trình. Để xem chúng, hãy ch
 
 <a id="export"></a>
 
-## 5. Sinh client
+## 6. Sinh client
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust cũng đọc được Anchor IDL và manifest Rootbit. Xem [Nhập và xu�
 
 <a id="benchmark"></a>
 
-## 6. Đo đơn vị tính toán
+## 7. Đo đơn vị tính toán
 
 ```bash
 ./crust bench draft-amm

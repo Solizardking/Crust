@@ -47,18 +47,33 @@ Machen Sie die [Fünf-Minuten-Anleitung](../FIVE-MINUTES.md). Sie schreiben die 
 
 Verwenden Sie Python 3.10 oder neuer. Führen Sie jeden Befehl aus dem Repository-Wurzelverzeichnis aus. Sie brauchen keine Wallet und keinen RPC-Endpunkt.
 
-Installieren Sie Lean 4.36.0 für Schritt 2 und Schritt 3. Die Version steht in [`lean-toolchain`](../../lean-toolchain).
-
-Installieren Sie diese Pakete für Schritt 4 und Schritt 6:
+Installieren Sie diese Pakete für Schritt 2, Schritt 5 und Schritt 7:
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+Lean 4.36.0 brauchen Sie nur für die optionalen Spec-Schritte (Schritt 3 und Schritt 4). Die Version steht in [`lean-toolchain`](../../lean-toolchain).
+
+<a id="new-program"></a>
+
+## 2. Ein Programm erstellen und beweisen
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+Für diesen Schritt brauchen Sie kein Lean. Crust kompiliert das Programm, beweist seine Regeln und schreibt die `.so`-Datei, die IDL und den Beweis-Receipt nach `/tmp/hello`.
+
+Crust kann auch 14 feste Programmformen bauen. Um sie zu sehen, führen Sie `./crust build --list-targets` aus.
+
 <a id="prove"></a>
 
-## 2. Eine Spec beweisen
+## 3. Eine Spec beweisen (Lean)
+
+Installieren Sie zuerst Lean 4.36.0, wenn Sie eine `.crust`-Spec beweisen möchten.
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ Die letzte Zeile muss `VERIFIED: 3/3 obligations proved (model-level)` lauten. �
 
 <a id="verify"></a>
 
-## 3. Den Receipt verifizieren
+## 4. Den Receipt verifizieren (Lean)
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ Dieser Befehl führt die Lean-Prüfung erneut aus. Exit-Code 0 bedeutet, dass de
 
 <a id="artifact"></a>
 
-## 4. Ein Programm bauen und seine Bytes prüfen
+## 5. Ein Programm bauen und seine Bytes prüfen
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust kann 14 Programmformen bauen. Um sie zu sehen, führen Sie `./crust build 
 
 <a id="export"></a>
 
-## 5. Clients erzeugen
+## 6. Clients erzeugen
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust liest auch Anchor-IDLs und Rootbit-Manifeste. Siehe [IDL-Import und -Expor
 
 <a id="benchmark"></a>
 
-## 6. Compute Units messen
+## 7. Compute Units messen
 
 ```bash
 ./crust bench draft-amm
