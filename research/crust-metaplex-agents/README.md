@@ -23,3 +23,27 @@ Start with public metadata standards and local inert records, not an autonomous 
 Total proposed: 5 slots, 1.25 SOL. Owner approval required before funding and issue creation. No contributor may start paid work until maintainer activation, and only one active slot per GitHub account across the ecosystem.
 
 All work must be local, synthetic, reproducible, pinned, attributed, reviewed and explicit about limitations. No signing, broadcasting, real wallets or funds, on-chain changes, execution delegation, account linking, credential processing, network probing, or exploit work.
+
+## Phase II — performance, evidence and sustainable agent commerce
+
+Proposed, not implemented. The initial cohort remains unchanged; no extra paid slots are committed.
+
+### 1. Compact metadata and receipts
+
+Keep the canonical MPL Core identity and public EIP-8004 document compatible with the upstream registry. Explore deterministic canonical serialization, compact local representations and content-addressed evidence manifests. Evaluate optional compressed receipt collections separately; Bubblegum assets are not interchangeable with MPL Core agent identities. Compare bytes on disk, encoded bytes, decoding CPU, peak memory and p50/p95 latency on identical pinned offline fixture sets at 100, 1,000 and 10,000 fictional records. Measure both successful and refused malformed local inputs; do not extrapolate these results to on-chain rent or CU without separate evidence. Public reference: [DAS](https://www.metaplex.com/docs/dev-tools/das-api), [Bubblegum V2](https://www.metaplex.com/docs/smart-contracts/bubblegum-v2), [Read Agent Data](https://www.metaplex.com/docs/agents/read-agent-data).
+
+### 2. Proof-carrying service evidence
+
+Start with non-financial, pure, bounded Crust functions such as receipt field counts and deterministic integer quote calculations. State every property and input domain, pin compiler and artifact hashes, independently replay against a simple reference, and retain negative controls. Distinguish source/model checks, compiled-byte checks, execution receipts and independent reproduction. A proof receipt describes only the checked function and assumptions; it does not authenticate an agent or guarantee correct inference, authorization, service delivery or the underlying registry. Publish the evidence format for upstream review and make it discoverable through a proposed read-only research MCP catalog.
+
+### 3. Service economics and privacy
+
+Metaplex documents [agent commerce](https://www.metaplex.com/docs/agents/agent-commerce) and [x402](https://www.metaplex.com/docs/agents/x402), with USDC-based service payments. Research a mock, offline paid-API accounting example: fixed-price proof/benchmark jobs, simulated costs, transparent fee allocation, and unit economics (revenue less compute, RPC and service costs). Compare pricing models with fictional data; do not promise profit. Privacy means protecting customer prompts, documents and identifying metadata through minimization, encrypted transport/storage and restricted access; ordinary public-chain payment records are not anonymous. No private key or payment credential enters proof receipts or observability. Future interoperability should use reviewed upstream integrations rather than invent a private payment protocol. No actual payment requests, signing, settlement or autonomous purchases in this phase.
+
+### 4. Optional curve research
+
+Keep service earnings separate from token speculation. The existing [Crust launchpad research](https://crust.trade/launchpad.html) is an experimental, unaudited developer preview, not a source of guaranteed liquidity. Compare a fictional, closed-loop curve model against direct service revenue on synthetic inputs; publish reserve accounting, fee-rounding, capital-at-risk assumptions and explicit limitations. Do not mint or list a token, link a real asset, deploy a curve, construct transactions, or transfer funds. The newer [Metaplex agent finance reference](https://www.metaplex.com/docs/agents/agent-finance) says its agent-token creation service is retired; ask maintainers whether any independent interoperability research is appropriate rather than assuming compatibility. A liquidity facility requires separate economic, legal, security and independent technical review before any real-money proposal.
+
+### 5. Upstream collaboration
+
+Offer Metaplex a small stand-alone, dependency-light evidence example: a fictional registration metadata fixture, compact serialization comparison and scoped Crust receipt for one pure mathematical function. Include pinned versions, licenses, reproducible commands, timing methodology and honest limitations. Ask maintainers whether a documentation example or test fixture would be welcome before proposing an upstream integration. No official partnership implied.
