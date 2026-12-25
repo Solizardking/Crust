@@ -39,6 +39,9 @@ Those labels are not an on-chain verification claim.
     abi: abi.json
 ```
 
+`receipt` records what any Solana repository built, whether or not it uses
+Crust. See [build-receipt.md](build-receipt.md).
+
 Use an ordinary pull_request job with minimal permissions and no secrets.
 
 ## Modes
@@ -48,6 +51,7 @@ Use an ordinary pull_request job with minimal permissions and no secrets.
 | `check` (default) | A workspace-relative `.crust` path in `spec` | The source passed validation. |
 | `compile` | `spec` and `chain` from `solana`, `bitcoin`, `ethereum`, `zcash` or `cardano` | A model package is available at `steps.crust.outputs.package-dir`. Proofs are still pending. |
 | `gate` | Install Lean 4.36.0 first. Omit `spec` and `chain`. | The action's bundled examples passed. This does not check your project's specs. |
+| `receipt` | Built program files in `programs`, one per line. Works for any Solana repository. | The build was recorded and your `checks` passed. See [build receipts](build-receipt.md). |
 | `verify-artifact` | An sBPF ELF path in `artifact` and a profile name or layout JSON path in `abi` | Read the JSON at `steps.crust.outputs.receipt` for the exact scope. |
 
 ## Prove a Solana program

@@ -138,7 +138,7 @@ jobs:
       - run: echo "Evidence = ${{ steps.crust.outputs.fidelity }}"
 ```
 
-The example pins the action to a specific commit. A successful `check` reports `source-check-only` and does not run Lean. The action can also compile specs and prove a built program. For proofs, install `z3-solver` and set `require-proved: 'true'`; without both, a pass is not a proof. See [the action guide](docs/github-action.md).
+The example pins the action to a specific commit. A successful `check` reports `source-check-only` and does not run Lean. The action can also compile specs and prove a built program. For proofs, install `z3-solver` and set `require-proved: 'true'`; without both, a pass is not a proof. See [the action guide](docs/github-action.md). `receipt` mode records a build for any Solana repository. See [build receipts](docs/build-receipt.md).
 
 ## What is proved
 
