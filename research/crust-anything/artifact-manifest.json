@@ -1,0 +1,86 @@
+{
+ "files": {
+  "inventory.py": {
+   "sha256": "c341d96f349fc2e08a17e5ef2c81276c73cded1d5fba5b9b1a5e66a0d31de818",
+   "bytes": 9579
+  },
+  "inventory.json": {
+   "sha256": "4c494572819d1548ddd9ffb4586423b99ff448d78caba7940152f61cd6358752",
+   "bytes": 2738068
+  },
+  "lower.py": {
+   "sha256": "2261927265bf51c6b3e90a986fb65f8c7956461b6ca3e615f08b536efc80ef3f",
+   "bytes": 26513
+  },
+  "compare_all.py": {
+   "sha256": "bfc71b3f83cb2b3f976b1e45d3c806de570fa6cc6810c63b25d8b48c4e31cded",
+   "bytes": 3222
+  },
+  "harness.rs": {
+   "sha256": "47bda8a4e68c18f2fae679bfb8ca039febe760aa754b77bd40307b61e4f82575",
+   "bytes": 3252
+  },
+  "harness_err.rs": {
+   "sha256": "b7ecc2df8df8e334df1eda101e5985857755a4925c73205fd1a40ae2ca74a9c3",
+   "bytes": 900
+  },
+  "rust_out.txt": {
+   "sha256": "39ad75306585af786b299df1a9103bf3b17f4feafe38809cb94b0c2c76e0a5d2",
+   "bytes": 4873
+  },
+  "err_out.txt": {
+   "sha256": "18cb5a96171df136b2e2151ae448c7d0c4f326662d8ca37f8b6ea141ab8d17d4",
+   "bytes": 295
+  },
+  "compare_report.json": {
+   "sha256": "97049b0b060d37439d98b50d9bcdb83a76d68ae514efc27fc90188cacdea4bb7",
+   "bytes": 100
+  },
+  "CA-06-README.md": {
+   "sha256": "445e44ce2ab0da31b0617bbc412015707013f5b7",
+   "bytes": 9457
+  }
+ },
+ "generated_crust": {
+  "div_ceil.crust": {
+   "sha256": "f4d762aa572dd3b36dded72e984e7929d79f01d1e9269e575ea0e9b9dd28b4ba",
+   "bytes": 122
+  },
+  "is_escapable_character.crust": {
+   "sha256": "9dd5d9106c9af831a5713f65467bd8f97957d4b8e12d0d8321f681c580f66e5d",
+   "bytes": 306
+  },
+  "is_escapeable_character.crust": {
+   "sha256": "d91aa690066d9cfc98999006b96897d392dc7441f9ad0222e5b8029b88a2e912",
+   "bytes": 307
+  },
+  "is_hex.crust": {
+   "sha256": "9808283d24c4b7b871fa4b0230aecbb72a516ec6dbe9bdda1c972ec6771988f8",
+   "bytes": 134
+  },
+  "is_meta_character.crust": {
+   "sha256": "4646db362c3f063e044be57c8d660e5fba63ac6463e1371510cffb1f52fe5d99",
+   "bytes": 279
+  },
+  "is_valid_cap_letter.crust": {
+   "sha256": "43be5940831d69990716175cdc092d5ef9c1955e2d9e572482fef66ead01f663",
+   "bytes": 138
+  },
+  "is_word_byte.crust": {
+   "sha256": "c703a5977d18c281dca12f925126f4c7bb1e1f89866d3ec8d0eeaaf3d880b1a6",
+   "bytes": 156
+  },
+  "regex_lite_is_hex.crust": {
+   "sha256": "9808283d24c4b7b871fa4b0230aecbb72a516ec6dbe9bdda1c972ec6771988f8",
+   "bytes": 134
+  },
+  "regex_lite_is_meta_character.crust": {
+   "sha256": "4646db362c3f063e044be57c8d660e5fba63ac6463e1371510cffb1f52fe5d99",
+   "bytes": 279
+  },
+  "regex_lite_is_valid_cap_letter.crust": {
+   "sha256": "b2f228db3bd4305291fbbfb81a77d333f8561ca3f0202b5c07408e2e30b57881",
+   "bytes": 163
+  }
+ }
+}
