@@ -372,13 +372,15 @@
       "title": "Bitcoin policy prototype: independent expert review"
     },
     {
-      "contributor": null,
+      "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/Crust/issues/512",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/512#issuecomment-8073226720"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CA-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust Anything: TheAlgorithms/Rust automatic translation"
     },
     {
@@ -1359,5 +1361,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T18:14:12Z"
+  "snapshot": "2026-12-25T18:17:00Z"
 }
