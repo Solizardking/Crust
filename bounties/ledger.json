@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-25T20:34:15Z",
+  "updated_at": "2026-12-25T20:54:40Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -3368,21 +3368,23 @@
       "contributor": "Rahulboss7788",
       "contributor_id": 355886118,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activation_requested",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-25T17:03:30Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-25T20:52:22Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.",
+      "note": "Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment. Maintainer ACCEPT-WITH-NOTES at reviewed head 283bb3ca; scoped bounded lowering subset (0 full bodies, 6 tag projections, 1 static table, 1 tag-to-message; 1149 blocked), generated source and receipt reproduced, 5/5 Crust tests independently passed. Rust differential harness 87/92 author-reported, not independently replayed and not full Rust-to-Crust equivalence; 0 formal proofs. Follow-up documentation requested; acceptance does not wait on it. No payout recorded.",
       "claim_require_star_and_fork": false,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/519#issuecomment-8071798591"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/519#issuecomment-8071798591",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/538",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/538#issuecomment-8076167371"
     },
     {
       "slot_id": "CA-09",
