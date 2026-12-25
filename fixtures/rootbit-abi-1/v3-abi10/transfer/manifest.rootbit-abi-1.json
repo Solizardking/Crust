@@ -1,0 +1,73 @@
+{
+  "errors": {
+    "MissingApproval": 16,
+    "LimitExceeded": 17,
+    "ZeroQuantity": 18
+  },
+  "format": "rootbit-abi-1",
+  "program": "transfer",
+  "accounts": [
+    {
+      "name": "payer",
+      "signer": true,
+      "writable": true,
+      "flags": [
+        "mut",
+        "signer"
+      ],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "operator",
+      "signer": true,
+      "writable": false,
+      "flags": [
+        "signer"
+      ],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "ledger",
+      "signer": false,
+      "writable": true,
+      "flags": [
+        "mut"
+      ],
+      "address": null,
+      "size": null,
+      "fields": []
+    },
+    {
+      "name": "asset",
+      "signer": false,
+      "writable": false,
+      "flags": [],
+      "address": null,
+      "size": null,
+      "fields": []
+    }
+  ],
+  "inputs": [
+    {
+      "name": "quantity",
+      "offset": 0,
+      "type": "u64"
+    },
+    {
+      "name": "nonce",
+      "offset": 8,
+      "type": "u8"
+    },
+    {
+      "name": "recipient",
+      "offset": 9,
+      "type": "pubkey"
+    }
+  ],
+  "instructionBytes": 41,
+  "pdas": []
+}
