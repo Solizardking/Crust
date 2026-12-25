@@ -1,4 +1,4 @@
-// CQ stage 1 host adapter: arguments, input, output and exit codes. All JSON work is in stream.crust.
+// CQ host adapter: arguments, input, output and exit codes. All JSON work is in stream.crust.
 #include <errno.h>
 #include <fcntl.h>
 #include <stdint.h>
@@ -12,7 +12,9 @@
 #include "stream.h"
 
 static uint8_t open_brackets[253];  // with the outer object and an empty innermost pair, the 255 levels jq 1.7 allows
-static uint8_t out[1 << 16];
+static uint8_t out[1 << 20];
+static uint64_t code[1024], slots[4 * 17], values[4 * 256], owners[256], seen[3 * 1024];
+static const char type_names[] = "nullbooleannumberstringarrayobject";
 
 static int fail(const char *what) {
     fprintf(stderr, "cq: %s: %s\n", what, strerror(errno));
@@ -58,36 +60,47 @@ static bool load(int file, const uint8_t **data, uint64_t *size) {
 }
 
 static int usage() {
-    fputs("usage: cq [-c] [-r] .field [FILE]\n       cq -n empty\n", stderr);
+    fputs("usage: cq [-c] [-r] FILTER [FILE]\n       cq -n empty\n", stderr);
     return 64;
 }
 
 int main(int argc, char **argv) {
-    uint64_t raw = 0, ignored;
+    uint64_t raw = 0, compact = 0, ignored;
     bool null_input = false;
     int at = 1;
     for (; at < argc && argv[at][0] == '-' && argv[at][1]; ++at) {
         for (const char *flag = argv[at] + 1; *flag; ++flag) {
             if (*flag == 'r') raw = 1;
             else if (*flag == 'n') null_input = true;
-            else if (*flag != 'c') return usage();  // the values printed look the same with or without -c
+            else if (*flag == 'c') compact = 1;
+            else return usage();
         }
     }
     if (at >= argc || argc - at > 2) return usage();
     const char *filter = argv[at], *path = at + 1 < argc ? argv[at + 1] : nullptr;
     if (null_input) return strcmp(filter, "empty") == 0 && !path ? 0 : usage();
-    const uint8_t *name = reinterpret_cast<const uint8_t *>(filter);
-    const uint64_t length = strlen(filter);
-    if (crust_field(name, length, &ignored)) return usage();
+    // The Crust side reads the type names and the filter from one text.
+    const uint64_t names = sizeof type_names - 1, length = names + strlen(filter);
+    uint8_t *text = static_cast<uint8_t *>(malloc(length));
+    if (!text) return fail("memory");
+    memcpy(text, type_names, names);
+    memcpy(text + names, filter, length - names);
+    if (crust_prepare(text, length, code, 1024, slots, 4 * 17, open_brackets, sizeof open_brackets, &ignored)) {
+        fputs("cq: this filter is not supported\n", stderr);
+        return 3;
+    }
 
     const int file = path ? open(path, O_RDONLY | O_CLOEXEC) : 0;
     const uint8_t *data;
     uint64_t size;
     if (file < 0 || !load(file, &data, &size)) return fail(path ? path : "stdin");
-    uint64_t found[2], state[2] = {0, 0}, more = 1;
+    uint64_t state[3] = {0, 0, 0}, more = 1;
+    // Under `.[]` the array around each object uses up one level of nesting.
+    const uint64_t depth = sizeof open_brackets - code[0];
     while (more) {
-        const int32_t refused = crust_filter(data, size, state[0], name + 1, length - 1, raw, open_brackets,
-                                             sizeof open_brackets, found, 2, out, sizeof out, state, 2, &more);
+        const int32_t refused = crust_filter(data, size, text, length, code, 1024, slots, 4 * 17, raw, compact, open_brackets,
+                                             depth, out, sizeof out, values, 4 * 256, owners, 256, seen, 3 * 1024, state, 3,
+                                             &more);
         if (!flush(state[1])) return fail("stdout");
         if (refused) {
             fprintf(stderr, "cq: malformed or unsupported input in the value at byte %llu\n",
