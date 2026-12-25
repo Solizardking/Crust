@@ -1,0 +1,15 @@
+{
+  "schema": "crust/cq-stream/v1",
+  "build": {
+    "build_seconds": 14.18,
+    "binary_sha256": "b19eae959217252cc7651784eec7b3d96c90fdde70950f9a5e7ee6a0d5c0aad6",
+    "binary_bytes": 35248,
+    "zig_sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51"
+  },
+  "correctness_gate": {
+    "clean": 3400,
+    "refused": 4770,
+    "jq_agreements": 1448
+  },
+  "jq": "jq-1.7, Ubuntu package"
+}

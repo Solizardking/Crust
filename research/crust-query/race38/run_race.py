@@ -15,4 +15,5 @@ def run(args, **kw):
     return original_run(args, **kw)
 builds.run = run
 from build_vs_run import run as harness
-harness.main()
+if __name__ == "__main__":
+    harness.main()
