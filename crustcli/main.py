@@ -249,10 +249,9 @@ def _cmd_studio(args) -> int:
             return 2
         packed = base64.urlsafe_b64encode(zlib.compress(source.encode())).decode().rstrip("=")
         url += f"#name={quote(Path(args.file).name)}&code={packed}"
-    from http.server import ThreadingHTTPServer
-    from studio.__main__ import LocalHandler
+    from studio.__main__ import LocalHandler, StudioServer
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), LocalHandler)
+        server = StudioServer(("127.0.0.1", args.port), LocalHandler)
     except OSError as exc:
         print(f"crust: cannot use port {args.port}: {exc}. Try --port {args.port % 65535 + 1}", file=sys.stderr)
         return 3
