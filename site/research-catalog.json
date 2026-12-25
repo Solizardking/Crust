@@ -809,6 +809,56 @@
       "title": "MagicBlock: adversarial search for a model mismatch"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/586",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MPL-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Metaplex: Registration metadata schema"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/587",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MPL-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Metaplex: Inert agent directory fixtures"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/588",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MPL-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Metaplex: Lifecycle teaching model"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/589",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MPL-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Metaplex: Cross-language evidence"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/590",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MPL-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust × Metaplex: Developer onboarding"
+    },
+    {
       "contributor": "caballian",
       "issue_url": "https://github.com/Solizardking/Crust/issues/471",
       "references": [
@@ -1511,5 +1561,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T19:24:32Z"
+  "snapshot": "2026-12-25T19:43:00Z"
 }
