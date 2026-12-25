@@ -26,3 +26,11 @@ These are local **link-only elapsed times**, not full Bazel build times or cross
 ## Toolchain closure
 
 Four artifact hash checks pass (Zig archive and executable, Bazel binary, and Crust frontend source archive). The process environment for compiler calls is allowlisted; Zig caches and LLD cache are per-workspace. Zig embeds Clang and LLD 20.1.2, the binary is statically linked. The fixture needs no headers or libc symbols, but execution and reference checking still depend on host Linux, Python binary/stdlib and dynamic loader. The Bazel bootstrap and host runtime closure are not yet distributed or fully declared. The larger graph uses the local ThinLTO driver, not Bazel; the previous smaller Bazel graph is separate. Full hermeticity, cross-host reproducibility, and large Bazel workload are open. Next measured scale: 1M generated statements only after setting resource limits and checking the complete runtime/toolchain specification.
+
+## 1M generated-statement gate (four-worker cap)
+
+```sh
+timeout 900s python3 research/llvm-host/polyglot/scale/scale.py --zig /absolute/path/to/zig --steps 8000 --shards 125 --jobs 4 --work-root /absolute/path/to/disposable-work
+```
+
+One fresh workspace generated 1,000,000 arithmetic statements in 1,000,633 C++ lines with 128 total bitcode modules (including driver, Zig and Crust). Frontends compiled in 13.3527s; first link took 513.8522s with 4 linker workers and 128 cache objects. Unchanged link 56.7ms; single-shard noinline attribute edit compile 0.3813s plus link 11.8041s and one new backend cache object; restored link 37.5ms. The output library was 26,031,760 bytes and unchanged across all four phases (the noinline change has no observable output difference in this fixture). Every phase passed 36 reference folds, 144 total. Original input bitcode hashes restore exactly. The 1M run is only one workspace, not cross-path independent reproduction. See receipt-1m.json. Larger CPU/time requirements justify planning before a 10M experiment. Earlier 10K/100K used the linker's default worker count, so these are not directly comparable scaling measurements.
