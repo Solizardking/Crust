@@ -501,12 +501,14 @@
       "contributor": "Rahulboss7788",
       "issue_url": "https://github.com/Solizardking/Crust/issues/519",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/538",
+        "https://github.com/Solizardking/Crust/pull/538#issuecomment-8076167371",
         "https://github.com/Solizardking/Crust/issues/519#issuecomment-8071798591"
       ],
       "reward_sol": 0.25,
       "slot_id": "CA-08",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Anything: serde-rs/json automatic translation"
     },
     {
@@ -1581,5 +1583,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T20:34:15Z"
+  "snapshot": "2026-12-25T20:54:40Z"
 }
