@@ -127,22 +127,22 @@
       "pr": 398,
       "title": "Bitcoin research: preserve pinned reference and add native Crust evidence review",
       "contributor": "Solizardking",
-      "revision": "16a1d557fb8c6b44cc5b17eb912f9799282b0576",
-      "record_status": "submitted",
+      "revision": "18d5da63b3ad2727578598fb6607074e7321ef0e",
+      "record_status": "merged_reference",
       "track": "Bitcoin / Clarity",
       "slot_id": null,
-      "scope": "Draft native evidence-review example; no Bitcoin signature verification."
+      "scope": "Native evidence-review example; no Bitcoin signature verification."
     },
     {
       "repository": "Solizardking/Crust",
       "pr": 399,
       "title": "PQ-01: native Crust SHRINCS signer-state program, separate reserve and save (#339)",
       "contributor": "rjrajput-web3",
-      "revision": "4cb89889e6025a1561d5626efe50750d5fc9a21f",
-      "record_status": "submitted",
+      "revision": "088da74e1e8291b9271053477fc74c01b2880463",
+      "record_status": "merged_reference",
       "track": "Post-quantum",
       "slot_id": "PQ-01",
-      "scope": "Positive native proof independently reproduced; final review and CI pending."
+      "scope": "Accepted native signer model, rerun by the maintainer; no cryptography."
     },
     {
       "repository": "Solizardking/percolator-crust",
@@ -230,7 +230,7 @@
       "record_status": "submitted",
       "track": "Post-quantum",
       "slot_id": "PQ-02",
-      "scope": "Submitted source and arithmetic review; maintainer review pending."
+      "scope": "Accepted independent source and arithmetic review."
     },
     {
       "repository": "Solizardking/Crust",

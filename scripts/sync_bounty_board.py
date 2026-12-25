@@ -39,6 +39,7 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / "svm-notes" / "scripts"))
 import build_portal  # noqa: E402
 import build_catalog  # noqa: E402
+import evidence_catalog  # noqa: E402
 
 LEDGER = ROOT / "bounties" / "ledger.json"
 BOARD = ROOT / "BOUNTIES.md"
@@ -368,7 +369,8 @@ def write_if_changed(path: Path, content: str) -> bool:
 
 def site_pages() -> dict:
     """Public pages built from the ledger. Call after the ledger is written."""
-    return {**build_contributors.outputs()[0], "research.html": build_portal.build(), "research-catalog.json": build_catalog.encoded()}
+    return {**build_contributors.outputs()[0], "research.html": build_portal.build(), "research-catalog.json": build_catalog.encoded(),
+            "evidence-catalog.json": evidence_catalog.encoded(), "c.html": evidence_catalog.crust_c_page()}
 
 
 def main(argv=None) -> int:

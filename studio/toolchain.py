@@ -225,6 +225,11 @@ def _tool(name, description, properties=None, required=(), open_world=False):
 
 _NOTE_ID = {"type": "string", "pattern": "^SVMN-[0-9]{4,}$"}
 TOOLS = [
+    _tool("crust_evidence", "List Crust's tested and proved results by who checked them: reproduced, reviewed, recorded (the author's run only) "
+          "or prototype. Never present a recorded or prototype result as independently checked. Give record_id for the full record.",
+          {"level": {"type": "string", "enum": ["reproduced", "reviewed", "recorded", "prototype"]},
+           "track": {"type": "string", "minLength": 1, "maxLength": 64, "description": "A track name from the result, such as Crust-C."},
+           "record_id": {"type": "string", "pattern": "^EV-[0-9]{4}$"}}),
     _tool("crust_research_list", "List curated research notes with scoped verification metadata."),
     _tool("crust_research_search", "Search research note titles or IDs.", {"query": {"type": "string", "minLength": 1, "maxLength": 128}}, ("query",)),
     _tool("crust_research_get", "Return a pinned research paper reference.", {"note_id": _NOTE_ID}, ("note_id",)),
@@ -261,6 +266,9 @@ def call_tool(name: str, args: dict) -> dict:
     spec = next(t for t in TOOLS if t["name"] == name)["inputSchema"]
     if set(args) - set(spec["properties"]) or set(spec["required"]) - set(args):
         raise ValueError("Unexpected or missing arguments for " + name + ".")
+    if name == "crust_evidence":
+        from studio import research_registry
+        return research_registry.evidence(args)
     if name.startswith("crust_research_"):
         from studio import research_registry
         return research_registry.call(name, args)

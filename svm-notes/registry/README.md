@@ -15,4 +15,7 @@ MCP clients can discover `crust_research_list`, `crust_research_search`, `crust_
 
 ## Ecosystem catalog
 
+This tracks bounties and pull requests. For results and who checked them, see the
+[evidence catalog](../../evidence/catalog/README.md).
+
 `research-records.json` curates pinned public PR references beyond the four SVM notes. `build_catalog.py` joins those references with every approved ledger slot, including open and active work, and emits `site/research-catalog.json`. The same deterministic snapshot feeds the research portal. PR status, bounty acceptance and verification status are distinct; a submitted PR is not a proof certification or payout authorization. MCP `crust_research_list` supplies the catalog URL. Regenerate with `python3 scripts/sync_bounty_board.py --offline`; check with `--check`.
