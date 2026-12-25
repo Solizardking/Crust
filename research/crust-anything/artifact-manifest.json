@@ -6,7 +6,8 @@
   },
   "inventory.json": {
    "sha256": "4c494572819d1548ddd9ffb4586423b99ff448d78caba7940152f61cd6358752",
-   "bytes": 2738068
+   "bytes": 2738068,
+   "note": "full inventory (2.7 MB) is not committed; regenerate with inventory.py probe; this sha is of the box-side regenerated file"
   },
   "lower.py": {
    "sha256": "2261927265bf51c6b3e90a986fb65f8c7956461b6ca3e615f08b536efc80ef3f",
