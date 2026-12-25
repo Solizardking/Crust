@@ -14,8 +14,8 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 | --- | ---: | ---: |
 | **Total pool** | 98 | **24.50 SOL** |
 | Available to earn (open, unclaimed) | 11 | 2.75 SOL |
-| Claimed / active (in progress or awaiting review) | 32 | 8.00 SOL |
-| Accepted, awaiting payout | 55 | 13.75 SOL |
+| Claimed / active (in progress or awaiting review) | 31 | 7.75 SOL |
+| Accepted, awaiting payout | 56 | 14.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.50 SOL is still committed and unpaid.
@@ -79,6 +79,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `CA-09` | [#520](https://github.com/Solizardking/Crust/issues/520) | Crust Anything: image-rs/image automatic translation | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CQ-01` | [#524](https://github.com/Solizardking/Crust/issues/524) | CQ-01: independent Crust Query native add replay | [@creasylol](https://github.com/creasylol) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `STK-02` | [#548](https://github.com/Solizardking/Crust/issues/548) | Synthetic stake lifecycle reference model | [@oppo2357](https://github.com/oppo2357) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `BTC-R1` | [#551](https://github.com/Solizardking/Crust/issues/551) | Crust-Bitcoin amount and unit parity | [@Consultant97-droid](https://github.com/Consultant97-droid) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-svm-1` | [crust-svm#3](https://github.com/Solizardking/crust-svm/issues/3) | Round 2: cross-platform reproduction & leanchecker audit | [@1032311094](https://github.com/1032311094) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-4` | [crust-svm#6](https://github.com/Solizardking/crust-svm/issues/6) | Round 2: adversarial fuzzing, ELF/spec mutation suite & CU/size benchmark | [@zxc583700871](https://github.com/zxc583700871) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-5` | [crust-svm#7](https://github.com/Solizardking/crust-svm/issues/7) | Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts) | [@armigv](https://github.com/armigv) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
@@ -105,7 +106,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `CA-06` | [#517](https://github.com/Solizardking/Crust/issues/517) | Crust Anything: rust-lang/regex automatic translation | [@wuru960429-art](https://github.com/wuru960429-art) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-08` | [#519](https://github.com/Solizardking/Crust/issues/519) | Crust Anything: serde-rs/json automatic translation | [@Rahulboss7788](https://github.com/Rahulboss7788) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CA-10` | [#521](https://github.com/Solizardking/Crust/issues/521) | Crust Anything: rust-lang/libm automatic translation | [@azadmancha](https://github.com/azadmancha) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
-| `BTC-R1` | [#551](https://github.com/Solizardking/Crust/issues/551) | Crust-Bitcoin amount and unit parity | [@Consultant97-droid](https://github.com/Consultant97-droid) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-01` | [#557](https://github.com/Solizardking/Crust/issues/557) | Independent P0 client replay | [@creasylol](https://github.com/creasylol) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-02` | [#558](https://github.com/Solizardking/Crust/issues/558) | Portable synthetic account fixtures | [@imansetiadi27](https://github.com/imansetiadi27) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-03` | [#559](https://github.com/Solizardking/Crust/issues/559) | Deterministic synthetic replay transcripts | [@13914047962lyq-ops](https://github.com/13914047962lyq-ops) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
@@ -279,7 +279,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `STK-02` (#548): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work. Maintainer activation conditional on confirmation of no other active slot. Independently replayed twice on pinned compiler tree and Python 3.12.16: 19 fixture rows, 1536 epoch comparisons, 7008 rejections, 101 withdrawal times; synthetic model only. Owner approved acceptance, no payment.
 - `STK-03` (#549): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
 - `STK-04` (#550): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
-- `BTC-R1` (#551): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work. Maintainer activation conditional on confirmation of no other active slot.
+- `BTC-R1` (#551): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work. Maintainer activation conditional on confirmation of no other active slot. Maintainer accepted on 2026-12-25 after independent cross-platform replay: pinned rust-bitcoin source-group matched, 5/5 tests, 1,591 rows / 3,145 outputs, zero disagreements and identical TSV SHA-256 616760f85f0ae152615ca1867847495c8542f527361f3b69b1db3c00b375eebf. Finite local unsigned amount and denomination fixtures only; no formal/compiled artifacts or consensus claim. No payment recorded.
 - `BTC-R2` (#552): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
 - `BTC-R3` (#553): Owner-approved 0.25 SOL commitment, not escrowed or paid. One active assignment per GitHub account. Wait for activation. Offline synthetic research only; no live funds, deployment, signing or offensive work.
 - `CL-01` (#557): Owner-approved 0.25 SOL commitment, not escrowed or paid. Wait for activation; one active assignment per account. Offline synthetic research only; no live network or funds. Maintainer activation conditional on confirmation of no other active slot.
