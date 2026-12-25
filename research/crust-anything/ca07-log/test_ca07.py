@@ -7,6 +7,7 @@ semantics, including invalid-discriminant traps and saturation boundaries.
 
 from __future__ import annotations
 
+import hashlib
 import json
 import unittest
 from pathlib import Path
@@ -17,6 +18,8 @@ from compiler.typecheck import U64_MAX
 HERE = Path(__file__).resolve().parent
 CRUST_PATH = HERE / "generated" / "log_core.crust"
 RECEIPT_PATH = HERE / "receipt.json"
+DIFF_RESULTS_PATH = HERE / "diff_results.json"
+DIFF_HARNESS_PATH = HERE / "diff_harness.rs"
 
 NAMES = ["OFF", "ERROR", "WARN", "INFO", "DEBUG", "TRACE"]
 
@@ -125,6 +128,25 @@ class Ca07LogTests(unittest.TestCase):
                     call(self.module, "level_filter_partial_cmp_level", lf, lv),
                     ref_cmp(lf, lv),
                 )
+
+    def test_differential_replay_artifact_consistent(self) -> None:
+        diff = json.loads(DIFF_RESULTS_PATH.read_text(encoding="utf-8"))
+        self.assertTrue(self.receipt["runtime_rust_comparison"])
+        s = diff["summary"]
+        self.assertEqual(s["functions_covered"], 16)
+        self.assertEqual(s["total_vectors"], 200)
+        self.assertEqual(s["ok_vectors"], 189)
+        self.assertEqual(s["trap_vectors"], 11)
+        self.assertEqual(s["matched"], 200)
+        self.assertEqual(s["mismatched"], 0)
+        self.assertEqual(
+            diff["artifact_sha256"]["generated/log_core.crust"],
+            hashlib.sha256(CRUST_PATH.read_bytes()).hexdigest(),
+        )
+        self.assertEqual(
+            diff["artifact_sha256"]["diff_harness.rs"],
+            hashlib.sha256(DIFF_HARNESS_PATH.read_bytes()).hexdigest(),
+        )
 
 
 if __name__ == "__main__":

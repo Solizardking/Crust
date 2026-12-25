@@ -11,8 +11,9 @@ Independent experimental translation lane for `Solizardking/Crust#518` (`CA-07`)
 
 ## Tool Versions & Environment
 - **Python**: `3.14.4`
-- **`rustc` / `cargo`**: **Not installed** on the authoring host. No `cargo` builds, build scripts, or procedural macros were executed.
-- **Inventory method**: Deterministic token-aware static source scan across all 9 files in `src/` (default + optional `kv`/`serde`/`std` modules explicitly separated by blocked reason). Because `rustc` is absent, this denominator (`277` non-test source bodies, `69` test bodies excluded) is **not** directly comparable to Blood Anything's `36/81` active-body `rustc` profile (`macOS arm64`, `nightly-2026-10-01`).
+- **Pinned `rustc` (differential replay)**: `rustc 1.85.1 (4eb161250 2025-03-15)` via `rust:1.85-slim` (`sha256:9f841bbe9e7d8e37ceb96ed907265a3a0df7f44e3737d0b100e7907a679acb36`), flags `--edition 2021 -C overflow-checks=yes`.
+- **`cargo`**: Not used for crate builds; no build scripts or procedural macros were executed.
+- **Inventory method**: Deterministic token-aware static source scan across all 9 files in `src/` (default + optional `kv`/`serde`/`std` modules explicitly separated by blocked reason). This `277`-body static source-scan denominator (`69` test bodies excluded, `261` blocked non-test visible) is intentionally kept **distinct** from any compiler-derived inventory (such as Blood Anything's `36/81` active-body `rustc` profile on `macOS arm64`, `nightly-2026-10-01`).
 
 ## Separate Counts (`receipt.json`)
 | Metric | Count | Notes |
@@ -71,16 +72,24 @@ Every function in [`generated/log_core.crust`](generated/log_core.crust) is emit
 | `string_slice_iteration_or_ascii_fold_not_in_crust` | 2 |
 | `trait_object_heap_or_error_struct_not_in_crust` | 2 |
 
+## Pinned Rust-vs-Crust Differential Replay (`diff_results.json`)
+- **Runner**: [`run_diff.py`](run_diff.py) compiles and executes [`diff_harness.rs`](diff_harness.rs) under pinned `rustc 1.85.1` (`--edition 2021 -C overflow-checks=yes`), then replays every emitted `(function, args)` vector against `generated/log_core.crust` in Crust's real parser/typechecker/interpreter (`compiler.interp.call`).
+- **Comparison semantics**:
+  - Value equality: exact (`u64 == u64`, `bool == bool`, `str == str`) using the documented ABI encodings above.
+  - Trap equality: Rust panic (`unwrap` on `None`, bounds check, checked `u64` overflow) == `CrustTrap`.
+  - Raw ABI note: In safe Rust, `Level`/`LevelFilter` values are inhabited only for `1..=5` / `0..=5`; out-of-range raw `u64` inputs in `diff_harness.rs` explicitly exercise the lowered panic/bounds-check contract.
+- **Result**: **16/16 functions covered**, **200/200 vectors matched** (`189` ok + `11` trap/panic, **`0` mismatched**).
+
 ## Reproducible Commands
 From the repository root (with a checkout of `rust-lang/log` at `38d4dd42bac93ebca745e1d5e935205275ae8861`):
 ```sh
 PYTHONPATH=. python3 research/crust-anything/ca07-log/lower_log.py /path/to/rust-lang-log
+PYTHONPATH=. python3 research/crust-anything/ca07-log/run_diff.py --rust-docker-image rust:1.85-slim --write
 PYTHONPATH=. python3 -m unittest discover -s research/crust-anything/ca07-log -p 'test_*.py' -v
 ```
-Optional external Rust differential reference (requires `rustc`):
+Or directly on a host with `rustc` installed:
 ```sh
-rustc --edition 2021 research/crust-anything/ca07-log/diff_harness.rs -o /tmp/ca07_diff
-/tmp/ca07_diff
+PYTHONPATH=. python3 research/crust-anything/ca07-log/run_diff.py --write
 ```
 
 ## Artifact SHA-256 Hashes
@@ -90,9 +99,12 @@ See `receipt.json` (`artifact_sha256`) for the exact generated hashes:
 - `lower_log.py`: `42cde953081009815763105a3817baf2713e51570afd030deafb701949366f73`
 - `LICENSE-MIT`: `6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb`
 - `LICENSE-APACHE`: `a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2`
+- `diff_harness.rs`: `69ce17ddf41bf4827401a4c0df6a573133a6885813d825cc6890f83f8b9ef43d`
+- `run_diff.py`: `b31dc837703d5c5d74602064c81b0476974b57bbaf8041c56e19293c62c83517`
+- `diff_results.json`: `461b7721f38fcc6a34762d502df011fc719092a1bb530639519a07c0857e`
 
 ## Limitations & Failures
-1. **No `rustc` runtime comparison on this host** (`runtime_rust_comparison: false`): verified against an independent Python reference model in `test_ca07.py`; standalone `diff_harness.rs` is provided for external `rustc` verification.
+1. **Standalone pinned-semantics differential harness** (`runtime_rust_comparison: true`): replays all 16 lowered functions against pinned `rustc 1.85.1` (`--edition 2021 -C overflow-checks=yes`) with 200/200 matching vectors; does not execute `cargo test` on the full upstream crate.
 2. **Source-level inventory, not HIR/MIR expanded**: macro-generated items or `cfg`-selected active subsets are not resolved via `rustc`.
 3. **Pattern-guided subset lowering**: covers 16 pure `Level`/`LevelFilter` functions only; `FromStr` (ASCII case-folding over `&str`), `iter()` (closures/iterators), `Display`/`Debug`, `Metadata`/`Record`, global atomics, `kv`, and `serde` remain explicitly blocked.
 4. **No formal Lean proofs** (`formally_proved: 0`).

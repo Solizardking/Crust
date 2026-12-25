@@ -5,11 +5,12 @@
   "source_revision": "38d4dd42bac93ebca745e1d5e935205275ae8861",
   "crate_version": "0.4.35",
   "license": "MIT OR Apache-2.0",
-  "reference_note": "Blood Anything reports 36/81 active bodies on its own macOS arm64 nightly-2026-10-01 profile; not directly comparable because rustc is not installed on this host.",
+  "reference_note": "Blood Anything reports 36/81 active bodies on its own macOS arm64 nightly-2026-10-01 profile; kept distinct from this 277-body static source-scan denominator (69 test excluded, 261 blocked non-test visible).",
   "tool_versions": {
     "python": "3.14.4",
-    "rustc": null,
-    "cargo": null
+    "rustc": "rustc 1.85.1 (4eb161250 2025-03-15)",
+    "cargo": null,
+    "rust_docker_image": "rust:1.85-slim (sha256:9f841bbe9e7d8e37ceb96ed907265a3a0df7f44e3737d0b100e7907a679acb36)"
   },
   "counts": {
     "denominator_non_test_source_bodies": 277,
@@ -21,8 +22,8 @@
     "formally_proved": 0,
     "blocked_non_test": 261
   },
-  "runtime_rust_comparison": false,
-  "runtime_rust_comparison_note": "rustc/cargo not installed on this host; standalone diff_harness.rs is included for independent Rust-vs-Crust verification.",
+  "runtime_rust_comparison": true,
+  "runtime_rust_comparison_note": "All 16/16 automatically lowered functions replayed against pinned rustc 1.85.1 (rust:1.85-slim, --edition 2021 -C overflow-checks=yes) via diff_harness.rs and run_diff.py: 200/200 vectors matched (189 ok + 11 trap/panic, 0 mismatched). Recorded in diff_results.json.",
   "generated_functions": [
     {
       "crust_name": "level_eq_level_filter",
@@ -156,6 +157,9 @@
     "inventory.json": "340e74517a1e09872ddedc06aef4fdd8d06883fe075df0a0b0655955d5e9493c",
     "lower_log.py": "42cde953081009815763105a3817baf2713e51570afd030deafb701949366f73",
     "LICENSE-MIT": "6485b8ed310d3f0340bf1ad1f47645069ce4069dcc6bb46c7d5c6faf41de1fdb",
-    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2"
+    "LICENSE-APACHE": "a60eea817514531668d7e00765731449fe14d059d3249e0bc93b36de45f759f2",
+    "diff_harness.rs": "69ce17ddf41bf4827401a4c0df6a573133a6885813d825cc6890f83f8b9ef43d",
+    "run_diff.py": "b31dc837703d5c5d74602064c81b0476974b57bbaf8041c56e19293c62c83517",
+    "diff_results.json": "461b7721f38fcc6a34762d502df011fc719092a1bb530639519a07c0857e"
   }
 }
