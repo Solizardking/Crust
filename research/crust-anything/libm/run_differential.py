@@ -80,6 +80,28 @@ fn floorf(x: f32) -> f32 { x.floor() }
 fn floor(x: f64) -> f64 { x.floor() }
 fn ceilf(x: f32) -> f32 { x.ceil() }
 fn ceil(x: f64) -> f64 { x.ceil() }
+fn roundf(x: f32) -> f32 { x.round() }
+fn round(x: f64) -> f64 { x.round() }
+fn roundevenf(x: f32) -> f32 { x.round_ties_even() }
+fn roundeven(x: f64) -> f64 { x.round_ties_even() }
+fn nextafterf(x: f32, y: f32) -> f32 {
+    if x.is_nan() || y.is_nan() { return x + y; }
+    let (mut ux, uy) = (x.to_bits(), y.to_bits());
+    if ux == uy { return y; }
+    let (ax, ay) = (ux & 0x7fff_ffff, uy & 0x7fff_ffff);
+    if ax == 0 { return if ay == 0 { y } else { f32::from_bits((uy & 0x8000_0000) | 1) }; }
+    if ax > ay || ((ux ^ uy) & 0x8000_0000) != 0 { ux -= 1; } else { ux += 1; }
+    f32::from_bits(ux)
+}
+fn nextafter(x: f64, y: f64) -> f64 {
+    if x.is_nan() || y.is_nan() { return x + y; }
+    let (mut ux, uy) = (x.to_bits(), y.to_bits());
+    if ux == uy { return y; }
+    let (ax, ay) = (ux & 0x7fff_ffff_ffff_ffff, uy & 0x7fff_ffff_ffff_ffff);
+    if ax == 0 { return if ay == 0 { y } else { f64::from_bits((uy & 0x8000_0000_0000_0000) | 1) }; }
+    if ax > ay || ((ux ^ uy) & 0x8000_0000_0000_0000) != 0 { ux -= 1; } else { ux += 1; }
+    f64::from_bits(ux)
+}
 
 fn main() {
     use std::io::{self, BufRead, Write};
@@ -116,6 +138,12 @@ fn main() {
             "floor" => floor(f64::from_bits(x)).to_bits(),
             "ceilf" => ceilf(f32::from_bits(x as u32)).to_bits() as u64,
             "ceil" => ceil(f64::from_bits(x)).to_bits(),
+            "roundf" => roundf(f32::from_bits(x as u32)).to_bits() as u64,
+            "round" => round(f64::from_bits(x)).to_bits(),
+            "roundevenf" => roundevenf(f32::from_bits(x as u32)).to_bits() as u64,
+            "roundeven" => roundeven(f64::from_bits(x)).to_bits(),
+            "nextafterf" => nextafterf(f32::from_bits(x as u32), f32::from_bits(y as u32)).to_bits() as u64,
+            "nextafter" => nextafter(f64::from_bits(x), f64::from_bits(y)).to_bits(),
             _ => panic!("unknown fn {}", name),
         };
         writeln!(out, "{}", res).unwrap();
@@ -225,6 +253,36 @@ def py_f16_ref(helper: str, x: int, y: int = 0) -> int:
         if helper == "floor":
             return (x - frac) + step if x >= sign else x - frac
         return (x - frac) + step if x < sign else x - frac
+    if helper == "round":
+        mag_x = mag(x)
+        if mag_x > exp:
+            return x | quiet
+        exp_f = mag_x >> 10
+        if exp_f >= 25:
+            return x
+        if exp_f < 14:
+            return sign if x >= sign else 0
+        if exp_f == 14:
+            return 0xBC00 if x >= sign else 0x3C00
+        step = 1 << (10 - (exp_f - 15))
+        frac = x % step
+        return (x - frac) + step if frac >= step // 2 else x - frac
+    if helper == "roundeven":
+        mag_x = mag(x)
+        exp_f = mag_x >> 10
+        if exp_f >= 25:
+            return x
+        if exp_f < 14:
+            return sign if x >= sign else 0
+        if exp_f == 14:
+            if mag_x == 14 * 1024:
+                return sign if x >= sign else 0
+            return 0xBC00 if x >= sign else 0x3C00
+        step = 1 << (10 - (exp_f - 15))
+        frac = x % step
+        trunc_x = x - frac
+        q = trunc_x // step
+        return trunc_x + step if (frac > step // 2 or (frac == step // 2 and (q % 2) == 1)) else trunc_x
     raise ValueError(helper)
 
 

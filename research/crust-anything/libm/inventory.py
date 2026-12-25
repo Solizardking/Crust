@@ -29,8 +29,10 @@ SIG_RE = re.compile(
     re.S,
 )
 GENERIC_DELEGATE_RE = re.compile(
-    r"super::generic::(?P<helper>fabs|copysign|fmin|fmax|fminimum|fmaximum|fminimum_num|fmaximum_num|trunc|floor|ceil)\s*\("
+    r"super::generic::(?P<helper>fabs|copysign|fmin|fmax|fminimum|fmaximum|fminimum_num|fmaximum_num|trunc|floor|ceil|round)\s*\("
 )
+ROUNDEVEN_DELEGATE_RE = re.compile(r"\broundeven_impl\s*\(")
+NEXTAFTER_NAMES = {"nextafterf": 32, "nextafter": 64}
 CALL_RE = re.compile(r"\b([a-zA-Z_][a-zA-Z0-9_:]*)!\s*\(|\b([a-zA-Z_][a-zA-Z0-9_:]*)\s*\(")
 FLOAT_WIDTH = {"f16": 16, "f32": 32, "f64": 64, "f128": 128}
 SUPPORTED_HELPERS = {
@@ -45,6 +47,9 @@ SUPPORTED_HELPERS = {
     "trunc",
     "floor",
     "ceil",
+    "round",
+    "roundeven",
+    "nextafter",
 }
 
 
@@ -206,6 +211,26 @@ def classify_fn(fn: dict) -> tuple[str, str, dict | None]:
     has_select_impl = "select_implementation!" in body
     macros = sorted({m.group(1) for m in CALL_RE.finditer(body) if m.group(1)})
     calls = sorted({m.group(2) for m in CALL_RE.finditer(body) if m.group(2) and m.group(2) not in ("if", "while", "for", "match", "return")})
+
+    # Check if this is a top-level delegating wrapper to roundeven_impl or nextafter/nextafterf
+    if (
+        fn["visibility"] == "pub"
+        and not generics
+        and ret in FLOAT_WIDTH
+        and file_rel.startswith("libm/src/math/")
+        and "/generic/" not in file_rel
+        and "/arch/" not in file_rel
+        and "/support/" not in file_rel
+        and not has_unsafe
+    ):
+        width = FLOAT_WIDTH[ret]
+        p_types = [p.split(":", 1)[1].strip() for p in params.split(",") if ":" in p]
+        if ROUNDEVEN_DELEGATE_RE.search(body) and p_types == [ret]:
+            if width > 64:
+                return ("blocked", "float_width_exceeds_u64_f128", {"helper": "roundeven", "float_type": ret, "width": width, "arity": 1})
+            return ("lowerable_ieee754_bits", "", {"helper": "roundeven", "float_type": ret, "width": width, "arity": 1})
+        if fn["name"] in NEXTAFTER_NAMES and p_types == [ret, ret]:
+            return ("lowerable_ieee754_bits", "", {"helper": "nextafter", "float_type": ret, "width": width, "arity": 2})
 
     # Check if this is a top-level delegating wrapper to super::generic::{supported}
     gm = GENERIC_DELEGATE_RE.search(body)

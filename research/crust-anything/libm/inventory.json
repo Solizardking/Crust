@@ -39,17 +39,17 @@
   "excluded_cfg_test_mod_blocks": 33,
   "total_active_bodies": 443,
   "status_counts": {
-    "blocked": 410,
-    "lowerable_ieee754_bits": 33
+    "blocked": 402,
+    "lowerable_ieee754_bits": 41
   },
   "blocked_reason_counts": {
     "support_trait_or_infra": 151,
-    "native_float_transcendental_or_bit_ops": 131,
+    "native_float_transcendental_or_bit_ops": 121,
     "unreferenced_legacy_standalone_file": 30,
     "imperative_loop_unsupported_in_core_crust": 27,
     "arch_specific_backend": 24,
     "generic_template_source": 23,
-    "float_width_exceeds_u64_f128": 11,
+    "float_width_exceeds_u64_f128": 13,
     "arch_dispatch_macro_with_transcendental_or_complex_body": 8,
     "generic_function_signature": 3,
     "macro_invocation_unsupported": 1,
@@ -5146,9 +5146,14 @@
         "to_bits"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "nextafter",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 2
+      }
     },
     {
       "id": "libm/src/math/nextafterf.rs:2:nextafterf",
@@ -5167,9 +5172,14 @@
         "to_bits"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "nextafter",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 2
+      }
     },
     {
       "id": "libm/src/math/pow.rs:94:pow",
@@ -5497,9 +5507,15 @@
         "super::generic::round"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "round",
+        "float_type": "f16",
+        "width": 16,
+        "arity": 1,
+        "has_select_implementation": false
+      }
     },
     {
       "id": "libm/src/math/round.rs:10:roundf",
@@ -5516,9 +5532,15 @@
         "super::generic::round"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "round",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 1,
+        "has_select_implementation": false
+      }
     },
     {
       "id": "libm/src/math/round.rs:16:round",
@@ -5535,9 +5557,15 @@
         "super::generic::round"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "round",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 1,
+        "has_select_implementation": false
+      }
     },
     {
       "id": "libm/src/math/round.rs:23:roundf128",
@@ -5557,8 +5585,13 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "blocked_reason": "float_width_exceeds_u64_f128",
+      "lowering_meta": {
+        "helper": "round",
+        "float_type": "f128",
+        "width": 128,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/roundeven.rs:7:roundevenf16",
@@ -5577,9 +5610,14 @@
         "roundeven_impl"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "roundeven",
+        "float_type": "f16",
+        "width": 16,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/roundeven.rs:14:roundevenf",
@@ -5596,9 +5634,14 @@
         "roundeven_impl"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "roundeven",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/roundeven.rs:21:roundeven",
@@ -5615,9 +5658,14 @@
         "roundeven_impl"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "roundeven",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/roundeven.rs:29:roundevenf128",
@@ -5637,8 +5685,13 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "blocked_reason": "float_width_exceeds_u64_f128",
+      "lowering_meta": {
+        "helper": "roundeven",
+        "float_type": "f128",
+        "width": 128,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/roundeven.rs:34:roundeven_impl",

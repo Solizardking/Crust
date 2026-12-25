@@ -83,22 +83,20 @@ fn _f{width}_canon(x: u64) -> u64 {{
 }}
 
 fn _f{width}_lt(x: u64, y: u64) -> bool {{
-{guard_xy}    if _f{width}_is_nan(x) || _f{width}_is_nan(y) {{
+    let mx: u64 = _f{width}_mag(x);
+    let my: u64 = _f{width}_mag(y);
+    if mx > {c['exp_mask']} || my > {c['exp_mask']} {{
         false
+    }} else if mx == 0 && my == 0 {{
+        false
+    }} else if x >= {c['sign_mask']} && y < {c['sign_mask']} {{
+        true
+    }} else if x < {c['sign_mask']} && y >= {c['sign_mask']} {{
+        false
+    }} else if x < {c['sign_mask']} {{
+        x < y
     }} else {{
-        let mx: u64 = _f{width}_mag(x);
-        let my: u64 = _f{width}_mag(y);
-        if mx == 0 && my == 0 {{
-            false
-        }} else if x >= {c['sign_mask']} && y < {c['sign_mask']} {{
-            true
-        }} else if x < {c['sign_mask']} && y >= {c['sign_mask']} {{
-            false
-        }} else if x < {c['sign_mask']} {{
-            x < y
-        }} else {{
-            x > y
-        }}
+        x > y
     }}
 }}
 
@@ -118,10 +116,11 @@ def lower_function(name: str, helper: str, width: int) -> str:
             f"    _f{width}_mag(x)\n"
             f"}}"
         )
+    guard_y = f"    assert(y <= {c['max_bits']});\n" if width < 64 else ""
     if helper == "copysign":
         return (
             f"fn {name}(x: u64, y: u64) -> u64 {{\n"
-            f"{guard_xy}"
+            f"{guard_y}"
             f"    let mag: u64 = _f{width}_mag(x);\n"
             f"    if y >= {c['sign_mask']} {{ mag + {c['sign_mask']} }} else {{ mag }}\n"
             f"}}"
@@ -215,7 +214,6 @@ def lower_function(name: str, helper: str, width: int) -> str:
     if helper == "trunc":
         return (
             f"fn {name}(x: u64) -> u64 {{\n"
-            f"{guard_x}"
             f"    let mag: u64 = _f{width}_mag(x);\n"
             f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
             f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
@@ -232,7 +230,6 @@ def lower_function(name: str, helper: str, width: int) -> str:
     if helper == "floor":
         return (
             f"fn {name}(x: u64) -> u64 {{\n"
-            f"{guard_x}"
             f"    let mag: u64 = _f{width}_mag(x);\n"
             f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
             f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
@@ -262,7 +259,6 @@ def lower_function(name: str, helper: str, width: int) -> str:
     if helper == "ceil":
         return (
             f"fn {name}(x: u64) -> u64 {{\n"
-            f"{guard_x}"
             f"    let mag: u64 = _f{width}_mag(x);\n"
             f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
             f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
@@ -286,6 +282,91 @@ def lower_function(name: str, helper: str, width: int) -> str:
             f"        }} else {{\n"
             f"            x - frac\n"
             f"        }}\n"
+            f"    }}\n"
+            f"}}"
+        )
+    if helper == "round":
+        return (
+            f"fn {name}(x: u64) -> u64 {{\n"
+            f"    let mag: u64 = _f{width}_mag(x);\n"
+            f"    if mag > {c['exp_mask']} {{\n"
+            f"        if (x % {c['quiet_mod']}) < {c['quiet_bit']} {{ x + {c['quiet_bit']} }} else {{ x }}\n"
+            f"    }} else {{\n"
+            f"        let exp_f: u64 = mag / {c['mant_mod']};\n"
+            f"        if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
+            f"            x\n"
+            f"        }} else if exp_f < {c['bias'] - 1} {{\n"
+            f"            if x >= {c['sign_mask']} {{ {c['sign_mask']} }} else {{ 0 }}\n"
+            f"        }} else if exp_f == {c['bias'] - 1} {{\n"
+            f"            if x >= {c['sign_mask']} {{ {c['neg_one_bits']} }} else {{ {c['one_bits']} }}\n"
+            f"        }} else {{\n"
+            f"            let e: u64 = exp_f - {c['bias']};\n"
+            f"            let step: u64 = _pow2({c['mant_bits']} - e);\n"
+            f"            let half: u64 = step / 2;\n"
+            f"            let frac: u64 = x % step;\n"
+            f"            if frac >= half {{\n"
+            f"                (x - frac) + step\n"
+            f"            }} else {{\n"
+            f"                x - frac\n"
+            f"            }}\n"
+            f"        }}\n"
+            f"    }}\n"
+            f"}}"
+        )
+    if helper == "roundeven":
+        half_one = (c["bias"] - 1) * c["mant_mod"]
+        return (
+            f"fn {name}(x: u64) -> u64 {{\n"
+            f"    let mag: u64 = _f{width}_mag(x);\n"
+            f"    let exp_f: u64 = mag / {c['mant_mod']};\n"
+            f"    if exp_f >= {c['bias'] + c['mant_bits']} {{\n"
+            f"        x\n"
+            f"    }} else if exp_f < {c['bias'] - 1} {{\n"
+            f"        if x >= {c['sign_mask']} {{ {c['sign_mask']} }} else {{ 0 }}\n"
+            f"    }} else if exp_f == {c['bias'] - 1} {{\n"
+            f"        if mag == {half_one} {{\n"
+            f"            if x >= {c['sign_mask']} {{ {c['sign_mask']} }} else {{ 0 }}\n"
+            f"        }} else {{\n"
+            f"            if x >= {c['sign_mask']} {{ {c['neg_one_bits']} }} else {{ {c['one_bits']} }}\n"
+            f"        }}\n"
+            f"    }} else {{\n"
+            f"        let e: u64 = exp_f - {c['bias']};\n"
+            f"        let step: u64 = _pow2({c['mant_bits']} - e);\n"
+            f"        let half: u64 = step / 2;\n"
+            f"        let frac: u64 = x % step;\n"
+            f"        let trunc_x: u64 = x - frac;\n"
+            f"        let q: u64 = trunc_x / step;\n"
+            f"        if frac > half || (frac == half && (q % 2) == 1) {{\n"
+            f"            trunc_x + step\n"
+            f"        }} else {{\n"
+            f"            trunc_x\n"
+            f"        }}\n"
+            f"    }}\n"
+            f"}}"
+        )
+    if helper == "nextafter":
+        return (
+            f"fn {name}(x: u64, y: u64) -> u64 {{\n"
+            f"    let ax: u64 = _f{width}_mag(x);\n"
+            f"    let ay: u64 = _f{width}_mag(y);\n"
+            f"    if ax > {c['exp_mask']} {{\n"
+            f"        if (x % {c['quiet_mod']}) < {c['quiet_bit']} {{ x + {c['quiet_bit']} }} else {{ x }}\n"
+            f"    }} else if ay > {c['exp_mask']} {{\n"
+            f"        if (y % {c['quiet_mod']}) < {c['quiet_bit']} {{ y + {c['quiet_bit']} }} else {{ y }}\n"
+            f"    }} else if x == y {{\n"
+            f"        y\n"
+            f"    }} else if ax == 0 {{\n"
+            f"        if ay == 0 {{\n"
+            f"            y\n"
+            f"        }} else if y >= {c['sign_mask']} {{\n"
+            f"            {c['sign_mask'] + 1}\n"
+            f"        }} else {{\n"
+            f"            1\n"
+            f"        }}\n"
+            f"    }} else if ax > ay || ((x >= {c['sign_mask']}) != (y >= {c['sign_mask']})) {{\n"
+            f"        x - 1\n"
+            f"    }} else {{\n"
+            f"        x + 1\n"
             f"    }}\n"
             f"}}"
         )

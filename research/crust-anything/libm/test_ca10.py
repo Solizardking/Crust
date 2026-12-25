@@ -17,8 +17,8 @@ class TestCA10(unittest.TestCase):
         mod = load_module(src)
         rec = json.loads((HERE / "generated" / "lowering_receipt.json").read_text(encoding="utf-8"))
         fn_names = {item.name for item in mod.items if hasattr(item, "params")}
-        self.assertEqual(rec["generated_count"], 33)
-        self.assertEqual(rec["type_checked_count"], 33)
+        self.assertEqual(rec["generated_count"], 41)
+        self.assertEqual(rec["type_checked_count"], 41)
         self.assertEqual(rec["hand_ported_counted_as_automatic"], 0)
         for entry in rec["entries"]:
             self.assertIn(entry["name"], fn_names)
@@ -37,7 +37,7 @@ class TestCA10(unittest.TestCase):
         real = json.loads((HERE / "real_libm_crate_receipt.json").read_text(encoding="utf-8"))
         self.assertEqual(real["mismatches"], 0)
         self.assertEqual(real["exact_bit_matches"], real["comparisons"])
-        self.assertEqual(real["functions_tested"], 22)
+        self.assertEqual(real["functions_tested"], 28)
 
     def test_sha256sums_match(self):
         sums = (HERE / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
@@ -52,3 +52,4 @@ class TestCA10(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
