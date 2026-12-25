@@ -358,6 +358,36 @@
       "title": "Bitcoin prototype: evidence and reproducibility package"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/551",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BTC-R1",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust-Bitcoin amount and unit parity"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/552",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BTC-R2",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Canonical encoding utilities for inert numeric fixtures"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/553",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BTC-R3",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Inert Bitcoin data representation and round-trip evidence"
+    },
+    {
       "contributor": "Rahulboss7788",
       "issue_url": "https://github.com/Solizardking/Crust/issues/372",
       "references": [
@@ -372,13 +402,15 @@
       "title": "Bitcoin policy prototype: independent expert review"
     },
     {
-      "contributor": null,
+      "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/Crust/issues/512",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/512#issuecomment-8073226720"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CA-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust Anything: TheAlgorithms/Rust automatic translation"
     },
     {
@@ -905,6 +937,46 @@
       "title": "Rerun three Crust results: models"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/547",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "STK-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Independent replay of the synthetic Crust stake model"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/548",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "STK-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Synthetic stake lifecycle reference model"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/549",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "STK-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Local stake bookkeeping accounting parity"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/550",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "STK-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Comparable local compute measurement methodology"
+    },
+    {
       "contributor": "zhang228837505-dev",
       "issue_url": "https://github.com/Solizardking/Crust/issues/332",
       "references": [
@@ -1359,5 +1431,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T18:14:12Z"
+  "snapshot": "2026-12-25T18:23:00Z"
 }
