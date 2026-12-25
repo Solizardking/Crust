@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T20:34:15Z",
+  "snapshot": "2026-12-25T20:54:40Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -890,9 +890,11 @@
           "slot_id": "CA-08",
           "title": "Crust Anything: serde-rs/json automatic translation",
           "issue": "https://github.com/Solizardking/Crust/issues/519",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/538",
+            "https://github.com/Solizardking/Crust/pull/538#issuecomment-8076167371",
             "https://github.com/Solizardking/Crust/issues/519#issuecomment-8071798591"
           ]
         }
