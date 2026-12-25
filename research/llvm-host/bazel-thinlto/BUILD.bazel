@@ -1,0 +1,59 @@
+load("@rules_cc//cc:cc_binary.bzl", "cc_binary")
+load("@rules_cc//cc:cc_library.bzl", "cc_library")
+load("//tools:polyglot.bzl", "cc_bitcode", "crust_bc", "crust_exports_check", "full_lto_obj", "thinlto_objs", "zig_bc")
+
+# ---- demo: C++ main -> Zig -> Crust, and C++ -> Crust ----
+crust_bc(
+    name = "ledger",
+    src = "demo/crust/ledger.crust",
+    prefix = "crust_ledger_",
+)
+
+zig_bc(
+    name = "pricing",
+    src = "demo/zig/pricing.zig",
+    deps = [":ledger"],
+)
+
+cc_library(
+    name = "main_lib",
+    srcs = ["demo/cpp/main.cc"],
+    copts = ["-O3", "-g0", "-flto=thin", "-fno-exceptions"],
+    deps = [":ledger"],
+)
+
+cc_bitcode(
+    name = "main_bc",
+    deps = [":main_lib"],
+)
+
+DEMO_MODULES = [":main_bc", ":pricing", ":ledger"]
+
+thinlto_objs(
+    name = "demo_thin",
+    srcs = DEMO_MODULES,
+)
+
+full_lto_obj(
+    name = "demo_full",
+    srcs = DEMO_MODULES,
+)
+
+cc_binary(
+    name = "demo_thin_bin",
+    srcs = [":demo_thin"],
+    linkopts = ["-rdynamic"],
+)
+
+cc_binary(
+    name = "demo_full_bin",
+    srcs = [":demo_full"],
+    linkopts = ["-rdynamic"],
+)
+
+crust_exports_check(
+    name = "demo_exports_check",
+    srcs = DEMO_MODULES,
+    binary = ":demo_thin_bin",
+    thin = ":demo_thin",
+)

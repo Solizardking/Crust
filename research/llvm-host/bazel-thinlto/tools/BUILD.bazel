@@ -1,0 +1,24 @@
+load("@rules_python//python:py_binary.bzl", "py_binary")
+load(":polyglot.bzl", "zig_target_attrs")
+
+package(default_visibility = ["//visibility:public"])
+
+exports_files(["llvm_extract.py"])
+
+# crust_llvm.py, run on the pinned interpreter.
+py_binary(
+    name = "crust_emit_llvm",
+    srcs = ["crust_emit_llvm.py"],
+    deps = ["@crust_compiler//:compiler"],
+)
+
+py_binary(
+    name = "check_exports",
+    srcs = ["check_exports.py"],
+)
+
+exports_files(["thin_backend.sh"])
+
+# target-cpu / target-features of the pinned Zig for the build target; stamped
+# onto Crust functions so LLVM may inline Crust into C++ and Zig callers.
+zig_target_attrs(name = "host_fn_attrs")

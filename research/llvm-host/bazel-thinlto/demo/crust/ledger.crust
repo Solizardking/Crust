@@ -1,0 +1,17 @@
+// Native Crust module for the polyglot demo (lowered by crust_llvm.py).
+fn fee(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 10000);
+    muldiv(amount, bps, 10000)
+}
+
+fn settle(balance: u64, amount: u64, bps: u64) -> u64 {
+    balance - amount - fee(amount, bps)
+}
+
+fn tier(volume: u64) -> u64 {
+    match volume { 0 => 0, 1 => 5, v => if v < 1000 { 10 } else { 25 } }
+}
+
+fn admissible(balance: u64, amount: u64, bps: u64) -> bool {
+    amount > 0 && amount <= balance && bps <= 10000
+}

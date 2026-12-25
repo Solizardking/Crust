@@ -1,0 +1,218 @@
+{
+  "base": "clawd/llvm-host-research @ 73fa9fd5b8a0aecea1f52ca8fbb7a23b86437633 (PR #500); frontend main 70cb54b",
+  "claim": "Host binaries are executable evidence only. No proof claim attaches to optimised host code; Crust proof claims stay with the sBPF path.",
+  "created": "2026-12-25T15:46:48Z",
+  "extrapolation_10M": {
+    "caveats": "two points, one toolchain configuration, synthetic uniform code, no remote cache; edit rebuilds depend on importer fan-out, not total size",
+    "label": "EXTRAPOLATION, NOT MEASURED",
+    "method": "linear in LoC between the two clean ThinLTO builds (59,009 -> 44.7 s, 301,224 -> 181.7 s; both without target attrs): marginal 0.566 ms/LoC, ~5,700 s at 10M on 2 vCPU"
+  },
+  "host": {
+    "cpus": 2,
+    "machine": "aarch64",
+    "mem": "7.9 GiB",
+    "os": "Debian GNU/Linux 13 (trixie)",
+    "root_fs": "6.3 GiB overlay (RAM-backed, shared with other workloads)",
+    "uname": "Linux (none) 6.12.110+ #2 SMP Thu Sep 17 16:53:02 UTC 2026 aarch64 "
+  },
+  "not_done": [
+    "250k and 1M runs with target attrs (disk/memory/CPU contention on shared sandbox)",
+    "relocated workspace not rebuilt at research/llvm-host/bazel-thinlto (Bazel server OOM-killed twice); measured from identical rules at a sibling path"
+  ],
+  "runs": {
+    "301224_loc_without_target_attrs": {
+      "actions": 1530,
+      "clean_build_thin_s": 181.73,
+      "note": "run stopped afterwards: root disk full from a concurrent workload"
+    },
+    "59009_loc_with_target_attrs": {
+      "clean_build_2": {
+        "process_detail": "29 internal, 310 linux-sandbox.",
+        "processes": 339,
+        "seconds": 53.78
+      },
+      "clean_build_thin": {
+        "process_detail": "26 internal, 306 linux-sandbox.",
+        "processes": 332,
+        "seconds": 50.9
+      },
+      "edit_rebuild": {
+        "cpp": {
+          "file": "cpp/m0.cc",
+          "full_lto": {
+            "process_detail": "1 internal, 5 linux-sandbox.",
+            "processes": 6,
+            "seconds": 8.21
+          },
+          "thinlto": {
+            "modules": 126,
+            "process_detail": "116 action cache hit, 1 internal, 13 linux-sandbox.",
+            "processes": 14,
+            "seconds": 3.24,
+            "thin_backends_rerun": 10
+          }
+        },
+        "crust": {
+          "file": "crust/c0.crust",
+          "full_lto": {
+            "process_detail": "63 action cache hit, 1 internal, 7 linux-sandbox.",
+            "processes": 8,
+            "seconds": 8.55
+          },
+          "thinlto": {
+            "modules": 126,
+            "process_detail": "82 action cache hit, 1 internal, 111 linux-sandbox.",
+            "processes": 112,
+            "seconds": 18.41,
+            "thin_backends_rerun": 107
+          }
+        },
+        "zig": {
+          "file": "zig/z0.zig",
+          "full_lto": {
+            "process_detail": "1 internal, 6 linux-sandbox.",
+            "processes": 7,
+            "seconds": 8.37
+          },
+          "thinlto": {
+            "modules": 126,
+            "process_detail": "71 action cache hit, 1 internal, 59 linux-sandbox.",
+            "processes": 60,
+            "seconds": 12.06,
+            "thin_backends_rerun": 55
+          }
+        }
+      },
+      "exports_check": {
+        "claim": "executable evidence only; no proof claim for host code",
+        "exports_checked": 950,
+        "failures": 0,
+        "post_o3_ir_modules": 19,
+        "schema": "crust-polyglot-exports-check/v1"
+      },
+      "finished": "2026-12-25T15:36:49Z",
+      "full_lto_tail_after_shared_bitcode": {
+        "process_detail": "4 internal, 5 linux-sandbox.",
+        "processes": 9,
+        "seconds": 8.72
+      },
+      "generated": {
+        "edit_targets": {
+          "cpp": "cpp/m0.cc",
+          "crust": "crust/c0.crust",
+          "zig": "zig/z0.zig"
+        },
+        "expected_checksum": 10273370101116267358,
+        "functions": {
+          "cpp": 3000,
+          "crust": 950,
+          "zig": 1240
+        },
+        "lines": {
+          "cpp": 37759,
+          "crust": 7600,
+          "zig": 13650
+        },
+        "loc_target": 50000,
+        "modules": {
+          "cpp": 76,
+          "crust": 19,
+          "zig": 31
+        },
+        "seed": 1,
+        "total_lines": 59009
+      },
+      "loc_target": 50000,
+      "noop_rebuild_full": {
+        "process_detail": null,
+        "processes": null,
+        "seconds": 0.66
+      },
+      "noop_rebuild_thin": {
+        "process_detail": null,
+        "processes": null,
+        "seconds": 0.63
+      },
+      "reproducibility": {
+        "build_1": {
+          "app_full": "e4ed37ff7227d7b5a02a8de514895c256b89bd4e3550259341d8a8e632173cf2",
+          "app_thin": "51afeaf5450b8baa864eb28b72aea3010e1aa551718bd50f31fd3d830d47d71f"
+        },
+        "build_2": {
+          "app_full": "e4ed37ff7227d7b5a02a8de514895c256b89bd4e3550259341d8a8e632173cf2",
+          "app_thin": "51afeaf5450b8baa864eb28b72aea3010e1aa551718bd50f31fd3d830d47d71f"
+        },
+        "identical": true
+      },
+      "run_full": {
+        "exit": 0,
+        "stdout": "checksum=10273370101116267358 expected=10273370101116267358"
+      },
+      "run_thin": {
+        "exit": 0,
+        "stdout": "checksum=10273370101116267358 expected=10273370101116267358"
+      },
+      "sizes_bytes": {
+        "app_full": 233648,
+        "app_thin": 1896744,
+        "bitcode_and_objects_tree": 16729731
+      },
+      "started": "2026-12-25T15:33:08Z"
+    },
+    "59009_loc_without_target_attrs": {
+      "app_full_sha256": "e4ed37ff7227d7b5a02a8de514895c256b89bd4e3550259341d8a8e632173cf2",
+      "app_thin_sha256": "bb11a162f136baa5ad43649fd5aaadedd90ee63af28ba76fc2838aa14b19a285",
+      "clean_build_thin_s": 44.67,
+      "edit_full_s": {
+        "cpp": 7.17,
+        "crust": 7.94,
+        "zig": 7.54
+      },
+      "edit_thin_backends_rerun": {
+        "cpp": 10,
+        "crust": 107,
+        "zig": 55
+      },
+      "edit_thin_s": {
+        "cpp": 2.11,
+        "crust": 10.97,
+        "zig": 7.5
+      },
+      "full_lto_tail_s": 7.62,
+      "modules": 126,
+      "note": "Crust functions had no target attributes, so Crust was never inlined; not comparable",
+      "repro_identical": true
+    }
+  },
+  "schema": "crust-polyglot-llvm-receipt/v1",
+  "toolchains": {
+    "bazel": {
+      "bazelisk": "v1.31.0 linux-arm64 sha256 202bd85dfd6b427187ffa0cf4892dbae7796ddd37a66f69c75519260492c4aaf",
+      "version": "8.9.0"
+    },
+    "hermetic_cc_toolchain": "4.3.0 (github.com/uber/hermetic_cc_toolchain; hermeticbuild/hermetic_cc_toolchain does not exist)",
+    "llvm": {
+      "release": "20.1.8",
+      "sha256": "b855cc17d935fdd83da82206b7a7cfc680095efd1e9e8182c4a05e761958bef8",
+      "tarball": "LLVM-20.1.8-Linux-ARM64.tar.xz",
+      "tools": [
+        "clang-20",
+        "lld",
+        "opt",
+        "llvm-as",
+        "llvm-dis",
+        "llvm-link",
+        "llvm-nm",
+        "llvm-bcanalyzer"
+      ]
+    },
+    "platforms": "1.0.0",
+    "python": "CPython 3.12 via rules_python 2.5.2",
+    "rules_cc": "0.2.14 (requested)",
+    "zig": {
+      "clang_inside": "clang 20.1.2",
+      "linux_aarch64_tarball_sha256": "958ed7d1e00d0ea76590d27666efbf7a932281b3d7ba0c6b01b0ff26498f667f",
+      "version": "0.15.2"
+    }
+  }
+}

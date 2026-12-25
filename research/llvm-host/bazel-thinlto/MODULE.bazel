@@ -1,0 +1,47 @@
+"""Crust x C++ x Zig: hermetic LLVM IR orchestration experiment.
+
+Every language stops at LLVM bitcode (one pinned LLVM major, 20.x):
+  C++   -> hermetic_cc_toolchain (zig cc, Zig 0.15.2 = clang 20.1.2), -flto=thin
+  Zig   -> zig build-obj -femit-llvm-bc (same Zig), + ThinLTO summary
+  Crust -> crust_llvm.py (native Crust, pinned Python) -> clang -flto=thin
+Then distributed ThinLTO: thin-link index -> per-module -O3 backends -> link.
+"""
+
+module(name = "crust_polyglot", version = "0.0.0")
+
+bazel_dep(name = "platforms", version = "1.0.0")
+bazel_dep(name = "rules_cc", version = "0.2.14")
+bazel_dep(name = "hermetic_cc_toolchain", version = "4.3.0")
+bazel_dep(name = "rules_python", version = "2.5.2")
+
+# C/C++ toolchain: zig cc. Zig 0.15.2 (VERSION pinned by hermetic_cc_toolchain
+# 4.3.0, linux-aarch64 sha256 958ed7d1...f667f), clang 20.1.2 inside.
+toolchains = use_extension("@hermetic_cc_toolchain//toolchain:ext.bzl", "toolchains")
+use_repo(toolchains, "zig_config", "zig_sdk")
+
+register_toolchains(
+    "@zig_sdk//toolchain:linux_arm64_gnu.2.28",
+    "@zig_sdk//toolchain:linux_amd64_gnu.2.28",
+)
+
+# Pinned CPython for the Crust compiler (python-build-standalone via rules_python).
+python = use_extension("@rules_python//python/extensions:python.bzl", "python")
+python.toolchain(
+    is_default = True,
+    python_version = "3.12",
+)
+use_repo(python, "python_3_12_host")
+
+# Pinned LLVM 20.1.8 release (opt/clang backends/lld/llvm-as/llvm-nm), sha256-checked;
+# only the tools the experiment uses are extracted.
+llvm = use_extension("//tools:llvm.bzl", "llvm")
+use_repo(llvm, "llvm_toolchain")
+
+# The Crust compiler, from this repository checkout (native Crust, no Rust).
+crust_repo = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+crust_repo(
+    name = "crust_compiler",
+    build_file = "//tools:crust_compiler.BUILD",
+    path = "../../..",
+)

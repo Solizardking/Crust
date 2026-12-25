@@ -1,0 +1,134 @@
+{
+  "clean_build_2": {
+    "process_detail": "29 internal, 310 linux-sandbox.",
+    "processes": 339,
+    "seconds": 53.78
+  },
+  "clean_build_thin": {
+    "process_detail": "26 internal, 306 linux-sandbox.",
+    "processes": 332,
+    "seconds": 50.9
+  },
+  "edit_rebuild": {
+    "cpp": {
+      "file": "cpp/m0.cc",
+      "full_lto": {
+        "process_detail": "1 internal, 5 linux-sandbox.",
+        "processes": 6,
+        "seconds": 8.21
+      },
+      "thinlto": {
+        "modules": 126,
+        "process_detail": "116 action cache hit, 1 internal, 13 linux-sandbox.",
+        "processes": 14,
+        "seconds": 3.24,
+        "thin_backends_rerun": 10
+      }
+    },
+    "crust": {
+      "file": "crust/c0.crust",
+      "full_lto": {
+        "process_detail": "63 action cache hit, 1 internal, 7 linux-sandbox.",
+        "processes": 8,
+        "seconds": 8.55
+      },
+      "thinlto": {
+        "modules": 126,
+        "process_detail": "82 action cache hit, 1 internal, 111 linux-sandbox.",
+        "processes": 112,
+        "seconds": 18.41,
+        "thin_backends_rerun": 107
+      }
+    },
+    "zig": {
+      "file": "zig/z0.zig",
+      "full_lto": {
+        "process_detail": "1 internal, 6 linux-sandbox.",
+        "processes": 7,
+        "seconds": 8.37
+      },
+      "thinlto": {
+        "modules": 126,
+        "process_detail": "71 action cache hit, 1 internal, 59 linux-sandbox.",
+        "processes": 60,
+        "seconds": 12.06,
+        "thin_backends_rerun": 55
+      }
+    }
+  },
+  "exports_check": {
+    "claim": "executable evidence only; no proof claim for host code",
+    "exports_checked": 950,
+    "failures": 0,
+    "post_o3_ir_modules": 19,
+    "schema": "crust-polyglot-exports-check/v1"
+  },
+  "finished": "2026-12-25T15:36:49Z",
+  "full_lto_tail_after_shared_bitcode": {
+    "process_detail": "4 internal, 5 linux-sandbox.",
+    "processes": 9,
+    "seconds": 8.72
+  },
+  "generated": {
+    "edit_targets": {
+      "cpp": "cpp/m0.cc",
+      "crust": "crust/c0.crust",
+      "zig": "zig/z0.zig"
+    },
+    "expected_checksum": 10273370101116267358,
+    "functions": {
+      "cpp": 3000,
+      "crust": 950,
+      "zig": 1240
+    },
+    "lines": {
+      "cpp": 37759,
+      "crust": 7600,
+      "zig": 13650
+    },
+    "loc_target": 50000,
+    "modules": {
+      "cpp": 76,
+      "crust": 19,
+      "zig": 31
+    },
+    "seed": 1,
+    "total_lines": 59009
+  },
+  "loc_target": 50000,
+  "noop_rebuild_full": {
+    "process_detail": null,
+    "processes": null,
+    "seconds": 0.66
+  },
+  "noop_rebuild_thin": {
+    "process_detail": null,
+    "processes": null,
+    "seconds": 0.63
+  },
+  "reproducibility": {
+    "build_1": {
+      "app_full": "e4ed37ff7227d7b5a02a8de514895c256b89bd4e3550259341d8a8e632173cf2",
+      "app_thin": "51afeaf5450b8baa864eb28b72aea3010e1aa551718bd50f31fd3d830d47d71f"
+    },
+    "build_2": {
+      "app_full": "e4ed37ff7227d7b5a02a8de514895c256b89bd4e3550259341d8a8e632173cf2",
+      "app_thin": "51afeaf5450b8baa864eb28b72aea3010e1aa551718bd50f31fd3d830d47d71f"
+    },
+    "identical": true
+  },
+  "run_full": {
+    "exit": 0,
+    "stdout": "checksum=10273370101116267358 expected=10273370101116267358"
+  },
+  "run_thin": {
+    "exit": 0,
+    "stdout": "checksum=10273370101116267358 expected=10273370101116267358"
+  },
+  "sizes_bytes": {
+    "app_full": 233648,
+    "app_thin": 1896744,
+    "bitcode_and_objects_tree": 16729731
+  },
+  "started": "2026-12-25T15:33:08Z"
+}

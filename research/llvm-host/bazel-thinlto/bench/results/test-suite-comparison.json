@@ -1,0 +1,56 @@
+{
+ "branch": {
+  "failing_modules": [
+   "tests.test_crust_studio_live",
+   "tests.test_program_fast",
+   "tests.test_program_opt",
+   "tests.test_program_proofs",
+   "tests.test_program_tight",
+   "tests.test_site_app",
+   "tests.test_studio_web3_client"
+  ],
+  "modules": 135,
+  "tests_ran": 1170
+ },
+ "environment_causes": {
+  "crust program exits 3 without z3": "test_studio_web3_client 6 errors",
+  "cryptography/solders missing": "test_crust_studio_live 2 errors",
+  "z3-solver missing": "test_program_fast/opt/proofs/tight raise SkipTest at import (unittest counts as error); test_site_app 2 failures"
+ },
+ "failing_tests": [
+  "ERROR: test_health_templates_compile_and_webhook_ping (tests.test_crust_studio_live.StudioExtendedHTTPTests.test_health_templates_compile_and_webhook_ping)",
+  "ERROR: test_solana_cluster_configs_and_mainnet_guard (tests.test_crust_studio_live.CrustLivePlatformTests.test_solana_cluster_configs_and_mainnet_guard)",
+  "ERROR: test_the_client_matches_each_starter_program (tests.test_studio_web3_client.StudioWeb3ClientTest.test_the_client_matches_each_starter_program) (program='agent_budget')",
+  "ERROR: test_the_client_matches_each_starter_program (tests.test_studio_web3_client.StudioWeb3ClientTest.test_the_client_matches_each_starter_program) (program='escrow')",
+  "ERROR: test_the_client_matches_each_starter_program (tests.test_studio_web3_client.StudioWeb3ClientTest.test_the_client_matches_each_starter_program) (program='key_vault')",
+  "ERROR: test_the_client_matches_each_starter_program (tests.test_studio_web3_client.StudioWeb3ClientTest.test_the_client_matches_each_starter_program) (program='launch_curve')",
+  "ERROR: test_the_client_matches_each_starter_program (tests.test_studio_web3_client.StudioWeb3ClientTest.test_the_client_matches_each_starter_program) (program='piggy_bank')",
+  "ERROR: test_the_client_matches_each_starter_program (tests.test_studio_web3_client.StudioWeb3ClientTest.test_the_client_matches_each_starter_program) (program='token_escrow')",
+  "FAIL: test_signed_in_program (tests.test_site_app.RouteTests.test_signed_in_program)",
+  "FAIL: test_terminal_tools (tests.test_site_app.AgentTests.test_terminal_tools)"
+ ],
+ "failing_tests_identical": true,
+ "main": {
+  "failing_modules": [
+   "tests.test_crust_studio_live",
+   "tests.test_program_fast",
+   "tests.test_program_opt",
+   "tests.test_program_proofs",
+   "tests.test_program_tight",
+   "tests.test_site_app",
+   "tests.test_studio_web3_client"
+  ],
+  "modules": 134,
+  "tests_ran": 1162
+ },
+ "method": "python3 -m unittest <module>, one module per process, every tests/test_*.py, on main@70cb54b and on the branch, same sandbox",
+ "new_module": {
+  "tests.test_codegen_llvm": {
+   "ran": 8,
+   "rc": 0,
+   "result": "OK"
+  }
+ },
+ "note": "The expected pre-existing failures (2 test_prover, 1 test_x402_settlement) did not reproduce here: both modules pass with skips in this sandbox (13 and 3 skipped).",
+ "schema": "crust-test-suite-comparison/v1"
+}

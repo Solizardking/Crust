@@ -1,0 +1,9 @@
+common --enable_bzlmod
+common --lockfile_mode=update
+build --incompatible_strict_action_env
+build --compilation_mode=opt
+build --@rules_python//python/config_settings:bootstrap_impl=script
+# Reproducibility: no timestamps / volatile stamping.
+build --nostamp
+build --experimental_action_cache_store_output_metadata
+try-import %workspace%/user.bazelrc
