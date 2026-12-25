@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T19:08:41Z",
+  "snapshot": "2026-12-25T19:13:15Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -40,6 +40,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8037015233"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "13914047962lyq-ops",
+      "bounties": [
+        {
+          "slot_id": "CL-03",
+          "title": "Deterministic synthetic replay transcripts",
+          "issue": "https://github.com/Solizardking/Crust/issues/559",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/559#issuecomment-8074289846"
           ]
         }
       ],
@@ -287,6 +303,22 @@
       "community_entries": []
     },
     {
+      "github": "Consultant97-droid",
+      "bounties": [
+        {
+          "slot_id": "BTC-R1",
+          "title": "Crust-Bitcoin amount and unit parity",
+          "issue": "https://github.com/Solizardking/Crust/issues/551",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "creasylol",
       "bounties": [
         {
@@ -322,6 +354,16 @@
             "https://github.com/Solizardking/Crust/pull/539",
             "https://github.com/Solizardking/Crust/pull/539#issuecomment-8073047554",
             "https://github.com/Solizardking/Crust/issues/524#issuecomment-8071799902"
+          ]
+        },
+        {
+          "slot_id": "CL-01",
+          "title": "Independent P0 client replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/557",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/557#issuecomment-8074049301"
           ]
         }
       ],
@@ -491,6 +533,22 @@
       "community_entries": []
     },
     {
+      "github": "imansetiadi27",
+      "bounties": [
+        {
+          "slot_id": "CL-02",
+          "title": "Portable synthetic account fixtures",
+          "issue": "https://github.com/Solizardking/Crust/issues/558",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "kevkaseeker-source",
       "bounties": [
         {
@@ -580,6 +638,22 @@
       "community_entries": []
     },
     {
+      "github": "mmajjd926-netizen",
+      "bounties": [
+        {
+          "slot_id": "CL-04",
+          "title": "Native host arithmetic research",
+          "issue": "https://github.com/Solizardking/Crust/issues/560",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/560#issuecomment-8074049529"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "mrbuho-O",
       "bounties": [
         {
@@ -640,6 +714,16 @@
             "https://github.com/Solizardking/Crust/pull/437",
             "https://github.com/Solizardking/Crust/pull/437#issuecomment-8072461856",
             "https://github.com/Solizardking/Crust/issues/421#issuecomment-8051695452"
+          ]
+        },
+        {
+          "slot_id": "STK-02",
+          "title": "Synthetic stake lifecycle reference model",
+          "issue": "https://github.com/Solizardking/Crust/issues/548",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/548#issuecomment-8074290300"
           ]
         }
       ],
@@ -907,6 +991,22 @@
       "community_entries": []
     },
     {
+      "github": "satoshi891102",
+      "bounties": [
+        {
+          "slot_id": "CL-05",
+          "title": "Crust Client onboarding and developer experience",
+          "issue": "https://github.com/Solizardking/Crust/issues/561",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "SimonIsAG",
       "bounties": [
         {
@@ -967,6 +1067,16 @@
             "https://github.com/Solizardking/crust-svm/pull/17",
             "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8040750865",
             "https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8037015914"
+          ]
+        },
+        {
+          "slot_id": "CA-09",
+          "title": "Crust Anything: image-rs/image automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/520",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/520#issuecomment-8074050034"
           ]
         }
       ],
@@ -1041,6 +1151,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/366#issuecomment-8044756472"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "wuru960429-art",
+      "bounties": [
+        {
+          "slot_id": "CA-06",
+          "title": "Crust Anything: rust-lang/regex automatic translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/517",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/517#issuecomment-8074049834"
           ]
         }
       ],
