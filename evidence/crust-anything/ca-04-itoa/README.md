@@ -19,6 +19,11 @@ shown; nothing is claimed beyond what those runs checked.
 | Tools | Python 3.12.3, rustc 1.101.0 (4fe83d837 2026-12-22), cargo 1.101.0 |
 
 Source hashes and the full per-body inventory are in `inventory.json`.
+The inventory is **pinned source/template-derived, not rustc-derived**:
+bodies are enumerated from the pinned source structure and macro invocation
+lists, and each body records its stable source location (file, body/template
+line range, macro invocation line where applicable) plus a SHA-256 of the
+exact source span (template text + invocation line for macro expansions).
 The pinned source was only read by `lower.py` (no build scripts or macros
 executed); the differential reference builds it as a normal path dependency
 in an isolated temp project, offline.
@@ -29,19 +34,24 @@ Active function bodies on the pinned profile: **26** (macro expansions
 counted per active expansion; generic `enc_16lsd` counted once). This
 matches the 26 in the issue's reference count.
 
-| Stage | Bodies |
+Translation classes are kept separate and must not be summed as full
+function translations:
+
+| Class | Bodies |
 |---|---|
-| Generated (automatic, rules R1–R3 in `lower.py`) | **15 / 26** |
-| Type-checked (`crustcli check itoa.crust`) | **15 / 26** |
-| Executable (interpreter runs the generated file) | **15 / 26** |
-| Runtime-tested (differential below) | **15 / 26** |
+| **Full supported-domain body lowering** (R1) | **1 / 26** — `divmod100` |
+| **Partial arithmetic projections** (R2/R3) | **14 / 26** — `Unsigned::fmt` u8/u16/u32/u64 (4) + `Sealed::write` u8/u16/u32/u64/i8/i16/i32/i64/isize/usize (10); offset arithmetic only, buffer/digit writes removed |
+| Generated total (automatic, rules R1–R3 in `lower.py`) | 15 / 26 |
+| Type-checked (`crustcli check itoa.crust`) | 15 / 26 (1 full + 14 partial) |
+| Executable (interpreter runs the generated file) | 15 / 26 (1 full + 14 partial) |
+| Runtime-tested (differential below) | 15 / 26 (1 full + 14 partial) |
 | Formally proved | **0 / 26** |
 | Blocked (kept in denominator) | **11 / 26** |
 
-Generated bodies: `divmod100` (R1); `Unsigned::fmt` for u8/u16/u32/u64
-(R2, offset skeleton); `Sealed::write` for u8/u16/u32/u64, i8/i16/i32/i64,
-isize, usize (R3, offset arithmetic). The 15 bodies lower to 24 Crust
-functions in `itoa.crust` (tuple split and loop-to-recursion helpers).
+The 15 generated bodies lower to 24 Crust functions in `itoa.crust`
+(tuple split and loop-to-recursion helpers). Only `divmod100` is a full
+lowering of its supported domain; the 14 fmt/write bodies are partial
+projections and are not comparable to full function translations.
 
 Blocked reason counts: Buffer construction (MaybeUninit array) 3; generic
 `Buffer::format` with unsafe pointer cast 1; u128/i128 exceeding Crust
@@ -103,13 +113,13 @@ python3 evidence/crust-anything/ca-04-itoa/differential.py --itoa-src ./itoa
 Artifact SHA-256 (as committed): `itoa.crust`
 `052ad23f960885af436cfb21ec5867d9747da52fc3c2354cb0c82f69e9d90615`,
 `inventory.json`
-`d4ba8c1a089ce44d3ef4663062b2fd0d2d49262615c0313a60d6716c5431c287`,
+`5d47eecd086a4ba444f375e36ebfb649c89832e8d9c3532d566aae81b25e85de`,
 `lower.py`
-`96a15cdd0d0a55085ae99b266091f714e61f8cae3386d4ba29426787ae0b452f`,
+`a4cdc37c809d5f7f89dbae142aebcae6e72aec6da1ba15bb488bbef94c072267`,
 `differential.py`
-`3e59b1d9085d183ad1678fe6619858a487f28b4acfa6781a63a09acaf46c8c54`,
+`c81a0f12ab362dba043cae42c6d86956ee0570a5f84681a04971bdc0831d3b58`,
 `results.json`
-`31cbbc0f2e8956407aa71339417737e393313868b2bad2b5f5f9e5c09488b3df`.
+`5503e3d179c6c793426ab44aa231aebb38fe42d5eb0b7321204eed43fa46dde2`.
 
 ## Limits / failures
 

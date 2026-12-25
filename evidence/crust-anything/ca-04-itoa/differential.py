@@ -179,6 +179,22 @@ def main():
                           "trapped": True, "error": type(e).__name__})
 
     results = {
+        "translation_counts": {
+            "active_bodies_denominator": 26,
+            "full_supported_domain_lowering": 1,
+            "full_lowering_bodies": ["divmod100"],
+            "partial_arithmetic_projections": 14,
+            "partial_projection_bodies": (
+                "Unsigned::fmt u8/u16/u32/u64 (4) + Sealed::write "
+                "u8/u16/u32/u64/i8/i16/i32/i64/isize/usize (10); offset "
+                "arithmetic only, not full function translations"),
+            "generated_total": 15,
+            "blocked": 11,
+            "formally_proved": 0,
+            "inventory_method": (
+                "pinned source/template-derived (not rustc-derived); "
+                "per-body locations/hashes in inventory.json"),
+        },
         "crustcli_check_ok": check.returncode == 0,
         "itoa_crust_sha256": hashlib.sha256(crust_src.encode()).hexdigest(),
         "offset_cases_per_type": per_type,

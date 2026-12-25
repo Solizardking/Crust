@@ -37,6 +37,18 @@ Blocked reasons are recorded per body in inventory.json. In particular the
 actual digit bytes are NOT generated: Crust cannot express the buffer
 writes, so this lowering covers integer formatting *bounds and offsets*,
 not the produced string. Formally proved count is zero.
+
+Translation classes (kept separate; never summed as full translations):
+- full supported-domain body lowering: divmod100 only (1 body).
+- partial arithmetic projection: the 14 fmt/write bodies, whose offset
+  arithmetic is lowered while buffer/digit writes are removed. Useful
+  scope-specific work, not full function translations.
+- blocked: 11 bodies, kept in the 26-body denominator.
+
+The inventory is pinned source/template-derived, not rustc-derived: bodies
+are enumerated from the pinned source structure and macro invocation lists,
+each with its stable source location (file, template/body line range, macro
+invocation line where applicable) and a SHA-256 of the exact source span.
 """
 
 import argparse
@@ -88,35 +100,89 @@ def extract_fn_body(src, header_regex):
     raise SystemExit("unbalanced braces")
 
 
+def fn_span(src, header_regex, nth=0):
+    """(start_line, end_line, exact_text) for a fn header through its close."""
+    matches = list(re.finditer(header_regex, src))
+    require(len(matches) > nth, f"pattern not found: {header_regex} [{nth}]")
+    m = matches[nth]
+    start = src.index("{", m.end() - 1)
+    depth = 0
+    for i in range(start, len(src)):
+        if src[i] == "{":
+            depth += 1
+        elif src[i] == "}":
+            depth -= 1
+            if depth == 0:
+                text = src[m.start():i + 1]
+                return (src.count("\n", 0, m.start()) + 1,
+                        src.count("\n", 0, i) + 1, text)
+    raise SystemExit("unbalanced braces")
+
+
+def source_ref(src, header_regex, file="src/lib.rs", invocation=None, nth=0):
+    a, b, text = fn_span(src, header_regex, nth)
+    ref = {"file": file, "body_lines": [a, b]}
+    digest_text = text
+    if invocation is not None:
+        m = re.search(invocation, src)
+        require(m, f"invocation not found: {invocation}")
+        ref["invocation_line"] = src.count("\n", 0, m.start()) + 1
+        digest_text = text + "\n" + m.group(0)
+    ref["span_sha256"] = hashlib.sha256(digest_text.encode()).hexdigest()
+    return ref
+
+
+def source_ref_nth(src, header_regex, nth, invocation=None):
+    return source_ref(src, header_regex, invocation=invocation, nth=nth)
+
+
 def inventory(src, u128_src):
     """Enumerate active bodies on the pinned profile from source structure."""
     bodies = []
 
-    def add(name, kind, status, reason=None, rule=None):
+    def add(name, kind, status, reason=None, rule=None, source=None):
+        cls = ("full_lowering" if rule == "R1" else
+               "partial_projection" if status == "generated" else "blocked")
         bodies.append({"id": name, "kind": kind, "status": status,
-                       "rule": rule, "blocked_reason": reason})
+                       "translation_class": cls,
+                       "rule": rule, "blocked_reason": reason,
+                       "source": source})
 
     # Plain impls on Buffer.
-    for name, reason in [
-        ("Buffer::default", "constructs Buffer struct (MaybeUninit array)"),
-        ("Clone::clone for Buffer", "constructs Buffer struct (MaybeUninit array)"),
-        ("Buffer::new", "constructs Buffer struct (MaybeUninit array)"),
-        ("Buffer::format", "generic over Integer trait; unsafe pointer cast; returns &str"),
+    for name, reason, header in [
+        ("Buffer::default", "constructs Buffer struct (MaybeUninit array)",
+         r"fn default\(\) -> Buffer"),
+        ("Clone::clone for Buffer", "constructs Buffer struct (MaybeUninit array)",
+         r"fn clone\(&self\) -> Self"),
+        ("Buffer::new", "constructs Buffer struct (MaybeUninit array)",
+         r"pub fn new\(\) -> Buffer"),
+        ("Buffer::format", "generic over Integer trait; unsafe pointer cast; returns &str",
+         r"pub fn format<I: Integer>\(&mut self, i: I\) -> &str"),
     ]:
-        add(name, "impl", "blocked", reason)
+        add(name, "impl", "blocked", reason, source=source_ref(src, header))
 
     # impl_Integer! expansions, parsed from the invocation list.
     pairs = re.findall(r"impl_Integer!\((i\d+), (u\d+)\);", src)
     require(len(pairs) == 5, f"expected 5 impl_Integer! invocations, got {pairs}")
+    # Template bodies inside macro_rules! impl_Integer (unsigned, then signed).
+    write_templates = re.findall(
+        r"fn write\(self, buf: &mut Self::Buffer\) -> &str", src)
+    require(len(write_templates) == 4, "expected trait decl + 3 write templates")
     for signed, unsigned in pairs:
+        inv = rf"impl_Integer!\({signed}, {unsigned}\);"
+        # nth occurrence: trait decl is 0th, unsigned template 1st, signed 2nd.
+        u_src = source_ref_nth(src, r"fn write\(self, buf: &mut Self::Buffer\) -> &str", 1, inv)
+        s_src = source_ref_nth(src, r"fn write\(self, buf: &mut Self::Buffer\) -> &str", 2, inv)
         if unsigned == "u128":
             add(f"Sealed::write for {unsigned}", "macro-expansion", "blocked",
-                "u128 exceeds Crust u64; buffer slice conversion")
+                "u128 exceeds Crust u64; buffer slice conversion", source=u_src)
             add(f"Sealed::write for {signed}", "macro-expansion", "blocked",
-                "i128/u128 exceeds Crust u64; buffer slice conversion")
+                "i128/u128 exceeds Crust u64; buffer slice conversion", source=s_src)
         else:
-            add(f"Sealed::write for {unsigned}", "macro-expansion", "generated", rule="R3")
-            add(f"Sealed::write for {signed}", "macro-expansion", "generated", rule="R3")
+            add(f"Sealed::write for {unsigned}", "macro-expansion", "generated",
+                rule="R3", source=u_src)
+            add(f"Sealed::write for {signed}", "macro-expansion", "generated",
+                rule="R3", source=s_src)
 
     # impl_Integer_size! : only target_pointer_width = 64 is active.
     size_invs = re.findall(
@@ -124,25 +190,39 @@ def inventory(src, u128_src):
     require(len(size_invs) == 6, f"expected 6 size invocations, got {size_invs}")
     for t, prim, width in size_invs:
         if width == "64":
+            inv = rf'impl_Integer_size!\({t} as {prim} #\[cfg\(target_pointer_width = "64"\)\]\);'
             add(f"Sealed::write for {t} (as {prim})", "macro-expansion",
-                "generated", rule="R3")
+                "generated", rule="R3",
+                source=source_ref_nth(
+                    src, r"fn write\(self, buf: &mut Self::Buffer\) -> &str", 3, inv))
 
-    add("divmod100", "free-fn", "generated", rule="R1")
+    add("divmod100", "free-fn", "generated", rule="R1",
+        source=source_ref(src, r"fn divmod100\(value: u32\) -> \(u32, u32\)"))
     add("slice_buffer_to_str", "free-fn", "blocked",
-        "unsafe MaybeUninit slice to &str conversion; no Crust equivalent")
+        "unsafe MaybeUninit slice to &str conversion; no Crust equivalent",
+        source=source_ref(src, r"unsafe fn slice_buffer_to_str\([^)]*\) -> &str"))
 
     unsigned_types = re.findall(r"impl_Unsigned!\((u\d+)\);", src)
     require(unsigned_types == ["u8", "u16", "u32", "u64"],
             f"unexpected impl_Unsigned! list {unsigned_types}")
     for t in unsigned_types:
-        add(f"Unsigned::fmt for {t}", "macro-expansion", "generated", rule="R2")
+        add(f"Unsigned::fmt for {t}", "macro-expansion", "generated", rule="R2",
+            source=source_ref_nth(
+                src, r"fn fmt\(self, buf: &mut Self::Buffer\) -> usize", 1,
+                rf"impl_Unsigned!\({t}\);"))
     add("Unsigned::fmt for u128", "impl", "blocked",
-        "u128 exceeds Crust u64; buffer writes")
+        "u128 exceeds Crust u64; buffer writes",
+        source=source_ref_nth(
+            src, r"fn fmt\(self, buf: &mut Self::Buffer\) -> usize", 2))
     add("enc_16lsd", "free-fn", "blocked",
-        "writes digit bytes into buffer; no numeric return value to lower")
-    add("div_rem_1e16", "free-fn", "blocked", "u128 exceeds Crust u64")
+        "writes digit bytes into buffer; no numeric return value to lower",
+        source=source_ref(src, r"fn enc_16lsd<const OFFSET: usize>\([^)]*\)"))
+    add("div_rem_1e16", "free-fn", "blocked", "u128 exceeds Crust u64",
+        source=source_ref(src, r"fn div_rem_1e16\(n: u128\) -> \(u128, u64\)"))
     require("fn mulhi" in u128_src, "mulhi not found in u128_ext.rs")
-    add("u128_ext::mulhi", "free-fn", "blocked", "u128 exceeds Crust u64")
+    add("u128_ext::mulhi", "free-fn", "blocked", "u128 exceeds Crust u64",
+        source=source_ref(u128_src, r"pub\(crate\) fn mulhi\(x: u128, y: u128\) -> u128",
+                          file="src/u128_ext.rs"))
     return bodies
 
 
@@ -315,10 +395,20 @@ def main():
         "max_str_len": {t: max_str_len(t) for t in
                         ["u8", "u16", "u32", "u64", "u128",
                          "i8", "i16", "i32", "i64", "i128"]},
+        "inventory_method": (
+            "pinned source/template-derived (not rustc-derived): bodies "
+            "enumerated from pinned source structure and macro invocation "
+            "lists; per-body source location and span SHA-256 recorded"),
         "counts": {
             "active_bodies_denominator": len(bodies),
-            "generated": len(generated),
+            "full_supported_domain_lowering": sum(
+                1 for b in bodies if b["translation_class"] == "full_lowering"),
+            "partial_arithmetic_projections": sum(
+                1 for b in bodies
+                if b["translation_class"] == "partial_projection"),
+            "generated_total": len(generated),
             "blocked": len(blocked),
+            "formally_proved": 0,
             "blocked_reason_counts": reasons,
         },
         "bodies": bodies,
