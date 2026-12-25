@@ -562,12 +562,14 @@
       "contributor": "flowval",
       "issue_url": "https://github.com/Solizardking/Crust/issues/363",
       "references": [
+        "https://github.com/Solizardking/cuda-Crust/pull/2",
+        "https://github.com/Solizardking/cuda-Crust/pull/2#issuecomment-8072252323",
         "https://github.com/Solizardking/Crust/issues/363#issuecomment-8044755384"
       ],
       "reward_sol": 0.25,
       "slot_id": "CUDA-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "GPU integer kernel parity"
     },
     {
@@ -619,6 +621,18 @@
       "title": "Indonesian README and getting started translation"
     },
     {
+      "contributor": "EL2244",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/494",
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/494#issuecomment-8072374693"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "DOCS-VI-01",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "Vietnamese README and getting started translation"
+    },
+    {
       "contributor": "rjrajput-web3",
       "issue_url": "https://github.com/Solizardking/Crust/issues/418",
       "references": [
@@ -660,12 +674,14 @@
       "contributor": "oppo2357",
       "issue_url": "https://github.com/Solizardking/Crust/issues/421",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/437",
+        "https://github.com/Solizardking/Crust/pull/437#issuecomment-8072461856",
         "https://github.com/Solizardking/Crust/issues/421#issuecomment-8051695452"
       ],
       "reward_sol": 0.25,
       "slot_id": "MB-04",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "MagicBlock: what happens when scheduler runs are missed"
     },
     {
@@ -734,12 +750,14 @@
       "contributor": "Radz91",
       "issue_url": "https://github.com/Solizardking/Crust/issues/471",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/495",
+        "https://github.com/Solizardking/Crust/pull/495#issuecomment-8072459987",
         "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
       ],
       "reward_sol": 0.25,
       "slot_id": "PL-05",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Percolator-Lean × Crust: PropAMM pricing arithmetic comparison"
     },
     {
@@ -1335,5 +1353,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T15:14:03Z"
+  "snapshot": "2026-12-25T17:39:32Z"
 }
