@@ -59,8 +59,17 @@ class CliTests(unittest.TestCase):
             self.assertEqual(code, 2)
 
     def test_check_missing_file_is_3(self):
-        code, _, _ = run_cli(["check", "/nonexistent/nope.crust"])
+        code, _, err = run_cli(["check", "/nonexistent/nope.crust"])
         self.assertEqual(code, 3)
+        self.assertEqual(err.strip(), "crust: no such file: /nonexistent/nope.crust")
+
+    def test_missing_file_message_is_consistent(self):
+        expected_codes = {"check": 3, "prove": 2, "explain": 2, "program": 3}
+        for cmd, expected_code in expected_codes.items():
+            with self.subTest(cmd=cmd):
+                code, _, err = run_cli([cmd, "/nonexistent/nope.crust"])
+                self.assertEqual(code, expected_code)
+                self.assertEqual(err.strip(), "crust: no such file: /nonexistent/nope.crust")
 
     def test_compile_chain_package(self):
         with tempfile.TemporaryDirectory() as tmp:
