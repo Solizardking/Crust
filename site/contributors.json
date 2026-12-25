@@ -352,9 +352,10 @@
           "slot_id": "CC-03",
           "title": "Crust-C: widen the backend differential to the full corner lattice",
           "issue": "https://github.com/Solizardking/Crust/issues/406",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/410",
             "https://github.com/Solizardking/Crust/issues/406#issuecomment-8048513926"
           ]
         }
