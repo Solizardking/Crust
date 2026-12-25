@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T19:08:41Z",
+  "snapshot": "2026-12-25T19:21:15Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -40,6 +40,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8037015233"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "13914047962lyq-ops",
+      "bounties": [
+        {
+          "slot_id": "CL-03",
+          "title": "Deterministic synthetic replay transcripts",
+          "issue": "https://github.com/Solizardking/Crust/issues/559",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/559#issuecomment-8074289846"
           ]
         }
       ],
@@ -517,6 +533,22 @@
       "community_entries": []
     },
     {
+      "github": "imansetiadi27",
+      "bounties": [
+        {
+          "slot_id": "CL-02",
+          "title": "Portable synthetic account fixtures",
+          "issue": "https://github.com/Solizardking/Crust/issues/558",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "kevkaseeker-source",
       "bounties": [
         {
@@ -682,6 +714,18 @@
             "https://github.com/Solizardking/Crust/pull/437",
             "https://github.com/Solizardking/Crust/pull/437#issuecomment-8072461856",
             "https://github.com/Solizardking/Crust/issues/421#issuecomment-8051695452"
+          ]
+        },
+        {
+          "slot_id": "STK-02",
+          "title": "Synthetic stake lifecycle reference model",
+          "issue": "https://github.com/Solizardking/Crust/issues/548",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/573",
+            "https://github.com/Solizardking/Crust/pull/573#issuecomment-8074453634",
+            "https://github.com/Solizardking/Crust/issues/548#issuecomment-8074290300"
           ]
         }
       ],
@@ -943,6 +987,22 @@
             "https://github.com/Solizardking/Crust/pull/484",
             "https://github.com/Solizardking/Crust/pull/484#issuecomment-8071602475",
             "https://github.com/Solizardking/Crust/issues/419#issuecomment-8051695913"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "satoshi891102",
+      "bounties": [
+        {
+          "slot_id": "CL-05",
+          "title": "Crust Client onboarding and developer experience",
+          "issue": "https://github.com/Solizardking/Crust/issues/561",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
           ]
         }
       ],
