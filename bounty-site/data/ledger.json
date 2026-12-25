@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-25T19:43:00Z",
+  "updated_at": "2026-12-25T19:52:28Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -3394,21 +3394,23 @@
       "contributor": "TANGJIE-0212",
       "contributor_id": 199713513,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activation_requested",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-25T18:59:45Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-25T19:51:48Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activation conditional on confirmation of no other active slot.",
+      "note": "Owner-approved 0.25 SOL commitment; not escrowed or paid. Wait for activation; original issue terms apply. Independent local synthetic research; no deployment or real funds. Maintainer activation conditional on confirmation of no other active slot. Accepted by maintainer for scoped eight-method translation at d4a82cb: byte-identical regeneration, all 10 artifact/lock hashes and both upstream licenses, 72,981 matching independent scalar results per actual Crust backend, 60 typed-domain refusals per backend, and mutation/regeneration checks verified; native macOS Rust/HIR replay pending, 0 formal proofs. No payout recorded.",
       "claim_require_star_and_fork": false,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/520#issuecomment-8074050034"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/520#issuecomment-8074050034",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/593",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/593#issuecomment-8075031564"
     },
     {
       "slot_id": "CA-10",
