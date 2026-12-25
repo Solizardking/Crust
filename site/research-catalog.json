@@ -489,12 +489,14 @@
       "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/Crust/issues/404",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/480",
+        "https://github.com/Solizardking/Crust/pull/480#issuecomment-8073138034",
         "https://github.com/Solizardking/Crust/issues/404#issuecomment-8050935635"
       ],
       "reward_sol": 0.25,
       "slot_id": "CC-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-C: add a third prove-c profile — saturating fee-split"
     },
     {
@@ -550,12 +552,14 @@
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/524",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/539",
+        "https://github.com/Solizardking/Crust/pull/539#issuecomment-8073047554",
         "https://github.com/Solizardking/Crust/issues/524#issuecomment-8071799902"
       ],
       "reward_sol": 0.25,
       "slot_id": "CQ-01",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "CQ-01: independent Crust Query native add replay"
     },
     {
@@ -1355,5 +1359,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T17:45:30Z"
+  "snapshot": "2026-12-25T18:14:12Z"
 }
