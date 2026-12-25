@@ -581,6 +581,56 @@
       "title": "Crust-C: independent shrinker reproducibility review"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/557",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CL-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Independent P0 client replay"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/558",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CL-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Portable synthetic account fixtures"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/559",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CL-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Deterministic synthetic replay transcripts"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/560",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CL-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native host arithmetic research"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/561",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CL-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Client onboarding and developer experience"
+    },
+    {
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/524",
       "references": [
@@ -1431,5 +1481,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T18:23:00Z"
+  "snapshot": "2026-12-25T18:49:40Z"
 }
