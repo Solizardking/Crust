@@ -93,14 +93,25 @@ def build(src, work, portable):
     lib = Path('target') / target / 'debug'
     run('rustc', '--edition=2021', '-C', 'overflow-checks=yes', '-L', f'dependency={lib}/deps',
         '--extern', f'image={lib}/libimage.rlib', HERE / 'oracle.rs', '-o', 'oracle')
-    return dependencies, target, dumps
+    return dependencies, target, dumps, cfg
+
+
+def expected_inventory(baseline, target, cfg):
+    # The pinned image src/math/utils.rs selects one of two definitions by cfg.
+    if not target.startswith('x86_64-unknown-linux-') or 'target_feature="fma"' in cfg:
+        return baseline
+    neon = (b'image::math::utils::multiply_accumulate\tsrc/math/utils.rs\t21\t-\t'
+            b'blocked\toutside_flat_module\t-\n')
+    if baseline.splitlines(keepends=True).count(neon) != 1:
+        raise ValueError('expected exactly one pinned multiply_accumulate row')
+    return baseline.replace(neon, neon.replace(b'\t21\t', b'\t39\t'))
 
 
 def replay(src, work, check, portable=False):
     if inputs(src) != PIN:
         raise ValueError('source, compiler, inventory reader or lock mismatch')
     work.mkdir(parents=True, exist_ok=False)
-    deps, target, dumps = build(src, work, portable)
+    deps, target, dumps, cfg = build(src, work, portable)
     sys.path[:0] = [str(ROOT), str(HERE.parent / 'imageproc')]
     from inventory import inventory
     from lower import METHODS, PREFIX, generate, parts
@@ -149,15 +160,25 @@ def replay(src, work, check, portable=False):
     (work / 'dump-hashes.json').write_text(json.dumps(dumps, indent=2) + '\n')
     for name, text in artifacts.items():
         (work / name).write_text(text)
-        if not check:
-            continue
-        if portable and name == 'receipt.json':
-            expected = json.loads((HERE / name).read_text())
+    if check:
+        expected = json.loads((HERE / 'receipt.json').read_bytes())
+        inventory_bytes = (HERE / 'inventory.tsv').read_bytes()
+        hashes = expected['artifact_sha256']
+        if digest(inventory_bytes) != hashes['inventory.tsv']:
+            raise ValueError('baseline inventory hash mismatch')
+        if portable:
+            inventory_bytes = expected_inventory(inventory_bytes, target, cfg)
+            hashes['inventory.tsv'] = digest(inventory_bytes)
             expected.update(target=target, python=platform.python_version())
-            if expected != record:
-                raise ValueError('portable receipt differs beyond host and Python version')
-        elif (HERE / name).read_bytes() != text.encode():
-            raise ValueError(f'artifact differs: {name}')
+        if inventory_bytes != (work / 'inventory.tsv').read_bytes():
+            raise ValueError('artifact differs: inventory.tsv')
+        if (HERE / 'layout.crust').read_bytes() != (work / 'layout.crust').read_bytes():
+            raise ValueError('artifact differs: layout.crust')
+        if portable:
+            if record != expected:
+                raise ValueError('portable receipt differs from target expectations')
+        elif (HERE / 'receipt.json').read_bytes() != (work / 'receipt.json').read_bytes():
+            raise ValueError('artifact differs: receipt.json')
     print(f'{n}/{len(rows)} methods, {results["unique_inputs"]} layouts with coordinates and limits')
 
 

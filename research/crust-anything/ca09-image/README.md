@@ -70,7 +70,9 @@ For a native 64-bit Unix reviewer, prepare the Cargo cache for the host reported
 python3.14 -B "$P/replay.py" "$SRC" "$RUN" --portable --check
 ~~~
 
-This records the actual host and Python version and permits only those two receipt fields to differ. Tool revisions, dependency graph, inventory, generated code, numerical results and all artifact hashes must still agree. Both modes were exercised on macOS arm64. Other hosts remain unverified. A target-dependent inventory difference will fail the check and leave the generated files in RUN for inspection.
+Portable replay records the actual host and Python version. On x86-64 Linux without FMA, the pinned image source selects line 39 of src/math/utils.rs for the blocked multiply_accumulate function. The ARM NEON receipt uses line 21. The check verifies the baseline inventory digest, derives the expected target bytes by changing that one line field and checks their digest against the new receipt. Every other row and field, generated code and numerical result must match. Strict replay still compares all three artifacts byte for byte.
+
+The [maintainer’s Linux replay](https://github.com/Solizardking/Crust/pull/593#issuecomment-8075768999) identified this difference. The revised check was tested on macOS arm64 with simulated x86-64 inventory inputs. A native Linux rerun of the revision is pending.
 
 ## Attribution
 

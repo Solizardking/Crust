@@ -4,7 +4,23 @@ from pathlib import Path
 
 from compiler.interp import call, load_module
 from lower import generate
-from replay import HERE
+from replay import HERE, expected_inventory
+
+
+class InventoryTests(unittest.TestCase):
+    def test_linux_span(self):
+        baseline = (HERE / 'inventory.tsv').read_bytes()
+        linux = 'x86_64-unknown-linux-gnu'
+        lines = baseline.splitlines(keepends=True)
+        row = next(i for i, line in enumerate(lines) if line.startswith(b'image::math::utils::multiply_accumulate\t'))
+        lines[row] = lines[row].replace(b'\t21\t', b'\t39\t')
+        self.assertEqual(expected_inventory(baseline, linux, []), b''.join(lines))
+        self.assertEqual(expected_inventory(baseline, linux, ['target_feature="fma"']), baseline)
+        self.assertEqual(expected_inventory(baseline, 'aarch64-apple-darwin', []), baseline)
+        with self.assertRaises(ValueError):
+            expected_inventory(b''.join(lines), linux, [])
+        with self.assertRaises(ValueError):
+            expected_inventory(baseline * 2, linux, [])
 
 
 class LayoutTests(unittest.TestCase):
