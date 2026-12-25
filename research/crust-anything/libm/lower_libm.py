@@ -62,7 +62,7 @@ def ieee_consts(width: int) -> dict[str, int]:
 
 def _emit_helpers_for_width(width: int) -> str:
     c = ieee_consts(width)
-    guard_xy = f"    assert(x <= {c['max_bits']});\n    assert(y <= {c['max_bits']});\n" if width < 64 else ""
+    guard_x = f"    assert(x <= {c['max_bits']});\n" if width < 64 else ""
     return f"""fn _f{width}_mag(x: u64) -> u64 {{
 {guard_x}    if x >= {c['sign_mask']} {{ x - {c['sign_mask']} }} else {{ x }}
 }}

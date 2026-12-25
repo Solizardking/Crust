@@ -63,6 +63,35 @@ class TestCA10(unittest.TestCase):
         self.assertEqual(real["exact_bit_matches"], real["comparisons"])
         self.assertEqual(real["functions_tested"], 30)
 
+    def test_fresh_regeneration_matches_committed_artifact(self):
+        import subprocess
+        import tempfile
+        with tempfile.TemporaryDirectory(prefix="ca10-regen-") as td:
+            out_dir = Path(td) / "generated"
+            subprocess.run(
+                [
+                    sys.executable, "-I", "-B",
+                    str(HERE / "lower_libm.py"),
+                    str(HERE / "inventory.json"),
+                    str(out_dir),
+                    "--crust-root", str(ROOT),
+                ],
+                check=True,
+                capture_output=True,
+                text=True,
+            )
+            regen_bytes = (out_dir / "libm_core.crust").read_bytes()
+            committed_bytes = (HERE / "generated" / "libm_core.crust").read_bytes()
+            self.assertEqual(
+                hashlib.sha256(regen_bytes).hexdigest(),
+                hashlib.sha256(committed_bytes).hexdigest(),
+                "Fresh regeneration differs from committed generated/libm_core.crust",
+            )
+            regen_rec = json.loads((out_dir / "lowering_receipt.json").read_text(encoding="utf-8"))
+            committed_rec = json.loads((HERE / "generated" / "lowering_receipt.json").read_text(encoding="utf-8"))
+            self.assertEqual(regen_rec["artifact_sha256"], committed_rec["artifact_sha256"])
+            self.assertEqual(regen_rec["generated_count"], committed_rec["generated_count"])
+
     def test_sha256sums_match(self):
         sums = (HERE / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()
         self.assertGreaterEqual(len(sums), 10)

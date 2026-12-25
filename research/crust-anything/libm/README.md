@@ -10,19 +10,20 @@ Independent research submission for **Solizardking/Crust#521 (`CA-10`)**. Not af
 - **Rust:** `rustc 1.101.0 (4fe83d837 2026-12-22)` / `x86_64-unknown-linux-gnu` (`default-features = false, features = ["force-soft-floats"]`, `CARGO_NET_OFFLINE=true`)
 - **Lean:** `4.36.0` (matching `lean-toolchain`)
 
-## Funnel Counts (All Denominators Preserved)
+## Static Inventory vs Stable `force-soft-floats` Build Profile
 
-| Stage | Count | Denominator | Notes |
-|---|---:|---:|---|
-| Files scanned (`libm/src/math/**/*.rs`) | **168** | 168 | Static scan; `33` `#[cfg(test)] mod` blocks excluded |
-| Total non-test bodies inventoried | **443** | 443 | **`413` in `mod.rs`-referenced files + `30` in unreferenced legacy standalone files** (`inventory.json`) |
-| Lowerable IEEE-754 bit-level candidates (`f16`/`f32`/`f64`) | **44** | 413 | Exact 1-to-1 match after `mod.rs` active-module filtering (`44 / 443` total) |
-| **Generated automatically** (`.crust`, unique) | **44** | 413 | `copysign`, `fabs`, `fmin`, `fmax`, `fminimum`, `fmaximum`, `fminimum_num`, `fmaximum_num`, `trunc`, `floor`, `ceil`, `round`, `roundeven`, `rint` × (`f16`/`f32`/`f64`) + `nextafter` × (`f32`/`f64`); zero hand-ported bodies |
-| **Type-checked** (`compiler.interp.load_module`) | **44** | 413 | Whole generated module passes parser + typechecker |
-| **Executable** (`compiler.interp.call`) | **44** | 413 | Pure checked-`u64` arithmetic; zero overflow/underflow paths |
-| **Runtime-tested** (exact bit-for-bit) | **44** | 413 | `30` vs **unmodified `rust-lang/libm` crate** (`9,012 / 9,012` exact, `0` mismatches) + `14` `f16` vs Python IEEE-754 ref (**`10,890 / 10,890`** in `differential_report.json`) |
-| **Formally proved (Lean spec model)** (Lean 4.36.0 + `Std.Tactic.BVDecide`, zero `sorry`) | **6 functions (10 theorems)** | 413 | 6 full equivalence theorems (`fabs`/`copysign` × `f16`/`f32`/`f64`) + 3 structural corollaries + 1 partial `nextafter` overflow-freedom lemma (`CA10Proofs.lean`); standalone Lean spec proofs, not compiled sBPF proofs |
-| **Blocked** (kept in denominator) | **399** | 443 | `369` in `mod.rs`-referenced files + `30` in unreferenced legacy standalone files |
+| Category | Count | Notes |
+|---|---:|---|
+| Files scanned (`libm/src/math/**/*.rs`) | **168** | Static scan; `33` `#[cfg(test)] mod` blocks excluded |
+| Total non-test bodies inventoried | **443** | `413` in `mod.rs`-referenced files + `30` in unreferenced legacy standalone files (`inventory.json`) |
+| **Lowered (template-driven, unique `.crust`)** | **44** | Driven by matched `super::generic::<helper>`, `roundeven_impl`, and `nextafter` delegations (`lower_libm.py`; not a general Rust AST compiler; zero hand-ported bodies) |
+| — Active in stable `force-soft-floats` profile (`f32`/`f64`) | **30** | Compiled and checked directly against unmodified `rust-lang/libm` (`run_real_libm_check.py`: **`9,012 / 9,012`** exact, `0` mismatches) |
+| — Feature-gated `#[cfg(f16_enabled)]` (`unstable-float`, **cfg-inactive on stable `rustc`**) | **14** | Retained in denominator; tested against Python IEEE-754 reference (`differential_report.json`) |
+| **Type-checked** (`compiler.interp.load_module`) | **44** | Verified on fresh regeneration in `test_ca10.py` |
+| **Executable** (`compiler.interp.call`) | **44** | Pure checked-`u64` arithmetic; `f16`/`f32` out-of-width inputs trap via `CrustTrap` |
+| **Runtime-tested** (exact bit-for-bit) | **44** | `30` vs unmodified `rust-lang/libm` crate (`9,012 / 9,012`) + `14` `f16` vs Python IEEE-754 ref (`10,890 / 10,890` in `differential_report.json`) |
+| **Standalone Lean model theorems** (Lean 4.36.0 + `Std.Tactic.BVDecide`, zero `sorry`) | **6 functions (10 theorems)** | 6 full equivalence theorems (`fabs`/`copysign` × `f16`/`f32`/`f64`) + 3 structural corollaries + 1 partial `nextafter` lemma (`CA10Proofs.lean`); **standalone model theorems, not compiled-code proofs** |
+| **Blocked** (kept in denominator) | **399** | `369` in `mod.rs`-referenced files + `30` in unreferenced legacy standalone files |
 
 ### Blocked-Reason Breakdown (399 / 443)
 - `support_trait_or_infra`: 151
@@ -52,6 +53,7 @@ Run from repo root (`Solizardking/Crust` fork), with `rust-lang/libm` checked ou
 python3 -I -B research/crust-anything/libm/inventory.py <path-to-libm> research/crust-anything/libm/inventory.json
 python3 -I -B research/crust-anything/libm/lower_libm.py research/crust-anything/libm/inventory.json research/crust-anything/libm/generated --crust-root .
 python3 -I -B research/crust-anything/libm/run_differential.py research/crust-anything/libm/generated/lowering_receipt.json research/crust-anything/libm/differential_report.json --crust-root .
+python3 -I -B research/crust-anything/libm/run_real_libm_check.py --libm-root <path-to-libm> --crust-root . --out research/crust-anything/libm/real_libm_crate_receipt.json
 python3 -I -B research/crust-anything/libm/test_ca10.py -v
 LEAN_NUM_THREADS=1 lean research/crust-anything/libm/CA10Proofs.lean
 ```
