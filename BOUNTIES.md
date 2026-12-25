@@ -13,8 +13,8 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
 | **Total pool** | 98 | **24.50 SOL** |
-| Available to earn (open, unclaimed) | 1 | 0.25 SOL |
-| Claimed / active (in progress or awaiting review) | 33 | 8.25 SOL |
+| Available to earn (open, unclaimed) | 0 | 0.00 SOL |
+| Claimed / active (in progress or awaiting review) | 34 | 8.50 SOL |
 | Accepted, awaiting payout | 64 | 16.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
@@ -114,6 +114,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `STK-03` | [#549](https://github.com/Solizardking/Crust/issues/549) | Local stake bookkeeping accounting parity | [@miretti67](https://github.com/miretti67) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `STK-04` | [#550](https://github.com/Solizardking/Crust/issues/550) | Comparable local compute measurement methodology | [@afolabiii-apt](https://github.com/afolabiii-apt) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `BTC-R2` | [#552](https://github.com/Solizardking/Crust/issues/552) | Canonical encoding utilities for inert numeric fixtures | [@FandeadAlter](https://github.com/FandeadAlter) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
+| `BTC-R3` | [#553](https://github.com/Solizardking/Crust/issues/553) | Inert Bitcoin data representation and round-trip evidence | [@creasylol](https://github.com/creasylol) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-03` | [#559](https://github.com/Solizardking/Crust/issues/559) | Deterministic synthetic replay transcripts | [@13914047962lyq-ops](https://github.com/13914047962lyq-ops) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `CL-05` | [#561](https://github.com/Solizardking/Crust/issues/561) | Crust Client onboarding and developer experience | [@satoshi891102](https://github.com/satoshi891102) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `MPL-01` | [#586](https://github.com/Solizardking/Crust/issues/586) | Crust × Metaplex: Registration metadata schema | [@EL2244](https://github.com/EL2244) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
@@ -121,7 +122,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `MPL-03` | [#588](https://github.com/Solizardking/Crust/issues/588) | Crust × Metaplex: Lifecycle teaching model | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `MPL-04` | [#589](https://github.com/Solizardking/Crust/issues/589) | Crust × Metaplex: Cross-language evidence | [@oppo2357](https://github.com/oppo2357) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `MPL-05` | [#590](https://github.com/Solizardking/Crust/issues/590) | Crust × Metaplex: Developer onboarding | [@shiki8505-web](https://github.com/shiki8505-web) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
-| `BTC-R3` | [#553](https://github.com/Solizardking/Crust/issues/553) | Inert Bitcoin data representation and round-trip evidence | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
