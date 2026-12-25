@@ -767,6 +767,26 @@
       "title": "Vietnamese README and getting started translation"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/650",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "JUP-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Jupiter: deterministic fictional quote normalization"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/651",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "JUP-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Jupiter: synthetic quote precision and rounding"
+    },
+    {
       "contributor": "rjrajput-web3",
       "issue_url": "https://github.com/Solizardking/Crust/issues/418",
       "references": [
@@ -831,6 +851,26 @@
       "stage": "activated_pr_pending",
       "status": "active",
       "title": "MagicBlock: adversarial search for a model mismatch"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/652",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MET-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Meteora: synthetic liquidity-position bookkeeping"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/653",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "MET-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Meteora: synthetic fee allocation conformance"
     },
     {
       "contributor": "EL2244",
@@ -987,6 +1027,26 @@
       "title": "PqAI: SHRINCS independent evidence review"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/648",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PUMP-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Pump: synthetic quote rounding conformance"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/649",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PUMP-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Pump: synthetic launch accounting lifecycle"
+    },
+    {
       "contributor": "devtino2605",
       "issue_url": "https://github.com/Solizardking/Crust/issues/321",
       "references": [
@@ -1053,6 +1113,26 @@
       "stage": "accepted_awaiting_address",
       "status": "accepted",
       "title": "Round 3: SIMD 0772 post-quantum finality evidence"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/654",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "RAY-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Raydium: CPMM quote arithmetic reproducibility"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/655",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "RAY-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Raydium: synthetic liquidity share arithmetic"
     },
     {
       "contributor": "dmulizhihui",
