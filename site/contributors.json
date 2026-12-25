@@ -377,6 +377,16 @@
           ]
         },
         {
+          "slot_id": "BTC-R3",
+          "title": "Inert Bitcoin data representation and round-trip evidence",
+          "issue": "https://github.com/Solizardking/Crust/issues/553",
+          "status": "conditional",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/553#issuecomment-8078957843"
+          ]
+        },
+        {
           "slot_id": "CL-01",
           "title": "Independent P0 client replay",
           "issue": "https://github.com/Solizardking/Crust/issues/557",
