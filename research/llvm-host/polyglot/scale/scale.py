@@ -70,7 +70,7 @@ def run(root,zig,steps,shards,seed,jobs):
         return set(p.name for p in cache.glob('llvmcache-*'))
     def link(label,check_seed):
         before=cache_keys(); t=time.perf_counter()
-        call(zig,'ld.lld','-m','elf_x86_64','-shared','--strip-debug','--thinlto-cache-dir=thin-cache',*objects,'-o','scale.so')
+        call(zig,'ld.lld','-m','elf_x86_64','-shared','--strip-debug',f'--threads={jobs}',f'--thinlto-jobs={jobs}','--thinlto-cache-dir=thin-cache',*objects,'-o','scale.so')
         elapsed=time.perf_counter()-t
         rr=json.loads(subprocess.check_output([sys.executable,str(HERE/'scale.py'),'--check',str(root/'scale.so'),str(steps),str(shards),str(check_seed)],text=True))
         return {'link_seconds':round(elapsed,4),'cache_new':len(cache_keys()-before),'cache_total':len(cache_keys()),
@@ -100,9 +100,9 @@ def run(root,zig,steps,shards,seed,jobs):
 if __name__=='__main__':
     if len(sys.argv)>1 and sys.argv[1]=='--check':
         print(json.dumps(verify(Path(sys.argv[2]),*map(int,sys.argv[3:]))));sys.exit(0)
-    p=argparse.ArgumentParser();p.add_argument('--zig',required=True,type=Path);p.add_argument('--steps',type=int,default=1024);p.add_argument('--shards',type=int,default=10);p.add_argument('--jobs',type=int,default=4)
+    p=argparse.ArgumentParser();p.add_argument('--zig',required=True,type=Path);p.add_argument('--steps',type=int,default=1024);p.add_argument('--shards',type=int,default=10);p.add_argument('--jobs',type=int,default=4);p.add_argument('--work-root',type=Path,default=None)
     a=p.parse_args()
     if not 1<=a.shards<=128 or not 1<=a.steps<=10000 or not 1<=a.jobs<=8: p.error('bounded synthetic workload')
     z=a.zig.resolve(); assert subprocess.check_output([str(z),'version'],text=True).strip()=='0.15.2'
-    with tempfile.TemporaryDirectory(prefix='crust-lto-scale-') as d:
+    with tempfile.TemporaryDirectory(prefix='crust-lto-scale-',dir=a.work_root) as d:
         print(json.dumps({'zig_sha256':sha(z),'target':TARGET,'seed':20261225,'jobs':a.jobs, 'result':run(Path(d)/'build',z,a.steps,a.shards,20261225,a.jobs)},indent=2))
