@@ -1,0 +1,154 @@
+{
+  "schema": "crust/quantum-research-inventory/v1",
+  "status": "draft",
+  "network": "devnet",
+  "snapshot_date": "2026-12-22",
+  "source": {
+    "repository": "Solizardking/pqai",
+    "revision": "35b60b9e524e06b27a2f38c90e108c3ad4d39299",
+    "path": "challenges/quantum-readiness/results-2026-12-22-v2.json",
+    "git_blob_sha": "2af844bc8bf3ea3b002438a87448575210f65e1d",
+    "url": "https://github.com/Solizardking/pqai/blob/35b60b9e524e06b27a2f38c90e108c3ad4d39299/challenges/quantum-readiness/results-2026-12-22-v2.json"
+  },
+  "official_profile_verified_in_this_review": false,
+  "receipt_replay_performed_in_this_review": false,
+  "limits": [
+    "Historical author-recorded snapshot, not current leaderboard.",
+    "Board values and transaction receipts can measure different operations.",
+    "No claim about production readiness or cryptographic security."
+  ],
+  "records": [
+    {
+      "challenge": 1,
+      "name": "Harvest Now, Decrypt Later",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/1",
+      "reported_official_pass": true,
+      "reported_board": null,
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 2,
+      "name": "First Vector",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/2",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the transfer",
+        "value": 177702,
+        "rank": 6
+      },
+      "public_receipt_retained": false,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 3,
+      "name": "One-Time Vault",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/3",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the spend",
+        "value": 35552,
+        "rank": 5
+      },
+      "public_receipt_retained": false,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 4,
+      "name": "Falcon Gate",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/4",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the transfer",
+        "value": 173397,
+        "rank": 7
+      },
+      "public_receipt_retained": false,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 5,
+      "name": "The Heavy Key",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/5",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the verify",
+        "value": 263787,
+        "rank": 6
+      },
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 6,
+      "name": "Quantum Swap",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/6",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the swap",
+        "value": 232295,
+        "rank": 5
+      },
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 7,
+      "name": "Airlock",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/7",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "transaction bytes",
+        "value": 2428,
+        "rank": 3
+      },
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 8,
+      "name": "Crypto Agility",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/8",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the migration",
+        "value": 1158233,
+        "rank": 6
+      },
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 9,
+      "name": "SPHINCS+ the Hard Way",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/9",
+      "reported_official_pass": true,
+      "reported_board": {
+        "metric": "CU of the verify, normalized",
+        "value": 376466,
+        "rank": 5
+      },
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    },
+    {
+      "challenge": 10,
+      "name": "Q-Day Audit",
+      "source_url": "https://solana.com/quantum/readiness-challenges/challenge/10",
+      "reported_official_pass": true,
+      "reported_board": null,
+      "public_receipt_retained": true,
+      "evidence_status": "author_recorded",
+      "independent_replay": false
+    }
+  ]
+}
