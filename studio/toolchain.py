@@ -110,6 +110,26 @@ def compile_source(source, target) -> dict:
             "note": "Built, not proved, replayed or deployed."}
 
 
+def compute_profile(target: str) -> dict:
+    """Static profile of a fixed repository example in the compiler worker."""
+    from verify.cu_report import analyze_elf, CuReportError
+    if target not in _emitters():
+        raise ValueError("Unknown hosted target.")
+    source = example(target)["source"]
+    built = compile_source(source, target)
+    if not built["ok"]:
+        return built
+    try:
+        profile = analyze_elf(base64.b64decode(built["elf_base64"], validate=True))
+    except CuReportError:
+        return {"ok": False, "target": target, "note": "No usable static CU profile for this artifact."}
+    cu = profile["cu"]
+    return {"ok": True, "target": target, "sha256": built["sha256"], "size_bytes": built["size_bytes"],
+            "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "instruction_count": profile["instruction_count"],
+            "static_cu": {k: cu[k] for k in ("min", "max", "min_kind", "max_kind", "instruction_floor", "path_kind", "syscall_extra_cu")},
+            "note": "Static instruction bounds for a shipped example only; not measured execution, network cost or a proof."}
+
+
 def benchmarks() -> dict:
     receipts = ROOT / "native/receipts"
     amm = json.loads((receipts / "draft-amm-same-vm.json").read_text(encoding="utf-8"))
@@ -255,11 +275,12 @@ TOOLS = [
     _tool("crust_devnet_compare", "Build one listed program now, read it from Solana devnet, and compare every byte.",
           {"program": {"type": "string", "enum": list(DEVNET_PROGRAMS)}}, ("program",), open_world=True),
     _tool("crust_benchmarks", "Read the recorded compute-unit and size comparisons, including the ones Crust loses."),
+    _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
 ]
 from studio import farm_preview
 TOOLS += farm_preview.tools()
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
-METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare"})
+METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile"})
 
 
 def call_tool(name: str, args: dict) -> dict:
@@ -284,7 +305,7 @@ def call_tool(name: str, args: dict) -> dict:
         return contributor_preview.catalog() if name == "crust_bounties" else contributor_preview.onboarding()
     if name.startswith("crust_farm_"):
         return farm_preview.call(name, args)
-    if name in ("crust_check", "crust_compile"):
+    if name in ("crust_check", "crust_compile", "crust_compute_profile"):
         from studio import sandbox
         return sandbox.run("tool", name, args)
     if name == "crust_install_guide":
