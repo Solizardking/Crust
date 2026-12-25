@@ -9,7 +9,7 @@ without Crust code. It needs no wallet, key or network.
 **Already build your program in GitHub Actions?** Add this after the build step:
 
 ```yaml
-      - uses: Solizardking/Crust@COMMIT
+      - uses: Solizardking/Crust@cfdfa3b928a639d0c1dc462dd656dcd9d3a228b0
         with:
           mode: receipt
 ```
@@ -40,7 +40,7 @@ jobs:
           tar -xjf solana.tar.bz2
           echo "$RUNNER_TEMP/solana-release/bin" >> "$GITHUB_PATH"
       - run: cargo build-sbf -- --locked
-      - uses: Solizardking/Crust@COMMIT
+      - uses: Solizardking/Crust@cfdfa3b928a639d0c1dc462dd656dcd9d3a228b0
         id: receipt
         with:
           mode: receipt
@@ -51,7 +51,8 @@ jobs:
           path: ${{ steps.receipt.outputs.receipt }}
 ```
 
-In both, replace `COMMIT` with a full commit SHA of this repository that you have looked at. This prints the newest one:
+Both pin one reviewed commit, so what you run can't change under you. To move to a newer version, look at what changed and
+use its full commit SHA. This prints the newest one:
 
 ```sh
 git ls-remote https://github.com/Solizardking/Crust refs/heads/main

@@ -370,12 +370,13 @@
       "contributor": "Rahulboss7788",
       "issue_url": "https://github.com/Solizardking/Crust/issues/406",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/410",
         "https://github.com/Solizardking/Crust/issues/406#issuecomment-8048513926"
       ],
       "reward_sol": 0.25,
       "slot_id": "CC-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-C: widen the backend differential to the full corner lattice"
     },
     {
@@ -439,9 +440,9 @@
       "issue_url": "https://github.com/Solizardking/Crust/issues/339",
       "references": [
         "https://github.com/Solizardking/Crust/pull/399#issuecomment-8047137056",
-        "https://github.com/Solizardking/Crust/pull/376",
+        "https://github.com/Solizardking/Crust/pull/399",
         "https://github.com/Solizardking/Crust/issues/339#issuecomment-8044628040",
-        "https://github.com/Solizardking/Crust/pull/399"
+        "https://github.com/Solizardking/Crust/pull/376"
       ],
       "reward_sol": 0.25,
       "slot_id": "PQ-01",
@@ -971,5 +972,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-24T22:43:05Z"
+  "snapshot": "2026-12-25T00:16:47Z"
 }

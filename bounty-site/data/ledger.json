@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-24T22:43:05Z",
+  "updated_at": "2026-12-25T00:16:47Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -2043,10 +2043,10 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Accepted SHRINCS signer-copies model (#376, merged). Maintainer-verified: Lean model builds clean under the pinned toolchain, no sorryAx; exhaustive checker passes at cap=3 with all four broken-signer controls caught. Model-level only; no cryptography. Payout pending; original slot terms apply.",
+      "note": "Accepted native Crust signer model (#399, merged), with the Lean model (#376, merged) as supporting reference. Maintainer rerun: 46 of 46 rules proved, ELF hash matches, all five broken signers refused. Model-level only; no cryptography. Payout pending; original slot terms apply.",
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/339#issuecomment-8044628040",
       "claim_require_star_and_fork": true,
-      "pr_url": "https://github.com/Solizardking/Crust/pull/376"
+      "pr_url": "https://github.com/Solizardking/Crust/pull/399"
     },
     {
       "slot_id": "PQ-02",
@@ -2290,21 +2290,22 @@
       "contributor": "Rahulboss7788",
       "contributor_id": 355886118,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2026-12-31",
       "activated_at": "2026-12-24T22:43:05Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-25T00:16:47Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Activated by owner for CC-03, first choice; other requests remain queued. Original reward and Dec 31 deadline unchanged; offline fictional numerical evidence only.",
+      "note": "Accepted corner-lattice comparison (#410, merged). Maintainer rerun on main matched every pinned count: 65,536 small-domain, 784 debit and 20,566 in-domain quote cases, 0 disagreements, all negative controls caught. Testing, not a proof. Payout pending; original slot terms apply.",
       "claim_require_star_and_fork": true,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/406#issuecomment-8048513926"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/406#issuecomment-8048513926",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/410"
     },
     {
       "slot_id": "CC-04",
