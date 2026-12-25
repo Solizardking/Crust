@@ -1,0 +1,100 @@
+{
+  "vault": {
+    "schema": "crust/bitcoin-policy/v1",
+    "policy": "vault",
+    "network": "regtest",
+    "source_sha256": "5a0d37f6fd3e5d7865954fbb45ba4d45438fa2f625578067c21733723c30359c",
+    "keys": {
+      "owner": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "backup": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5"
+    },
+    "witness_script": "63210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac67029000b2752102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac68",
+    "witness_script_bytes": 78,
+    "script_pubkey": "00201b8dca770f1a1e090178918f9773c3c29e77a97d25bac3f50530cd4abef26173",
+    "address": "bcrt1qrwxu5ac0rg0qjqtcjx8ewu7rc20802taykav8ag9xrx540hjv9esk2vjx2",
+    "spends": [
+      {
+        "name": "now",
+        "signatures": 1,
+        "keys": [
+          "owner"
+        ],
+        "after_blocks": 0,
+        "transaction_version": null,
+        "sequence": null,
+        "witness": [
+          "<signature 1>",
+          "01",
+          "63210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac67029000b2752102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac68"
+        ]
+      },
+      {
+        "name": "recover",
+        "signatures": 1,
+        "keys": [
+          "backup"
+        ],
+        "after_blocks": 144,
+        "transaction_version": 2,
+        "sequence": 144,
+        "witness": [
+          "<signature 1>",
+          "",
+          "63210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798ac67029000b2752102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5ac68"
+        ]
+      }
+    ]
+  },
+  "family": {
+    "schema": "crust/bitcoin-policy/v1",
+    "policy": "family",
+    "network": "regtest",
+    "source_sha256": "8f48fd763b219c3f79d5a900d745ade0f95988dbfbd683138c23bd290188917b",
+    "keys": {
+      "ana": "0279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f81798",
+      "ben": "02c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee5",
+      "cal": "02f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f9",
+      "safe_deposit": "02e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13"
+    },
+    "witness_script": "6352210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817982102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee52102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f953ae6702a032b2752102e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13ac68",
+    "witness_script_bytes": 148,
+    "script_pubkey": "0020272181de396569a6e69fa3a3c8b66a3b5c1c197f814387a76f694900bcc93f86",
+    "address": "bcrt1qyuscrh3ev456de5l5w3u3dn28dwpcxtls9pc0fm0d9ysp0xf87rq3fg698",
+    "spends": [
+      {
+        "name": "together",
+        "signatures": 2,
+        "keys": [
+          "ana",
+          "ben",
+          "cal"
+        ],
+        "after_blocks": 0,
+        "transaction_version": null,
+        "sequence": null,
+        "witness": [
+          "",
+          "<signature 1>",
+          "<signature 2>",
+          "01",
+          "6352210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817982102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee52102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f953ae6702a032b2752102e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13ac68"
+        ]
+      },
+      {
+        "name": "recover",
+        "signatures": 1,
+        "keys": [
+          "safe_deposit"
+        ],
+        "after_blocks": 12960,
+        "transaction_version": 2,
+        "sequence": 12960,
+        "witness": [
+          "<signature 1>",
+          "",
+          "6352210279be667ef9dcbbac55a06295ce870b07029bfcdb2dce28d959f2815b16f817982102c6047f9441ed7d6d3045406e95c07cd85c778e4b8cef3ca7abac09b95c709ee52102f9308a019258c31049344f85f89d5229b531c845836f99b08601f113bce036f953ae6702a032b2752102e493dbf1c10d80f3581e4904930b1404cc6c13900ee0758474fa94abe8c4cd13ac68"
+        ]
+      }
+    ]
+  }
+}
