@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T19:52:28Z",
+  "snapshot": "2026-12-25T20:34:15Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -311,9 +311,11 @@
           "slot_id": "BTC-R1",
           "title": "Crust-Bitcoin amount and unit parity",
           "issue": "https://github.com/Solizardking/Crust/issues/551",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/575",
+            "https://github.com/Solizardking/Crust/pull/575#issuecomment-8074588410",
             "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242"
           ]
         }
