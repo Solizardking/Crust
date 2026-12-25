@@ -105,7 +105,10 @@ def catalog(fetch=None) -> dict:
     reserved = {item["slot_id"] for item in wave["slots"]}
     rows = [row for row in _valid_rows(data) if row["status"] == "open" and row["slot_id"] not in reserved
             and _ISSUE.fullmatch(str(row.get("issue_url", "")))]
-    return {**_meta(data, status), "open_slots": [_view(row) for row in rows]}
+    counts = {k: sum(row["status"] == k for row in data["slots"]) for k in sorted(_STATUSES)}
+    total = sum(float(row.get("reward_sol") or 0) for row in data["slots"])
+    return {**_meta(data, status), "open_slots": [_view(row) for row in rows],
+            "totals": {**counts, "slots": len(data["slots"]), "total_sol": round(total, 9)}}
 
 
 def slot_status(slot_id, fetch=None):
