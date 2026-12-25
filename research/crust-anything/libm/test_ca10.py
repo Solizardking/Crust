@@ -20,9 +20,23 @@ class TestCA10(unittest.TestCase):
         self.assertEqual(rec["generated_count"], 44)
         self.assertEqual(rec["type_checked_count"], 44)
         self.assertEqual(len(rec["entries"]), 44)
+        self.assertEqual(len({e["name"] for e in rec["entries"]}), 44)
         self.assertEqual(rec["hand_ported_counted_as_automatic"], 0)
         for entry in rec["entries"]:
             self.assertIn(entry["name"], fn_names)
+
+    def test_out_of_width_float_inputs_trap(self):
+        from compiler.interp import CrustTrap, call, load_module
+        mod = load_module((HERE / "generated" / "libm_core.crust").read_text(encoding="utf-8"))
+        rec = json.loads((HERE / "generated" / "lowering_receipt.json").read_text(encoding="utf-8"))
+        for entry in rec["entries"]:
+            w, ar, name = entry["width"], entry["arity"], entry["name"]
+            if w >= 64:
+                continue
+            bad = 1 << w
+            args = (bad,) if ar == 1 else (bad, 0)
+            with self.assertRaises(CrustTrap, msg=f"{name} did not trap on out-of-width input"):
+                call(mod, name, *args)
 
     def test_inventory_denominator_consistent(self):
         from collections import Counter

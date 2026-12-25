@@ -21,7 +21,7 @@ Independent research submission for **Solizardking/Crust#521 (`CA-10`)**. Not af
 | **Type-checked** (`compiler.interp.load_module`) | **44** | 413 | Whole generated module passes parser + typechecker |
 | **Executable** (`compiler.interp.call`) | **44** | 413 | Pure checked-`u64` arithmetic; zero overflow/underflow paths |
 | **Runtime-tested** (exact bit-for-bit) | **44** | 413 | `30` vs **unmodified `rust-lang/libm` crate** (`9,012 / 9,012` exact, `0` mismatches) + `14` `f16` vs Python IEEE-754 ref (**`10,890 / 10,890`** in `differential_report.json`) |
-| **Formally proved** (Lean 4.36.0 + `Std.Tactic.BVDecide`, zero `sorry`) | **10** | 413 | `fabs`/`copysign` exactness (`f16`/`f32`/`f64`), magnitude bound, idempotence, sign preservation, and `nextafter` overflow-freedom (`CA10Proofs.lean`) |
+| **Formally proved (Lean spec model)** (Lean 4.36.0 + `Std.Tactic.BVDecide`, zero `sorry`) | **6 functions (10 theorems)** | 413 | 6 full equivalence theorems (`fabs`/`copysign` × `f16`/`f32`/`f64`) + 3 structural corollaries + 1 partial `nextafter` overflow-freedom lemma (`CA10Proofs.lean`); standalone Lean spec proofs, not compiled sBPF proofs |
 | **Blocked** (kept in denominator) | **399** | 443 | `369` in `mod.rs`-referenced files + `30` in unreferenced legacy standalone files |
 
 ### Blocked-Reason Breakdown (399 / 443)
