@@ -77,11 +77,23 @@ def load_ledger(path: Path = LEDGER) -> dict:
 
 def validate_ledger(ledger: dict) -> None:
     ids = set()
+    active_accounts = {}
+    active_logins = {}
     for slot in ledger["slots"]:
         sid = slot["slot_id"]
         if sid in ids:
             raise SystemExit(f"duplicate slot_id {sid}")
         ids.add(sid)
+        if slot["status"] == "active":
+            account = slot.get("contributor_id")
+            login = slot.get("contributor")
+            if type(account) is not int or account <= 0 or not isinstance(login, str) or not login.strip():
+                raise SystemExit(f"{sid}: active assignment needs a verified GitHub account ID and login")
+            prior = active_accounts.get(account) or active_logins.get(login.casefold())
+            if prior:
+                raise SystemExit(f"duplicate active assignment: {prior} and {sid}; finish the first slot before activation")
+            active_accounts[account] = sid
+            active_logins[login.casefold()] = sid
         if "claim_require_star_and_fork" in slot and type(slot["claim_require_star_and_fork"]) is not bool:
             raise SystemExit(f"{sid}: claim_require_star_and_fork must be a boolean")
         if slot["status"] not in STATUSES:
