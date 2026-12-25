@@ -88,6 +88,10 @@ jobs:
           mode: receipt
           programs: counter.so
           checks: python crust check native/examples/counter.crust
+      - name: Keep this receipt before the next receipt step writes the same path
+        env:
+          RECEIPT: ${{ steps.build.outputs.receipt }}
+        run: cp "$RECEIPT" "$RUNNER_TEMP/first-build-receipt.json"
       - name: Put the program where Solana tools build it
         run: mkdir -p target/deploy && cp counter.so target/deploy/
       - uses: ./
@@ -102,9 +106,9 @@ jobs:
         shell: bash
         env:
           FIDELITY: ${{ steps.build.outputs.fidelity }}
-          RECEIPT: ${{ steps.build.outputs.receipt }}
           DIGEST: ${{ steps.build.outputs.digest }}
         run: |
+          RECEIPT="$RUNNER_TEMP/first-build-receipt.json"
           test "$FIDELITY" = build-record-only
           python scripts/build_receipt.py verify "$RECEIPT" --digest "$DIGEST" --dump counter.so
           printf x >> counter.so
