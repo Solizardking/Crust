@@ -730,12 +730,14 @@
       "contributor": "EL2244",
       "issue_url": "https://github.com/Solizardking/Crust/issues/494",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/533",
+        "https://github.com/Solizardking/Crust/pull/533#issuecomment-8074506016",
         "https://github.com/Solizardking/Crust/issues/494#issuecomment-8072374693"
       ],
       "reward_sol": 0.25,
       "slot_id": "DOCS-VI-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Vietnamese README and getting started translation"
     },
     {
@@ -1096,12 +1098,14 @@
       "contributor": "xiaogui917",
       "issue_url": "https://github.com/Solizardking/Crust/issues/335",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/476",
+        "https://github.com/Solizardking/Crust/pull/476#issuecomment-8074491505",
         "https://github.com/Solizardking/Crust/issues/335#issuecomment-8042577286"
       ],
       "reward_sol": 0.25,
       "slot_id": "SVMN-B04",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "SVM Notes: Proof and fixture evidence taxonomy"
     },
     {
@@ -1505,5 +1509,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T19:21:15Z"
+  "snapshot": "2026-12-25T19:24:32Z"
 }

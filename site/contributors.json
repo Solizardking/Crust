@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T19:21:15Z",
+  "snapshot": "2026-12-25T19:24:32Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -441,9 +441,11 @@
           "slot_id": "DOCS-VI-01",
           "title": "Vietnamese README and getting started translation",
           "issue": "https://github.com/Solizardking/Crust/issues/494",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/533",
+            "https://github.com/Solizardking/Crust/pull/533#issuecomment-8074506016",
             "https://github.com/Solizardking/Crust/issues/494#issuecomment-8072374693"
           ]
         }
@@ -1181,9 +1183,11 @@
           "slot_id": "SVMN-B04",
           "title": "SVM Notes: Proof and fixture evidence taxonomy",
           "issue": "https://github.com/Solizardking/Crust/issues/335",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/476",
+            "https://github.com/Solizardking/Crust/pull/476#issuecomment-8074491505",
             "https://github.com/Solizardking/Crust/issues/335#issuecomment-8042577286"
           ]
         }
