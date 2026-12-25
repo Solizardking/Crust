@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T15:14:03Z",
+  "snapshot": "2026-12-25T17:39:32Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -367,6 +367,22 @@
       "community_entries": []
     },
     {
+      "github": "EL2244",
+      "bounties": [
+        {
+          "slot_id": "DOCS-VI-01",
+          "title": "Vietnamese README and getting started translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/494",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/494#issuecomment-8072374693"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "fir09",
       "bounties": [
         {
@@ -389,9 +405,11 @@
           "slot_id": "CUDA-01",
           "title": "GPU integer kernel parity",
           "issue": "https://github.com/Solizardking/Crust/issues/363",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/cuda-Crust/pull/2",
+            "https://github.com/Solizardking/cuda-Crust/pull/2#issuecomment-8072252323",
             "https://github.com/Solizardking/Crust/issues/363#issuecomment-8044755384"
           ]
         }
@@ -590,9 +608,11 @@
           "slot_id": "MB-04",
           "title": "MagicBlock: what happens when scheduler runs are missed",
           "issue": "https://github.com/Solizardking/Crust/issues/421",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/437",
+            "https://github.com/Solizardking/Crust/pull/437#issuecomment-8072461856",
             "https://github.com/Solizardking/Crust/issues/421#issuecomment-8051695452"
           ]
         }
@@ -642,9 +662,11 @@
           "slot_id": "PL-05",
           "title": "Percolator-Lean × Crust: PropAMM pricing arithmetic comparison",
           "issue": "https://github.com/Solizardking/Crust/issues/471",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/495",
+            "https://github.com/Solizardking/Crust/pull/495#issuecomment-8072459987",
             "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
           ]
         }
