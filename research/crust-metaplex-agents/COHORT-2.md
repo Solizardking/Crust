@@ -36,8 +36,8 @@ Four slots, 1 SOL in total. MPL-09 leaves out hashing and Merkle proofs, because
 - The only network use allowed is a read-only download of the deployed program. No real wallets, funds, signing or deployment.
 - If a comparison seems to show a security problem in a live program, stop and tell the maintainer privately. Do not publish it.
 - One active slot per GitHub account across Crust. Disclose AI assistance and sign off each commit.
-- After acceptance, payouts go through [crust.trade/claim](https://crust.trade/claim) or
-  [contribute.crust.trade](https://contribute.crust.trade). Never post a wallet address on an issue.
+- Payout claims open when Crust reaches 100 accepted bounties, and then go through
+  [crust.trade/claim](https://crust.trade/claim). Never post a wallet address on an issue.
 
 ## Before opening these
 
