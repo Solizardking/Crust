@@ -609,6 +609,90 @@ fn nextafterf(x: u64, y: u64) -> u64 {
     }
 }
 
+fn rintf16(x: u64) -> u64 {
+    let mag: u64 = _f16_mag(x);
+    let exp_f: u64 = mag / 1024;
+    if exp_f >= 25 {
+        x
+    } else if exp_f < 14 {
+        if x >= 32768 { 32768 } else { 0 }
+    } else if exp_f == 14 {
+        if mag == 14336 {
+            if x >= 32768 { 32768 } else { 0 }
+        } else {
+            if x >= 32768 { 48128 } else { 15360 }
+        }
+    } else {
+        let e: u64 = exp_f - 15;
+        let step: u64 = _pow2(10 - e);
+        let half: u64 = step / 2;
+        let frac: u64 = x % step;
+        let trunc_x: u64 = x - frac;
+        let q: u64 = trunc_x / step;
+        if frac > half || (frac == half && (q % 2) == 1) {
+            trunc_x + step
+        } else {
+            trunc_x
+        }
+    }
+}
+
+fn rintf(x: u64) -> u64 {
+    let mag: u64 = _f32_mag(x);
+    let exp_f: u64 = mag / 8388608;
+    if exp_f >= 150 {
+        x
+    } else if exp_f < 126 {
+        if x >= 2147483648 { 2147483648 } else { 0 }
+    } else if exp_f == 126 {
+        if mag == 1056964608 {
+            if x >= 2147483648 { 2147483648 } else { 0 }
+        } else {
+            if x >= 2147483648 { 3212836864 } else { 1065353216 }
+        }
+    } else {
+        let e: u64 = exp_f - 127;
+        let step: u64 = _pow2(23 - e);
+        let half: u64 = step / 2;
+        let frac: u64 = x % step;
+        let trunc_x: u64 = x - frac;
+        let q: u64 = trunc_x / step;
+        if frac > half || (frac == half && (q % 2) == 1) {
+            trunc_x + step
+        } else {
+            trunc_x
+        }
+    }
+}
+
+fn rint(x: u64) -> u64 {
+    let mag: u64 = _f64_mag(x);
+    let exp_f: u64 = mag / 4503599627370496;
+    if exp_f >= 1075 {
+        x
+    } else if exp_f < 1022 {
+        if x >= 9223372036854775808 { 9223372036854775808 } else { 0 }
+    } else if exp_f == 1022 {
+        if mag == 4602678819172646912 {
+            if x >= 9223372036854775808 { 9223372036854775808 } else { 0 }
+        } else {
+            if x >= 9223372036854775808 { 13830554455654793216 } else { 4607182418800017408 }
+        }
+    } else {
+        let e: u64 = exp_f - 1023;
+        let step: u64 = _pow2(52 - e);
+        let half: u64 = step / 2;
+        let frac: u64 = x % step;
+        let trunc_x: u64 = x - frac;
+        let q: u64 = trunc_x / step;
+        if frac > half || (frac == half && (q % 2) == 1) {
+            trunc_x + step
+        } else {
+            trunc_x
+        }
+    }
+}
+
 fn roundf16(x: u64) -> u64 {
     let mag: u64 = _f16_mag(x);
     if mag > 31744 {

@@ -313,7 +313,7 @@ def lower_function(name: str, helper: str, width: int) -> str:
             f"    }}\n"
             f"}}"
         )
-    if helper == "roundeven":
+    if helper in ("roundeven", "rint", "rint_round"):
         half_one = (c["bias"] - 1) * c["mant_mod"]
         return (
             f"fn {name}(x: u64) -> u64 {{\n"

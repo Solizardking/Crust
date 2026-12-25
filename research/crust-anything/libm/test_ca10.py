@@ -17,27 +17,37 @@ class TestCA10(unittest.TestCase):
         mod = load_module(src)
         rec = json.loads((HERE / "generated" / "lowering_receipt.json").read_text(encoding="utf-8"))
         fn_names = {item.name for item in mod.items if hasattr(item, "params")}
-        self.assertEqual(rec["generated_count"], 41)
-        self.assertEqual(rec["type_checked_count"], 41)
+        self.assertEqual(rec["generated_count"], 44)
+        self.assertEqual(rec["type_checked_count"], 44)
+        self.assertEqual(len(rec["entries"]), 44)
         self.assertEqual(rec["hand_ported_counted_as_automatic"], 0)
         for entry in rec["entries"]:
             self.assertIn(entry["name"], fn_names)
 
     def test_inventory_denominator_consistent(self):
+        from collections import Counter
         inv = json.loads((HERE / "inventory.json").read_text(encoding="utf-8"))
-        self.assertEqual(inv["total_active_bodies"], len(inv["records"]))
+        records = inv["records"]
+        self.assertEqual(inv["total_active_bodies"], len(records))
         self.assertEqual(sum(inv["status_counts"].values()), inv["total_active_bodies"])
+        self.assertEqual(dict(Counter(r["status"] for r in records)), inv["status_counts"])
+        self.assertEqual(
+            dict(Counter(r["blocked_reason"] for r in records if r["blocked_reason"])),
+            inv["blocked_reason_counts"],
+        )
         unreg = inv["blocked_reason_counts"].get("unreferenced_legacy_standalone_file", 0)
         self.assertEqual(inv["total_active_bodies"] - unreg, 413)
 
     def test_differential_and_real_crate_zero_mismatches(self):
         diff = json.loads((HERE / "differential_report.json").read_text(encoding="utf-8"))
+        self.assertGreater(diff["total_comparisons"], 10000)
         self.assertEqual(diff["mismatches"], 0)
         self.assertEqual(diff["exact_bit_matches"], diff["total_comparisons"])
         real = json.loads((HERE / "real_libm_crate_receipt.json").read_text(encoding="utf-8"))
+        self.assertGreater(real["comparisons"], 8000)
         self.assertEqual(real["mismatches"], 0)
         self.assertEqual(real["exact_bit_matches"], real["comparisons"])
-        self.assertEqual(real["functions_tested"], 28)
+        self.assertEqual(real["functions_tested"], 30)
 
     def test_sha256sums_match(self):
         sums = (HERE / "SHA256SUMS.txt").read_text(encoding="utf-8").splitlines()

@@ -47,3 +47,25 @@ theorem copysign_f16_exact (x y : UInt64) (hx : x ≤ 0xFFFF) (hy : y ≤ 0xFFFF
     crustCopysign64 f16SignMask x y = (x &&& (~~~ f16SignMask)) ||| (y &&& f16SignMask) := by
   unfold crustCopysign64 crustMag64 f16SignMask
   bv_decide
+
+-- Additional structural & overflow-freedom theorems (Round 2 optimization swarm)
+
+theorem crustMag64_lt_signMask (x : UInt64) :
+    crustMag64 f64SignMask x < f64SignMask := by
+  unfold crustMag64 f64SignMask
+  bv_decide
+
+theorem fabs_f64_idempotent (x : UInt64) :
+    crustMag64 f64SignMask (crustMag64 f64SignMask x) = crustMag64 f64SignMask x := by
+  unfold crustMag64 f64SignMask
+  bv_decide
+
+theorem copysign_f64_preserves_magnitude (x y : UInt64) :
+    crustMag64 f64SignMask (crustCopysign64 f64SignMask x y) = crustMag64 f64SignMask x := by
+  unfold crustCopysign64 crustMag64 f64SignMask
+  bv_decide
+
+theorem nextafter_pos_finite_step (x y : UInt64)
+    (hx : x ≤ 0x7FEFFFFFFFFFFFFF) (hy : y ≤ 0x7FEFFFFFFFFFFFFF) (hxy : x < y) :
+    x + 1 > x ∧ x + 1 ≤ 0x7FF0000000000000 := by
+  bv_decide

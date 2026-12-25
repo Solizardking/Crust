@@ -29,7 +29,7 @@ SIG_RE = re.compile(
     re.S,
 )
 GENERIC_DELEGATE_RE = re.compile(
-    r"super::generic::(?P<helper>fabs|copysign|fmin|fmax|fminimum|fmaximum|fminimum_num|fmaximum_num|trunc|floor|ceil|round)\s*\("
+    r"super::generic::(?P<helper>fabs|copysign|fmin|fmax|fminimum|fmaximum|fminimum_num|fmaximum_num|trunc|floor|ceil|round|rint_round)\s*\("
 )
 ROUNDEVEN_DELEGATE_RE = re.compile(r"\broundeven_impl\s*\(")
 NEXTAFTER_NAMES = {"nextafterf": 32, "nextafter": 64}
@@ -49,6 +49,7 @@ SUPPORTED_HELPERS = {
     "ceil",
     "round",
     "roundeven",
+    "rint",
     "nextafter",
 }
 

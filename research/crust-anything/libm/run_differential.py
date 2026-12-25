@@ -84,6 +84,8 @@ fn roundf(x: f32) -> f32 { x.round() }
 fn round(x: f64) -> f64 { x.round() }
 fn roundevenf(x: f32) -> f32 { x.round_ties_even() }
 fn roundeven(x: f64) -> f64 { x.round_ties_even() }
+fn rintf(x: f32) -> f32 { x.round_ties_even() }
+fn rint(x: f64) -> f64 { x.round_ties_even() }
 fn nextafterf(x: f32, y: f32) -> f32 {
     if x.is_nan() || y.is_nan() { return x + y; }
     let (mut ux, uy) = (x.to_bits(), y.to_bits());
@@ -142,6 +144,8 @@ fn main() {
             "round" => round(f64::from_bits(x)).to_bits(),
             "roundevenf" => roundevenf(f32::from_bits(x as u32)).to_bits() as u64,
             "roundeven" => roundeven(f64::from_bits(x)).to_bits(),
+            "rintf" => rintf(f32::from_bits(x as u32)).to_bits() as u64,
+            "rint" => rint(f64::from_bits(x)).to_bits(),
             "nextafterf" => nextafterf(f32::from_bits(x as u32), f32::from_bits(y as u32)).to_bits() as u64,
             "nextafter" => nextafter(f64::from_bits(x), f64::from_bits(y)).to_bits(),
             _ => panic!("unknown fn {}", name),
@@ -267,7 +271,7 @@ def py_f16_ref(helper: str, x: int, y: int = 0) -> int:
         step = 1 << (10 - (exp_f - 15))
         frac = x % step
         return (x - frac) + step if frac >= step // 2 else x - frac
-    if helper == "roundeven":
+    if helper in ("roundeven", "rint", "rint_round"):
         mag_x = mag(x)
         exp_f = mag_x >> 10
         if exp_f >= 25:

@@ -39,18 +39,18 @@
   "excluded_cfg_test_mod_blocks": 33,
   "total_active_bodies": 443,
   "status_counts": {
-    "blocked": 402,
-    "lowerable_ieee754_bits": 41
+    "blocked": 399,
+    "lowerable_ieee754_bits": 44
   },
   "blocked_reason_counts": {
     "support_trait_or_infra": 151,
-    "native_float_transcendental_or_bit_ops": 121,
+    "native_float_transcendental_or_bit_ops": 120,
     "unreferenced_legacy_standalone_file": 30,
     "imperative_loop_unsupported_in_core_crust": 27,
     "arch_specific_backend": 24,
     "generic_template_source": 23,
-    "float_width_exceeds_u64_f128": 13,
-    "arch_dispatch_macro_with_transcendental_or_complex_body": 8,
+    "float_width_exceeds_u64_f128": 14,
+    "arch_dispatch_macro_with_transcendental_or_complex_body": 5,
     "generic_function_signature": 3,
     "macro_invocation_unsupported": 1,
     "non_scalar_or_unsupported_signature": 1
@@ -5423,9 +5423,15 @@
         "super::generic::rint_round"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "rint_round",
+        "float_type": "f16",
+        "width": 16,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/rint.rs:18:rintf",
@@ -5444,9 +5450,15 @@
         "super::generic::rint_round"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "rint_round",
+        "float_type": "f32",
+        "width": 32,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/rint.rs:33:rint",
@@ -5465,9 +5477,15 @@
         "super::generic::rint_round"
       ],
       "license": "MIT",
-      "status": "blocked",
-      "blocked_reason": "arch_dispatch_macro_with_transcendental_or_complex_body",
-      "lowering_meta": null
+      "status": "lowerable_ieee754_bits",
+      "blocked_reason": "",
+      "lowering_meta": {
+        "helper": "rint_round",
+        "float_type": "f64",
+        "width": 64,
+        "arity": 1,
+        "has_select_implementation": true
+      }
     },
     {
       "id": "libm/src/math/rint.rs:49:rintf128",
@@ -5487,8 +5505,13 @@
       ],
       "license": "MIT",
       "status": "blocked",
-      "blocked_reason": "native_float_transcendental_or_bit_ops",
-      "lowering_meta": null
+      "blocked_reason": "float_width_exceeds_u64_f128",
+      "lowering_meta": {
+        "helper": "rint_round",
+        "float_type": "f128",
+        "width": 128,
+        "arity": 1
+      }
     },
     {
       "id": "libm/src/math/round.rs:4:roundf16",
