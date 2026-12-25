@@ -12,13 +12,13 @@ Last GitHub sync: 2026-12-24T16:30:17Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 98 | **24.50 SOL** |
-| Available to earn (open, unclaimed) | 0 | 0.00 SOL |
+| **Total pool** | 106 | **26.50 SOL** |
+| Available to earn (open, unclaimed) | 8 | 2.00 SOL |
 | Claimed / active (in progress or awaiting review) | 34 | 8.50 SOL |
 | Accepted, awaiting payout | 64 | 16.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.50 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 26.50 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -122,6 +122,14 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 24.5
 | `MPL-03` | [#588](https://github.com/Solizardking/Crust/issues/588) | Crust × Metaplex: Lifecycle teaching model | [@TANGJIE-0212](https://github.com/TANGJIE-0212) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `MPL-04` | [#589](https://github.com/Solizardking/Crust/issues/589) | Crust × Metaplex: Cross-language evidence | [@oppo2357](https://github.com/oppo2357) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
 | `MPL-05` | [#590](https://github.com/Solizardking/Crust/issues/590) | Crust × Metaplex: Developer onboarding | [@shiki8505-web](https://github.com/shiki8505-web) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activation requested</sub> | — |
+| `PUMP-01` | [#648](https://github.com/Solizardking/Crust/issues/648) | Pump: synthetic quote rounding conformance | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `PUMP-02` | [#649](https://github.com/Solizardking/Crust/issues/649) | Pump: synthetic launch accounting lifecycle | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `JUP-01` | [#650](https://github.com/Solizardking/Crust/issues/650) | Jupiter: deterministic fictional quote normalization | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `JUP-02` | [#651](https://github.com/Solizardking/Crust/issues/651) | Jupiter: synthetic quote precision and rounding | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MET-01` | [#652](https://github.com/Solizardking/Crust/issues/652) | Meteora: synthetic liquidity-position bookkeeping | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `MET-02` | [#653](https://github.com/Solizardking/Crust/issues/653) | Meteora: synthetic fee allocation conformance | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `RAY-01` | [#654](https://github.com/Solizardking/Crust/issues/654) | Raydium: CPMM quote arithmetic reproducibility | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `RAY-02` | [#655](https://github.com/Solizardking/Crust/issues/655) | Raydium: synthetic liquidity share arithmetic | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -292,6 +300,14 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `MPL-03` (#588): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
 - `MPL-04` (#589): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
 - `MPL-05` (#590): Owner-approved research commitment; no escrow or transfer. Maintainer activation required, one active slot per account, offline synthetic scope only.
+- `PUMP-01` (#648): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `PUMP-02` (#649): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `JUP-01` (#650): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `JUP-02` (#651): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `MET-01` (#652): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `MET-02` (#653): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `RAY-01` (#654): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `RAY-02` (#655): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
