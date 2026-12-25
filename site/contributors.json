@@ -599,9 +599,11 @@
           "slot_id": "CL-02",
           "title": "Portable synthetic account fixtures",
           "issue": "https://github.com/Solizardking/Crust/issues/558",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/576",
+            "https://github.com/Solizardking/Crust/pull/576#issuecomment-8078302844",
             "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
           ]
         }

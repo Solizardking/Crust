@@ -626,12 +626,14 @@
       "contributor": "imansetiadi27",
       "issue_url": "https://github.com/Solizardking/Crust/issues/558",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/576",
+        "https://github.com/Solizardking/Crust/pull/576#issuecomment-8078302844",
         "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
       ],
       "reward_sol": 0.25,
       "slot_id": "CL-02",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Portable synthetic account fixtures"
     },
     {
