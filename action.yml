@@ -30,7 +30,7 @@ inputs:
     description: If true, verify-artifact fails unless the symbolic verdict is proved. Needs z3-solver installed in an earlier step.
     default: 'false'
   programs:
-    description: Workspace-relative program files for receipt mode, one per line.
+    description: Program files for receipt mode, one per line. Leave empty for every target/deploy/*.so.
     default: ''
   checks:
     description: Optional commands for receipt mode to run first, one per line. Their text is stored in the receipt, so never put a secret in one.

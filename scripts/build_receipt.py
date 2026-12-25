@@ -24,6 +24,7 @@ import subprocess
 import sys
 
 SCHEMA = "crust-build-receipt/v1"
+BUILT = "target/deploy/*.so"  # where cargo build-sbf and anchor build put programs
 MAX_RECEIPT = 1024 * 1024
 LOCKFILES = ("Cargo.lock", "Anchor.toml", "rust-toolchain.toml", "rust-toolchain")
 TOOLS = {
@@ -115,17 +116,23 @@ def run_check(root, command):
     return {"command": command, "exit_code": code}
 
 
-def create(root, programs, checks=(), files=(), env=os.environ):
+def find_programs(root):
+    return sorted(p.relative_to(root).as_posix() for p in root.glob(BUILT) if p.is_file())
+
+
+def create(root, programs=(), checks=(), files=(), env=os.environ):
     root = Path(root).resolve()
     if Path(git(root, "rev-parse", "--show-toplevel")).resolve() != root:
         raise ReceiptError("root must be the top folder of a git checkout")
-    if not programs:
-        raise ReceiptError("name at least one program file")
     # Checks first: they may build the programs, and they may change tracked files.
     commit = git(root, "rev-parse", "HEAD^{commit}")
     results = [run_check(root, c) for c in checks]
     if git(root, "rev-parse", "HEAD^{commit}") != commit:
         raise ReceiptError("a check moved HEAD to another commit")
+    programs = programs or find_programs(root)
+    if not programs:
+        failed = "".join(f". This check failed: {r['command']}" for r in results if r["exit_code"])
+        raise ReceiptError(f"no program in {BUILT}{failed}. Build first, or name the program files")
     inputs = [name for name in LOCKFILES if (root / name).is_file()]
     inputs += [f for f in files if Path(f).as_posix() not in inputs]
     run = None
@@ -154,6 +161,30 @@ def create(root, programs, checks=(), files=(), env=os.environ):
 
 def encode(receipt):
     return (json.dumps(receipt, indent=2, sort_keys=True, ensure_ascii=False) + "\n").encode()
+
+
+def _code(text):
+    """Text as inline code in a Markdown table cell. The text may come from a pull request."""
+    text = " ".join(text.split())
+    for char in "&<>|`[]":
+        text = text.replace(char, f"&#{ord(char)};")
+    return f"<code>{text}</code>"
+
+
+def summary(receipt, digest):
+    """The receipt as Markdown for a CI run page."""
+    source = receipt["source"]
+    lines = ["### Build receipt", "", f"Commit {_code(source['commit'])}"
+             + (", **with changes to tracked files**" if source["tracked_changes"] else ""),
+             "", "| Program | Bytes | SHA-256 |", "| --- | --- | --- |"]
+    lines += [f"| {_code(p['path'])} | {p['size']:,} | {_code(p['sha256'])} |" for p in receipt["programs"]]
+    if receipt["checks"]:
+        lines += ["", "| Check | Result |", "| --- | --- |"]
+        lines += [f"| {_code(c['command'])} | {'passed' if c['exit_code'] == 0 else 'failed, exit code ' + str(c['exit_code'])} |"
+                  for c in receipt["checks"]]
+    lines += ["", f"Receipt digest {_code(digest)}", "",
+              "This records a build. It is unsigned, and it does not show that a program is safe, audited or deployed.", ""]
+    return "\n".join(lines)
 
 
 def _need(ok, what):
@@ -269,7 +300,8 @@ def main(argv=None):
     commands = parser.add_subparsers(dest="command", required=True)
     make = commands.add_parser("create", help="run checks and record what was built")
     make.add_argument("--root", default=".")
-    make.add_argument("--program", action="append", required=True, help="a built .so, relative to root; repeatable")
+    make.add_argument("--program", action="append", default=[],
+                      help=f"a built .so, relative to root; repeatable (default: every {BUILT})")
     make.add_argument("--file", action="append", default=[], help="another file to record; repeatable")
     make.add_argument("--check", action="append", default=[],
                       help="a command to run first; its text is stored in the receipt; repeatable")

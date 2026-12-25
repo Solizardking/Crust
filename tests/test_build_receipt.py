@@ -51,6 +51,23 @@ class Test(unittest.TestCase):
         self.assertIs(receipt["authorization"], False)
         self.assertEqual(br.encode(receipt), br.encode(self.make(checks=["true"])[0]))
 
+    def test_finds_built_programs(self):
+        with self.assertRaisesRegex(br.ReceiptError, "no program in target/deploy/.*This check failed: false.*Build first"):
+            self.make(programs=[], checks=["false"])
+        receipt, path = self.make(programs=[], checks=[
+            "mkdir -p target/deploy && cp app.so target/deploy/b.so && cp app.so target/deploy/a.so && touch target/deploy/a.json"])
+        self.assertEqual([p["path"] for p in receipt["programs"]], ["target/deploy/a.so", "target/deploy/b.so"])
+        self.assertEqual(self.failures(path), [])
+
+    def test_summary_shows_results_and_escapes_text(self):
+        receipt, _ = self.make(checks=["true # <img src=x> | [a](b) `c`", "exit 3"])
+        text = br.summary(receipt, "d" * 64)
+        self.assertIn(receipt["programs"][0]["sha256"], text)
+        self.assertIn("failed, exit code 3", text)
+        self.assertIn("does not show that a program is safe", text)
+        for raw in ("<img", "| [a]", "`c`"):
+            self.assertNotIn(raw, text)
+
     def test_changed_or_missing_files_fail(self):
         _, path = self.make()
         (self.repo / "app.so").write_bytes(ELF + b"\0")  # same trimmed hash, but another file

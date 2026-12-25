@@ -38,6 +38,9 @@ def _receipt(env):
     print(f"receipt digest {digest}")
     with open(env["GITHUB_OUTPUT"], "a", encoding="utf-8") as out:
         out.write(f"fidelity=build-record-only\npackage-dir=\nreceipt={path}\ndigest={digest}\n")
+    if env.get("GITHUB_STEP_SUMMARY"):
+        with open(env["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as out:
+            out.write(build_receipt.summary(receipt, digest))
     # The receipt is written even when a check fails, so the failure is on record.
     return 1 if any(c["exit_code"] for c in receipt["checks"]) else 0
 
