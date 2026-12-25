@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-25T15:14:03Z",
+  "updated_at": "2026-12-25T17:33:06Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -3271,6 +3271,32 @@
       "note": "Owner-approved 0.25 SOL commitment; not escrowed or paid. One active slot per contributor; existing assignment must finish and be accepted before activation. No deployment or real funds. Maintainer activated, conditional on confirmation no other active assignment across the ecosystem; no payment.",
       "claim_require_star_and_fork": false,
       "activation_comment_url": "https://github.com/Solizardking/Crust/issues/524#issuecomment-8071799902"
+    },
+    {
+    "slot_id": "DOCS-VI-01",
+    "issue": 494,
+    "issue_url": "https://github.com/Solizardking/Crust/issues/494",
+    "round": 6,
+    "title": "Vietnamese README and getting started translation",
+    "scope": "Translate the pinned English README and GETTING_STARTED into Vietnamese; preserve code, links and technical meaning; disclose AI assistance and provide signed-off PR.",
+    "contributor": "EL2244",
+    "contributor_id": 89039806,
+    "contributor_x": null,
+    "status": "active",
+    "stage": "activated_pr_pending",
+    "reward_sol": 0.25,
+    "reward_usdc_equivalent": false,
+    "reward_label": "0.25 SOL",
+    "deadline": "2027-01-06",
+    "activated_at": "2026-12-25T17:33:06Z",
+    "accepted_at": null,
+    "tx_signature": null,
+    "paid_at": null,
+    "paid_asset": null,
+    "paid_amount": null,
+    "note": "Owner-approved 0.25 SOL commitment. Payment follows independent review and acceptance; no escrow or payment. Contributor confirmed no other active assignment in the proposal.",
+    "activation_comment_url": "https://github.com/Solizardking/Crust/issues/494#issuecomment-8072374693",
+    "claim_require_star_and_fork": false
     }
   ],
   "sync_source": "github:Solizardking/Crust"
