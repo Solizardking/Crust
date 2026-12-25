@@ -360,13 +360,15 @@
       "title": "Bitcoin prototype: evidence and reproducibility package"
     },
     {
-      "contributor": null,
+      "contributor": "Consultant97-droid",
       "issue_url": "https://github.com/Solizardking/Crust/issues/551",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/551#issuecomment-8074050242"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BTC-R1",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust-Bitcoin amount and unit parity"
     },
     {
@@ -464,13 +466,15 @@
       "title": "Crust Anything: dtolnay/ryu automatic translation"
     },
     {
-      "contributor": null,
+      "contributor": "wuru960429-art",
       "issue_url": "https://github.com/Solizardking/Crust/issues/517",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/517#issuecomment-8074049834"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CA-06",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust Anything: rust-lang/regex automatic translation"
     },
     {
@@ -500,13 +504,15 @@
       "title": "Crust Anything: serde-rs/json automatic translation"
     },
     {
-      "contributor": null,
+      "contributor": "TANGJIE-0212",
       "issue_url": "https://github.com/Solizardking/Crust/issues/520",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/520#issuecomment-8074050034"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CA-09",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust Anything: image-rs/image automatic translation"
     },
     {
@@ -585,53 +591,63 @@
       "title": "Crust-C: independent shrinker reproducibility review"
     },
     {
-      "contributor": null,
+      "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/557",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/557#issuecomment-8074049301"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Independent P0 client replay"
     },
     {
-      "contributor": null,
+      "contributor": "imansetiadi27",
       "issue_url": "https://github.com/Solizardking/Crust/issues/558",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/558#issuecomment-8074289642"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Portable synthetic account fixtures"
     },
     {
-      "contributor": null,
+      "contributor": "13914047962lyq-ops",
       "issue_url": "https://github.com/Solizardking/Crust/issues/559",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/559#issuecomment-8074289846"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Deterministic synthetic replay transcripts"
     },
     {
-      "contributor": null,
+      "contributor": "mmajjd926-netizen",
       "issue_url": "https://github.com/Solizardking/Crust/issues/560",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/560#issuecomment-8074049529"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-04",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Native host arithmetic research"
     },
     {
-      "contributor": null,
+      "contributor": "satoshi891102",
       "issue_url": "https://github.com/Solizardking/Crust/issues/561",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CL-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Crust Client onboarding and developer experience"
     },
     {
@@ -1001,13 +1017,15 @@
       "title": "Independent replay of the synthetic Crust stake model"
     },
     {
-      "contributor": null,
+      "contributor": "oppo2357",
       "issue_url": "https://github.com/Solizardking/Crust/issues/548",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/548#issuecomment-8074290300"
+      ],
       "reward_sol": 0.25,
       "slot_id": "STK-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activation_requested",
+      "status": "active",
       "title": "Synthetic stake lifecycle reference model"
     },
     {
@@ -1485,5 +1503,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T19:08:41Z"
+  "snapshot": "2026-12-25T19:13:15Z"
 }
