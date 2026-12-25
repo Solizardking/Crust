@@ -8,24 +8,24 @@
       "kind": "local_replay",
       "status": "local_checked",
       "network": "none",
-      "scope": "Python 3 stdlib integer replay of Layout.lean, Funding.lean, and Cranks.lean definitions at 31340bcae425e1399eb7a8a4e8b637e2cb4a1929: 11 synthetic fixtures, 1 mutation check (removing 80h cap), and 200 seeded multi-step histories (1,324 updates).",
+      "scope": "Python 3.14.4 stdlib integer replay of Layout.lean, Funding.lean, Trade.lean (PremiumMoves), and Cranks.lean definitions at 31340bcae425e1399eb7a8a4e8b637e2cb4a1929: 13 synthetic fixtures (incl. mid-silence owedAt preservation & multi-trade silence), 2 negative/regression checks (80h cap removal & old-rule owedAt omission), and 200 seeded multi-step histories (1,291 updates, 2,063 trades).",
       "command": "python3 evidence/percolator-pl02/verify_pl02.py --write-results",
       "artifacts": [
         {
           "path": "evidence/percolator-pl02/README.md",
-          "sha256": "afa85da97ccec9c77a0e9b7ab09a138779c6dbe2ee8435aed2ea6ce23d543923"
+          "sha256": "6630b6f59ec35741f07f774e0d2175800584cc3c6823905d7c29e0bedfa6ec4e"
         },
         {
           "path": "evidence/percolator-pl02/fixtures.json",
-          "sha256": "4b851ab8c9b267f798389790fa754cef892f197713a4c0d4eb448e096f741451"
+          "sha256": "e38b14335b574a18af9ae337985e205ba91789b2d35be6ac4bfc3696e3ca3ba3"
         },
         {
           "path": "evidence/percolator-pl02/verify_pl02.py",
-          "sha256": "3d81026a214c2998622bc66fd1c0ab2545d654595278df875cd0094ffac9dad8"
+          "sha256": "580348814fb33fe695ede4cdc20ad3884dcd3394dd03b1f827c14418dff500bc"
         },
         {
           "path": "evidence/percolator-pl02/results.json",
-          "sha256": "e5160722315c2d78eed2ffb906aeb9dcdff1f5d59ef5121a32234f94026d1b18"
+          "sha256": "5ea951d11272814cd9e9f5658586fb8bf2711001c357966c5d1db2da6b746faa"
         }
       ]
     }

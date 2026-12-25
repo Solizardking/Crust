@@ -2,10 +2,11 @@
 """Deterministic synthetic verifier for PL-02 cumulative funding bounds.
 
 Mirrors the exact integer arithmetic from aeyakovenko/percolator-lean@31340bc
-(Percolator/Layout.lean, Core/Audit/Funding.lean, Core/Audit/Cranks.lean).
-Zero external dependencies; strictly offline and synthetic.
+(Percolator/Layout.lean, Core/Audit/Funding.lean, Core/Audit/Trade.lean,
+Core/Audit/Cranks.lean). Zero external dependencies; strictly offline and synthetic.
 """
 import json
+import platform
 import random
 import sys
 from pathlib import Path
@@ -65,6 +66,25 @@ def sum_sizes(abs_prem: int, speed: int, start_i: int, end_i: int) -> int:
     return n * (first + last) // 2
 
 
+def accrue_owed_delta(
+    *,
+    last_oracle_slot: int,
+    slot: int,
+    premium: int,
+    premium_slot: int,
+    spd: int,
+    apply_outage_cap: bool = True,
+) -> int:
+    """Exact Funding.owedAt(m, slot) - owed(m) at 31340bc."""
+    assert slot >= last_oracle_slot, f"slot {slot} must be >= last_oracle_slot {last_oracle_slot}"
+    dt = slot - last_oracle_slot
+    counted = last_oracle_slot + (min(dt, OUTAGE_CAP_SLOTS) if apply_outage_cap else dt)
+    from_i = max(last_oracle_slot, premium_slot) - premium_slot
+    to_i = counted - premium_slot
+    delta_mag = sum_sizes(abs(premium), spd, from_i, to_i)
+    return sign_int(premium) * delta_mag
+
+
 def run_step(
     *,
     last_oracle_slot: int,
@@ -72,6 +92,8 @@ def run_step(
     new_mark: int,
     slot: int,
     owed: int,
+    trade_delta_sum: int,
+    trade_abs_delta_sum: int,
     premium: int,
     premium_slot: int,
     max_move_bps: int,
@@ -86,12 +108,17 @@ def run_step(
     spd = speed_prem(max_move_bps, cap_bps, fade_slots)
     assert abs(premium) <= top, f"|premium| {abs(premium)} > top {top}"
 
-    counted = last_oracle_slot + (min(dt, OUTAGE_CAP_SLOTS) if apply_outage_cap else dt)
-    from_i = max(last_oracle_slot, premium_slot) - premium_slot
-    to_i = counted - premium_slot
-    delta_mag = sum_sizes(abs(premium), spd, from_i, to_i)
-    delta_owed = sign_int(premium) * delta_mag
-    owed_now = owed + delta_owed
+    update_delta_owed = accrue_owed_delta(
+        last_oracle_slot=last_oracle_slot,
+        slot=slot,
+        premium=premium,
+        premium_slot=premium_slot,
+        spd=spd,
+        apply_outage_cap=apply_outage_cap,
+    )
+    owed_now = owed + update_delta_owed
+    silence_delta_owed = trade_delta_sum + update_delta_owed
+    silence_abs_delta_owed = trade_abs_delta_sum + abs(update_delta_owed)
 
     step_bps = (max_move_bps // 2) if (dt == 1 and max_move_bps > 1) else max_move_bps
     budget = (mark * step_bps) // BPS_DEN
@@ -122,7 +149,9 @@ def run_step(
         "new_mark": new_mark,
         "budget": budget,
         "diff": diff,
-        "delta_owed": delta_owed,
+        "update_delta_owed": update_delta_owed,
+        "silence_delta_owed": silence_delta_owed,
+        "silence_abs_delta_owed": silence_abs_delta_owed,
         "owed_now": owed_now,
         "funding": funding,
         "charged": charged,
@@ -131,12 +160,19 @@ def run_step(
         "top": top,
         "t1_step_lhs": diff * K_SCALE + funding,
         "t1_step_rhs": budget * K_SCALE,
-        "t2_delta_ok": abs(delta_owed) <= top * OUTAGE_CAP_SLOTS,
+        "t2_delta_ok": (
+            abs(silence_delta_owed) <= top * OUTAGE_CAP_SLOTS
+            and silence_abs_delta_owed <= top * OUTAGE_CAP_SLOTS
+        ),
         "t2_left_ok": abs(left) <= top * OUTAGE_CAP_SLOTS,
     }
 
 
-def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
+def evaluate_scenario(
+    sc: dict,
+    apply_outage_cap: bool = True,
+    record_owed_on_trade: bool = True,
+) -> dict:
     last_slot = sc["initial_slot"]
     mark = sc["initial_mark"]
     max_mark = sc["max_mark"]
@@ -145,6 +181,7 @@ def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
     fade_slots = sc["fadeSlots"]
     empty = sc["empty"]
     top = top_prem(max_move_bps, cap_bps)
+    spd = speed_prem(max_move_bps, cap_bps, fade_slots)
 
     owed = 0
     premium = 0
@@ -152,13 +189,44 @@ def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
     sum_abs_delta = 0
     sum_charged = 0
     sum_funding = 0
+    total_trades = 0
     step_results = []
 
     for st in sc["steps"]:
-        tb = st.get("trade_before")
-        if tb is not None:
+        trades = st.get("trades_before")
+        if trades is None:
+            tb = st.get("trade_before")
+            trades = [tb] if tb is not None else []
+        trade_delta_sum = 0
+        trade_abs_delta_sum = 0
+        prev_trade_slot = last_slot
+        for tb in trades:
+            tslot = tb["trade_slot"]
+            assert prev_trade_slot <= tslot <= st["slot"], (
+                f"trade_slot {tslot} out of order in [{prev_trade_slot}, {st['slot']}]"
+            )
+            if record_owed_on_trade:
+                if empty:
+                    t_delta = -owed
+                    owed = 0
+                else:
+                    # Trade.lean PremiumMoves: write Funding.owedAt(m, slot) before replacing premium.
+                    t_delta = accrue_owed_delta(
+                        last_oracle_slot=last_slot,
+                        slot=tslot,
+                        premium=premium,
+                        premium_slot=premium_slot,
+                        spd=spd,
+                        apply_outage_cap=apply_outage_cap,
+                    )
+                    owed += t_delta
+                    trade_delta_sum += t_delta
+                    trade_abs_delta_sum += abs(t_delta)
             premium = tb["premium_bps"] * (PREM_FULL // BPS_DEN)
-            premium_slot = tb["trade_slot"]
+            premium_slot = tslot
+            prev_trade_slot = tslot
+            total_trades += 1
+
         assert mark <= max_mark, f"mark {mark} > max_mark {max_mark}"
         res = run_step(
             last_oracle_slot=last_slot,
@@ -166,6 +234,8 @@ def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
             new_mark=st["new_mark"],
             slot=st["slot"],
             owed=owed,
+            trade_delta_sum=trade_delta_sum,
+            trade_abs_delta_sum=trade_abs_delta_sum,
             premium=premium,
             premium_slot=premium_slot,
             max_move_bps=max_move_bps,
@@ -175,7 +245,7 @@ def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
             apply_outage_cap=apply_outage_cap,
         )
         step_results.append(res)
-        sum_abs_delta += abs(res["delta_owed"])
+        sum_abs_delta += res["silence_abs_delta_owed"]
         sum_charged += res["charged"]
         sum_funding += res["funding"]
         owed = res["left"]
@@ -196,6 +266,7 @@ def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
         "id": sc["id"],
         "dt_total": dt_total,
         "steps": len(step_results),
+        "trades": total_trades,
         "sum_abs_delta": sum_abs_delta,
         "sum_charged": sum_charged,
         "final_left": owed,
@@ -212,6 +283,7 @@ def evaluate_scenario(sc: dict, apply_outage_cap: bool = True) -> dict:
 def run_seeded_stress(seed: int = 20261225, histories: int = 200) -> dict:
     rng = random.Random(seed)
     total_steps = 0
+    total_trades = 0
     for _ in range(histories):
         max_move_bps = rng.randint(1, 1500)
         cap_bps = rng.randint(0, 1000)
@@ -233,13 +305,18 @@ def run_seeded_stress(seed: int = 20261225, histories: int = 200) -> dict:
             if abs(new_mark - mark) > budget:
                 new_mark = mark
             max_mark = max(max_mark, new_mark)
-            tb = None
-            if rng.random() < 0.7:
-                prem_bps = rng.randint(-eff_bps, eff_bps) if eff_bps > 0 else 0
-                trade_slot = rng.randint(slot, slot + dt)
-                tb = {"premium_bps": prem_bps, "trade_slot": trade_slot}
+            n_trades = rng.choices([0, 1, 2, 3, 4], weights=[20, 30, 25, 15, 10])[0]
+            trade_slots = sorted(rng.randint(slot, slot + dt) for _ in range(n_trades))
+            trades = [
+                {
+                    "premium_bps": rng.randint(-eff_bps, eff_bps) if eff_bps > 0 else 0,
+                    "trade_slot": ts,
+                }
+                for ts in trade_slots
+            ]
+            total_trades += n_trades
             slot += dt
-            steps.append({"slot": slot, "new_mark": new_mark, "trade_before": tb})
+            steps.append({"slot": slot, "new_mark": new_mark, "trades_before": trades})
             mark = new_mark
         sc = {
             "id": "stress",
@@ -252,10 +329,16 @@ def run_seeded_stress(seed: int = 20261225, histories: int = 200) -> dict:
             "max_mark": max_mark,
             "steps": steps,
         }
-        out = evaluate_scenario(sc, apply_outage_cap=True)
+        out = evaluate_scenario(sc, apply_outage_cap=True, record_owed_on_trade=True)
         assert out["all_ok"], f"Stress failure: {out}"
         total_steps += n_steps
-    return {"seed": seed, "histories": histories, "total_steps": total_steps, "all_ok": True}
+    return {
+        "seed": seed,
+        "histories": histories,
+        "total_steps": total_steps,
+        "total_trades": total_trades,
+        "all_ok": True,
+    }
 
 
 def main() -> int:
@@ -264,18 +347,32 @@ def main() -> int:
     assert PREM_FULL % K_SCALE == 0
 
     data = json.loads(FIXTURES_PATH.read_text())
-    results = [evaluate_scenario(sc, apply_outage_cap=True) for sc in data["scenarios"]]
+    results = [
+        evaluate_scenario(sc, apply_outage_cap=True, record_owed_on_trade=True)
+        for sc in data["scenarios"]
+    ]
     all_scenarios_ok = all(r["all_ok"] for r in results)
 
-    # Mutation check: removing the 80h cap on S04_outage_100h_single_step MUST fail T2
+    # Mutation check #1: removing the 80h cap on S04_outage_100h_single_step MUST fail T2
     s04 = next(sc for sc in data["scenarios"] if sc["id"] == "S04_outage_100h_single_step")
-    mutated = evaluate_scenario(s04, apply_outage_cap=False)
-    mutation_caught = not mutated["t2_ok"]
+    mutated_cap = evaluate_scenario(s04, apply_outage_cap=False, record_owed_on_trade=True)
+    mutation_cap_caught = not mutated_cap["t2_ok"]
+
+    # Mutation check #2: old rule (skipping owedAt write on trade) on S12 MUST drop pre-trade funding
+    s12 = next(sc for sc in data["scenarios"] if sc["id"] == "S12_mid_silence_trade_preserves_owed")
+    s12_exact = evaluate_scenario(s12, apply_outage_cap=True, record_owed_on_trade=True)
+    s12_old = evaluate_scenario(s12, apply_outage_cap=True, record_owed_on_trade=False)
+    old_rule_dropped_funding = (
+        s12_exact["sum_funding"] > 0
+        and s12_old["sum_funding"] == 0
+        and s12_exact["sum_abs_delta"] > s12_old["sum_abs_delta"]
+    )
 
     stress = run_seeded_stress()
     summary = {
-        "schema": "percolator-pl02-results/v1",
+        "schema": "percolator-pl02-results/v2",
         "source_commit": data["source_commit"],
+        "python_version": platform.python_version(),
         "constants": {
             "K_SCALE": K_SCALE,
             "BPS_DEN": BPS_DEN,
@@ -287,21 +384,31 @@ def main() -> int:
         "scenarios_passed": sum(1 for r in results if r["all_ok"]),
         "scenarios_total": len(results),
         "all_scenarios_ok": all_scenarios_ok,
-        "mutation_check_s04_no_80h_cap_caught": mutation_caught,
+        "mutation_check_s04_no_80h_cap_caught": mutation_cap_caught,
+        "old_rule_check_s12": {
+            "exact_sum_abs_delta": s12_exact["sum_abs_delta"],
+            "exact_sum_funding": s12_exact["sum_funding"],
+            "old_rule_sum_abs_delta": s12_old["sum_abs_delta"],
+            "old_rule_sum_funding": s12_old["sum_funding"],
+            "dropped_pre_trade_funding": old_rule_dropped_funding,
+        },
         "stress": stress,
         "scenarios": results,
     }
     if "--write-results" in sys.argv:
         RESULTS_PATH.write_text(json.dumps(summary, indent=2) + "\n")
     print(json.dumps({
+        "python_version": summary["python_version"],
         "scenarios_passed": summary["scenarios_passed"],
         "scenarios_total": summary["scenarios_total"],
-        "mutation_caught": mutation_caught,
+        "mutation_cap_caught": mutation_cap_caught,
+        "old_rule_s12_dropped_funding": old_rule_dropped_funding,
         "stress_histories": stress["histories"],
         "stress_steps": stress["total_steps"],
-        "all_ok": all_scenarios_ok and mutation_caught and stress["all_ok"],
+        "stress_trades": stress["total_trades"],
+        "all_ok": all_scenarios_ok and mutation_cap_caught and old_rule_dropped_funding and stress["all_ok"],
     }, indent=2))
-    return 0 if (all_scenarios_ok and mutation_caught and stress["all_ok"]) else 1
+    return 0 if (all_scenarios_ok and mutation_cap_caught and old_rule_dropped_funding and stress["all_ok"]) else 1
 
 
 if __name__ == "__main__":

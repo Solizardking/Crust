@@ -16,7 +16,7 @@
       "initial_mark": 100000000,
       "max_mark": 100000000,
       "steps": [
-        { "slot": 1000000, "new_mark": 105000000, "trade_before": { "premium_bps": 300, "trade_slot": 2000 } }
+        { "slot": 1000000, "new_mark": 105000000, "trades_before": [{ "premium_bps": 300, "trade_slot": 2000 }] }
       ]
     },
     {
@@ -30,8 +30,8 @@
       "initial_mark": 100000000,
       "max_mark": 104000000,
       "steps": [
-        { "slot": 5001, "new_mark": 104000000, "trade_before": null },
-        { "slot": 12000, "new_mark": 104000000, "trade_before": { "premium_bps": 1000, "trade_slot": 5001 } }
+        { "slot": 5001, "new_mark": 104000000, "trades_before": [] },
+        { "slot": 12000, "new_mark": 104000000, "trades_before": [{ "premium_bps": 1000, "trade_slot": 5001 }] }
       ]
     },
     {
@@ -45,8 +45,8 @@
       "initial_mark": 50000000,
       "max_mark": 51000000,
       "steps": [
-        { "slot": 82000, "new_mark": 51000000, "trade_before": { "premium_bps": 200, "trade_slot": 10000 } },
-        { "slot": 154000, "new_mark": 51000000, "trade_before": null }
+        { "slot": 82000, "new_mark": 51000000, "trades_before": [{ "premium_bps": 200, "trade_slot": 10000 }] },
+        { "slot": 154000, "new_mark": 51000000, "trades_before": [] }
       ]
     },
     {
@@ -60,7 +60,7 @@
       "initial_mark": 100000000,
       "max_mark": 100000000,
       "steps": [
-        { "slot": 901000, "new_mark": 100000000, "trade_before": { "premium_bps": 1000, "trade_slot": 1000 } }
+        { "slot": 901000, "new_mark": 100000000, "trades_before": [{ "premium_bps": 1000, "trade_slot": 1000 }] }
       ]
     },
     {
@@ -74,7 +74,7 @@
       "initial_mark": 250000000,
       "max_mark": 250000000,
       "steps": [
-        { "slot": 9000000, "new_mark": 250000000, "trade_before": { "premium_bps": -600, "trade_slot": 500000 } }
+        { "slot": 9000000, "new_mark": 250000000, "trades_before": [{ "premium_bps": -600, "trade_slot": 500000 }] }
       ]
     },
     {
@@ -88,7 +88,7 @@
       "initial_mark": 100000000,
       "max_mark": 100000000,
       "steps": [
-        { "slot": 800100, "new_mark": 100000000, "trade_before": { "premium_bps": 400, "trade_slot": 100 } }
+        { "slot": 800100, "new_mark": 100000000, "trades_before": [{ "premium_bps": 400, "trade_slot": 100 }] }
       ]
     },
     {
@@ -102,7 +102,7 @@
       "initial_mark": 100000000,
       "max_mark": 100000000,
       "steps": [
-        { "slot": 82000, "new_mark": 100000000, "trade_before": { "premium_bps": 1000, "trade_slot": 10000 } }
+        { "slot": 82000, "new_mark": 100000000, "trades_before": [{ "premium_bps": 1000, "trade_slot": 10000 }] }
       ]
     },
     {
@@ -116,10 +116,10 @@
       "initial_mark": 80000000,
       "max_mark": 80000000,
       "steps": [
-        { "slot": 18000, "new_mark": 80000000, "trade_before": { "premium_bps": 500, "trade_slot": 0 } },
-        { "slot": 36000, "new_mark": 80000000, "trade_before": null },
-        { "slot": 54000, "new_mark": 80000000, "trade_before": null },
-        { "slot": 72000, "new_mark": 80000000, "trade_before": null }
+        { "slot": 18000, "new_mark": 80000000, "trades_before": [{ "premium_bps": 500, "trade_slot": 0 }] },
+        { "slot": 36000, "new_mark": 80000000, "trades_before": [] },
+        { "slot": 54000, "new_mark": 80000000, "trades_before": [] },
+        { "slot": 72000, "new_mark": 80000000, "trades_before": [] }
       ]
     },
     {
@@ -133,10 +133,10 @@
       "initial_mark": 100000000,
       "max_mark": 105000000,
       "steps": [
-        { "slot": 37000, "new_mark": 102000000, "trade_before": { "premium_bps": 500, "trade_slot": 1000 } },
-        { "slot": 73000, "new_mark": 101000000, "trade_before": { "premium_bps": -500, "trade_slot": 37000 } },
-        { "slot": 109000, "new_mark": 105000000, "trade_before": { "premium_bps": 500, "trade_slot": 73000 } },
-        { "slot": 145000, "new_mark": 103000000, "trade_before": { "premium_bps": -500, "trade_slot": 109000 } }
+        { "slot": 37000, "new_mark": 102000000, "trades_before": [{ "premium_bps": 500, "trade_slot": 1000 }] },
+        { "slot": 73000, "new_mark": 101000000, "trades_before": [{ "premium_bps": -500, "trade_slot": 37000 }] },
+        { "slot": 109000, "new_mark": 105000000, "trades_before": [{ "premium_bps": 500, "trade_slot": 73000 }] },
+        { "slot": 145000, "new_mark": 103000000, "trades_before": [{ "premium_bps": -500, "trade_slot": 109000 }] }
       ]
     },
     {
@@ -150,7 +150,7 @@
       "initial_mark": 100000000,
       "max_mark": 110000000,
       "steps": [
-        { "slot": 72000, "new_mark": 110000000, "trade_before": { "premium_bps": 0, "trade_slot": 0 } }
+        { "slot": 72000, "new_mark": 110000000, "trades_before": [{ "premium_bps": 0, "trade_slot": 0 }] }
       ]
     },
     {
@@ -164,8 +164,52 @@
       "initial_mark": 1000000000000,
       "max_mark": 1000000000000,
       "steps": [
-        { "slot": 720000, "new_mark": 1000000000000, "trade_before": { "premium_bps": 1000, "trade_slot": 0 } },
-        { "slot": 1440000, "new_mark": 1000000000000, "trade_before": null }
+        { "slot": 720000, "new_mark": 1000000000000, "trades_before": [{ "premium_bps": 1000, "trade_slot": 0 }] },
+        { "slot": 1440000, "new_mark": 1000000000000, "trades_before": [] }
+      ]
+    },
+    {
+      "id": "S12_mid_silence_trade_preserves_owed",
+      "description": "Trade lands at slot 36,000 while +500 bps funding is accruing; PremiumMoves writes owedAt before resetting premium to 0 bps. Old rule silently drops all pre-trade funding.",
+      "maxMoveBps": 1000,
+      "capBps": 500,
+      "fadeSlots": 0,
+      "empty": false,
+      "initial_slot": 0,
+      "initial_mark": 100000000,
+      "max_mark": 100000000,
+      "steps": [
+        {
+          "slot": 72000,
+          "new_mark": 100000000,
+          "trades_before": [
+            { "premium_bps": 500, "trade_slot": 0 },
+            { "premium_bps": 0, "trade_slot": 36000 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "S13_multi_trade_within_single_silence",
+      "description": "Four trades at different slots and signs inside one 100h oracle silence (>720,000 cap); every segment is flushed at its trade slot and total gross accrual stays <= top * 720,000.",
+      "maxMoveBps": 1000,
+      "capBps": 600,
+      "fadeSlots": 0,
+      "empty": false,
+      "initial_slot": 1000,
+      "initial_mark": 100000000,
+      "max_mark": 100000000,
+      "steps": [
+        {
+          "slot": 901000,
+          "new_mark": 100000000,
+          "trades_before": [
+            { "premium_bps": 600, "trade_slot": 1000 },
+            { "premium_bps": -300, "trade_slot": 181000 },
+            { "premium_bps": 600, "trade_slot": 421000 },
+            { "premium_bps": -600, "trade_slot": 750000 }
+          ]
+        }
       ]
     }
   ]
