@@ -42,7 +42,7 @@
  },
  "comparison": {
   "interpreter": {
-   "equal": 671863,
+   "equal": 671985,
    "equal_by_function": {
     "ceil_log2_pow5": 3529,
     "decimal_length17": 2287,
@@ -53,7 +53,7 @@
     "log10_pow2": 1651,
     "log10_pow5": 2621,
     "log2_pow5": 3529,
-    "mul_shift_32": 531099,
+    "mul_shift_32": 531221,
     "multiple_of_power_of_2": 22800,
     "multiple_of_power_of_2_32": 7056,
     "multiple_of_power_of_5": 53350,
@@ -84,7 +84,7 @@
    "first_mismatches": []
   },
   "python": {
-   "equal": 671863,
+   "equal": 671985,
    "equal_by_function": {
     "ceil_log2_pow5": 3529,
     "decimal_length17": 2287,
@@ -95,7 +95,7 @@
     "log10_pow2": 1651,
     "log10_pow5": 2621,
     "log2_pow5": 3529,
-    "mul_shift_32": 531099,
+    "mul_shift_32": 531221,
     "multiple_of_power_of_2": 22800,
     "multiple_of_power_of_2_32": 7056,
     "multiple_of_power_of_5": 53350,
@@ -135,19 +135,19 @@
   "ryu.crust": "173ac0fd01b1485f7f4095b1393019a2185020edba15661a77e77825d7a29e75",
   "inventory.tsv": "194ea0f62e50352e6df08d8f86519918a363cd7e39cbfd4c57120efcf3407d79",
   "rust_traps.tsv": "c1d1477566a6dd99cf513229489683f121a2e7ee4a9385a85bf7ccef5ed51b40",
-  "mutations.tsv": "7b5e15193f485135400aa1946aa39ed40c3a7dcc75ddb007f494e08b29887820",
+  "mutations.tsv": "57bffd1a487dcdec55f5708eab2ca8368743ed5ac2df6484e391e084581a2191",
   "upstream/common.rs": "cae347e97fc30c50a964f80425e8c3e69ece2b8ab81f9b81b9baa7fcec64a001",
   "upstream/d2s.rs": "f2612785ebe510c935b979dc5f66f6b8c818ca8a4cf0364ce1fe1d41fea39592",
   "upstream/d2s_intrinsics.rs": "bbf15472f4299942312e80a992cbc2f47f85f17ed193f24084534434dbfb26e7",
   "upstream/f2s_intrinsics.rs": "4667c34aab7637f2330df7bbd4c178c0ba1dd5854ff15b9a36a96fd5f527fb66",
-  "rust_output.tsv": "ae34bdfea3cecf41996028cfb4837755cc0632e3a82c03e414eb0be460599169",
+  "rust_output.tsv": "82989ea04c505981694fdc74762cd6331d2c9840bc8302b12d302c214b597c61",
   "python_backend": "07cc66242479baea19f28937f42128c27569070aa5d6250b065ddd7123fd3147",
-  "lower.py": "6ead771bd891cf1b31867099325181a5dc6b42e2f44c07ebbed340327382aac4",
+  "lower.py": "88780c2086acbf76c4f23f66613a626b1235cb48720ef3acdab43315a7dc0668",
   "compare.py": "143961d4cdf4e91138bf68d68930c9ae66108648e48ed5ab7bc8484a6bcece52",
   "mutation.py": "e19db03034df8c38cb296f5014c5bcd5cc7ae7d54e51f0ff2d508ed53f37f08b",
   "replay.py": "ee2e78d06b021451ad415d16e3514b1af4f434f46133b29f97e76c7d2629126e",
   "oracle/Cargo.toml": "58daa24aa9e72aa819d58eabc281bb46191baee3cc4592db0d076ed37c39df88",
   "oracle/Cargo.lock": "4bb6f86a1ea3d9f9547df58a452d95f309159366caa15ef5be62c1237a01a29c",
-  "oracle/src/main.rs": "681a72ec53ef7d323a6b40857c8aeb8eb4e2d82a96251da824128b84c4be1bbe"
+  "oracle/src/main.rs": "b7dda2ca534298f1f0aabf5fc559337bc405a483bd50a79c7d2e2c36d41ea0b0"
  }
 }

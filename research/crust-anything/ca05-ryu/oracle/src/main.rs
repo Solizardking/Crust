@@ -420,17 +420,13 @@ fn normal() -> io::Result<()> {
     out.flush()
 }
 
-/// Conservative precondition check for mul_shift_32, computed independently of
-/// the ryu code: 33 <= shift <= 95, and m * factor <= u32::MAX * 2^shift.
-/// The value computed by mul_shift_32 is at most floor(m * factor / 2^shift),
-/// so this guarantees shifted_sum <= u32::MAX.
+/// Exact precondition check for mul_shift_32, computed independently of the
+/// ryu code: 33 <= shift <= 95, and floor(m * factor / 2^shift) <= u32::MAX.
 fn mul_shift_32_safe(m: u32, factor: u64, shift: i32) -> bool {
     if shift < 33 || shift > 95 {
         return false;
     }
-    let product = m as u128 * factor as u128;
-    let limit = (u32::MAX as u128) << (shift as u32);
-    product <= limit
+    (m as u128 * factor as u128) >> shift <= u32::MAX as u128
 }
 
 // ---------------------------------------------------------------------------

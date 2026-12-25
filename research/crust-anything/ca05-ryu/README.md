@@ -9,7 +9,7 @@ They are the integer helpers. **It cannot format a float yet.**
 | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | 40 | 23 | 17 | 17 | 17 | 17 | 0 |
 
-The original Rust functions and the generated Crust gave the same answer for all 671,863 different
+The original Rust functions and the generated Crust gave the same answer for all 671,985 different
 inputs, in the Crust interpreter and in the generated Python. Rust also panicked on 68 bad inputs.
 Crust trapped on 56 of them. The other 12 have a negative `i32`, which a Crust `u64` cannot hold.
 
@@ -33,7 +33,7 @@ functions to translate is fixed, but no rule depends on a function's name. Unkno
 translation. The replay also runs the translator on the other 23 functions. It refuses all of them.
 
 * `u32`, `u64` and non-negative `i32` become `u64` with range checks.
-* `debug_assert!` becomes `assert`. Shifts become multiplication or division by a power of two.
+* `debug_assert!` becomes `assert`. `x >> p` becomes `x / 2^p`, and `x & ((1 << p) - 1)` becomes `x % 2^p`.
 * A `loop` with `break` becomes a recursive function.
 * Two helpers, `pow2` and `wrapping_mul_u64`, are handwritten. They are not in the count of 17.
 
@@ -111,4 +111,4 @@ which was written for rustc 1.95.0. It works here with 1.93.0 and `RUSTC_BOOTSTR
 ryu is by David Tolnay, translated from Ulf Adams' C code, under
 [Apache-2.0](LICENSE-APACHE) or [BSL-1.0](LICENSE-BOOST). The translated code keeps those terms.
 New code here is offered under Apache-2.0. AI assistance: Anthropic Claude wrote the translator, tests
-and this text. xAI Grok wrote the Rust oracle. All data is synthetic, and no live system was used.
+and this text. xAI Grok wrote the Rust oracle and reviewed the result. All data is synthetic, and no live system was used.

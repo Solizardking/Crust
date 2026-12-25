@@ -243,7 +243,7 @@ mul_shift_32	11:29 + -> -	detected	mul_shift_32(1, 4294967296, 33): Rust 0, Crus
 mul_shift_32	12:37 - -> +	detected	mul_shift_32(0, 0, 33): Rust 0, Crust trap: assertion failed
 mul_shift_32	12:39 32 -> 33	detected	mul_shift_32(4294967295, 18446744073709551615, 96): Rust panic, Crust 1
 mul_shift_32	12:39 32 -> 31	detected	mul_shift_32(4294967295, 18446744073709551615, 63): Rust panic, Crust 4294967294
-mul_shift_32	13:31 <= -> <	detected	mul_shift_32(4294967295, 8589934592, 33): Rust 4294967295, Crust trap: assertion failed
+mul_shift_32	13:31 <= -> <	detected	mul_shift_32(2, 18446744073709551615, 33): Rust 4294967295, Crust trap: assertion failed
 pow2	2:10 == -> !=	detected	multiple_of_power_of_2(1, 0): Rust true, Crust trap: u64 overflow/underflow
 pow2	2:13 0 -> 1	detected	multiple_of_power_of_2(1, 0): Rust true, Crust trap: u64 overflow/underflow
 pow2	2:17 1 -> 2	detected	multiple_of_power_of_2(1, 0): Rust true, Crust False

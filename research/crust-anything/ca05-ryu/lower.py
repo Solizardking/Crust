@@ -355,6 +355,8 @@ class Function:
             rest = items[index + 1:]
             if item[0] in ("let", "const"):
                 _, name, mutable, kind, value = item
+                if again and name in again[2]:  # the next call would pass the inner variable
+                    raise Unsupported(f"{name} is declared again inside a loop")
                 text, kind = self.emit(value, out, kind)
                 self.env[name] = (self.bind(out, text, name), kind, mutable)
             elif item[0] == "set":
@@ -390,6 +392,8 @@ class Function:
         state = [name for name, (_, _, mutable) in self.env.items() if mutable]
         if leave not in state or self.env[leave][1] != want or "('break',)" not in repr(body):
             raise Unsupported("loop state")
+        if any(self.env[v][1] == "bool" for v in state):
+            raise Unsupported("bool as loop state")
         name = f"{self.name}_loop"
         start = f"{name}({', '.join(self.env[v][0] for v in state)})"
         saved = self.env, self.used

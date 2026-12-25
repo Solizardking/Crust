@@ -127,6 +127,8 @@ class Ca05Tests(unittest.TestCase):
             "fn f(x: u64) -> bool { x > 1 && x < 3 }",
             "fn f(mut x: u64) -> u64 { while x > 1 { x = 1; } x }",
             "fn f(mut x: u64) -> u64 { loop { x = 1; } x }",
+            "fn f(mut x: u64) -> u64 { loop { let x = 1; if x == 1 { break; } } x }",
+            "fn f(mut x: u64, mut b: bool) -> u64 { loop { if x == 1 { break; } x = 1; } x }",
             "fn f(x: u32) -> u32 { 4294967296 }",
         ):
             with self.subTest(body), self.assertRaises(translator.Unsupported):
