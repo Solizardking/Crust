@@ -1,0 +1,13 @@
+{
+  "calls_per_backend": 5548,
+  "evidence_level": "bounded synthetic differential tests, no kernel proof",
+  "fixture_sha256": "67ae2ea5d1819fe079f95ec8b615cfaa87dbddfc79b06efd0983e474ad8de7e2",
+  "generated_python_sha256": "921dad94373ea0b6d4641d312f6978d63b394799d984c72a5d970b94b675a6e5",
+  "invalid_calls_rejected_across_backends": 24,
+  "mismatches": 0,
+  "negative_control_mismatches": 567,
+  "python": "3.12.16",
+  "schema": "crust/fictional-service-economics/v1",
+  "source_sha256": "122681a6f2af844f94675173b045253284492d2a348dc309926d29e68d624370",
+  "unique_valid_inputs": 1387
+}
