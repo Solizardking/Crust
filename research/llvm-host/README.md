@@ -15,6 +15,8 @@ The recorded local run compared 10,081 boundary/seeded inputs per optimization l
 
 ## Next: C++ × Zig × Crust incremental -O3
 
+Steps 1 to 4 now have a sandboxed version with declared, pinned toolchains and Bazel-cached ThinLTO in [`hermetic/`](hermetic/README.md).
+
 1. Pin mutually compatible Clang, Zig LLVM and LLVM toolchain versions, Bazel version, target triple, data layout and C ABI. Keep toolchains declared inputs; record their hashes. Select a separate experimental host backend, never replace the existing sBPF proof path.
 2. Add a small Bazel workspace with separate targets for the Crust frontend, C++ and Zig modules. Initially link native objects; then emit compatible LLVM bitcode for the supported subset and compare direct object linkage with ThinLTO. Zig/Bazel are not installed in the current lab, so those steps are not demonstrated here.
 3. Use per-module action outputs and content-addressed cache keys including transitive interfaces, target, compiler flags, dependency manifests and toolchain identities. Add a local ThinLTO cache; do not reuse cache entries across incompatible toolchain/target states. Start with one edited leaf and compare cold, warm no-op, leaf edit and shared-interface edit against ordinary O3 rebuilds. Inspect Bazel action graph and compiler timings, not just final wall time. Add empty-cache reproducibility checks.

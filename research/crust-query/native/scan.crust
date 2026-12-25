@@ -1,0 +1,41 @@
+// CQ's grammar and arithmetic for one JSON array of exact integers in [0, 2^53).
+// Every assert is a refusal: malformed or unsupported input never yields a value.
+//
+// States: 0 before '['   1 just after '['   2 in a number   3 in a lone zero
+//         4 after ','    5 after a finished value            6 after ']'
+
+fn step(state: u64, byte: u64) -> u64 {
+    if byte >= 48 && byte <= 57 {
+        // A leading zero may not be followed by another digit.
+        if state == 2 { 2 } else {
+            assert(state == 1 || state == 4);
+            if byte == 48 { 3 } else { 2 }
+        }
+    } else { if byte == 44 {
+        assert(state == 2 || state == 3 || state == 5);
+        4
+    } else { if byte == 93 {
+        assert(state == 1 || state == 2 || state == 3 || state == 5);
+        6
+    } else { if byte == 91 {
+        assert(state == 0);
+        1
+    } else {
+        // JSON whitespace: space, tab, line feed, carriage return.
+        assert(byte == 32 || byte == 9 || byte == 10 || byte == 13);
+        if state == 2 || state == 3 { 5 } else { state }
+    } } } }
+}
+
+// Append one digit. step() has already accepted the byte as a digit.
+fn digit(value: u64, byte: u64) -> u64 {
+    let next = value * 10 + (byte - 48);
+    assert(next < 9007199254740992);
+    next
+}
+
+fn accumulate(sum: u64, value: u64) -> u64 {
+    let next = sum + value;
+    assert(next < 9007199254740992);
+    next
+}

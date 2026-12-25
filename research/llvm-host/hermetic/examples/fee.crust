@@ -1,0 +1,6 @@
+// Basis-point fee, rounded up so the pool never undercharges.
+fn fee(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 10000);
+    if amount == 0 || bps == 0 { return 0; };
+    (amount * bps - 1) / 10000 + 1
+}
