@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "DM @crustlanguage on X",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-25T17:39:32Z",
+  "updated_at": "2026-12-25T17:45:30Z",
   "synced_at": "2026-12-24T16:30:17Z",
   "issues": {
     "108": {
@@ -2659,21 +2659,23 @@
       "contributor": "Sa7cez",
       "contributor_id": 6422381,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-25T01:06:53Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-25T16:53:24Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "MagicBlock round slot MB-02. Not sponsored by MagicBlock. Activated, conditional on no other active slot. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only.",
+      "note": "MagicBlock round slot MB-02. Not sponsored by MagicBlock. Activated, conditional on no other active slot. Star and fork Solizardking/Crust to claim payout at bounty.crust.trade/claim. Offline research only. Accepted by maintainer for scoped compiled-program synthetic settlement tests on pinned reference, with receipt and output reviewed. Independent rebuild not claimed; no live network assurance. Payout pending; no payment recorded.",
       "claim_require_star_and_fork": true,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/419#issuecomment-8051695913"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/419#issuecomment-8051695913",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/484",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/484#issuecomment-8071602475"
     },
     {
       "slot_id": "MB-03",
