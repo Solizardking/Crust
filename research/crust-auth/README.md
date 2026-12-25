@@ -26,3 +26,7 @@ No authentication tokens, wallet keys, secrets, or real account records are used
 ## Community research
 
 Potential non-funded tasks: documentation parity, local synthetic policy model, independent fixture replay, and usability of the developer onboarding mockup. Any actual bounty needs explicit budget and activation approval; production security research and exploit testing are excluded.
+
+## P0 synthetic policy fixture (implemented)
+
+The three pure fictional community-policy predicates in `policy.crust` were parsed, type-checked and interpreted for all 20 truth-table rows; all matched a Python boolean reference. Two tests passed; two receipts were byte-identical. Run `python3 -B research/crust-auth/test_policy.py` from the repository root. The receipt hash is `ded3ea7ada275ea9ff1c57ef76390f0ca2ab0f6af28233389a395441ab429bf0`. These are educational rules over fictional facts, not access control over actual resources, a formal proof or an auth implementation. The portable design is Solana-first with future separately reviewed provider adapters, not a claim of multichain authentication today.
