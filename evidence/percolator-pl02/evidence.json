@@ -1,0 +1,41 @@
+{
+  "schema": "solana-evidence/v1",
+  "project": "crust",
+  "source_commit": "31340bcae425e1399eb7a8a4e8b637e2cb4a1929",
+  "question": "PL-02: Do the abstract cumulative funding accounting bounds from percolator-lean#474 (per-update step bound, 80h single-outage cap, cumulative interval ceiling) hold across synthetic integer histories?",
+  "evidence": [
+    {
+      "kind": "local_replay",
+      "status": "local_checked",
+      "network": "none",
+      "scope": "Python 3 stdlib integer replay of Layout.lean, Funding.lean, and Cranks.lean definitions at 31340bcae425e1399eb7a8a4e8b637e2cb4a1929: 11 synthetic fixtures, 1 mutation check (removing 80h cap), and 200 seeded multi-step histories (1,324 updates).",
+      "command": "python3 evidence/percolator-pl02/verify_pl02.py --write-results",
+      "artifacts": [
+        {
+          "path": "evidence/percolator-pl02/README.md",
+          "sha256": "afa85da97ccec9c77a0e9b7ab09a138779c6dbe2ee8435aed2ea6ce23d543923"
+        },
+        {
+          "path": "evidence/percolator-pl02/fixtures.json",
+          "sha256": "4b851ab8c9b267f798389790fa754cef892f197713a4c0d4eb448e096f741451"
+        },
+        {
+          "path": "evidence/percolator-pl02/verify_pl02.py",
+          "sha256": "3d81026a214c2998622bc66fd1c0ab2545d654595278df875cd0094ffac9dad8"
+        },
+        {
+          "path": "evidence/percolator-pl02/results.json",
+          "sha256": "e5160722315c2d78eed2ffb906aeb9dcdff1f5d59ef5121a32234f94026d1b18"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "No Lean 4 proof checked locally: lean/elan are not installed in this environment; proofs in README.md are paper-level arguments paired with Python exact-integer model checks.",
+    "Abstract model level only (aeyakovenko/percolator-lean@31340bcae425e1399eb7a8a4e8b637e2cb4a1929); does not verify compiled sBPF bytecode, CU cost, or any deployed program.",
+    "Cumulative bound assumes owed_0 = 0 at interval start and mark_i <= maxMark at every update; nonzero initial owed adds |owed_0| * maxMark / perUnit.",
+    "Side-level accounting only: as noted in Funding.lean, funding is paid by whoever holds the position when the oracle update executes.",
+    "Strictly offline and synthetic; zero live markets, real prices, wallets, signatures, or authorization."
+  ],
+  "authorization": false
+}
