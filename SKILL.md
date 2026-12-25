@@ -51,6 +51,7 @@ For clients that take JSON:
 | `crust_devnet_programs` | Lists the six Crust programs on Solana devnet |
 | `crust_devnet_compare` | Builds one of them now and compares every byte with devnet |
 | `crust_benchmarks` | Returns recorded compute-unit results, including the ones Crust loses |
+| `crust_compute_profile` | Compile a fixed hosted example and report static instruction bounds and artifact hash; not measured CU or proof |
 
 Tools that start with `crust_hub_` are a public bot directory and self-reported receipts. Two of them write: `crust_hub_register_bot` and `crust_hub_publish_receipt`. Ask the user before you call those.
 
