@@ -4,6 +4,7 @@ No network, no GitHub, no live security testing. Every fixture is synthetic.
 Run: python3 -m unittest tests.test_contributor_watch -v
 """
 import io
+import re
 import json
 import sys
 import tempfile
@@ -365,6 +366,79 @@ class CommissioningChecks(unittest.TestCase):
                          "verification reproduction. BOT-01 was accepted for webski101.")])
         self.assertEqual(classes(r), ["new_application"])
 
+
+    # Regression: interleaved comments across cached PRs (A -> B -> A again)
+    def test_13_interleaved_comments_keep_each_prs_own_linked_issues(self):
+        base = f"https://api.github.com/repos/{REPO}"
+        bodies = {
+            631: "STK-03 delivery. refs #549",
+            626: "STK-01 delivery. refs #547",
+            618: "MPL-03 delivery with no linked issue reference",
+        }
+        heads = {631: "a" * 40, 626: "b" * 40, 618: "c" * 40}
+
+        def comment(cid, number, login, uid):
+            return {"id": cid, "issue_url": f"{base}/issues/{number}",
+                    "html_url": f"https://github.com/{REPO}/pull/{number}#issuecomment-{cid}",
+                    "user": {"login": login, "id": uid, "type": "User"},
+                    "author_association": "NONE",
+                    "created_at": "2026-12-26T15:00:00Z", "updated_at": "2026-12-26T15:00:00Z",
+                    "body": "Status check on my delivery."}
+
+        # Newest first, as the live reader requests them: PR A, PR B, PR A again,
+        # then a third PR whose body links nothing, then PR B again.
+        feed = [comment(1, 631, "miretti67", 319890584),
+                comment(2, 626, "truckmanacompany-stack", 373498859),
+                comment(3, 631, "miretti67", 319890584),
+                comment(4, 618, "someone", 7001),
+                comment(5, 626, "truckmanacompany-stack", 373498859)]
+        calls = []
+
+        def fake_gh_get(path):
+            calls.append(path)
+            if path.startswith(f"repos/{REPO}/issues/comments?"):
+                return feed if path.endswith("page=1") else []
+            m = re.fullmatch(rf"repos/{REPO}/issues/(\d+)/comments\?per_page=100", path)
+            if m:
+                n = int(m.group(1))
+                return [c for c in feed if c["issue_url"].endswith(f"/{n}")]
+            m = re.fullmatch(rf"repos/{REPO}/issues/(\d+)", path)
+            if m:
+                n = int(m.group(1))
+                return {"number": n, "body": bodies[n], "pull_request": {"url": f"{base}/pulls/{n}"}}
+            m = re.fullmatch(rf"repos/{REPO}/pulls/(\d+)", path)
+            if m:
+                return {"head": {"sha": heads[int(m.group(1))]}}
+            raise AssertionError(f"unexpected GET {path}")
+
+        original = cw.gh_get
+        cw.gh_get = fake_gh_get
+        try:
+            events = cw.fetch_events(REPO, None)
+        finally:
+            cw.gh_get = original
+
+        by_id = {e["comment_id"]: e for e in events}
+        self.assertEqual([e["comment_id"] for e in events], [1, 2, 3, 4, 5])
+        self.assertEqual(by_id[1]["linked_issues"], [549])
+        self.assertEqual(by_id[2]["linked_issues"], [547])
+        # The second comment on PR A must not inherit PR B's body.
+        self.assertEqual(by_id[3]["linked_issues"], [549])
+        self.assertNotIn(547, by_id[3]["linked_issues"])
+        # A cached PR whose own body links nothing must stay unlinked.
+        self.assertIsNone(by_id[4]["linked_issues"])
+        self.assertEqual(by_id[5]["linked_issues"], [547])
+        for e in events:
+            self.assertTrue(e["is_pull_request"])
+            self.assertEqual(e["current_head_sha"], heads[e["number"]])
+        # Each PR/issue is fetched once; revisits use the per-PR cache.
+        for n in (631, 626, 618):
+            self.assertEqual(calls.count(f"repos/{REPO}/issues/{n}"), 1)
+
+        # End to end: the revisited PR A comment still resolves to STK-03.
+        view = cw.LedgerView(ledger())
+        self.assertEqual([s["slot_id"] for s in cw.resolve_slot(by_id[3], view)], ["STK-03"])
+        self.assertEqual([s["slot_id"] for s in cw.resolve_slot(by_id[5], view)], ["STK-01"])
 
 if __name__ == "__main__":
     unittest.main()

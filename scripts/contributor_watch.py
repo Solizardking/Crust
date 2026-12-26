@@ -663,20 +663,23 @@ def fetch_events(repo: str, since: str | None, max_pages: int = 5) -> list:
         raw.extend(batch)
         if len(batch) < 100:
             break
-    threads, heads, pr_flags = {}, {}, {}
+    threads, heads, pr_flags, issue_bodies = {}, {}, {}, {}
     events = []
     for c in raw:
         number = int(c["issue_url"].rstrip("/").split("/")[-1])
         if number not in threads:
             issue = gh_get(f"repos/{repo}/issues/{number}")
             pr_flags[number] = "pull_request" in issue
+            # Cache the body per PR/issue number: a later comment on an earlier
+            # cached PR must read that PR's own body, not the last one fetched.
+            issue_bodies[number] = str(issue.get("body") or "")
             threads[number] = gh_get(f"repos/{repo}/issues/{number}/comments?per_page=100")
             if pr_flags[number]:
                 heads[number] = gh_get(f"repos/{repo}/pulls/{number}")["head"]["sha"]
         linked = None
         if pr_flags[number]:
             # Delivery PRs name their bounty issue (e.g. "refs #549").
-            linked = [int(x) for x in re.findall(r"#(\d+)", str(issue.get("body") or ""))] or None
+            linked = [int(x) for x in re.findall(r"#(\d+)", issue_bodies.get(number, ""))] or None
         events.append({
             "event_id": c["id"], "kind": "issue_comment",
             "action": "edited" if c.get("updated_at") != c.get("created_at") else "created",
