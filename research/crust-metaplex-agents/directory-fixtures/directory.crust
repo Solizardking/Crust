@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // MPL-02: Inert agent directory fixtures (offline synthetic research only).
 // Bounded native Crust validator, lookup resolver, and service-filter rules.
+// Revision domain (aligned across all 4 tracks): integer in [1, 1_000_000].
 // No live registration, wallets, signing, execution authority, or network IO.
 
 fn is_valid_status(status: str) -> bool {
@@ -29,25 +30,36 @@ fn is_inert_endpoint(endpoint_scheme: str) -> bool {
     }
 }
 
+// Explicit revision domain: integer in [1, 1_000_000].
+// Non-integer or negative JSON inputs are flagged via `revision_is_nonneg_int = false`
+// at the host projection boundary because Crust `u64` cannot represent negative/string values.
+fn is_valid_revision(revision: u64, revision_is_nonneg_int: bool) -> bool {
+    if !revision_is_nonneg_int {
+        false
+    } else {
+        revision >= 1 && revision <= 1000000
+    }
+}
+
 fn validate_record(
     has_id: bool,
     has_name: bool,
     revision: u64,
+    revision_is_nonneg_int: bool,
     status: str,
     service: str,
     endpoint_scheme: str,
     is_duplicate: bool,
     digest_ok: bool
 ) -> str {
-    assert(revision <= 1000000);
     if !has_id {
         "err_missing_id"
     } else if is_duplicate {
         "err_duplicate_id"
     } else if !has_name {
         "err_missing_name"
-    } else if revision == 0 {
-        "err_zero_revision"
+    } else if !is_valid_revision(revision, revision_is_nonneg_int) {
+        "err_revision_out_of_range"
     } else if !is_valid_status(status) {
         "err_bad_status"
     } else if !is_valid_service(service) {

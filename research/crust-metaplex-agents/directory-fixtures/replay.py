@@ -8,6 +8,10 @@ Compares identical synthetic mock directory fixtures across FOUR tracks:
   3. Independent clean-room Python reference evaluator (full JSON/SHA-256)
   4. Independent Node.js reference evaluator (`reference_checker.mjs`, separate runtime)
 
+Revision domain (aligned identically across all four tracks):
+  integer in [1, 1_000_000] (booleans, strings, floats, negative ints, 0, and >1_000_000
+  all return `err_revision_out_of_range`).
+
 Run from the repository root (Python 3.10+, zero third-party packages):
     python3 -B research/crust-metaplex-agents/directory-fixtures/replay.py
 """
@@ -28,7 +32,10 @@ if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
 from compiler import codegen_py, interp  # noqa: E402
+from compiler.typecheck import U64_MAX  # noqa: E402
 
+MIN_REVISION = 1
+MAX_REVISION = 1000000
 ALLOWED_STATUSES = frozenset({"active", "deprecated", "draft"})
 ALLOWED_SERVICES = frozenset({"metadata-lint", "fixture-diff", "receipt-verify", "schema-audit"})
 
@@ -56,11 +63,21 @@ def endpoint_scheme(ep: Any) -> str:
     return ep.split("://", 1)[0].lower()
 
 
+def is_valid_revision_py(raw: Any) -> bool:
+    return isinstance(raw, int) and not isinstance(raw, bool) and MIN_REVISION <= raw <= MAX_REVISION
+
+
 def project_record_for_crust(rec: dict[str, Any], seen_ids: set[str], declared_digest: str | None) -> tuple[Any, ...]:
     """Explicit boundary projection from full JSON record into Crust's bounded (u64, bool, str) layer."""
     agent_id = rec.get("agent_id", "").strip() if isinstance(rec.get("agent_id"), str) else ""
     display_name = rec.get("display_name", "").strip() if isinstance(rec.get("display_name"), str) else ""
-    revision = rec.get("revision", 0) if isinstance(rec.get("revision"), int) and not isinstance(rec.get("revision"), bool) else 0
+    raw_rev = rec.get("revision")
+    is_nonneg_u64 = (
+        isinstance(raw_rev, int)
+        and not isinstance(raw_rev, bool)
+        and 0 <= raw_rev <= U64_MAX
+    )
+    revision_u64 = raw_rev if is_nonneg_u64 else 0
     status = rec.get("status", "") if isinstance(rec.get("status"), str) else ""
     service = rec.get("service_kind", "") if isinstance(rec.get("service_kind"), str) else ""
     scheme = endpoint_scheme(rec.get("endpoint"))
@@ -69,7 +86,8 @@ def project_record_for_crust(rec: dict[str, Any], seen_ids: set[str], declared_d
     return (
         bool(agent_id),
         bool(display_name),
-        revision,
+        revision_u64,
+        is_nonneg_u64,
         status,
         service,
         scheme,
@@ -172,7 +190,6 @@ def eval_python_reference(data: dict[str, Any]) -> dict[str, Any]:
         digest = sha256_text(canonical_json(rec))
         aid = rec.get("agent_id", "").strip() if isinstance(rec.get("agent_id"), str) else ""
         name = rec.get("display_name", "").strip() if isinstance(rec.get("display_name"), str) else ""
-        rev = rec.get("revision", -1)
         status = rec.get("status", "")
         svc = rec.get("service_kind", "")
         if not aid:
@@ -181,8 +198,8 @@ def eval_python_reference(data: dict[str, Any]) -> dict[str, Any]:
             return "err_duplicate_id", digest
         if not name:
             return "err_missing_name", digest
-        if not isinstance(rev, int) or isinstance(rev, bool) or rev <= 0:
-            return "err_zero_revision", digest
+        if not is_valid_revision_py(rec.get("revision")):
+            return "err_revision_out_of_range", digest
         if status not in ALLOWED_STATUSES:
             return "err_bad_status", digest
         if svc not in ALLOWED_SERVICES:
@@ -297,48 +314,74 @@ def normalized_comparison_payload(track_res: dict[str, Any]) -> dict[str, Any]:
     return {k: v for k, v in track_res.items() if k != "track"}
 
 
+def diff_comparison_payloads(baseline: dict[str, Any], mutant: dict[str, Any]) -> list[str]:
+    """Return every exact observed catch point where mutant diverges from baseline."""
+    observed: list[str] = []
+    for b_rec, m_rec in zip(baseline["valid_results"], mutant["valid_results"]):
+        if b_rec["verdict"] != m_rec["verdict"]:
+            observed.append(f"valid_results:{b_rec['agent_id']}:verdict({b_rec['verdict']}->{m_rec['verdict']})")
+        if b_rec["grants_authority"] != m_rec["grants_authority"]:
+            observed.append(f"valid_results:{b_rec['agent_id']}:grants_authority({b_rec['grants_authority']}->{m_rec['grants_authority']})")
+    for b_inv, m_inv in zip(baseline["invalid_results"], mutant["invalid_results"]):
+        if b_inv["verdict"] != m_inv["verdict"]:
+            observed.append(f"invalid_results:{b_inv['case_id']}:verdict({b_inv['verdict']}->{m_inv['verdict']})")
+    for b_q, m_q in zip(baseline["lookup_results"], mutant["lookup_results"]):
+        if b_q["verdict"] != m_q["verdict"]:
+            observed.append(f"lookup_results:{b_q['query_id']}:verdict({b_q['verdict']}->{m_q['verdict']})")
+    for b_f, m_f in zip(baseline["filter_results"], mutant["filter_results"]):
+        if b_f["matched_ids"] != m_f["matched_ids"]:
+            observed.append(f"filter_results:{b_f['query_id']}:matched_ids")
+    return observed
+
+
 def run_seeded_negative_controls(crust_source: str, data: dict[str, Any], baseline: dict[str, Any]) -> list[dict[str, Any]]:
-    """Inject 6 deliberate single-rule faults into `.crust` to prove differential checks catch every fault."""
+    """Inject 7 single-rule faults into `.crust` and verify each reaches its exact observed catch point."""
     mutations = [
         (
             "ctrl_01_accept_duplicate_id",
             'else if is_duplicate {\n        "err_duplicate_id"',
             'else if is_duplicate {\n        "ok"',
-            "neg_02_duplicate_id",
+            "invalid_results:neg_02_duplicate_id:verdict(err_duplicate_id->ok)",
         ),
         (
             "ctrl_02_accept_zero_revision",
-            'else if revision == 0 {\n        "err_zero_revision"',
-            'else if revision == 0 {\n        "ok"',
-            "neg_04_zero_revision",
+            "revision >= 1 && revision <= 1000000",
+            "revision <= 1000000",
+            "invalid_results:neg_04_zero_revision:verdict(err_revision_out_of_range->ok)",
         ),
         (
-            "ctrl_03_accept_https_endpoint",
+            "ctrl_03_accept_revision_above_max",
+            "revision >= 1 && revision <= 1000000",
+            "revision >= 1",
+            "invalid_results:neg_09_revision_above_max:verdict(err_revision_out_of_range->ok)",
+        ),
+        (
+            "ctrl_04_accept_https_endpoint",
             '"inert" => true,\n        _ => false,',
             '"inert" => true,\n        "https" => true,\n        _ => false,',
-            "neg_07_non_inert_endpoint",
+            "invalid_results:neg_07_non_inert_endpoint:verdict(err_non_inert_endpoint->ok)",
         ),
         (
-            "ctrl_04_ignore_digest_mismatch",
+            "ctrl_05_ignore_digest_mismatch",
             'else if !digest_ok {\n        "err_digest_mismatch"',
             'else if !digest_ok {\n        "ok"',
-            "neg_08_digest_mismatch",
+            "invalid_results:neg_08_digest_mismatch:verdict(err_digest_mismatch->ok)",
         ),
         (
-            "ctrl_05_leak_draft_on_active_lookup",
+            "ctrl_06_leak_draft_on_active_lookup",
             '"draft" => if include_inactive { "found_draft" } else { "hidden_inactive" },',
             '"draft" => "found_draft",',
-            "q_04_draft_hidden",
+            "lookup_results:q_04_draft_hidden:verdict(hidden_inactive->found_draft)",
         ),
         (
-            "ctrl_06_false_authority_grant",
+            "ctrl_07_false_authority_grant",
             "fn grants_authority(status: str) -> bool {\n    assert(is_valid_status(status));\n    false\n}",
             "fn grants_authority(status: str) -> bool {\n    assert(is_valid_status(status));\n    true\n}",
-            "mock:agent:alder-01:grants_authority",
+            "valid_results:mock:agent:alder-01:grants_authority(False->True)",
         ),
     ]
     results = []
-    for ctrl_id, old_snip, new_snip, expected_catch in mutations:
+    for ctrl_id, old_snip, new_snip, stated_catch in mutations:
         assert old_snip in crust_source, f"Negative control target snippet missing: {ctrl_id}"
         mutated_src = crust_source.replace(old_snip, new_snip, 1)
         mod, py_ns, _ = load_crust_backends(mutated_src)
@@ -348,16 +391,20 @@ def run_seeded_negative_controls(crust_source: str, data: dict[str, Any], baseli
         gen_res = normalized_comparison_payload(
             eval_crust_track(data, lambda fn, *a, _ns=py_ns: _ns[fn](*a), "mut_gen")
         )
-        caught_by_interp = interp_res != baseline
-        caught_by_gen = gen_res != baseline
-        backends_agree_on_mutant = interp_res == gen_res
+        obs_interp = diff_comparison_payloads(baseline, interp_res)
+        obs_codegen = diff_comparison_payloads(baseline, gen_res)
+        reached_interp = stated_catch in obs_interp
+        reached_codegen = stated_catch in obs_codegen
+        backends_agree = (interp_res == gen_res) and (obs_interp == obs_codegen)
         results.append({
             "control_id": ctrl_id,
-            "expected_catch_point": expected_catch,
-            "caught_vs_reference_interp": caught_by_interp,
-            "caught_vs_reference_codegen": caught_by_gen,
-            "crust_backends_agree_on_mutant": backends_agree_on_mutant,
-            "passed": caught_by_interp and caught_by_gen and backends_agree_on_mutant,
+            "expected_catch_point": stated_catch,
+            "observed_catch_points_interp": obs_interp,
+            "observed_catch_points_codegen": obs_codegen,
+            "reached_expected_catch_point_interp": reached_interp,
+            "reached_expected_catch_point_codegen": reached_codegen,
+            "crust_backends_agree_on_mutant": backends_agree,
+            "passed": reached_interp and reached_codegen and backends_agree,
         })
     return results
 
@@ -376,7 +423,7 @@ def build_receipt(require_node: bool = False) -> dict[str, Any]:
     t_interp = eval_crust_track(data, lambda fn, *a: interp.call(mod, fn, *a), "crust_interpreter")
     t_codegen = eval_crust_track(data, lambda fn, *a: py_ns[fn](*a), "crust_codegen_py")
     t_pyref = eval_python_reference(data)
-    t_noderef, node_status = eval_nodejs_reference(fixtures_path)
+    t_noderef, _ = eval_nodejs_reference(fixtures_path)
 
     if require_node and t_noderef is None:
         raise RuntimeError("--require-node set, but `node` executable was not found on PATH")
@@ -403,8 +450,10 @@ def build_receipt(require_node: bool = False) -> dict[str, Any]:
     all_tracks_ok = all(v is True for v in tracks_compared.values() if v is not None)
 
     return {
-        "schema_version": "mpl02-replay-receipt-v1",
+        "schema_version": "mpl02-replay-receipt-v2",
         "slot": "MPL-02 (#587)",
+        "revision_domain": data["revision_domain"],
+        "field_classification": data["field_classification"],
         "pinned_references": data["pinned_references"],
         "artifact_sha256": {
             "fixtures.json": sha256_file(fixtures_path),
@@ -418,11 +467,17 @@ def build_receipt(require_node: bool = False) -> dict[str, Any]:
             "invalid_fixtures_checked": len(t_pyref["invalid_results"]),
             "lookup_queries_checked": len(t_pyref["lookup_results"]),
             "filter_queries_checked": len(t_pyref["filter_results"]),
+            "total_fixture_and_query_checks": (
+                len(t_pyref["valid_results"])
+                + len(t_pyref["invalid_results"])
+                + len(t_pyref["lookup_results"])
+                + len(t_pyref["filter_results"])
+            ),
             "seeded_negative_controls_checked": len(neg_controls),
             "ordering_invariance_passed": t_pyref["ordering_invariant"],
             "all_valid_records_ok_and_zero_authority": all_valid_ok,
             "all_invalid_fixtures_caught": all_invalid_caught,
-            "all_seeded_negative_controls_passed": all_neg_controls_passed,
+            "all_seeded_negative_controls_reached_observed_catch_point": all_neg_controls_passed,
             "all_active_tracks_agreed": all_tracks_ok,
             "canonical_directory_root_sha256": t_pyref["canonical_root_sha256"],
             "comparison_output_sha256": sha256_text(canonical_json(base_payload)),
@@ -430,8 +485,9 @@ def build_receipt(require_node: bool = False) -> dict[str, Any]:
         },
         "differential_agreement": tracks_compared,
         "boundary_gaps_disclosed": [
-            "Crust fn layer supports u64, bool, and str equality/match, without built-in JSON parsing, SHA-256, dynamic collections, or URI scheme slicing.",
-            "Consequently, canonical sorting, SHA-256 computation, duplicate-set membership, and endpoint scheme extraction run in the host projection adapter for the Crust tracks, while the Python and Node.js reference implementations execute all steps end-to-end independently.",
+            "Crust fn layer supports u64, bool, and str equality/match, without built-in JSON parsing, signed/non-integer type tags, SHA-256, dynamic collections, or URI scheme slicing.",
+            "Consequently, canonical sorting, SHA-256 computation, duplicate-set membership, endpoint scheme extraction, and non-negative-u64 revision type gating run in the host projection adapter for the Crust tracks, while the Python and Node.js reference implementations execute all checks independently end-to-end.",
+            "Descriptive metadata fields (`service_summary`, `capabilities`, `grants_authority` JSON input field) are hashed in canonical record digests but not semantically validated; evaluators always output `grants_authority = false`.",
             "All fixtures are offline fictional mock records; passing checks make no claim about live Metaplex discovery, on-chain registration, authentication, or execution authority.",
         ],
         "results": base_payload,
@@ -453,7 +509,7 @@ def main(argv: list[str] | None = None) -> int:
     assert s["ordering_invariance_passed"], "Canonical ordering invariance failed"
     assert s["all_valid_records_ok_and_zero_authority"], "Valid record or zero-authority check failed"
     assert s["all_invalid_fixtures_caught"], "Invalid fixture check failed"
-    assert s["all_seeded_negative_controls_passed"], "Seeded negative controls failed"
+    assert s["all_seeded_negative_controls_reached_observed_catch_point"], "Seeded negative controls failed"
     assert s["all_active_tracks_agreed"], f"Cross-implementation mismatch: {receipt['differential_agreement']}"
 
     if args.write_receipt:
@@ -465,7 +521,6 @@ def main(argv: list[str] | None = None) -> int:
             print(f"[FAIL] Missing committed receipt: {receipt_path}", file=sys.stderr)
             return 1
         committed = json.loads(receipt_path.read_text(encoding="utf-8"))
-        # If reviewer machine lacks node, ignore only the node-availability fields while checking core digests/results
         def _comparable(obj: dict[str, Any]) -> dict[str, Any]:
             cp = json.loads(json.dumps(obj))
             if not s["nodejs_track_available"]:
@@ -482,11 +537,13 @@ def main(argv: list[str] | None = None) -> int:
         print(json.dumps(receipt, indent=2, ensure_ascii=False))
     else:
         print("=== MPL-02 Inert Agent Directory Fixtures Replay: PASS ===")
-        print(f"Valid records checked      : {s['valid_records_checked']}/{s['valid_records_checked']} ok (grants_authority=false)")
+        print(f"Revision domain            : integer in [{MIN_REVISION}, {MAX_REVISION}] (aligned across all 4 tracks)")
+        print(f"Valid records checked      : {s['valid_records_checked']}/{s['valid_records_checked']} ok (min=1 & max=1000000 boundaries; grants_authority=false)")
         print(f"Invalid fixtures caught    : {s['invalid_fixtures_checked']}/{s['invalid_fixtures_checked']}")
-        print(f"Lookup & filter queries    : {s['lookup_queries_checked']} lookups + {s['filter_queries_checked']} filters")
-        print(f"Seeded negative controls   : {s['seeded_negative_controls_checked']}/{s['seeded_negative_controls_checked']} caught")
+        print(f"Lookup & filter queries    : {s['lookup_queries_checked']} lookups + {s['filter_queries_checked']} filters (total {s['total_fixture_and_query_checks']} checks)")
+        print(f"Seeded negative controls   : {s['seeded_negative_controls_checked']}/{s['seeded_negative_controls_checked']} reached exact observed catch point")
         print(f"Canonical ordering check   : PASS (root SHA-256 = {s['canonical_directory_root_sha256']})")
+        print(f"Comparison output SHA-256  : {s['comparison_output_sha256']}")
         print(f"Cross-implementation agree : {receipt['differential_agreement']}")
         print(f"Receipt match              : {'WRITTEN' if args.write_receipt else 'VERIFIED IDENTICAL'}")
     return 0

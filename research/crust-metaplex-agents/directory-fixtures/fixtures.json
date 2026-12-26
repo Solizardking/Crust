@@ -1,6 +1,29 @@
 {
-  "schema_version": "mpl02-inert-directory-v1",
+  "schema_version": "mpl02-inert-directory-v2",
   "scope_notice": "Offline synthetic fixtures only. Fictional identities and inert service descriptions; no real agents, wallets, keys, live URLs, payments, or on-chain registration.",
+  "revision_domain": {
+    "type": "integer",
+    "min_inclusive": 1,
+    "max_inclusive": 1000000,
+    "invalid_verdict": "err_revision_out_of_range",
+    "note": "Booleans, strings, floats, negative integers, 0, and integers > 1000000 are rejected identically across all four tracks."
+  },
+  "field_classification": {
+    "validated_fields": [
+      "agent_id (non-empty trimmed string, unique across valid_directory)",
+      "display_name (non-empty trimmed string)",
+      "revision (integer in [1, 1000000], booleans excluded)",
+      "status (must be in allowed_statuses: active | deprecated | draft)",
+      "service_kind (must be in allowed_services: metadata-lint | fixture-diff | receipt-verify | schema-audit)",
+      "endpoint (URI scheme before '://' must equal 'inert')",
+      "declared_digest (when provided on negative controls, must match canonical full-record SHA-256)"
+    ],
+    "descriptive_only_fields": [
+      "service_summary (free-text fictional description; included in canonical SHA-256 digest, not semantically validated)",
+      "capabilities (descriptive list of inert tags; included in canonical SHA-256 digest, not semantically validated)",
+      "grants_authority (fixture readability marker only; authority invariant is enforced unconditionally as false by evaluators regardless of input field)"
+    ]
+  },
   "pinned_references": {
     "upstream_repo": "https://github.com/Solizardking/Crust",
     "upstream_commit": "54f7112abdf0c8fc07a200c3fbe3aa8a4887ad6d",
@@ -27,11 +50,11 @@
     },
     {
       "agent_id": "mock:agent:birch-02",
-      "display_name": "Birch Fixture Differ (Fictional)",
+      "display_name": "Birch Fixture Differ (Fictional, min revision boundary=1)",
       "revision": 1,
       "status": "active",
       "service_kind": "fixture-diff",
-      "service_summary": "Compares canonical fixture digests across two offline evaluators.",
+      "service_summary": "Compares canonical fixture digests across two offline evaluators (lower revision boundary=1).",
       "endpoint": "inert://local/birch-02/fixture-diff",
       "capabilities": ["canonical-sort-check", "digest-compare"],
       "grants_authority": false
@@ -71,13 +94,13 @@
     },
     {
       "agent_id": "mock:agent:fern-06",
-      "display_name": "Fern Schema Auditor (Fictional)",
-      "revision": 2,
+      "display_name": "Fern Schema Auditor (Fictional, max revision boundary=1000000)",
+      "revision": 1000000,
       "status": "active",
       "service_kind": "schema-audit",
-      "service_summary": "Validates bounded inert record invariants without network or signing hooks.",
+      "service_summary": "Validates bounded inert record invariants at upper revision boundary 1000000 without network or signing hooks.",
       "endpoint": "inert://local/fern-06/schema-audit",
-      "capabilities": ["invariant-check", "offline-only"],
+      "capabilities": ["invariant-check", "offline-only", "max-revision-boundary"],
       "grants_authority": false
     }
   ],
@@ -130,14 +153,14 @@
     },
     {
       "case_id": "neg_04_zero_revision",
-      "expected_verdict": "err_zero_revision",
+      "expected_verdict": "err_revision_out_of_range",
       "record": {
         "agent_id": "mock:agent:zero-08",
         "display_name": "Zero Revision Agent (Fictional)",
         "revision": 0,
         "status": "active",
         "service_kind": "receipt-verify",
-        "service_summary": "Revision zero is invalid for a stored fixture record.",
+        "service_summary": "Lower invalid boundary: revision 0 is below minimum 1.",
         "endpoint": "inert://local/zero-08",
         "capabilities": ["sha256-replay"],
         "grants_authority": false
@@ -200,6 +223,66 @@
         "service_kind": "receipt-verify",
         "service_summary": "Valid fields paired with mismatched declared SHA-256 digest.",
         "endpoint": "inert://local/tamper-12",
+        "capabilities": ["sha256-replay"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_09_revision_above_max",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revmax-13",
+        "display_name": "Above-Max Revision Agent (Fictional)",
+        "revision": 1000001,
+        "status": "active",
+        "service_kind": "schema-audit",
+        "service_summary": "Upper invalid boundary: revision 1000001 exceeds max 1000000.",
+        "endpoint": "inert://local/revmax-13",
+        "capabilities": ["max-revision-boundary"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_10_negative_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revneg-14",
+        "display_name": "Negative Revision Agent (Fictional)",
+        "revision": -1,
+        "status": "active",
+        "service_kind": "fixture-diff",
+        "service_summary": "Negative revision -1 is outside integer domain [1, 1000000].",
+        "endpoint": "inert://local/revneg-14",
+        "capabilities": ["digest-compare"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_11_string_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revstr-15",
+        "display_name": "String Revision Agent (Fictional)",
+        "revision": "2",
+        "status": "active",
+        "service_kind": "metadata-lint",
+        "service_summary": "Non-integer string revision must be rejected identically across all four tracks.",
+        "endpoint": "inert://local/revstr-15",
+        "capabilities": ["required-fields-check"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_12_bool_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revbool-16",
+        "display_name": "Boolean Revision Agent (Fictional)",
+        "revision": true,
+        "status": "active",
+        "service_kind": "receipt-verify",
+        "service_summary": "Boolean true is not a valid integer revision (guards Python isinstance(True, int) pitfall).",
+        "endpoint": "inert://local/revbool-16",
         "capabilities": ["sha256-replay"],
         "grants_authority": false
       }

@@ -1,6 +1,29 @@
 {
-  "schema_version": "mpl02-replay-receipt-v1",
+  "schema_version": "mpl02-replay-receipt-v2",
   "slot": "MPL-02 (#587)",
+  "revision_domain": {
+    "type": "integer",
+    "min_inclusive": 1,
+    "max_inclusive": 1000000,
+    "invalid_verdict": "err_revision_out_of_range",
+    "note": "Booleans, strings, floats, negative integers, 0, and integers > 1000000 are rejected identically across all four tracks."
+  },
+  "field_classification": {
+    "validated_fields": [
+      "agent_id (non-empty trimmed string, unique across valid_directory)",
+      "display_name (non-empty trimmed string)",
+      "revision (integer in [1, 1000000], booleans excluded)",
+      "status (must be in allowed_statuses: active | deprecated | draft)",
+      "service_kind (must be in allowed_services: metadata-lint | fixture-diff | receipt-verify | schema-audit)",
+      "endpoint (URI scheme before '://' must equal 'inert')",
+      "declared_digest (when provided on negative controls, must match canonical full-record SHA-256)"
+    ],
+    "descriptive_only_fields": [
+      "service_summary (free-text fictional description; included in canonical SHA-256 digest, not semantically validated)",
+      "capabilities (descriptive list of inert tags; included in canonical SHA-256 digest, not semantically validated)",
+      "grants_authority (fixture readability marker only; authority invariant is enforced unconditionally as false by evaluators regardless of input field)"
+    ]
+  },
   "pinned_references": {
     "upstream_repo": "https://github.com/Solizardking/Crust",
     "upstream_commit": "54f7112abdf0c8fc07a200c3fbe3aa8a4887ad6d",
@@ -12,25 +35,26 @@
     "retrieved_utc": "2026-12-25"
   },
   "artifact_sha256": {
-    "fixtures.json": "72c60daf4b98a110465a306d6198c548c3889c859f531a6f2925e146cbbef8da",
-    "directory.crust": "00ec1a3b7eafc4531f2a90cedd70ab8a12492090209663f81ad7d32bae869e6f",
-    "reference_checker.mjs": "c001ae2705e5600630fd325c2d04e0f2fbf007b55e4281c2baa02eda5104bbf5",
-    "replay.py": "c4a2279710424ef99c4e776cf2365fddbdc3bbce47c5051134566d5c2d29498b",
-    "generated_python_from_crust": "870da7804c8bac2b48126f0ab3dbe130c2d09c756a1f750f443b847606a294e9"
+    "fixtures.json": "0b52de2a87412b80bd794c5962b1abea5e98739f0db37611de7865b136b7667c",
+    "directory.crust": "d745419ec8bc7d4eabb12f0bb6c85fafaa4197999e340faccec07fb4fb406f42",
+    "reference_checker.mjs": "53f674642d6e2114fe41fea2b36b6898446844cab7e0d1f83dd5b3fbbce3e628",
+    "replay.py": "4cd7629aa5799d6d048d3820552554ddcc3040f1ac840c551cc0bee2519ad969",
+    "generated_python_from_crust": "30d7e6a27d81f1eed1b01c5be8384ca3614e6f7d169a1733882e63b4bca16b7f"
   },
   "summary": {
     "valid_records_checked": 6,
-    "invalid_fixtures_checked": 8,
+    "invalid_fixtures_checked": 12,
     "lookup_queries_checked": 6,
     "filter_queries_checked": 7,
-    "seeded_negative_controls_checked": 6,
+    "total_fixture_and_query_checks": 31,
+    "seeded_negative_controls_checked": 7,
     "ordering_invariance_passed": true,
     "all_valid_records_ok_and_zero_authority": true,
     "all_invalid_fixtures_caught": true,
-    "all_seeded_negative_controls_passed": true,
+    "all_seeded_negative_controls_reached_observed_catch_point": true,
     "all_active_tracks_agreed": true,
-    "canonical_directory_root_sha256": "cf22076efcf52951823eb53c5b2abab7218684f96a0f878d2c84303182993d5e",
-    "comparison_output_sha256": "e07def8a2f248773e1b59b55459ea867aeac26951eabf61dcb24a661986522fd",
+    "canonical_directory_root_sha256": "76bdc118cb3f5c2d2a7291a809a36d6d72eba9cfa335d1224126743f44b16fbf",
+    "comparison_output_sha256": "80389cc0ea990eaa69cf476073d4531d9b6c00dcc37fc90130424ba76ffdda91",
     "nodejs_track_available": true
   },
   "differential_agreement": {
@@ -41,8 +65,9 @@
     "all_4_tracks_byte_identical": true
   },
   "boundary_gaps_disclosed": [
-    "Crust fn layer supports u64, bool, and str equality/match, without built-in JSON parsing, SHA-256, dynamic collections, or URI scheme slicing.",
-    "Consequently, canonical sorting, SHA-256 computation, duplicate-set membership, and endpoint scheme extraction run in the host projection adapter for the Crust tracks, while the Python and Node.js reference implementations execute all steps end-to-end independently.",
+    "Crust fn layer supports u64, bool, and str equality/match, without built-in JSON parsing, signed/non-integer type tags, SHA-256, dynamic collections, or URI scheme slicing.",
+    "Consequently, canonical sorting, SHA-256 computation, duplicate-set membership, endpoint scheme extraction, and non-negative-u64 revision type gating run in the host projection adapter for the Crust tracks, while the Python and Node.js reference implementations execute all checks independently end-to-end.",
+    "Descriptive metadata fields (`service_summary`, `capabilities`, `grants_authority` JSON input field) are hashed in canonical record digests but not semantically validated; evaluators always output `grants_authority = false`.",
     "All fixtures are offline fictional mock records; passing checks make no claim about live Metaplex discovery, on-chain registration, authentication, or execution authority."
   ],
   "results": {
@@ -55,8 +80,8 @@
       "mock:agent:elm-05",
       "mock:agent:fern-06"
     ],
-    "canonical_root_sha256": "cf22076efcf52951823eb53c5b2abab7218684f96a0f878d2c84303182993d5e",
-    "shuffled_root_sha256": "cf22076efcf52951823eb53c5b2abab7218684f96a0f878d2c84303182993d5e",
+    "canonical_root_sha256": "76bdc118cb3f5c2d2a7291a809a36d6d72eba9cfa335d1224126743f44b16fbf",
+    "shuffled_root_sha256": "76bdc118cb3f5c2d2a7291a809a36d6d72eba9cfa335d1224126743f44b16fbf",
     "valid_results": [
       {
         "agent_id": "mock:agent:alder-01",
@@ -67,7 +92,7 @@
       {
         "agent_id": "mock:agent:birch-02",
         "verdict": "ok",
-        "record_sha256": "96f2c6d027bc7d48a17765e6577bfbce1cc3ed14925b9dc4ce687ccce91b81ba",
+        "record_sha256": "1cff82e69a91b5e9207c23baa56767b67586cff4543f531b4b1e3e86ea5b6a4c",
         "grants_authority": false
       },
       {
@@ -91,7 +116,7 @@
       {
         "agent_id": "mock:agent:fern-06",
         "verdict": "ok",
-        "record_sha256": "455270340b0c628d84b248db67355cffe0850cd8fe505456401fb0e3bc9c2c37",
+        "record_sha256": "d3bb93a6553d6e9a4e2fac89e7f38eeba7e04c65b4b3fb21d784d021c18823c7",
         "grants_authority": false
       }
     ],
@@ -119,10 +144,10 @@
       },
       {
         "case_id": "neg_04_zero_revision",
-        "expected_verdict": "err_zero_revision",
-        "verdict": "err_zero_revision",
+        "expected_verdict": "err_revision_out_of_range",
+        "verdict": "err_revision_out_of_range",
         "matched_expected": true,
-        "record_sha256": "5ca5cdb7d1a1c1df772ead5d38c62c322fefde80d6680a32dcb01adb686e3198"
+        "record_sha256": "a13fdaca0424c8a1221d2808ad9df2307007671ad999b34c0f8a579ffdfc582c"
       },
       {
         "case_id": "neg_05_bad_status",
@@ -151,6 +176,34 @@
         "verdict": "err_digest_mismatch",
         "matched_expected": true,
         "record_sha256": "c8d698284505b8f5b8b72a6bc0c5dfac81facf9b9bf42d38948a840ffe123124"
+      },
+      {
+        "case_id": "neg_09_revision_above_max",
+        "expected_verdict": "err_revision_out_of_range",
+        "verdict": "err_revision_out_of_range",
+        "matched_expected": true,
+        "record_sha256": "03a19c415376aa714d77fced91d34b91f566444989d5258adc475dbacd556a86"
+      },
+      {
+        "case_id": "neg_10_negative_revision",
+        "expected_verdict": "err_revision_out_of_range",
+        "verdict": "err_revision_out_of_range",
+        "matched_expected": true,
+        "record_sha256": "51bfa06df9c90b6a68cafd49927aaf18c0953b7d508fa24eb71bd356e12d0fc8"
+      },
+      {
+        "case_id": "neg_11_string_revision",
+        "expected_verdict": "err_revision_out_of_range",
+        "verdict": "err_revision_out_of_range",
+        "matched_expected": true,
+        "record_sha256": "8fbc2836f9a966d8f32047eaba0248ea53a4283531a0032f00023becf6120c2d"
+      },
+      {
+        "case_id": "neg_12_bool_revision",
+        "expected_verdict": "err_revision_out_of_range",
+        "verdict": "err_revision_out_of_range",
+        "matched_expected": true,
+        "record_sha256": "16a4c6e1e07edbca30d846a7366c51c0325ca834fa2fa2a53a83d0d09214663b"
       }
     ],
     "lookup_results": [
@@ -261,49 +314,109 @@
   "seeded_negative_controls": [
     {
       "control_id": "ctrl_01_accept_duplicate_id",
-      "expected_catch_point": "neg_02_duplicate_id",
-      "caught_vs_reference_interp": true,
-      "caught_vs_reference_codegen": true,
+      "expected_catch_point": "invalid_results:neg_02_duplicate_id:verdict(err_duplicate_id->ok)",
+      "observed_catch_points_interp": [
+        "invalid_results:neg_02_duplicate_id:verdict(err_duplicate_id->ok)"
+      ],
+      "observed_catch_points_codegen": [
+        "invalid_results:neg_02_duplicate_id:verdict(err_duplicate_id->ok)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
       "crust_backends_agree_on_mutant": true,
       "passed": true
     },
     {
       "control_id": "ctrl_02_accept_zero_revision",
-      "expected_catch_point": "neg_04_zero_revision",
-      "caught_vs_reference_interp": true,
-      "caught_vs_reference_codegen": true,
+      "expected_catch_point": "invalid_results:neg_04_zero_revision:verdict(err_revision_out_of_range->ok)",
+      "observed_catch_points_interp": [
+        "invalid_results:neg_04_zero_revision:verdict(err_revision_out_of_range->ok)"
+      ],
+      "observed_catch_points_codegen": [
+        "invalid_results:neg_04_zero_revision:verdict(err_revision_out_of_range->ok)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
       "crust_backends_agree_on_mutant": true,
       "passed": true
     },
     {
-      "control_id": "ctrl_03_accept_https_endpoint",
-      "expected_catch_point": "neg_07_non_inert_endpoint",
-      "caught_vs_reference_interp": true,
-      "caught_vs_reference_codegen": true,
+      "control_id": "ctrl_03_accept_revision_above_max",
+      "expected_catch_point": "invalid_results:neg_09_revision_above_max:verdict(err_revision_out_of_range->ok)",
+      "observed_catch_points_interp": [
+        "invalid_results:neg_09_revision_above_max:verdict(err_revision_out_of_range->ok)"
+      ],
+      "observed_catch_points_codegen": [
+        "invalid_results:neg_09_revision_above_max:verdict(err_revision_out_of_range->ok)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
       "crust_backends_agree_on_mutant": true,
       "passed": true
     },
     {
-      "control_id": "ctrl_04_ignore_digest_mismatch",
-      "expected_catch_point": "neg_08_digest_mismatch",
-      "caught_vs_reference_interp": true,
-      "caught_vs_reference_codegen": true,
+      "control_id": "ctrl_04_accept_https_endpoint",
+      "expected_catch_point": "invalid_results:neg_07_non_inert_endpoint:verdict(err_non_inert_endpoint->ok)",
+      "observed_catch_points_interp": [
+        "invalid_results:neg_07_non_inert_endpoint:verdict(err_non_inert_endpoint->ok)"
+      ],
+      "observed_catch_points_codegen": [
+        "invalid_results:neg_07_non_inert_endpoint:verdict(err_non_inert_endpoint->ok)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
       "crust_backends_agree_on_mutant": true,
       "passed": true
     },
     {
-      "control_id": "ctrl_05_leak_draft_on_active_lookup",
-      "expected_catch_point": "q_04_draft_hidden",
-      "caught_vs_reference_interp": true,
-      "caught_vs_reference_codegen": true,
+      "control_id": "ctrl_05_ignore_digest_mismatch",
+      "expected_catch_point": "invalid_results:neg_08_digest_mismatch:verdict(err_digest_mismatch->ok)",
+      "observed_catch_points_interp": [
+        "invalid_results:neg_08_digest_mismatch:verdict(err_digest_mismatch->ok)"
+      ],
+      "observed_catch_points_codegen": [
+        "invalid_results:neg_08_digest_mismatch:verdict(err_digest_mismatch->ok)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
       "crust_backends_agree_on_mutant": true,
       "passed": true
     },
     {
-      "control_id": "ctrl_06_false_authority_grant",
-      "expected_catch_point": "mock:agent:alder-01:grants_authority",
-      "caught_vs_reference_interp": true,
-      "caught_vs_reference_codegen": true,
+      "control_id": "ctrl_06_leak_draft_on_active_lookup",
+      "expected_catch_point": "lookup_results:q_04_draft_hidden:verdict(hidden_inactive->found_draft)",
+      "observed_catch_points_interp": [
+        "lookup_results:q_04_draft_hidden:verdict(hidden_inactive->found_draft)"
+      ],
+      "observed_catch_points_codegen": [
+        "lookup_results:q_04_draft_hidden:verdict(hidden_inactive->found_draft)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
+      "crust_backends_agree_on_mutant": true,
+      "passed": true
+    },
+    {
+      "control_id": "ctrl_07_false_authority_grant",
+      "expected_catch_point": "valid_results:mock:agent:alder-01:grants_authority(False->True)",
+      "observed_catch_points_interp": [
+        "valid_results:mock:agent:alder-01:grants_authority(False->True)",
+        "valid_results:mock:agent:birch-02:grants_authority(False->True)",
+        "valid_results:mock:agent:cedar-03:grants_authority(False->True)",
+        "valid_results:mock:agent:dusk-04:grants_authority(False->True)",
+        "valid_results:mock:agent:elm-05:grants_authority(False->True)",
+        "valid_results:mock:agent:fern-06:grants_authority(False->True)"
+      ],
+      "observed_catch_points_codegen": [
+        "valid_results:mock:agent:alder-01:grants_authority(False->True)",
+        "valid_results:mock:agent:birch-02:grants_authority(False->True)",
+        "valid_results:mock:agent:cedar-03:grants_authority(False->True)",
+        "valid_results:mock:agent:dusk-04:grants_authority(False->True)",
+        "valid_results:mock:agent:elm-05:grants_authority(False->True)",
+        "valid_results:mock:agent:fern-06:grants_authority(False->True)"
+      ],
+      "reached_expected_catch_point_interp": true,
+      "reached_expected_catch_point_codegen": true,
       "crust_backends_agree_on_mutant": true,
       "passed": true
     }

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 // Independent Node.js reference evaluator for MPL-02 inert agent directory fixtures.
-// Zero third-party dependencies (Node built-ins `node:crypto` and `node:fs` only).
+// Revision domain (aligned across all 4 tracks): integer in [1, 1_000_000].
+// Zero third-party dependencies (Node built-ins `node:crypto`, `node:fs`, `node:path`, `node:url` only).
 // Offline synthetic research only; zero network calls.
 
 import crypto from "node:crypto";
@@ -8,6 +9,8 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
+const MIN_REVISION = 1;
+const MAX_REVISION = 1000000;
 const ALLOWED_STATUSES = new Set(["active", "deprecated", "draft"]);
 const ALLOWED_SERVICES = new Set(["metadata-lint", "fixture-diff", "receipt-verify", "schema-audit"]);
 
@@ -33,10 +36,13 @@ function endpointScheme(ep) {
   return ep.slice(0, idx).toLowerCase();
 }
 
+function isValidRevision(raw) {
+  return typeof raw === "number" && Number.isInteger(raw) && raw >= MIN_REVISION && raw <= MAX_REVISION;
+}
+
 function validateRecord(rec, existingIds, declaredDigest = null) {
   const agentId = typeof rec.agent_id === "string" ? rec.agent_id.trim() : "";
   const displayName = typeof rec.display_name === "string" ? rec.display_name.trim() : "";
-  const revision = Number.isInteger(rec.revision) ? rec.revision : -1;
   const status = typeof rec.status === "string" ? rec.status : "";
   const service = typeof rec.service_kind === "string" ? rec.service_kind : "";
   const scheme = endpointScheme(rec.endpoint);
@@ -46,7 +52,7 @@ function validateRecord(rec, existingIds, declaredDigest = null) {
   if (!agentId) return { verdict: "err_missing_id", record_sha256: actualDigest };
   if (existingIds.has(agentId)) return { verdict: "err_duplicate_id", record_sha256: actualDigest };
   if (!displayName) return { verdict: "err_missing_name", record_sha256: actualDigest };
-  if (revision <= 0) return { verdict: "err_zero_revision", record_sha256: actualDigest };
+  if (!isValidRevision(rec.revision)) return { verdict: "err_revision_out_of_range", record_sha256: actualDigest };
   if (!ALLOWED_STATUSES.has(status)) return { verdict: "err_bad_status", record_sha256: actualDigest };
   if (!ALLOWED_SERVICES.has(service)) return { verdict: "err_unknown_service", record_sha256: actualDigest };
   if (scheme !== "inert") return { verdict: "err_non_inert_endpoint", record_sha256: actualDigest };
@@ -103,7 +109,6 @@ function main() {
   const canon = canonicalDirectoryDigest(data.valid_directory);
   const shuffledRecords = data.shuffled_order_indices.map((idx) => {
     const src = data.valid_directory[idx];
-    // Re-insert object keys in reversed order to verify key-order invariance too.
     const rev = {};
     for (const k of Object.keys(src).reverse()) rev[k] = src[k];
     return rev;
