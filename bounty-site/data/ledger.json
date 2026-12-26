@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-26T16:55:08Z",
+  "updated_at": "2026-12-26T17:42:29Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -6090,21 +6090,23 @@
       "contributor": "Ashlad77",
       "contributor_id": 234692845,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-26T16:14:42Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-26T17:42:29Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #714 (https://github.com/Solizardking/Crust/issues/714); approved via merged PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation. Assigned after verifying no active slot. Offline documentation only; no payout.",
+      "note": "Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #714 (https://github.com/Solizardking/Crust/issues/714); approved via merged PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation. Assigned after verifying no active slot. Offline documentation only; no payout. Scoped documentation acceptance: PR #739 exact head 33549063386d07dbc4dd8eed2f0d27a4e0d9d313, merged to main as cf76a506e0a13d5ba5aa66884e7896050c1e9fa3. Independent offline review verified all five glossary sections and their negative notes, 4/4 pinned upstream SHA-256 hashes and the quoted lines, and the tamper negative check failed as expected (exit 1); DCO and AI disclosure present; Codex reported 0 findings. claim_require_star_and_fork: false per the original terms. Public evidence-label documentation only. Build, runtime, proof and deployment not run; acceptance is not payment and no payment is recorded.",
       "claim_require_star_and_fork": false,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/739",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/739#issuecomment-8099279193"
     },
     {
       "slot_id": "R17-04",
