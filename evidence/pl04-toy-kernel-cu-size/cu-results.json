@@ -1,0 +1,2397 @@
+{
+  "schema": "pl04-toy-kernel-cu/v1",
+  "upstream_commit_pinned": "8a4c33706bdf7570876e55c54f2006e7ede643d1",
+  "environment": {
+    "crust_commit": "8a4c33706bdf7570876e55c54f2006e7ede643d1",
+    "crust_commit_matches_pinned": true,
+    "compile_command": [
+      "./crust",
+      "program",
+      "pl04_kernels.crust",
+      "--network",
+      "both",
+      "--out-dir",
+      "<tmp_build_dir>"
+    ],
+    "compile_stdout": "proved      the compiled bytes do what the source says\n            no rules written: add 'ensure', 'always' or 'once' to say what must hold\npl04_kernels: PROVED. 0 of 0 rules, 7632 bytes, 13.1 s\nWrote pl04_kernels.idl.json, pl04_kernels.proof.json, pl04_kernels.so to <tmp_build_dir>",
+    "proof_mode": "proved (z3)",
+    "proved": true,
+    "proof_receipt": {
+      "schema": "crust/program-proof/v1",
+      "status": "proved",
+      "bytes_status": "proved",
+      "rules": [],
+      "elf_sha256": "bbafc2e84aa44ecd69f6cc88d932515b84b7314fb53f234f6032d77a5cd4a734",
+      "source_sha256": "a53c71072c7ed181b920237a30da485768417e1e810d1ca6236b932d1489cee0",
+      "toolchain": {
+        "crust": "0.1.0",
+        "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+        "z3": "5.5.0"
+      },
+      "receipt_file": "pl04_kernels.proof.json"
+    },
+    "network": "both",
+    "optimize": false,
+    "python_version": "3.12.3",
+    "solders_version": "0.29.0",
+    "litesvm_mode": "local LiteSVM (sigverify=True, synthetic fixed-seed payer, offline)",
+    "reps": 2,
+    "uname": {
+      "system": "Linux",
+      "release": "7.0.0-58-generic",
+      "machine": "x86_64"
+    }
+  },
+  "source_info": {
+    "source_file": "pl04_kernels.crust",
+    "source_sha256": "a53c71072c7ed181b920237a30da485768417e1e810d1ca6236b932d1489cee0",
+    "generator_file": "gen_crust_kernels.py",
+    "matches_generator": true,
+    "disclosures": [
+      "Compiled WITH Z3 proof (z3-solver==5.5.0): receipt pl04_kernels.proof.json status=proved, bytes proved against source meaning, 0 rules written (no ensure/always/once rules, so no rule beyond source semantics is checked). Correctness additionally rests on 93-vector LiteSVM verification against fixtures.json + live oracle.py recomputation (plus 67-case exhaustive sum_rows verification).",
+      "mul_div_ceil: Crust general programs do not support ceildiv natively; implemented using an exact 128-bit muldiv identity (q = muldiv(a,b,d); bump iff muldiv(q,d,b) < a, for b > 0). An earlier form dividing by a % d compiled --no-proof but the Z3 prover could not discharge its division precondition ('division needs a non-negative dividend and a positive divisor'); this form proves.",
+      "sum_rows: Crust general programs have no loops or bitwise XOR; implemented as an unrolled conditional sum over i=0..63 with constants C_i precomputed and verified from oracle.py. This is NOT a loop.",
+      "Uniform-ABI single-program linear dispatch: instructions later in pl04_kernels.crust pay a fixed dispatch-skip offset (0..48 CU). Both raw net CU (gross - noop) and dispatch-adjusted net CU (gross - noop - dispatch_skip_cu) are reported."
+    ]
+  },
+  "fixtures_total_vectors": 93,
+  "fixtures_counts_per_kernel": {
+    "checked_add": 13,
+    "mul_div_floor": 20,
+    "mul_div_ceil": 20,
+    "clamp": 12,
+    "fee_split_bps": 19,
+    "sum_rows": 9
+  },
+  "verified": true,
+  "verification_errors": [],
+  "elf": {
+    "file": "pl04_kernels.so",
+    "elf_bytes": 7632,
+    "text_bytes": 7512,
+    "text_offset": 120,
+    "text_source": "phdr:executable",
+    "sbpf_version": 3,
+    "machine": "EM_BPF",
+    "sbpf_instruction_count": 925,
+    "program_headers": 1,
+    "section_headers": 0,
+    "elf_sha256": "bbafc2e84aa44ecd69f6cc88d932515b84b7314fb53f234f6032d77a5cd4a734",
+    "instruction_disc_pcs": {
+      "noop": 9,
+      "checked_add": 43,
+      "mul_div_floor": 80,
+      "mul_div_ceil": 127,
+      "clamp": 203,
+      "fee_split_bps": 252,
+      "sum_rows": 306
+    },
+    "idl_sha256": "160fd6ecacacee4b9b200105bf9916dad84cb2b58aedd935ad81c04bae220898"
+  },
+  "baseline": {
+    "instruction": "noop",
+    "instruction_index": 0,
+    "semantics": "writes out.value = 0 (mut Output account check + dispatch + 1 store + exit)",
+    "gross_cu": 32,
+    "reps": 2,
+    "reps_cu": [
+      32,
+      32
+    ],
+    "all_reps_identical": true,
+    "dispatch_skip_cu_by_instruction": {
+      "noop": 0,
+      "checked_add": 8,
+      "mul_div_floor": 16,
+      "mul_div_ceil": 27,
+      "clamp": 38,
+      "fee_split_bps": 43,
+      "sum_rows": 48
+    }
+  },
+  "per_kernel": {
+    "checked_add": {
+      "instruction_index": 1,
+      "dispatch_skip_cu": 8,
+      "total_vectors": 13,
+      "accepted_count": 9,
+      "refused_count": 4,
+      "accepted": {
+        "gross_cu": {
+          "count": 9,
+          "min": 43,
+          "mean": 43.0,
+          "max": 43
+        },
+        "net_cu_vs_noop": {
+          "count": 9,
+          "min": 11,
+          "mean": 11.0,
+          "max": 11
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 9,
+          "min": 3,
+          "mean": 3.0,
+          "max": 3
+        }
+      },
+      "refused": {
+        "gross_cu": {
+          "count": 4,
+          "min": 42,
+          "mean": 42.0,
+          "max": 42
+        },
+        "net_cu_vs_noop": {
+          "count": 4,
+          "min": 10,
+          "mean": 10.0,
+          "max": 10
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 4,
+          "min": 2,
+          "mean": 2.0,
+          "max": 2
+        },
+        "error_codes": [
+          2
+        ]
+      },
+      "all_vectors": {
+        "gross_cu": {
+          "count": 13,
+          "min": 42,
+          "mean": 42.6923,
+          "max": 43
+        },
+        "net_cu_vs_noop": {
+          "count": 13,
+          "min": 10,
+          "mean": 10.6923,
+          "max": 11
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 13,
+          "min": 2,
+          "mean": 2.6923,
+          "max": 3
+        }
+      }
+    },
+    "mul_div_floor": {
+      "instruction_index": 2,
+      "dispatch_skip_cu": 16,
+      "total_vectors": 20,
+      "accepted_count": 16,
+      "refused_count": 4,
+      "accepted": {
+        "gross_cu": {
+          "count": 16,
+          "min": 95,
+          "mean": 101.5,
+          "max": 133
+        },
+        "net_cu_vs_noop": {
+          "count": 16,
+          "min": 63,
+          "mean": 69.5,
+          "max": 101
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 16,
+          "min": 47,
+          "mean": 53.5,
+          "max": 85
+        }
+      },
+      "refused": {
+        "gross_cu": {
+          "count": 4,
+          "min": 48,
+          "mean": 69.5,
+          "max": 91
+        },
+        "net_cu_vs_noop": {
+          "count": 4,
+          "min": 16,
+          "mean": 37.5,
+          "max": 59
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 4,
+          "min": 0,
+          "mean": 21.5,
+          "max": 43
+        },
+        "error_codes": [
+          2,
+          6000
+        ]
+      },
+      "all_vectors": {
+        "gross_cu": {
+          "count": 20,
+          "min": 48,
+          "mean": 95.1,
+          "max": 133
+        },
+        "net_cu_vs_noop": {
+          "count": 20,
+          "min": 16,
+          "mean": 63.1,
+          "max": 101
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 20,
+          "min": 0,
+          "mean": 47.1,
+          "max": 85
+        }
+      }
+    },
+    "mul_div_ceil": {
+      "instruction_index": 3,
+      "dispatch_skip_cu": 27,
+      "total_vectors": 20,
+      "accepted_count": 15,
+      "refused_count": 5,
+      "accepted": {
+        "gross_cu": {
+          "count": 15,
+          "min": 64,
+          "mean": 164.5333,
+          "max": 236
+        },
+        "net_cu_vs_noop": {
+          "count": 15,
+          "min": 32,
+          "mean": 132.5333,
+          "max": 204
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 15,
+          "min": 5,
+          "mean": 105.5333,
+          "max": 177
+        }
+      },
+      "refused": {
+        "gross_cu": {
+          "count": 5,
+          "min": 59,
+          "mean": 114.2,
+          "max": 241
+        },
+        "net_cu_vs_noop": {
+          "count": 5,
+          "min": 27,
+          "mean": 82.2,
+          "max": 209
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 5,
+          "min": 0,
+          "mean": 55.2,
+          "max": 182
+        },
+        "error_codes": [
+          2,
+          6001
+        ]
+      },
+      "all_vectors": {
+        "gross_cu": {
+          "count": 20,
+          "min": 59,
+          "mean": 151.95,
+          "max": 241
+        },
+        "net_cu_vs_noop": {
+          "count": 20,
+          "min": 27,
+          "mean": 119.95,
+          "max": 209
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 20,
+          "min": 0,
+          "mean": 92.95,
+          "max": 182
+        }
+      }
+    },
+    "clamp": {
+      "instruction_index": 4,
+      "dispatch_skip_cu": 38,
+      "total_vectors": 12,
+      "accepted_count": 10,
+      "refused_count": 2,
+      "accepted": {
+        "gross_cu": {
+          "count": 10,
+          "min": 77,
+          "mean": 78.8,
+          "max": 80
+        },
+        "net_cu_vs_noop": {
+          "count": 10,
+          "min": 45,
+          "mean": 46.8,
+          "max": 48
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 10,
+          "min": 7,
+          "mean": 8.8,
+          "max": 10
+        }
+      },
+      "refused": {
+        "gross_cu": {
+          "count": 2,
+          "min": 71,
+          "mean": 71.0,
+          "max": 71
+        },
+        "net_cu_vs_noop": {
+          "count": 2,
+          "min": 39,
+          "mean": 39.0,
+          "max": 39
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 2,
+          "min": 1,
+          "mean": 1.0,
+          "max": 1
+        },
+        "error_codes": [
+          6003
+        ]
+      },
+      "all_vectors": {
+        "gross_cu": {
+          "count": 12,
+          "min": 71,
+          "mean": 77.5,
+          "max": 80
+        },
+        "net_cu_vs_noop": {
+          "count": 12,
+          "min": 39,
+          "mean": 45.5,
+          "max": 48
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 12,
+          "min": 1,
+          "mean": 7.5,
+          "max": 10
+        }
+      }
+    },
+    "fee_split_bps": {
+      "instruction_index": 5,
+      "dispatch_skip_cu": 43,
+      "total_vectors": 19,
+      "accepted_count": 16,
+      "refused_count": 3,
+      "accepted": {
+        "gross_cu": {
+          "count": 16,
+          "min": 129,
+          "mean": 130.75,
+          "max": 143
+        },
+        "net_cu_vs_noop": {
+          "count": 16,
+          "min": 97,
+          "mean": 98.75,
+          "max": 111
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 16,
+          "min": 54,
+          "mean": 55.75,
+          "max": 68
+        }
+      },
+      "refused": {
+        "gross_cu": {
+          "count": 3,
+          "min": 75,
+          "mean": 75.0,
+          "max": 75
+        },
+        "net_cu_vs_noop": {
+          "count": 3,
+          "min": 43,
+          "mean": 43.0,
+          "max": 43
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 3,
+          "min": 0,
+          "mean": 0.0,
+          "max": 0
+        },
+        "error_codes": [
+          6004
+        ]
+      },
+      "all_vectors": {
+        "gross_cu": {
+          "count": 19,
+          "min": 75,
+          "mean": 121.9474,
+          "max": 143
+        },
+        "net_cu_vs_noop": {
+          "count": 19,
+          "min": 43,
+          "mean": 89.9474,
+          "max": 111
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 19,
+          "min": 0,
+          "mean": 46.9474,
+          "max": 68
+        }
+      }
+    },
+    "sum_rows": {
+      "instruction_index": 6,
+      "dispatch_skip_cu": 48,
+      "total_vectors": 9,
+      "accepted_count": 7,
+      "refused_count": 2,
+      "accepted": {
+        "gross_cu": {
+          "count": 7,
+          "min": 210,
+          "mean": 299.2857,
+          "max": 530
+        },
+        "net_cu_vs_noop": {
+          "count": 7,
+          "min": 178,
+          "mean": 267.2857,
+          "max": 498
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 7,
+          "min": 130,
+          "mean": 219.2857,
+          "max": 450
+        }
+      },
+      "refused": {
+        "gross_cu": {
+          "count": 2,
+          "min": 80,
+          "mean": 80.0,
+          "max": 80
+        },
+        "net_cu_vs_noop": {
+          "count": 2,
+          "min": 48,
+          "mean": 48.0,
+          "max": 48
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 2,
+          "min": 0,
+          "mean": 0.0,
+          "max": 0
+        },
+        "error_codes": [
+          6005
+        ]
+      },
+      "all_vectors": {
+        "gross_cu": {
+          "count": 9,
+          "min": 80,
+          "mean": 250.5556,
+          "max": 530
+        },
+        "net_cu_vs_noop": {
+          "count": 9,
+          "min": 48,
+          "mean": 218.5556,
+          "max": 498
+        },
+        "dispatch_adjusted_net_cu": {
+          "count": 9,
+          "min": 0,
+          "mean": 170.5556,
+          "max": 450
+        }
+      }
+    }
+  },
+  "sum_rows_scaling_cu": [
+    {
+      "n": 0,
+      "gross_cu": 210,
+      "net_cu_vs_noop": 178,
+      "dispatch_adjusted_net_cu": 130
+    },
+    {
+      "n": 1,
+      "gross_cu": 215,
+      "net_cu_vs_noop": 183,
+      "dispatch_adjusted_net_cu": 135
+    },
+    {
+      "n": 4,
+      "gross_cu": 230,
+      "net_cu_vs_noop": 198,
+      "dispatch_adjusted_net_cu": 150
+    },
+    {
+      "n": 8,
+      "gross_cu": 250,
+      "net_cu_vs_noop": 218,
+      "dispatch_adjusted_net_cu": 170
+    },
+    {
+      "n": 16,
+      "gross_cu": 290,
+      "net_cu_vs_noop": 258,
+      "dispatch_adjusted_net_cu": 210
+    },
+    {
+      "n": 32,
+      "gross_cu": 370,
+      "net_cu_vs_noop": 338,
+      "dispatch_adjusted_net_cu": 290
+    },
+    {
+      "n": 64,
+      "gross_cu": 530,
+      "net_cu_vs_noop": 498,
+      "dispatch_adjusted_net_cu": 450
+    }
+  ],
+  "sum_rows_exhaustive_check": {
+    "tested_inputs": "0..=64 plus 65 and UINT64_MAX",
+    "total_cases": 67,
+    "all_passed": true
+  },
+  "per_vector": [
+    {
+      "id": "checked_add_01",
+      "kernel": "checked_add",
+      "inputs": [
+        0,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "zero plus zero"
+    },
+    {
+      "id": "checked_add_02",
+      "kernel": "checked_add",
+      "inputs": [
+        0,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "zero plus one"
+    },
+    {
+      "id": "checked_add_03",
+      "kernel": "checked_add",
+      "inputs": [
+        1,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "one plus zero"
+    },
+    {
+      "id": "checked_add_04",
+      "kernel": "checked_add",
+      "inputs": [
+        1,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "one plus one"
+    },
+    {
+      "id": "checked_add_05",
+      "kernel": "checked_add",
+      "inputs": [
+        123456789,
+        987654321
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "typical mid-range sum"
+    },
+    {
+      "id": "checked_add_06",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551615,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "UINT64_MAX plus zero"
+    },
+    {
+      "id": "checked_add_07",
+      "kernel": "checked_add",
+      "inputs": [
+        0,
+        18446744073709551615
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "zero plus UINT64_MAX"
+    },
+    {
+      "id": "checked_add_08",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551614,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "exact UINT64_MAX boundary"
+    },
+    {
+      "id": "checked_add_09",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551615,
+        1
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 42,
+      "net_cu_vs_noop": 10,
+      "dispatch_adjusted_net_cu": 2,
+      "reps_cu": [
+        42,
+        42
+      ],
+      "note": "overflow by 1"
+    },
+    {
+      "id": "checked_add_10",
+      "kernel": "checked_add",
+      "inputs": [
+        1,
+        18446744073709551615
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 42,
+      "net_cu_vs_noop": 10,
+      "dispatch_adjusted_net_cu": 2,
+      "reps_cu": [
+        42,
+        42
+      ],
+      "note": "overflow by 1 symmetric"
+    },
+    {
+      "id": "checked_add_11",
+      "kernel": "checked_add",
+      "inputs": [
+        9223372036854775808,
+        9223372036854775807
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 43,
+      "net_cu_vs_noop": 11,
+      "dispatch_adjusted_net_cu": 3,
+      "reps_cu": [
+        43,
+        43
+      ],
+      "note": "2^63 + (2^63 - 1) exact max"
+    },
+    {
+      "id": "checked_add_12",
+      "kernel": "checked_add",
+      "inputs": [
+        9223372036854775808,
+        9223372036854775808
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 42,
+      "net_cu_vs_noop": 10,
+      "dispatch_adjusted_net_cu": 2,
+      "reps_cu": [
+        42,
+        42
+      ],
+      "note": "2^63 + 2^63 overflow"
+    },
+    {
+      "id": "checked_add_13",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 42,
+      "net_cu_vs_noop": 10,
+      "dispatch_adjusted_net_cu": 2,
+      "reps_cu": [
+        42,
+        42
+      ],
+      "note": "UINT64_MAX + UINT64_MAX overflow"
+    },
+    {
+      "id": "mul_div_floor_01",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        0,
+        0,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "zero numerator"
+    },
+    {
+      "id": "mul_div_floor_02",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        0,
+        18446744073709551615,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "zero times max"
+    },
+    {
+      "id": "mul_div_floor_03",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "unit exact"
+    },
+    {
+      "id": "mul_div_floor_04",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        1,
+        1,
+        0
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6000,
+      "gross_cu": 48,
+      "net_cu_vs_noop": 16,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        48,
+        48
+      ],
+      "note": "refuse divisor zero"
+    },
+    {
+      "id": "mul_div_floor_05",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6000,
+      "gross_cu": 48,
+      "net_cu_vs_noop": 16,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        48,
+        48
+      ],
+      "note": "refuse divisor zero with zero numerator"
+    },
+    {
+      "id": "mul_div_floor_06",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        10,
+        20,
+        5
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "exact division"
+    },
+    {
+      "id": "mul_div_floor_07",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        7,
+        3,
+        4
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "remainder 1 (21 / 4)"
+    },
+    {
+      "id": "mul_div_floor_08",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        7,
+        3,
+        5
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "remainder 1 (21 / 5)"
+    },
+    {
+      "id": "mul_div_floor_09",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        10,
+        20,
+        3
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "remainder d-1 (200 / 3, rem 2)"
+    },
+    {
+      "id": "mul_div_floor_10",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        7,
+        3,
+        22
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "quotient 0, remainder d-1 (21 / 22)"
+    },
+    {
+      "id": "mul_div_floor_11",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        100,
+        100,
+        99
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "10000 / 99, remainder 1"
+    },
+    {
+      "id": "mul_div_floor_12",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        100,
+        100,
+        101
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "10000 / 101, remainder 1"
+    },
+    {
+      "id": "mul_div_floor_13",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        1,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "UINT64_MAX exact"
+    },
+    {
+      "id": "mul_div_floor_14",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 133,
+      "net_cu_vs_noop": 101,
+      "dispatch_adjusted_net_cu": 85,
+      "reps_cu": [
+        133,
+        133
+      ],
+      "note": "128-bit intermediate exact UINT64_MAX"
+    },
+    {
+      "id": "mul_div_floor_15",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        2,
+        2
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 109,
+      "net_cu_vs_noop": 77,
+      "dispatch_adjusted_net_cu": 61,
+      "reps_cu": [
+        109,
+        109
+      ],
+      "note": "128-bit intermediate exact (M*2)/2"
+    },
+    {
+      "id": "mul_div_floor_16",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        1,
+        7
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 95,
+      "net_cu_vs_noop": 63,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        95,
+        95
+      ],
+      "note": "UINT64_MAX / 7, remainder 1"
+    },
+    {
+      "id": "mul_div_floor_17",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        6,
+        7
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 109,
+      "net_cu_vs_noop": 77,
+      "dispatch_adjusted_net_cu": 61,
+      "reps_cu": [
+        109,
+        109
+      ],
+      "note": "128-bit intermediate, remainder d-1 (6)"
+    },
+    {
+      "id": "mul_div_floor_18",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551614,
+        18446744073709551614,
+        18446744073709551613
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 133,
+      "net_cu_vs_noop": 101,
+      "dispatch_adjusted_net_cu": 85,
+      "reps_cu": [
+        133,
+        133
+      ],
+      "note": "floor == UINT64_MAX with remainder 1"
+    },
+    {
+      "id": "mul_div_floor_19",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        2,
+        1
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 91,
+      "net_cu_vs_noop": 59,
+      "dispatch_adjusted_net_cu": 43,
+      "reps_cu": [
+        91,
+        91
+      ],
+      "note": "refuse quotient overflow (M*2)/1"
+    },
+    {
+      "id": "mul_div_floor_20",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551614
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 91,
+      "net_cu_vs_noop": 59,
+      "dispatch_adjusted_net_cu": 43,
+      "reps_cu": [
+        91,
+        91
+      ],
+      "note": "refuse quotient overflow M+1"
+    },
+    {
+      "id": "mul_div_ceil_01",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        0,
+        0,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 64,
+      "net_cu_vs_noop": 32,
+      "dispatch_adjusted_net_cu": 5,
+      "reps_cu": [
+        64,
+        64
+      ],
+      "note": "zero numerator"
+    },
+    {
+      "id": "mul_div_ceil_02",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        0,
+        18446744073709551615,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 160,
+      "net_cu_vs_noop": 128,
+      "dispatch_adjusted_net_cu": 101,
+      "reps_cu": [
+        160,
+        160
+      ],
+      "note": "zero times max"
+    },
+    {
+      "id": "mul_div_ceil_03",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 160,
+      "net_cu_vs_noop": 128,
+      "dispatch_adjusted_net_cu": 101,
+      "reps_cu": [
+        160,
+        160
+      ],
+      "note": "unit exact"
+    },
+    {
+      "id": "mul_div_ceil_04",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        1,
+        1,
+        0
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6001,
+      "gross_cu": 59,
+      "net_cu_vs_noop": 27,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        59,
+        59
+      ],
+      "note": "refuse divisor zero"
+    },
+    {
+      "id": "mul_div_ceil_05",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6001,
+      "gross_cu": 59,
+      "net_cu_vs_noop": 27,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        59,
+        59
+      ],
+      "note": "refuse divisor zero with zero numerator"
+    },
+    {
+      "id": "mul_div_ceil_06",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        10,
+        20,
+        5
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 160,
+      "net_cu_vs_noop": 128,
+      "dispatch_adjusted_net_cu": 101,
+      "reps_cu": [
+        160,
+        160
+      ],
+      "note": "exact division"
+    },
+    {
+      "id": "mul_div_ceil_07",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        7,
+        3,
+        4
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "remainder 1 rounds up (21 / 4)"
+    },
+    {
+      "id": "mul_div_ceil_08",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        7,
+        3,
+        5
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "remainder 1 rounds up (21 / 5)"
+    },
+    {
+      "id": "mul_div_ceil_09",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        10,
+        20,
+        3
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "remainder d-1 rounds up (200 / 3, rem 2)"
+    },
+    {
+      "id": "mul_div_ceil_10",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        7,
+        3,
+        22
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "quotient 0, remainder d-1 rounds up to 1"
+    },
+    {
+      "id": "mul_div_ceil_11",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        100,
+        100,
+        99
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "10000 / 99, remainder 1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_12",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        100,
+        100,
+        101
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "10000 / 101, remainder 1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_13",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        1,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 160,
+      "net_cu_vs_noop": 128,
+      "dispatch_adjusted_net_cu": 101,
+      "reps_cu": [
+        160,
+        160
+      ],
+      "note": "UINT64_MAX exact"
+    },
+    {
+      "id": "mul_div_ceil_14",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 236,
+      "net_cu_vs_noop": 204,
+      "dispatch_adjusted_net_cu": 177,
+      "reps_cu": [
+        236,
+        236
+      ],
+      "note": "128-bit intermediate exact UINT64_MAX"
+    },
+    {
+      "id": "mul_div_ceil_15",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        2,
+        2
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 188,
+      "net_cu_vs_noop": 156,
+      "dispatch_adjusted_net_cu": 129,
+      "reps_cu": [
+        188,
+        188
+      ],
+      "note": "128-bit intermediate exact (M*2)/2"
+    },
+    {
+      "id": "mul_div_ceil_16",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        1,
+        7
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 164,
+      "net_cu_vs_noop": 132,
+      "dispatch_adjusted_net_cu": 105,
+      "reps_cu": [
+        164,
+        164
+      ],
+      "note": "UINT64_MAX / 7, remainder 1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_17",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        6,
+        7
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 192,
+      "net_cu_vs_noop": 160,
+      "dispatch_adjusted_net_cu": 133,
+      "reps_cu": [
+        192,
+        192
+      ],
+      "note": "128-bit intermediate, remainder d-1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_18",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551614,
+        18446744073709551614,
+        18446744073709551613
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 241,
+      "net_cu_vs_noop": 209,
+      "dispatch_adjusted_net_cu": 182,
+      "reps_cu": [
+        241,
+        241
+      ],
+      "note": "refuse ceil overflow (floor==UINT64_MAX, rem 1)"
+    },
+    {
+      "id": "mul_div_ceil_19",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        2,
+        1
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 106,
+      "net_cu_vs_noop": 74,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        106,
+        106
+      ],
+      "note": "refuse quotient overflow (M*2)/1"
+    },
+    {
+      "id": "mul_div_ceil_20",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551614
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 2,
+      "gross_cu": 106,
+      "net_cu_vs_noop": 74,
+      "dispatch_adjusted_net_cu": 47,
+      "reps_cu": [
+        106,
+        106
+      ],
+      "note": "refuse quotient overflow M+1"
+    },
+    {
+      "id": "clamp_01",
+      "kernel": "clamp",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 79,
+      "net_cu_vs_noop": 47,
+      "dispatch_adjusted_net_cu": 9,
+      "reps_cu": [
+        79,
+        79
+      ],
+      "note": "all zero"
+    },
+    {
+      "id": "clamp_02",
+      "kernel": "clamp",
+      "inputs": [
+        5,
+        10,
+        20
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 77,
+      "net_cu_vs_noop": 45,
+      "dispatch_adjusted_net_cu": 7,
+      "reps_cu": [
+        77,
+        77
+      ],
+      "note": "below lower bound"
+    },
+    {
+      "id": "clamp_03",
+      "kernel": "clamp",
+      "inputs": [
+        10,
+        10,
+        20
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 79,
+      "net_cu_vs_noop": 47,
+      "dispatch_adjusted_net_cu": 9,
+      "reps_cu": [
+        79,
+        79
+      ],
+      "note": "at lower bound"
+    },
+    {
+      "id": "clamp_04",
+      "kernel": "clamp",
+      "inputs": [
+        15,
+        10,
+        20
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 79,
+      "net_cu_vs_noop": 47,
+      "dispatch_adjusted_net_cu": 9,
+      "reps_cu": [
+        79,
+        79
+      ],
+      "note": "strictly inside bounds"
+    },
+    {
+      "id": "clamp_05",
+      "kernel": "clamp",
+      "inputs": [
+        20,
+        10,
+        20
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 79,
+      "net_cu_vs_noop": 47,
+      "dispatch_adjusted_net_cu": 9,
+      "reps_cu": [
+        79,
+        79
+      ],
+      "note": "at upper bound"
+    },
+    {
+      "id": "clamp_06",
+      "kernel": "clamp",
+      "inputs": [
+        25,
+        10,
+        20
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 80,
+      "net_cu_vs_noop": 48,
+      "dispatch_adjusted_net_cu": 10,
+      "reps_cu": [
+        80,
+        80
+      ],
+      "note": "above upper bound"
+    },
+    {
+      "id": "clamp_07",
+      "kernel": "clamp",
+      "inputs": [
+        0,
+        1,
+        18446744073709551615
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 77,
+      "net_cu_vs_noop": 45,
+      "dispatch_adjusted_net_cu": 7,
+      "reps_cu": [
+        77,
+        77
+      ],
+      "note": "below at zero"
+    },
+    {
+      "id": "clamp_08",
+      "kernel": "clamp",
+      "inputs": [
+        18446744073709551615,
+        0,
+        18446744073709551614
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 80,
+      "net_cu_vs_noop": 48,
+      "dispatch_adjusted_net_cu": 10,
+      "reps_cu": [
+        80,
+        80
+      ],
+      "note": "above at UINT64_MAX"
+    },
+    {
+      "id": "clamp_09",
+      "kernel": "clamp",
+      "inputs": [
+        18446744073709551615,
+        0,
+        18446744073709551615
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 79,
+      "net_cu_vs_noop": 47,
+      "dispatch_adjusted_net_cu": 9,
+      "reps_cu": [
+        79,
+        79
+      ],
+      "note": "at UINT64_MAX upper bound"
+    },
+    {
+      "id": "clamp_10",
+      "kernel": "clamp",
+      "inputs": [
+        42,
+        42,
+        42
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 79,
+      "net_cu_vs_noop": 47,
+      "dispatch_adjusted_net_cu": 9,
+      "reps_cu": [
+        79,
+        79
+      ],
+      "note": "point range lo == hi"
+    },
+    {
+      "id": "clamp_11",
+      "kernel": "clamp",
+      "inputs": [
+        10,
+        20,
+        10
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6003,
+      "gross_cu": 71,
+      "net_cu_vs_noop": 39,
+      "dispatch_adjusted_net_cu": 1,
+      "reps_cu": [
+        71,
+        71
+      ],
+      "note": "refuse inverted bounds lo > hi"
+    },
+    {
+      "id": "clamp_12",
+      "kernel": "clamp",
+      "inputs": [
+        0,
+        18446744073709551615,
+        0
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6003,
+      "gross_cu": 71,
+      "net_cu_vs_noop": 39,
+      "dispatch_adjusted_net_cu": 1,
+      "reps_cu": [
+        71,
+        71
+      ],
+      "note": "refuse extreme inverted bounds"
+    },
+    {
+      "id": "fee_split_bps_01",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        0,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "zero amount, 0 bps"
+    },
+    {
+      "id": "fee_split_bps_02",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        0,
+        10000
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "zero amount, 10000 bps"
+    },
+    {
+      "id": "fee_split_bps_03",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "unit amount, 0 bps"
+    },
+    {
+      "id": "fee_split_bps_04",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "unit amount, 1 bps rounds fee to 0"
+    },
+    {
+      "id": "fee_split_bps_05",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        9999
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "unit amount, 9999 bps remainder d-1"
+    },
+    {
+      "id": "fee_split_bps_06",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        10000
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "unit amount, 10000 bps full fee"
+    },
+    {
+      "id": "fee_split_bps_07",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        9999,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "9999 * 1 bps remainder d-1 -> fee 0"
+    },
+    {
+      "id": "fee_split_bps_08",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "10000 * 1 bps exact -> fee 1"
+    },
+    {
+      "id": "fee_split_bps_09",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10001,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "10001 * 1 bps remainder 1 -> fee 1"
+    },
+    {
+      "id": "fee_split_bps_10",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        9999
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "10000 * 9999 bps exact"
+    },
+    {
+      "id": "fee_split_bps_11",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        10000
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "10000 * 10000 bps exact"
+    },
+    {
+      "id": "fee_split_bps_12",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1000000,
+        250
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "typical 2.5% fee"
+    },
+    {
+      "id": "fee_split_bps_13",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "UINT64_MAX, 0 bps"
+    },
+    {
+      "id": "fee_split_bps_14",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 129,
+      "net_cu_vs_noop": 97,
+      "dispatch_adjusted_net_cu": 54,
+      "reps_cu": [
+        129,
+        129
+      ],
+      "note": "UINT64_MAX, 1 bps (128-bit intermediate)"
+    },
+    {
+      "id": "fee_split_bps_15",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        9999
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 143,
+      "net_cu_vs_noop": 111,
+      "dispatch_adjusted_net_cu": 68,
+      "reps_cu": [
+        143,
+        143
+      ],
+      "note": "UINT64_MAX, 9999 bps (128-bit intermediate)"
+    },
+    {
+      "id": "fee_split_bps_16",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        10000
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 143,
+      "net_cu_vs_noop": 111,
+      "dispatch_adjusted_net_cu": 68,
+      "reps_cu": [
+        143,
+        143
+      ],
+      "note": "UINT64_MAX, 10000 bps full fee"
+    },
+    {
+      "id": "fee_split_bps_17",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        10001
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6004,
+      "gross_cu": 75,
+      "net_cu_vs_noop": 43,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        75,
+        75
+      ],
+      "note": "refuse bps == 10001"
+    },
+    {
+      "id": "fee_split_bps_18",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        0,
+        10001
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6004,
+      "gross_cu": 75,
+      "net_cu_vs_noop": 43,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        75,
+        75
+      ],
+      "note": "refuse bps == 10001 with zero amount"
+    },
+    {
+      "id": "fee_split_bps_19",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6004,
+      "gross_cu": 75,
+      "net_cu_vs_noop": 43,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        75,
+        75
+      ],
+      "note": "refuse bps == UINT64_MAX"
+    },
+    {
+      "id": "sum_rows_01",
+      "kernel": "sum_rows",
+      "inputs": [
+        0
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 210,
+      "net_cu_vs_noop": 178,
+      "dispatch_adjusted_net_cu": 130,
+      "reps_cu": [
+        210,
+        210
+      ],
+      "note": "n = 0 empty loop"
+    },
+    {
+      "id": "sum_rows_02",
+      "kernel": "sum_rows",
+      "inputs": [
+        1
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 215,
+      "net_cu_vs_noop": 183,
+      "dispatch_adjusted_net_cu": 135,
+      "reps_cu": [
+        215,
+        215
+      ],
+      "note": "n = 1"
+    },
+    {
+      "id": "sum_rows_03",
+      "kernel": "sum_rows",
+      "inputs": [
+        4
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 230,
+      "net_cu_vs_noop": 198,
+      "dispatch_adjusted_net_cu": 150,
+      "reps_cu": [
+        230,
+        230
+      ],
+      "note": "n = 4"
+    },
+    {
+      "id": "sum_rows_04",
+      "kernel": "sum_rows",
+      "inputs": [
+        8
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 250,
+      "net_cu_vs_noop": 218,
+      "dispatch_adjusted_net_cu": 170,
+      "reps_cu": [
+        250,
+        250
+      ],
+      "note": "n = 8"
+    },
+    {
+      "id": "sum_rows_05",
+      "kernel": "sum_rows",
+      "inputs": [
+        16
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 290,
+      "net_cu_vs_noop": 258,
+      "dispatch_adjusted_net_cu": 210,
+      "reps_cu": [
+        290,
+        290
+      ],
+      "note": "n = 16"
+    },
+    {
+      "id": "sum_rows_06",
+      "kernel": "sum_rows",
+      "inputs": [
+        32
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 370,
+      "net_cu_vs_noop": 338,
+      "dispatch_adjusted_net_cu": 290,
+      "reps_cu": [
+        370,
+        370
+      ],
+      "note": "n = 32"
+    },
+    {
+      "id": "sum_rows_07",
+      "kernel": "sum_rows",
+      "inputs": [
+        64
+      ],
+      "expected_ok": 1,
+      "tx_ok": true,
+      "error_code": null,
+      "gross_cu": 530,
+      "net_cu_vs_noop": 498,
+      "dispatch_adjusted_net_cu": 450,
+      "reps_cu": [
+        530,
+        530
+      ],
+      "note": "n = cap (64)"
+    },
+    {
+      "id": "sum_rows_08",
+      "kernel": "sum_rows",
+      "inputs": [
+        65
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6005,
+      "gross_cu": 80,
+      "net_cu_vs_noop": 48,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        80,
+        80
+      ],
+      "note": "refuse n = cap + 1 (65)"
+    },
+    {
+      "id": "sum_rows_09",
+      "kernel": "sum_rows",
+      "inputs": [
+        18446744073709551615
+      ],
+      "expected_ok": 0,
+      "tx_ok": false,
+      "error_code": 6005,
+      "gross_cu": 80,
+      "net_cu_vs_noop": 48,
+      "dispatch_adjusted_net_cu": 0,
+      "reps_cu": [
+        80,
+        80
+      ],
+      "note": "refuse n = UINT64_MAX"
+    }
+  ]
+}
