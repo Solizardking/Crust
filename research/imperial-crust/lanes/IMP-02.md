@@ -9,6 +9,7 @@ Pin an original fixture schema, compile native Crust checked numeric conversions
 ## Acceptance criteria
 
 - Original schema, not a copied third-party OpenAPI file.
+- Numeric units stay aligned with `crust-perps-accounting-record/v1` (`usd_micro`, `usd_nano`, `fee_bps`).
 - Absent, null, and present zero stay distinct.
 - Crust checked conversions compile and match the independent reference on the pinned fixtures.
 - Overflow and non-canonical decimals fail closed.

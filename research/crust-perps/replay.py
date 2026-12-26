@@ -322,6 +322,7 @@ def receipt(ok: bool, market_id: str | None, applied: int, book: dict | None,
     tape_bytes = canonical(tape) if isinstance(tape, dict) else b""
     return {
         "schema": "crust-perps-receipt/v1",
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "label": "synthetic-offline",
         "ok": ok,
         "market_id": market_id,

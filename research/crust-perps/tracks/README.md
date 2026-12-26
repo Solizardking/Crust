@@ -3,9 +3,19 @@
 **Status: funded in `bounties/ledger.json` — 0.25 SOL each (1.25 SOL total). Open for activation; not assigned.**
 
 Each track below is an owner-approved funded lane. The reward is **0.25 SOL**.
-This page is the public spec. Dedicated GitHub bounty issues are not opened yet;
-the ledger slots currently link merged research PR
-[#723](https://github.com/Solizardking/Crust/pull/723) as the tracking thread.
+This page is the public spec. Each slot has its own dedicated GitHub bounty issue,
+and the ledger links each slot to it:
+
+| Track | Issue |
+| --- | --- |
+| `PERPS-01` | [#759](https://github.com/Solizardking/Crust/issues/759) |
+| `PERPS-02` | [#760](https://github.com/Solizardking/Crust/issues/760) |
+| `PERPS-03` | [#761](https://github.com/Solizardking/Crust/issues/761) |
+| `PERPS-04` | [#762](https://github.com/Solizardking/Crust/issues/762) |
+| `PERPS-05` | [#763](https://github.com/Solizardking/Crust/issues/763) |
+
+The research pack was introduced in merged PR
+[#723](https://github.com/Solizardking/Crust/pull/723).
 
 | Track | Topic | Spec | Reward |
 | --- | --- | --- | --- |

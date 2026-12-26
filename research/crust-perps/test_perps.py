@@ -16,6 +16,7 @@ sys.path.insert(0, str(ROOT / "reference"))
 
 import integer_ref  # noqa: E402
 import replay  # noqa: E402
+from compiler.interp import CrustTrap, call, load_module  # noqa: E402
 
 
 class PerpsResearchTests(unittest.TestCase):
@@ -74,6 +75,44 @@ class PerpsResearchTests(unittest.TestCase):
             self.assertIn("https://crust.trade/claim", slot["note"])
             self.assertIn("no DMs", slot["note"])
             self.assertIn("exploit", slot["note"].lower())
+
+    def test_seq_overflow_returns_gap(self) -> None:
+        events = load_module((ROOT / "models" / "events.crust").read_text(encoding="utf-8"))
+        u64_max = (1 << 64) - 1
+        self.assertEqual(call(events, "admit_error", 1, 1, 1, u64_max, 0, 0), 2)
+        self.assertEqual(call(events, "next_seq", u64_max), 0)
+        self.assertEqual(integer_ref.admit_error(1, 1, 1, u64_max, 0, 0), 2)
+        try:
+            call(events, "admit_error", 1, 1, 1, u64_max, 0, 0)
+        except CrustTrap as exc:
+            self.fail(f"admit_error trapped on u64_max prev_seq: {exc}")
+
+    def test_fee_and_funding_guards_are_decoupled(self) -> None:
+        accounting = load_module((ROOT / "models" / "accounting.crust").read_text(encoding="utf-8"))
+        self.assertEqual(call(accounting, "fee_price_error", 1, 1, 0), 0)
+        self.assertEqual(call(accounting, "funding_price_error", 1, 1, 10**12), 4)
+        self.assertEqual(call(accounting, "price_error", 1, 1, 0, 10**12), 4)
+        self.assertEqual(
+            call(accounting, "fee_apply_error", 1, 1, 0, 10**12, 0, 100, 100, 0),
+            0,
+        )
+        self.assertEqual(
+            call(accounting, "funding_apply_error", 1, 1, 10**12, 0, 0, 100, 100, 0),
+            0,
+        )
+        self.assertEqual(integer_ref.fee_apply(1, 1, 0, 10**12, 0, 100, 100, 0)["ok"], True)
+        self.assertEqual(integer_ref.funding_apply(1, 1, 10**12, 0, 0, 100, 100, 0)["ok"], True)
+
+    def test_receipt_uses_canonical_accounting_schema(self) -> None:
+        rec = replay.replay_tape(replay.load_json_bounded(ROOT / "fixtures" / "synthetic_tape.json"))
+        self.assertEqual(rec["accounting_schema"], "crust-perps-accounting-record/v1")
+        raw_schema = (ROOT / "schemas" / "accounting-record.schema.json").read_text(encoding="utf-8")
+        schema = json.loads("\n".join(line.split("// pragma:", 1)[0].rstrip() for line in raw_schema.splitlines()))
+        self.assertEqual(schema["properties"]["schema"]["const"], rec["accounting_schema"])
+        self.assertEqual(schema["properties"]["scale_invariants"]["properties"]["fee_denom_bps"]["const"], 10000)  # pragma: allowlist secret
+        receipt_schema = json.loads((ROOT / "schemas" / "receipt.schema.json").read_text(encoding="utf-8"))
+        self.assertIn("accounting_schema", receipt_schema["required"])
+        self.assertEqual(set(rec["source"]), set(receipt_schema["properties"]["source"]["required"]))
 
 
 if __name__ == "__main__":
