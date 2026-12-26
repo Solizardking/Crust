@@ -1,0 +1,135 @@
+// CQ Full — 03_lexer.crust: linear O(N) jq lexer into prog[tok_base..].
+// Token format (3 words): [0]=kind, [1]=a (off or int), [2]=b (len)
+// Token kinds:
+//   0=EOF, 1=IDENT, 2=VAR ($name), 3=INT, 4=STR,
+//   10=PIPE (|), 11=COMMA (,), 12=SEMI (;), 13=COLON (:), 14=DOT (.), 15=DOTDOT (..),
+//   16=LPAREN, 17=RPAREN, 18=LBRACK, 19=RBRACK, 20=LBRACE, 21=RBRACE,
+//   22=PLUS, 23=MINUS, 24=STAR, 25=SLASH, 26=PERCENT, 27=QUEST (?),
+//   30=EQ (==), 31=NE (!=), 32=LT (<), 33=LE (<=), 34=GT (>), 35=GE (>=),
+//   36=ALT (//), 37=ASSIGN (=), 38=UPDATE (|=), 39=PLUSEQ (+=), 40=MINUSEQ (-=),
+//   50=DEF, 51=IF, 52=THEN, 53=ELIF, 54=ELSE, 55=END,
+//   56=AS, 57=REDUCE, 58=FOREACH, 59=TRY, 60=CATCH, 61=AND, 62=OR
+
+fn cq_is_ident_start(c: u64) -> u64 { if (c >= 65 && c <= 90) || (c >= 97 && c <= 122) || c == 95 { 1 } else { 0 } }
+fn cq_is_ident_cont(c: u64) -> u64 { if cq_is_ident_start(c) == 1 || (c >= 48 && c <= 57) { 1 } else { 0 } }
+
+fn cq_eq2(sbuf: bytes, off: u64, slen: u64, a: u64, b: u64) -> u64 { if slen == 2 && sbuf[off] == a && sbuf[off + 1] == b { 1 } else { 0 } }
+fn cq_eq3(sbuf: bytes, off: u64, slen: u64, a: u64, b: u64, c: u64) -> u64 { if slen == 3 && sbuf[off] == a && sbuf[off + 1] == b && sbuf[off + 2] == c { 1 } else { 0 } }
+fn cq_eq4(sbuf: bytes, off: u64, slen: u64, a: u64, b: u64, c: u64, d: u64) -> u64 { if slen == 4 && sbuf[off] == a && sbuf[off + 1] == b && sbuf[off + 2] == c && sbuf[off + 3] == d { 1 } else { 0 } }
+
+fn cq_kw_kind(sbuf: bytes, off: u64, slen: u64) -> u64 {
+    if slen < 2 || slen > 7 { return 1; }
+    let c0 = sbuf[off];
+    if c0 == 100 && (cq_eq3(sbuf, off, slen, 100, 101, 102) == 1) { return 50; } // def
+    if c0 == 105 && (cq_eq2(sbuf, off, slen, 105, 102) == 1) { return 51; } // if
+    if c0 == 116 {
+        if (cq_eq4(sbuf, off, slen, 116, 104, 101, 110) == 1) { return 52; } // then
+        if (cq_eq3(sbuf, off, slen, 116, 114, 121) == 1) { return 59; } // try
+    }
+    if c0 == 101 {
+        if (cq_eq4(sbuf, off, slen, 101, 108, 105, 102) == 1) { return 53; } // elif
+        if (cq_eq4(sbuf, off, slen, 101, 108, 115, 101) == 1) { return 54; } // else
+        if (cq_eq3(sbuf, off, slen, 101, 110, 100) == 1) { return 55; } // end
+    }
+    if c0 == 97 {
+        if (cq_eq2(sbuf, off, slen, 97, 115) == 1) { return 56; } // as
+        if (cq_eq3(sbuf, off, slen, 97, 110, 100) == 1) { return 61; } // and
+    }
+    if c0 == 111 && (cq_eq2(sbuf, off, slen, 111, 114) == 1) { return 62; } // or
+    if c0 == 99 && slen == 5 && sbuf[off + 1] == 97 && sbuf[off + 2] == 116 && sbuf[off + 3] == 99 && sbuf[off + 4] == 104 { return 60; } // catch
+    if c0 == 114 && slen == 6 && sbuf[off + 1] == 101 && sbuf[off + 2] == 100 && sbuf[off + 3] == 117 && sbuf[off + 4] == 99 && sbuf[off + 5] == 101 { return 57; } // reduce
+    if c0 == 102 && slen == 7 && sbuf[off + 1] == 111 && sbuf[off + 2] == 114 && sbuf[off + 3] == 101 && sbuf[off + 4] == 97 && sbuf[off + 5] == 99 && sbuf[off + 6] == 104 { return 58; } // foreach
+    1
+}
+
+fn cq_tok_push(hdr: mut words, prog: mut words, kind: u64, a: u64, b: u64) -> u64 {
+    let idx = hdr[12];
+    let p = hdr[48] + idx * 3;
+    assert(p + 3 <= hdr[49]);
+    prog[p] = kind;
+    prog[p + 1] = a;
+    prog[p + 2] = b;
+    hdr[12] = idx + 1;
+    idx
+}
+
+fn cq_lex(hdr: mut words, heap: mut words, sbuf: mut bytes, prog: mut words, start: u64, end: u64) -> u64 {
+    hdr[12] = 0;
+    let mut p = start;
+    while p < end limit 20000000 {
+        let c = sbuf[p];
+        if c == 32 || c == 9 || c == 10 || c == 13 {
+            p = p + 1;
+        } else if c == 35 {
+            while p < end && sbuf[p] != 10 limit 1000000 { p = p + 1; }
+        } else if (cq_is_ident_start(c) == 1) {
+            let s = p;
+            p = p + 1;
+            while p < end && (cq_is_ident_cont(sbuf[p]) == 1) limit 1000 { p = p + 1; }
+            let kind = cq_kw_kind(sbuf, s, p - s);
+            cq_tok_push(hdr, prog, kind, s, p - s);
+        } else if c == 36 {
+            p = p + 1;
+            let s = p;
+            assert(p < end && (cq_is_ident_start(sbuf[p]) == 1));
+            p = p + 1;
+            while p < end && (cq_is_ident_cont(sbuf[p]) == 1) limit 1000 { p = p + 1; }
+            cq_tok_push(hdr, prog, 2, s, p - s);
+        } else if c >= 48 && c <= 57 {
+            let s = p;
+            let mut acc = 0;
+            while p < end && sbuf[p] >= 48 && sbuf[p] <= 57 limit 64 {
+                acc = acc * 10 + (sbuf[p] - 48);
+                p = p + 1;
+            }
+            cq_tok_push(hdr, prog, 3, acc, p - s);
+        } else if c == 34 {
+            let sv = cq_json_parse_str(hdr, heap, sbuf, p, end);
+            p = hdr[15];
+            cq_tok_push(hdr, prog, 4, sv, 0);
+        } else if c == 124 {
+            if p + 1 < end && sbuf[p + 1] == 61 { cq_tok_push(hdr, prog, 38, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 10, p, 1); p = p + 1; }
+        } else if c == 44 { cq_tok_push(hdr, prog, 11, p, 1); p = p + 1; }
+        else if c == 59 { cq_tok_push(hdr, prog, 12, p, 1); p = p + 1; }
+        else if c == 58 { cq_tok_push(hdr, prog, 13, p, 1); p = p + 1; }
+        else if c == 46 {
+            if p + 1 < end && sbuf[p + 1] == 46 { cq_tok_push(hdr, prog, 15, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 14, p, 1); p = p + 1; }
+        } else if c == 40 { cq_tok_push(hdr, prog, 16, p, 1); p = p + 1; }
+        else if c == 41 { cq_tok_push(hdr, prog, 17, p, 1); p = p + 1; }
+        else if c == 91 { cq_tok_push(hdr, prog, 18, p, 1); p = p + 1; }
+        else if c == 93 { cq_tok_push(hdr, prog, 19, p, 1); p = p + 1; }
+        else if c == 123 { cq_tok_push(hdr, prog, 20, p, 1); p = p + 1; }
+        else if c == 125 { cq_tok_push(hdr, prog, 21, p, 1); p = p + 1; }
+        else if c == 43 {
+            if p + 1 < end && sbuf[p + 1] == 61 { cq_tok_push(hdr, prog, 39, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 22, p, 1); p = p + 1; }
+        } else if c == 45 {
+            if p + 1 < end && sbuf[p + 1] == 61 { cq_tok_push(hdr, prog, 40, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 23, p, 1); p = p + 1; }
+        } else if c == 42 { cq_tok_push(hdr, prog, 24, p, 1); p = p + 1; }
+        else if c == 47 {
+            if p + 1 < end && sbuf[p + 1] == 47 { cq_tok_push(hdr, prog, 36, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 25, p, 1); p = p + 1; }
+        } else if c == 37 { cq_tok_push(hdr, prog, 26, p, 1); p = p + 1; }
+        else if c == 63 { cq_tok_push(hdr, prog, 27, p, 1); p = p + 1; }
+        else if c == 61 {
+            if p + 1 < end && sbuf[p + 1] == 61 { cq_tok_push(hdr, prog, 30, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 37, p, 1); p = p + 1; }
+        } else if c == 33 {
+            assert(p + 1 < end && sbuf[p + 1] == 61);
+            cq_tok_push(hdr, prog, 31, p, 2); p = p + 2;
+        } else if c == 60 {
+            if p + 1 < end && sbuf[p + 1] == 61 { cq_tok_push(hdr, prog, 33, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 32, p, 1); p = p + 1; }
+        } else if c == 62 {
+            if p + 1 < end && sbuf[p + 1] == 61 { cq_tok_push(hdr, prog, 35, p, 2); p = p + 2; }
+            else { cq_tok_push(hdr, prog, 34, p, 1); p = p + 1; }
+        } else {
+            assert(false);
+        }
+    }
+    cq_tok_push(hdr, prog, 0, end, 0);
+    hdr[12]
+}
