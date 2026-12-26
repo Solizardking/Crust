@@ -26,13 +26,14 @@
   - `fee_split_bps` (16 acc): **129–143** gross (mean **130.75**), net **97–111**, dispatch-adj **54–68**; refused (3 vecs): **75** gross (err `6003`).
   - `sum_rows` (7 acc, **unrolled-constant form over `i=0..63`, NOT a loop**): **210–530** gross (mean **299.29**), net **178–498**, dispatch-adj **130–450** (exact formula `210 + 5*n` gross CU for `0 <= n <= 64`); refused (2 vecs): **80** gross (err `6004`).
 
-**Answer — Local C/x86-64 Reference (from [`results.json`](./results.json), 93/93 fixtures verified on `-O2` and `-Os`):**
+**Answer — Local C/x86-64 Reference (GCC 13.3.0, from [`results.json`](./results.json), 93/93 fixtures verified on `-O2` and `-Os`):**
 
-- **Isolated kernels `.text` (`kernels_only_*.o`):** **500 bytes** at `-O2` (sum of 6 symbol sizes = 473 B + 27 B inter-function alignment padding) vs **410 bytes** at `-Os` (sum of 6 symbol sizes = 410 B, **-18.0%** `.text` reduction).
-- **Full harness object `.text` (`kernels_*.o`):** **2,500 bytes** (`-O2`) vs **1,967 bytes** (`-Os`, **-21.3%**).
-- **Linked executable `.text` (`kernels_*`):** **7,150 bytes** (`-O2`) vs **5,406 bytes** (`-Os`, **-24.4%**); whole ELF binary file size is **21,496 bytes** (`-O2`) vs **21,560 bytes** (`-Os`, +64 B due to ELF section/segment layout despite smaller `.text`).
-- **Per-kernel x86-64 size & instruction range:** Smallest is `checked_add` (**27 B / 10 insns** at `-O2`; **22 B / 9 insns** at `-Os`). Largest is `mul_div_ceil` (**121 B / 40 insns** at `-O2`; **131 B / 44 insns** at `-Os` — the one kernel that grows under `-Os` due to register spilling around 128-bit div/mod).
-- **Local x86-64 median wall-clock runtime (5 repetitions, `CLOCK_MONOTONIC`, NOT Solana CU):** `-O2` is faster than `-Os` on every kernel, spanning **2.7510 ns/op** (`clamp`) to **14.7888 ns/op** (`sum_rows` across its 9 fixtures) at `-O2`, vs **3.5966 ns/op** (`checked_add`) to **16.4640 ns/op** (`sum_rows`) at `-Os`. Fixed-`n` `sum_rows` scales linearly with `n`: **2.5556 → 5.8753 → 8.8400 → 16.0769 ns/op** for `n ∈ {1, 4, 8, 16}` at `-O2`.
+- **Isolated kernels `.text` (`kernels_only_*.o`, GCC 13.3.0):** **500 bytes** at `-O2` (sum of 6 symbol sizes = 473 B + 27 B inter-function alignment padding) vs **410 bytes** at `-Os` (sum of 6 symbol sizes = 410 B, **-18.0%** `.text` reduction).
+- **Full harness object `.text` (`kernels_*.o`, GCC 13.3.0):** **2,500 bytes** (`-O2`) vs **1,967 bytes** (`-Os`, **-21.3%**).
+- **Linked executable `.text` (`kernels_*`, GCC 13.3.0):** **7,150 bytes** (`-O2`) vs **5,406 bytes** (`-Os`, **-24.4%**); whole ELF binary file size is **21,496 bytes** (`-O2`) vs **21,560 bytes** (`-Os`, +64 B due to ELF section/segment layout despite smaller `.text`).
+- **Per-kernel x86-64 size & instruction range (GCC 13.3.0):** Smallest is `checked_add` (**27 B / 10 insns** at `-O2`; **22 B / 9 insns** at `-Os`). Largest is `mul_div_ceil` (**121 B / 40 insns** at `-O2`; **131 B / 44 insns** at `-Os` — the one kernel that grows under `-Os` due to register spilling around 128-bit div/mod). On GCC 13.3.0, isolated (`kernels_only_*.o`) and linked executable symbol sizes are `identical` (`+0 B`) for all 6 kernels; across newer compilers such as Debian GCC 14.2.0 (`sum_rows`: 100 B isolated vs 116 B linked), `measure.py` reports both sizes separately and classifies differences as `compiler/optimization-context-dependent` (see [Isolated vs Linked Symbol Sizes](#isolated-vs-linked-symbol-sizes-compiler--optimization-context-dependence)).
+- **Local x86-64 median wall-clock runtime (GCC 13.3.0, 5 repetitions, `CLOCK_MONOTONIC`, NOT Solana CU):** `-O2` is faster than `-Os` on every kernel, spanning **2.7415 ns/op** (`clamp`) to **14.2982 ns/op** (`sum_rows` across its 9 fixtures) at `-O2`, vs **3.5078 ns/op** (`checked_add`) to **16.3277 ns/op** (`sum_rows`) at `-Os`. Fixed-`n` `sum_rows` scales linearly with `n`: **2.5232 → 5.5879 → 8.7127 → 15.7906 ns/op** for `n ∈ {1, 4, 8, 16}` at `-O2`.
+- **Solana CU & sBPF ELF evidence unchanged:** All Solana CU measurements (`cu-results.json`), Crust source (`pl04_kernels.crust`), Z3 proof receipt (`pl04_kernels.proof.json`), fixtures (`fixtures.json`), and C kernel implementations (`kernels.c`) are untouched from the originally reproduced run.
 
 ---
 
@@ -43,7 +44,7 @@
 | Verified arithmetic correctness vs independent Python oracle | **Shown** | 93 synthetic vectors across 6 kernels verified in LiteSVM (Crust sBPF) AND on C `-O2` / `-Os` |
 | **Solana Compute Units (CU)** on local LiteSVM | **Shown** | `compute_units_consumed` per vector + accepted/refused aggregates + `noop` baseline + dispatch-skip breakdown in `cu-results.json` (`solders==0.29.0`, synthetic accounts, offline) |
 | **sBPF ELF `.so` binary & executable text size** | **Shown** | Whole `.so` (7,632 B), executable text (7,512 B), 925 decoded sBPF v3 instructions, SHA-256 (`pl04_kernels.so`) |
-| Deterministic x86-64 artifact & `.text` sizes | **Shown** | Full ELF binary, full `.o`, isolated `-DKERNELS_ONLY` `.o`, and per-kernel ELF symbol sizes (`results.json`) |
+| Deterministic x86-64 artifact & `.text` sizes (GCC 13.3.0) | **Shown** | Full ELF binary, full `.o`, isolated `-DKERNELS_ONLY` `.o`, and per-kernel isolated vs linked ELF symbol sizes with delta & classification (`results.json`) |
 | Deterministic x86-64 static instruction counts | **Shown** | `objdump -d --no-show-raw-insn` instructions inside each kernel's ELF symbol bounds |
 | Local host x86-64 wall-clock runtime (`ns/op`, 5-rep median) | **Shown** | Synthetic fixture workloads on this Linux x86-64 CPU only (strictly separate from Solana CU) |
 | **Formal Z3 proof receipt** | **Shown** | [`pl04_kernels.proof.json`](./pl04_kernels.proof.json): `status: proved` (`z3-solver==5.5.0`), compiled bytes proved against source meaning; **0 rules written**, so no `ensure`/`always`/`once` rule beyond source semantics is checked. Correctness additionally rests on 93-vector LiteSVM + oracle + exhaustive `sum_rows` + 271,118-case `mul_div_ceil` checks |
@@ -169,7 +170,7 @@ All 93 individual per-vector CU records (gross, net vs `noop`, dispatch-adjusted
 
 ---
 
-## Local C / x86-64 Method & Results
+## Local C / x86-64 Method & Results (GCC 13.3.0)
 
 ### Method (`measure.py`)
 
@@ -178,12 +179,24 @@ All 93 individual per-vector CU records (gross, net vs `noop`, dispatch-adjusted
 3. **Artifact & symbol size measurement:** For each verified build, `measure.py` builds three targets in a fixed relative directory `_build/` (removed after run unless `--keep-build` is passed) so `STT_FILE` is always `"kernels.c"`:
    - Linked executable (`kernels_<opt>`): file size, `.text` section (`readelf -SW`), Berkeley `size`.
    - Full object (`-c`, `kernels_<opt>.o`): file size, `.text` section, Berkeley `size`.
-   - Isolated kernels-only object (`-DKERNELS_ONLY -c`, `kernels_only_<opt>.o`): excludes `main`, JSON loader, and timing harness so `.text` reflects ONLY the 6 kernel functions. `measure.py` asserts every kernel's ELF symbol `st_size` (`readelf -sW`) matches identically between `kernels_only_<opt>.o` and the linked executable.
-4. **Static instruction count:** `objdump -d --no-show-raw-insn` on `kernels_only_<opt>.o`, counting every decoded instruction whose address falls inside each kernel's ELF symbol bounds `[st_value, st_value + st_size)` (excluding inter-function alignment padding outside `st_size`, and separately reporting internal alignment `nop`s inside `st_size`).
+   - Isolated kernels-only object (`-DKERNELS_ONLY -c`, `kernels_only_<opt>.o`): excludes `main`, JSON loader, and timing harness so `.text` reflects ONLY the 6 kernel functions. For every kernel, `measure.py` records both ELF symbol sizes (`readelf -sW`) separately — `symbol_text_bytes_isolated` (from `kernels_only_<opt>.o`, also kept in `symbol_text_bytes` for backward compatibility) and `symbol_text_bytes_linked` (from the linked executable) — together with `symbol_size_delta_bytes` (`linked - isolated`) and `symbol_size_classification` (`"identical"` when equal, `"compiler/optimization-context-dependent"` when they differ).
+4. **Static instruction count:** `objdump -d --no-show-raw-insn` on `kernels_only_<opt>.o`, counting every decoded instruction whose address falls inside each kernel's isolated ELF symbol bounds `[st_value, st_value + st_size)` (excluding inter-function alignment padding outside `st_size`, and separately reporting internal alignment `nop`s inside `st_size`).
 5. **Local runtime benchmarking:** `./kernels_<opt> bench 500000 fixtures.json` runs **500,000 outer iterations** over each kernel's fixture subset (4.5M–10.0M calls per kernel per repetition) plus fixed-`n` scaling loops for `sum_rows` at `n ∈ {1, 4, 8, 16}` (4.0M calls each), accumulating a 64-bit checksum so no call can be dead-code eliminated. `measure.py` executes **5 independent repetitions**, asserts identical checksums across all repetitions AND across both `-O2` and `-Os`, and reports median, min, and max `ns/op`.
 6. **Negative control verification (performed in scratch copies):** Confirmed that perturbing an expected value in `fixtures.json` (`checked_add_01` `0 -> 999`) or breaking kernel math (`sum_rows` in `kernels.c`, `checked_add` in `pl04_kernels.crust`) causes BOTH `measure.py` and `cu_measure.py` to exit nonzero (`rc=1`) and suppress all size/instruction/runtime/CU outputs.
 
-### Whole-Artifact x86-64 Sizes (Deterministic)
+### Isolated vs Linked Symbol Sizes (Compiler / Optimization-Context Dependence)
+
+In the initial PR revision, `measure.py` asserted strict equality between each kernel's ELF symbol `st_size` in `kernels_only_<opt>.o` and in the linked executable `kernels_<opt>`. During maintainer reproduction on **Debian GCC 14.2.0**, `sum_rows` compiled to **100 bytes** in `kernels_only_O2.o` versus **116 bytes** in the linked executable (`+16 B`), tripping that assertion even though all 93/93 fixtures verified identically.
+
+This difference is **compiler/optimization-context-dependent**, not a correctness bug:
+
+- `kernels_only_<opt>.o` compiles `kernels.c` with `-DKERNELS_ONLY` (only the 6 kernel definitions in the translation unit).
+- The linked executable compiles the full `kernels.c` translation unit (kernels alongside `main`, fixture parsing, and benchmark loops). Even with `__attribute__((noinline))` and external linkage, compiler passes such as IPA analysis, branch/loop alignment, or instruction scheduling heuristics across compiler releases (e.g., GCC 13.3.0 vs Debian GCC 14.2.0) can emit slightly different internal code layout or padding inside a kernel function when callers exist in the same translation unit.
+- `measure.py` therefore reports `symbol_text_bytes_isolated` (retained as `symbol_text_bytes` for backward compatibility), `symbol_text_bytes_linked`, `symbol_size_delta_bytes`, and `symbol_size_classification` (`"identical"` vs `"compiler/optimization-context-dependent"`) for every kernel, while keeping the mandatory 93/93 oracle verification gate unchanged.
+- An offline regression self-test (`python3 measure.py --selftest-symbol-sizes`) verifies synthetic differing sizes (`100` vs `116`, plus negative delta `116` vs `100`) do not raise, report both sizes with `"compiler/optimization-context-dependent"`, and classify equal sizes (`100` vs `100`) as `"identical"`.
+- **Unchanged Solana evidence:** All Solana CU measurements (`cu-results.json`), Crust source (`pl04_kernels.crust`), Z3 proof receipt (`pl04_kernels.proof.json`), fixtures (`fixtures.json`), and C kernel semantics (`kernels.c`) remain byte-for-byte unchanged.
+
+### Whole-Artifact x86-64 Sizes (GCC 13.3.0, Deterministic)
 
 | Build | Oracle Verify | Binary File (B) | Binary `.text` (B) | Binary `size` text/data/bss (B) | Full `.o` File (B) | Full `.o` `.text` (B) | Kernels-Only `.o` File (B) | Kernels-Only `.text` (B) | Kernels-Only `size` dec (B) |
 |---|---|---:|---:|---|---:|---:|---:|---:|---:|
@@ -191,28 +204,30 @@ All 93 individual per-vector CU records (gross, net vs `noop`, dispatch-adjusted
 | `-Os` | PASS (93/93) | 21,560 | 5,406 | 11,020 / 800 / 16 | 14,968 | 1,967 | 2,304 | 410 | 634 |
 | Delta (`-Os` vs `-O2`) | — | +64 (+0.3%) | -1,744 (-24.4%) | — | -2,832 (-15.9%) | -533 (-21.3%) | -96 (-4.0%) | -90 (-18.0%) | -90 (-12.4%) |
 
-*Note:* Berkeley `size` (`text` column) sums `.text` plus read-only alloc sections such as `.eh_frame` and `.note.gnu.property`, whereas `readelf -SW` gives exact `.text` code bytes. For `kernels_only_O2.o`, `.text` (500 B) = sum of 6 kernel symbol sizes (473 B) + 27 B of 16-byte inter-function alignment padding; for `kernels_only_Os.o`, `.text` (410 B) = sum of 6 kernel symbol sizes (410 B) with 0 B padding.
+*Note (GCC 13.3.0):* Berkeley `size` (`text` column) sums `.text` plus read-only alloc sections such as `.eh_frame` and `.note.gnu.property`, whereas `readelf -SW` gives exact `.text` code bytes. For `kernels_only_O2.o`, `.text` (500 B) = sum of 6 kernel symbol sizes (473 B) + 27 B of 16-byte inter-function alignment padding; for `kernels_only_Os.o`, `.text` (410 B) = sum of 6 kernel symbol sizes (410 B) with 0 B padding.
 
-### Per-Kernel x86-64 Symbol Size, Static Instruction Count, and Local Runtime
+### Per-Kernel x86-64 Symbol Size, Static Instruction Count, and Local Runtime (GCC 13.3.0)
 
-| Kernel | `-O2` Bytes | `-O2` Insns (Non-NOP) | `-O2` Median ns/op (Min–Max) | `-Os` Bytes | `-Os` Insns (Non-NOP) | `-Os` Median ns/op (Min–Max) | Checksum (Both Builds) |
+*All 6 kernels have identical isolated and linked symbol sizes (`delta = +0 B`, classification `"identical"`) on Ubuntu GCC 13.3.0 (`results.json`).*
+
+| Kernel | `-O2` Iso / Lnk B | `-O2` Insns (Non-NOP) | `-O2` Median ns/op (Min–Max) | `-Os` Iso / Lnk B | `-Os` Insns (Non-NOP) | `-Os` Median ns/op (Min–Max) | Checksum (Both Builds) |
 |---|---:|---:|---:|---:|---:|---:|---|
-| `checked_add` | 27 | 10 (10) | 3.0491 (2.9704–3.6080) | 22 | 9 (9) | 3.5966 (3.4290–6.6332) | `0x83c5d6167d664100` |
-| `mul_div_floor` | 89 | 30 (29) | 5.3966 (5.1791–6.2892) | 77 | 28 (28) | 6.2172 (5.9017–7.5074) | `0x0f21f1c02985ef80` |
-| `mul_div_ceil` | 121 | 40 (39) | 6.6718 (6.2124–9.2855) | 131 | 44 (44) | 7.7204 (7.2267–8.2849) | `0x00b58249041f5c00` |
-| `clamp` | 48 | 16 (15) | 2.7510 (2.6819–2.8988) | 39 | 15 (15) | 4.3249 (4.2808–4.9480) | `0x6177d5ca84760d80` |
-| `fee_split_bps` | 88 | 30 (29) | 4.6171 (4.5677–4.8654) | 77 | 29 (29) | 6.3209 (6.0953–8.6420) | `0x7d1bcf4d0fec2100` |
-| `sum_rows` | 100 | 31 (28) | 14.7888 (14.2265–15.2264) | 64 | 23 (23) | 16.4640 (16.2080–26.2699) | `0xe540c462eea8a680` |
-| **Sum of 6 symbols** | **473** | **157 (150)** | — | **410** | **148 (148)** | — | — |
+| `checked_add` | 27 / 27 | 10 (10) | 3.0661 (2.9700–3.7422) | 22 / 22 | 9 (9) | 3.5078 (3.4254–6.3663) | `0x83c5d6167d664100` |
+| `mul_div_floor` | 89 / 89 | 30 (29) | 5.2453 (5.1558–5.7737) | 77 / 77 | 28 (28) | 6.3702 (5.8661–13.0162) | `0x0f21f1c02985ef80` |
+| `mul_div_ceil` | 121 / 121 | 40 (39) | 6.2807 (6.1823–6.4797) | 131 / 131 | 44 (44) | 7.4794 (7.2152–9.9982) | `0x00b58249041f5c00` |
+| `clamp` | 48 / 48 | 16 (15) | 2.7415 (2.6752–2.8743) | 39 / 39 | 15 (15) | 4.2934 (4.2679–4.5411) | `0x6177d5ca84760d80` |
+| `fee_split_bps` | 88 / 88 | 30 (29) | 4.5927 (4.5549–4.8558) | 77 / 77 | 29 (29) | 6.1362 (6.1158–6.3075) | `0x7d1bcf4d0fec2100` |
+| `sum_rows` | 100 / 100 | 31 (28) | 14.2982 (14.2327–14.4707) | 64 / 64 | 23 (23) | 16.3277 (16.1128–17.3906) | `0xe540c462eea8a680` |
+| **Sum of 6 symbols** | **473 / 473** | **157 (150)** | — | **410 / 410** | **148 (148)** | — | — |
 
-### x86-64 `sum_rows(n)` Fixed-`n` Scaling (4,000,000 ops/rep, 5 reps)
+### x86-64 `sum_rows(n)` Fixed-`n` Scaling (GCC 13.3.0, 4,000,000 ops/rep, 5 reps)
 
 | `n` | `-O2` Median ns/op (Min–Max) | `-Os` Median ns/op (Min–Max) | Checksum (Both Builds) |
 |---|---:|---:|---|
-| `n = 1` | 2.5556 (2.5075–2.9443) | 3.5765 (3.5572–3.6860) | `0x764ca5fc6b310c00` |
-| `n = 4` | 5.8753 (5.2223–6.0961) | 6.9646 (6.6170–8.0602) | `0x66fdc294ba647600` |
-| `n = 8` | 8.8400 (8.7016–9.4010) | 11.5422 (10.5668–11.6760) | `0x4789b80f70130600` |
-| `n = 16` | 16.0769 (15.7584–17.3263) | 20.5407 (19.0447–21.4385) | `0x4c7e5bad4c060600` |
+| `n = 1` | 2.5232 (2.5010–2.5744) | 3.5360 (3.5253–3.6198) | `0x764ca5fc6b310c00` |
+| `n = 4` | 5.5879 (5.4784–6.2988) | 6.8385 (6.2068–7.0790) | `0x66fdc294ba647600` |
+| `n = 8` | 8.7127 (8.7031–10.7325) | 11.7001 (10.7861–12.2715) | `0x4789b80f70130600` |
+| `n = 16` | 15.7906 (15.7517–16.5455) | 20.6743 (18.9644–22.2475) | `0x4c7e5bad4c060600` |
 
 ---
 
@@ -232,13 +247,16 @@ python3 gen_crust_kernels.py --check
 #    If PYTHONNOUSERSITE=1 is set and solders was installed with --user, unset PYTHONNOUSERSITE or let cu_measure.py's fallback load user site-packages.
 python3 cu_measure.py --crust-dir /path/to/Crust --reps 2
 
-# 4. Re-run C/x86-64 build, oracle verification gate, size/instruction/runtime measurement
+# 4. Run offline regression self-test for isolated vs linked symbol size reporting
+python3 measure.py --selftest-symbol-sizes
+
+# 5. Re-run C/x86-64 build, oracle verification gate, size/instruction/runtime measurement
 python3 measure.py
 ```
 
 **Input vs generated files in [`SHA256SUMS`](./SHA256SUMS):**
 - **Source / deterministic files:** `kernels.c`, `oracle.py`, `measure.py`, `fixtures.json` (deterministic output of `oracle.py generate`), `gen_crust_kernels.py`, `pl04_kernels.crust` (deterministic output of `gen_crust_kernels.py`), `cu_measure.py`, `cu-results.json` (deterministic byte-for-byte output of `cu_measure.py` at pinned Crust commit + `solders==0.29.0` + `z3-solver==5.5.0`, except the `compile_stdout` proof-seconds text), `pl04_kernels.proof.json` (proof receipt; `seconds` varies per run), `REPORT.md`.
-- **Wall-clock generated output:** `results.json` (overwritten by `python3 measure.py`). Re-running `python3 measure.py` on the same toolchain/architecture reproduces all deterministic fields in `results.json` (verification status, artifact sizes, per-kernel symbol bytes, static instruction counts, and benchmark checksums) identically, while wall-clock `ns/op` timing fields vary slightly across runs and will change the SHA-256 of `results.json`.
+- **Wall-clock generated output:** `results.json` (overwritten by `python3 measure.py`). Re-running `python3 measure.py` on the same toolchain/architecture (`GCC 13.3.0`, x86-64) reproduces all deterministic fields in `results.json` (verification status, artifact sizes, per-kernel isolated/linked symbol bytes, static instruction counts, and benchmark checksums) identically, while wall-clock `ns/op` timing fields vary slightly across runs and will change the SHA-256 of `results.json`. Across different GCC versions (e.g., Debian GCC 14.2.0), isolated vs linked symbol sizes may differ and are reported separately with `"compiler/optimization-context-dependent"` classification rather than failing the harness.
 
 ---
 
@@ -248,7 +266,7 @@ python3 measure.py
 2. **`sum_rows` in Crust is an unrolled-constant form, NOT a loop:** Crust's general program language does not support loops or bitwise XOR. `sum_rows` was expressed as 64 conditional additions (`if n > i`) of constants precomputed from `oracle.py`. Its CU (210–530 gross) reflects a linear scan of 64 conditionals (`128 CU` fixed + `5 CU` per active row) and is not directly comparable to a runtime loop that computes XOR terms dynamically.
 3. **`mul_div_ceil` uses a 2-call `muldiv` identity:** Because general Crust programs do not support `ceildiv` natively, `mul_div_ceil` computes `q = muldiv(a, b, d)` plus one additional `muldiv(q, d, b) < a` remainder check (skipped when `b == 0`, hence the 64 CU minimum), which roughly doubles CU on large inputs (up to `236` gross CU vs `95–133` for `mul_div_floor`). A native `ceildiv` lowering (such as Crust's `sbpf-wide-expr` target) would be substantially cheaper.
 4. **Linear dispatch-position overhead:** In a single multi-instruction Crust program, instructions are dispatched sequentially by account layout, instruction length, and 8-byte discriminator. Instructions later in `pl04_kernels.crust` pay `8–48 CU` of fixed skip overhead (`checked_add=8`, `mul_div_floor=16`, `mul_div_ceil=27`, `clamp=38`, `fee_split_bps=43`, `sum_rows=48`). Both gross/net CU and dispatch-adjusted net CU are reported so readers can separate program dispatch cost from kernel cost.
-5. **x86-64 ELF and `ns/op` are not sBPF ELF or Solana CU:** Instruction encoding, register file, calling convention, and 128-bit division lowering differ fundamentally between x86-64 (`gcc 13.3.0`) and Solana sBPF v3 (`Crust`). On x86-64, GCC lowers 128-bit division/modulo to external libgcc helpers (`__udivti3`, `__udivmodti4`) excluded from `kernels_only_*.o` symbol sizes, whereas Crust links a single shared sBPF 128-bit `divide` routine inside `pl04_kernels.so`.
+5. **x86-64 ELF and `ns/op` are not sBPF ELF or Solana CU:** Instruction encoding, register file, calling convention, and 128-bit division lowering differ fundamentally between x86-64 (`gcc 13.3.0`) and Solana sBPF v3 (`Crust`). On x86-64, GCC lowers 128-bit division/modulo to external libgcc helpers (`__udivti3`, `__udivmodti4`) excluded from `kernels_only_*.o` symbol sizes, whereas Crust links a single shared sBPF 128-bit `divide` routine inside `pl04_kernels.so`. Furthermore, x86-64 per-kernel symbol sizes can differ between isolated objects and linked executables across compiler releases/optimization contexts (e.g., GCC 13.3.0 vs Debian GCC 14.2.0 `sum_rows` 100 B vs 116 B) and are therefore reported separately rather than asserted equal.
 6. **Toy kernels, not production Solana programs:** These kernels omit PDA derivation, CPI dispatch, SPL token transfers, signer/authority hierarchies, and live-cluster fee/priority dynamics. Local LiteSVM CU reflects deterministic sBPF VM instruction execution on synthetic accounts only.
 7. **Host timing variability (x86-64 only):** x86-64 `ns/op` numbers reflect only this Linux x86-64 host (`AMD EPYC 9D25`, shared container) and vary across runs; LiteSVM CU is strictly deterministic.
 

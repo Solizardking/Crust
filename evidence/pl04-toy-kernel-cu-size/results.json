@@ -72,163 +72,187 @@
       "per_kernel": {
         "checked_add": {
           "symbol_text_bytes": 27,
+          "symbol_text_bytes_isolated": 27,
+          "symbol_text_bytes_linked": 27,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 10,
           "instructions_non_nop": 10,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 6500000,
             "checksum": "0x83c5d6167d664100",
-            "median_ns_per_op": 3.0491,
-            "min_ns_per_op": 2.9704,
-            "max_ns_per_op": 3.608,
+            "median_ns_per_op": 3.0661,
+            "min_ns_per_op": 2.97,
+            "max_ns_per_op": 3.7422,
             "reps_ns_per_op": [
-              2.9704,
-              3.0491,
-              3.2371,
-              2.9803,
-              3.608
+              2.9715,
+              3.1107,
+              3.7422,
+              3.0661,
+              2.97
             ],
             "reps_elapsed_ns": [
-              19307916,
-              19819072,
-              21040876,
-              19371862,
-              23452045
+              19314822,
+              20219609,
+              24324377,
+              19929695,
+              19305097
             ]
           }
         },
         "mul_div_floor": {
           "symbol_text_bytes": 89,
+          "symbol_text_bytes_isolated": 89,
+          "symbol_text_bytes_linked": 89,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 30,
           "instructions_non_nop": 29,
           "internal_nops": 1,
           "bench": {
             "ops_per_rep": 10000000,
             "checksum": "0x0f21f1c02985ef80",
-            "median_ns_per_op": 5.3966,
-            "min_ns_per_op": 5.1791,
-            "max_ns_per_op": 6.2892,
+            "median_ns_per_op": 5.2453,
+            "min_ns_per_op": 5.1558,
+            "max_ns_per_op": 5.7737,
             "reps_ns_per_op": [
-              5.1791,
-              5.3966,
-              6.2892,
-              5.1921,
-              5.6758
+              5.1881,
+              5.2453,
+              5.7737,
+              5.2679,
+              5.1558
             ],
             "reps_elapsed_ns": [
-              51791074,
-              53966477,
-              62891982,
-              51921429,
-              56758228
+              51881442,
+              52453340,
+              57737266,
+              52679308,
+              51558217
             ]
           }
         },
         "mul_div_ceil": {
           "symbol_text_bytes": 121,
+          "symbol_text_bytes_isolated": 121,
+          "symbol_text_bytes_linked": 121,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 40,
           "instructions_non_nop": 39,
           "internal_nops": 1,
           "bench": {
             "ops_per_rep": 10000000,
             "checksum": "0x00b58249041f5c00",
-            "median_ns_per_op": 6.6718,
-            "min_ns_per_op": 6.2124,
-            "max_ns_per_op": 9.2855,
+            "median_ns_per_op": 6.2807,
+            "min_ns_per_op": 6.1823,
+            "max_ns_per_op": 6.4797,
             "reps_ns_per_op": [
-              6.2124,
-              9.2855,
-              7.4805,
-              6.6718,
-              6.5609
+              6.211,
+              6.3011,
+              6.4797,
+              6.2807,
+              6.1823
             ],
             "reps_elapsed_ns": [
-              62123690,
-              92854648,
-              74805371,
-              66717894,
-              65608929
+              62110045,
+              63010535,
+              64797055,
+              62806800,
+              61822713
             ]
           }
         },
         "clamp": {
           "symbol_text_bytes": 48,
+          "symbol_text_bytes_isolated": 48,
+          "symbol_text_bytes_linked": 48,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 16,
           "instructions_non_nop": 15,
           "internal_nops": 1,
           "bench": {
             "ops_per_rep": 6000000,
             "checksum": "0x6177d5ca84760d80",
-            "median_ns_per_op": 2.751,
-            "min_ns_per_op": 2.6819,
-            "max_ns_per_op": 2.8988,
+            "median_ns_per_op": 2.7415,
+            "min_ns_per_op": 2.6752,
+            "max_ns_per_op": 2.8743,
             "reps_ns_per_op": [
-              2.751,
-              2.6838,
-              2.6819,
-              2.8746,
-              2.8988
+              2.6752,
+              2.7415,
+              2.7302,
+              2.8515,
+              2.8743
             ],
             "reps_elapsed_ns": [
-              16506101,
-              16103006,
-              16091529,
-              17247483,
-              17392702
+              16051427,
+              16448964,
+              16380902,
+              17108793,
+              17245818
             ]
           }
         },
         "fee_split_bps": {
           "symbol_text_bytes": 88,
+          "symbol_text_bytes_isolated": 88,
+          "symbol_text_bytes_linked": 88,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 30,
           "instructions_non_nop": 29,
           "internal_nops": 1,
           "bench": {
             "ops_per_rep": 9500000,
             "checksum": "0x7d1bcf4d0fec2100",
-            "median_ns_per_op": 4.6171,
-            "min_ns_per_op": 4.5677,
-            "max_ns_per_op": 4.8654,
+            "median_ns_per_op": 4.5927,
+            "min_ns_per_op": 4.5549,
+            "max_ns_per_op": 4.8558,
             "reps_ns_per_op": [
-              4.8418,
-              4.6171,
-              4.5677,
-              4.6097,
-              4.8654
+              4.5774,
+              4.6444,
+              4.5927,
+              4.8558,
+              4.5549
             ],
             "reps_elapsed_ns": [
-              45997559,
-              43862104,
-              43393621,
-              43792219,
-              46221365
+              43485628,
+              44121602,
+              43630746,
+              46129954,
+              43271777
             ]
           }
         },
         "sum_rows": {
           "symbol_text_bytes": 100,
+          "symbol_text_bytes_isolated": 100,
+          "symbol_text_bytes_linked": 100,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 31,
           "instructions_non_nop": 28,
           "internal_nops": 3,
           "bench": {
             "ops_per_rep": 4500000,
             "checksum": "0xe540c462eea8a680",
-            "median_ns_per_op": 14.7888,
-            "min_ns_per_op": 14.2265,
-            "max_ns_per_op": 15.2264,
+            "median_ns_per_op": 14.2982,
+            "min_ns_per_op": 14.2327,
+            "max_ns_per_op": 14.4707,
             "reps_ns_per_op": [
-              14.8101,
-              14.4025,
-              14.2265,
-              14.7888,
-              15.2264
+              14.3042,
+              14.4707,
+              14.2654,
+              14.2982,
+              14.2327
             ],
             "reps_elapsed_ns": [
-              66645305,
-              64811122,
-              64019214,
-              66549681,
-              68518867
+              64369103,
+              65118077,
+              64194181,
+              64342012,
+              64047250
             ]
           }
         }
@@ -237,85 +261,85 @@
         "n=1": {
           "ops_per_rep": 4000000,
           "checksum": "0x764ca5fc6b310c00",
-          "median_ns_per_op": 2.5556,
-          "min_ns_per_op": 2.5075,
-          "max_ns_per_op": 2.9443,
+          "median_ns_per_op": 2.5232,
+          "min_ns_per_op": 2.501,
+          "max_ns_per_op": 2.5744,
           "reps_ns_per_op": [
-            2.5556,
-            2.5426,
-            2.5075,
-            2.9443,
-            2.7599
+            2.501,
+            2.5269,
+            2.5232,
+            2.5102,
+            2.5744
           ],
           "reps_elapsed_ns": [
-            10222231,
-            10170313,
-            10030193,
-            11777344,
-            11039498
+            10003996,
+            10107601,
+            10092609,
+            10040721,
+            10297606
           ]
         },
         "n=4": {
           "ops_per_rep": 4000000,
           "checksum": "0x66fdc294ba647600",
-          "median_ns_per_op": 5.8753,
-          "min_ns_per_op": 5.2223,
-          "max_ns_per_op": 6.0961,
+          "median_ns_per_op": 5.5879,
+          "min_ns_per_op": 5.4784,
+          "max_ns_per_op": 6.2988,
           "reps_ns_per_op": [
-            5.9052,
-            5.3419,
-            5.2223,
-            5.8753,
-            6.0961
+            5.4784,
+            5.6118,
+            6.2988,
+            5.5879,
+            5.5752
           ],
           "reps_elapsed_ns": [
-            23620678,
-            21367527,
-            20889018,
-            23501289,
-            24384444
+            21913640,
+            22447050,
+            25195383,
+            22351618,
+            22300701
           ]
         },
         "n=8": {
           "ops_per_rep": 4000000,
           "checksum": "0x4789b80f70130600",
-          "median_ns_per_op": 8.84,
-          "min_ns_per_op": 8.7016,
-          "max_ns_per_op": 9.401,
+          "median_ns_per_op": 8.7127,
+          "min_ns_per_op": 8.7031,
+          "max_ns_per_op": 10.7325,
           "reps_ns_per_op": [
-            8.8024,
-            8.84,
-            8.7016,
-            9.401,
-            9.2073
+            8.7031,
+            10.7325,
+            8.7054,
+            8.7127,
+            8.7391
           ],
           "reps_elapsed_ns": [
-            35209549,
-            35360075,
-            34806374,
-            37604183,
-            36829340
+            34812288,
+            42930025,
+            34821532,
+            34850726,
+            34956274
           ]
         },
         "n=16": {
           "ops_per_rep": 4000000,
           "checksum": "0x4c7e5bad4c060600",
-          "median_ns_per_op": 16.0769,
-          "min_ns_per_op": 15.7584,
-          "max_ns_per_op": 17.3263,
+          "median_ns_per_op": 15.7906,
+          "min_ns_per_op": 15.7517,
+          "max_ns_per_op": 16.5455,
           "reps_ns_per_op": [
-            16.0769,
-            15.943,
-            15.7584,
-            17.3263,
-            16.7099
+            15.7841,
+            16.5455,
+            15.8178,
+            15.7906,
+            15.7517
           ],
           "reps_elapsed_ns": [
-            64307576,
-            63772073,
-            63033795,
-            69305337,
-            66839456
+            63136425,
+            66181913,
+            63271336,
+            63162242,
+            63006920
           ]
         }
       }
@@ -358,163 +382,187 @@
       "per_kernel": {
         "checked_add": {
           "symbol_text_bytes": 22,
+          "symbol_text_bytes_isolated": 22,
+          "symbol_text_bytes_linked": 22,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 9,
           "instructions_non_nop": 9,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 6500000,
             "checksum": "0x83c5d6167d664100",
-            "median_ns_per_op": 3.5966,
-            "min_ns_per_op": 3.429,
-            "max_ns_per_op": 6.6332,
+            "median_ns_per_op": 3.5078,
+            "min_ns_per_op": 3.4254,
+            "max_ns_per_op": 6.3663,
             "reps_ns_per_op": [
-              3.5492,
-              3.5966,
-              3.7736,
-              6.6332,
-              3.429
+              3.4745,
+              3.4254,
+              6.3663,
+              3.5078,
+              5.6449
             ],
             "reps_elapsed_ns": [
-              23069942,
-              23378144,
-              24528620,
-              43115964,
-              22288218
+              22584527,
+              22264927,
+              41380971,
+              22800511,
+              36692017
             ]
           }
         },
         "mul_div_floor": {
           "symbol_text_bytes": 77,
+          "symbol_text_bytes_isolated": 77,
+          "symbol_text_bytes_linked": 77,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 28,
           "instructions_non_nop": 28,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 10000000,
             "checksum": "0x0f21f1c02985ef80",
-            "median_ns_per_op": 6.2172,
-            "min_ns_per_op": 5.9017,
-            "max_ns_per_op": 7.5074,
+            "median_ns_per_op": 6.3702,
+            "min_ns_per_op": 5.8661,
+            "max_ns_per_op": 13.0162,
             "reps_ns_per_op": [
-              6.2172,
-              6.5624,
-              6.0536,
-              7.5074,
-              5.9017
+              6.0368,
+              5.8661,
+              7.6241,
+              6.3702,
+              13.0162
             ],
             "reps_elapsed_ns": [
-              62171872,
-              65624493,
-              60536327,
-              75073944,
-              59017368
+              60368152,
+              58660861,
+              76241111,
+              63702242,
+              130162473
             ]
           }
         },
         "mul_div_ceil": {
           "symbol_text_bytes": 131,
+          "symbol_text_bytes_isolated": 131,
+          "symbol_text_bytes_linked": 131,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 44,
           "instructions_non_nop": 44,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 10000000,
             "checksum": "0x00b58249041f5c00",
-            "median_ns_per_op": 7.7204,
-            "min_ns_per_op": 7.2267,
-            "max_ns_per_op": 8.2849,
+            "median_ns_per_op": 7.4794,
+            "min_ns_per_op": 7.2152,
+            "max_ns_per_op": 9.9982,
             "reps_ns_per_op": [
-              8.2849,
-              8.1436,
-              7.7204,
-              7.2267,
-              7.3471
+              7.2152,
+              7.2416,
+              7.6327,
+              7.4794,
+              9.9982
             ],
             "reps_elapsed_ns": [
-              82848531,
-              81435631,
-              77204040,
-              72266731,
-              73470858
+              72151807,
+              72416133,
+              76326899,
+              74794111,
+              99981542
             ]
           }
         },
         "clamp": {
           "symbol_text_bytes": 39,
+          "symbol_text_bytes_isolated": 39,
+          "symbol_text_bytes_linked": 39,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 15,
           "instructions_non_nop": 15,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 6000000,
             "checksum": "0x6177d5ca84760d80",
-            "median_ns_per_op": 4.3249,
-            "min_ns_per_op": 4.2808,
-            "max_ns_per_op": 4.948,
+            "median_ns_per_op": 4.2934,
+            "min_ns_per_op": 4.2679,
+            "max_ns_per_op": 4.5411,
             "reps_ns_per_op": [
-              4.948,
-              4.3249,
-              4.3419,
-              4.2905,
-              4.2808
+              4.2679,
+              4.2934,
+              4.5411,
+              4.3369,
+              4.2868
             ],
             "reps_elapsed_ns": [
-              29687803,
-              25949372,
-              26051636,
-              25743003,
-              25684725
+              25607241,
+              25760671,
+              27246300,
+              26021262,
+              25720851
             ]
           }
         },
         "fee_split_bps": {
           "symbol_text_bytes": 77,
+          "symbol_text_bytes_isolated": 77,
+          "symbol_text_bytes_linked": 77,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 29,
           "instructions_non_nop": 29,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 9500000,
             "checksum": "0x7d1bcf4d0fec2100",
-            "median_ns_per_op": 6.3209,
-            "min_ns_per_op": 6.0953,
-            "max_ns_per_op": 8.642,
+            "median_ns_per_op": 6.1362,
+            "min_ns_per_op": 6.1158,
+            "max_ns_per_op": 6.3075,
             "reps_ns_per_op": [
-              8.642,
-              6.3209,
-              6.2545,
-              6.3243,
-              6.0953
+              6.1234,
+              6.1362,
+              6.3075,
+              6.1403,
+              6.1158
             ],
             "reps_elapsed_ns": [
-              82098746,
-              60048966,
-              59417698,
-              60081074,
-              57905159
+              58172158,
+              58293510,
+              59921121,
+              58333209,
+              58099800
             ]
           }
         },
         "sum_rows": {
           "symbol_text_bytes": 64,
+          "symbol_text_bytes_isolated": 64,
+          "symbol_text_bytes_linked": 64,
+          "symbol_size_delta_bytes": 0,
+          "symbol_size_classification": "identical",
           "instructions_total": 23,
           "instructions_non_nop": 23,
           "internal_nops": 0,
           "bench": {
             "ops_per_rep": 4500000,
             "checksum": "0xe540c462eea8a680",
-            "median_ns_per_op": 16.464,
-            "min_ns_per_op": 16.208,
-            "max_ns_per_op": 26.2699,
+            "median_ns_per_op": 16.3277,
+            "min_ns_per_op": 16.1128,
+            "max_ns_per_op": 17.3906,
             "reps_ns_per_op": [
-              21.1209,
-              26.2699,
-              16.464,
-              16.2607,
-              16.208
+              16.7092,
+              16.1128,
+              17.3906,
+              16.3277,
+              16.1347
             ],
             "reps_elapsed_ns": [
-              95044183,
-              118214745,
-              74088015,
-              73173031,
-              72935785
+              75191256,
+              72507531,
+              78257766,
+              73474801,
+              72606329
             ]
           }
         }
@@ -523,85 +571,85 @@
         "n=1": {
           "ops_per_rep": 4000000,
           "checksum": "0x764ca5fc6b310c00",
-          "median_ns_per_op": 3.5765,
-          "min_ns_per_op": 3.5572,
-          "max_ns_per_op": 3.686,
+          "median_ns_per_op": 3.536,
+          "min_ns_per_op": 3.5253,
+          "max_ns_per_op": 3.6198,
           "reps_ns_per_op": [
-            3.6367,
-            3.686,
-            3.5595,
-            3.5572,
-            3.5765
+            3.5405,
+            3.5253,
+            3.6198,
+            3.5327,
+            3.536
           ],
           "reps_elapsed_ns": [
-            14546750,
-            14743946,
-            14237897,
-            14228763,
-            14306039
+            14162013,
+            14101122,
+            14479349,
+            14130796,
+            14144186
           ]
         },
         "n=4": {
           "ops_per_rep": 4000000,
           "checksum": "0x66fdc294ba647600",
-          "median_ns_per_op": 6.9646,
-          "min_ns_per_op": 6.617,
-          "max_ns_per_op": 8.0602,
+          "median_ns_per_op": 6.8385,
+          "min_ns_per_op": 6.2068,
+          "max_ns_per_op": 7.079,
           "reps_ns_per_op": [
-            8.0602,
-            7.0792,
-            6.617,
-            6.9646,
-            6.9264
+            7.079,
+            6.8547,
+            6.2068,
+            6.8385,
+            6.3485
           ],
           "reps_elapsed_ns": [
-            32240894,
-            28316986,
-            26467970,
-            27858457,
-            27705799
+            28316024,
+            27418758,
+            24827180,
+            27353981,
+            25393810
           ]
         },
         "n=8": {
           "ops_per_rep": 4000000,
           "checksum": "0x4789b80f70130600",
-          "median_ns_per_op": 11.5422,
-          "min_ns_per_op": 10.5668,
-          "max_ns_per_op": 11.676,
+          "median_ns_per_op": 11.7001,
+          "min_ns_per_op": 10.7861,
+          "max_ns_per_op": 12.2715,
           "reps_ns_per_op": [
-            10.5668,
-            11.5422,
-            11.676,
-            11.6519,
-            10.6244
+            12.2715,
+            12.0892,
+            10.7861,
+            11.6797,
+            11.7001
           ],
           "reps_elapsed_ns": [
-            42267130,
-            46168946,
-            46704019,
-            46607434,
-            42497636
+            49085869,
+            48356845,
+            43144306,
+            46718628,
+            46800290
           ]
         },
         "n=16": {
           "ops_per_rep": 4000000,
           "checksum": "0x4c7e5bad4c060600",
-          "median_ns_per_op": 20.5407,
-          "min_ns_per_op": 19.0447,
-          "max_ns_per_op": 21.4385,
+          "median_ns_per_op": 20.6743,
+          "min_ns_per_op": 18.9644,
+          "max_ns_per_op": 22.2475,
           "reps_ns_per_op": [
-            21.4385,
-            20.6965,
-            20.2241,
-            20.5407,
-            19.0447
+            20.4807,
+            22.2475,
+            18.9644,
+            21.232,
+            20.6743
           ],
           "reps_elapsed_ns": [
-            85753831,
-            82786017,
-            80896312,
-            82162882,
-            76178702
+            81922803,
+            88990065,
+            75857756,
+            84927931,
+            82697004
           ]
         }
       }
