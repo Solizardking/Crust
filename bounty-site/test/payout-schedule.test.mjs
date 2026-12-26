@@ -25,3 +25,31 @@ test("ledger keeps the original global payout_deadline field and per-slot deadli
   assert.ok(accepted.some((s) => s.deadline === "2026-12-30"));
   assert.ok(accepted.some((s) => s.deadline === "2026-12-31"));
 });
+
+test("payout cohorts honor an explicit payout_due over a later deadline (Codex P2 on #719)", () => {
+  const app = read("../public/app.js");
+  const solSrc = app.match(/function sol\(x\) \{[^\n]*\}/)[0];
+  const start = app.indexOf("function payoutSchedule(d)");
+  const end = app.indexOf("\n  function render()", start);
+  assert.ok(start > 0 && end > start);
+  const payoutSchedule = new Function(solSrc + "\n" + app.slice(start, end) + "\nreturn payoutSchedule;")();
+  const synthetic = payoutSchedule({ slots: [
+    { status: "accepted", reward_sol: 0.25, deadline: "2026-12-30" },
+    { status: "accepted", reward_sol: 0.25, deadline: "2026-12-31" },
+    { status: "accepted", reward_sol: 0.25, deadline: "2027-01-06", payout_due: "2026-12-30" },
+    { status: "accepted", reward_sol: 0.25, deadline: "2027-01-06" },
+    { status: "active", reward_sol: 0.25, deadline: "2027-01-06", payout_due: "2026-12-30" },
+  ] });
+  assert.match(synthetic, /original 2026-12-30 \(2 accepted, 0\.50 SOL\)/);
+  assert.match(synthetic, /2026-12-31 \(1 accepted, 0\.25 SOL\)/);
+
+  const ledger = JSON.parse(read("../data/ledger.json"));
+  const accepted = ledger.slots.filter((s) => s.status === "accepted");
+  const date = (s) => s.payout_due || s.deadline;
+  const early = accepted.filter((s) => date(s) === "2026-12-30");
+  assert.ok(early.some((s) => s.slot_id === "crust-svm-2"));
+  assert.ok(early.some((s) => s.slot_id === "crust-305-2"));
+  const sum = (rows) => rows.reduce((n, s) => n + (Number(s.reward_sol) || 0), 0).toFixed(2);
+  const live = payoutSchedule({ slots: ledger.slots });
+  assert.ok(live.includes("original 2026-12-30 (" + early.length + " accepted, " + sum(early) + " SOL)"), live);
+});

@@ -6,8 +6,8 @@ Live board: **[https://bounty.crust.trade](https://bounty.crust.trade)** · Payo
 
 **Payout schedule**
 
-- **Original Dec 30 / Dec 31 commitments preserved:** the **21 accepted slots with a `2026-12-30` deadline (5.25 SOL equivalent)** and the **2 accepted slots with a `2026-12-31` deadline (0.50 SOL equivalent)** keep their original payout commitments and are settled on their original schedule. Each slot keeps its own deadline.
-- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 60 accepted) once the board reaches **100 accepted slots** (currently **83 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
+- **Original Dec 30 / Dec 31 commitments preserved:** the **23 accepted slots with a `2026-12-30` payout date (5.75 SOL equivalent)** and the **2 accepted slots with a `2026-12-31` payout date (0.50 SOL equivalent)** keep their original payout commitments and are settled on their original schedule. A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.
+- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties (`2027-01-06` cohort and newer; currently 58 accepted) once the board reaches **100 accepted slots** (currently **83 / 100**). Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.
 
 ⭐ **Star and fork [Solizardking/Crust](https://github.com/Solizardking/Crust) to support Crust.** The [claim page](https://bounty.crust.trade/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.
 

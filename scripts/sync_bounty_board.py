@@ -340,7 +340,8 @@ UNIVERSAL_CLAIMS_THRESHOLD = 100
 def payout_schedule_lines(ledger: dict) -> list[str]:
     """Payout-schedule policy, with cohort counts computed from the ledger.
 
-    Accepted slots keep their own ``deadline``; the early 2026-12-30 and
+    An accepted slot's payout date is its explicit ``payout_due`` when set,
+    otherwise its ``deadline``. The early 2026-12-30 and
     2026-12-31 commitments are preserved on their original schedule, while the
     universal claim portal opens for the remaining accepted slots at 100
     accepted. Nothing here changes slot data.
@@ -350,22 +351,26 @@ def payout_schedule_lines(ledger: dict) -> list[str]:
     # The universal gate counts accepted and later paid slots, as the site does.
     toward_gate = sum(1 for s in slots if s.get("status") in ("accepted", "paid"))
 
+    def payout_date(s: dict):
+        # Honor an explicit payout_due (e.g. crust-svm-2, crust-305-2) over deadline.
+        return s.get("payout_due") or s.get("deadline")
+
     def cohort(day: str) -> tuple[int, float]:
-        rows = [s for s in accepted if s.get("deadline") == day]
+        rows = [s for s in accepted if payout_date(s) == day]
         return len(rows), sum(float(s.get("reward_sol") or 0) for s in rows)
 
     n30, sol30 = cohort("2026-12-30")
     n31, sol31 = cohort("2026-12-31")
-    later = [s for s in accepted if s.get("deadline") not in EARLY_PAYOUT_DEADLINES]
-    later_days = sorted({s.get("deadline") for s in later if s.get("deadline")})
+    later = [s for s in accepted if payout_date(s) not in EARLY_PAYOUT_DEADLINES]
+    later_days = sorted({payout_date(s) for s in later if payout_date(s)})
     later_label = ", ".join(f"`{d}`" for d in later_days) or "later"
     return [
         "**Payout schedule**",
         "",
-        f"- **Original Dec 30 / Dec 31 commitments preserved:** the **{n30} accepted slots with a `2026-12-30` deadline "
-        f"({fmt_sol(sol30)} equivalent)** and the **{n31} accepted slots with a `2026-12-31` deadline "
+        f"- **Original Dec 30 / Dec 31 commitments preserved:** the **{n30} accepted slots with a `2026-12-30` payout date "
+        f"({fmt_sol(sol30)} equivalent)** and the **{n31} accepted slots with a `2026-12-31` payout date "
         f"({fmt_sol(sol31)} equivalent)** keep their original payout commitments and are settled on their original schedule. "
-        "Each slot keeps its own deadline.",
+        "A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.",
         f"- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties "
         f"({later_label} cohort and newer; currently {len(later)} accepted) once the board reaches "
         f"**{UNIVERSAL_CLAIMS_THRESHOLD} accepted slots** (currently **{toward_gate} / {UNIVERSAL_CLAIMS_THRESHOLD}**). "

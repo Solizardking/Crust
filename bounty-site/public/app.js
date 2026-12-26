@@ -167,8 +167,10 @@
   // the full ledger so they stay accurate as slots move.
   function payoutSchedule(d) {
     var all = Array.isArray(d.all_slots) ? d.all_slots : (d.slots || []);
+    // A slot's payout date is its explicit payout_due when recorded, else its deadline.
+    function payoutDate(x) { return x.payout_due || x.deadline; }
     function cohort(day) {
-      var rows = all.filter(function (x) { return x.status === "accepted" && x.deadline === day; });
+      var rows = all.filter(function (x) { return x.status === "accepted" && payoutDate(x) === day; });
       var amount = rows.reduce(function (n, x) { return n + (Number(x.reward_sol) || 0); }, 0);
       return rows.length + " accepted, " + sol(amount);
     }
