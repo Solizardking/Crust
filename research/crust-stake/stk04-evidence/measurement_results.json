@@ -1,0 +1,354 @@
+{
+  "environment": {
+    "platform": "Linux-7.3.10-300.fc45.x86_64-x86_64-with-glibc2.44",
+    "machine": "x86_64",
+    "processor": "",
+    "python_version": "3.15.3",
+    "python_implementation": "CPython",
+    "hostname_hash": "812628b804adc465"
+  },
+  "sizes": [
+    {
+      "artifact": "stake_model.so",
+      "bytes": 1704,
+      "sha256": "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952"
+    },
+    {
+      "artifact": "stake_model.crust",
+      "bytes": 1162,
+      "sha256": "69c52bc3137a20bc1f7f1ae5ac92217f13857307c5e27ec6919c1ef4c7e322e4"
+    },
+    {
+      "artifact": "stake_model.py",
+      "bytes": 3090,
+      "sha256": "e97b4d2d5cb1746cb66c2b376dd783fc08f0caf6895a438af0cd92fe5cf34470"
+    }
+  ],
+  "timing_small": {
+    "workload": "python_small",
+    "iterations": 100,
+    "warmup_iterations": 20,
+    "total_seconds": 0.026399655,
+    "mean_seconds": 0.00026399655,
+    "median_seconds": 0.0002318185,
+    "stdev_seconds": 6.726892592436479e-05,
+    "min_seconds": 0.00022708,
+    "max_seconds": 0.000503835,
+    "operations_per_second": 378792.8289214386
+  },
+  "timing_large": {
+    "workload": "python_large",
+    "iterations": 50,
+    "warmup_iterations": 10,
+    "total_seconds": 0.127922424,
+    "mean_seconds": 0.00255844848,
+    "median_seconds": 0.002353751,
+    "stdev_seconds": 0.00040989889344087116,
+    "min_seconds": 0.002292208,
+    "max_seconds": 0.004082849,
+    "operations_per_second": 390861.8867322277
+  },
+  "same_harness_results": {
+    "python_results": [
+      {
+        "name": "open_total_0",
+        "action": "open",
+        "inputs": {
+          "owner": 12345,
+          "total": 0
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 0,
+          "delegated": 0
+        }
+      },
+      {
+        "name": "open_total_1",
+        "action": "open",
+        "inputs": {
+          "owner": 12345,
+          "total": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 1,
+          "delegated": 0
+        }
+      },
+      {
+        "name": "open_total_100",
+        "action": "open",
+        "inputs": {
+          "owner": 12345,
+          "total": 100
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 0
+        }
+      },
+      {
+        "name": "open_total_1000",
+        "action": "open",
+        "inputs": {
+          "owner": 12345,
+          "total": 1000
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 1000,
+          "delegated": 0
+        }
+      },
+      {
+        "name": "open_total_18446744073709551615",
+        "action": "open",
+        "inputs": {
+          "owner": 12345,
+          "total": 18446744073709551615
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 18446744073709551615,
+          "delegated": 0
+        }
+      },
+      {
+        "name": "delegate_from_0",
+        "action": "delegate",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 0,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 1
+        }
+      },
+      {
+        "name": "release_from_0_exceeds",
+        "action": "release",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 0,
+          "units": 1
+        },
+        "expected_error": 6005,
+        "actual_error": 6005,
+        "passed": true,
+        "output_state": null
+      },
+      {
+        "name": "delegate_from_1",
+        "action": "delegate",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 1,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 2
+        }
+      },
+      {
+        "name": "release_from_1",
+        "action": "release",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 1,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 0
+        }
+      },
+      {
+        "name": "delegate_from_50",
+        "action": "delegate",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 50,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 51
+        }
+      },
+      {
+        "name": "release_from_50",
+        "action": "release",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 50,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 49
+        }
+      },
+      {
+        "name": "delegate_from_99",
+        "action": "delegate",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 99,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 100
+        }
+      },
+      {
+        "name": "release_from_99",
+        "action": "release",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 99,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 98
+        }
+      },
+      {
+        "name": "delegate_from_100_exceeds",
+        "action": "delegate",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 100,
+          "units": 1
+        },
+        "expected_error": 6002,
+        "actual_error": 6002,
+        "passed": true,
+        "output_state": null
+      },
+      {
+        "name": "release_from_100",
+        "action": "release",
+        "inputs": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 100,
+          "units": 1
+        },
+        "expected_error": null,
+        "actual_error": null,
+        "passed": true,
+        "output_state": {
+          "owner": 12345,
+          "total": 100,
+          "delegated": 99
+        }
+      }
+    ],
+    "crust_elf_status": "present_not_executable",
+    "crust_elf_note": "ELF present but cannot execute without LiteSVM runtime. File size and hash measurable; execution timing not available offline.",
+    "crust_elf_load_time": {
+      "median_seconds": 4.026e-05,
+      "mean_seconds": 4.20821e-05,
+      "note": "File load time only, NOT execution time"
+    }
+  },
+  "comparisons": [
+    {
+      "workload": "fixture_execution",
+      "crust_value": null,
+      "reference_value": "15/15 passed",
+      "ratio": null,
+      "difference": null,
+      "comparable": false,
+      "notes": "Python: 15/15 fixtures passed. Crust execution requires LiteSVM runtime not available offline."
+    },
+    {
+      "workload": "elf_size_bytes",
+      "crust_value": 1704,
+      "reference_value": null,
+      "ratio": null,
+      "difference": null,
+      "comparable": false,
+      "notes": "ELF size only; no Python equivalent (Python is interpreted)"
+    },
+    {
+      "workload": "timing_same_harness",
+      "crust_value": 4.026e-05,
+      "reference_value": 0.002353751,
+      "ratio": 0.017104613019813905,
+      "difference": -0.002313491,
+      "comparable": false,
+      "notes": "NOT comparable: Python measures execution of 1000 ops, Crust measures file load time. Different operations measured."
+    }
+  ],
+  "fixtures_total": 15,
+  "fixtures_passed": 15,
+  "fixtures_failed": 0,
+  "limitations": [
+    "Python timing measures interpreted execution, not native code.",
+    "Crust ELF execution requires runtime (LiteSVM) not available offline.",
+    "ELF load time is not comparable to execution time.",
+    "Sizes are comparable (bytes on disk), timing is not directly comparable.",
+    "This measures synthetic bookkeeping only, not real stake operations.",
+    "Same-harness comparison: fixtures executed in Python only; Crust execution requires LiteSVM runtime."
+  ]
+}
