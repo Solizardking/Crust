@@ -1582,9 +1582,11 @@
           "slot_id": "R17-01",
           "title": "Round 17: documentation of assurance scope",
           "issue": "https://github.com/Solizardking/Crust/issues/712",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/737",
+            "https://github.com/Solizardking/Crust/pull/737#issuecomment-8098230548",
             "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
           ]
         }
