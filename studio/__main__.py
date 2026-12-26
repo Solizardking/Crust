@@ -91,6 +91,7 @@ POSTS = {
     "/api/solana/multisig-proposal",
     "/api/solana/balance",
     "/api/solana/airdrop",
+    "/api/solana/crust-faucet",
     "/api/solana/deploy",
     "/api/clawd/prove",
     "/api/pq/attest",
