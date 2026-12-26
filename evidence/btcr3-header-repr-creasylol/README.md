@@ -49,7 +49,7 @@ Crust main `63113fa5ec2fe6f726839971c442e29ecec1617c`.
 File SHA-256: `header.crust`
 `40c57903c15a52d2a21c513be57beab7a8004348a269d4f8d151699396d4ed41`,
 `run_evidence.py`
-`3ab0177916ae7d2a8cae8cbf7dd15dfc7b484dd7579736b988ecc5fd0d4c74c7`,
+`f37cc4151ebe08d8448f3ffcf17a2de7790979ef32026bf819fe0f598a15c093`,
 `rust-harness/src/main.rs`
 `2bcafbbd0b970241a8be98e116fa6b13159742b38f6ceec95528cd7f885b8b6c`.
 
