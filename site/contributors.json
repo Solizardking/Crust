@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T18:10:55Z",
+  "snapshot": "2026-12-26T18:39:07Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -493,9 +493,11 @@
           "slot_id": "IMP-04",
           "title": "Imperial × Crust: read-only schema and evidence lookup",
           "issue": "https://github.com/Solizardking/Crust/issues/767",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/784",
+            "https://github.com/Solizardking/Crust/pull/784#issuecomment-8100426275",
             "https://github.com/Solizardking/Crust/issues/767#issuecomment-8099864157"
           ]
         }

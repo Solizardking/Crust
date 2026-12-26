@@ -868,12 +868,14 @@
       "contributor": "deveshreddyp",
       "issue_url": "https://github.com/Solizardking/Crust/issues/767",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/784",
+        "https://github.com/Solizardking/Crust/pull/784#issuecomment-8100426275",
         "https://github.com/Solizardking/Crust/issues/767#issuecomment-8099864157"
       ],
       "reward_sol": 0.25,
       "slot_id": "IMP-04",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Imperial × Crust: read-only schema and evidence lookup"
     },
     {
@@ -1977,5 +1979,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T18:10:55Z"
+  "snapshot": "2026-12-26T18:39:07Z"
 }
