@@ -683,7 +683,7 @@
     "research/crust-client/reference-transcript.json": "993bbf0f298a37f15f3d3ec53c0fdc059ec648053b61154ac62f7ffddff818b4",
     "research/crust-client/transcripts.py": "0ac9dae0cb103bbc556832373575f463f1799e6ce1fd2424149a0d24b7b200de"
   },
-  "revision": "f56a145c7da73bdde9a416d757b894546d71d3c9",
+  "revision": "ee853b59b509ad7fadc3264e9642e7cb47b2725a",
   "schema": "crust-client/bench-baseline/v1",
   "stage_status": {
     "build": "passed",
