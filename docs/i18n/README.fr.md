@@ -196,7 +196,7 @@ Les bounties paient les rejeux indépendants, les revues et la recherche hors li
 
 1. **Demandez d'abord.** Lisez les conditions sur l'issue de la bounty, puis commentez avec le créneau et votre plan. Certains créneaux demandent aussi d'étoiler et de forker ce dépôt. Attendez qu'un mainteneur vous active. Le travail commencé avant l'activation ne compte pas pour le paiement.
 2. **Soumettez vos preuves.** Un mainteneur les examine et publie l'acceptation sur l'issue.
-3. **Réclamez.** Après acceptation, envoyez votre adresse de paiement via la [page de réclamation](https://bounty.crust.trade/claim) ou un DM à @crustlanguage sur X. Ne publiez jamais d'adresses de portefeuille, de clés ou de phrases de récupération en public.
+3. **Réclamez.** Les demandes de paiement s'ouvrent à tous lorsque Crust atteint 100 bounties acceptées. D'ici là, le travail accepté reste accepté selon ses conditions d'origine. Les demandes passent strictement par [https://crust.trade/claim](https://crust.trade/claim), jamais par DM. Ne publiez jamais d'adresses de portefeuille, de clés ou de phrases de récupération en public.
 
 Accepté veut dire approuvé, pas payé. Un PR fusionné n'est pas en soi un paiement, et il n'y a pas de séquestre. Les soumissions de la ronde 3 sont dues le **2027-01-06**.
 
