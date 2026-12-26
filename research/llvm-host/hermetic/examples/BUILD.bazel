@@ -1,0 +1,26 @@
+load("//:defs.bzl", "cc_module", "crust_module", "polyglot_library", "zig_module")
+
+# The reviewed source from the first milestone, reused as is.
+crust_module(name = "checked_add", src = "@crust//:research/llvm-host/checked_add.crust")
+crust_module(name = "fee", src = "fee.crust")
+crust_module(name = "quote", src = "quote.crust")
+
+cc_module(
+    name = "route",
+    src = "route.cc",
+    hdrs = ["route.h"],
+    deps = [":fee", ":quote"],
+)
+
+zig_module(
+    name = "batch",
+    src = "batch.zig",
+    deps = [":checked_add"],
+)
+
+[polyglot_library(
+    name = "router_" + lto,
+    exports = "exports.map",
+    lto = lto,
+    modules = [":checked_add", ":fee", ":quote", ":route", ":batch"],
+) for lto in ("native", "thin")]

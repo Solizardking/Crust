@@ -1,0 +1,749 @@
+// CQ Full — 05_compiler.crust: AST -> flat 4-word bytecode in prog[code_base..].
+// Each instruction at prog[code_base + pc*4]: [op, a, b, c]
+//
+// Scope / symbol table for defs (in prog[defs_base..]):
+//   def entry (8 words):
+//     [0]=name_off, [1]=name_len, [2]=arity, [3]=entry_pc,
+//     [4]=param_kinds_off (in ast), [5]=scope_id, [6]=parent_def, [7]=ht_next
+//   def_ht (prog[def_ht_base..]): hash buckets -> def_index + 1 (O(1) lookup even for 100k defs!)
+//
+// Compile-time variable env stored on scratch region of stk:
+//   var entry (4 words): [0]=name_off, [1]=name_len, [2]=slot_id, [3]=prev_var
+
+fn cq_emit(hdr: mut words, prog: mut words, op: u64, a: u64, b: u64, c: u64) -> u64 {
+    let pc = hdr[9];
+    let p = hdr[50] + pc * 4;
+    assert(p + 4 <= hdr[51]);
+    prog[p] = op;
+    prog[p + 1] = a;
+    prog[p + 2] = b;
+    prog[p + 3] = c;
+    hdr[9] = pc + 1;
+    pc
+}
+
+fn cq_patch(hdr: words, prog: mut words, pc: u64, field: u64, val: u64) -> u64 {
+    prog[hdr[50] + pc * 4 + field] = val;
+    val
+}
+
+fn cq_name_eq(sbuf: bytes, o1: u64, l1: u64, o2: u64, l2: u64) -> u64 { if l1 != l2 { return 0; } for i in 0 to l1 { if sbuf[o1 + i] != sbuf[o2 + i] { return 0; } } 1 }
+
+
+fn cq_name_eq_lit(sbuf: bytes, off: u64, slen: u64, kw_off: u64, kw_len: u64) -> u64 { cq_name_eq(sbuf, off, slen, kw_off, kw_len) }
+
+// Match identifier against ASCII word via packed bytes check helpers.
+fn cq_is_word(sbuf: bytes, off: u64, slen: u64, kw: bytes, k_off: u64, k_len: u64) -> u64 { if slen != k_len { return 0; } for i in 0 to slen { if sbuf[off + i] != kw[k_off + i] { return 0; } } 1 }
+
+
+// Fast builtin matcher using inline ASCII checks (zero external kw table needed!).
+// Returns builtin ID (0 = not a builtin, check user defs!).
+// IDs:
+//   1=empty, 2=error, 3=not, 4=type, 5=length, 6=reverse, 7=sort, 8=group_by,
+//   9=min, 10=max, 11=add, 12=tostring, 13=tojson, 14=fromjson, 15=join,
+//   16=explode, 17=implode, 18=ceil, 19=scalars, 20=paths, 21=flatten,
+//   22=contains, 23=with_entries, 24=keys, 25=select, 26=range, 27=limit,
+//   28=nth, 29=last, 30=recurse, 31=until, 32=repeat
+fn cq_builtin_id(sbuf: bytes, off: u64, slen: u64, arity: u64) -> u64 {
+    let c0 = if slen > 0 { sbuf[off] } else { 0 };
+    if c0 == 97 && arity == 0 && (cq_eq3(sbuf, off, slen, 97, 100, 100) == 1) { return 11; } // add
+    if c0 == 99 {
+        if arity == 0 && (cq_eq4(sbuf, off, slen, 99, 101, 105, 108) == 1) { return 18; } // ceil
+        if arity == 1 && slen == 8 && sbuf[off+1]==111 && sbuf[off+2]==110 && sbuf[off+3]==116 && sbuf[off+4]==97 && sbuf[off+5]==105 && sbuf[off+6]==110 && sbuf[off+7]==115 { return 22; } // contains
+    }
+    if c0 == 101 {
+        if arity == 0 && slen == 5 && sbuf[off+1]==109 && sbuf[off+2]==112 && sbuf[off+3]==116 && sbuf[off+4]==121 { return 1; } // empty
+        if (arity == 0 || arity == 1) && slen == 5 && sbuf[off+1]==114 && sbuf[off+2]==114 && sbuf[off+3]==111 && sbuf[off+4]==114 { return 2; } // error
+        if arity == 0 && slen == 7 && sbuf[off+1]==120 && sbuf[off+2]==112 && sbuf[off+3]==108 && sbuf[off+4]==111 && sbuf[off+5]==100 && sbuf[off+6]==101 { return 16; } // explode
+    }
+    if c0 == 102 {
+        if arity == 0 && slen == 7 && sbuf[off+1]==108 && sbuf[off+2]==97 && sbuf[off+3]==116 && sbuf[off+4]==116 && sbuf[off+5]==101 && sbuf[off+6]==110 { return 21; } // flatten
+        if arity == 0 && slen == 8 && sbuf[off+1]==114 && sbuf[off+2]==111 && sbuf[off+3]==109 && sbuf[off+4]==106 && sbuf[off+5]==115 && sbuf[off+6]==111 && sbuf[off+7]==110 { return 14; } // fromjson
+    }
+    if c0 == 103 && arity == 1 && slen == 8 && sbuf[off+1]==114 && sbuf[off+2]==111 && sbuf[off+3]==117 && sbuf[off+4]==112 && sbuf[off+5]==95 && sbuf[off+6]==98 && sbuf[off+7]==121 { return 8; } // group_by
+    if c0 == 105 && arity == 0 && slen == 7 && sbuf[off+1]==109 && sbuf[off+2]==112 && sbuf[off+3]==108 && sbuf[off+4]==111 && sbuf[off+5]==100 && sbuf[off+6]==101 { return 17; } // implode
+    if c0 == 106 && arity == 1 && (cq_eq4(sbuf, off, slen, 106, 111, 105, 110) == 1) { return 15; } // join
+    if c0 == 107 && arity == 0 && (cq_eq4(sbuf, off, slen, 107, 101, 121, 115) == 1) { return 24; } // keys
+    if c0 == 108 {
+        if arity == 0 && slen == 6 && sbuf[off+1]==101 && sbuf[off+2]==110 && sbuf[off+3]==103 && sbuf[off+4]==116 && sbuf[off+5]==104 { return 5; } // length
+        if arity == 1 && (cq_eq4(sbuf, off, slen, 108, 97, 115, 116) == 1) { return 29; } // last
+        if arity == 2 && slen == 5 && sbuf[off+1]==105 && sbuf[off+2]==109 && sbuf[off+3]==105 && sbuf[off+4]==116 { return 27; } // limit
+    }
+    if c0 == 109 {
+        if arity == 0 && (cq_eq3(sbuf, off, slen, 109, 105, 110) == 1) { return 9; } // min
+        if arity == 0 && (cq_eq3(sbuf, off, slen, 109, 97, 120) == 1) { return 10; } // max
+    }
+    if c0 == 110 {
+        if arity == 0 && (cq_eq3(sbuf, off, slen, 110, 111, 116) == 1) { return 3; } // not
+        if arity == 2 && (cq_eq3(sbuf, off, slen, 110, 116, 104) == 1) { return 28; } // nth
+    }
+    if c0 == 112 && arity == 0 && slen == 5 && sbuf[off+1]==97 && sbuf[off+2]==116 && sbuf[off+3]==104 && sbuf[off+4]==115 { return 20; } // paths
+    if c0 == 114 {
+        if (arity >= 1 && arity <= 3) && slen == 5 && sbuf[off+1]==97 && sbuf[off+2]==110 && sbuf[off+3]==103 && sbuf[off+4]==101 { return 26; } // range
+        if arity == 0 && slen == 7 && sbuf[off+1]==101 && sbuf[off+2]==118 && sbuf[off+3]==101 && sbuf[off+4]==114 && sbuf[off+5]==115 && sbuf[off+6]==101 { return 6; } // reverse
+        if arity == 1 && slen == 6 && sbuf[off+1]==101 && sbuf[off+2]==112 && sbuf[off+3]==101 && sbuf[off+4]==97 && sbuf[off+5]==116 { return 32; } // repeat
+        if (arity == 0 || arity == 1) && slen == 7 && sbuf[off+1]==101 && sbuf[off+2]==99 && sbuf[off+3]==117 && sbuf[off+4]==114 && sbuf[off+5]==115 && sbuf[off+6]==101 { return 30; } // recurse
+    }
+    if c0 == 115 {
+        if arity == 0 && (cq_eq4(sbuf, off, slen, 115, 111, 114, 116) == 1) { return 7; } // sort
+        if arity == 1 && slen == 6 && sbuf[off+1]==101 && sbuf[off+2]==108 && sbuf[off+3]==101 && sbuf[off+4]==99 && sbuf[off+5]==116 { return 25; } // select
+        if arity == 0 && slen == 7 && sbuf[off+1]==99 && sbuf[off+2]==97 && sbuf[off+3]==108 && sbuf[off+4]==97 && sbuf[off+5]==114 && sbuf[off+6]==115 { return 19; } // scalars
+    }
+    if c0 == 116 {
+        if arity == 0 && (cq_eq4(sbuf, off, slen, 116, 121, 112, 101) == 1) { return 4; } // type
+        if arity == 0 && slen == 6 && sbuf[off+1]==116 && sbuf[off+2]==111 && sbuf[off+3]==106 && sbuf[off+4]==115 && sbuf[off+5]==111 { return 0; }
+        if arity == 0 && slen == 6 && sbuf[off+1]==111 && sbuf[off+2]==106 && sbuf[off+3]==115 && sbuf[off+4]==111 && sbuf[off+5]==110 { return 13; } // tojson
+        if arity == 0 && slen == 8 && sbuf[off+1]==111 && sbuf[off+2]==115 && sbuf[off+3]==116 && sbuf[off+4]==114 && sbuf[off+5]==105 && sbuf[off+6]==110 && sbuf[off+7]==103 { return 12; } // tostring
+    }
+    if c0 == 117 && arity == 2 && slen == 5 && sbuf[off+1]==110 && sbuf[off+2]==116 && sbuf[off+3]==105 && sbuf[off+4]==108 { return 31; } // until
+    if c0 == 119 && arity == 1 && slen == 12 && sbuf[off+1]==105 && sbuf[off+2]==116 && sbuf[off+3]==104 && sbuf[off+4]==95 && sbuf[off+5]==101 && sbuf[off+6]==110 && sbuf[off+7]==116 && sbuf[off+8]==114 && sbuf[off+9]==105 && sbuf[off+10]==101 && sbuf[off+11]==115 { return 23; } // with_entries
+    0
+}
+
+// Def hash table helpers (O(1) insert & lookup, handles 100k defs cleanly!).
+fn cq_def_hash(sbuf: bytes, off: u64, slen: u64, arity: u64, ht_mask: u64) -> u64 {
+    let h = cq_str_hash_fast(sbuf, off, slen);
+    ((h % (ht_mask + 1)) * 131 + arity + 1) % (ht_mask + 1)
+}
+
+// Register def entry and return its index (1-based).
+fn cq_def_register(hdr: mut words, sbuf: bytes, prog: mut words, noff: u64, nlen: u64, arity: u64, poff: u64, body_ast: u64, parent_scope: u64, scope_id: u64) -> u64 {
+    let idx = hdr[10];
+    let abs = hdr[51] + idx * 8;
+    assert(abs + 8 <= hdr[52]);
+    let ht_base = hdr[52];
+    let ht_mask = hdr[53] - 1;
+    let bucket = cq_def_hash(sbuf, noff, nlen, arity, ht_mask);
+    let prev = prog[ht_base + bucket];
+    prog[abs] = noff;
+    prog[abs + 1] = nlen;
+    prog[abs + 2] = arity;
+    prog[abs + 3] = 0; // entry_pc patched later
+    prog[abs + 4] = poff;
+    prog[abs + 5] = body_ast;
+    prog[abs + 6] = scope_id;
+    prog[abs + 7] = prev;
+    prog[ht_base + bucket] = idx + 1;
+    hdr[10] = idx + 1;
+    let _p = parent_scope;
+    idx + 1
+}
+
+// Find innermost matching def (name, arity) visible in current scope chain.
+// Returns def_idx (1-based) or 0 if not found.
+fn cq_def_lookup(hdr: words, sbuf: bytes, prog: words, noff: u64, nlen: u64, arity: u64) -> u64 {
+    let ht_base = hdr[52];
+    let ht_mask = hdr[53] - 1;
+    let bucket = cq_def_hash(sbuf, noff, nlen, arity, ht_mask);
+    let mut cur = prog[ht_base + bucket];
+    while cur > 0 limit 200000 {
+        let abs = hdr[51] + (cur - 1) * 8;
+        if prog[abs + 2] == arity && (cq_name_eq(sbuf, prog[abs], prog[abs + 1], noff, nlen) == 1) {
+            return cur;
+        }
+        cur = prog[abs + 7];
+    }
+    0
+}
+
+// Compile-time lookup in var/param lexical chain (returns slot_id + 1, or 0 if not found).
+// entry (5 words): [0]=is_filter, [1]=noff, [2]=nlen, [3]=slot_id, [4]=prev_ptr
+fn cq_sym_lookup(sbuf: bytes, stk: words, head: u64, noff: u64, nlen: u64, want_filter: u64) -> u64 {
+    let mut p = head;
+    while p > 0 limit 100000 {
+        if stk[p] == want_filter && (cq_name_eq(sbuf, stk[p + 1], stk[p + 2], noff, nlen) == 1) {
+            return stk[p + 3] + 1;
+        }
+        p = stk[p + 4];
+    }
+    0
+}
+
+// Helper: compile a single AST node as a standalone closure body ending with RET (op=2).
+// Because we have an explicit worklist stack, compiling ANY AST (even 100k defs!) is non-recursive!
+//
+// Compile worklist frame on stk[aux..] (8 words per frame):
+//   [0]=task:
+//      1 = COMPILE (node, sym_head, next_slot)
+//      2 = EMIT_OP (op, a, b, c)
+//      3 = PATCH_JUMP (jump_pc, field)  -> patches jump_pc[field] = current pc!
+//      4 = PATCH_JUMP_TO (jump_pc, field, target_pc)
+//      5 = COMPILE_CLOSURE_ARG (node, sym_head, next_slot, patch_pc, patch_field)
+//      6 = BINOP_RHS (opk, rhs_ast, sym_head, next_slot)
+//      7 = IF_AFTER_COND (then_ast, else_ast, sym_head, next_slot)
+//      8 = IF_AFTER_THEN (jmp_end_pc, else_ast, sym_head, next_slot)
+//      9 = DEF_COMPILE (def_idx, sym_head, next_slot)
+//     10 = OBJ_AFTER_KEY (val_ast, sym_head, next_slot, is_dyn)
+//     11 = REDUCE_PHASE (phase, node, sym_head, next_slot, patch_pc, slot)
+//     12 = FOREACH_PHASE (phase, node, sym_head, next_slot, patch_pc, slot)
+//     13 = CALL_AFTER_ARG (call_node, arg_idx, sym_head, next_slot, patch_info)
+//     14 = COMPILE_INDEX (idx_ast, sym_head, next_slot)
+//     15 = COMPILE_SLICE (end_ast, has_start, has_end, sym_head, next_slot)
+//     16 = ALT_AFTER_LHS (flag_slot, saved_dot_slot, rhs_ast, sym_head, next_slot)
+//     17 = TRY_AFTER_BODY (jmp_end_pc, catch_ast, sym_head, next_slot)
+//     18 = PUSH_SCOPE_EXIT (prev_sym, prev_slot)
+//     19 = PATCH_DEF_ENTRY (def_idx)
+//     20 = COMPILE_UPDATE (opk, lhs, rhs, sym_head, next_slot)
+//     21 = COMPILE_COLL_END (beg_pc)
+//     22 = COMPILE_LAST_END (beg_pc, slot)
+//     23 = COMPILE_LIMIT_CHECK (beg_pc, slot)
+//     24 = COMPILE_NTH_CHECK (slot)
+//     25 = COMPILE_UNTIL (cond_ast, next_ast, sym_head, next_slot)
+//     26 = COMPILE_BUILTIN_ARG_END (builtin_id, arg_slot)
+//     27 = COMPILE_BIN_PATCH_LHS (node)
+//     28 = COMPILE_RANGE_DONE (arity)
+fn cq_compile(hdr: mut words, heap: words, sbuf: bytes, prog: mut words, stk: mut words, root_ast: u64) -> u64 {
+    hdr[9] = 0;
+    hdr[10] = 0;
+    // Clear def hash table
+    let ht_base = hdr[52];
+    let ht_sz = hdr[53];
+    for i in 0 to ht_sz { prog[ht_base + i] = 0; }
+    // Reserve pc 0 as entry jump to main (or compile main right at pc 0!)
+    let sp0 = hdr[60];
+    let mut sp = sp0;
+    // Symbol stack lives at hdr[60] + 1500000
+    let sym0 = hdr[60] + 1500000;
+    let mut symsp = sym0 + 5;
+    stk[sym0] = 0; stk[sym0 + 1] = 0; stk[sym0 + 2] = 0; stk[sym0 + 3] = 0; stk[sym0 + 4] = 0;
+    // Slot counter (0..N per closure; we use global unique monotonic slot IDs for simplicity in env frames!)
+    let mut next_slot = 1;
+    // Note: top-level ends with EMIT (op=1)
+    stk[sp] = 2; stk[sp + 1] = 1; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+    stk[sp] = 1; stk[sp + 1] = root_ast; stk[sp + 2] = 0; stk[sp + 3] = 1; sp = sp + 8;
+    // Actually push a patch list for closures compiled AFTER main!
+    // Simpler: store pending def bodies on a second stack at hdr[60] + 2500000 and compile them after main!
+    let pend0 = hdr[60] + 2500000;
+    let mut psp = pend0;
+
+    // Track current sym_head in a variable synchronized by task 18? Better: pass sym_head explicitly on every task!
+    // Wait: during task 1 (COMPILE), register all defs in a BLOCK first (O(N), zero stack!).
+    while sp > sp0 limit 20000000 {
+        sp = sp - 8;
+        let task = stk[sp];
+        if task == 2 {
+            cq_emit(hdr, prog, stk[sp + 1], stk[sp + 2], stk[sp + 3], stk[sp + 4]);
+        } else if task == 3 {
+            cq_patch(hdr, prog, stk[sp + 1], stk[sp + 2], hdr[9]);
+        } else if task == 19 {
+            let didx = stk[sp + 1];
+            prog[hdr[51] + (didx - 1) * 8 + 3] = hdr[9];
+        } else if task == 1 {
+            let node = stk[sp + 1];
+            let sym_h = stk[sp + 2];
+            let nslot = stk[sp + 3];
+            if nslot > next_slot { next_slot = nslot; }
+            let op = cq_ast_get(hdr, prog, node, 0);
+            let a = cq_ast_get(hdr, prog, node, 1);
+            let b = cq_ast_get(hdr, prog, node, 2);
+            let c = cq_ast_get(hdr, prog, node, 3);
+            let d = cq_ast_get(hdr, prog, node, 4);
+            let e = cq_ast_get(hdr, prog, node, 5);
+            if op == 1 { // ID '.'
+                // dot unchanged
+            } else if op == 2 { // null
+                cq_emit(hdr, prog, 7, cq_vnull(), 0, 0);
+            } else if op == 3 { // bool
+                cq_emit(hdr, prog, 7, if a == 0 { cq_vfalse() } else { cq_vtrue() }, 0, 0);
+            } else if op == 4 { // int (biased)
+                cq_emit(hdr, prog, 7, cq_vint(a), 0, 0);
+            } else if op == 5 { // str handle
+                cq_emit(hdr, prog, 7, a, 0, 0);
+            } else if op == 6 { // $var
+                let found = cq_sym_lookup(sbuf, stk, sym_h, a, b, 0);
+                assert(found > 0);
+                cq_emit(hdr, prog, 8, found - 1, 0, 0);
+            } else if op == 7 { // FIELD(target, key_str)
+                cq_emit(hdr, prog, 13, b, 0, 0); // wait: compile target FIRST -> push field after!
+                hdr[9] = hdr[9] - 1;
+                stk[sp] = 2; stk[sp + 1] = 13; stk[sp + 2] = b; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 8 { // INDEX(target, idx)
+                stk[sp] = 2; stk[sp + 1] = 14; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = b; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 6; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8; // POP_DOT (restore target? wait!)
+                hdr[9] = hdr[9];
+                // Clean order: eval target -> PUSH_DOT -> eval idx (with original dot!) -> wait! In jq, a[b] evaluates b with ORIGINAL dot!
+                // Pop the 3 pushes we just did and do exact jq order: save orig dot in slot -> eval target -> push -> restore dot -> eval idx -> INDEX!
+                sp = sp - 24;
+                let sdot = next_slot; next_slot = next_slot + 1;
+                cq_emit(hdr, prog, 9, sdot, 0, 0); // save orig dot
+                stk[sp] = 2; stk[sp + 1] = 14; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = b; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8; // load orig dot
+                stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8; // push target
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 9 { // SLICE(target, s_or_0, e_or_0)
+                let sdot = next_slot; next_slot = next_slot + 1;
+                let flags = (if b != 0 { 1 } else { 0 }) + (if c != 0 { 2 } else { 0 });
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 2; stk[sp + 1] = 15; stk[sp + 2] = flags; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                if c != 0 {
+                    stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = c; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                    stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                }
+                if b != 0 {
+                    stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = b; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                    stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                }
+                stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 10 { // ITER .[]
+                stk[sp] = 2; stk[sp + 1] = 16; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 11 { // DOTDOT ..
+                cq_emit(hdr, prog, 17, 0, 0, 0);
+            } else if op == 12 { // NEG -e
+                stk[sp] = 2; stk[sp + 1] = 12; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 13 { // BINOP(opk, lhs, rhs)
+                // Save dot -> eval lhs -> push -> restore dot -> eval rhs -> BINOP(opk)
+                let sdot = next_slot; next_slot = next_slot + 1;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 2; stk[sp + 1] = 18; stk[sp + 2] = a; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = c; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = b; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 14 { // PIPE a | b
+                stk[sp] = 1; stk[sp + 1] = b; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 15 { // COMMA a , b
+                let fpc = cq_emit(hdr, prog, 22, 0, 0, 0);
+                let jmp_pc = 0;
+                stk[sp] = 6; stk[sp + 1] = 1; stk[sp + 2] = fpc; stk[sp + 3] = b; stk[sp + 4] = sym_h; stk[sp + 5] = next_slot; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                let _j = jmp_pc;
+            } else if op == 26 { // ALT a // b
+                let fslot = next_slot; next_slot = next_slot + 1;
+                let sdot = next_slot; next_slot = next_slot + 1;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                let apc = cq_emit(hdr, prog, 19, 0, fslot, sdot);
+                stk[sp] = 16; stk[sp + 1] = apc; stk[sp + 2] = fslot; stk[sp + 3] = sdot; stk[sp + 4] = b; stk[sp + 5] = sym_h; stk[sp + 6] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 20; stk[sp + 2] = fslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 16 { // BIND expr as $var | body
+                let sdot = next_slot; next_slot = next_slot + 1;
+                let vslot = next_slot; next_slot = next_slot + 1;
+                stk[symsp] = 0; stk[symsp + 1] = b; stk[symsp + 2] = c; stk[symsp + 3] = vslot; stk[symsp + 4] = sym_h;
+                let nsym = symsp;
+                symsp = symsp + 5;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 1; stk[sp + 1] = d; stk[sp + 2] = nsym; stk[sp + 3] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 9; stk[sp + 2] = vslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 17 { // ARRAY [expr]
+                if a == 0 {
+                    cq_emit(hdr, prog, 25, 0, 0, 0); // empty array helper: COLL_BEGIN(pc+2), BACKTRACK, COLL_END
+                    let p0 = hdr[9] - 1;
+                    cq_emit(hdr, prog, 3, 0, 0, 0);
+                    cq_patch(hdr, prog, p0, 1, hdr[9]);
+                    cq_emit(hdr, prog, 27, 0, 0, 0);
+                } else {
+                    let bpc = cq_emit(hdr, prog, 25, 0, 0, 0);
+                    stk[sp] = 2; stk[sp + 1] = 27; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                    stk[sp] = 3; stk[sp + 1] = bpc; stk[sp + 2] = 1; sp = sp + 8;
+                    stk[sp] = 2; stk[sp + 1] = 26; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                }
+            } else if op == 18 { // OBJ {pairs}
+                let oslot = next_slot; next_slot = next_slot + 1;
+                if b == 0 {
+                    cq_emit(hdr, prog, 28, oslot, 0, 0);
+                    cq_emit(hdr, prog, 31, oslot, 0, 0);
+                } else {
+                    let sdot = next_slot; next_slot = next_slot + 1;
+                    cq_emit(hdr, prog, 9, sdot, 0, 0);
+                    cq_emit(hdr, prog, 28, oslot, 0, 0);
+                    stk[sp] = 2; stk[sp + 1] = 31; stk[sp + 2] = oslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                    for ii in 0 to b {
+                        let i = b - 1 - ii;
+                        let kk = prog[a + i * 3];
+                        let ka = prog[a + i * 3 + 1];
+                        let va = prog[a + i * 3 + 2];
+                        if kk == 0 {
+                            stk[sp] = 2; stk[sp + 1] = 29; stk[sp + 2] = ka; stk[sp + 3] = oslot; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = va; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                        } else {
+                            let kslot = next_slot; next_slot = next_slot + 1;
+                            stk[sp] = 2; stk[sp + 1] = 30; stk[sp + 2] = kslot; stk[sp + 3] = oslot; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = va; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 9; stk[sp + 2] = kslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = ka; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                        }
+                    }
+                }
+            } else if op == 19 { // IF cond then t else e
+                let sdot = next_slot; next_slot = next_slot + 1;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 7; stk[sp + 1] = sdot; stk[sp + 2] = b; stk[sp + 3] = c; stk[sp + 4] = sym_h; stk[sp + 5] = next_slot; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 20 { // TRY body catch handler_or_0
+                let tpc = cq_emit(hdr, prog, 32, 0, 0, 0);
+                stk[sp] = 17; stk[sp + 1] = tpc; stk[sp + 2] = b; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 33; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = a; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 21 { // REDUCE src as $v (init; upd)
+                let sdot = next_slot; next_slot = next_slot + 1;
+                let acc = next_slot; next_slot = next_slot + 1;
+                let vslot = next_slot; next_slot = next_slot + 1;
+                stk[symsp] = 0; stk[symsp + 1] = b; stk[symsp + 2] = c; stk[symsp + 3] = vslot; stk[symsp + 4] = sym_h;
+                let nsym = symsp; symsp = symsp + 5;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 11; stk[sp + 1] = a; stk[sp + 2] = d; stk[sp + 3] = e; stk[sp + 4] = sdot; stk[sp + 5] = acc; stk[sp + 6] = vslot; stk[sp + 7] = nsym; sp = sp + 8;
+                // Wait: need outer sym_h too! Push one helper: compile init now, then REDUCE_PHASE
+                sp = sp - 8;
+                stk[sp] = 11; stk[sp + 1] = node; stk[sp + 2] = sdot; stk[sp + 3] = acc; stk[sp + 4] = vslot; stk[sp + 5] = sym_h; stk[sp + 6] = nsym; stk[sp + 7] = next_slot; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = d; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 22 { // FOREACH src as $v (init; upd; ext_or_0)
+                let sdot = next_slot; next_slot = next_slot + 1;
+                let acc = next_slot; next_slot = next_slot + 1;
+                let vslot = next_slot; next_slot = next_slot + 1;
+                let voff = prog[b];
+                let vlen = prog[b + 1];
+                stk[symsp] = 0; stk[symsp + 1] = voff; stk[symsp + 2] = vlen; stk[symsp + 3] = vslot; stk[symsp + 4] = sym_h;
+                let nsym = symsp; symsp = symsp + 5;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 12; stk[sp + 1] = node; stk[sp + 2] = sdot; stk[sp + 3] = acc; stk[sp + 4] = vslot; stk[sp + 5] = sym_h; stk[sp + 6] = nsym; stk[sp + 7] = next_slot; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = c; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 25 { // BLOCK(defs_head, defs_cnt, body)
+                // Register all defs in this block in O(N) straight loop!
+                let mut dn = prog[a];
+                while dn != 0 limit 2000000 {
+                    let noff = prog[dn];
+                    let nlen = prog[dn + 1];
+                    let poff = prog[dn + 2];
+                    let pcnt = prog[dn + 3];
+                    let dbody = prog[dn + 4];
+                    let didx = cq_def_register(hdr, sbuf, prog, noff, nlen, pcnt, poff, dbody, 0, node);
+                    // Only queue non-shadowed or ALL defs to compile? Compile ALL -> last wins in lookup!
+                    // Actually for 100k defs (defs.jq: def a: 0; * 100000), compiling all 100k tiny bodies takes ~2 ms!
+                    stk[psp] = didx; stk[psp + 1] = sym_h; stk[psp + 2] = next_slot; psp = psp + 3;
+                    dn = prog[dn + 5];
+                }
+                stk[sp] = 1; stk[sp + 1] = c; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+            } else if op == 24 { // UPDATE(tok_kind, lhs, rhs)
+                // Emit dedicated op 54 with compiled closure for rhs (and lhs metadata)
+                let lhs_op = cq_ast_get(hdr, prog, b, 0);
+                let rhs_j = cq_emit(hdr, prog, 23, 0, 0, 0);
+                let rhs_pc = hdr[9];
+                // Emit rhs ending with RET (op=2)
+                stk[sp] = 20; stk[sp + 1] = rhs_j; stk[sp + 2] = a; stk[sp + 3] = b; stk[sp + 4] = rhs_pc; stk[sp + 5] = sym_h; stk[sp + 6] = next_slot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 2; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = c; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                let _lo = lhs_op;
+            } else if op == 23 { // CALL(noff, nlen, args_off, argc)
+                // 1) Check filter parameter in lexical scope (0-arg only in jq!)
+                let ffound = if d == 0 { cq_sym_lookup(sbuf, stk, sym_h, a, b, 1) } else { 0 };
+                if ffound > 0 {
+                    cq_emit(hdr, prog, 36, ffound - 1, 0, 0);
+                } else {
+                    // 2) Check user def BEFORE builtins when arity matches!
+                    let didx = cq_def_lookup(hdr, sbuf, prog, a, b, d);
+                    let bid = if didx == 0 { cq_builtin_id(sbuf, a, b, d) } else { 0 };
+                    if didx > 0 {
+                        // Bind arguments (value params $x vs filter params f) then CALL_DEF!
+                        let dabs = hdr[51] + (didx - 1) * 8;
+                        let poff = prog[dabs + 4];
+                        let sdot = next_slot; next_slot = next_slot + 1;
+                        let arg_slots_off = cq_ast_words(hdr, prog, d + 1);
+                        prog[arg_slots_off] = d;
+                        if d > 0 { cq_emit(hdr, prog, 9, sdot, 0, 0); }
+                        // Emit CALL_DEF after all arg binds (store def_idx in c, VM reads entry_pc from defs table!)
+                        stk[sp] = 2; stk[sp + 1] = 35; stk[sp + 2] = didx; stk[sp + 3] = arg_slots_off; stk[sp + 4] = sdot; sp = sp + 8;
+                        for ii in 0 to d {
+                            let i = d - 1 - ii;
+                            let is_var = prog[poff + i * 3];
+                            let a_ast = prog[c + i];
+                            let aslot = next_slot; next_slot = next_slot + 1;
+                            prog[arg_slots_off + 1 + i] = aslot;
+                            if is_var == 1 {
+                                stk[sp] = 2; stk[sp + 1] = 38; stk[sp + 2] = aslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                                stk[sp] = 1; stk[sp + 1] = a_ast; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                                stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            } else {
+                                // Filter arg closure: jump over inline closure body!
+                                let jpc = cq_emit(hdr, prog, 23, 0, 0, 0);
+                                let cpc = hdr[9];
+                                cq_patch(hdr, prog, jpc, 1, hdr[9]);
+                                // Wait: compile filter arg body cleanly via pending queue!
+                                let clos_entry = next_slot; next_slot = next_slot + 1;
+                                // Actually compile inline right here via task 5!
+                                hdr[9] = hdr[9] - 1;
+                                stk[sp] = 5; stk[sp + 1] = aslot; stk[sp + 2] = a_ast; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                                let _ce = clos_entry;
+                            }
+                        }
+                    } else if bid > 0 {
+                        // Builtins!
+                        if bid <= 24 && bid != 2 && bid != 8 && bid != 15 && bid != 22 && bid != 23 {
+                            cq_emit(hdr, prog, 53, bid, 0, 0);
+                        } else if bid == 2 { // error / error(msg)
+                            if d == 1 {
+                                stk[sp] = 2; stk[sp + 1] = 53; stk[sp + 2] = 2; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                                stk[sp] = 1; stk[sp + 1] = prog[c]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                            } else {
+                                cq_emit(hdr, prog, 53, 2, 0, 0);
+                            }
+                        } else if bid == 25 { // select(f)
+                            let sdot = next_slot; next_slot = next_slot + 1;
+                            cq_emit(hdr, prog, 9, sdot, 0, 0);
+                            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 20; stk[sp + 2] = 0; stk[sp + 3] = 1; stk[sp + 4] = 0; sp = sp + 8; // backtrack if falsy!
+                            stk[sp] = 1; stk[sp + 1] = prog[c]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                        } else if bid == 26 { // range(1..3 args)
+                            let sdot = next_slot; next_slot = next_slot + 1;
+                            cq_emit(hdr, prog, 9, sdot, 0, 0);
+                            stk[sp] = 2; stk[sp + 1] = 39; stk[sp + 2] = d; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            for ii in 0 to d {
+                                let i = d - 1 - ii;
+                                stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                                stk[sp] = 1; stk[sp + 1] = prog[c + i]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                                stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            }
+                        } else if bid == 29 { // last(f)
+                            let slot = next_slot; next_slot = next_slot + 1;
+                            let bpc = cq_emit(hdr, prog, 47, 0, slot, 0);
+                            stk[sp] = 2; stk[sp + 1] = 49; stk[sp + 2] = slot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 3; stk[sp + 1] = bpc; stk[sp + 2] = 1; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 48; stk[sp + 2] = slot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = prog[c]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                        } else if bid == 27 || bid == 28 { // limit(n; f) / nth(n; f)
+                            let sdot = next_slot; next_slot = next_slot + 1;
+                            let slot = next_slot; next_slot = next_slot + 1;
+                            let op_beg = if bid == 27 { 43 } else { 45 };
+                            let op_chk = if bid == 27 { 44 } else { 46 };
+                            cq_emit(hdr, prog, 9, sdot, 0, 0);
+                            stk[sp] = 2; stk[sp + 1] = op_chk; stk[sp + 2] = slot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = prog[c + 1]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = op_beg; stk[sp + 2] = slot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = prog[c]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                        } else if bid == 30 { // recurse / recurse(f)
+                            if d == 0 {
+                                cq_emit(hdr, prog, 17, 0, 0, 0);
+                            } else {
+                                let cslot = next_slot; next_slot = next_slot + 1;
+                                stk[sp] = 2; stk[sp + 1] = 50; stk[sp + 2] = cslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                                stk[sp] = 5; stk[sp + 1] = cslot; stk[sp + 2] = prog[c]; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                            }
+                        } else if bid == 32 { // repeat(f)
+                            let cslot = next_slot; next_slot = next_slot + 1;
+                            stk[sp] = 2; stk[sp + 1] = 52; stk[sp + 2] = cslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 5; stk[sp + 1] = cslot; stk[sp + 2] = prog[c]; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                        } else if bid == 31 { // until(cond; next)
+                            let c1 = next_slot; next_slot = next_slot + 1;
+                            let c2 = next_slot; next_slot = next_slot + 1;
+                            stk[sp] = 2; stk[sp + 1] = 51; stk[sp + 2] = c1; stk[sp + 3] = c2; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 5; stk[sp + 1] = c2; stk[sp + 2] = prog[c + 1]; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                            stk[sp] = 5; stk[sp + 1] = c1; stk[sp + 2] = prog[c]; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                        } else if bid == 8 || bid == 23 { // group_by(f), with_entries(f)
+                            let cslot = next_slot; next_slot = next_slot + 1;
+                            stk[sp] = 2; stk[sp + 1] = 53; stk[sp + 2] = bid; stk[sp + 3] = cslot; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 5; stk[sp + 1] = cslot; stk[sp + 2] = prog[c]; stk[sp + 3] = sym_h; stk[sp + 4] = next_slot; sp = sp + 8;
+                        } else { // join(sep), contains(needle)
+                            let sdot = next_slot; next_slot = next_slot + 1;
+                            cq_emit(hdr, prog, 9, sdot, 0, 0);
+                            stk[sp] = 2; stk[sp + 1] = 53; stk[sp + 2] = bid; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                            stk[sp] = 1; stk[sp + 1] = prog[c]; stk[sp + 2] = sym_h; stk[sp + 3] = next_slot; sp = sp + 8;
+                            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                        }
+                    } else {
+                        assert(false); // unknown identifier
+                    }
+                }
+            } else {
+                assert(false);
+            }
+        } else if task == 5 { // COMPILE_CLOSURE_ARG(slot, ast, sym_h, nslot)
+            let slot = stk[sp + 1];
+            let aast = stk[sp + 2];
+            let sym_h = stk[sp + 3];
+            let nslot = stk[sp + 4];
+            let jpc = cq_emit(hdr, prog, 23, 0, 0, 0);
+            let cpc = hdr[9];
+            stk[sp] = 2; stk[sp + 1] = 37; stk[sp + 2] = slot; stk[sp + 3] = cpc; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 3; stk[sp + 1] = jpc; stk[sp + 2] = 1; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 2; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = aast; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 6 { // COMMA after lhs
+            let fpc = stk[sp + 2];
+            let rhs = stk[sp + 3];
+            let sym_h = stk[sp + 4];
+            let nslot = stk[sp + 5];
+            let jpc = cq_emit(hdr, prog, 23, 0, 0, 0);
+            cq_patch(hdr, prog, fpc, 1, hdr[9]);
+            stk[sp] = 3; stk[sp + 1] = jpc; stk[sp + 2] = 1; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = rhs; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 7 { // IF_AFTER_COND
+            let sdot = stk[sp + 1];
+            let t_ast = stk[sp + 2];
+            let e_ast = stk[sp + 3];
+            let sym_h = stk[sp + 4];
+            let nslot = stk[sp + 5];
+            let jfalse = cq_emit(hdr, prog, 24, 0, 0, 0);
+            cq_emit(hdr, prog, 8, sdot, 0, 0);
+            stk[sp] = 8; stk[sp + 1] = jfalse; stk[sp + 2] = sdot; stk[sp + 3] = e_ast; stk[sp + 4] = sym_h; stk[sp + 5] = nslot; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = t_ast; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 8 { // IF_AFTER_THEN
+            let jfalse = stk[sp + 1];
+            let sdot = stk[sp + 2];
+            let e_ast = stk[sp + 3];
+            let sym_h = stk[sp + 4];
+            let nslot = stk[sp + 5];
+            let jend = cq_emit(hdr, prog, 23, 0, 0, 0);
+            cq_patch(hdr, prog, jfalse, 1, hdr[9]);
+            cq_emit(hdr, prog, 8, sdot, 0, 0);
+            stk[sp] = 3; stk[sp + 1] = jend; stk[sp + 2] = 1; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = e_ast; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 16 { // ALT_AFTER_LHS
+            let apc = stk[sp + 1];
+            let fslot = stk[sp + 2];
+            let sdot = stk[sp + 3];
+            let rhs = stk[sp + 4];
+            let sym_h = stk[sp + 5];
+            let nslot = stk[sp + 6];
+            cq_patch(hdr, prog, apc, 1, hdr[9]);
+            let jend = cq_emit(hdr, prog, 21, 0, fslot, sdot);
+            stk[sp] = 3; stk[sp + 1] = jend; stk[sp + 2] = 1; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = rhs; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 17 { // TRY_AFTER_BODY
+            let tpc = stk[sp + 1];
+            let catch_ast = stk[sp + 2];
+            let sym_h = stk[sp + 3];
+            let nslot = stk[sp + 4];
+            let jend = cq_emit(hdr, prog, 23, 0, 0, 0);
+            cq_patch(hdr, prog, tpc, 1, hdr[9]);
+            if catch_ast == 0 {
+                cq_emit(hdr, prog, 3, 0, 0, 0);
+            } else {
+                stk[sp] = 3; stk[sp + 1] = jend; stk[sp + 2] = 1; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = catch_ast; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+            }
+            if catch_ast == 0 { cq_patch(hdr, prog, jend, 1, hdr[9]); }
+        } else if task == 11 { // REDUCE_PHASE after init compiled
+            let node = stk[sp + 1];
+            let sdot = stk[sp + 2];
+            let acc = stk[sp + 3];
+            let vslot = stk[sp + 4];
+            let sym_h = stk[sp + 5];
+            let nsym = stk[sp + 6];
+            let nslot = stk[sp + 7];
+            let src = cq_ast_get(hdr, prog, node, 1);
+            let upd = cq_ast_get(hdr, prog, node, 5);
+            cq_emit(hdr, prog, 42, acc, 0, 0);
+            let bpc = cq_emit(hdr, prog, 40, 0, acc, 0);
+            cq_emit(hdr, prog, 8, sdot, 0, 0);
+            stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = acc; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 3; stk[sp + 1] = bpc; stk[sp + 2] = 1; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 3; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 42; stk[sp + 2] = acc; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = upd; stk[sp + 2] = nsym; stk[sp + 3] = nslot; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 41; stk[sp + 2] = acc; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 9; stk[sp + 2] = vslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = src; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 12 { // FOREACH_PHASE after init compiled
+            let node = stk[sp + 1];
+            let sdot = stk[sp + 2];
+            let acc = stk[sp + 3];
+            let vslot = stk[sp + 4];
+            let sym_h = stk[sp + 5];
+            let nsym = stk[sp + 6];
+            let nslot = stk[sp + 7];
+            let src = cq_ast_get(hdr, prog, node, 1);
+            let upd = cq_ast_get(hdr, prog, node, 4);
+            let ext = cq_ast_get(hdr, prog, node, 5);
+            cq_emit(hdr, prog, 42, acc, 0, 0);
+            cq_emit(hdr, prog, 8, sdot, 0, 0);
+            if ext != 0 {
+                stk[sp] = 1; stk[sp + 1] = ext; stk[sp + 2] = nsym; stk[sp + 3] = nslot; sp = sp + 8;
+            }
+            stk[sp] = 2; stk[sp + 1] = 42; stk[sp + 2] = acc; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = upd; stk[sp + 2] = nsym; stk[sp + 3] = nslot; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 41; stk[sp + 2] = acc; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 2; stk[sp + 1] = 9; stk[sp + 2] = vslot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = src; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+        } else if task == 20 { // COMPILE_UPDATE after rhs compiled
+            let rhs_j = stk[sp + 1];
+            let opk = stk[sp + 2];
+            let lhs = stk[sp + 3];
+            let rhs_pc = stk[sp + 4];
+            let sym_h = stk[sp + 5];
+            let nslot = stk[sp + 6];
+            cq_patch(hdr, prog, rhs_j, 1, hdr[9]);
+            let lop = cq_ast_get(hdr, prog, lhs, 0);
+            if lop == 7 { // .field |= rhs
+                let target = cq_ast_get(hdr, prog, lhs, 1);
+                let key = cq_ast_get(hdr, prog, lhs, 2);
+                stk[sp] = 2; stk[sp + 1] = 54; stk[sp + 2] = opk; stk[sp + 3] = 1; stk[sp + 4] = rhs_pc; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 7; stk[sp + 2] = key; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = target; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+            } else if lop == 8 { // .[idx] |= rhs
+                let target = cq_ast_get(hdr, prog, lhs, 1);
+                let idx_ast = cq_ast_get(hdr, prog, lhs, 2);
+                let sdot = next_slot; next_slot = next_slot + 1;
+                cq_emit(hdr, prog, 9, sdot, 0, 0);
+                stk[sp] = 2; stk[sp + 1] = 54; stk[sp + 2] = opk; stk[sp + 3] = 2; stk[sp + 4] = rhs_pc; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = idx_ast; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 8; stk[sp + 2] = sdot; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 2; stk[sp + 1] = 5; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = target; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+            } else if lop == 10 { // .[] |= rhs
+                let target = cq_ast_get(hdr, prog, lhs, 1);
+                stk[sp] = 2; stk[sp + 1] = 54; stk[sp + 2] = opk; stk[sp + 3] = 3; stk[sp + 4] = rhs_pc; sp = sp + 8;
+                stk[sp] = 1; stk[sp + 1] = target; stk[sp + 2] = sym_h; stk[sp + 3] = nslot; sp = sp + 8;
+            } else if lop == 14 { // (.. | scalars) |= rhs
+                cq_emit(hdr, prog, 54, opk, 4, rhs_pc);
+            } else {
+                assert(false);
+            }
+        } else {
+            assert(false);
+        }
+
+        // After main finishes, drain pending def bodies!
+        if sp == sp0 && psp > pend0 {
+            psp = psp - 3;
+            let didx = stk[psp];
+            let dsym = stk[psp + 1];
+            let dnslot = stk[psp + 2];
+            let dabs = hdr[51] + (didx - 1) * 8;
+            let arity = prog[dabs + 2];
+            let poff = prog[dabs + 4];
+            let dbody = prog[dabs + 5];
+            // Extend lexical scope with def's params (wait: def params bound at CALL_DEF!).
+            let mut psym = dsym;
+            let mut pns = dnslot;
+            let pslot_off = cq_ast_words(hdr, prog, arity + 1);
+            prog[pslot_off] = arity;
+            for i in 0 to arity {
+                let is_var = prog[poff + i * 3];
+                let pnoff = prog[poff + i * 3 + 1];
+                let pnlen = prog[poff + i * 3 + 2];
+                let slot = pns; pns = pns + 1;
+                prog[pslot_off + 1 + i] = slot;
+                stk[symsp] = if is_var == 1 { 0 } else { 1 };
+                stk[symsp + 1] = pnoff;
+                stk[symsp + 2] = pnlen;
+                stk[symsp + 3] = slot;
+                stk[symsp + 4] = psym;
+                psym = symsp;
+                symsp = symsp + 5;
+            }
+            // Store param slot metadata in def entry [4] so CALL_DEF knows where to bind!
+            prog[dabs + 6] = pslot_off;
+            prog[dabs + 3] = hdr[9];
+            stk[sp] = 2; stk[sp + 1] = 2; stk[sp + 2] = 0; stk[sp + 3] = 0; stk[sp + 4] = 0; sp = sp + 8;
+            stk[sp] = 1; stk[sp + 1] = dbody; stk[sp + 2] = psym; stk[sp + 3] = pns; sp = sp + 8;
+        }
+    }
+    hdr[9]
+}

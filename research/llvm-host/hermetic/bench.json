@@ -1,0 +1,378 @@
+{
+    "schema": "crust/llvm-host-incremental/v1",
+    "scope": "one machine, generated synthetic modules",
+    "machine": {
+        "cpu": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+        "cores": 2
+    },
+    "repeats": 3,
+    "clean_repeats": 2,
+    "graphs": [
+        {
+            "units": 11,
+            "modules": 35,
+            "source_lines": 1044,
+            "native": {
+                "clean": {
+                    "median_seconds": 11.87,
+                    "all_seconds": [
+                        12.26,
+                        11.48
+                    ],
+                    "actions": {
+                        "CcNative": 12,
+                        "CrustLower": 12,
+                        "CrustNative": 12,
+                        "Link": 1,
+                        "ZigNative": 11
+                    },
+                    "actions_total": 48,
+                    "peak_tool_rss_mb": 311
+                },
+                "no_op": {
+                    "median_seconds": 0.35,
+                    "all_seconds": [
+                        0.35,
+                        0.41,
+                        0.24
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "comment_edit": {
+                    "median_seconds": 0.49,
+                    "all_seconds": [
+                        0.63,
+                        0.49,
+                        0.47
+                    ],
+                    "actions": {
+                        "CrustLower": 1
+                    },
+                    "actions_total": 1,
+                    "peak_tool_rss_mb": 25
+                },
+                "leaf_edit": {
+                    "median_seconds": 0.57,
+                    "all_seconds": [
+                        0.62,
+                        0.52,
+                        0.57
+                    ],
+                    "actions": {
+                        "CrustLower": 1,
+                        "CrustNative": 1,
+                        "Link": 1
+                    },
+                    "actions_total": 3,
+                    "peak_tool_rss_mb": 53
+                },
+                "shared_interface_edit": {
+                    "median_seconds": 0.74,
+                    "all_seconds": [
+                        0.69,
+                        0.74,
+                        0.99
+                    ],
+                    "actions": {
+                        "CcNative": 11,
+                        "CrustLower": 1,
+                        "CrustNative": 1,
+                        "Link": 1
+                    },
+                    "actions_total": 14,
+                    "peak_tool_rss_mb": 122
+                },
+                "clean_with_disk_cache": {
+                    "median_seconds": 3.03,
+                    "all_seconds": [
+                        3.43,
+                        3.03,
+                        3.01
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "incremental_equals_clean": true,
+                "leaf_edit_speedup_vs_clean": 20.8
+            },
+            "thin": {
+                "clean": {
+                    "median_seconds": 15.49,
+                    "all_seconds": [
+                        16.54,
+                        14.45
+                    ],
+                    "actions": {
+                        "CcBitcode": 12,
+                        "CrustBitcode": 12,
+                        "CrustLower": 12,
+                        "Link": 1,
+                        "ThinBackend": 35,
+                        "ThinLink": 1,
+                        "ZigBitcode": 11,
+                        "ZigEmitBitcode": 11
+                    },
+                    "actions_total": 95,
+                    "peak_tool_rss_mb": 338
+                },
+                "no_op": {
+                    "median_seconds": 0.23,
+                    "all_seconds": [
+                        0.3,
+                        0.23,
+                        0.17
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "comment_edit": {
+                    "median_seconds": 0.43,
+                    "all_seconds": [
+                        0.43,
+                        0.43,
+                        0.39
+                    ],
+                    "actions": {
+                        "CrustLower": 1
+                    },
+                    "actions_total": 1,
+                    "peak_tool_rss_mb": 26
+                },
+                "leaf_edit": {
+                    "median_seconds": 1.33,
+                    "all_seconds": [
+                        1.25,
+                        1.33,
+                        1.33
+                    ],
+                    "actions": {
+                        "CrustBitcode": 1,
+                        "CrustLower": 1,
+                        "Link": 1,
+                        "ThinBackend": 6,
+                        "ThinLink": 1
+                    },
+                    "actions_total": 10,
+                    "peak_tool_rss_mb": 167
+                },
+                "shared_interface_edit": {
+                    "median_seconds": 3.42,
+                    "all_seconds": [
+                        3.55,
+                        3.42,
+                        3.2
+                    ],
+                    "actions": {
+                        "CcBitcode": 11,
+                        "CrustBitcode": 1,
+                        "CrustLower": 1,
+                        "ThinBackend": 23,
+                        "ThinLink": 1
+                    },
+                    "actions_total": 37,
+                    "peak_tool_rss_mb": 165
+                },
+                "clean_with_disk_cache": {
+                    "median_seconds": 2.92,
+                    "all_seconds": [
+                        3.12,
+                        2.92,
+                        2.85
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "incremental_equals_clean": true,
+                "leaf_edit_speedup_vs_clean": 11.6
+            }
+        },
+        {
+            "units": 106,
+            "modules": 320,
+            "source_lines": 9974,
+            "native": {
+                "clean": {
+                    "median_seconds": 74.76,
+                    "all_seconds": [
+                        75.34,
+                        74.18
+                    ],
+                    "actions": {
+                        "CcNative": 107,
+                        "CrustLower": 107,
+                        "CrustNative": 107,
+                        "Link": 1,
+                        "ZigNative": 106
+                    },
+                    "actions_total": 428,
+                    "peak_tool_rss_mb": 377
+                },
+                "no_op": {
+                    "median_seconds": 0.23,
+                    "all_seconds": [
+                        0.57,
+                        0.23,
+                        0.22
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "comment_edit": {
+                    "median_seconds": 0.57,
+                    "all_seconds": [
+                        0.57,
+                        0.58,
+                        0.46
+                    ],
+                    "actions": {
+                        "CrustLower": 1
+                    },
+                    "actions_total": 1,
+                    "peak_tool_rss_mb": 25
+                },
+                "leaf_edit": {
+                    "median_seconds": 0.62,
+                    "all_seconds": [
+                        0.58,
+                        0.62,
+                        0.67
+                    ],
+                    "actions": {
+                        "CrustLower": 1,
+                        "CrustNative": 1,
+                        "Link": 1
+                    },
+                    "actions_total": 3,
+                    "peak_tool_rss_mb": 48
+                },
+                "shared_interface_edit": {
+                    "median_seconds": 2.28,
+                    "all_seconds": [
+                        2.29,
+                        2.28,
+                        2.22
+                    ],
+                    "actions": {
+                        "CcNative": 106,
+                        "CrustLower": 1,
+                        "CrustNative": 1,
+                        "Link": 1
+                    },
+                    "actions_total": 109,
+                    "peak_tool_rss_mb": 130
+                },
+                "clean_with_disk_cache": {
+                    "median_seconds": 5.65,
+                    "all_seconds": [
+                        6.81,
+                        5.65,
+                        5.18
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "incremental_equals_clean": true,
+                "leaf_edit_speedup_vs_clean": 120.6
+            },
+            "thin": {
+                "clean": {
+                    "median_seconds": 128.21,
+                    "all_seconds": [
+                        139.86,
+                        116.55
+                    ],
+                    "actions": {
+                        "CcBitcode": 107,
+                        "CrustBitcode": 107,
+                        "CrustLower": 107,
+                        "Link": 1,
+                        "ThinBackend": 320,
+                        "ThinLink": 1,
+                        "ZigBitcode": 106,
+                        "ZigEmitBitcode": 106
+                    },
+                    "actions_total": 855,
+                    "peak_tool_rss_mb": 343
+                },
+                "no_op": {
+                    "median_seconds": 0.19,
+                    "all_seconds": [
+                        0.55,
+                        0.19,
+                        0.16
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "comment_edit": {
+                    "median_seconds": 0.44,
+                    "all_seconds": [
+                        0.43,
+                        0.44,
+                        0.49
+                    ],
+                    "actions": {
+                        "CrustLower": 1
+                    },
+                    "actions_total": 1,
+                    "peak_tool_rss_mb": 27
+                },
+                "leaf_edit": {
+                    "median_seconds": 2.24,
+                    "all_seconds": [
+                        2.41,
+                        2.24,
+                        1.97
+                    ],
+                    "actions": {
+                        "CrustBitcode": 1,
+                        "CrustLower": 1,
+                        "Link": 1,
+                        "ThinBackend": 6,
+                        "ThinLink": 1
+                    },
+                    "actions_total": 10,
+                    "peak_tool_rss_mb": 186
+                },
+                "shared_interface_edit": {
+                    "median_seconds": 25.27,
+                    "all_seconds": [
+                        25.5,
+                        25.27,
+                        24.61
+                    ],
+                    "actions": {
+                        "CcBitcode": 106,
+                        "CrustBitcode": 1,
+                        "CrustLower": 1,
+                        "ThinBackend": 213,
+                        "ThinLink": 1
+                    },
+                    "actions_total": 322,
+                    "peak_tool_rss_mb": 176
+                },
+                "clean_with_disk_cache": {
+                    "median_seconds": 7.89,
+                    "all_seconds": [
+                        7.95,
+                        7.84,
+                        7.89
+                    ],
+                    "actions": {},
+                    "actions_total": 0,
+                    "peak_tool_rss_mb": 0
+                },
+                "incremental_equals_clean": true,
+                "leaf_edit_speedup_vs_clean": 57.2
+            }
+        }
+    ]
+}
