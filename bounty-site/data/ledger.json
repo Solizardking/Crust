@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-26T18:49:01Z",
+  "updated_at": "2026-12-26T21:36:22Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -6682,6 +6682,32 @@
       "paid_amount": null,
       "note": "Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.",
       "claim_require_star_and_fork": true
+    },
+    {
+      "slot_id": "SB-TRACK-C-01",
+      "issue": 793,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/793",
+      "round": 20,
+      "title": "SolanaBench Track C: independent 48-workload replay",
+      "scope": "Independently reproduce the Mycelium SolanaBench 48-workload comparison for Track C of #793, using the generator expressions, including residual as x-(x/y)*y. Report per-workload CU, ELF sizes, valid outputs, refusals, and mismatches. Preserve checks. Offline local LiteSVM only. Submission so far: PR #803 by 0sumTX.",
+      "contributor": "0sumTX",
+      "contributor_id": 198033515,
+      "contributor_x": null,
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": "2026-12-26T21:34:59Z",
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/793#issuecomment-8103823068",
+      "note": "Activated for 0sumTX against PR #803. Not accepted. 0.25 SOL or USDC equivalent, unpaid and not escrowed. Track C of #793, the whole SolanaBench 48-workload independent replay.",
+      "claim_require_star_and_fork": false
     }
   ],
   "sync_source": "github:Solizardking/Crust"
