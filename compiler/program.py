@@ -202,6 +202,7 @@ class Program:
     instructions: list
     functions: dict
     requires: list
+    standalone: bool = False  # raw standalone ABI: no discriminators, one signer+writable account
 
 
 def data_size(ins, kind, typ):
@@ -257,6 +258,12 @@ def is_program(source):
         first = tokenize(source)[0]
     except CompileError:
         return False
+    if first.kind == "IDENT" and first.text == "standalone":
+        try:
+            second = tokenize(source)[1]
+        except (CompileError, IndexError):
+            return False
+        return second.kind == "IDENT" and second.text == "program"
     return first.kind == "IDENT" and first.text == "program"
 
 
@@ -302,6 +309,10 @@ class _Parser(Parser):
             self.next()
 
     def program(self):
+        standalone = False
+        if self.at_ident("standalone"):
+            self.next()
+            standalone = True
         self.expect_ident("program")
         name = self.name("program").text
         self.expect_punct(";")
@@ -330,7 +341,9 @@ class _Parser(Parser):
                 table[decl.name] = decl
         if not instructions:
             raise CompileError("a program needs at least one instruction", 1, 1)
-        return Program(name, accounts, instructions, functions, self.requires)
+        program = Program(name, accounts, instructions, functions, self.requires)
+        program.standalone = standalone
+        return program
 
     def account(self):
         kw = self.next()
