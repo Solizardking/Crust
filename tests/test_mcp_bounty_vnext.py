@@ -235,14 +235,14 @@ class ListFilterTests(Base):
 
 class DetailTests(Base):
     def test_open_slot_detail(self):
-        out = toolchain.call_tool("crust_bounty_detail", {"slot_id": "BOT-03"})
+        out = toolchain.call_tool("crust_bounty_detail", {"slot_id": "BOT-04"})
         self.assertTrue(out["found"])
         self.assertEqual(out["slot"]["status"], "open")
         self.assertTrue(out["listed_in_open_catalog"])
         self.assertEqual(out["lifecycle_stage"], "open_for_activation")
         self.assertIn("activation", out["availability"])
         self.assertIn("cached", out["availability"])  # offline snapshot labeled
-        self.assertEqual(out["slot"]["links"]["issue_url"], "https://github.com/Solizardking/Crust/issues/666")
+        self.assertEqual(out["slot"]["links"]["issue_url"], "https://github.com/Solizardking/Crust/issues/667")
         self.assertEqual(out["eligibility"], "unknown_needs_human_confirmation")
         self.assertIn("never inferred from names", out["non_binding"])
         for private in ("contributor", "contributor_id", "contributor_x", "tx_signature"):
