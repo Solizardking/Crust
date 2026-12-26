@@ -61,4 +61,14 @@ Each slot is 0.25 SOL, asset SOL, status `open`, deadline 2027-01-06. Total 1.25
 
 ## Issue links
 
-Dedicated GitHub bounty issues for `R17-01` through `R17-05` have not been opened. The ledger schema, board generator and bounty-site checks require every slot to carry a positive integer `issue`, so until those issues exist the five slots point at this draft pull request as their tracking thread. The link is replaced with the real issue numbers when the issues are opened. Do not start work before maintainer activation.
+Each slot has its own dedicated GitHub bounty issue, and the ledger links each slot to it:
+
+| Slot | Issue |
+|---|---|
+| `R17-01` | [#712](https://github.com/Solizardking/Crust/issues/712) |
+| `R17-02` | [#713](https://github.com/Solizardking/Crust/issues/713) |
+| `R17-03` | [#714](https://github.com/Solizardking/Crust/issues/714) |
+| `R17-04` | [#715](https://github.com/Solizardking/Crust/issues/715) |
+| `R17-05` | [#716](https://github.com/Solizardking/Crust/issues/716) |
+
+The ledger change is proposed in draft pull request #710. Do not start work before maintainer activation.

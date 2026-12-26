@@ -1141,7 +1141,7 @@
     },
     {
       "contributor": null,
-      "issue_url": "https://github.com/Solizardking/Crust/issues/710",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/712",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "R17-01",
@@ -1151,7 +1151,7 @@
     },
     {
       "contributor": null,
-      "issue_url": "https://github.com/Solizardking/Crust/issues/710",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/713",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "R17-02",
@@ -1161,7 +1161,7 @@
     },
     {
       "contributor": null,
-      "issue_url": "https://github.com/Solizardking/Crust/issues/710",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/714",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "R17-03",
@@ -1171,7 +1171,7 @@
     },
     {
       "contributor": null,
-      "issue_url": "https://github.com/Solizardking/Crust/issues/710",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/715",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "R17-04",
@@ -1181,7 +1181,7 @@
     },
     {
       "contributor": null,
-      "issue_url": "https://github.com/Solizardking/Crust/issues/710",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/716",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "R17-05",
@@ -1194,12 +1194,13 @@
       "issue_url": "https://github.com/Solizardking/Crust/issues/321",
       "references": [
         "https://github.com/Solizardking/percolator-crust/pull/34",
+        "https://github.com/Solizardking/percolator-crust/pull/34#issuecomment-8096486042",
         "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750537"
       ],
       "reward_sol": 0.25,
       "slot_id": "R3-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 3: joint invariant reference model (Crust × Percolator)"
     },
     {
@@ -1221,12 +1222,13 @@
       "issue_url": "https://github.com/Solizardking/Crust/issues/321",
       "references": [
         "https://github.com/Solizardking/percolator-crust/pull/33",
+        "https://github.com/Solizardking/percolator-crust/pull/33#issuecomment-8096485680",
         "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750537"
       ],
       "reward_sol": 0.25,
       "slot_id": "R3-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 3: compiler artifact reproducibility"
     },
     {
@@ -1832,5 +1834,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T15:07:37Z"
+  "snapshot": "2026-12-26T15:23:58Z"
 }
