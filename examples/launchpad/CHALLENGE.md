@@ -1,4 +1,4 @@
-# Beat this curve: a buy under 100
+# Beat this curve: Round 4 is open
 
 [@0sumTX](https://github.com/0sumTX) won rounds 1 and 2, the second with sBPF written by hand and a proof of its own. So we
 taught the compiler to plan the way a person does by hand. From the same source file, Crust now leads round 3 in every
@@ -43,7 +43,7 @@ Then tell us what you got. The release links to the thread. We most want to hear
 
 ## 2. Get a buy under 100
 
-**The goal:** the median accepted buy takes 99 compute units or less, on the same 20,000 trades.
+**The goal:** median accepted buy ≤99 CU and combined medians (buy + sell + claim) <300 CU on the frozen 20,000-trade corpus (seed 20261223). See [Round 4 tracking #465](https://github.com/Solizardking/Crust/issues/465).
 
 The curve stays the same:
 
@@ -51,14 +51,7 @@ The curve stays the same:
 - A buy that it refuses fails, for every input Solana can send, not only for the test's 52 bad calls.
 - `sell` and `claim_fees` still work, at any speed.
 
-**One thing is new: Solana may do a check for you.** It fails any instruction that
-[changes the data of an account the program doesn't own](https://github.com/anza-xyz/agave/blob/v4.4.2/transaction-context/src/instruction_accounts.rs#L337-L348).
-So an owner check can go if every accepted buy changes that account, as in the
-[transfer of Solana's token program](https://github.com/solana-program/token/blob/a33cf713bb4372a7fdfd530deb43d72db6c5b939/pinocchio/program/src/processor/shared/transfer.rs#L153-L157).
-List each check you leave to Solana, and say why it always fires.
-
-We tried that on a scratch copy of our own program. Without the two owner checks a buy takes 97, and every bad call
-still fails. We have not proved that version, so it isn't an entry. The spot is open.
+**Decision D1-a: all checks stay in-program.** Preserve checked arithmetic, account checks and refusal semantics; do not shift checks to the runtime. The 103/103 scoped rules were reported by PR #462; independent checker reproduction is a required gate. Publish regressions and misses, even if the goal is not reached.
 
 This is where our 117 go, in the median buy:
 
@@ -76,10 +69,9 @@ With every check inside the program, we don't see a way to 99.
 
 There are two titles, and the lowest median buy holds each one:
 
-- **Fast.** Any language, any trick that leaves the curve the same.
+- **Fast.** Any language with all in-program checks preserved.
 - **Proved.** The same, plus a machine-checked proof about the compiled bytes, for every input. Where `launchpad.crust`
-  accepts, your program leaves the same accounts. Where it refuses, your program returns an error or changes an account that
-  Solana won't let it change. Use any prover.
+  accepts, your program leaves the same accounts. Where it refuses, your program refuses it with the specified error. Use any prover.
 
 A faster Crust compiler counts for both, as long as `launchpad.crust` is still proved.
 
@@ -92,9 +84,7 @@ Implement `buy`, `sell` and `claim_fees`. [Our Rust version](rust/src/lib.rs) an
 python3 -m native.launchpad_replay --cases 20000 --rust path/to/your_program.so --out my-result.json
 ```
 
-Your numbers appear under `rust`, whatever language you used. The run stops at the first trade where your program and the
-mainnet curve disagree, and at the first bad call that goes through. `left_to_solana` lists the bad calls that your program
-let pass and Solana refused.
+Your numbers appear under `rust`, whatever language you used. Report the full local replay and refusal results. Round 4 excludes entries that defer any required program check to the runtime.
 
 Open a pull request that adds `examples/launchpad/entries/<your-name>/` with your source and `my-result.json`. You keep the
 credit, and your code stays under the license you choose, as long as it lets us publish and run it. We rebuild it, run it
@@ -107,8 +97,7 @@ again, and list it here, win or lose.
 2. **General code.** No special cases for the test's seed, keys or amounts.
 3. **Anyone can rebuild it.** Include the source, a lock file, the build command with tool versions, and the program's SHA-256.
 
-Faster sells and claims go on the scoreboard too. The programs in rounds 1 to 3 make every check themselves, so we mark
-entries that leave some to Solana. If you think the test itself is unfair, open an issue.
+Faster sells and claims go on the scoreboard too. Round 4 requires every check to remain in the program. If you think the test itself is unfair, open an issue.
 
 ## Entries
 
