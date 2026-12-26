@@ -1,0 +1,52 @@
+{
+  "schema": "crust-fellowship-proposal-status/v1",
+  "status": "proposed",
+  "feature_flag": "CRUST_FELLOWSHIP_PROPOSAL_PREVIEW",
+  "canonical_ledger_schema": "crust-bounty-ledger/v1",
+  "canonical_ledger_unchanged": true,
+  "allowed_statuses": ["proposed", "approved", "reserved", "accepted", "paid"],
+  "records": [
+    {
+      "id": "DEP-01",
+      "status": "proposed",
+      "amount_sol_proposed": "0.25",
+      "finalized_receipt": null
+    },
+    {
+      "id": "DEP-02",
+      "status": "proposed",
+      "amount_sol_proposed": "0.25",
+      "finalized_receipt": null
+    },
+    {
+      "id": "example-approved-not-funded",
+      "status": "approved",
+      "amount_sol_proposed": "0.25",
+      "note": "Schema example only. Not a ledger row.",
+      "finalized_receipt": null
+    },
+    {
+      "id": "example-reserved-not-funded",
+      "status": "reserved",
+      "amount_sol_proposed": "0.25",
+      "note": "Schema example only. Not a ledger row.",
+      "finalized_receipt": null
+    }
+  ],
+  "sponsor_cost_records": [
+    {
+      "id": "sponsor-cost-example-1",
+      "status": "proposed",
+      "kind": "recoverable_deposit",
+      "lamports": 0,
+      "note": "Fictitious zeroed example. Recoverable deposits are not fees and not available cash."
+    },
+    {
+      "id": "sponsor-cost-example-2",
+      "status": "proposed",
+      "kind": "fee",
+      "lamports": 0,
+      "note": "Fictitious zeroed example. Fees are tracked separately from deposits."
+    }
+  ]
+}
