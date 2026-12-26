@@ -1,0 +1,500 @@
+{
+  "schema": "crust/amm-arena-independent-reproduction/v1",
+  "issue": "https://github.com/Solizardking/Crust/issues/746",
+  "invitation": "https://github.com/Solizardking/Crust/issues/793",
+  "track": "Track B \u2014 AMM Arena independent portable benchmark replay (independent research, not a paid bounty)",
+  "date_utc": "2026-12-26",
+  "verifier": "0sumTX",
+  "pinned_revision": "a02a401100d97cdfce30a31cf4ae95fe152e0890",
+  "working_tree_dirty": false,
+  "scope": "Offline synthetic replay only; independent fresh-machine reproduction of PR #743 committed runners, oracle expectations, optimized Crust ELF rebuild, and all 7 lane receipts. No optimization changes, no network during replay, no live accounts, no signing of live transactions, no deployment.",
+  "environment": {
+    "os": "macOS 15.0 (Build 24A8332)",
+    "kernel": "Darwin 24.0.0 arm64",
+    "arch": "aarch64-apple-darwin",
+    "rustc": "rustc 1.97.1 (8bab26f4f 2026-07-14)",
+    "cargo": "cargo 1.97.1 (c980f4866 2026-06-30)",
+    "python_run_matched": "Python 3.11.11",
+    "python_secondary_elf_rebuild_check": "Python 3.9.6",
+    "sha256sum": "sha256sum (Darwin) 1.0",
+    "cargo_offline_mode": true,
+    "litesvm_locked": "0.18.4 (with_mainnet_features)"
+  },
+  "verified_inputs": {
+    "sha256sums_file": "results/SHA256SUMS",
+    "entries_checked": 24,
+    "entries_ok": 24,
+    "oracle_corpus_expect_regenerated_byte_identical": true,
+    "corpus_expect_sha256": "cbdc1c1dae2ff2f978f0549dae4cf278ea9c5357f6b6a598c7f45c3a4eb9a281",
+    "original_receipt_sha256": "3a38b58f27d2fa6f25ad4fca838db00b687e7ac28ba0fa9ec7b7948163249635",
+    "portable_receipt_sha256": "db0909a0d9323b6e877b72682600b5d9557bb71161e38008bf7e7c17fecb7cf6"
+  },
+  "rebuilt_artifacts": {
+    "crust_optimized_amm_so": {
+      "command": "./crust build native/examples/arena_amm.crust --target sbpf-arena-amm --out <tmp>",
+      "bytes": 3288,
+      "sha256": "519adb22ae86b62f2479e4402e86918ecb4a19bdeba06787de82cdd7aeeeb381",
+      "byte_identical_to_committed": true,
+      "python_versions_matched": [
+        "3.11.11",
+        "3.9.6"
+      ]
+    },
+    "raw_runner_macos_arm64": {
+      "command": "cargo +1.97.1 build --release --locked --offline --quiet",
+      "binary_sha256": "8d08c1a47e22e0d1b8c524859c8b267c8a90052bbbfd863cacba96cfe9f00f65",
+      "recorded_author_binary_sha256": "d9e5bb18b5885a4a76af095cbb8ea2e1c13a395d21214e6dfde6319059ac71f2",
+      "note": "Expected host-architecture binary difference (macOS arm64 vs author's Linux host); lane JSON outputs are 7/7 byte-identical."
+    },
+    "anchor_runner_macos_arm64": {
+      "command": "cargo +1.97.1 build --release --locked --offline --quiet",
+      "binary_sha256": "9fe12f211ed938376d127a0adccc9f6d9129945337409218dc1244d9d6ee5290",
+      "recorded_author_binary_sha256": "9f9475eddf349161c5b9415c1c91a70a0449028220ea70260e17ec1cd74477fd",
+      "note": "Expected host-architecture binary difference (macOS arm64 vs author's Linux host); lane JSON outputs are 7/7 byte-identical."
+    }
+  },
+  "lanes": [
+    {
+      "id": "crust_optimized",
+      "elf_bytes": 3288,
+      "lane_receipt_path": "results/lanes/crust_optimized.json",
+      "lane_receipt_sha256": "e81e5f54e5d59a5071af710afb09aaf13fcda35bf44820e1e26909302a416f4d",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 247,
+      "swap_log_cu_each": 200,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 295.5,
+        "median": 295.5,
+        "min": 295,
+        "p95": 296,
+        "max": 296
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 95.5,
+        "median": 95.5,
+        "min": 95,
+        "p95": 96,
+        "max": 96
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 4,
+          "cu": 32,
+          "log_cu": 0
+        },
+        {
+          "name": "init twice",
+          "code": 3,
+          "cu": 32,
+          "log_cu": 0
+        },
+        {
+          "name": "zero swap",
+          "code": 6,
+          "cu": 36,
+          "log_cu": 0
+        },
+        {
+          "name": "slippage",
+          "code": 5,
+          "cu": 285,
+          "log_cu": 200
+        }
+      ]
+    },
+    {
+      "id": "crust_baseline_646",
+      "elf_bytes": 5424,
+      "lane_receipt_path": "results/lanes/crust_baseline_646.json",
+      "lane_receipt_sha256": "01845a415241d3a8f70561e0771c91bbd9b2b8328196f689368f21c8d88037f2",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 261,
+      "swap_log_cu_each": 200,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 401.84,
+        "median": 399.5,
+        "min": 384,
+        "p95": 411,
+        "max": 414
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 201.84,
+        "median": 199.5,
+        "min": 184,
+        "p95": 211,
+        "max": 214
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 4,
+          "cu": 41,
+          "log_cu": 0
+        },
+        {
+          "name": "init twice",
+          "code": 3,
+          "cu": 41,
+          "log_cu": 0
+        },
+        {
+          "name": "zero swap",
+          "code": 6,
+          "cu": 45,
+          "log_cu": 0
+        },
+        {
+          "name": "slippage",
+          "code": 5,
+          "cu": 294,
+          "log_cu": 200
+        }
+      ]
+    },
+    {
+      "id": "rattle_35110d3c",
+      "elf_bytes": 7480,
+      "lane_receipt_path": "results/lanes/rattle_35110d3c.json",
+      "lane_receipt_sha256": "606ffd11c64d2232f936edab03bfcfe3d130a0975e0b1ebd96184505bcdc8a30",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 271,
+      "swap_log_cu_each": 200,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 511.82,
+        "median": 508.0,
+        "min": 504,
+        "p95": 522,
+        "max": 527
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 311.82,
+        "median": 308.0,
+        "min": 304,
+        "p95": 322,
+        "max": 327
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 4,
+          "cu": 52,
+          "log_cu": 0
+        },
+        {
+          "name": "init twice",
+          "code": 3,
+          "cu": 51,
+          "log_cu": 0
+        },
+        {
+          "name": "zero swap",
+          "code": 6,
+          "cu": 66,
+          "log_cu": 0
+        },
+        {
+          "name": "slippage",
+          "code": 5,
+          "cu": 385,
+          "log_cu": 200
+        }
+      ]
+    },
+    {
+      "id": "rattle_f3051535",
+      "elf_bytes": 7480,
+      "lane_receipt_path": "results/lanes/rattle_f3051535.json",
+      "lane_receipt_sha256": "64f50bd3d5e3598c39cf78678e9deec519519494a5ce16a39f763233e80d9c90",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 271,
+      "swap_log_cu_each": 200,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 511.82,
+        "median": 508.0,
+        "min": 504,
+        "p95": 522,
+        "max": 527
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 311.82,
+        "median": 308.0,
+        "min": 304,
+        "p95": 322,
+        "max": 327
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 4,
+          "cu": 52,
+          "log_cu": 0
+        },
+        {
+          "name": "init twice",
+          "code": 3,
+          "cu": 51,
+          "log_cu": 0
+        },
+        {
+          "name": "zero swap",
+          "code": 6,
+          "cu": 66,
+          "log_cu": 0
+        },
+        {
+          "name": "slippage",
+          "code": 5,
+          "cu": 385,
+          "log_cu": 200
+        }
+      ]
+    },
+    {
+      "id": "pinocchio",
+      "elf_bytes": 12104,
+      "lane_receipt_path": "results/lanes/pinocchio.json",
+      "lane_receipt_sha256": "906f1750e44ecb91fd3bcf5765a6b2dbd2629c0c8e491447d45e9773be08127b",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 272,
+      "swap_log_cu_each": 200,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 743.48,
+        "median": 745.0,
+        "min": 672,
+        "p95": 749,
+        "max": 760
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 543.48,
+        "median": 545.0,
+        "min": 472,
+        "p95": 549,
+        "max": 560
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 4,
+          "cu": 69,
+          "log_cu": 0
+        },
+        {
+          "name": "init twice",
+          "code": 3,
+          "cu": 68,
+          "log_cu": 0
+        },
+        {
+          "name": "zero swap",
+          "code": 6,
+          "cu": 72,
+          "log_cu": 0
+        },
+        {
+          "name": "slippage",
+          "code": 5,
+          "cu": 491,
+          "log_cu": 200
+        }
+      ]
+    },
+    {
+      "id": "native_rust",
+      "elf_bytes": 19344,
+      "lane_receipt_path": "results/lanes/native_rust.json",
+      "lane_receipt_sha256": "b48029c2b18369fe30d3c7817162da3e71c1329bd0ed57dbf5cb8e52a1ca00c1",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 634,
+      "swap_log_cu_each": 200,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 1111.48,
+        "median": 1113.0,
+        "min": 1040,
+        "p95": 1117,
+        "max": 1128
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 911.48,
+        "median": 913.0,
+        "min": 840,
+        "p95": 917,
+        "max": 928
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 4,
+          "cu": 404,
+          "log_cu": 0
+        },
+        {
+          "name": "init twice",
+          "code": 3,
+          "cu": 403,
+          "log_cu": 0
+        },
+        {
+          "name": "zero swap",
+          "code": 6,
+          "cu": 407,
+          "log_cu": 0
+        },
+        {
+          "name": "slippage",
+          "code": 5,
+          "cu": 832,
+          "log_cu": 200
+        }
+      ]
+    },
+    {
+      "id": "anchor",
+      "elf_bytes": 102616,
+      "lane_receipt_path": "results/lanes/anchor.json",
+      "lane_receipt_sha256": "b238b5c16ebd9f34755d56f6913119338e61a432a8d5e0dbf1e08a1b33414d20",
+      "byte_identical_to_committed": true,
+      "corpus_passed": 105,
+      "corpus_total": 105,
+      "fixtures_passed": 19,
+      "fixtures_total": 19,
+      "init_cu": 2224,
+      "swap_log_cu_each": 300,
+      "swap_logged_cu": {
+        "count": 100,
+        "mean": 2099.98,
+        "median": 2100.0,
+        "min": 2030,
+        "p95": 2107,
+        "max": 2118
+      },
+      "swap_nolog_cu": {
+        "count": 100,
+        "mean": 1799.98,
+        "median": 1800.0,
+        "min": 1730,
+        "p95": 1807,
+        "max": 1818
+      },
+      "corpus_refusals": [
+        {
+          "name": "swap before init",
+          "code": 3002,
+          "cu": 2275,
+          "log_cu": 268
+        },
+        {
+          "name": "init twice",
+          "code": 2013,
+          "cu": 2757,
+          "log_cu": 235
+        },
+        {
+          "name": "zero swap",
+          "code": 6001,
+          "cu": 2843,
+          "log_cu": 219
+        },
+        {
+          "name": "slippage",
+          "code": 6000,
+          "cu": 3254,
+          "log_cu": 414
+        }
+      ]
+    }
+  ],
+  "recomputed_margins": {
+    "vs_rattle": {
+      "logged_mean_cu_reduction_pct": 42.26,
+      "nolog_mean_cu_reduction_pct": 69.37,
+      "elf_bytes_reduction_pct": 56.04
+    },
+    "vs_crust_baseline_646": {
+      "logged_mean_cu_reduction_pct": 26.46,
+      "nolog_mean_cu_reduction_pct": 52.69,
+      "elf_bytes_reduction_pct": 39.38
+    }
+  },
+  "crust_baseline_vs_optimized_124_calls": {
+    "improved": 122,
+    "tied": 0,
+    "regressed": 2,
+    "regressions": [
+      {
+        "name": "fixture: quote rounds to zero",
+        "baseline_cu": 72,
+        "optimized_cu": 73,
+        "delta_cu": 1
+      },
+      {
+        "name": "fixture: u64max amount aborts",
+        "baseline_cu": 259,
+        "optimized_cu": 294,
+        "delta_cu": 35
+      }
+    ]
+  },
+  "cross_lane_parity": {
+    "raw_abi_6_lanes_corpus_105": "exact agreement across crust_optimized, crust_baseline_646, rattle_35110d3c, rattle_f3051535, pinocchio, native_rust on ok/fail, custom error codes, sol_log_64 numbers, and 24-byte post-state",
+    "raw_abi_6_lanes_fixtures_19": "exact agreement across all 6 raw-ABI lanes on ok/fail, custom error codes, and recorded sol_log_64 numbers",
+    "anchor_corpus_105": "exact agreement on ok/fail, sol_log_64 numbers, and (flag, reserve_x, reserve_y); custom error codes differ on the 4 corpus refusals as documented (Anchor 3002/2013/6001/6000 vs raw 4/3/6/5)",
+    "anchor_fixtures_19": "matches ok/fail on 17/19 fixtures; accepts 'two accounts' (remaining accounts) and 'long instruction' (trailing bytes) as documented; uses Anchor custom error codes"
+  },
+  "additional_checks": {
+    "oracle_self_check": "passed (105 corpus calls, fee identity probes OK)",
+    "unittest_oracle_and_compiler": "passed (7/7: OracleTest 4/4, CompilerTest 3/3)",
+    "unittest_vm_gate_solders": "failed (4/4 errors on host Python 3.11 with solders 0.26.0: AttributeError 'LiteSVM' object has no attribute 'with_mainnet_features'; pinned solders==0.29.0 venv was not installed offline)"
+  },
+  "skipped_checks_and_limitations": [
+    "Competitor ELFs (rattle_35110d3c, rattle_f3051535, pinocchio, native_rust, anchor) and crust_baseline_646_amm.so were replayed from the committed artifacts/*.so verified against results/SHA256SUMS; rebuilding competitor ELFs from upstream RattleSolana/rattlec source was not performed here.",
+    "benchmarks/amm-arena/replay.py and tests.test_amm_arena.VmGateTest require solders==0.29.0 (not installed offline; host Python 3.11 has solders 0.26.0 and failed 4/4 VmGateTest cases with AttributeError on with_mainnet_features).",
+    "No scoped Lean 4.36.0 exact-ELF proof exists or was run for sbpf-arena-amm.",
+    "Runner boundary-fixture harness observation: runner/raw/src/main.rs checks vm.state() (first 24 bytes only) on the 3 passing fixtures and records sol_log_64 numbers on fixtures without asserting them, without checking trailing bytes on the 25- and 32-byte pools, and without asserting unchanged bytes on failed fixtures. Post-hoc audit of all 7 lane JSONs confirmed all 6 raw-ABI lanes emitted identical sol_log_64 numbers across all 19 fixtures.",
+    "Virtual 24-byte pool synthetic benchmark with no SPL Token CPIs; not mainnet performance or a security audit."
+  ],
+  "stage_status": {
+    "build": "passed (both LiteSVM 0.18.4 runners built offline on macOS arm64 with rustc 1.97.1; crust_optimized_amm.so rebuilt byte-identical from source)",
+    "runtime_replay": "passed (7/7 lane receipts byte-identical to committed results/lanes/*.json on macOS arm64)",
+    "python_solders_replay": "not reproduced (host has solders 0.26.0 vs pinned 0.29.0; VmGateTest errored 4/4)",
+    "scoped_lean_proof": "not run",
+    "deployment": "not run"
+  },
+  "ai_assistance_disclosure": "Prepared and cross-checked with AI coding-agent assistance; commands, checksums, and outputs were executed locally on the verifier's machine and reviewed prior to submission."
+}
