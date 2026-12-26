@@ -35,6 +35,8 @@ compatibility claim.
   interface/proof artifacts for the model.
 - `reference.py` — independent Python reference written from the pinned
   specification's transition rules, not from the Crust source.
+- `differential.py` / `differential.json` — differential evidence (see
+  below), kept separate from the proof receipt.
 - `results.json` — recorded reference run summary.
 
 ## Rules modelled
@@ -51,22 +53,60 @@ compatibility claim.
 
 ## Reproduce
 
+Exact pinned commands, from the Crust repository root at base `435e923f`
+(proof receipt regeneration; the `.crust` source is unchanged in this
+revision, so the receipt's recorded `source_sha256` still matches
+`pump_lifecycle.crust` below):
+
 ```sh
+./crust program research/amm-performance/pump02-lifecycle/pump_lifecycle.crust --out-dir research/amm-performance/pump02-lifecycle
+cd research/amm-performance/pump02-lifecycle
 python3 reference.py
+python3 differential.py
 ```
 
-Recorded result (`results.json`): 203 fixtures, 8,019 steps; invariants
-held after every step; rejected steps left state unchanged; all four
-mutation controls caught (unequal token move, migrate before empty,
-oversell, non-idempotent migrate); outcomes SHA-256
+Recorded reference result (`results.json`): 203 fixtures, 8,019 steps;
+invariants held after every step; rejected steps left state unchanged;
+outcomes SHA-256
 `3996ab264aacce31b662ea5fe67adbd4b8a59fe7e311e04fa65682aa241e50a8`.
+
+Controls, labelled by what each actually exercises (all passed):
+
+- `invariant-check-catches-unequal-token-move` — invariant-check
+  sensitivity: reserves corrupted by hand; does not exercise `buy`.
+- `invariant-check-catches-migrated-before-empty` — invariant-check
+  sensitivity: flags set by hand; does not exercise the `migrate` guard.
+- `sell-guard-rejects-oversell` — transition-guard rejection.
+- `migrate-guard-rejects-before-complete` — transition-guard rejection.
+- `migrate-repeat-is-noop` — positive idempotence check, not a mutation.
+
+## Proof receipt vs differential evidence
+
+These are separate artifacts and neither substitutes for the other:
+
+- `pump_lifecycle.proof.json` is the toolchain proof receipt: what the
+  Crust compiler/prover checked about the compiled native model.
+- `differential.json` is bounded-fixture differential evidence:
+  `differential.py` parses `pump_lifecycle.crust` and executes each
+  instruction's own `require` clauses, assignments and `ensure` clauses
+  over the same lifecycle fixtures as `reference.py` (plus four invalid
+  create configurations), comparing the verdict (accepted/rejected) and
+  the full account state against the independent reference after every
+  step. Recorded result: 207 fixtures, 8,226 step comparisons, every
+  verdict and state matched. Per-path verdicts (create/buy/sell/migrate
+  x ok/rejected, with completing buys and idempotent repeat migrates
+  broken out) are in `differential.json`.
 
 Artifact SHA-256:
 
 - `pump_lifecycle.crust`
   `55601e40e9941096d445ec8bf201843ff8fe2ce774711862b158866217ad36f9`
 - `reference.py`
-  `377a782d71256cc4097919565cc69f187790183344cbb776717a14ec714427d1`
+  `d91a4afc1783a79da70d9f8959a670d8b365626e340bf4600767a4e921915b43`
+- `differential.py`
+  `eeaccf0a64eb434af4261bf5c99303bbcf483afc7fc232ee515ab5cdfce09461`
+- `differential.json`
+  `5b416ca57cecdc9c85fdb0d5e40969ab13dad00bdbcff7cdb3cd961a9307b439`
 - `pump_lifecycle.idl.json`
   `82d10fcbf4ada1a5cec412a222970e80559e9b1e83e476c8c0f53b493945607a`
 - `pump_lifecycle.proof.json`

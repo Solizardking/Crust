@@ -1,1 +1,27 @@
-{"command":"python3 reference.py","crust_base":"Solizardking/Crust @ 435e923f","fixtures":203,"invariants":"all held after every step; rejected steps left state unchanged","issue":649,"mutation_controls_caught":{"migrate-before-empty":true,"migrate-not-idempotent":true,"oversell":true,"unequal-token-move":true},"outcomes_sha256":"3996ab264aacce31b662ea5fe67adbd4b8a59fe7e311e04fa65682aa241e50a8","pinned_specification":"pump-fun/pump-public-docs docs/PUMP_PROGRAM_README.md @ e244b35ba70864c029411e81ed1bbd4dee4d2926 (no license file; cited by section, no text/code copied)","slot":"PUMP-02","steps":8019}
+{
+  "command": "python3 reference.py",
+  "controls_note": "labelled by what each exercises: two invariant-check sensitivity controls (hand-corrupted state, no transition exercised), two transition-guard rejections, one positive idempotence check",
+  "crust_base": "Solizardking/Crust @ 435e923f",
+  "differential": {
+    "command": "python3 differential.py",
+    "evidence_file": "differential.json",
+    "fixtures": 207,
+    "separate_from": "pump_lifecycle.proof.json proof receipt",
+    "step_comparisons": 8226,
+    "verdict": "all verdicts and states match"
+  },
+  "fixtures": 203,
+  "invariants": "all held after every step; rejected steps left state unchanged",
+  "issue": 649,
+  "mutation_controls_caught": {
+    "invariant-check-catches-migrated-before-empty": true,
+    "invariant-check-catches-unequal-token-move": true,
+    "migrate-guard-rejects-before-complete": true,
+    "migrate-repeat-is-noop": true,
+    "sell-guard-rejects-oversell": true
+  },
+  "outcomes_sha256": "3996ab264aacce31b662ea5fe67adbd4b8a59fe7e311e04fa65682aa241e50a8",
+  "pinned_specification": "pump-fun/pump-public-docs docs/PUMP_PROGRAM_README.md @ e244b35ba70864c029411e81ed1bbd4dee4d2926 (no license file; cited by section, no text/code copied)",
+  "slot": "PUMP-02",
+  "steps": 8019
+}

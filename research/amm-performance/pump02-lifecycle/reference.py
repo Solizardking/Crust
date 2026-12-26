@@ -164,45 +164,61 @@ def fixtures():
 
 
 def mutation_controls():
-    """Each deliberately broken rule must be caught by the invariant checks."""
+    """Controls, labelled by what each one actually exercises.
+
+    Two are invariant-check sensitivity controls (state corrupted by hand;
+    they do not exercise any transition), two are transition-guard
+    rejections, and one is a positive idempotence check (not a mutation).
+    """
     caught = {}
 
-    # 1. Buy moves virtual and real token reserves by different amounts.
+    # 1. Invariant-check sensitivity: virtual/real token reserves moved by
+    #    different amounts by hand (does not exercise the buy transition).
     launch = Launch(1_000, 300, 700, 1_000)
     launch.virtual_token -= 101
     launch.real_token -= 100
     try:
         launch.check_invariants()
-        caught["unequal-token-move"] = False
+        caught["invariant-check-catches-unequal-token-move"] = False
     except AssertionError:
-        caught["unequal-token-move"] = True
+        caught["invariant-check-catches-unequal-token-move"] = True
 
-    # 2. Complete flag set while real tokens remain, then migrated.
+    # 2. Invariant-check sensitivity: complete/migrated flags set by hand
+    #    while real tokens remain (does not exercise the migrate guard).
     launch = Launch(1_000, 300, 700, 1_000)
     launch.complete = 1
     launch.migrated = 1
     try:
         launch.check_invariants()
-        caught["migrate-before-empty"] = False
+        caught["invariant-check-catches-migrated-before-empty"] = False
     except AssertionError:
-        caught["migrate-before-empty"] = True
+        caught["invariant-check-catches-migrated-before-empty"] = True
 
-    # 3. Sell returns more tokens than were ever bought.
+    # 3. Transition guard: sell returns more tokens than were ever bought.
     launch = Launch(1_000, 300, 700, 1_000)
     launch.buy(10, 5)
     try:
         launch.sell(11, 5)
-        caught["oversell"] = False
+        caught["sell-guard-rejects-oversell"] = False
     except Rejected:
-        caught["oversell"] = True
+        caught["sell-guard-rejects-oversell"] = True
 
-    # 4. Second migrate changes reserves (must be a no-op).
+    # 4. Transition guard: migrate before completion must reject.
+    launch = Launch(1_000, 300, 700, 1_000)
+    try:
+        launch.migrate()
+        caught["migrate-guard-rejects-before-complete"] = False
+    except Rejected:
+        caught["migrate-guard-rejects-before-complete"] = True
+
+    # 5. Positive idempotence check (not a mutation): a second migrate
+    #    must be a no-op.
     launch = Launch(10, 5, 4, 10)
     launch.buy(4, 9)
     launch.migrate()
     before = launch.state()
     launch.migrate()
-    caught["migrate-not-idempotent"] = launch.state() == before
+    caught["migrate-repeat-is-noop"] = launch.state() == before
 
     return caught
 
