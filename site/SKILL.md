@@ -97,7 +97,11 @@ crust build --list-targets                              # native program shapes
 crust compile counter.crust --target sbpf-counter --out counter.so
 crust verify-artifact counter.so --abi counter --out counter.json
 crust client-gen abi.json --out-dir clients             # Rust and TypeScript
+crust new solana-program --out my_program.crust          # starter Solana program
+crust program my_program.crust --out-dir build           # compile and prove its rules with Z3
 ```
+
+From a checkout, run `./crust` instead of `crust`. `crust program` needs the pinned Z3 solver. From a checkout, install it with `python3 -m pip install --only-binary=:all: --require-hashes -r native/requirements-install.lock`. If `python3 -m pip` is missing, use another installer for that same lock file, for example `uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes -r native/requirements-install.lock`.
 
 ## Language in one minute
 
