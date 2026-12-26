@@ -279,6 +279,26 @@ class KeyScan(unittest.TestCase):
         server.refuse_keys({"pubkey": WALLET, "elf_sha256": SHA256_HEX, "git_sha": "41ac10eaec24449a03c206cd5fa4c7205aeb2c7b"})
         server.refuse_keys({"github_token": "ghp_visitor_token_value"})
 
+    def test_marker_substrings_in_ordinary_text_are_accepted(self):
+        server.refuse_keys({"name": "task-runner"})
+        server.refuse_keys({"source": "// risk-free example"})
+        server.refuse_keys({"branch": "task-runner", "command": "echo risk-free"})
+
+    def test_token_shaped_secrets_are_still_refused(self):
+        secrets = (
+            "sk-" + "A" * 24,
+            "sk-proj-" + "B" * 24,
+            "ghp_" + "C" * 36,
+            "github_pat_" + "D" * 22,
+            "gho_" + "E" * 36,
+            "xoxb-" + "1" * 24,
+            "Authorization: Bearer " + "F" * 24,
+            "-----BEGIN PRIVATE KEY-----",
+        )
+        for note in secrets:
+            with self.subTest(note=note[:12]), self.assertRaises(ValueError):
+                server.refuse_keys({"note": note})
+
     def test_walk_cap_fails_closed(self):
         server.refuse_keys({"items": list(range(100))})
         with self.assertRaises(ValueError) as cm:

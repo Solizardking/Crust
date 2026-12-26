@@ -124,6 +124,23 @@ SECRET_FIELDS = {"keypair", "program_keypair", "secret_key", "secretkey", "secre
 HEX_SECRET_RE = re.compile(r"^(?:0x)?[0-9a-fA-F]{128}$")
 MAX_KEY_SCAN_VALUES = 8192
 LEAK_SCAN_SKIP_FIELDS = {"github_token"}
+# Ordinary Studio POST bodies include source, names, branches, and commands.
+# Match token shapes, not raw marker substrings such as the "sk-" inside
+# "task-runner" or "risk-free". Hub metadata keeps its own substring scan.
+LEAK_TOKEN_MIN_CHARS = 16
+_LEAK_PREFIXES = tuple(
+    marker for marker in hub.SECRET_MARKERS if marker not in {"bearer ", "-----begin"}
+)
+_LEAK_PREFIX_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    + "|".join(re.escape(marker) for marker in sorted(_LEAK_PREFIXES, key=len, reverse=True))
+    + r")[A-Za-z0-9_-]{" + str(LEAK_TOKEN_MIN_CHARS) + r",}",
+    re.IGNORECASE,
+)
+_BEARER_LEAK_RE = re.compile(
+    r"(?<![A-Za-z0-9])bearer\s+[A-Za-z0-9._~+/=-]{" + str(LEAK_TOKEN_MIN_CHARS) + r",}",
+    re.IGNORECASE,
+)
 
 
 def uses_machine(path: str, body) -> bool:
@@ -159,6 +176,13 @@ def _looks_like_secret_text(text: str) -> bool:
     return bool(HEX_SECRET_RE.fullmatch(text))
 
 
+def _looks_like_leaked_secret(text: str) -> bool:
+    """True for token-shaped leaks. Harmless substrings such as sk- inside words stay accepted."""
+    if "-----begin" in text.lower():
+        return True
+    return bool(_LEAK_PREFIX_RE.search(text) or _BEARER_LEAK_RE.search(text))
+
+
 def refuse_keys(value, depth=0, walked=None, field="") -> None:
     """Stop a request that carries a wallet key, whatever field it is in. The value is never echoed."""
     if walked is None:
@@ -183,11 +207,8 @@ def refuse_keys(value, depth=0, walked=None, field="") -> None:
         # A 64-byte secret key is 64-88 base58 characters. Skip the decoder otherwise.
         if _looks_like_secret_text(text):
             raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
-        if field not in LEAK_SCAN_SKIP_FIELDS:
-            lowered = text.lower()
-            for marker in hub.SECRET_MARKERS:
-                if marker in lowered:
-                    raise ValueError("Studio does not accept private keys or seed phrases. Sign in your own wallet or terminal.")
+        if field not in LEAK_SCAN_SKIP_FIELDS and _looks_like_leaked_secret(text):
+            raise ValueError("Studio does not accept private keys or seed phrases. Sign in your own wallet or terminal.")
         if len(value) < 2000 and text[:1] == "[":
             try:
                 parsed = json.loads(value)
