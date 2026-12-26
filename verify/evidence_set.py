@@ -199,7 +199,7 @@ CLEAN_ROOM_PIN = {
     "pull_request": "https://github.com/Solizardking/clawd-clean-room/pull/1",
 }
 CLEAN_ROOM_FIELDS = {"schema", "subject", "preset", "pin", "evidence", "artifact", "not_modelled", "cu_compare"}
-ARTIFACT_FIELDS = {"elf", "abi", "receipt", "vectors", "replay", "symbolic", "spec", "opcode",
+ARTIFACT_FIELDS = {"elf", "abi", "abi_file", "receipt", "vectors", "replay", "symbolic", "spec", "spec_file", "opcode",
                    "timeout_ms", "reference_elf", "lean", "theorems", "axioms_text", "axioms_report"}
 _AXIOM_DEPENDS = re.compile(
     r"^'?([A-Za-z_][\w.]*)'? depends on axioms: \[([^\]]*)\]\s*$")
@@ -422,6 +422,9 @@ def clean_room_problems(data) -> list:
         out.append("artifact: elf and receipt need a relative path and a sha256")
     if not _text(artifact["abi"]):
         out.append("artifact.abi: expected a profile name or layout path")
+    for key in ("abi_file", "spec_file"):
+        if not _pin_ok(artifact[key]):
+            out.append(f"artifact.{key}: expected null or a file pin")
     for key in ("vectors", "reference_elf", "lean", "axioms_text", "axioms_report"):
         if not _pin_ok(artifact[key]):
             out.append(f"artifact.{key}: expected null or a file pin")
@@ -497,9 +500,16 @@ def check_cu_compare(compare_pin, left_elf, right_elf, root=ROOT) -> list:
         return wrong + ["cu_compare schema is not crust/cu-report-compare/v1"]
     left_pin, left_raw = file_pin(left_elf, root)
     right_pin, right_raw = file_pin(right_elf, root)
+    # `cu-report --asm` adds a decoded disassembly to each side. Regenerate it
+    # for a side that saved one, so an unchanged --asm receipt still re-checks
+    # and an edited listing is still caught.
+    def saved_asm(side):
+        return isinstance(saved.get(side), dict) and "asm" in saved[side]
     fresh = compare_reports(
-        analyze_elf(left_raw, path=saved.get("left", {}).get("path") or left_pin["path"]),
-        analyze_elf(right_raw, path=saved.get("right", {}).get("path") or right_pin["path"]),
+        analyze_elf(left_raw, path=saved.get("left", {}).get("path") or left_pin["path"],
+                    include_asm=saved_asm("left")),
+        analyze_elf(right_raw, path=saved.get("right", {}).get("path") or right_pin["path"],
+                    include_asm=saved_asm("right")),
     )
     if saved.get("left", {}).get("sha256") != left_pin["sha256"] or saved.get("right", {}).get("sha256") != right_pin["sha256"]:
         wrong.append("cu_compare ELF hashes differ")
@@ -547,6 +557,28 @@ def _profile_input(value, root):
     if candidate.is_file():
         return str(candidate.resolve())
     return value
+
+
+def _profile_file_pin(value, root):
+    """Pin the bytes of a file-backed ABI or specification, or None for a built-in name.
+
+    The artifact receipt records only the specification's name and results, so a
+    custom specification (or one embedded in a custom ABI JSON file) can change
+    while the receipt stays the same. The pin makes that drift visible.
+    """
+    if not isinstance(value, str) or not value:
+        return None
+    from verify.abi import BUILTIN_LAYOUTS
+    from verify.profiles import BUILTIN_SPECS
+    if value in set(BUILTIN_LAYOUTS) | set(BUILTIN_SPECS) | {"finance", "finance-full"}:
+        return None
+    path = Path(_profile_input(value, root))
+    if not path.is_absolute():
+        path = Path(root) / path
+    if not path.is_file():
+        return None
+    pin, _ = file_pin(path, root)
+    return pin
 
 
 def export_clean_room(subject, elf, abi, root=ROOT, receipt=None, vectors=None, lean=None,
@@ -644,11 +676,13 @@ def export_clean_room(subject, elf, abi, root=ROOT, receipt=None, vectors=None, 
         "artifact": {
             "elf": elf_pin,
             "abi": abi,
+            "abi_file": _profile_file_pin(abi, root),
             "receipt": receipt_pin,
             "vectors": vectors_pin,
             "replay": bool(replay),
             "symbolic": bool(symbolic),
             "spec": spec,
+            "spec_file": _profile_file_pin(spec, root),
             "opcode": opcode,
             "timeout_ms": timeout_ms,
             "reference_elf": reference_pin,
@@ -669,6 +703,15 @@ def again_clean_room(data, root=ROOT, lean=None) -> list:
 
     wrong = []
     artifact = data["artifact"]
+    for label, value in (("abi_file", artifact["abi"]), ("spec_file", artifact["spec"])):
+        try:
+            fresh = _profile_file_pin(value, root)
+        except (OSError, ValueError) as exc:
+            wrong.append(f"{label}: {exc}")
+            continue
+        if fresh != artifact[label]:
+            wrong.append(f"{label} hash differs" if fresh is not None and artifact[label] is not None
+                         else f"{label} differs")
     for label, pin in (("elf", artifact["elf"]), ("receipt", artifact["receipt"]),
                        ("vectors", artifact["vectors"]), ("reference_elf", artifact["reference_elf"]),
                        ("lean", artifact["lean"]), ("axioms_text", artifact["axioms_text"]),
@@ -724,10 +767,15 @@ def again_clean_room(data, root=ROOT, lean=None) -> list:
                     matches = [key for key in parsed if key.endswith("." + name)]
                     audit_names.append(matches[0] if len(matches) == 1 else name)
                 audited = model_row(artifact["lean"]["path"], audit_names, root, lean)
-                audited_verdicts = sorted(o["verdict"] for o in audited["obligations"])
-                logged_verdicts = sorted(o["verdict"] for o in rebuilt_rows[-1]["obligations"])
-                if audited_verdicts != logged_verdicts:
-                    wrong.append("Lean kernel audit differs from the pinned #print axioms log")
+                # Match each audited verdict to its own theorem. Sorting the
+                # verdict strings alone would accept swapped per-theorem results.
+                audited_by_id = {o["id"]: o["verdict"] for o in audited["obligations"]}
+                logged_by_id = {o["id"]: o["verdict"] for o in rebuilt_rows[-1]["obligations"]}
+                mismatched = [name for name, audit_name in zip(artifact["theorems"], audit_names)
+                              if logged_by_id.get(name) != audited_by_id.get(audit_name)]
+                if mismatched or len(audited["obligations"]) != len(audit_names):
+                    wrong.append("Lean kernel audit differs from the pinned #print axioms log"
+                                 + (" for " + ", ".join(mismatched) if mismatched else ""))
         elif artifact["axioms_report"] is not None:
             report = _load_json(Path(root, artifact["axioms_report"]["path"]).read_bytes(), "axiom-gate report")
             from prover.engine import find_lean

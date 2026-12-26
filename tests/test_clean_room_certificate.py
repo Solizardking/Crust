@@ -289,6 +289,110 @@ class ReviewRegressions(unittest.TestCase):
         pinned = dict(cert, cu_compare=es.file_pin("pair.cu-compare.json", self.root)[0])
         self.assertEqual(es.again_clean_room(pinned, root=self.root), [])
 
+    def test_cu_compare_receipt_with_asm_rechecks_and_edited_asm_is_detected(self):
+        compare = compare_reports(
+            analyze_elf((self.root / "counter.so").read_bytes(), path="counter.so", include_asm=True),
+            analyze_elf((self.root / "hello.so").read_bytes(), path="hello.so", include_asm=True),
+        )
+        self.assertIn("asm", compare["left"])
+        (self.root / "pair.cu-compare.json").write_text(dumps(compare), encoding="utf-8")
+        # Codex regression: a valid --asm receipt was refused with left.asm / right.asm differs.
+        cert = self.export(reference_elf="hello.so", cu_compare="pair.cu-compare.json")
+        self.assertEqual(es.again_clean_room(cert, root=self.root), [])
+        for side in ("left", "right"):
+            with self.subTest(side=side):
+                edited = json.loads(json.dumps(compare))
+                edited[side]["asm"][0] = edited[side]["asm"][0] + "  # edited"
+                (self.root / "pair.cu-compare.json").write_text(dumps(edited), encoding="utf-8")
+                pinned = dict(cert, cu_compare=es.file_pin("pair.cu-compare.json", self.root)[0])
+                wrong = es.again_clean_room(pinned, root=self.root)
+                self.assertTrue(any(f"cu_compare {side}.asm differs" in item for item in wrong), wrong)
+        # A listing added to a receipt saved without --asm is checked against the decoded bytes.
+        plain = compare_reports(
+            analyze_elf((self.root / "counter.so").read_bytes(), path="counter.so"),
+            analyze_elf((self.root / "hello.so").read_bytes(), path="hello.so"),
+        )
+        forged = json.loads(json.dumps(plain))
+        forged["left"]["asm"] = ["   0  forged"]
+        (self.root / "pair.cu-compare.json").write_text(dumps(forged), encoding="utf-8")
+        pinned = dict(cert, cu_compare=es.file_pin("pair.cu-compare.json", self.root)[0])
+        self.assertTrue(any("cu_compare left.asm differs" in item
+                            for item in es.again_clean_room(pinned, root=self.root)))
+
+    def test_edited_file_backed_spec_or_abi_is_detected_when_the_receipt_is_unchanged(self):
+        profile = json.loads((ROOT / "verify/profiles/counter.abi.json").read_text(encoding="utf-8"))
+        spec = profile.pop("spec")
+        (self.root / "embedded-profile.json").write_text(json.dumps(dict(profile, spec=spec)), encoding="utf-8")
+        (self.root / "local-spec.json").write_text(json.dumps(spec), encoding="utf-8")
+        # Same specification name, different predicate text that accepts the same inputs.
+        edited_spec = json.loads(json.dumps(spec))
+        edited_spec["accept"] = {"and": [spec["accept"]]}
+
+        receipt = verify_artifact(self.root / "counter.so", "counter", spec=str(self.root / "local-spec.json"),
+                                  replay=False, symbolic=True, timeout_ms=15_000)
+        (self.root / "custom.receipt.json").write_bytes(receipt_bytes(receipt))
+        cert = self.export(spec="local-spec.json", receipt="custom.receipt.json")
+        self.assertIsNone(cert["artifact"]["abi_file"])
+        self.assertEqual(cert["artifact"]["spec_file"], es.file_pin("local-spec.json", self.root)[0])
+        self.assertEqual(es.again_clean_room(cert, root=self.root), [])
+        (self.root / "local-spec.json").write_text(json.dumps(edited_spec), encoding="utf-8")
+        again = verify_artifact(self.root / "counter.so", "counter", spec=str(self.root / "local-spec.json"),
+                                replay=False, symbolic=True, timeout_ms=15_000)
+        self.assertEqual(receipt_bytes(again), receipt_bytes(receipt))
+        self.assertIn("spec_file hash differs", es.again_clean_room(cert, root=self.root))
+
+        receipt = verify_artifact(self.root / "counter.so", str(self.root / "embedded-profile.json"),
+                                  replay=False, symbolic=True, timeout_ms=15_000)
+        (self.root / "custom.receipt.json").write_bytes(receipt_bytes(receipt))
+        cert = self.export(abi="embedded-profile.json", receipt="custom.receipt.json")
+        self.assertEqual(cert["artifact"]["abi_file"], es.file_pin("embedded-profile.json", self.root)[0])
+        self.assertIsNone(cert["artifact"]["spec_file"])
+        self.assertEqual(es.again_clean_room(cert, root=self.root), [])
+        embedded = json.loads((self.root / "embedded-profile.json").read_text(encoding="utf-8"))
+        embedded["spec"] = edited_spec
+        (self.root / "embedded-profile.json").write_text(json.dumps(embedded), encoding="utf-8")
+        again = verify_artifact(self.root / "counter.so", str(self.root / "embedded-profile.json"),
+                                replay=False, symbolic=True, timeout_ms=15_000)
+        self.assertEqual(receipt_bytes(again), receipt_bytes(receipt))
+        self.assertIn("abi_file hash differs", es.again_clean_room(cert, root=self.root))
+
+        # Dropping the pin does not hide the file, and a built-in ABI stays unpinned.
+        cert["artifact"]["abi_file"] = None
+        self.assertIn("abi_file differs", es.again_clean_room(cert, root=self.root))
+        builtin = self.export()
+        self.assertIsNone(builtin["artifact"]["abi_file"])
+        self.assertIsNone(builtin["artifact"]["spec_file"])
+        self.assertEqual(es.again_clean_room(builtin, root=self.root), [])
+
+    def test_kernel_audit_verdicts_are_matched_by_theorem(self):
+        from unittest import mock
+        (self.root / "axioms.txt").write_text(
+            "'Crust.PqShield.requires_pq' depends on axioms: [propext]\n"
+            "'Crust.PqShield.live_rejected' depends on axioms: [sorryAx]\n",
+            encoding="utf-8")
+        cert = self.export(lean="PqShield.lean", theorems=("requires_pq", "live_rejected"),
+                           axioms_text="axioms.txt")
+        model = next(row for row in cert["evidence"]["rows"] if row["kind"] == "model")
+        self.assertEqual({o["id"]: o["verdict"] for o in model["obligations"]},
+                         {"requires_pq": "proved", "live_rejected": "refuted"})
+
+        def audit_returning(verdicts):
+            def fake(path, theorems, root=None, lean=None):
+                return {"kind": "model", "obligations": [
+                    {"id": name, "verdict": verdicts[name]} for name in theorems]}
+            return fake
+
+        same = {"Crust.PqShield.requires_pq": "proved", "Crust.PqShield.live_rejected": "refuted"}
+        with mock.patch.object(es, "model_row", audit_returning(same)):
+            self.assertEqual(es.again_clean_room(cert, root=self.root, lean="/fake/lean"), [])
+        # Same multiset of verdicts, swapped between the two theorems.
+        swapped = {"Crust.PqShield.requires_pq": "refuted", "Crust.PqShield.live_rejected": "proved"}
+        with mock.patch.object(es, "model_row", audit_returning(swapped)):
+            wrong = es.again_clean_room(cert, root=self.root, lean="/fake/lean")
+        self.assertTrue(any(item.startswith("Lean kernel audit differs from the pinned #print axioms log")
+                            for item in wrong), wrong)
+        self.assertTrue(any("requires_pq" in item and "live_rejected" in item for item in wrong), wrong)
+
     def test_readme_paired_example_does_not_shadow_stdlib_token(self):
         readme = (ROOT / "research/clean-room/README.md").read_text(encoding="utf-8")
         self.assertNotIn(" token.so", readme)
