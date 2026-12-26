@@ -222,7 +222,8 @@ def _launch_static() -> dict:
 def _launches_board(fetch=None):
     with _LOCK:
         if fetch is None and _CACHE["data"] is not None and time.monotonic() - _CACHE["at"] < CACHE_SECONDS:
-            return _CACHE["data"]
+            # Cache hit, including a request that waited on the lock while another populated it.
+            return _CACHE["data"] + (_CACHE["fetched_at"], True, max(0.0, time.monotonic() - _CACHE["at"]))
         try:
             data = (fetch or _fetch_launches)()
             if not isinstance(data, dict) or not isinstance(data.get("launches"), list) \
@@ -235,23 +236,17 @@ def _launches_board(fetch=None):
         fetched_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z") if result[1] == "live" else None
         if fetch is None:
             _CACHE.update(at=time.monotonic(), data=result, fetched_at=fetched_at)
-        return result + (fetched_at, False)
+        return result + (fetched_at, False, 0.0)
 
 
 def launch_discovery(fetch=None) -> dict:
-    if fetch is None:
-        with _LOCK:
-            cached = (_CACHE["data"] is not None and time.monotonic() - _CACHE["at"] < CACHE_SECONDS)
-            hit = _CACHE["data"] + (_CACHE["fetched_at"], True) if cached else None
-        data, status, fetched_at, cache_hit = hit if hit is not None else _launches_board()
-    else:
-        data, status, fetched_at, cache_hit = _launches_board(fetch)
+    # One locked cache lookup inside _launches_board; every path returns four fields plus cache age.
+    data, status, fetched_at, cache_hit, cache_age = _launches_board(fetch)
     out = {**_launch_static(), "status": status, "live_status": status == "live",
            "source": LAUNCH_API if status == "live" else "repository description (live listing unavailable)",
            "fetched_at": fetched_at if status == "live" else None,
            "cache_hit": bool(cache_hit and status == "live"),
-           "cache_age_seconds": (round(max(0.0, time.monotonic() - _CACHE["at"]), 3)
-                                 if cache_hit and status == "live" and fetch is None else 0.0),
+           "cache_age_seconds": round(cache_age, 3) if cache_hit and status == "live" else 0.0,
            "listing_updated_at": None, "totals": None, "launches": [],
            "note": "Devnet test tokens only; no real funds. A live listing is public site data, not an audit or endorsement. "
                    "A snapshot means the live listing was unavailable; cached or snapshot results are not current availability."}

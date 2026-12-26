@@ -211,6 +211,31 @@ class LaunchDiscoveryTests(Base):
             self.assertEqual(out["status"], "snapshot")
             self.assertIsNone(out["fetched_at"])
 
+    def test_concurrent_calls_share_one_fetch_without_error(self):
+        import threading as th
+        calls = []
+        def fetch():
+            calls.append(1)
+            time.sleep(0.05)
+            return json.loads(json.dumps(LIVE))
+        results, errors = [], []
+        def worker():
+            try:
+                results.append(dp.launch_discovery())
+            except Exception as exc:  # noqa: BLE001
+                errors.append(exc)
+        with patch.object(dp, "_fetch_launches", side_effect=fetch):
+            threads = [th.Thread(target=worker) for _ in range(6)]
+            for x in threads:
+                x.start()
+            for x in threads:
+                x.join()
+        self.assertEqual(errors, [])
+        self.assertEqual(len(results), 6)
+        self.assertEqual(len(calls), 1)
+        self.assertEqual(len({r["fetched_at"] for r in results}), 1)
+        self.assertEqual(sum(r["cache_hit"] for r in results), 5)
+
 
 class DocsTests(unittest.TestCase):
     def test_docs_index_new_tools_and_webmcp_intact(self):
