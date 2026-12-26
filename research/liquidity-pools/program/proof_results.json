@@ -27,7 +27,7 @@
       "rules_proved": 74,
       "rules_total": 74,
       "saved_receipt": "research/liquidity-pools/program/fictional_lp_pool.proof.json",
-      "saved_receipt_sha256": "49fe2cbd57a2cc12235ea99c6e9d7f65dd446535ffaa7eb392f20d63dbcb5cc9",
+      "saved_receipt_sha256": "aa6dc19202b59c686bc6749dcf43433de1a9a92695e77488ab7bca9e3d60b977",
       "status": "proved"
     },
     "optimized": {
@@ -56,7 +56,7 @@
       "rules_proved": 74,
       "rules_total": 74,
       "saved_receipt": "research/liquidity-pools/program/fictional_lp_pool.optimized.proof.json",
-      "saved_receipt_sha256": "1a35748ae2771e9fb6c0530ed170241b76ff8a5e4cfee5ef9785416351ea655f",
+      "saved_receipt_sha256": "35d101087ae20ca78081e318cb484663688af0cd6a4f5f97538aa832f09fd6be",
       "status": "proved"
     }
   },
@@ -98,7 +98,7 @@
     "program_source": "research/liquidity-pools/program/fictional_lp_pool.crust",
     "program_source_sha256": "e9af93f9f2cb3bbab27361501820e98e6e650b6ef9aa41c3fa21f7ec0f1d21bb",
     "toolchain": {
-      "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+      "compiler_sha256": "400a85b8fc2a0011f7b8e1920b775d39b8f9c7903f8086b06fea93e037709d30",
       "crust": "0.1.0",
       "z3": "5.5.0"
     }

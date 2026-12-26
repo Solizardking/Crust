@@ -480,7 +480,7 @@
   "source_sha256": "e9af93f9f2cb3bbab27361501820e98e6e650b6ef9aa41c3fa21f7ec0f1d21bb",
   "status": "proved",
   "toolchain": {
-    "compiler_sha256": "f9ef37227143f10508c03384b0e5c53a73ae6c1fc527ba34dd3841debbf8c57e",
+    "compiler_sha256": "400a85b8fc2a0011f7b8e1920b775d39b8f9c7903f8086b06fea93e037709d30",
     "crust": "0.1.0",
     "z3": "5.5.0"
   }

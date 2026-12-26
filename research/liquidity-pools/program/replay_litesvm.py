@@ -127,6 +127,15 @@ class Replay:
         keys = [self.pool.pubkey()] + [self.positions[l].pubkey() for l in LABELS]
         return [bytes(vm.get_account(k).data) for k in keys]
 
+    def raw_or_missing(self, vm) -> list:
+        """Like raw(), but records None for accounts the lifecycle has not created yet."""
+        keys = [self.pool.pubkey()] + [self.positions[l].pubkey() for l in LABELS]
+        out = []
+        for k in keys:
+            account = vm.get_account(k)
+            out.append(None if account is None else bytes(account.data))
+        return out
+
     def send(self, vm, ix):
         from solders.transaction import Transaction
         from solders.transaction_metadata import TransactionMetadata
@@ -190,8 +199,13 @@ class Replay:
 
         def run(name, ixs, signers, expect_ok):
             self.signers = signers
+            before = self.raw_or_missing(vm)
             ok, cu = self.send(vm, ixs)
-            rows.append({"step": name, "accepted": ok, "expected_accepted": expect_ok, "compute_units": cu})
+            after = self.raw_or_missing(vm)
+            # A refused step must leave every pool and position account byte unchanged.
+            unchanged = ok or before == after
+            rows.append({"step": name, "accepted": ok, "expected_accepted": expect_ok,
+                         "rejected_state_unchanged": unchanged, "compute_units": cu})
 
         pool_meta = AccountMeta(self.pool.pubkey(), True, True)
         run("create_pool", [create(self.pool, 96), Instruction(pid, self.disc["create_pool"] + struct.pack("<2Q", 30, 5),
@@ -204,10 +218,16 @@ class Replay:
         alice, bob = self.holders["fict-alice"], self.holders["fict-bob"]
         pa, pb = self.positions["fict-alice"], self.positions["fict-bob"]
         pm = AccountMeta(self.pool.pubkey(), False, True)
-        run("initial_deposit", [Instruction(pid, self.disc["initial_deposit"] + struct.pack("<3Q", 5_000_000, 3_000_000, 3_872_983),
-            [pm, AccountMeta(pa.pubkey(), False, True), AccountMeta(alice.pubkey(), True, False)])], [alice], True)
+        # The wrong claimed share count (floor(sqrt(5_000_000 * 3_000_000)) + 1) is sent while the
+        # pool is still empty, before the successful initial deposit. Otherwise the nonempty-pool
+        # precondition would refuse it whether or not the square-root check works.
+        empty_before = self.snapshot(vm)
         run("initial_deposit wrong claimed_shares", [Instruction(pid, self.disc["initial_deposit"] + struct.pack("<3Q", 5_000_000, 3_000_000, 3_872_984),
             [pm, AccountMeta(pa.pubkey(), False, True), AccountMeta(alice.pubkey(), True, False)])], [alice], False)
+        rows[-1]["pool_empty_before"] = (empty_before["lp_supply"] == 0 and empty_before["reserve_a"] == 0
+                                         and empty_before["reserve_b"] == 0 and not empty_before["positions"])
+        run("initial_deposit", [Instruction(pid, self.disc["initial_deposit"] + struct.pack("<3Q", 5_000_000, 3_000_000, 3_872_983),
+            [pm, AccountMeta(pa.pubkey(), False, True), AccountMeta(alice.pubkey(), True, False)])], [alice], True)
         run("deposit", [Instruction(pid, self.disc["deposit"] + struct.pack("<2Q", 77_777, reference.MAX),
             [pm, AccountMeta(pb.pubkey(), False, True), AccountMeta(bob.pubkey(), True, False)])], [bob], True)
         run("swap_a_to_b", [Instruction(pid, self.disc["swap_a_to_b"] + struct.pack("<2Q", 123_457, 0), [pm])], [], True)
@@ -217,8 +237,46 @@ class Replay:
         run("redeem more than held", [Instruction(pid, self.disc["redeem"] + struct.pack("<Q", 1_000_000_000),
             [pm, AccountMeta(pb.pubkey(), False, True), AccountMeta(bob.pubkey(), True, False)])], [bob], False)
         state = self.snapshot(vm)
+        wrong = next(r for r in rows if r["step"] == "initial_deposit wrong claimed_shares")
         return {"steps": rows, "final_state": state,
-                "passed": all(r["accepted"] == r["expected_accepted"] for r in rows)}
+                "passed": all(r["accepted"] == r["expected_accepted"] and r["rejected_state_unchanged"] for r in rows)
+                and wrong["pool_empty_before"]}
+
+
+def expected_deposit_without_aggregate_check(s: dict, step: dict):
+    """Deposit result the reference would produce if it skipped only its aggregate-position check.
+
+    Returns None unless the reference rejects this deposit for exactly one reason: the
+    positions together differ from lp_supply (status 5). Every other reference check on the
+    state and on the deposit is applied unchanged, so the returned state is the ordinary
+    deposit transition (reserves, supply, buckets and position balances).
+    """
+    if step["op"] != "deposit":
+        return None
+    who, amount_a, max_b = step["who"], int(step["amount_a"]), int(step["max_b"])
+    if amount_a > reference.MAX or max_b > reference.MAX:
+        return None
+    nums = [s[k] for k in reference.STATE_KEYS] + list(s["positions"].values())
+    if any(n < 0 for n in nums) or any(n > reference.MAX for n in nums):
+        return None
+    if sum(s["positions"].values()) == s["lp_supply"]:
+        return None  # the aggregate check is not what the reference rejects here
+    if s["lp_supply"] == 0 or s["reserve_a"] == 0 or s["reserve_b"] == 0:
+        return None
+    if s["positions"].get(who, 0) > s["lp_supply"]:
+        return None  # the program itself checks the acting position against lp_supply
+    if amount_a == 0:
+        return None
+    matched = reference.ceil_fraction(reference.Fraction(amount_a * s["reserve_b"], s["reserve_a"]))
+    shares = (amount_a * s["lp_supply"]) // s["reserve_a"]
+    if max(matched, s["reserve_a"] + amount_a, s["reserve_b"] + matched, s["lp_supply"] + shares) > reference.MAX:
+        return None
+    if shares == 0 or matched > max_b:
+        return None
+    positions = dict(s["positions"])
+    positions[who] = positions.get(who, 0) + shares
+    return dict(s, reserve_a=s["reserve_a"] + amount_a, reserve_b=s["reserve_b"] + matched,
+                lp_supply=s["lp_supply"] + shares, positions=dict(sorted(positions.items())))
 
 
 def compare_state(onchain: dict, ref: dict) -> bool:
@@ -248,9 +306,16 @@ def build(elf_path: Path) -> dict:
             unchanged = ok or before == after
             match = ok == expect_ok and state_ok and unchanged
             known = case["id"] in KNOWN_DIFFERENCES
+            known_state_ok = None
             if known:
-                # The difference must be exactly: reference rejects, program accepts.
-                match = (not match) and (not expect_ok) and ok and unchanged
+                # The difference must be exactly: the reference rejects only because all
+                # positions together differ from lp_supply, the program accepts, and the
+                # accepted state equals the ordinary deposit transition. Any other resulting
+                # reserves, supply, buckets or position balances is a mismatch.
+                expected = expected_deposit_without_aggregate_check(ref_state, step)
+                known_state_ok = expected is not None and compare_state(onchain, expected)
+                match = ((not expect_ok) and ref_out["status"] == reference.BAD_STATE and ok
+                         and expected is not None and known_state_ok)
             totals["steps"] += 1
             totals["accepted" if ok else "rejected"] += 1
             totals["mismatches"] += not match
@@ -261,6 +326,8 @@ def build(elf_path: Path) -> dict:
             rows.append({"index": index, "op": name, "known_difference": known, "vm_accepted": ok, "reference_status": ref_out["status"],
                          "state_matches_reference": state_ok, "rejected_state_unchanged": unchanged,
                          "compute_units": cu, "match": match})
+            if known:
+                rows[-1]["state_matches_expected_deposit"] = known_state_ok
             ref_state = ref_out["state"]
         cases.append({"id": case["id"], "known_difference": case["id"] in KNOWN_DIFFERENCES,
                       "passed": all(r["match"] for r in rows), "steps": rows})

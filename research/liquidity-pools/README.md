@@ -203,7 +203,10 @@ Recorded result:
 - Local LiteSVM replay (Solders 0.29.0): 41 cases, 60 steps, 30 accepted and 30 rejected by the VM,
   0 mismatches apart from the one known difference above, no rejected step changed account bytes,
   and the lifecycle through `create_pool` and `open_position` behaved as expected, including a
-  wrong claimed share count and a redemption above the position, both refused.
+  wrong claimed share count (sent while the pool is still empty, before the successful initial
+  deposit, so the square-root check itself is exercised) and a redemption above the position,
+  both refused with every account byte unchanged. For the known difference, the accepted state
+  is compared with the ordinary deposit transition.
 
 The byte proof covers the rules written in the program. It is not a Lean exact-ELF proof and not an audit.
 

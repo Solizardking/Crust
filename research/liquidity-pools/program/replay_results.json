@@ -545,6 +545,7 @@
           "op": "deposit",
           "reference_status": 5,
           "rejected_state_unchanged": true,
+          "state_matches_expected_deposit": true,
           "state_matches_reference": false,
           "vm_accepted": true
         }
@@ -1000,60 +1001,71 @@
         "accepted": true,
         "compute_units": 227,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "create_pool"
       },
       {
         "accepted": true,
         "compute_units": 237,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "open_position fict-alice"
       },
       {
         "accepted": true,
         "compute_units": 237,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "open_position fict-bob"
-      },
-      {
-        "accepted": true,
-        "compute_units": 163,
-        "expected_accepted": true,
-        "step": "initial_deposit"
       },
       {
         "accepted": false,
         "compute_units": null,
         "expected_accepted": false,
+        "pool_empty_before": true,
+        "rejected_state_unchanged": true,
         "step": "initial_deposit wrong claimed_shares"
+      },
+      {
+        "accepted": true,
+        "compute_units": 163,
+        "expected_accepted": true,
+        "rejected_state_unchanged": true,
+        "step": "initial_deposit"
       },
       {
         "accepted": true,
         "compute_units": 243,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "deposit"
       },
       {
         "accepted": true,
         "compute_units": 225,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "swap_a_to_b"
       },
       {
         "accepted": true,
         "compute_units": 236,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "swap_b_to_a"
       },
       {
         "accepted": true,
         "compute_units": 251,
         "expected_accepted": true,
+        "rejected_state_unchanged": true,
         "step": "redeem"
       },
       {
         "accepted": false,
         "compute_units": null,
         "expected_accepted": false,
+        "rejected_state_unchanged": true,
         "step": "redeem more than held"
       }
     ]
