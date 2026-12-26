@@ -1,0 +1,199 @@
+// PL-01 — Independent native Crust reference model for timestamp/freshness
+// arithmetic with fictitious clocks and prices.
+//
+// Slot: PL-01 of Solizardking/Crust#471 (Percolator-Lean × Crust research wave).
+// Context: aeyakovenko/percolator-lean#468 (MarkAgeBound for OracleAdapter + Core).
+// Contributor: @caballian. AI assistance disclosed in REPORT.md.
+//
+// Units (all synthetic / fictitious — no live prices, clocks or accounts):
+//   * slot quantities are integer slots (1 slot = 400 ms in the reference
+//     cadence; 72_000 slots = 8 h). Never mixed with unix seconds.
+//   * unix_ts quantities are integer seconds, used only in the Pyth variant.
+//   * prices are integer ticks with PRICE_SCALE = 1_000_000 ticks = 1.0 unit.
+//   * all arithmetic is checked u64; every subtraction is guarded and every
+//     addition is proven not to wrap before it is formed.
+//
+// Scope: pure arithmetic decision model only. It does not model signatures,
+// accounts, deployment, cranking incentives, or any on-chain execution.
+
+// The price cap is a synthetic bound in ticks (1_000_000_000_000 ticks).
+fn price_cap() -> u64 {
+    1000000000000
+}
+
+// ---------------------------------------------------------------------------
+// Checked time arithmetic
+// ---------------------------------------------------------------------------
+
+// True when a timestamp lies in the future relative to the observing clock.
+fn is_future(now_slot: u64, earlier_slot: u64) -> bool {
+    earlier_slot > now_slot
+}
+
+// Age in slots; returns 0 when earlier_slot > now_slot (future publication is
+// rejected separately by is_future).
+fn checked_age(now_slot: u64, earlier_slot: u64) -> u64 {
+    if now_slot >= earlier_slot {
+        now_slot - earlier_slot
+    } else {
+        0
+    }
+}
+
+// Core's Young predicate: oracle age is within the market staleness limit.
+fn young(age: u64, max_staleness: u64) -> bool {
+    age <= max_staleness
+}
+
+// Core's wind-down guard: callable once age strictly exceeds the limit.
+fn wind_down(age: u64, max_staleness: u64) -> bool {
+    max_staleness < age
+}
+
+// Bounded sum of max_staleness + max_feed_age without u64 wraparound.
+fn safe_freshness_window(max_staleness: u64, max_feed_age: u64) -> bool {
+    max_feed_age <= U64_MAX - max_staleness
+}
+
+// Bounded 2 * max_staleness + max_feed_age without u64 wraparound.
+fn safe_hybrid_window(max_staleness: u64, max_feed_age: u64) -> bool {
+    max_staleness <= U64_MAX / 2
+        && 2 * max_staleness <= U64_MAX - max_feed_age
+}
+
+// Bounded max_staleness + convergence_cranks + max_feed_age without wraparound.
+fn safe_convergence_window(max_staleness: u64, convergence_cranks: u64, max_feed_age: u64) -> bool {
+    max_staleness <= U64_MAX - convergence_cranks
+        && max_staleness + convergence_cranks <= U64_MAX - max_feed_age
+}
+
+// ---------------------------------------------------------------------------
+// MarkAgeBound decision functions (Young mark implies bounded feed age)
+// ---------------------------------------------------------------------------
+
+// Non-hybrid, slot feed (FLAG_HYBRID_AH = 0):
+//   c.slot - m.lastOracleSlot <= max_staleness
+//   c.slot - t_pub             <= max_staleness + max_feed_age
+// All timestamps are slots; t_pub <= moved_at <= now_slot.
+fn non_hybrid_slot_young_ok(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64
+) -> bool {
+    safe_freshness_window(max_staleness, max_feed_age)
+        && pub_slot <= moved_at
+        && moved_at <= now_slot
+        && checked_age(moved_at, pub_slot) <= max_feed_age
+        && checked_age(now_slot, moved_at) <= max_staleness
+        && checked_age(now_slot, pub_slot) <= max_staleness + max_feed_age
+}
+
+// Non-hybrid, Pyth feed (FLAG_HYBRID_AH = 0):
+//   c.slot - lastLiveCrankSlot <= max_staleness        (slots)
+//   unix_ts(lastLiveCrank) - t_pub <= max_feed_age     (seconds)
+// The two unit families are never added together.
+fn non_hybrid_pyth_young_ok(
+    now_slot: u64, crank_slot: u64,
+    pub_unix_ts: u64, crank_unix_ts: u64,
+    max_staleness: u64, max_feed_age: u64
+) -> bool {
+    crank_slot <= now_slot
+        && pub_unix_ts <= crank_unix_ts
+        && checked_age(now_slot, crank_slot) <= max_staleness
+        && checked_age(crank_unix_ts, pub_unix_ts) <= max_feed_age
+}
+
+// Hybrid after-hours mode on today's code (FLAG_HYBRID_AH != 0, #464 unfixed):
+// the adapter may push an unchanged frozen average at movedAt + maxStaleness,
+// so the tightest abstract bound is
+//   c.slot - a.movedAt <= 2 * max_staleness
+//   c.slot - t_pub     <= 2 * max_staleness + max_feed_age
+fn hybrid_unfixed_young_ok(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64
+) -> bool {
+    safe_hybrid_window(max_staleness, max_feed_age)
+        && pub_slot <= moved_at
+        && moved_at <= now_slot
+        && checked_age(moved_at, pub_slot) <= max_feed_age
+        && checked_age(now_slot, moved_at) <= 2 * max_staleness
+        && checked_age(now_slot, pub_slot) <= 2 * max_staleness + max_feed_age
+}
+
+// Hybrid after-hours mode with #464 fixed (reject u == m.mark when !base.live):
+// once m.markPrice == a.average no further crank updates lastOracleSlot, so
+//   c.slot - a.movedAt <= max_staleness + convergence_cranks
+//   c.slot - t_pub     <= max_staleness + convergence_cranks + max_feed_age
+// convergence_cranks is an explicit synthetic input; deriving the logarithmic
+// convergence bound is outside this model (see REPORT.md limitations).
+fn hybrid_fixed_young_ok(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64, convergence_cranks: u64
+) -> bool {
+    safe_convergence_window(max_staleness, convergence_cranks, max_feed_age)
+        && pub_slot <= moved_at
+        && moved_at <= now_slot
+        && checked_age(moved_at, pub_slot) <= max_feed_age
+        && checked_age(now_slot, moved_at) <= max_staleness + convergence_cranks
+        && checked_age(now_slot, pub_slot) <= max_staleness + convergence_cranks + max_feed_age
+}
+
+// Combined price + freshness acceptance for the non-hybrid slot-feed mode.
+// Price is in fictitious ticks, capped at price_cap().
+fn accept_non_hybrid_slot(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64, price_ticks: u64
+) -> bool {
+    price_ticks > 0
+        && price_ticks <= price_cap()
+        && !is_future(now_slot, pub_slot)
+        && non_hybrid_slot_young_ok(now_slot, pub_slot, moved_at, max_staleness, max_feed_age)
+}
+
+// Combined price + freshness acceptance for hybrid mode without #464.
+fn accept_hybrid_unfixed(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64, price_ticks: u64
+) -> bool {
+    price_ticks > 0
+        && price_ticks <= price_cap()
+        && !is_future(now_slot, pub_slot)
+        && hybrid_unfixed_young_ok(now_slot, pub_slot, moved_at, max_staleness, max_feed_age)
+}
+
+// ---------------------------------------------------------------------------
+// Deliberate broken variants used as negative controls (must not be committed
+// as accepted rules; each is a one-line mutation of a rule above).
+// ---------------------------------------------------------------------------
+
+// Negative control B1: off-by-one, `<` instead of `<=` on the staleness limit.
+fn broken_strict_staleness(
+    now_slot: u64, moved_at: u64, max_staleness: u64
+) -> bool {
+    checked_age(now_slot, moved_at) < max_staleness
+}
+
+// Negative control B2: drops the 2 * max_staleness hybrid ceiling.
+fn broken_hybrid_ignores_doubling(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64
+) -> bool {
+    safe_freshness_window(max_staleness, max_feed_age)
+        && pub_slot <= moved_at
+        && moved_at <= now_slot
+        && checked_age(now_slot, moved_at) <= max_staleness
+        && checked_age(now_slot, pub_slot) <= max_staleness + max_feed_age
+}
+
+// Negative control B3: drops the pub_slot <= moved_at monotonicity guard,
+// so a future feed publication passes via saturated checked_age().
+fn broken_allows_future_pub(
+    now_slot: u64, pub_slot: u64, moved_at: u64,
+    max_staleness: u64, max_feed_age: u64, price_ticks: u64
+) -> bool {
+    price_ticks > 0
+        && price_ticks <= price_cap()
+        && safe_freshness_window(max_staleness, max_feed_age)
+        && moved_at <= now_slot
+        && checked_age(now_slot, moved_at) <= max_staleness
+        && checked_age(now_slot, pub_slot) <= max_staleness + max_feed_age
+}
