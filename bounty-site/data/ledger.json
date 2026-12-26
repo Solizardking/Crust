@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-26T17:42:29Z",
+  "updated_at": "2026-12-26T17:53:10Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -6223,21 +6223,23 @@
       "contributor": "GalleylaCryptoCurrancy",
       "contributor_id": 176512575,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-26T17:24:19Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-26T17:53:10Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Offline fictional Crust Perps research only: synthetic fixtures, deterministic replay, local host checks, and static evidence. No live mainnet signing, broadcast, or trading. No security challenge or exploit replay. Dedicated bounty issue: #761 (https://github.com/Solizardking/Crust/issues/761); research pack introduced in merged PR #723. Wait for explicit activation; one active slot per GitHub account. DCO sign-off and AI disclosure required. Claims only at https://crust.trade/claim; no DMs. Original terms apply; no retroactive changes. Owner-approved activation: verified no other active slot; mutually exclusive queues must be withdrawn; original terms unchanged. No payout.",
+      "note": "Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Offline fictional Crust Perps research only: synthetic fixtures, deterministic replay, local host checks, and static evidence. No live mainnet signing, broadcast, or trading. No security challenge or exploit replay. Dedicated bounty issue: #761 (https://github.com/Solizardking/Crust/issues/761); research pack introduced in merged PR #723. Wait for explicit activation; one active slot per GitHub account. DCO sign-off and AI disclosure required. Claims only at https://crust.trade/claim; no DMs. Original terms apply; no retroactive changes. Owner-approved activation: verified no other active slot; mutually exclusive queues must be withdrawn; original terms unchanged. No payout. Scoped offline acceptance: PR #778 exact head d103a7c62c6fd1b54cd391646e0097e35c086c6c, merged to main as a5898fd97d7beae16673387f0bcb77ed192ce68a; acceptance comment https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415. Independent offline verification: verify_replay.py 21/21 twice, byte-identical; research/crust-perps/check.sh 4/4 models and 8/8 tests; positive receipt 3a5dec4be88ba9db31da6eeb7577084035751d192aa5d2c0c20abc52e0ec6e6e and negative bundle cd850b4b22a7ceb865aa923dceb5dd21b67308eedebc816763d210a9d75b32fc matched, with source hashes recomputed from disk; 7/7 criteria on #761 passed. Disclosed limitation: oversize input is rejected pre-parse without a structured JSON receipt (existing replay.py behavior). Build and offline Python replay passed; LiteSVM/Agave runtime replay, scoped proof and deployment not run. claim_require_star_and_fork: false per the original terms. Acceptance is not payment and no payment is recorded.",
       "claim_require_star_and_fork": false,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/778",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415"
     },
     {
       "slot_id": "PERPS-04",
