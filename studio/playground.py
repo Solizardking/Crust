@@ -21,6 +21,7 @@ from crustcli.solana_ops import (
     _find_solana_cli,
     b58_decoded_length,
     cluster_config,
+    is_spendable_wallet,
     cluster_info,
     execute_rpc_method,
     network_identity,
@@ -163,9 +164,10 @@ CRUST_FAUCET_CLAIM = "https://launch.crust.trade/api/faucet/claim"
 CRUST_FAUCET_NETWORKS = {"devnet": "devnet", "edgenet": "edgenet"}
 _MAINNET_REFUSAL = "Choose devnet or edgenet. This faucet never pays on mainnet."
 _PRIVATE_KEY_REFUSAL = "That looks like a private key. Studio does not accept keys. Nothing was stored."
-# Hosted Studio posts from one server IP, so both the caller and the wallet are limited.
+# Hosted Studio posts from one server IP, so the caller, the cluster wallet, and a bot handle are limited.
 FAUCET_CLIENT_LIMITER = SlidingWindowLimiter(6, 60.0)
 FAUCET_WALLET_LIMITER = SlidingWindowLimiter(3, 60.0)
+FAUCET_HANDLE_LIMITER = SlidingWindowLimiter(6, 60.0)
 _FAUCET_RESPONSE_FIELDS = {
     "ok": bool,
     "network": str,
@@ -185,11 +187,29 @@ class _NoRedirect(HTTPRedirectHandler):
         raise HTTPError(req.full_url, code, "redirect refused", headers, fp)
 
 
-def check_faucet_limits(client: str, wallet: str | None = None) -> None:
-    """Limit hosted faucet claims by caller and by wallet."""
+def faucet_limit_target(cluster, wallet) -> tuple[str, str] | None:
+    """Return (network, wallet) when a claim may be charged, else None."""
+    if not isinstance(cluster, str) or cluster not in CRUST_FAUCET_NETWORKS:
+        return None
+    if not isinstance(wallet, str) or not wallet.strip():
+        return None
+    wallet = wallet.strip()
+    if not is_spendable_wallet(wallet):
+        return None
+    return CRUST_FAUCET_NETWORKS[cluster], wallet
+
+
+def check_faucet_limits(client: str, wallet: str | None = None, cluster: str | None = None,
+                        handle: str | None = None) -> None:
+    """Limit hosted faucet claims by caller, and valid claims by cluster wallet and bot handle."""
     FAUCET_CLIENT_LIMITER.check(str(client or "local"))
-    if isinstance(wallet, str) and wallet.strip():
-        FAUCET_WALLET_LIMITER.check(wallet.strip())
+    target = faucet_limit_target(cluster, wallet)
+    if target is None:
+        return
+    network, address = target
+    if isinstance(handle, str) and handle.strip():
+        FAUCET_HANDLE_LIMITER.check(handle.strip())
+    FAUCET_WALLET_LIMITER.check(f"{network}:{address}")
 
 
 def _allowlisted_faucet_response(data: dict) -> dict:
@@ -236,7 +256,7 @@ def crust_faucet_claim(body: dict) -> dict:
     decoded = b58_decoded_length(wallet)
     if decoded == 64:
         raise ValueError(_PRIVATE_KEY_REFUSAL)
-    if decoded != 32:
+    if not is_spendable_wallet(wallet):
         return {
             "ok": False,
             "source": "crust-faucet",
