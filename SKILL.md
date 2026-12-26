@@ -156,6 +156,15 @@ See [Crust Solana Clawd Yield Farming Agent](https://github.com/Solizardking/Cru
 | `crust_farm_evidence` | Lists relevant research evidence and its limitations |
 | `crust_farm_simulate` | Models fictional deposit and withdrawal balances; no real transactions |
 
+## Imperial research preview (read-only)
+
+Independent paper-only schema and evidence lookup for the Imperial × Crust fictional showcase. These tools do not call Imperial APIs, read accounts, route orders, or change Clerk OAuth.
+
+| Tool | What it does |
+| --- | --- |
+| `crust_imp_schema` | Returns a bundled fictional fixture schema and freshness; not a live Imperial API schema |
+| `crust_imp_evidence` | Returns bundled paper-only evidence for one IMP lane; no accounts, wallets, routing, or orders |
+
 ## Read the research notes and bounties
 
 Research tools read the bundled evidence. Bounty tools read the public board when reachable, explicitly label cached snapshots, and never activate slots or pay.

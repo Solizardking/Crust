@@ -25,6 +25,7 @@ EXISTING_TOOLCHAIN = {
     "crust_farm_discover", "crust_farm_permissions", "crust_farm_evidence", "crust_farm_simulate",
 }
 NEW_TOOLS = {"crust_bounty_overview", "crust_bounty_detail", "crust_bounty_tracks"}
+IMP_TOOLS = {"crust_imp_schema", "crust_imp_evidence"}
 VIEW_KEYS = {"slot_id", "title", "status", "reward_sol", "deadline", "issue_url"}
 
 
@@ -57,13 +58,15 @@ class CompatibilityTests(Base):
     def test_existing_tools_still_registered_and_read_only(self):
         names = set(toolchain.TOOL_NAMES)
         self.assertTrue(EXISTING_TOOLCHAIN <= names)
-        self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS)
+        self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS)
         self.assertEqual(len(EXISTING_TOOLCHAIN), 24)
+        self.assertEqual(len(toolchain.TOOL_NAMES), 29)
         for tool in toolchain.TOOLS:
             self.assertTrue(tool["annotations"]["readOnlyHint"], tool["name"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"], tool["name"])
         hub_names = {t["name"] for t in hub.MCP_TOOLS}
-        self.assertEqual(len(hub_names), 32)  # 27 toolchain + 5 hub
+        self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 5)  # hosted tools/list = toolchain + 5 hub
+        self.assertEqual(len(hub_names), 34)
 
     def test_existing_schemas_unchanged(self):
         specs = {t["name"]: t["inputSchema"] for t in toolchain.TOOLS}

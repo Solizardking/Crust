@@ -18,6 +18,8 @@
   | `crust_farm_permissions` | Returns a manual permission-review checklist, not on-chain inspection |
   | `crust_farm_evidence` | Lists relevant research evidence and its limitations |
   | `crust_farm_simulate` | Models fictional deposit and withdrawal balances; no real transactions |
+  | `crust_imp_schema` | Returns a bundled fictional Imperial-research fixture schema and freshness; not a live Imperial API |
+  | `crust_imp_evidence` | Returns bundled paper-only IMP lane evidence; no accounts, wallets, routing, or orders |
   | `crust_evidence` | Lists results by who checked them: reproduced, reviewed, author's run only, or prototype |
   | `crust_research_list` | Lists the research notes, with what was verified for each |
   | `crust_research_search` | Searches the notes by title or ID |
