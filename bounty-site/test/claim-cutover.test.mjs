@@ -106,7 +106,8 @@ test("bundled ledger: server matches ledger accepted count, payout channel is th
   const ledger = JSON.parse(fs.readFileSync(LEDGER, "utf8"));
   const expectedAccepted = ledger.slots.filter((s) => s.status === "accepted").length;
   const expectedForCutover = ledger.slots.filter((s) => s.status === "accepted" || s.status === "paid").length;
-  assert.ok(expectedAccepted >= 66, `expected at least 66 accepted slots, got ${expectedAccepted}`);
+  // Floor counts accepted + paid, matching the cutover rule, so paying out accepted slots never fails this test.
+  assert.ok(expectedForCutover >= 66, `expected at least 66 accepted or paid slots, got ${expectedForCutover}`);
   assert.equal(ledger.payout_deadline, "2026-12-30");
   assert.match(ledger.payout_channel, /^https:\/\/crust\.trade\/claim/);
   assert.doesNotMatch(ledger.payout_channel, /DM @/);
