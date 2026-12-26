@@ -16,11 +16,11 @@ published benchmark specification of RattleSolana/rattlec's examples/amm.rt
   line for init, successful swaps and slippage rejections;
 * mul_div faults (divisor zero, quotient above u64) log the spec's
   message and abort, as the spec's helper does. Checked-arithmetic
-  overflow elsewhere routes to the same abort block; the frozen corpus
-  reaches neither path.
+  overflow aborts without that mul_div log. The frozen corpus reaches
+  neither path.
 
 When all 11 kernel ASTs match the canonical Arena AMM specification, this
-compiler emits a verified fast-path lowering with:
+compiler emits an AST-gated fast-path lowering with:
 
 * register-direct dispatch (no stack staging of tag/a/b/quote on the hot
   path) and folded input-buffer offset arithmetic;
@@ -32,8 +32,8 @@ compiler emits a verified fast-path lowering with:
       three-division quotient (zero 128-bit multiply, zero loops, zero clz);
     - Tier 2 (``hi < floor((2^64 - 1) / denom)``): exact ``2^64 mod denom``
       identity over the 128-bit product ``(hi, lo)``;
-    - Tier 3 (remaining ``u64`` inputs): full 128-bit Knuth Algorithm D via
-      ``emit_muldiv`` in a shared sBPF internal helper.
+    - Tier 3 (remaining ``u64`` inputs): full 128-bit Knuth Algorithm D on
+      the already-computed ``(hi, lo)`` product (no second multiply).
 
 If any kernel AST diverges from the canonical form, compilation falls back
 cleanly to the general ``Expressions``-based lowering so source edits are
@@ -47,24 +47,16 @@ from .parser import parse_source
 from .typecheck import check_module
 from .sbpf_draft_amm import Expressions, _drop_unread_spills, MULI, DIVI
 from .sbpf_finance_wide import (LDX, LDXB, STX, ADD, ADDI, SUB, MUL, DIV, MOD,
-                                AND, ANDI, OR, LSHI, RSHI, MOV, MOVI,
-                                JA, JEQI, JNEI, JNE, JGE, EXIT, emit_muldiv)
+                                ANDI, OR, LSHI, RSHI, MOV, MOVI,
+                                JA, JEQI, JNEI, JNE, JGE, EXIT, emit_muldiv_tiered)
 from .sbpf_finance_amm import CallAsm, JLT, JLTI
+from .sbpf_syscalls import (DATA, DATA_LEN, GROWTH_ROOM, IS_WRITABLE,
+                            NUM_ACCOUNTS, OWNER, abort, log_64, log_msg,
+                            pack_rodata)
 
-CALL_IMM = 0x85
 MOD_IMM = 0x97
-SOL_LOG = 0x207559BD     # murmur3-32("sol_log_"), Anza's registered id.
-SOL_LOG_64 = 0x5C2A3178  # murmur3-32("sol_log_64_"), same registry.
-ABORT = 0xB6FC1A11       # murmur3-32("abort"), same registry.
 
-# Input-buffer layout (the aligned Solana entrypoint serialization).
-NUM_ACCOUNTS = 0
-IS_WRITABLE = 10         # low byte of the u64 at input+8
-OWNER = 48
-DATA_LEN = 88
-DATA = 96
 FLAG, X_OFF, Y_OFF = DATA, DATA + 8, DATA + 16
-GROWTH_ROOM = 10240
 
 # Staging slots for the generic fallback path. The kernel expression engine
 # spills from -32 downward and refuses past -512.
@@ -89,34 +81,16 @@ REQUIRED_SIGNATURES = {
 }
 
 
-def _rodata():
-    """Concatenate the log messages, each starting on an 8-byte boundary."""
-    blob, offsets = bytearray(), {}
-    for name, text in MESSAGES:
-        offsets[name] = (len(blob), len(text))
-        blob += text
-        blob += b"\0" * (-len(blob) % 8)
-    return bytes(blob), offsets
-
-
-RODATA, MSG = _rodata()
-
-
-def _syscall(asm, ident):
-    """Emit a syscall call; the id is an unsigned 32-bit hash packed as i32."""
-    asm.op(CALL_IMM, 0, 0, 0, ident - (1 << 32) if ident >= (1 << 31) else ident)
+RODATA, MSG = pack_rodata(MESSAGES)
 
 
 def _log_msg(asm, name):
-    offset, length = MSG[name]
-    asm.op(MOVI, 1, i=offset)
-    asm.op(MOVI, 2, i=length)
-    _syscall(asm, SOL_LOG)
+    log_msg(asm, MSG, name)
 
 
 def _log_64(asm):
     """Emit sol_log_64_; the caller has already placed values in r1-r5."""
-    _syscall(asm, SOL_LOG_64)
+    log_64(asm)
 
 
 # ---- canonical AST recognizer ---------------------------------------------
@@ -281,91 +255,21 @@ def _emit_slow_fee_fn(asm):
 
 
 def _emit_slow_muldiv_fn(asm):
-    """Exact 128-bit ``floor(a * b / d)`` internal helper (Tiers 2 & 3).
+    """Exact 128-bit ``floor(a * b / d)`` internal helper (Tiers 1-3).
 
     Inputs: ``r2 = a``, ``r3 = b``, ``r4 = d``.
     Output: ``r0 = quotient``, ``r2 = 0`` on success; ``r2 = 1`` on fault
     (``d == 0`` or quotient ``>= 2^64``). Caller's ``r6-r9`` survive via the
-    sBPF v3 hardware call frame.
+    sBPF v3 hardware call frame. Tier 3 divides the product already formed
+    for Tier 2; it does not multiply ``a`` and ``b`` again.
     """
-    op, jmp = asm.op, asm.jmp
+    op = asm.op
     asm.label("slow_muldiv")
-    jmp(JEQI, 4, 0, "smd.fail", 0)
-
-    # Tier 2: exact 64x64->128 product (hi=r8, lo=r0) + exact 2^64 mod d path
-    # whenever hi < qb = floor((2^64 - 1) / d).
-    op(MOV, 5, 4)                     # r5 = d
-    op(MOV, 0, 2)
-    op(MUL, 0, 3)                     # r0 = lo = a * b
-    op(MOVI, 6, i=-1)
-    op(RSHI, 6, i=32)                 # r6 = M32 = 0xffffffff
-    op(MOV, 7, 2)
-    op(AND, 7, 6)                     # r7 = a0
-    op(MOV, 8, 2)
-    op(RSHI, 8, i=32)                 # r8 = a1
-    op(MOV, 9, 3)
-    op(AND, 9, 6)                     # r9 = b0
-    op(MOV, 1, 3)
-    op(RSHI, 1, i=32)                 # r1 = b1
-    # Save original a, b, lo for Tier 3 fallback / exact hi == 0 branch.
-    op(STX, 10, 2, -16)
-    op(STX, 10, 3, -24)
-    op(STX, 10, 0, -32)
-    # Schoolbook upper 64 bits: mid = (t0 >> 32) + (t1 & M32) + t2 <= 2^64 - 2.
-    op(MOV, 0, 7)
-    op(MUL, 0, 9)                     # t0 = a0 * b0
-    op(RSHI, 0, i=32)                 # t0 >> 32
-    op(MUL, 9, 8)                     # t1 = a1 * b0
-    op(MUL, 7, 1)                     # t2 = a0 * b1
-    op(MUL, 8, 1)                     # t3 = a1 * b1
-    op(MOV, 1, 9)
-    op(AND, 1, 6)                     # t1 & M32
-    op(ADD, 0, 1)
-    op(ADD, 0, 7)                     # r0 = mid
-    op(RSHI, 9, i=32)                 # t1 >> 32
-    op(RSHI, 0, i=32)                 # mid >> 32
-    op(ADD, 8, 9)
-    op(ADD, 8, 0)                     # r8 = hi
-    jmp(JGE, 8, 5, "smd.fail")        # hi >= d -> quotient >= 2^64
-
-    # Fast hi == 0 branch inside slow_muldiv.
-    jmp(JNEI, 8, 0, "smd.nonzero", 0)
-    op(LDX, 0, 10, -32)               # r0 = lo
-    op(DIV, 0, 5)                     # q = lo / d
-    op(MOVI, 2, i=0)
-    op(EXIT)
-
-    asm.label("smd.nonzero")
-    # qb = floor((2^64 - 1) / d). If hi < qb:
-    #   r24 = 2^64 - qb * d in [1, d]
-    #   hi * r24 + (lo % d) <= (qb - 1)*d + (d - 1) = qb*d - 1 < 2^64 - 1
-    #   q = hi * qb + (lo / d) + ((hi * r24 + (lo % d)) / d)
-    op(MOVI, 6, i=-1)
-    op(DIV, 6, 5)                     # r6 = qb
-    jmp(JGE, 8, 6, "smd.knuth")
-    op(LDX, 0, 10, -32)               # r0 = lo
-    op(MOV, 1, 6)
-    op(MUL, 1, 5)                     # r1 = qb * d
-    op(MOVI, 7, i=0)
-    op(SUB, 7, 1)                     # r7 = r24 = 2^64 - qb * d
-    op(MUL, 7, 8)                     # r7 = hi * r24
-    op(MOV, 1, 0)
-    op(MOD, 1, 5)                     # r1 = lo % d
-    op(ADD, 7, 1)                     # r7 = hi * r24 + (lo % d)
-    op(DIV, 7, 5)                     # r7 = rem / d
-    op(DIV, 0, 5)                     # r0 = lo / d
-    op(MUL, 8, 6)                     # r8 = hi * qb
-    op(ADD, 0, 8)
-    op(ADD, 0, 7)                     # r0 = exact quotient
-    op(MOVI, 2, i=0)
-    op(EXIT)
-
-    # Tier 3: full exact 128-bit Knuth Algorithm D (reuses emit_muldiv).
-    asm.label("smd.knuth")
-    op(LDX, 6, 10, -16)               # a
-    op(LDX, 7, 10, -24)               # b
-    op(MOV, 8, 5)                     # d
-    emit_muldiv(asm, "smd.fail", slot=-8, short=True, nonzero=True)
+    op(MOV, 6, 2)
+    op(MOV, 7, 3)
+    op(MOV, 8, 4)
+    # The canonical hot path already took Tier 1 when the bounds held.
+    emit_muldiv_tiered(asm, "smd.fail", slot=-8, tier1=False)
     op(MOV, 0, 6)
     op(MOVI, 2, i=0)
     op(EXIT)
@@ -376,8 +280,25 @@ def _emit_slow_muldiv_fn(asm):
     op(EXIT)
 
 
+def _emit_generic_muldiv_fn(asm):
+    """Expressions helper: r6,r7,r8 in; r0 = quotient, r5 = 0/1 fault flag."""
+    op = asm.op
+    asm.label("muldiv")
+    emit_muldiv_tiered(asm, "muldiv.fail", slot=-8)
+    op(MOV, 0, 6)
+    op(MOVI, 5, i=0)
+    op(EXIT)
+    asm.label("muldiv.fail")
+    op(MOVI, 5, i=1)
+    op(EXIT)
+
+
 def _image_fast():
-    """Emit the optimized, semantically exact Arena AMM sBPF v3 image."""
+    """Emit the AST-gated, differentially tested Arena AMM sBPF v3 image.
+
+    This is not a machine-checked exact-ELF proof. Algebraic identities for
+    the fee and 3-tier divider live in ``native/ArenaAmm.lean``.
+    """
     asm = CallAsm()
     op, jmp = asm.op, asm.jmp
 
@@ -440,7 +361,7 @@ def _image_fast():
     # denom = reserve_in + net (checked u64 addition).
     op(MOV, 5, 8)
     op(ADD, 5, 4)                                     # r5 = denom
-    jmp(JLT, 5, 8, "arithmetic_error")                # u64 overflow -> abort
+    jmp(JLT, 5, 8, "overflow_error")                  # u64 overflow -> abort
 
     # Save pool ptr (r1) and tag (r2) across quote; r6-r9 remain untouched.
     op(STX, 10, 1, POOL_S)
@@ -482,7 +403,7 @@ def _image_fast():
     op(MOV, 7, 0)                                     # r7 = quote (survives syscalls)
     op(MOV, 3, 8)                                     # keep old r_in for overflow check
     op(ADD, 8, 6)                                     # r8 = new_in
-    jmp(JLT, 8, 3, "arithmetic_error")                # u64 overflow -> abort
+    jmp(JLT, 8, 3, "overflow_error")                  # u64 overflow -> abort
     op(SUB, 9, 7)                                     # r9 = new_out
 
     op(LDX, 1, 10, POOL_S)
@@ -522,7 +443,7 @@ def _image_fast():
     op(MOV, 3, 9)                                     # reserve_out
     op(MOV, 4, 5)                                     # denom
     asm.call("slow_muldiv")
-    jmp(JNEI, 2, 0, "arithmetic_error", 0)
+    jmp(JNEI, 2, 0, "muldiv_error", 0)
     jmp(JA, 0, 0, "swap.have_quote")
 
     # ---- init -------------------------------------------------------------
@@ -563,9 +484,13 @@ def _image_fast():
         op(MOVI, 0, i=code_val)
         op(EXIT)
 
-    asm.label("arithmetic_error")
+    asm.label("muldiv_error")
     _log_msg(asm, "muldiv")
-    _syscall(asm, ABORT)
+    abort(asm)
+    op(EXIT)
+
+    asm.label("overflow_error")
+    abort(asm)
     op(EXIT)
 
     _emit_slow_fee_fn(asm)
@@ -575,6 +500,12 @@ def _image_fast():
 
 
 # ---- generic AST fallback (for modified kernel sources) -------------------
+
+def _generic_expr(asm, functions):
+    return Expressions(asm, functions, tiered_muldiv=True,
+                       overflow_error="overflow_error",
+                       muldiv_error="muldiv_error")
+
 
 def _image_generic(functions):
     asm = CallAsm()
@@ -610,7 +541,7 @@ def _image_generic(functions):
 
     op(LDX, 2, 10, TAG_S)
     jmp(JEQI, 2, 0, "init", 0)
-    dispatch = Expressions(asm, functions)
+    dispatch = _generic_expr(asm, functions)
     dispatch.guard("uninit_error", [(1, FLAG)])
     op(LDX, 2, 10, TAG_S)
     jmp(JEQI, 2, 0, "swap_xy", 1)
@@ -618,7 +549,7 @@ def _image_generic(functions):
     jmp(JA, 0, 0, "err1")
 
     asm.label("init")
-    init = Expressions(asm, functions)
+    init = _generic_expr(asm, functions)
     init.guard("init_error", [(1, FLAG), (10, A_S), (10, B_S)])
     for name, off in (("init_flag", FLAG), ("init_x", X_OFF), ("init_y", Y_OFF)):
         init.call(name, [A.Ident(name="a0"), A.Ident(name="a1")],
@@ -639,7 +570,7 @@ def _image_generic(functions):
 
     for label, rin, rout in (("swap_xy", X_OFF, Y_OFF), ("swap_yx", Y_OFF, X_OFF)):
         asm.label(label)
-        swap = Expressions(asm, functions)
+        swap = _generic_expr(asm, functions)
         swap.guard("zero_error", [(10, A_S)])
         swap.call("quote", [A.Ident(name="a0"), A.Ident(name="a1"), A.Ident(name="a2")],
                   {"a0": (1, rin), "a1": (1, rout), "a2": (10, A_S)})
@@ -700,13 +631,19 @@ def _image_generic(functions):
     op(MOVI, 0, i=8)
     jmp(JA, 0, 0, "ret")
 
-    asm.label("arithmetic_error")
+    asm.label("muldiv_error")
     _log_msg(asm, "muldiv")
-    _syscall(asm, ABORT)
+    abort(asm)
+    op(EXIT)
+
+    asm.label("overflow_error")
+    abort(asm)
     op(EXIT)
 
     asm.label("ret")
     op(EXIT)
+
+    _emit_generic_muldiv_fn(asm)
 
     for code, dst, src, off, _imm in asm.rows:
         if off in STAGING:

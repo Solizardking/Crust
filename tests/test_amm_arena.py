@@ -17,8 +17,8 @@ from compiler.sbpf_arena_amm import compile_arena_amm  # noqa: E402
 
 SOURCE = (ROOT / "native" / "examples" / "arena_amm.crust").read_text(encoding="utf-8")
 MASK64 = (1 << 64) - 1
-OPT_ELF_SIZE = 3288
-GENERIC_ELF_SIZE = 5424
+OPT_ELF_SIZE = 3152
+GENERIC_ELF_SIZE = 3800
 
 
 class OracleTest(unittest.TestCase):
@@ -87,6 +87,8 @@ class VmGateTest(unittest.TestCase):
         self.assertEqual(row["log_syscall_cu"], 200)
         self.assertLess(receipt["measurements"]["swap_cu_without_log_syscalls"]["mean"], 100.0)
         self.assertLess(receipt["measurements"]["swap_cu"]["mean"], 300.0)
+        cold = {row["name"]: row["cu"] for row in receipt["records"]}
+        self.assertLessEqual(cold["fixture: u64max amount aborts"], 259)
 
     def test_modified_kernel_executes_edited_fee(self):
         import replay
@@ -200,6 +202,87 @@ class VmGateTest(unittest.TestCase):
                 self.assertTrue(r["ok"])
                 self.assertEqual(r["numbers"], o_nums)
             self.assertEqual(post, o_state)
+
+    def test_overflow_abort_does_not_log_muldiv(self):
+        import replay
+        h = replay.Harness(compile_arena_amm(SOURCE))
+        h.set_pool(struct.pack("<3Q", 1, 10**12, 5 * 10**12))
+        r = h.call(1, MASK64, 0)
+        self.assertFalse(r["ok"])
+        self.assertIsNone(r["code"])
+        self.assertFalse(any("mul_div:" in line for line in r["logs"]))
+
+
+class ProofScopeTest(unittest.TestCase):
+    def test_lean_algebra_when_available(self):
+        lean = shutil_which_lean()
+        if lean is None:
+            self.skipTest("Lean 4 is not installed")
+        from prover.lean_audit import audit
+        source = (ROOT / "native" / "ArenaAmm.lean").read_text(encoding="utf-8")
+        theorems = [
+            "Crust.ArenaAmm.fee_decomp_eq_muldiv",
+            "Crust.ArenaAmm.fee_fast_eq_net",
+            "Crust.ArenaAmm.fee_fast_le_input",
+            "Crust.ArenaAmm.tier1_quotient",
+            "Crust.ArenaAmm.tier2_r24_bounds",
+            "Crust.ArenaAmm.tier2_quotient",
+            "Crust.ArenaAmm.tier2_remainder_fits",
+        ]
+        result = audit(lean, source, theorems=theorems, timeout=120)
+        self.assertTrue(result.accepted, result.reason)
+
+    def test_exact_interpreter_corpus_when_z3_available(self):
+        if importlib.util.find_spec("z3") is None:
+            self.skipTest("z3-solver not installed")
+        from verify.arena_exact import replay_corpus
+        report = replay_corpus(compile_arena_amm(SOURCE))
+        self.assertEqual(report["failures"], [])
+        self.assertTrue(report["abort_without_muldiv_log"])
+        self.assertIn("not a symbolic proof", report["claim"])
+
+    def test_exact_replay_requires_slippage_numbers(self):
+        if importlib.util.find_spec("z3") is None:
+            self.skipTest("z3-solver not installed")
+        from verify.arena_exact import replay_corpus
+        from verify.exact import SOL_LOG_64, load
+
+        image = bytearray(compile_arena_amm(SOURCE))
+        code, entry, _ro = load(bytes(image))
+        # Drop the slippage sol_log_64_ that sits immediately before `mov r0, 5`.
+        text_off = None
+        for i, (op, regs, _off, imm) in enumerate(code):
+            if op == 0x85 and regs == 0 and (imm & 0xFFFFFFFF) == SOL_LOG_64:
+                nxt = code[i + 1]
+                if nxt[0] == 0xB7 and (nxt[1] & 15) == 0 and nxt[3] == 5:
+                    # Text follows the two program headers and rodata; locate by decoding.
+                    text_off = i
+                    break
+        self.assertIsNotNone(text_off)
+        # Find the executable segment and NOP that syscall (ja +0).
+        phoff, = struct.unpack_from("<Q", image, 32)
+        count, = struct.unpack_from("<H", image, 56)
+        patched = False
+        for n in range(count):
+            kind, flags, at, _vaddr, _, size, _, _ = struct.unpack_from("<IIQQQQQQ", image, phoff + 56 * n)
+            if kind == 1 and flags & 1:
+                slot = at + text_off * 8
+                image[slot:slot + 8] = struct.pack("<BBhi", 0x05, 0, 0, 0)
+                patched = True
+                break
+        self.assertTrue(patched)
+        report = replay_corpus(bytes(image))
+        self.assertTrue(any("slippage" in failure for failure in report["failures"]), report)
+
+
+def shutil_which_lean():
+    from shutil import which
+    from pathlib import Path as _P
+    found = which("lean")
+    if found:
+        return found
+    elan = _P.home() / ".elan" / "bin" / "lean"
+    return str(elan) if elan.is_file() else None
 
 
 if __name__ == "__main__":
