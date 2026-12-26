@@ -220,12 +220,14 @@ class LedgerView:
     def __init__(self, ledger: dict):
         self.raw = ledger
         self.slots = list(ledger.get("slots") or [])
+        # Slots without "issue_repo" belong to the ledger's own repository.
+        self.repo = ledger.get("repo") or ALLOWED_REPOS[0]
         self.by_issue = {}
         self.by_slot = {}
         for s in self.slots:
             self.by_slot[s.get("slot_id")] = s
             if s.get("issue") is not None:
-                self.by_issue.setdefault(int(s["issue"]), []).append(s)
+                self.by_issue.setdefault(self._issue_key(self.slot_repo(s), s["issue"]), []).append(s)
         self.counts = {k: 0 for k in SLOT_STATUSES}
         self.unknown_status = []
         for s in self.slots:
@@ -244,18 +246,45 @@ class LedgerView:
             if s.get("status") == "active" and cid is not None:
                 self.active_by_account.setdefault(int(cid), []).append(s.get("slot_id"))
 
-    def slots_for_issue(self, number):
-        return self.by_issue.get(int(number), []) if number is not None else []
+    def slot_repo(self, slot: dict) -> str:
+        return str(slot.get("issue_repo") or self.repo)
 
-    def slot_for_pr(self, number):
-        """A delivery PR is linked from pr_url / submission_url / note."""
+    @staticmethod
+    def _issue_key(repo, number):
+        return (str(repo or "").lower(), int(number))
+
+    def slots_for_issue(self, number, repo=None):
+        """Slots whose issue is `number` in `repo` (default: the ledger repository).
+
+        Keyed by (repository, number) so e.g. Solizardking/Crust#3 never resolves
+        to a slot tracked on Solizardking/crust-svm#3.
+        """
         if number is None:
             return []
-        pat = re.compile(r"/(?:pull|issues)/%d(?:\b|$)|\bPR #%d\b" % (int(number), int(number)))
+        return self.by_issue.get(self._issue_key(repo or self.repo, number), [])
+
+    def slot_for_pr(self, number, repo=None):
+        """A delivery PR is linked from pr_url / submission_url / note.
+
+        A full GitHub URL only matches when it names `repo`; a bare "PR #N"
+        reference only matches slots whose issue lives in `repo`.
+        """
+        if number is None:
+            return []
+        repo = str(repo or self.repo)
+        n = int(number)
+        url_pat = re.compile(r"github\.com/([^/\s]+/[^/\s]+)/(?:pull|issues)/%d(?:\b|$)" % n, re.IGNORECASE)
+        bare_pat = re.compile(r"\bPR #%d\b" % n)
         hits = []
         for s in self.slots:
             blob = " ".join(str(s.get(k) or "") for k in ("pr_url", "submission_url", "note", "report_comment_url"))
-            if pat.search(blob):
+            url_repos = {m.lower() for m in url_pat.findall(blob)}
+            if repo.lower() in url_repos:
+                hits.append(s)
+                continue
+            if self.slot_repo(s).lower() != repo.lower():
+                continue
+            if bare_pat.search(blob):
                 hits.append(s)
         return hits
 
@@ -332,10 +361,12 @@ def is_maintainer(login, uid, association=None) -> bool:
     return association in MAINTAINER_ASSOCIATIONS and uid is None
 
 
-def maintainer_replied_after(ev: dict) -> bool:
+def maintainer_answer_times(ev: dict) -> list:
+    """Times of maintainer replies that answer this event (None when undated)."""
     # Compare against the original post time: a maintainer reply that predates an
     # edit still answered the comment, and the edit is handled as a queue update.
     t0 = parse_time(ev.get("created_at") or ev.get("updated_at"))
+    times = []
     for c in ev.get("thread") or []:
         if str(c.get("id")) == str(ev.get("comment_id")):
             continue
@@ -348,21 +379,59 @@ def maintainer_replied_after(ev: dict) -> bool:
             # A maintainer reply counts as an answer when it mentions the author
             # or is the only later maintainer comment on a single-contributor thread.
             if not login or ("@" + login.lower()) in body.lower() or c.get("answers_all"):
-                return True
-    return False
+                times.append(t1)
+    return times
+
+
+def maintainer_replied_after(ev: dict) -> bool:
+    return len(maintainer_answer_times(ev)) > 0
+
+
+def edited_after_maintainer_answer(ev: dict) -> bool:
+    """True when the event itself shows an edit made after the maintainer answer.
+
+    Used on first observation, when no previous state entry exists: the live
+    reader marks action="edited" when updated_at differs from created_at.
+    """
+    updated = parse_time(ev.get("updated_at"))
+    created = parse_time(ev.get("created_at"))
+    was_edited = ev.get("action") == "edited" or (
+        updated is not None and created is not None and updated > created)
+    if not was_edited:
+        return False
+    answers = maintainer_answer_times(ev)
+    if not answers:
+        return False
+    if updated is None or any(t is None for t in answers):
+        # Cannot order the edit against the answer; let the owner re-review.
+        return True
+    return updated > max(answers)
+
+
+def _ref_repo_number(ref, default_repo):
+    """A linked issue reference is a number (in default_repo) or
+    {"repo": ..., "number": ...} / {"issue": ..., "repo": ...}."""
+    if isinstance(ref, dict):
+        num = ref.get("number", ref.get("issue"))
+        return ref.get("repo") or default_repo, num
+    return default_repo, ref
 
 
 def resolve_slot(ev: dict, view: LedgerView):
     number = ev.get("number")
-    slots = view.slots_for_issue(number)
+    repo = ev.get("repo") or view.repo
+    slots = view.slots_for_issue(number, repo)
     if not slots and ev.get("is_pull_request"):
-        slots = view.slot_for_pr(number)
+        slots = view.slot_for_pr(number, repo)
     if not slots:
         refs = list(ev.get("linked_issues") or [])
         if ev.get("linked_issue") is not None:
             refs.append(ev["linked_issue"])
         for ref in refs:
-            slots = view.slots_for_issue(ref)
+            ref_repo, ref_num = _ref_repo_number(ref, repo)
+            if ref_num is None:
+                continue
+            slots = view.slots_for_issue(ref_num, ref_repo)
             if slots:
                 break
     return slots
@@ -461,6 +530,10 @@ def classify(ev: dict, view: LedgerView, state: dict, conflicts: list, allowed_r
 
     # 11. already answered by a maintainer
     if maintainer_replied_after(ev):
+        if not edited and prev is None and edited_after_maintainer_answer(ev):
+            # First observation, but the comment was edited after the answer.
+            edited = True
+            d["reasons"].append("comment edited after the maintainer answer (first observation)")
         if edited:
             d["reasons"].append("edited after a maintainer reply; queue for re-review, no repeat thank-you")
             return done("edited_after_answer", "owner_review", owner=True)
@@ -517,7 +590,9 @@ def classify(ev: dict, view: LedgerView, state: dict, conflicts: list, allowed_r
             res["reasons"].append("edited comment; draft replaces any earlier preview")
         return res
 
-    if is_application or not is_delivery:
+    # Only comments that show application intent take the slot-application
+    # responses; an ordinary question from a non-assignee is not an application.
+    if is_application:
         if held:
             return done("one_active_conflict", "preview", "one_active_conflict", held=held[0])
         if status == "open" or status == "proposed":
@@ -535,7 +610,11 @@ def classify(ev: dict, view: LedgerView, state: dict, conflicts: list, allowed_r
 # --- run ------------------------------------------------------------------------
 
 def sort_key(ev):
-    return (str(ev.get("created_at") or ""), str(ev.get("comment_id") or ev.get("event_id") or ""))
+    # Lifecycle versions of one comment share created_at and id; order them by
+    # updated_at so an edit or deletion is processed after the version it replaces.
+    return (str(ev.get("created_at") or ""), str(ev.get("comment_id") or ev.get("event_id") or ""),
+            str(ev.get("updated_at") or ev.get("created_at") or ""),
+            1 if ev.get("action") == "deleted" else 0)
 
 
 def run(events, ledger, state, site_ledger=None, allowed_repos=ALLOWED_REPOS, service_error=None):
@@ -580,6 +659,13 @@ def run(events, ledger, state, site_ledger=None, allowed_repos=ALLOWED_REPOS, se
                 "reply_url": None,
             }
             log.append(rec)
+            # A later lifecycle version (edit or deletion) of a comment already
+            # handled in this run supersedes its earlier preview and owner item,
+            # even when the latest decision produces no draft. A redelivery of the
+            # same version (duplicate_delivery) leaves the earlier entry alone.
+            if dec["classification"] != "duplicate_delivery" and any(r.get("event_id") == key for r in log[:-1]):
+                previews[:] = [pv for pv in previews if pv["event_id"] != key]
+                owner_items[:] = [oi for oi in owner_items if oi.get("event_id") != key]
             if dec["draft"]:
                 previews.append({"destination": dec["destination"], "event_id": key, "slot_id": dec["slot_id"],
                                  "classification": dec["classification"], "draft": dec["draft"],
@@ -651,35 +737,110 @@ def gh_get(path: str):
         raise ServiceError(f"GET {path.split('?')[0]} returned invalid JSON: {exc}")
 
 
-def fetch_events(repo: str, since: str | None, max_pages: int = 5) -> list:
+FETCH_PAGE_LIMIT = 100  # safety bound per listing; reaching it is reported, never silent
+
+
+def gh_get_list(path: str, max_pages: int = FETCH_PAGE_LIMIT) -> list:
+    """GET every page of a GitHub listing (100 per page).
+
+    Raises ServiceError if the listing is still full at the safety bound, so a
+    truncated snapshot is never processed as if it were complete.
+    """
+    sep = "&" if "?" in path else "?"
+    items = []
+    for page in range(1, max_pages + 1):
+        batch = gh_get(f"{path}{sep}per_page=100&page={page}")
+        if not isinstance(batch, list):
+            raise ServiceError(f"GET {path.split('?')[0]} returned a non-list page")
+        items.extend(batch)
+        if len(batch) < 100:
+            return items
+    # The bound was reached on a full page: look one page ahead to tell a
+    # listing that ends exactly here from one that is truncated.
+    extra = gh_get(f"{path}{sep}per_page=100&page={max_pages + 1}")
+    if extra:
+        raise ServiceError(f"GET {path.split('?')[0]} still had more pages after {max_pages} pages; "
+                           "snapshot incomplete")
+    return items
+
+
+def _since_query(since: str | None) -> str:
+    return f"&since={since}" if since else ""
+
+
+def fetch_events(repo: str, since: str | None, max_pages: int | None = None) -> list:
+    if max_pages is None:
+        max_pages = FETCH_PAGE_LIMIT
+    """Read-only live snapshot: issue/PR comments, PR reviews and inline review comments."""
     if repo not in ALLOWED_REPOS:
         raise PermissionError(f"repository {repo} is not allowlisted")
-    raw = []
+    raw = gh_get_list(f"repos/{repo}/issues/comments?sort=updated&direction=desc{_since_query(since)}", max_pages)
+    raw_review_comments = gh_get_list(
+        f"repos/{repo}/pulls/comments?sort=updated&direction=desc{_since_query(since)}", max_pages)
+    # Review submissions have no repository-wide listing; read them from pull
+    # requests updated in the requested range (newest first, stop before `since`).
+    since_t = parse_time(since)
+    raw_reviews = []  # (pr_number, review)
+    pr_heads_seen = {}
+    sep_done = False
     for page in range(1, max_pages + 1):
-        q = f"repos/{repo}/issues/comments?sort=updated&direction=desc&per_page=100&page={page}"
-        if since:
-            q += f"&since={since}"
-        batch = gh_get(q)
-        raw.extend(batch)
-        if len(batch) < 100:
+        pulls = gh_get(f"repos/{repo}/pulls?state=all&sort=updated&direction=desc&per_page=100&page={page}")
+        if not isinstance(pulls, list):
+            raise ServiceError("GET pulls returned a non-list page")
+        for pr in pulls:
+            upd = parse_time(pr.get("updated_at"))
+            if since_t is not None and upd is not None and upd < since_t:
+                sep_done = True
+                break
+            n = int(pr["number"])
+            pr_heads_seen[n] = (pr.get("head") or {}).get("sha")
+            for rv in gh_get_list(f"repos/{repo}/pulls/{n}/reviews", max_pages):
+                if rv.get("state") == "PENDING" or not rv.get("submitted_at"):
+                    continue
+                sub = parse_time(rv.get("submitted_at"))
+                if since_t is not None and sub is not None and sub < since_t:
+                    continue
+                raw_reviews.append((n, rv))
+        if sep_done or len(pulls) < 100:
             break
+    else:
+        extra = gh_get(f"repos/{repo}/pulls?state=all&sort=updated&direction=desc&per_page=100&page={max_pages + 1}")
+        if extra:
+            raise ServiceError(f"GET pulls still had more pages after {max_pages} pages; snapshot incomplete")
+
     threads, heads, pr_flags, issue_bodies = {}, {}, {}, {}
+
+    def load_thread(number):
+        if number in threads:
+            return
+        issue = gh_get(f"repos/{repo}/issues/{number}")
+        pr_flags[number] = "pull_request" in issue
+        # Cache the body per PR/issue number: a later comment on an earlier
+        # cached PR must read that PR's own body, not the last one fetched.
+        issue_bodies[number] = str(issue.get("body") or "")
+        # All pages: a maintainer answer beyond the first 100 comments must count.
+        thread = list(gh_get_list(f"repos/{repo}/issues/{number}/comments", max_pages))
+        if pr_flags[number]:
+            thread += gh_get_list(f"repos/{repo}/pulls/{number}/comments", max_pages)
+            thread += [rv for rv in gh_get_list(f"repos/{repo}/pulls/{number}/reviews", max_pages)
+                       if rv.get("state") != "PENDING" and rv.get("submitted_at")]
+            heads[number] = pr_heads_seen.get(number) or gh_get(f"repos/{repo}/pulls/{number}")["head"]["sha"]
+        threads[number] = [{"id": t["id"], "author_login": (t.get("user") or {}).get("login"),
+                            "author_id": (t.get("user") or {}).get("id"),
+                            "author_association": t.get("author_association"),
+                            "created_at": t.get("created_at") or t.get("submitted_at"),
+                            "body": t.get("body") or ""} for t in thread]
+
+    def linked_for(number):
+        if pr_flags[number]:
+            # Delivery PRs name their bounty issue (e.g. "refs #549").
+            return [int(x) for x in re.findall(r"#(\d+)", issue_bodies.get(number, ""))] or None
+        return None
+
     events = []
     for c in raw:
         number = int(c["issue_url"].rstrip("/").split("/")[-1])
-        if number not in threads:
-            issue = gh_get(f"repos/{repo}/issues/{number}")
-            pr_flags[number] = "pull_request" in issue
-            # Cache the body per PR/issue number: a later comment on an earlier
-            # cached PR must read that PR's own body, not the last one fetched.
-            issue_bodies[number] = str(issue.get("body") or "")
-            threads[number] = gh_get(f"repos/{repo}/issues/{number}/comments?per_page=100")
-            if pr_flags[number]:
-                heads[number] = gh_get(f"repos/{repo}/pulls/{number}")["head"]["sha"]
-        linked = None
-        if pr_flags[number]:
-            # Delivery PRs name their bounty issue (e.g. "refs #549").
-            linked = [int(x) for x in re.findall(r"#(\d+)", issue_bodies.get(number, ""))] or None
+        load_thread(number)
         events.append({
             "event_id": c["id"], "kind": "issue_comment",
             "action": "edited" if c.get("updated_at") != c.get("created_at") else "created",
@@ -688,11 +849,35 @@ def fetch_events(repo: str, since: str | None, max_pages: int = 5) -> list:
             "author_login": (c.get("user") or {}).get("login"), "author_id": (c.get("user") or {}).get("id"),
             "author_type": (c.get("user") or {}).get("type"), "author_association": c.get("author_association"),
             "created_at": c.get("created_at"), "updated_at": c.get("updated_at"), "body": c.get("body") or "",
-            "current_head_sha": heads.get(number), "linked_issues": linked,
-            "thread": [{"id": t["id"], "author_login": (t.get("user") or {}).get("login"),
-                        "author_id": (t.get("user") or {}).get("id"),
-                        "author_association": t.get("author_association"), "created_at": t.get("created_at"),
-                        "body": t.get("body") or ""} for t in threads[number]],
+            "current_head_sha": heads.get(number), "linked_issues": linked_for(number),
+            "thread": threads[number],
+        })
+    for c in raw_review_comments:
+        number = int(c["pull_request_url"].rstrip("/").split("/")[-1])
+        load_thread(number)
+        events.append({
+            "event_id": c["id"], "kind": "review_comment",
+            "action": "edited" if c.get("updated_at") != c.get("created_at") else "created",
+            "repo": repo, "number": number, "is_pull_request": True,
+            "comment_id": c["id"], "url": c["html_url"],
+            "author_login": (c.get("user") or {}).get("login"), "author_id": (c.get("user") or {}).get("id"),
+            "author_type": (c.get("user") or {}).get("type"), "author_association": c.get("author_association"),
+            "created_at": c.get("created_at"), "updated_at": c.get("updated_at"), "body": c.get("body") or "",
+            "head_sha": c.get("commit_id"), "current_head_sha": heads.get(number),
+            "linked_issues": linked_for(number), "thread": threads[number],
+        })
+    for number, rv in raw_reviews:
+        load_thread(number)
+        events.append({
+            "event_id": rv["id"], "kind": "review", "action": "created",
+            "repo": repo, "number": number, "is_pull_request": True,
+            "comment_id": rv["id"], "url": rv.get("html_url"),
+            "author_login": (rv.get("user") or {}).get("login"), "author_id": (rv.get("user") or {}).get("id"),
+            "author_type": (rv.get("user") or {}).get("type"), "author_association": rv.get("author_association"),
+            "created_at": rv.get("submitted_at"), "updated_at": rv.get("submitted_at"),
+            "body": rv.get("body") or "", "review_state": rv.get("state"),
+            "head_sha": rv.get("commit_id"), "current_head_sha": heads.get(number),
+            "linked_issues": linked_for(number), "thread": threads[number],
         })
     return events
 
