@@ -47,17 +47,30 @@ class PerpsResearchTests(unittest.TestCase):
         for key in ("live_router", "quote_validity", "custody", "returns", "deployed_code_proof"):
             self.assertIs(rec[key], False)
 
-    def test_funded_perps_slots_are_open_commitments(self) -> None:
+    def test_funded_perps_slots_keep_terms_through_lifecycle(self) -> None:
         ledger = json.loads((ROOT.parent.parent / "bounties" / "ledger.json").read_text(encoding="utf-8"))
         slots = {s["slot_id"]: s for s in ledger["slots"]}
         for sid in ("PERPS-01", "PERPS-02", "PERPS-03", "PERPS-04", "PERPS-05"):
             slot = slots[sid]
-            self.assertEqual(slot["status"], "open")
-            self.assertEqual(slot["stage"], "open_for_activation")
+            # Stable funding terms hold in every lifecycle state.
+            self.assertEqual(slot["slot_id"], sid)
+            self.assertTrue(isinstance(slot["title"], str) and slot["title"].startswith("Crust Perps: "), sid)
+            self.assertEqual(slot["round"], 18)
             self.assertEqual(slot["reward_sol"], 0.25)
             self.assertEqual(slot["reward_label"], "0.25 SOL")
-            self.assertIsNone(slot["contributor"])
-            self.assertIsNone(slot["tx_signature"])
+            self.assertIs(slot["claim_require_star_and_fork"], False)
+            # Lifecycle invariants depend on status instead of freezing "open".
+            status = slot["status"]
+            self.assertIn(status, ("open", "active", "accepted", "paid"), sid)
+            if status == "open":
+                self.assertEqual(slot["stage"], "open_for_activation", sid)
+                self.assertIsNone(slot["contributor"], sid)
+                self.assertIsNone(slot["tx_signature"], sid)
+            elif status in ("active", "accepted"):
+                self.assertTrue(isinstance(slot["contributor"], str) and slot["contributor"].strip(), sid)
+                self.assertIsNone(slot["tx_signature"], sid)
+            else:
+                self.assertTrue(isinstance(slot["tx_signature"], str) and slot["tx_signature"].strip(), sid)
             self.assertIn("https://crust.trade/claim", slot["note"])
             self.assertIn("no DMs", slot["note"])
             self.assertIn("exploit", slot["note"].lower())
