@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T15:23:58Z",
+  "snapshot": "2026-12-26T15:36:38Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -161,9 +161,11 @@
           "slot_id": "JUP-01",
           "title": "Jupiter: deterministic fictional quote normalization",
           "issue": "https://github.com/Solizardking/Crust/issues/650",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/711",
+            "https://github.com/Solizardking/Crust/pull/711#issuecomment-8096742356",
             "https://github.com/Solizardking/Crust/issues/650#issuecomment-8084469036"
           ]
         }

@@ -830,12 +830,14 @@
       "contributor": "Ashlad77",
       "issue_url": "https://github.com/Solizardking/Crust/issues/650",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/711",
+        "https://github.com/Solizardking/Crust/pull/711#issuecomment-8096742356",
         "https://github.com/Solizardking/Crust/issues/650#issuecomment-8084469036"
       ],
       "reward_sol": 0.25,
       "slot_id": "JUP-01",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Jupiter: deterministic fictional quote normalization"
     },
     {
@@ -1834,5 +1836,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T15:23:58Z"
+  "snapshot": "2026-12-26T15:36:38Z"
 }
