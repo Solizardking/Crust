@@ -66,6 +66,7 @@ class StandaloneGen:
         self.live_after = set()
         self.reads_left = {}
         self.cache = []
+        self.cache_refs = {}
         self.nest = 0
         self.live_out = set()
         self.rels = set()
@@ -80,7 +81,14 @@ class StandaloneGen:
         return r
 
     def release(self, val, keep=None):
-        if val is None or val.cached or (keep is not None and val.reg == keep):
+        if val is None or (keep is not None and val.reg == keep):
+            return
+        if val.cached:
+            n = self.cache_refs.get(val.reg, 0)
+            if n > 1:
+                self.cache_refs[val.reg] = n - 1
+            else:
+                self.cache_refs.pop(val.reg, None)
             return
         if val.owned and val.reg not in self.pinned and val.reg not in self.free:
             self.free.append(val.reg)
@@ -120,9 +128,12 @@ class StandaloneGen:
         """Register that may hold this value's result: itself if it is a temporary,
         or a named register whose name is dead after this use."""
         if val.cached:
-            if not self.contains_cached(other, val.reg):
+            if self.cache_refs.get(val.reg, 0) <= 1 and not self.contains_cached(other, val.reg):
                 self.cache = [(n, v) for n, v in self.cache if v.reg != val.reg]
                 self.pinned.discard(val.reg)
+                self.cache_refs.pop(val.reg, None)
+                val.cached = False
+                val.owned = True
                 return val.reg
             r = self.alloc()
             self.asm.op(MOV, r, val.reg)
@@ -212,22 +223,24 @@ class StandaloneGen:
         return False
 
     def _snap_state(self):
-        return (list(self.cache), set(self.pinned), list(self.free), dict(self.names))
+        return (list(self.cache), dict(self.cache_refs), set(self.pinned), list(self.free), dict(self.names))
 
     def _restore_state(self, snap):
-        cache, pinned, free, names = snap
+        cache, cache_refs, pinned, free, names = snap
         self.cache = list(cache)
+        self.cache_refs = dict(cache_refs)
         self.pinned = set(pinned)
         self.free = list(free)
         self.names = dict(names)
 
     def _join_state(self, base, *branch_caches):
-        base_cache, _, _, base_names = base
+        base_cache, _, _, _, base_names = base
         surviving = []
         for node, val in base_cache:
             if all(any(bv.reg == val.reg and self.same(bn, node) for bn, bv in bc) for bc in branch_caches):
                 surviving.append((node, val))
         self.cache = surviving
+        self.cache_refs = {}
         self.names = dict(base_names)
         self.pinned = set(self.names.values()) | {v.reg for _, v in surviving}
         self.free = [r for r in POOL if r not in self.pinned]
@@ -264,6 +277,7 @@ class StandaloneGen:
                 if not val.owned:
                     r = self.alloc()
                     self.asm.op(MOV, r, val.reg)
+                    self.release(val, r)
                     val = Val(r, val.lo, val.hi, True)
                 self.names[s.name] = val.reg
                 self.pinned.add(val.reg)
@@ -423,6 +437,7 @@ class StandaloneGen:
             val = self.expr(node.expr)
             reg = self.clobber(val, None)
             self.asm.op(XORI, reg, i=-1)
+            self.release(val, reg)
             return Val(reg, 0, U64, True)
         if isinstance(node, (A.Compare, A.Unary, A.BinOp)):
             r = self.alloc()
@@ -559,9 +574,26 @@ class StandaloneGen:
         av = self.expr(a)
         bv = self.expr(b)
         mv = self.expr(m)
-        # Result lands in a's register when a is dead afterwards and b does not read it.
-        if av.owned or (av.name and self.reads_left.get(av.name, 0) == 0 and av.name not in self.used(b) and av.name not in self.used(m) and av.name not in self.live_after):
+        # Result lands in a's register when a is exclusively owned or dead afterwards.
+        if av.owned or (
+            av.cached
+            and self.cache_refs.get(av.reg, 0) <= 1
+            and not self.contains_cached(b, av.reg)
+            and not self.contains_cached(m, av.reg)
+        ) or (
+            av.name
+            and self.reads_left.get(av.name, 0) == 0
+            and av.name not in self.used(b)
+            and av.name not in self.used(m)
+            and av.name not in self.live_after
+        ):
             reg = av.reg
+            if av.cached:
+                self.cache = [(n, v) for n, v in self.cache if v.reg != reg]
+                self.pinned.discard(reg)
+                self.cache_refs.pop(reg, None)
+                av.cached = False
+                av.owned = True
         else:
             reg = self.alloc()
             self.asm.op(MOV, reg, av.reg)
@@ -594,6 +626,7 @@ class StandaloneGen:
             return None
         for cached_node, val in self.cache:
             if self.same(cached_node, node):
+                self.cache_refs[val.reg] = self.cache_refs.get(val.reg, 0) + 1
                 return Val(val.reg, val.lo, val.hi, False, cached=True)
         return None
 
@@ -604,6 +637,7 @@ class StandaloneGen:
             return val
         self.pinned.add(val.reg)
         self.cache.append((node, Val(val.reg, val.lo, val.hi, True)))
+        self.cache_refs[val.reg] = self.cache_refs.get(val.reg, 0) + 1
         return Val(val.reg, val.lo, val.hi, False, cached=True)
 
     def cache_clear(self):
@@ -612,6 +646,7 @@ class StandaloneGen:
             if val.reg not in self.free and val.reg not in self.names.values():
                 self.free.append(val.reg)
         self.cache = []
+        self.cache_refs = {}
 
     def binop(self, node):
         return self.cache_store(node, self.binop_uncached(node))
@@ -629,8 +664,15 @@ class StandaloneGen:
             if lv.name and (pending > 0 or lv.name in self.live_after):
                 reg = self.alloc()
                 self.asm.op(MOV, reg, lv.reg)
-            elif lv.owned or lv.cached:
+            elif lv.owned or (lv.cached and self.cache_refs.get(lv.reg, 0) <= 1):
                 reg = lv.reg
+                if lv.cached:
+                    self.cache = [(n, v) for n, v in self.cache if v.reg != reg]
+                    if reg not in self.names.values():
+                        self.pinned.discard(reg)
+                    self.cache_refs.pop(reg, None)
+                    lv.cached = False
+                    lv.owned = True
             elif lv.name and pending <= 0 and lv.name not in self.live_after:
                 reg = lv.reg
             else:

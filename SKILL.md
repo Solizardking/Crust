@@ -156,6 +156,15 @@ See [Crust Solana Clawd Yield Farming Agent](https://github.com/Solizardking/Cru
 | `crust_farm_evidence` | Lists relevant research evidence and its limitations |
 | `crust_farm_simulate` | Models fictional deposit and withdrawal balances; no real transactions |
 
+## Imperial research preview (read-only)
+
+Independent paper-only schema and evidence lookup for the Imperial × Crust fictional showcase. These tools do not call Imperial APIs, read accounts, route orders, or change Clerk OAuth.
+
+| Tool | What it does |
+| --- | --- |
+| `crust_imp_schema` | Returns a bundled fictional fixture schema and freshness; not a live Imperial API schema |
+| `crust_imp_evidence` | Returns bundled paper-only evidence for one IMP lane; no accounts, wallets, routing, or orders |
+
 ## Read the research notes and bounties
 
 Research tools read the bundled evidence. Bounty tools read the public board when reachable, explicitly label cached snapshots, and never activate slots or pay.
@@ -168,8 +177,13 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_research_get` | Returns a pinned reference to one note's paper |
 | `crust_research_evidence` | Returns a note's committed receipts and artifact hashes, without running the proof again |
 | `crust_research_status` | Returns a note's recorded verification and independent review status |
-| `crust_bounty_list` | Lists current open bounties, with source and freshness |
+| `crust_bounty_list` | Lists current open bounties, with source and freshness. Optional `track`, `status` (default `open`), `keyword`, `limit` (1-50), `cursor`/`offset` return a filtered public list |
 | `crust_bounty_status` | Returns a current slot by ID, or the SVM Notes snapshot when no ID is supplied |
+| `crust_bounty_overview` | Returns public board totals, accepted-plus-paid progress toward 100, freshness, and board/claim URLs; no private claim data |
+| `crust_bounty_detail` | Explains one public slot's status, lifecycle stage, availability, scope and GitHub links; non-binding |
+| `crust_bounty_tracks` | Aggregates public slot counts by track family derived from slot ID prefixes |
+| `crust_compiler_info` | Describes compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF); not a general-purpose SVM compiler; includes Crustium research-prototype status |
+| `crust_launch_discovery` | Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example: devnet / TEST ONLY / no real funds, mainnet NO-GO; live public listing or labeled snapshot; no signing, wallet or deployment |
 
 ## Install with MCP guidance
 

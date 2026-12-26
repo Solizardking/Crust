@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T16:29:03Z",
+  "snapshot": "2026-12-26T18:10:55Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -113,9 +113,11 @@
           "slot_id": "R17-05",
           "title": "Round 17: cross-document consistency note",
           "issue": "https://github.com/Solizardking/Crust/issues/716",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/740",
+            "https://github.com/Solizardking/Crust/pull/740#issuecomment-8099851926",
             "https://github.com/Solizardking/Crust/issues/716#issuecomment-8097515489"
           ]
         }
@@ -189,9 +191,11 @@
           "slot_id": "R17-03",
           "title": "Round 17: TCB evidence taxonomy glossary",
           "issue": "https://github.com/Solizardking/Crust/issues/714",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/739",
+            "https://github.com/Solizardking/Crust/pull/739#issuecomment-8099279193",
             "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049"
           ]
         }
@@ -211,6 +215,22 @@
             "https://github.com/Solizardking/Crust/pull/612",
             "https://github.com/Solizardking/Crust/pull/612#issuecomment-8095000806",
             "https://github.com/Solizardking/Crust/issues/521#issuecomment-8071797582"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "bebek22-jpg",
+      "bounties": [
+        {
+          "slot_id": "IMP-01",
+          "title": "Imperial × Crust: documentation and version matrix",
+          "issue": "https://github.com/Solizardking/Crust/issues/764",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/764#issuecomment-8099863454"
           ]
         }
       ],
@@ -467,6 +487,22 @@
       "community_entries": []
     },
     {
+      "github": "deveshreddyp",
+      "bounties": [
+        {
+          "slot_id": "IMP-04",
+          "title": "Imperial × Crust: read-only schema and evidence lookup",
+          "issue": "https://github.com/Solizardking/Crust/issues/767",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/767#issuecomment-8099864157"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "devtino2605",
       "bounties": [
         {
@@ -573,6 +609,22 @@
       "community_entries": []
     },
     {
+      "github": "eliviafiaa-ai",
+      "bounties": [
+        {
+          "slot_id": "IMP-03",
+          "title": "Imperial × Crust: fictional fee and funding display",
+          "issue": "https://github.com/Solizardking/Crust/issues/766",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/766#issuecomment-8099863803"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "FandeadAlter",
       "bounties": [
         {
@@ -649,6 +701,22 @@
       "community_entries": []
     },
     {
+      "github": "franklin52448-max",
+      "bounties": [
+        {
+          "slot_id": "IMP-05",
+          "title": "Imperial × Crust: static paper-only evidence view",
+          "issue": "https://github.com/Solizardking/Crust/issues/768",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/768#issuecomment-8099864504"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "GalleylaCryptoCurrancy",
       "bounties": [
         {
@@ -683,6 +751,18 @@
             "https://github.com/Solizardking/Crust/pull/720",
             "https://github.com/Solizardking/Crust/pull/720#issuecomment-8097491545",
             "https://github.com/Solizardking/Crust/issues/715#issuecomment-8096687888"
+          ]
+        },
+        {
+          "slot_id": "PERPS-03",
+          "title": "Crust Perps: replay receipts",
+          "issue": "https://github.com/Solizardking/Crust/issues/761",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/778",
+            "https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415",
+            "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
           ]
         }
       ],
@@ -813,6 +893,16 @@
             "https://github.com/Solizardking/Crust/pull/529#issuecomment-8076363718",
             "https://github.com/Solizardking/Crust/issues/515#issuecomment-8071796759"
           ]
+        },
+        {
+          "slot_id": "PERPS-01",
+          "title": "Crust Perps: record schema and provenance",
+          "issue": "https://github.com/Solizardking/Crust/issues/759",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/759#issuecomment-8098918233"
+          ]
         }
       ],
       "community_entries": []
@@ -906,6 +996,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/485#issuecomment-8067733959"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Mrgon134",
+      "bounties": [
+        {
+          "slot_id": "BOT-02",
+          "title": "Crust Bot: offline CTC1 replay and exact-ELF verification reproduction",
+          "issue": "https://github.com/Solizardking/Crust/issues/665",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/665#issuecomment-8099864809"
           ]
         }
       ],
@@ -1296,6 +1402,22 @@
       "community_entries": []
     },
     {
+      "github": "Shbryuu",
+      "bounties": [
+        {
+          "slot_id": "BOT-03",
+          "title": "Crust Bot: MCP, bounty API and Studio read-only surface verification",
+          "issue": "https://github.com/Solizardking/Crust/issues/666",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/666#issuecomment-8099865089"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "shiki8505-web",
       "bounties": [
         {
@@ -1336,9 +1458,11 @@
           "slot_id": "R17-02",
           "title": "Round 17: checksum and version provenance table",
           "issue": "https://github.com/Solizardking/Crust/issues/713",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/776",
+            "https://github.com/Solizardking/Crust/pull/776#issuecomment-8099851222",
             "https://github.com/Solizardking/Crust/issues/713#issuecomment-8097801130"
           ]
         }
@@ -1523,6 +1647,17 @@
             "https://github.com/Solizardking/Crust/pull/690#issuecomment-8095000369",
             "https://github.com/Solizardking/Crust/issues/664#issuecomment-8086462446"
           ]
+        },
+        {
+          "slot_id": "PERPS-05",
+          "title": "Crust Perps: independent review",
+          "issue": "https://github.com/Solizardking/Crust/issues/763",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/763#issuecomment-8099851558",
+            "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
+          ]
         }
       ],
       "community_entries": []
@@ -1582,9 +1717,11 @@
           "slot_id": "R17-01",
           "title": "Round 17: documentation of assurance scope",
           "issue": "https://github.com/Solizardking/Crust/issues/712",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/737",
+            "https://github.com/Solizardking/Crust/pull/737#issuecomment-8098230548",
             "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
           ]
         }

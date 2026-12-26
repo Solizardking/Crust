@@ -86,7 +86,7 @@ class ToolchainTests(unittest.TestCase):
         self.assertTrue(call("crust_check", {"source": "fn f() -> u64 { 1 }"})["structuredContent"]["ok"])
         self.assertTrue(call("crust_check", {"source": "x", "path": "/etc/passwd"})["isError"])
         self.assertTrue(call("crust_check", {})["isError"])
-        self.assertEqual(call("crust_targets", {})["structuredContent"]["count"], 14)
+        self.assertEqual(call("crust_targets", {})["structuredContent"]["count"], 15)
         with patch.object(hub, "_TOOL_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
             call("crust_check", {"source": "fn f() -> u64 { 1 }"})
             status, _ = hub.mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",

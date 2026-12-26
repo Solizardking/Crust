@@ -219,5 +219,43 @@ instruction calc(state: mut State, x: u64, y: u64, a: u64, b: u64, c: u64, d: u6
         self.assertTrue(p.equal(lo, lo))
 
 
+    def test_live_cached_operand_is_not_destructively_reused(self):
+        c1 = """standalone program c1;
+account State { result: u64, }
+instruction calc(state: mut State, x: u64, y: u64) {
+    require x <= 100;
+    require y <= 100;
+    require (x + y) == ((x + y) & 7);
+    state.result = x + y;
+}
+"""
+        b1 = compile_program(c1)
+        self.assertEqual(prove_program(c1, b1)["status"], "proved")
+
+        c2 = """standalone program c2;
+account State { result: u64, }
+instruction calc(state: mut State, x: u64, y: u64, z: u64) {
+    require x <= 100;
+    require y <= 100;
+    state.result = ((x + y) & z) | (((x + y) & 7) & ~z);
+}
+"""
+        b2 = compile_program(c2)
+        self.assertEqual(prove_program(c2, b2)["status"], "proved")
+
+    def test_checked_lean_rejects_bitwise_operators_cleanly(self):
+        from compiler.codegen_lean import generate_checked_module
+        from compiler.parser import parse_source
+        from compiler.typecheck import check_module
+
+        for expr in ("x & 7", "x | 7", "x ^ 7", "~x"):
+            with self.subTest(expr=expr):
+                src = f"fn f(x: u64) -> u64 {{ {expr} }}"
+                mod = parse_source(src)
+                check_module(mod)
+                with self.assertRaises(CompileError):
+                    generate_checked_module(mod, "BitwiseTest")
+
+
 if __name__ == "__main__":
     unittest.main()

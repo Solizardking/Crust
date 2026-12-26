@@ -9,6 +9,7 @@ import struct
 from dataclasses import dataclass
 
 from . import ast_nodes as A
+from . import phase_timing
 from .errors import CompileError
 from .program import (ERR_ACCOUNT, ERR_ARITHMETIC, ERR_FUNDS, ERR_NO_MATCH, ERR_USED, MARK_RENT, SIGNS, SYSTEM_SIZES,
                       TOKEN_FIELDS, TOKEN_PROGRAM_BYTES, TOKENS, WRITES, Assign, Field, IfStmt, Mark, Require, Send,
@@ -95,6 +96,7 @@ class _Gen:
     def build(self):
         if self.optimize:
             self.fast_paths()
+        started = phase_timing.start()
         for ins in self.program.instructions:
             for layout in layouts(ins, self.sizes):
                 self.instruction(layout)
@@ -104,9 +106,12 @@ class _Gen:
             self.asm.label(label)
             self.op(MOVI, 0, i=code)
             self.op(EXIT)
-        return self.divide_routine() if self.uses_divide else None
+        divider = self.divide_routine() if self.uses_divide else None
+        phase_timing.stop("emit.ordinary", started)
+        return divider
 
     def fast_paths(self):
+        started = phase_timing.start()
         plans, slow, payers = [], self.asm.fresh("slow"), set()
         for ins in self.program.instructions:
             for layout in layouts(ins, self.sizes) if ins.fast else ():
@@ -123,8 +128,11 @@ class _Gen:
                     except Leave:
                         pass
         if plans:
+            emit_started = phase_timing.start()
             dispatch(self, plans, 0, slow)
             self.asm.label(slow)
+            phase_timing.stop("emit.fast", emit_started)
+        phase_timing.stop("fast_paths", started)
 
     def rare(self, ins, statements):
         """The end of a fast instruction that seldom runs: ordinary code, with everything in memory."""
@@ -806,16 +814,23 @@ def compile_program(source, network="both", optimize=False):
     network's layout, so the ELF is smaller and runs only there.
     ``optimize`` keeps values in registers; see ``program_opt``.
     """
+    started = phase_timing.start()
     program = parse_program(source)
+    phase_timing.stop("parse_and_typecheck", started)
     if getattr(program, "standalone", False):
         from .standalone_sbpf import compile_standalone
         return Build(compile_standalone(program), program, None, ())
+    started = phase_timing.start()
     gen = _Gen(program, network_sizes(network), optimize)
     divider = gen.build()
+    phase_timing.stop("allocate_and_emit", started)
+    started = phase_timing.start()
     try:
-        return Build(elf(gen.asm.code()), program, divider, tuple(gen.cores))
+        build = Build(elf(gen.asm.code()), program, divider, tuple(gen.cores))
     except struct.error:
         raise CompileError("this program is too large for one build") from None
+    phase_timing.stop("elf_pack", started)
+    return build
 
 
 def compile_program_elf(source, network="both"):
