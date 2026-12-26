@@ -168,8 +168,11 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_research_get` | Returns a pinned reference to one note's paper |
 | `crust_research_evidence` | Returns a note's committed receipts and artifact hashes, without running the proof again |
 | `crust_research_status` | Returns a note's recorded verification and independent review status |
-| `crust_bounty_list` | Lists current open bounties, with source and freshness |
+| `crust_bounty_list` | Lists current open bounties, with source and freshness. Optional `track`, `status` (default `open`), `keyword`, `limit` (1-50), `cursor`/`offset` return a filtered public list |
 | `crust_bounty_status` | Returns a current slot by ID, or the SVM Notes snapshot when no ID is supplied |
+| `crust_bounty_overview` | Returns public board totals, accepted-plus-paid progress toward 100, freshness, and board/claim URLs; no private claim data |
+| `crust_bounty_detail` | Explains one public slot's status, lifecycle stage, availability, scope and GitHub links; non-binding |
+| `crust_bounty_tracks` | Aggregates public slot counts by track family derived from slot ID prefixes |
 
 ## Install with MCP guidance
 
