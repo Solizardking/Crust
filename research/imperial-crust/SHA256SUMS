@@ -34,6 +34,6 @@ f79421eb0ebc8e25b0f76437797a7e0b5f0d132a71ad6338a12a81a31d518f20  ./schema/cost-
 a88000f873ff4d3f485d2fd41a97e7ad953a65f20965acb4a6612478c5342d67  ./schema/market-record.schema.json  # pragma: allowlist secret
 d5a1fcb560918184b29d1d05eb96ff628331f0772790da086f94c93fd3d3bf73  ./showcase/evidence.json  # pragma: allowlist secret
 6041cad03122deb6d367a70d351f1a6e87be30df37ee2f342ef6af9b0a7bbe79  ./showcase/index.html  # pragma: allowlist secret
-b3382a5b442eda0349a5332cbd01cca35c382446a3504ccdd3bc91d418abca1b  ./SOURCES.md  # pragma: allowlist secret
+963c854c4c5b3e431c4572bdb3f31a4e272d1bf53edbe62579ab942bc8159b38  ./SOURCES.md  # pragma: allowlist secret
 40280d10b234f922e1d3c7e23271654328790243d9d8bf6808912057c66bc79a  ./tests/test_imp.py  # pragma: allowlist secret
 fd68ea3729069fc61d45387eaa244ee27ce06e9b5c7a2db0bcc02f54a8d8ef0e  ./IMP-04-results.md  # pragma: allowlist secret
