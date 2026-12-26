@@ -1,0 +1,6 @@
+.deps/
+.work/
+.lake/
+lake-manifest.json
+__pycache__/
+.DS_Store
