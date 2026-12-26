@@ -540,7 +540,9 @@ class Machine:
             raise Unproved("write at an unknown or unaligned address")
         if INPUT <= addr < INPUT + (1 << 20):
             self.stores[addr - INPUT] = value
-        elif STACK - (8 << 12) <= addr < STACK:
+        elif (isinstance(self.reg[10], int)
+              and STACK - (1 << 12) <= addr < self.reg[10]):
+            # Stack grows upward: entry r10 is STACK, each call adds 4 KiB.
             self.stack[addr] = value
         else:
             raise Unproved(f"write outside the input and stack at {addr:#x}")
@@ -750,10 +752,10 @@ class Machine:
                 if len(self.calls) == 8:
                     raise Unproved("calls nested too deeply")
                 self.calls.append((pc + 1, R[6:11]))
-                # sBPF v3 gives the callee a fresh 4 KiB frame below the caller's r10.
+                # sBPF fixed frames advance upward, as in verify/sbpf.py Engine.run.
                 if not isinstance(R[10], int):
                     raise Unproved("internal call with an unknown frame pointer")
-                R[10] = R[10] - (1 << 12)
+                R[10] = R[10] + (1 << 12)
                 pc += 1 + imm
                 continue
             if op == 0x85 and s == 0 and imm & 0xFFFFFFFF == SOL_LOG:

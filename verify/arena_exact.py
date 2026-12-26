@@ -69,14 +69,20 @@ def replay_corpus(elf, limit=8192):
         except Unproved as error:
             failures.append(f"{call['name']}: interpreter left the model ({error})")
             continue
+        nums = _numbers(machine.logs)
         if call["code"] == 0:
             post = (machine.final(96), machine.final(104), machine.final(112))
-            nums = _numbers(machine.logs)
             if kind != "exit" or machine.reg[0] != 0 or post != tuple(call["state"]) or nums != call["numbers"]:
                 failures.append(f"{call['name']}: interpreter disagreed with the oracle")
             state = call["state"]
-        elif kind != "exit" or machine.reg[0] != call["code"]:
-            failures.append(f"{call['name']}: expected code {call['code']}, got {kind} {machine.reg[0]}")
+        else:
+            # Failed transactions roll back account writes; the committed pool
+            # is the pre-call state. Slippage still has to emit its numbers line.
+            if (kind != "exit" or machine.reg[0] != call["code"]
+                    or nums != call["numbers"] or tuple(call["state"]) != tuple(state)):
+                failures.append(
+                    f"{call['name']}: expected code {call['code']} numbers {call['numbers']} "
+                    f"rolled-back state {state}, got {kind} {machine.reg[0]} {nums}")
     abort = Machine(elf, Bytes(serialize((1, 10**12, 5 * 10**12), 1, (1 << 64) - 1, 0)))
     try:
         kind, _pc = abort.run(limit=limit)

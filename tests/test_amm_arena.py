@@ -241,6 +241,39 @@ class ProofScopeTest(unittest.TestCase):
         self.assertTrue(report["abort_without_muldiv_log"])
         self.assertIn("not a symbolic proof", report["claim"])
 
+    def test_exact_replay_requires_slippage_numbers(self):
+        if importlib.util.find_spec("z3") is None:
+            self.skipTest("z3-solver not installed")
+        from verify.arena_exact import replay_corpus
+        from verify.exact import SOL_LOG_64, load
+
+        image = bytearray(compile_arena_amm(SOURCE))
+        code, entry, _ro = load(bytes(image))
+        # Drop the slippage sol_log_64_ that sits immediately before `mov r0, 5`.
+        text_off = None
+        for i, (op, regs, _off, imm) in enumerate(code):
+            if op == 0x85 and regs == 0 and (imm & 0xFFFFFFFF) == SOL_LOG_64:
+                nxt = code[i + 1]
+                if nxt[0] == 0xB7 and (nxt[1] & 15) == 0 and nxt[3] == 5:
+                    # Text follows the two program headers and rodata; locate by decoding.
+                    text_off = i
+                    break
+        self.assertIsNotNone(text_off)
+        # Find the executable segment and NOP that syscall (ja +0).
+        phoff, = struct.unpack_from("<Q", image, 32)
+        count, = struct.unpack_from("<H", image, 56)
+        patched = False
+        for n in range(count):
+            kind, flags, at, _vaddr, _, size, _, _ = struct.unpack_from("<IIQQQQQQ", image, phoff + 56 * n)
+            if kind == 1 and flags & 1:
+                slot = at + text_off * 8
+                image[slot:slot + 8] = struct.pack("<BBhi", 0x05, 0, 0, 0)
+                patched = True
+                break
+        self.assertTrue(patched)
+        report = replay_corpus(bytes(image))
+        self.assertTrue(any("slippage" in failure for failure in report["failures"]), report)
+
 
 def shutil_which_lean():
     from shutil import which
