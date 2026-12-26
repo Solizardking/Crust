@@ -510,13 +510,15 @@
       "title": "Native Builder: Subscription usage ledger"
     },
     {
-      "contributor": null,
+      "contributor": "vip-ultr",
       "issue_url": "https://github.com/Solizardking/Crust/issues/729",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/729#issuecomment-8102075387"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BUILD-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Native Builder: Fixed-point unit and percentage library"
     },
     {
@@ -1508,12 +1510,14 @@
       "contributor": "mmajjd926-netizen",
       "issue_url": "https://github.com/Solizardking/Crust/issues/654",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/672",
+        "https://github.com/Solizardking/Crust/pull/672#issuecomment-8102058765",
         "https://github.com/Solizardking/Crust/issues/654#issuecomment-8084470554"
       ],
       "reward_sol": 0.25,
       "slot_id": "RAY-01",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Raydium: CPMM quote arithmetic reproducibility"
     },
     {

@@ -946,9 +946,11 @@
           "slot_id": "RAY-01",
           "title": "Raydium: CPMM quote arithmetic reproducibility",
           "issue": "https://github.com/Solizardking/Crust/issues/654",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/672",
+            "https://github.com/Solizardking/Crust/pull/672#issuecomment-8102058765",
             "https://github.com/Solizardking/Crust/issues/654#issuecomment-8084470554"
           ]
         }
@@ -1630,6 +1632,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/547#issuecomment-8076024746"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "vip-ultr",
+      "bounties": [
+        {
+          "slot_id": "BUILD-05",
+          "title": "Native Builder: Fixed-point unit and percentage library",
+          "issue": "https://github.com/Solizardking/Crust/issues/729",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/729#issuecomment-8102075387"
           ]
         }
       ],
