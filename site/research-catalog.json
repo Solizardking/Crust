@@ -336,12 +336,14 @@
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/664",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/690",
+        "https://github.com/Solizardking/Crust/pull/690#issuecomment-8095000369",
         "https://github.com/Solizardking/Crust/issues/664#issuecomment-8086462446"
       ],
       "reward_sol": 0.25,
       "slot_id": "BOT-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Bot: one-shot onboarding and first verified .crust program receipt"
     },
     {
@@ -591,12 +593,14 @@
       "contributor": "azadmancha",
       "issue_url": "https://github.com/Solizardking/Crust/issues/521",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/612",
+        "https://github.com/Solizardking/Crust/pull/612#issuecomment-8095000806",
         "https://github.com/Solizardking/Crust/issues/521#issuecomment-8071797582"
       ],
       "reward_sol": 0.25,
       "slot_id": "CA-10",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Anything: rust-lang/libm automatic translation"
     },
     {
@@ -943,12 +947,14 @@
       "contributor": "EL2244",
       "issue_url": "https://github.com/Solizardking/Crust/issues/586",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/622",
+        "https://github.com/Solizardking/Crust/pull/622#issuecomment-8095000586",
         "https://github.com/Solizardking/Crust/issues/586#issuecomment-8075939299"
       ],
       "reward_sol": 0.25,
       "slot_id": "MPL-01",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust × Metaplex: Registration metadata schema"
     },
     {
@@ -1045,12 +1051,14 @@
       "contributor": "honru09",
       "issue_url": "https://github.com/Solizardking/Crust/issues/471",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/663",
+        "https://github.com/Solizardking/Crust/pull/663#issuecomment-8095001035",
         "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
       ],
       "reward_sol": 0.25,
       "slot_id": "PL-04",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Percolator-Lean × Crust: Reproducible toy kernel CU measurement"
     },
     {
@@ -1764,5 +1772,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T14:06:24Z"
+  "snapshot": "2026-12-26T14:11:05Z"
 }
