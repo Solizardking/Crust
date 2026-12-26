@@ -51,7 +51,7 @@ python3 tools/skill_sync.py
 | Hosted read-only `crust_imp_schema` / `crust_imp_evidence` | pass |
 | `mcp_plugin_sync` and `skill_sync` | pass |
 | Replay `--check` hash agreement (latency fields ignored) | pass |
-| `bounties/ledger.json` unchanged | pass |
+| Original showcase left `bounties/ledger.json` unchanged | pass (later owner-approved funding added IMP-01..05 at 0.25 SOL each) |
 | Clerk OAuth / Axiom telemetry unchanged | pass |
 | LiteSVM runtime replay of the wide-expr ELF | not-run |
 | Independent third-party review | not-run |

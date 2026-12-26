@@ -47,11 +47,20 @@ class PerpsResearchTests(unittest.TestCase):
         for key in ("live_router", "quote_validity", "custody", "returns", "deployed_code_proof"):
             self.assertIs(rec[key], False)
 
-    def test_ledger_untouched_by_this_lane(self) -> None:
+    def test_funded_perps_slots_are_open_commitments(self) -> None:
         ledger = json.loads((ROOT.parent.parent / "bounties" / "ledger.json").read_text(encoding="utf-8"))
-        dumped = json.dumps(ledger)
-        self.assertNotIn("PERPS-01", dumped)
-        self.assertNotIn("PERPS-05", dumped)
+        slots = {s["slot_id"]: s for s in ledger["slots"]}
+        for sid in ("PERPS-01", "PERPS-02", "PERPS-03", "PERPS-04", "PERPS-05"):
+            slot = slots[sid]
+            self.assertEqual(slot["status"], "open")
+            self.assertEqual(slot["stage"], "open_for_activation")
+            self.assertEqual(slot["reward_sol"], 0.25)
+            self.assertEqual(slot["reward_label"], "0.25 SOL")
+            self.assertIsNone(slot["contributor"])
+            self.assertIsNone(slot["tx_signature"])
+            self.assertIn("https://crust.trade/claim", slot["note"])
+            self.assertIn("no DMs", slot["note"])
+            self.assertIn("exploit", slot["note"].lower())
 
 
 if __name__ == "__main__":

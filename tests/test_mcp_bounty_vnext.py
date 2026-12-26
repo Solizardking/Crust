@@ -130,7 +130,7 @@ class OverviewTests(Base):
         self.assertFalse(out["live_status"])
         self.assertIn("updated_at", out)
         self.assertIn("synced_at", out)
-        self.assertEqual(out["tracks"], 24)
+        self.assertEqual(out["tracks"], 26)
 
     def test_overview_live_claim_fields_and_no_private_data(self):
         data = live_board()
@@ -268,12 +268,12 @@ class DetailTests(Base):
 class TrackTests(Base):
     def test_tracks_cover_every_slot(self):
         out = toolchain.call_tool("crust_bounty_tracks", {})
-        self.assertEqual(out["track_count"], 24)
+        self.assertEqual(out["track_count"], 26)
         self.assertEqual(sum(t["slots"] for t in out["tracks"]), len(LEDGER["slots"]))
         for key in ("open", "active", "accepted", "paid"):
             self.assertEqual(sum(t[key] for t in out["tracks"]), sum(s["status"] == key for s in LEDGER["slots"]))
         names = {t["track"] for t in out["tracks"]}
-        self.assertTrue({"BOT", "crust-svm", "crust-<issue>", "R", "SVMN"} <= names)
+        self.assertTrue({"BOT", "crust-svm", "crust-<issue>", "R", "SVMN", "PERPS", "IMP"} <= names)
         bot = next(t for t in out["tracks"] if t["track"] == "BOT")
         self.assertEqual(bot["listed_open"], sum(1 for s in cp.catalog()["open_slots"] if s["slot_id"].startswith("BOT")))
         self.assertTrue(all(t["funding"] == "committed" for t in out["tracks"]))
@@ -286,7 +286,7 @@ class TrackTests(Base):
             out = cp.tracks()
         prop = next(t for t in out["tracks"] if t["track"] == "PROP")
         self.assertEqual(prop["funding"], "unfunded_proposal")
-        self.assertEqual(out["track_count"], 25)
+        self.assertEqual(out["track_count"], 27)
 
     def test_track_derivation(self):
         cases = {"crust-235-1": "crust-<issue>", "crust-svm-2": "crust-svm", "R3-01": "R",

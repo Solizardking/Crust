@@ -1,9 +1,8 @@
 # PERPS-03 — Replay receipts
 
-**Status: proposed candidate — not funded/activated, owner approval required.**
+**Status: funded in `bounties/ledger.json` — 0.25 SOL. Open for activation.**
 
-**Proposed budget (proposal only):** 0.25 SOL only after owner approval. No
-budget commitment yet. This document does not add a ledger slot.
+**Budget:** 0.25 SOL owner-approved commitment. Unpaid and not escrowed.
 
 ## Goal
 
@@ -43,6 +42,6 @@ Network replay, cluster logs, signing, broadcast, and trade placement.
 
 ## Claims
 
-If this track is later activated, claims go only through
+Claims go only through
 https://crust.trade/claim and https://bounty.crust.trade under the original
-terms. No DMs. One active slot per account.
+terms. No DMs. One active slot per account. Wait for explicit activation.

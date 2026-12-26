@@ -1,6 +1,6 @@
-# IMP-01 Documentation and version matrix (draft)
+# IMP-01 Documentation and version matrix
 
-**Status:** proposed candidate. **0.25 SOL only if the owner explicitly funds it.** Not in `bounties/ledger.json`. No award yet.
+**Status:** funded in `bounties/ledger.json`. **0.25 SOL.** Open for activation. Unpaid and not escrowed.
 
 ## Scope
 
@@ -22,4 +22,4 @@ Updated `SOURCES.md`, fetch log, and limitations.
 
 ## Slot rules
 
-One active slot per account. If published, star/fork may be required prospectively. Claims only through https://crust.trade/claim or https://bounty.crust.trade after acceptance.
+One active slot per account. Prospective star/fork requirement on `Solizardking/Crust` when this lane is published. Existing funded tracks and past payouts/terms are unchanged. Claims only through https://crust.trade/claim or https://bounty.crust.trade after acceptance. No affiliation or partnership claim with Imperial. Paper-only / read-only.
