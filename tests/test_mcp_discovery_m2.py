@@ -3,6 +3,7 @@
 Offline: the launch listing fetch is stubbed, so no network is used.
 """
 import json
+import time
 import socket
 import unittest
 import urllib.error
@@ -42,8 +43,8 @@ M1_AND_EARLIER = {
 
 class Base(unittest.TestCase):
     def setUp(self):
-        self.addCleanup(dp._CACHE.update, at=0.0, data=None)
-        dp._CACHE.update(at=0.0, data=None)
+        self.addCleanup(dp._CACHE.update, at=0.0, data=None, fetched_at=None)
+        dp._CACHE.update(at=0.0, data=None, fetched_at=None)
         patcher = patch.object(dp, "_fetch_launches", side_effect=OSError("offline test"))
         self.fetch = patcher.start()
         self.addCleanup(patcher.stop)
@@ -130,11 +131,11 @@ class LaunchDiscoveryTests(Base):
 
     def test_timeout_and_bad_payloads_fall_back(self):
         for effect in (socket.timeout("t"), urllib.error.URLError("u"), ValueError("bad json")):
-            dp._CACHE.update(at=0.0, data=None)
+            dp._CACHE.update(at=0.0, data=None, fetched_at=None)
             with patch.object(dp, "_fetch_launches", side_effect=effect):
                 self.assertEqual(dp.launch_discovery()["status"], "snapshot")
         for payload in ([], {}, {"launches": "x"}, {"launches": [{}] * 5001}, None):
-            dp._CACHE.update(at=0.0, data=None)
+            dp._CACHE.update(at=0.0, data=None, fetched_at=None)
             self.assertEqual(dp.launch_discovery(fetch=lambda p=payload: p)["status"], "snapshot")
 
     def test_live_listing_allowlist(self):
@@ -160,7 +161,7 @@ class LaunchDiscoveryTests(Base):
 
     def test_labels_and_no_actions(self):
         for fetch in (None, lambda: LIVE):
-            dp._CACHE.update(at=0.0, data=None)
+            dp._CACHE.update(at=0.0, data=None, fetched_at=None)
             out = dp.launch_discovery(fetch=fetch)
             for label in ("devnet", "TEST ONLY", "no real funds", "mainnet NO-GO"):
                 self.assertIn(label, out["labels"])
@@ -185,6 +186,30 @@ class LaunchDiscoveryTests(Base):
         src = (ROOT / "studio" / "discovery_preview.py").read_text(encoding="utf-8")
         for forbidden in ("subprocess", "solders", "Keypair", "sendTransaction", "urlopen("):
             self.assertNotIn(forbidden, src)
+
+    def test_cache_hit_keeps_original_fetch_time(self):
+        calls = []
+        def fetch():
+            calls.append(1)
+            return json.loads(json.dumps(LIVE))
+        with patch.object(dp, "_fetch_launches", side_effect=fetch):
+            first = dp.launch_discovery()
+            time.sleep(0.01)
+            second = dp.launch_discovery()
+        self.assertEqual(len(calls), 1)
+        self.assertFalse(first["cache_hit"])
+        self.assertTrue(second["cache_hit"])
+        self.assertEqual(first["fetched_at"], second["fetched_at"])
+        self.assertGreater(second["cache_age_seconds"], 0)
+
+    def test_interrupted_http_response_falls_back(self):
+        import http.client
+        for effect in (http.client.IncompleteRead(b"{"), http.client.BadStatusLine("x")):
+            dp._CACHE.update(at=0.0, data=None, fetched_at=None)
+            with patch.object(dp, "_fetch_launches", side_effect=effect):
+                out = toolchain.call_tool("crust_launch_discovery", {})
+            self.assertEqual(out["status"], "snapshot")
+            self.assertIsNone(out["fetched_at"])
 
 
 class DocsTests(unittest.TestCase):

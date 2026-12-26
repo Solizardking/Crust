@@ -8,6 +8,7 @@ committed repository description is returned and labeled as a snapshot.
 """
 from __future__ import annotations
 
+import http.client
 import json
 import threading
 import time
@@ -29,7 +30,7 @@ KIND_LABELS = {
     "source-driven": "bounded source-driven: source expressions or named kernels within a fixed ABI and limits",
 }
 
-_CACHE = {"at": 0.0, "data": None}
+_CACHE = {"at": 0.0, "data": None, "fetched_at": None}
 _LOCK = threading.Lock()
 
 
@@ -228,18 +229,29 @@ def _launches_board(fetch=None):
                     or len(data["launches"]) > 5000:
                 raise ValueError("Unexpected launch listing")
             result = (data, "live")
-        except (OSError, ValueError, KeyError, TypeError):
+        except (OSError, ValueError, KeyError, TypeError, http.client.HTTPException):
+            # Includes timeouts, connection errors, bad JSON and interrupted HTTP responses.
             result = (None, "snapshot")
+        fetched_at = datetime.now(timezone.utc).isoformat().replace("+00:00", "Z") if result[1] == "live" else None
         if fetch is None:
-            _CACHE.update(at=time.monotonic(), data=result)
-        return result
+            _CACHE.update(at=time.monotonic(), data=result, fetched_at=fetched_at)
+        return result + (fetched_at, False)
 
 
 def launch_discovery(fetch=None) -> dict:
-    data, status = _launches_board(fetch)
+    if fetch is None:
+        with _LOCK:
+            cached = (_CACHE["data"] is not None and time.monotonic() - _CACHE["at"] < CACHE_SECONDS)
+            hit = _CACHE["data"] + (_CACHE["fetched_at"], True) if cached else None
+        data, status, fetched_at, cache_hit = hit if hit is not None else _launches_board()
+    else:
+        data, status, fetched_at, cache_hit = _launches_board(fetch)
     out = {**_launch_static(), "status": status, "live_status": status == "live",
            "source": LAUNCH_API if status == "live" else "repository description (live listing unavailable)",
-           "fetched_at": datetime.now(timezone.utc).isoformat().replace("+00:00", "Z") if status == "live" else None,
+           "fetched_at": fetched_at if status == "live" else None,
+           "cache_hit": bool(cache_hit and status == "live"),
+           "cache_age_seconds": (round(max(0.0, time.monotonic() - _CACHE["at"]), 3)
+                                 if cache_hit and status == "live" and fetch is None else 0.0),
            "listing_updated_at": None, "totals": None, "launches": [],
            "note": "Devnet test tokens only; no real funds. A live listing is public site data, not an audit or endorsement. "
                    "A snapshot means the live listing was unavailable; cached or snapshot results are not current availability."}
