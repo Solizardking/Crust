@@ -1,0 +1,14 @@
+name = "solanabench-lean-matched"
+version = "0.1.0"
+defaultTargets = ["SolanaBenchMatched", "SolanaBenchMatchedProofs"]
+
+# Compiler revision pinned by aeyakovenko/percolator-lean@8504f03c9fceba94c1f2bf6dcb0d2b74b3236329
+[[require]]
+name = "lean-svm"
+path = "../../.deps/lean-svm"
+
+[[lean_lib]]
+name = "SolanaBenchMatched"
+
+[[lean_lib]]
+name = "SolanaBenchMatchedProofs"

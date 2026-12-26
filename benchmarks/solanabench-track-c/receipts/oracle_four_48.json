@@ -1,0 +1,575 @@
+{
+  "label": "oracle_four_48 (Crust 566109a)",
+  "workloads": 48,
+  "arms": {
+    "root": {
+      "valid_n": 480000,
+      "mismatches": 0,
+      "sum_cu": 18636894,
+      "mean_cu": 38.8269,
+      "median_cu": 39,
+      "p95_cu": 42,
+      "min_cu": 37,
+      "max_cu": 49,
+      "wl_wins": 0,
+      "wl_ties": 0,
+      "wl_losses": 48,
+      "input_wins": 0,
+      "input_ties": 0,
+      "input_losses": 480000,
+      "refusal_custom": 672,
+      "refusal_total": 672,
+      "refusal_sum_cu": 14573,
+      "refusal_mean_cu": 21.686,
+      "refusal_codes": {
+        "1": 48,
+        "13": 384,
+        "3": 48,
+        "4": 48,
+        "6": 48,
+        "8": 48,
+        "9": 48
+      },
+      "elf_bytes_sum": 26472,
+      "elf_bytes_mean": 551.5,
+      "savings_vs_rs_pct": 12.3073
+    },
+    "rt": {
+      "valid_n": 480000,
+      "mismatches": 0,
+      "sum_cu": 30501238,
+      "mean_cu": 63.5442,
+      "median_cu": 61,
+      "p95_cu": 84,
+      "min_cu": 56,
+      "max_cu": 86,
+      "wl_wins": 0,
+      "wl_ties": 0,
+      "wl_losses": 48,
+      "input_wins": 0,
+      "input_ties": 0,
+      "input_losses": 480000,
+      "refusal_custom": 672,
+      "refusal_total": 672,
+      "refusal_sum_cu": 21777,
+      "refusal_mean_cu": 32.4062,
+      "refusal_codes": {
+        "1": 288,
+        "2": 384
+      },
+      "elf_bytes_sum": 124896,
+      "elf_bytes_mean": 2602.0,
+      "savings_vs_rs_pct": -43.5183
+    },
+    "rs": {
+      "valid_n": 480000,
+      "mismatches": 0,
+      "sum_cu": 21252503,
+      "mean_cu": 44.276,
+      "median_cu": 44,
+      "p95_cu": 49,
+      "min_cu": 40,
+      "max_cu": 51,
+      "wl_wins": 0,
+      "wl_ties": 0,
+      "wl_losses": 48,
+      "input_wins": 0,
+      "input_ties": 0,
+      "input_losses": 480000,
+      "refusal_custom": 672,
+      "refusal_total": 672,
+      "refusal_sum_cu": 15385,
+      "refusal_mean_cu": 22.8943,
+      "refusal_codes": {
+        "1": 288,
+        "2": 384
+      },
+      "elf_bytes_sum": 28616,
+      "elf_bytes_mean": 596.1667,
+      "savings_vs_rs_pct": 0.0
+    },
+    "crust": {
+      "valid_n": 480000,
+      "mismatches": 0,
+      "sum_cu": 17055145,
+      "mean_cu": 35.5316,
+      "median_cu": 36,
+      "p95_cu": 37,
+      "min_cu": 34,
+      "max_cu": 38,
+      "wl_wins": 48,
+      "wl_ties": 0,
+      "wl_losses": 0,
+      "input_wins": 480000,
+      "input_ties": 0,
+      "input_losses": 0,
+      "refusal_custom": 672,
+      "refusal_total": 672,
+      "refusal_sum_cu": 13680,
+      "refusal_mean_cu": 20.3571,
+      "refusal_codes": {
+        "1": 288,
+        "6000": 48,
+        "6001": 96,
+        "6002": 48,
+        "6003": 48,
+        "6004": 48,
+        "6005": 48,
+        "6006": 48
+      },
+      "elf_bytes_sum": 26528,
+      "elf_bytes_mean": 552.6667,
+      "savings_vs_rs_pct": 19.7499
+    }
+  },
+  "best_other_minus_crust_cu": {
+    "2": 50000,
+    "3": 368251,
+    "4": 31749,
+    "5": 10000,
+    "8": 10000,
+    "10": 10000
+  },
+  "crust_min_margin": 2,
+  "crust_max_margin": 10,
+  "category_means": {
+    "Arithmetic": {
+      "root": 37.5,
+      "rt": 59.25,
+      "rs": 42.6666,
+      "crust": 34.5
+    },
+    "Bits": {
+      "root": 38.0,
+      "rt": 60.5,
+      "rs": 41.8333,
+      "crust": 34.6667
+    },
+    "Ordering": {
+      "root": 38.1958,
+      "rt": 58.5553,
+      "rs": 43.3319,
+      "crust": 35.0
+    },
+    "Trading": {
+      "root": 40.0,
+      "rt": 66.1667,
+      "rs": 46.3333,
+      "crust": 36.6667
+    },
+    "Allocation": {
+      "root": 38.1684,
+      "rt": 64.7586,
+      "rs": 45.0893,
+      "crust": 35.1684
+    },
+    "Statistics": {
+      "root": 41.3333,
+      "rt": 72.8329,
+      "rs": 45.5,
+      "crust": 36.6667
+    },
+    "Risk": {
+      "root": 39.084,
+      "rt": 65.9283,
+      "rs": 45.8165,
+      "crust": 36.084
+    },
+    "Runtime math": {
+      "root": 38.3333,
+      "rt": 60.3621,
+      "rs": 43.6374,
+      "crust": 35.5
+    }
+  },
+  "per_workload_means": {
+    "sum": {
+      "root": 37.0,
+      "rt": 57.0,
+      "rs": 41.0,
+      "crust": 34.0
+    },
+    "multiply": {
+      "root": 37.0,
+      "rt": 60.0,
+      "rs": 41.0,
+      "crust": 34.0
+    },
+    "divide": {
+      "root": 37.0,
+      "rt": 58.0,
+      "rs": 43.0,
+      "crust": 34.0
+    },
+    "remainder": {
+      "root": 37.0,
+      "rt": 58.0,
+      "rs": 43.0,
+      "crust": 34.0
+    },
+    "distance": {
+      "root": 38.0,
+      "rt": 59.5002,
+      "rs": 42.9996,
+      "crust": 35.0
+    },
+    "ceil_div": {
+      "root": 39.0,
+      "rt": 63.0,
+      "rs": 45.0,
+      "crust": 36.0
+    },
+    "and_mask": {
+      "root": 37.0,
+      "rt": 59.0,
+      "rs": 41.0,
+      "crust": 34.0
+    },
+    "or_mask": {
+      "root": 37.0,
+      "rt": 59.0,
+      "rs": 41.0,
+      "crust": 34.0
+    },
+    "toggle": {
+      "root": 37.0,
+      "rt": 59.0,
+      "rs": 41.0,
+      "crust": 34.0
+    },
+    "select_bits": {
+      "root": 41.0,
+      "rt": 67.0,
+      "rs": 44.0,
+      "crust": 36.0
+    },
+    "update_mask": {
+      "root": 39.0,
+      "rt": 60.0,
+      "rs": 44.0,
+      "crust": 36.0
+    },
+    "low12": {
+      "root": 37.0,
+      "rt": 59.0,
+      "rs": 40.0,
+      "crust": 34.0
+    },
+    "minimum": {
+      "root": 37.0,
+      "rt": 58.0,
+      "rs": 41.5006,
+      "crust": 34.0
+    },
+    "maximum": {
+      "root": 37.0,
+      "rt": 58.0,
+      "rs": 41.4998,
+      "crust": 34.0
+    },
+    "cap_sum": {
+      "root": 39.1749,
+      "rt": 60.5247,
+      "rs": 43.8251,
+      "crust": 36.0
+    },
+    "floor_sub": {
+      "root": 38.0,
+      "rt": 57.9816,
+      "rs": 45.9914,
+      "crust": 35.0
+    },
+    "above_limit": {
+      "root": 40.0,
+      "rt": 60.8249,
+      "rs": 44.1751,
+      "crust": 36.0
+    },
+    "equal": {
+      "root": 38.0,
+      "rt": 56.0004,
+      "rs": 42.9996,
+      "crust": 35.0
+    },
+    "amm_out": {
+      "root": 39.0,
+      "rt": 68.0,
+      "rs": 48.0,
+      "crust": 37.0
+    },
+    "fee_floor": {
+      "root": 38.0,
+      "rt": 62.0,
+      "rs": 44.0,
+      "crust": 35.0
+    },
+    "fee_ceil": {
+      "root": 39.0,
+      "rt": 64.0,
+      "rs": 45.0,
+      "crust": 37.0
+    },
+    "after_fee": {
+      "root": 45.0,
+      "rt": 66.0,
+      "rs": 45.0,
+      "crust": 37.0
+    },
+    "impact_bps": {
+      "root": 39.0,
+      "rt": 68.0,
+      "rs": 47.0,
+      "crust": 37.0
+    },
+    "gross_up": {
+      "root": 40.0,
+      "rt": 69.0,
+      "rs": 49.0,
+      "crust": 37.0
+    },
+    "share_floor": {
+      "root": 38.0,
+      "rt": 65.0,
+      "rs": 47.0,
+      "crust": 35.0
+    },
+    "share_ceil": {
+      "root": 40.0,
+      "rt": 71.0,
+      "rs": 50.0,
+      "crust": 37.0
+    },
+    "vesting": {
+      "root": 38.0102,
+      "rt": 62.051,
+      "rs": 45.5357,
+      "crust": 35.0102
+    },
+    "residual": {
+      "root": 37.0,
+      "rt": 66.5018,
+      "rs": 43.0,
+      "crust": 34.0
+    },
+    "credit": {
+      "root": 37.0,
+      "rt": 57.0,
+      "rs": 40.0,
+      "crust": 34.0
+    },
+    "interest": {
+      "root": 39.0,
+      "rt": 66.9988,
+      "rs": 45.0,
+      "crust": 36.0
+    },
+    "mean3": {
+      "root": 39.0,
+      "rt": 61.0,
+      "rs": 45.0,
+      "crust": 36.0
+    },
+    "weighted_mean": {
+      "root": 42.0,
+      "rt": 83.9988,
+      "rs": 51.0,
+      "crust": 38.0
+    },
+    "norm2": {
+      "root": 41.0,
+      "rt": 84.0,
+      "rs": 46.0,
+      "crust": 38.0
+    },
+    "moving_average": {
+      "root": 39.0,
+      "rt": 63.9988,
+      "rs": 42.0,
+      "crust": 36.0
+    },
+    "midpoint": {
+      "root": 38.0,
+      "rt": 58.0,
+      "rs": 42.0,
+      "crust": 35.0
+    },
+    "squared_difference": {
+      "root": 49.0,
+      "rt": 86.0,
+      "rs": 47.0,
+      "crust": 37.0
+    },
+    "utilization": {
+      "root": 39.0,
+      "rt": 69.0,
+      "rs": 48.0,
+      "crust": 36.0
+    },
+    "healthy": {
+      "root": 40.0,
+      "rt": 70.257,
+      "rs": 45.743,
+      "crust": 37.0
+    },
+    "shortfall": {
+      "root": 40.0,
+      "rt": 66.81,
+      "rs": 48.6602,
+      "crust": 37.0
+    },
+    "haircut": {
+      "root": 40.0,
+      "rt": 66.0,
+      "rs": 46.0,
+      "crust": 37.0
+    },
+    "coverage_bps": {
+      "root": 38.0,
+      "rt": 63.9988,
+      "rs": 45.0,
+      "crust": 35.0
+    },
+    "escrow": {
+      "root": 37.5043,
+      "rt": 59.5043,
+      "rs": 41.4957,
+      "crust": 34.5043
+    },
+    "priority_fee": {
+      "root": 39.0,
+      "rt": 64.0,
+      "rs": 45.0,
+      "crust": 37.0
+    },
+    "cu_headroom": {
+      "root": 38.0,
+      "rt": 57.9976,
+      "rs": 46.9996,
+      "crust": 35.0
+    },
+    "fits_budget": {
+      "root": 40.0,
+      "rt": 60.1751,
+      "rs": 44.8249,
+      "crust": 36.0
+    },
+    "epoch_index": {
+      "root": 37.0,
+      "rt": 58.0,
+      "rs": 42.0,
+      "crust": 34.0
+    },
+    "slot_in_epoch": {
+      "root": 37.0,
+      "rt": 58.0,
+      "rs": 42.0,
+      "crust": 34.0
+    },
+    "padded_bytes": {
+      "root": 39.0,
+      "rt": 64.0,
+      "rs": 41.0,
+      "crust": 37.0
+    }
+  },
+  "obs_csv_sha256": {
+    "sum": "447f550057283ebd118955172f643a48e4e76308c15693f0bface873572768df",
+    "multiply": "d52fcfc4b03513ae09583b1b96cd7abdccb27f0e14f6e2edc99cea7421487249",
+    "divide": "80e58f34584f32ce2f55e32ee73b35bcb0fcd0cae6d59432edaa8ef46fc72669",
+    "remainder": "24c60343cc4f351c2a79cc36dc5c9e2d52e126eec405633af0470fb6330600ef",
+    "distance": "f57809456b3a7f85ee8212d340d5b1aaa19c100c519c62655ccb1583257fd519",
+    "ceil_div": "372d3e2da464845f7d75ced679bf99cb55c6074b6d6cf073ba453d25a05af7b9",
+    "and_mask": "6bcddeddd967365e81ef842ba028385d8bb70119d679647fff2f428703df4163",
+    "or_mask": "cb156b1bcc7f779a1673b0bca96f0c005872209feb5f660005cd85bca3c177d6",
+    "toggle": "23a8542b60dc569bdbd26b1101f15da112c116cabb837974309e2c65631c18aa",
+    "select_bits": "b13bbe841abc2e5e3d248eba96be1b9baa76705ce648f5b96b6e295ac1ff647c",
+    "update_mask": "50615bf5d4a5a18ef52c50943bcee1253ab1fef41064919df5ffeadf49d76ed4",
+    "low12": "cead4f8a6580bae87bc2bc7a1a5d601c4fb234f1020f4dfbb54235868848429c",
+    "minimum": "3242c1833454153309455e224261dcadb205e789e83bc737c2df39554b904fc1",
+    "maximum": "69950c6a0a197154744555df01245dee523c2d4d81b9dd8745303354e13b574f",
+    "cap_sum": "a02893391befa53b32bc181c88733a05954f3c4f32ac0217c7370c30c5c33be5",
+    "floor_sub": "a5f9d6a13a13c483471dabbdc7ef95709d39a4db1611253f690e304e21be87ab",
+    "above_limit": "e328cc09f6524d5e0a183ddc9a3c531cff6ba374e9d5bdb3992ee799907e73e5",
+    "equal": "183262929d55ff725b16667629203edf0140147148a2da2cccb5f527540ee11a",
+    "amm_out": "bebe2c929d95ecb1838cf12d8da9624b3395bfbed37a8829bbe6c46daf979b7f",
+    "fee_floor": "aca74bab18d7943108d8e8e15cbc84e125e8abd9abd4cf43a09ec709f6338998",
+    "fee_ceil": "22960c543ff3ef8baff06916b33007732b28f1f42a4810b39bc926a8c5ddb360",
+    "after_fee": "d312a41a2b72e400c8042def492754772746439f1adc8929b206d06604530323",
+    "impact_bps": "018838d6db8b1f1c2074dbe77cb3e668a82d1b9fb971e68861feb5dccc0593ba",
+    "gross_up": "fc98034297f36d6c4ef88a8ac41a65552efe054ce2c070b507f7786adb0f0db0",
+    "share_floor": "4088ff42b1803eae342478986714e13f5dde70a5c35626605932d8b48ce02235",
+    "share_ceil": "537500298492fa97c8f80d6cb2203ca0bc57615f96dafa987e9bb7ebed9ef388",
+    "vesting": "62d7e31c4e3fd282687c0834e15e45050b236ebd5d6dc0774245e692d5b32389",
+    "residual": "2bece9f72cc3b255b7acf03de2969b38367cadced062e116c2589c133b3ab96f",
+    "credit": "65e2da708fba319bdd74de0cbfa3f7718410493bb2d276038e42e4e05bf630e8",
+    "interest": "d3061c884b3642ed2a12aac89553e7658d6a63e5f400e31949f4540c25942e92",
+    "mean3": "c9aea1e3771601c524d56c11bd0902fa173045be1e31e6eb8b75782d6c3010da",
+    "weighted_mean": "091b9114a37d672222bc177faeaca8e900889eef441a369aa540598433bba52b",
+    "norm2": "fef12074142b1260f1a5028b094c2994992eccbe51ea169448fbcf223e5095d3",
+    "moving_average": "3347c8efd071b2b750f7474f492a4e5a28b4cf83f54288b2b2d0ca282bde7f31",
+    "midpoint": "80d6c54d59c999ae867318819c759f324d0d685cf253d5460c5c4b56b7a2ae9c",
+    "squared_difference": "ac91152b65a28003b0c224b27d5512b31940e5cd249e33a00006d39126c1b041",
+    "utilization": "bdd6289eb669d57b5b628d0e0bf0239c4c16d445ce5add7a844fd687627d26ae",
+    "healthy": "d895018943f29188b7052da73437e95c6c32f25e32b8febd1859ea28c56ee40f",
+    "shortfall": "571a1370a0df79385852f833a9069b267832e5dd0b5a64d07d82fec766e12c08",
+    "haircut": "0db598545ce35a923f64e9727754351c8cd6504a9776665fe7931df2d37fcf8b",
+    "coverage_bps": "1f9571161b17d3f46c429e29f80ebc333797c2d1462532d2a9eb8280dd0559e0",
+    "escrow": "eb38e0f9ade993421fb7880c3cb10d6260043cdd5f83b3bb0dafbf37c0d87ee1",
+    "priority_fee": "7bdd283595d8536685a2c94f97ac8842ee4bc4202834ca81dc842465aff65b6b",
+    "cu_headroom": "26f771545fece8de099152ce4e9f88d4d905c0dd2429478c51d7f5d78a01759f",
+    "fits_budget": "065e13dbcce4b8f0d90cd73392678a5390c1b9934317c8a87b88a6b60828bc14",
+    "epoch_index": "4a0f4c52fa7e16fb5af0213c69321851626cc2d1944093799e3b186056941113",
+    "slot_in_epoch": "836b84737e8736055c6cd016dfadc5a49c2a09a58db3d96246093f935bf5fa0a",
+    "padded_bytes": "bb1f42a4c7f883bed365eb3e06598380b7078a486af37c5fa8e96aadb2305a74"
+  },
+  "ref_csv_sha256": {
+    "sum": "c533bbc5ab5c529aa39d8e67241eee31f64474c1e0b2489178efd2391aef8216",
+    "multiply": "f062a6bec0b6e8f9348188f96f7841999add6ac18b72930b3541705b84378f56",
+    "divide": "db2b94ba64d9fb3d24f2d16149ec5f5da57a3501725e6e76d50b39a36d3229aa",
+    "remainder": "f21a0391c4f6286a78aaf0a2eb6facef10feef4d06bb061f6408717099879c44",
+    "distance": "08379369364e7a7cdcb924f2de56f67cdce9e1b5809293e0c5ecb3c961bf6216",
+    "ceil_div": "f657086befc886548a05cc385cfaa356ce9add373d416bb60b486f2c58f331ce",
+    "and_mask": "53a62e7a487c54b1d2e114d4a76c4c0a1f649a5e0373fcf0b238bc57750d2515",
+    "or_mask": "074ef5fc9e5f0d74ccdd58d93b223175d53c7d29c0813fef2472e847f8572b0c",
+    "toggle": "8288941ea1c64de8ecbb0328f84096f7ab5d7c1c81ec33062cf6b9f8707f0939",
+    "select_bits": "c45d8374267c807f922c8e5cab6ffa075bc4764d6c903e82f52a58e8b60e0430",
+    "update_mask": "2686cbc46b59336a9c2e55de0bf0e83e853ac096f0df1f6eb2de3c3f2f360921",
+    "low12": "3ac7411f2c18c7b3614c561b89617f2e0e79e4ccd433d5deb4ac67712898a984",
+    "minimum": "989ae58a8a1824576564cc25ef3006c5ac51f53989ff8fb427442174184f606b",
+    "maximum": "579e627b201c7320ac3d575f5d288ae313dc0b41911d1da179c506b8f12ccf4e",
+    "cap_sum": "9e5ecc359a4e70997725bdcd95f5856395c59e6b04e1f0c81050d74a920f35ee",
+    "floor_sub": "464282adb50f3258ceb7ecce93195cfbe95e60d78aa61284305eb924bda61b6d",
+    "above_limit": "4ef6b9a998889a86890b673a5eb44d53e73c97607167faa1d3a9077eee1deda5",
+    "equal": "9c42df8962f100d29113c0bab61e168dbc9e1fec5896aa61191d658712866940",
+    "amm_out": "cf0002d9523c58777699a2c3dba2cbae4eebb07f948e28bb1d5480045ca04963",
+    "fee_floor": "111c6c0e5b1eff5c48ce4a9cf418e25d9c993e4be3c01ce24089d2a9632ca17a",
+    "fee_ceil": "157c6cfe24e2fb963d8dd094313aaa3cb70150e5f43441b23879708fe2ba89fe",
+    "after_fee": "3b29bdca02a4b37d24133d459943b878d88fd59579d97d3646db451bd58006ce",
+    "impact_bps": "7b9d3cb6d3da385574bf80bc724faa1d3483413123b0f901162be07adc4bb7e1",
+    "gross_up": "26f1645219da2c70154c22618de735ba52b7554a2bc40037305cdb7c0d26fbfa",
+    "share_floor": "8667d704983c7a3016672fc95ca2181685ca2f61dbeba3b87d35e48d762f6f80",
+    "share_ceil": "14481af787031e0c7fff76233df7834484aef4721dabd86f49fd2e839cf2749b",
+    "vesting": "3a4004d5273d6bbbc7e68e5a8762955bb8e215c9c733be1f6a2146fd10ef6e93",
+    "residual": "2f039ccdb7b2195393723f860abf98d9e2e9a5e2403eab9221a1e9a20d4fc0f7",
+    "credit": "81b624ea38da4fc48e6333648484e67cf39591acea3bc045c90f5b87c0b19b33",
+    "interest": "cf400dbec2bafbc097fae5ec56f018d55c376d6759c38bf9a19a5b28b4691d34",
+    "mean3": "c1a149744ac368f62ac41ef338fcccbfc5b66beee0e50a2f3312318cccb73cd8",
+    "weighted_mean": "c03fce152a97d1765ab7e2e1cd125aee51f115dc22b9b43b432087c4b0f92949",
+    "norm2": "30f919b7eabbfc9e5994f15b14a3b04ace4f5ddc6fb504b72785ea88b6d9bb02",
+    "moving_average": "f32eef19b67a7ddc9ef8c72537eb7ba5d2fdc20b405d6ab0f07c7774a705978f",
+    "midpoint": "600150a9267e010b26315fe16f2182f7781f95c898b94087c18482cf1d3ccec5",
+    "squared_difference": "53a95d8cc0c8bb16ce4d63ba4c055d7e18a00668c89e36b3d73845d6680ce766",
+    "utilization": "6657cfa8e46aad0c56205aee248d9f90430bd0eded1063e27daceb1e5b556786",
+    "healthy": "426c209a4d6d37e83357f46ce9b26ce963b213cc13ef0e025262f45421b39ee0",
+    "shortfall": "c02bcffc93dde4dabd962436028ab5e3f9bcb4b87ede7fb7058d12c20d8d68ed",
+    "haircut": "3fe35b2e3eb818f82d23d2097957e9d9a56d16ed79b5112c88b8e03b3c83497e",
+    "coverage_bps": "364fe40b1b3e03a023abca92ef4b593ce653b26e944f00f845ca621d110860bc",
+    "escrow": "1b0b211869eb69a16ce61cc3941140cef546b76d502bdca243cfba825849a6ab",
+    "priority_fee": "5c3d7d306d6d4b73363a00c26b1ae046e0feb11d4ce4d346cace88daef3f495a",
+    "cu_headroom": "cbf3e3fc781dc0997899778646f155b9f6bbbef8af1147c2242bea723c30820b",
+    "fits_budget": "5faa303bf27a4b4ab96a135f2f55d54742809a53ebbded90b5305340688122d2",
+    "epoch_index": "6923fef07f57094983f4f44b00d48056080ef1ab1ee2c4ddde43ff95e7faa0f2",
+    "slot_in_epoch": "790434ef3e46aabd8e833a038412541815c8e227f619768bb4549840399bdf65",
+    "padded_bytes": "bffc58114c028f3861fc8b0a7bde6f499c2e31729e052974dcde218a20023fa4"
+  }
+}

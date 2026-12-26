@@ -1,0 +1,387 @@
+Lean 4.36.0 · SolanaBenchMatched · selected compiler output
+
+PASS SolanaBenchMatchedProofs 48 formulas
+
+sum
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : dfaf484b8ecf46066d648a4755802f0ab02f08bb35b98da637227dae8ca48589 (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.sumEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_a39a63a4a1ea4214.certifiedElf_so for .so SHA-256 dfaf484b8ecf46066d648a4755802f0ab02f08bb35b98da637227dae8ca48589
+
+multiply
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : b62552deedb812538a4e174f2b9aa056a0b6dc0f657aa82de4487ce3e75093df (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.multiplyEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_117c4fb3859524c0.certifiedElf_so for .so SHA-256 b62552deedb812538a4e174f2b9aa056a0b6dc0f657aa82de4487ce3e75093df
+
+divide
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 3d8bfa2f2ee7ecce4d9aacc7473a5b4aeb8d4a9fcad59b31b58f17b87e873bf7 (944 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.divideEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_e5bedf4c6b57b7ce.certifiedElf_so for .so SHA-256 3d8bfa2f2ee7ecce4d9aacc7473a5b4aeb8d4a9fcad59b31b58f17b87e873bf7
+
+remainder
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 1d27342ca0e960dc699bad02fc4eeccf5d8c2d3c55df551177372811071bf337 (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.remainderEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_d6f8118b915b8606.certifiedElf_so for .so SHA-256 1d27342ca0e960dc699bad02fc4eeccf5d8c2d3c55df551177372811071bf337
+
+distance
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 1a9074572aa92ee3eb4dc303593dfca6dd83f2b9fd4310542046110003b8fa58 (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.distanceEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_2e78b95e9e0be995.certifiedElf_so for .so SHA-256 1a9074572aa92ee3eb4dc303593dfca6dd83f2b9fd4310542046110003b8fa58
+
+ceil_div
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 407e881e36bc2069064ce37eba724607e7c75205fd77737af12b090eb3a39171 (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.ceilDivEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_bb136db156c1fcda.certifiedElf_so for .so SHA-256 407e881e36bc2069064ce37eba724607e7c75205fd77737af12b090eb3a39171
+
+and_mask
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : dfcff1640f96649e481ad15bf78ad29b52d8a30a341174713b24a7af189d315c (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.andMaskEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_7358c138f71ab65f.certifiedElf_so for .so SHA-256 dfcff1640f96649e481ad15bf78ad29b52d8a30a341174713b24a7af189d315c
+
+or_mask
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 54590e29a053bd09161e7453a7665606e732537e09fd70bc8e8bb4323ccb453c (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.orMaskEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_811b5dc0913b31cc.certifiedElf_so for .so SHA-256 54590e29a053bd09161e7453a7665606e732537e09fd70bc8e8bb4323ccb453c
+
+toggle
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 302b34c7d0f881081df04f970a2471d3efadd7ebc19f348057356ec6991445e0 (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.toggleEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_bb5b2a7fd858d96e.certifiedElf_so for .so SHA-256 302b34c7d0f881081df04f970a2471d3efadd7ebc19f348057356ec6991445e0
+
+select_bits
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : fc9c2a40338e3b7fe71abbe38e7dd7f5602a6fad72fa15154ac002ec36fce32b (944 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.selectBitsEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_8da9d4277cf0e037.certifiedElf_so for .so SHA-256 fc9c2a40338e3b7fe71abbe38e7dd7f5602a6fad72fa15154ac002ec36fce32b
+
+update_mask
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 9584da09d5213794ccc2cd2459fcc15972d1e373898ce85c3f1536fdce2038ba (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.updateMaskEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_35d6df02d80de27d.certifiedElf_so for .so SHA-256 9584da09d5213794ccc2cd2459fcc15972d1e373898ce85c3f1536fdce2038ba
+
+low12
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 1339fecc5a5208ce2cf69992831c8d187c856903571ad39d50cfdba67ce722eb (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.low12Entry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_c4f2cbb148730cb2.certifiedElf_so for .so SHA-256 1339fecc5a5208ce2cf69992831c8d187c856903571ad39d50cfdba67ce722eb
+
+minimum
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : b391294fe6d84e7f30480513dce5b633fec168f7f7e351f74d9464c4474de4ea (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.minimumEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_48b464c67f524451.certifiedElf_so for .so SHA-256 b391294fe6d84e7f30480513dce5b633fec168f7f7e351f74d9464c4474de4ea
+
+maximum
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 0bc6dae1f8aac069c12258099c8313132c83f19e5bd5be1271c7e34ae1ffe81e (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.maximumEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_0d14348fd6e491b0.certifiedElf_so for .so SHA-256 0bc6dae1f8aac069c12258099c8313132c83f19e5bd5be1271c7e34ae1ffe81e
+
+cap_sum
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : aed4e382f6b308242ad7018c134d395fb8ecab9f24128711951f1d71ca592515 (944 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.capSumEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_7f7804fd6688d882.certifiedElf_so for .so SHA-256 aed4e382f6b308242ad7018c134d395fb8ecab9f24128711951f1d71ca592515
+
+floor_sub
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 044d3c3b44014a915870176d5ef5f31ce257eada69af28d5a7c3113a90e6f4a4 (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.floorSubEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_7b707b4451587530.certifiedElf_so for .so SHA-256 044d3c3b44014a915870176d5ef5f31ce257eada69af28d5a7c3113a90e6f4a4
+
+above_limit
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : dcd80beddeed98c4309a19ae863b4e6191c188bb97e74172b975e9eb6c60d8b4 (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.aboveLimitEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_f260bac3594ee6ab.certifiedElf_so for .so SHA-256 dcd80beddeed98c4309a19ae863b4e6191c188bb97e74172b975e9eb6c60d8b4
+
+equal
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : e06d3216f7003240c251acbae7d93b913b6c660cc85b5922cc8a10151eba200c (944 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.equalEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_656fc5e17d0310b4.certifiedElf_so for .so SHA-256 e06d3216f7003240c251acbae7d93b913b6c660cc85b5922cc8a10151eba200c
+
+amm_out
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 8eec029f639fe7679b3a51ecbae53db57beb83d8bc529af42cc6405d92a1d3f6 (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.ammOutEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_e093ed9436a26d5e.certifiedElf_so for .so SHA-256 8eec029f639fe7679b3a51ecbae53db57beb83d8bc529af42cc6405d92a1d3f6
+
+fee_floor
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 36038a4a857361b896d0a1dfd453b2ebb16272b0659cfbe0704ed40fdb40c307 (928 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.feeFloorEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_b78d6b7ac4685590.certifiedElf_so for .so SHA-256 36038a4a857361b896d0a1dfd453b2ebb16272b0659cfbe0704ed40fdb40c307
+
+fee_ceil
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 97dbcbdab52d472c5db25140090b81671a764dd161a85b4fadf836da3d229f6a (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.feeCeilEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_9f9a8aeb0a37e763.certifiedElf_so for .so SHA-256 97dbcbdab52d472c5db25140090b81671a764dd161a85b4fadf836da3d229f6a
+
+after_fee
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : ed1764790c9f9fda89d65bcbe2fafd34b00ad59cba503e7aacb17f8b399828b7 (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.afterFeeEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_eb0ccccc27e091a2.certifiedElf_so for .so SHA-256 ed1764790c9f9fda89d65bcbe2fafd34b00ad59cba503e7aacb17f8b399828b7
+
+impact_bps
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : f8813beaea1f4b86dcb6b44923282b6d91d3fef98afed5116c6b9dc9584b8ffa (968 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.impactBpsEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_ea3bd82610fb82f5.certifiedElf_so for .so SHA-256 f8813beaea1f4b86dcb6b44923282b6d91d3fef98afed5116c6b9dc9584b8ffa
+
+gross_up
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 0276aa02ffb187eeb938928e2721c272907ecb35744aa9d727d2bd0050414b86 (968 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.grossUpEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_c8e046ef09b09e37.certifiedElf_so for .so SHA-256 0276aa02ffb187eeb938928e2721c272907ecb35744aa9d727d2bd0050414b86
+
+share_floor
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 896a6a55567779ac84da03e498cfee9bd37c106164282847ecccc1a1c03abfae (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.shareFloorEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_b6ea3268b01c095f.certifiedElf_so for .so SHA-256 896a6a55567779ac84da03e498cfee9bd37c106164282847ecccc1a1c03abfae
+
+share_ceil
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : eb629749c2620098b938b2b7e0077f2daf4a041b91877f2fef39f79fbbe87fee (968 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.shareCeilEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_10e8764a2c0cf8d6.certifiedElf_so for .so SHA-256 eb629749c2620098b938b2b7e0077f2daf4a041b91877f2fef39f79fbbe87fee
+
+vesting
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 76bbf62d24f6552a77dcb7abbaf352f7011310a1c72d0b76bfbc6c3f770d57f4 (976 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.vestingEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_c90149df8205deff.certifiedElf_so for .so SHA-256 76bbf62d24f6552a77dcb7abbaf352f7011310a1c72d0b76bfbc6c3f770d57f4
+
+residual
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 86297bfaa7c8cc6b53ff1400b7949511f2c6f7042accf68053f6d80fd3c59c9f (968 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.residualEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_e4d786f4ec50f1b6.certifiedElf_so for .so SHA-256 86297bfaa7c8cc6b53ff1400b7949511f2c6f7042accf68053f6d80fd3c59c9f
+
+credit
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : c88604d9747c96fb1882a20c30753cf935201241241ff8c24e1f2fcfae5f2ac8 (920 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.creditEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_50cad9ad3626e640.certifiedElf_so for .so SHA-256 c88604d9747c96fb1882a20c30753cf935201241241ff8c24e1f2fcfae5f2ac8
+
+interest
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 38f3463986e57dc6880d563ecd195956d90255e079a6099638eecfb9883de15f (944 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.interestEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_4c36baf6e45c5e63.certifiedElf_so for .so SHA-256 38f3463986e57dc6880d563ecd195956d90255e079a6099638eecfb9883de15f
+
+mean3
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 35362a5a9cd84a5e962e368d18cc6fc1d3312621e7dfc5e895dfb43ca5ebb11d (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.mean3Entry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_bb1f3d332dec2d9b.certifiedElf_so for .so SHA-256 35362a5a9cd84a5e962e368d18cc6fc1d3312621e7dfc5e895dfb43ca5ebb11d
+
+weighted_mean
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 3df052d782115109b961c320791f2310de0b3b6f007287e8f5a60837e3d60d74 (976 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.weightedMeanEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_1dee9ec478963cc1.certifiedElf_so for .so SHA-256 3df052d782115109b961c320791f2310de0b3b6f007287e8f5a60837e3d60d74
+
+norm2
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 3f1912ecb81263b240497bff0095869ecb0f01049f2127430667bc49bfc714be (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.norm2Entry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_04b49e2de3751fdd.certifiedElf_so for .so SHA-256 3f1912ecb81263b240497bff0095869ecb0f01049f2127430667bc49bfc714be
+
+moving_average
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 009b8d09aeb8fdf2ec30e872c065f27f0b44114f4e672b9a92e57a3cbfea9279 (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.movingAverageEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_c3e1eba6eae46546.certifiedElf_so for .so SHA-256 009b8d09aeb8fdf2ec30e872c065f27f0b44114f4e672b9a92e57a3cbfea9279
+
+midpoint
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 86e514824e5ab4f984a51a795d6470e1eb273ee855d49f553fe202dab85aea0a (928 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.midpointEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_7d191e02b51c02b2.certifiedElf_so for .so SHA-256 86e514824e5ab4f984a51a795d6470e1eb273ee855d49f553fe202dab85aea0a
+
+squared_difference
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 946df1eaa020115547d0e62b92c410e0b2ff656bd518635b3cf68e39044fcd9c (976 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.squaredDifferenceEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_080b466a17d35e19.certifiedElf_so for .so SHA-256 946df1eaa020115547d0e62b92c410e0b2ff656bd518635b3cf68e39044fcd9c
+
+utilization
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 61ef1af466a0ae6012115441d43c65b6fdc7278dfb871250f2c469788975ce3e (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.utilizationEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_8966edd23fb1acac.certifiedElf_so for .so SHA-256 61ef1af466a0ae6012115441d43c65b6fdc7278dfb871250f2c469788975ce3e
+
+healthy
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 1d2132b05a4ba1aa9c644c74fd74e821a3e57643ef5a685a2bc50b8ed4a15792 (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.healthyEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_668d60ac71a021db.certifiedElf_so for .so SHA-256 1d2132b05a4ba1aa9c644c74fd74e821a3e57643ef5a685a2bc50b8ed4a15792
+
+shortfall
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 0e7d3d61a964f15c72c2419f03cd3ef578381b42bb46ab2acb71d3e873589cbd (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.shortfallEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_9b048262100e92d3.certifiedElf_so for .so SHA-256 0e7d3d61a964f15c72c2419f03cd3ef578381b42bb46ab2acb71d3e873589cbd
+
+haircut
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 56088c5559083500f24459d8b003d7879c9a670f3bfc7a25e60f4a9dd59ede60 (960 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.haircutEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_28324c0a1be83780.certifiedElf_so for .so SHA-256 56088c5559083500f24459d8b003d7879c9a670f3bfc7a25e60f4a9dd59ede60
+
+coverage_bps
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : b648716946ec5e36aa75921c08c4b96efd948afef149d68a6548b1ba8b10eaf2 (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.coverageBpsEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_699238564cc0a89a.certifiedElf_so for .so SHA-256 b648716946ec5e36aa75921c08c4b96efd948afef149d68a6548b1ba8b10eaf2
+
+escrow
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : ff3d58e1978e833e910f822ce1da47c671e3e7bfdaa80f6a7ca4778f8fc8f53f (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.escrowEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_69aec4c8e27ed9a4.certifiedElf_so for .so SHA-256 ff3d58e1978e833e910f822ce1da47c671e3e7bfdaa80f6a7ca4778f8fc8f53f
+
+priority_fee
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : ef5406bbddf336857931abfa8cef2b32b6bf11d9fa6786e0f390007e733e2349 (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.priorityFeeEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_eb86a998d5527095.certifiedElf_so for .so SHA-256 ef5406bbddf336857931abfa8cef2b32b6bf11d9fa6786e0f390007e733e2349
+
+cu_headroom
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : af31d5db26614f9df47eda66bb606b3cb9e1ae7122210a83a53af560bf79b0c4 (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.cuHeadroomEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_f9e64cead053e27e.certifiedElf_so for .so SHA-256 af31d5db26614f9df47eda66bb606b3cb9e1ae7122210a83a53af560bf79b0c4
+
+fits_budget
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : ad50a9e5e4eddfb91d70d3b7ef0ce761b211b6945caafea7289b322c9535352d (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.fitsBudgetEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_59c138d64598065f.certifiedElf_so for .so SHA-256 ad50a9e5e4eddfb91d70d3b7ef0ce761b211b6945caafea7289b322c9535352d
+
+epoch_index
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 42d0e20a9631b3686115d2006790a288f37a9b48d6bd89b34c9a77a36bf8915b (944 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.epochIndexEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_9169e4039dd337db.certifiedElf_so for .so SHA-256 42d0e20a9631b3686115d2006790a288f37a9b48d6bd89b34c9a77a36bf8915b
+
+slot_in_epoch
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 465cab6df40d6a8d07549a91c93dee07483b100b64f86888c83c843e855bb501 (952 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.slotInEpochEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_83b732d9c3b6f84f.certifiedElf_so for .so SHA-256 465cab6df40d6a8d07549a91c93dee07483b100b64f86888c83c843e855bb501
+
+padded_bytes
+
+  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)
+.so SHA-256 : 00e61b3d3cb1e010e528649ef89ad449d03bd1f7a967207bfd194ae08c0efc71 (936 bytes)
+certifiedElf_so : LeanSVM.Svm.CertifiedElf suppliedElf SolanaBenchMatched.paddedBytesEntry
+axioms: [Quot.sound, Classical.choice, propext]
+kernel-proof PASS: LsvmKernelCert_a2286fe1b99f6033.certifiedElf_so for .so SHA-256 00e61b3d3cb1e010e528649ef89ad449d03bd1f7a967207bfd194ae08c0efc71
