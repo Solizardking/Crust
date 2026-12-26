@@ -684,6 +684,16 @@
             "https://github.com/Solizardking/Crust/pull/720#issuecomment-8097491545",
             "https://github.com/Solizardking/Crust/issues/715#issuecomment-8096687888"
           ]
+        },
+        {
+          "slot_id": "PERPS-03",
+          "title": "Crust Perps: replay receipts",
+          "issue": "https://github.com/Solizardking/Crust/issues/761",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
+          ]
         }
       ],
       "community_entries": []
@@ -812,6 +822,16 @@
             "https://github.com/Solizardking/Crust/pull/529",
             "https://github.com/Solizardking/Crust/pull/529#issuecomment-8076363718",
             "https://github.com/Solizardking/Crust/issues/515#issuecomment-8071796759"
+          ]
+        },
+        {
+          "slot_id": "PERPS-01",
+          "title": "Crust Perps: record schema and provenance",
+          "issue": "https://github.com/Solizardking/Crust/issues/759",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/759#issuecomment-8098918233"
           ]
         }
       ],
@@ -1522,6 +1542,16 @@
             "https://github.com/Solizardking/Crust/pull/690",
             "https://github.com/Solizardking/Crust/pull/690#issuecomment-8095000369",
             "https://github.com/Solizardking/Crust/issues/664#issuecomment-8086462446"
+          ]
+        },
+        {
+          "slot_id": "PERPS-05",
+          "title": "Crust Perps: independent review",
+          "issue": "https://github.com/Solizardking/Crust/issues/763",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
           ]
         }
       ],
