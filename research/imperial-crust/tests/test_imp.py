@@ -2,7 +2,10 @@
 import json
 import sys
 import unittest
+from hashlib import sha256
 from pathlib import Path
+from tempfile import TemporaryDirectory
+from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parents[1]
 ROOT = HERE.parents[1]
@@ -97,6 +100,92 @@ class ImperialShowcaseTests(unittest.TestCase):
             self.assertIn("https://crust.trade/claim", slot["note"])
             self.assertIn("No affiliation", slot["note"])
             self.assertIn("one active slot", slot["note"])
+
+
+class CatalogContractTests(unittest.TestCase):
+    def test_exact_tool_surface(self):
+        tools = {t["name"]: t for t in toolchain.TOOLS if t["name"].startswith("crust_imp_")}
+        self.assertEqual(set(tools), {"crust_imp_schema", "crust_imp_evidence"})
+        for name, spec in tools.items():
+            self.assertTrue(spec["annotations"]["readOnlyHint"])
+            self.assertFalse(spec["annotations"]["openWorldHint"])
+            self.assertFalse(spec["inputSchema"]["additionalProperties"])
+            with self.assertRaises(ValueError):
+                toolchain.call_tool(name, {})
+            args = {spec["inputSchema"]["required"][0]: "IMP-04"}
+            with self.assertRaises(ValueError):
+                toolchain.call_tool(name, {**args, "account": "fictional"})
+        for suffix in ("account", "credential", "wallet", "routing", "ORDER", "sign"):
+            name = "crust_imp_" + suffix
+            self.assertEqual(mcp_catalog.refuse_forbidden(name)["error"], "forbidden_tool")
+            with self.assertRaises(ValueError):
+                toolchain.imp_preview.call(name, {})
+        self.assertEqual(mcp_catalog.refuse_forbidden("other")["error"], "unknown_tool")
+
+    def test_public_mock_contract(self):
+        path = HERE / "fixtures" / "mcp-mocks.json"
+        mock = json.loads(allowlist.strip_allowlist(path.read_text(encoding="utf-8")))
+        for case, expected in mock["responses"].items():
+            with self.subTest(case=case):
+                if case.startswith("schema"):
+                    reply = toolchain.call_tool("crust_imp_schema", {"schema_id": expected["schema_id"]})
+                else:
+                    reply = toolchain.call_tool("crust_imp_evidence", {"lane": expected.get("lane", "IMP-99")})
+                for key, value in expected.items():
+                    actual = reply[key]["id"] if key == "lane" else reply[key]
+                    self.assertEqual(actual, value)
+                for key, value in mock["freshness"].items():
+                    self.assertEqual(reply["freshness"][key], value)
+                self.assertIs(reply["live_api_called"], False)
+
+    def test_schema_and_evidence_digests(self):
+        for schema_id, path in mcp_catalog.ALLOWED_SCHEMAS.items():
+            reply = toolchain.call_tool("crust_imp_schema", {"schema_id": schema_id})
+            self.assertEqual(reply["sha256"], sha256(path.read_bytes()).hexdigest())
+            self.assertEqual(reply["schema"]["properties"]["schema"]["const"], schema_id)
+        raw = (HERE / "showcase" / "evidence.json").read_bytes()
+        for lane in sorted(mcp_catalog.ALLOWED_LANES):
+            reply = toolchain.call_tool("crust_imp_evidence", {"lane": lane})
+            self.assertEqual(set(reply), {"status", "lane", "freshness", "live_api_called"})
+            self.assertEqual(reply["lane"]["id"], lane)
+            self.assertEqual(reply["freshness"]["evidence_sha256"], sha256(raw).hexdigest())
+
+    def test_invalid_input(self):
+        for value in (None, [], {}, False, "", " ", "x" * 65):
+            self.assertEqual(mcp_catalog.schema_lookup(value)["error"], "invalid_schema_id")
+            self.assertEqual(mcp_catalog.evidence_lookup(value)["error"], "unknown_lane")
+
+    def test_unavailable_or_mislabeled_schema(self):
+        key = "crust-imp-cost-display/v1"
+        with TemporaryDirectory() as tmp:
+            path = Path(tmp) / "schema.json"
+            with patch.dict(mcp_catalog.ALLOWED_SCHEMAS, {key: path}):
+                for raw in (None, b"\xff", b'{"properties":{"schema":{"const":"other"}}}'):
+                    if raw is not None:
+                        path.write_bytes(raw)
+                    reply = mcp_catalog.schema_lookup(key)
+                    self.assertEqual(reply["status"], "unavailable")
+                    self.assertNotIn("schema", reply)
+
+    def test_snapshot_failures_and_single_read(self):
+        row = {"id": "IMP-04", "result": "fail", "summary": "fictional", "extra": True}
+
+        def snapshot(rows):
+            return json.dumps({"schema": "crust-imp-evidence/v1", "lanes": rows}).encode()
+
+        for raw, status in ((None, "unavailable"), (b"{", "unavailable"),
+                            (snapshot([None]), "unavailable"), (snapshot([row, row]), "unavailable"),
+                            (snapshot([]), "not_found"), (snapshot([row]), "ok")):
+            with self.subTest(raw=raw), patch.object(mcp_catalog, "_read", side_effect=[raw, None]):
+                reply = mcp_catalog.evidence_lookup("IMP-04")
+                self.assertEqual(reply["status"], status)
+                meta = reply["freshness"]
+                self.assertEqual(meta["mode"], "bundled_snapshot")
+                self.assertIs(meta["live_fetch"], False)
+                self.assertEqual(meta["evidence_sha256"], sha256(raw).hexdigest() if raw else None)
+                if status == "ok":
+                    self.assertEqual(reply["lane"]["result"], "fail")
+                    self.assertNotIn("extra", reply["lane"])
 
 
 if __name__ == "__main__":
