@@ -60,6 +60,21 @@ def _b58encode(data: bytes) -> str:
     return ("1" * leading) + "".join(reversed(chars))
 
 
+def b58_decoded_length(text: str) -> int | None:
+    """Return the decoded byte length of a base58 string, or None if it is not base58."""
+    if not isinstance(text, str) or not text:
+        return None
+    n = 0
+    for ch in text:
+        i = B58_ALPHABET.find(ch)
+        if i < 0:
+            return None
+        n = n * 58 + i
+    raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
+    pad = len(text) - len(text.lstrip("1"))
+    return pad + len(raw)
+
+
 def _public_studio() -> bool:
     return os.environ.get("CRUST_STUDIO_PUBLIC", "").strip().lower() in ("1", "true", "yes")
 
@@ -330,7 +345,7 @@ def generate_keypair() -> dict:
 
 
 def _validate_pubkey(pubkey: str) -> str:
-    if not isinstance(pubkey, str) or not re.fullmatch(r"[1-9A-HJ-NP-Za-km-z]{32,44}", pubkey.strip()):
+    if not isinstance(pubkey, str) or b58_decoded_length(pubkey.strip()) != 32:
         raise ValueError("Invalid Solana base58 public key.")
     return pubkey.strip()
 

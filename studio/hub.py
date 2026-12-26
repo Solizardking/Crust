@@ -418,6 +418,22 @@ def _require_token(stored_digest: str, token, handle: str) -> None:
         raise HubAuthError(403, f"Bot token does not match handle '{handle}'.")
 
 
+def require_registered_bot(token) -> str:
+    """Return the handle for a registered bot token, or raise HubAuthError."""
+    if token is None or token == "":
+        raise HubAuthError(401, "A registered bot token is required.")
+    if type(token) is not str or not TOKEN_RE.fullmatch(token):
+        raise HubAuthError(403, "Bot token is not valid.")
+    digest = _digest(token)
+    store = get_store()
+    with store.lock:
+        for handle, card in store.bots.items():
+            stored = card.get("token_sha256", "")
+            if type(stored) is str and SHA256_RE.fullmatch(stored) and hmac.compare_digest(digest, stored):
+                return handle
+    raise HubAuthError(403, "Bot token does not match a registered bot.")
+
+
 # --------------------------------------------------------------- rate limiting
 
 def _env_number(name, default, cast, minimum):
@@ -732,12 +748,21 @@ MCP_TOOLS = [
      "description": "Read-only feed of recent Solizardking/Crust issues and pull requests (cached 60s).",
      "inputSchema": _obj_schema({}),
      "annotations": {"readOnlyHint": True}},
+    {"name": "crust_faucet_claim",
+     "description": "Ask the Crust faucet for 0.25 test SOL on devnet or edgenet. Requires a registered bot token. "
+                    "Mainnet is refused. Never accepts a private key. There is no paid top-up.",
+     "inputSchema": _obj_schema({
+         "pubkey": {"type": "string", "description": "Public Solana wallet address. Never a private key."},
+         "cluster": {"type": "string", "enum": ["devnet", "edgenet"]},
+         "bot_token": {"type": "string", "description": "Registered bot token. Hosted MCP also accepts X-Crust-Bot-Token."},
+     }, ("pubkey", "cluster")),
+     "annotations": {"readOnlyHint": False}},
 ]
 MCP_TOOLS += toolchain.TOOLS
 _TOOL_NAMES = {t["name"] for t in MCP_TOOLS}
 
 
-MCP_WRITE_TOOLS = ("crust_hub_register_bot", "crust_hub_publish_receipt")
+MCP_WRITE_TOOLS = ("crust_hub_register_bot", "crust_hub_publish_receipt", "crust_faucet_claim")
 
 
 def _call_tool(name: str, args: dict, fetcher=None, token=None) -> dict:
@@ -827,6 +852,22 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
             if type(args) is dict and "bot_token" in args:
                 args, token = _split_token(args, token)
             _scan_strings(args)
+            if name == "crust_faucet_claim":
+                require_registered_bot(token)
+                from studio.playground import check_faucet_limits, crust_faucet_claim
+                unexpected = set(args) - {"pubkey", "cluster"}
+                missing = {"pubkey", "cluster"} - set(args)
+                if unexpected or missing:
+                    raise HubError("crust_faucet_claim needs pubkey and cluster.")
+                wallet = args.get("pubkey")
+                check_faucet_limits(client, wallet if isinstance(wallet, str) else None)
+                output = crust_faucet_claim({"pubkey": args.get("pubkey"), "cluster": args.get("cluster")})
+                failed = not isinstance(output, dict) or output.get("ok") is not True
+                return 200, _rpc_result(rid, {
+                    "content": [{"type": "text", "text": json.dumps(output, ensure_ascii=True, sort_keys=True)}],
+                    "structuredContent": output,
+                    "isError": failed,
+                })
             output = _call_tool(name, args, fetcher, token)
         except HubRateLimitError as exc:
             err = _rpc_error(rid, -32029, str(exc))
