@@ -12,6 +12,7 @@ from urllib.parse import parse_qs, urlparse
 
 from compiler.errors import CompileError
 from crustcli.codegen import list_templates
+from crustcli.solana_ops import b58_decoded_length
 from crustcli.github_app import (
     build_oauth_authorize_url,
     delete_oauth_session,
@@ -24,7 +25,7 @@ from crustcli.github_app import (
     webhook_secret_set,
 )
 import secrets
-from studio.playground import crust_reference, studio_health
+from studio.playground import check_faucet_limits, crust_reference, studio_health
 from studio.sandbox import SandboxBusy
 from studio.service import dispatch, examples
 from studio.workbench import load_benchmarks
@@ -142,12 +143,16 @@ def refuse_keys(value, depth=0) -> None:
             raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
         for item in value:
             refuse_keys(item, depth + 1)
-    elif isinstance(value, str) and len(value) < 2000 and value.strip()[:1] == "[":
-        try:
-            parsed = json.loads(value)
-        except (ValueError, RecursionError):
-            return
-        refuse_keys(parsed, depth + 1)
+    elif isinstance(value, str):
+        text = value.strip()
+        if b58_decoded_length(text) == 64:
+            raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
+        if len(value) < 2000 and text[:1] == "[":
+            try:
+                parsed = json.loads(value)
+            except (ValueError, RecursionError):
+                return
+            refuse_keys(parsed, depth + 1)
 
 
 class LocalHandler(BaseHTTPRequestHandler):
@@ -452,9 +457,15 @@ class LocalHandler(BaseHTTPRequestHandler):
             hub_client = gateway.client_key(
                 self.headers, self.client_address[0] if self.client_address else "local")
             if path == "/mcp":
+                refuse_keys(body)
                 return self._mcp(body, hub_token, hub_client)
             if not is_webhook:
                 refuse_keys(body)
+            if path == "/api/solana/airdrop" and self._public_mode():
+                return self.json(403, {"error": "Cluster airdrop is available only on local Studio. Use the Crust faucet."}, uid_headers)
+            if path == "/api/solana/crust-faucet" and self._public_mode():
+                wallet = body.get("pubkey") if isinstance(body, dict) else None
+                check_faucet_limits(hub_client, wallet if isinstance(wallet, str) else None)
             if path in BUILD_ROUTES:
                 BUILD_LIMITER.check(hub_client)
             owner = uid

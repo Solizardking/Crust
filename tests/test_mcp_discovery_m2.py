@@ -61,7 +61,8 @@ class RegistryTests(Base):
             self.assertTrue(specs[name]["annotations"]["readOnlyHint"])
             self.assertEqual(specs[name]["inputSchema"]["properties"], {})
             self.assertFalse(specs[name]["inputSchema"]["additionalProperties"])
-        self.assertEqual(len({t["name"] for t in hub.MCP_TOOLS}), len(names) + 5)
+        self.assertEqual(len({t["name"] for t in hub.MCP_TOOLS}), len(names) + 6)
+        self.assertIn("crust_faucet_claim", {t["name"] for t in hub.MCP_TOOLS})
 
     def test_arguments_rejected(self):
         for name in ("crust_compiler_info", "crust_launch_discovery"):

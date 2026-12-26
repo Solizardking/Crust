@@ -5,10 +5,14 @@ import unittest
 from unittest.mock import patch
 from urllib.error import HTTPError
 
-from studio import playground
+from crustcli.solana_ops import _validate_pubkey
+from studio import hub, playground
 from tests.test_studio_safety import Server
 
 WALLET = "1" * 32
+SECRET_B58 = "1" * 64
+KEY31 = "2mbH5rt9zKT1mTivFAie88onmfQtBU9RQhjNPLwFQs"
+KEY33 = "bTdjzaWCb6UY9AZqTMMbPSc3VzHeVR9By6ueiqrY2uVZ"
 
 
 class FakeResponse:
@@ -67,6 +71,24 @@ class CrustFaucet(unittest.TestCase):
             self.assertTrue(answer["claimed"])
             self.assertEqual(answer["amountSol"], 0.25)
             self.assertEqual(answer["source"], "crust-faucet")
+            self.assertNotIn("rpc_url", answer)
+            self.assertNotIn("secret", answer)
+
+    def test_upstream_fields_are_allowlisted(self):
+        answer, opener = self.call(
+            {"cluster": "devnet", "pubkey": WALLET},
+            FakeResponse(200, {"ok": True, "network": "devnet", "wallet": WALLET, "amountSol": 0.25,
+                               "signature": "sig", "confirmed": True, "internalNote": "drop-me",
+                               "rpc_url": "https://example.invalid"}),
+        )
+        self.assertEqual(len(opener.calls), 1)
+        self.assertTrue(answer["ok"])
+        self.assertEqual(set(answer) <= {
+            "ok", "network", "wallet", "amountSol", "signature", "confirmed",
+            "code", "error", "retryAt", "balanceSol", "source", "faucet_status", "claimed",
+        }, True)
+        self.assertNotIn("internalNote", answer)
+        self.assertNotIn("rpc_url", answer)
 
     def test_refusals_keep_the_faucet_reason(self):
         cases = [
@@ -100,6 +122,15 @@ class CrustFaucet(unittest.TestCase):
         self.assertEqual(opener.calls, [])
         self.assertEqual(answer["code"], "bad_wallet")
         self.assertFalse(answer["claimed"])
+        for pubkey in (KEY31, KEY33):
+            answer, opener = self.call({"cluster": "devnet", "pubkey": pubkey}, FakeResponse(200, {"ok": True}))
+            self.assertEqual(opener.calls, [])
+            self.assertEqual(answer["code"], "bad_wallet")
+
+    def test_pasted_secret_key_is_refused_before_the_faucet(self):
+        with self.assertRaises(ValueError) as cm:
+            self.call({"cluster": "devnet", "pubkey": SECRET_B58}, FakeResponse(200, {"ok": True}))
+        self.assertRegex(str(cm.exception), "private key")
 
     def test_page_uses_the_crust_faucet_and_not_the_cluster_airdrop(self):
         from pathlib import Path
@@ -116,6 +147,24 @@ class CrustFaucet(unittest.TestCase):
         self.assertNotIn("Airdropped", handler)
 
 
+class FaucetLimits(unittest.TestCase):
+    def test_wallet_limit_is_shared_across_clients(self):
+        with patch.object(playground, "FAUCET_CLIENT_LIMITER", hub.SlidingWindowLimiter(5, 60.0)), \
+                patch.object(playground, "FAUCET_WALLET_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
+            playground.check_faucet_limits("client-a", WALLET)
+            with self.assertRaises(hub.HubRateLimitError):
+                playground.check_faucet_limits("client-b", WALLET)
+            playground.check_faucet_limits("client-b", "1" * 31 + "2")
+
+
+class PubkeyCheck(unittest.TestCase):
+    def test_exact_32_byte_decode_is_required(self):
+        self.assertEqual(_validate_pubkey(WALLET), WALLET)
+        for bad in (KEY31, KEY33, "not-a-wallet", SECRET_B58, "1" * 31, "1" * 33):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                _validate_pubkey(bad)
+
+
 class CrustFaucetRoute(Server):
     def test_route_refuses_mainnet_and_a_private_key_field(self):
         code, answer = self.post("/api/solana/crust-faucet", {"cluster": "mainnet-beta", "pubkey": WALLET})
@@ -125,6 +174,148 @@ class CrustFaucetRoute(Server):
         code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": WALLET, "secret_key": "abc"})
         self.assertEqual(code, 422)
         self.assertRegex(answer["error"], "key")
+
+    def test_pasted_base58_secret_is_refused_on_every_route(self):
+        for path, body in (
+            ("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": SECRET_B58}),
+            ("/api/solana/balance", {"cluster": "devnet", "pubkey": SECRET_B58}),
+            ("/api/solana/airdrop", {"cluster": "devnet", "pubkey": SECRET_B58}),
+        ):
+            code, answer = self.post(path, body)
+            self.assertEqual(code, 422, path)
+            self.assertRegex(answer["error"], "private key")
+            self.assertNotIn(SECRET_B58, json.dumps(answer))
+        code, answer = self.post("/mcp", {"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                                          "params": {"name": "crust_faucet_claim",
+                                                     "arguments": {"pubkey": SECRET_B58, "cluster": "devnet"}}})
+        self.assertEqual(code, 422)
+        self.assertRegex(answer["error"], "private key")
+        self.assertNotIn(SECRET_B58, json.dumps(answer))
+
+    def test_local_airdrop_route_stays_available(self):
+        with patch.object(playground, "request_airdrop", return_value={"ok": True, "local": True}) as drop, \
+                patch.object(playground, "require_network", return_value={"verified": True}):
+            code, answer = self.post("/api/solana/airdrop", {"cluster": "devnet", "pubkey": WALLET, "sol": 1})
+        self.assertEqual(code, 200)
+        self.assertTrue(answer["local"])
+        drop.assert_called_once()
+
+
+class HostedFaucetRoute(Server):
+    def setUp(self):
+        super().setUp()
+        self.httpd.public_mode = True
+        for target, limiter in (
+            (playground, "FAUCET_CLIENT_LIMITER"),
+            (playground, "FAUCET_WALLET_LIMITER"),
+        ):
+            p = patch.object(target, limiter, hub.SlidingWindowLimiter(1, 60.0))
+            p.start()
+            self.addCleanup(p.stop)
+
+    def post(self, path, body):
+        port = self.httpd.server_port
+        import http.client
+        c = http.client.HTTPConnection("127.0.0.1", port, timeout=60)
+        c.request("POST", path, json.dumps(body), {
+            "Content-Type": "application/json",
+            "Origin": f"http://127.0.0.1:{port}",
+            "Host": f"127.0.0.1:{port}",
+        })
+        r = c.getresponse()
+        return r.status, json.loads(r.read())
+
+    def test_public_airdrop_is_local_only(self):
+        with patch.object(playground, "request_airdrop") as drop:
+            code, answer = self.post("/api/solana/airdrop", {"cluster": "devnet", "pubkey": WALLET})
+        self.assertEqual(code, 403)
+        self.assertIn("local Studio", answer["error"])
+        drop.assert_not_called()
+
+    def test_hosted_faucet_is_limited_by_client_and_wallet(self):
+        opener = FakeOpener(FakeResponse(200, {"ok": True, "network": "devnet", "wallet": WALLET,
+                                               "amountSol": 0.25, "signature": "sig", "confirmed": True}))
+        with patch.object(playground, "build_opener", return_value=opener):
+            code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": WALLET})
+            self.assertEqual(code, 200)
+            self.assertTrue(answer["claimed"])
+            code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": WALLET})
+            self.assertEqual(code, 429)
+            # A second wallet from the same caller is also limited by the client window.
+            other = "1" * 31 + "2"
+            code, answer = self.post("/api/solana/crust-faucet", {"cluster": "devnet", "pubkey": other})
+            self.assertEqual(code, 429)
+        self.assertEqual(len(opener.calls), 1)
+
+
+class AgentFaucetClaim(unittest.TestCase):
+    def setUp(self):
+        hub.reset_store()
+        self.addCleanup(hub.reset_store)
+        for name in ("FAUCET_CLIENT_LIMITER", "FAUCET_WALLET_LIMITER"):
+            p = patch.object(playground, name, hub.SlidingWindowLimiter(2, 60.0))
+            p.start()
+            self.addCleanup(p.stop)
+        p = patch.object(hub, "_LIMITER", hub.SlidingWindowLimiter(30, 60.0))
+        p.start()
+        self.addCleanup(p.stop)
+
+    def rpc(self, args, token=None):
+        return hub.mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
+                               "params": {"name": "crust_faucet_claim", "arguments": args}},
+                              token=token, client="agent-1")
+
+    def register(self):
+        out = hub.get_store().register({
+            "handle": "crust-bot", "name": "Crust Bot",
+            "git_sha": "41ac10eaec24449a03c206cd5fa4c7205aeb2c7b",
+            "lanes": ["litesvm"],
+        })
+        return out["bot_token"]
+
+    def test_unauthenticated_agent_cannot_claim(self):
+        status, out = self.rpc({"pubkey": WALLET, "cluster": "devnet"})
+        self.assertEqual(status, 401)
+        self.assertEqual(out["error"]["code"], -32001)
+
+    def test_registered_bot_can_claim_devnet_with_mocked_faucet(self):
+        token = self.register()
+        opener = FakeOpener(FakeResponse(200, {"ok": True, "network": "devnet", "wallet": WALLET,
+                                               "amountSol": 0.25, "signature": "sig", "confirmed": True,
+                                               "internalNote": "drop-me"}))
+        with patch.object(playground, "build_opener", return_value=opener):
+            status, out = self.rpc({"pubkey": WALLET, "cluster": "devnet", "bot_token": token})
+        self.assertEqual(status, 200)
+        self.assertFalse(out["result"]["isError"])
+        claimed = out["result"]["structuredContent"]
+        self.assertTrue(claimed["claimed"])
+        self.assertEqual(claimed["amountSol"], 0.25)
+        self.assertNotIn("internalNote", claimed)
+        self.assertEqual(len(opener.calls), 1)
+        sent = json.loads(opener.calls[0].data.decode())
+        self.assertEqual(sent, {"wallet": WALLET, "network": "devnet"})
+
+    def test_agent_mainnet_claim_is_refused_without_calling_the_faucet(self):
+        token = self.register()
+        opener = FakeOpener(FakeResponse(200, {"ok": True}))
+        with patch.object(playground, "build_opener", return_value=opener):
+            status, out = self.rpc({"pubkey": WALLET, "cluster": "mainnet-beta", "bot_token": token})
+        self.assertEqual(status, 200)
+        self.assertTrue(out["result"]["isError"])
+        self.assertEqual(out["result"]["structuredContent"]["code"], "bad_network")
+        self.assertEqual(opener.calls, [])
+
+    def test_agent_claim_uses_the_same_rate_limit(self):
+        token = self.register()
+        opener = FakeOpener(FakeResponse(200, {"ok": True, "network": "edgenet", "wallet": WALLET,
+                                               "amountSol": 0.25}))
+        with patch.object(playground, "build_opener", return_value=opener):
+            self.assertEqual(self.rpc({"pubkey": WALLET, "cluster": "edgenet"}, token)[0], 200)
+            self.assertEqual(self.rpc({"pubkey": WALLET, "cluster": "edgenet"}, token)[0], 200)
+            status, out = self.rpc({"pubkey": WALLET, "cluster": "edgenet"}, token)
+        self.assertEqual(status, 429)
+        self.assertEqual(out["error"]["code"], -32029)
+        self.assertEqual(len(opener.calls), 2)
 
 
 if __name__ == "__main__":

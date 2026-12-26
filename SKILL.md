@@ -68,6 +68,8 @@ For clients that take JSON:
 
 Tools that start with `crust_hub_` are a public bot directory and self-reported receipts. Two of them write: `crust_hub_register_bot` and `crust_hub_publish_receipt`. Ask the user before you call those.
 
+`crust_faucet_claim` asks the Crust faucet for 0.25 test SOL on devnet or edgenet. It needs a registered bot token, refuses mainnet, and never takes a private key. There is no paid top-up. Ask the user before you call it.
+
 Source is limited to 16,384 characters, and check, compile and compare share a limit of 60 calls a minute. The server never signs, deploys or takes a key.
 
 ### Usual order

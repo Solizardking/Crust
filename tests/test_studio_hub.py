@@ -393,7 +393,9 @@ class HubHTTPTests(HubBase):
         tools = out["result"]["tools"]
         names = [t["name"] for t in tools]
         self.assertEqual(len(names), len(set(names)))
-        self.assertEqual({n for n in names if not n.startswith("crust_hub_")}, hub.toolchain.TOOL_NAMES)
+        self.assertEqual({n for n in names if not n.startswith("crust_hub_") and n != "crust_faucet_claim"},
+                         hub.toolchain.TOOL_NAMES)
+        self.assertIn("crust_faucet_claim", names)
         self.assertEqual({t["name"] for t in tools if not t["annotations"]["readOnlyHint"]}, set(hub.MCP_WRITE_TOOLS))
         code, out = self.post("/mcp", {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                                        "params": {"name": "crust_hub_register_bot", "arguments": bot()}})

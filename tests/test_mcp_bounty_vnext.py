@@ -66,8 +66,9 @@ class CompatibilityTests(Base):
             self.assertTrue(tool["annotations"]["readOnlyHint"], tool["name"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"], tool["name"])
         hub_names = {t["name"] for t in hub.MCP_TOOLS}
-        self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 5)  # hosted tools/list = toolchain + 5 hub
-        self.assertEqual(len(hub_names), 36)
+        self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 6)  # hosted tools/list = toolchain + 5 hub + faucet
+        self.assertEqual(len(hub_names), 37)
+        self.assertIn("crust_faucet_claim", hub_names)
 
     def test_existing_schemas_unchanged(self):
         specs = {t["name"]: t["inputSchema"] for t in toolchain.TOOLS}
