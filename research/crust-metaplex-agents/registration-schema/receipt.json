@@ -1,0 +1,23 @@
+{
+  "fixture_sha256": "6b413e9c6c6f20cdf688bfc82deda5b0211e191d935e8fdfdab761eaa74a6301",
+  "generated": {
+    "refusals": 9,
+    "rows": 46,
+    "rows_sha256": "45081e6d3e402c0ff296687d4447003a05ee63ea2990cf9fe0568be61e64b630"
+  },
+  "interpreter": {
+    "refusals": 9,
+    "rows": 46,
+    "rows_sha256": "45081e6d3e402c0ff296687d4447003a05ee63ea2990cf9fe0568be61e64b630"
+  },
+  "model_sha256": "2bfe6ca32a402a7526646c05e47b12ea69b42c8f9d25b85799145c879b82b13e",
+  "mutations_detected_per_backend": {
+    "generated": 6,
+    "interpreter": 6,
+    "total": 6
+  },
+  "refusals_per_backend": {
+    "generated": 9,
+    "interpreter": 9
+  }
+}
