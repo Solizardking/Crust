@@ -2,6 +2,7 @@
 from http.client import HTTPConnection
 from http.server import HTTPServer
 from pathlib import Path
+import subprocess
 import threading
 import unittest
 
@@ -10,7 +11,6 @@ from studio.__main__ import LocalHandler
 ROOT = Path(__file__).resolve().parents[1]
 ROOT_MD = ROOT / "CRUST.md"
 SITE_MD = ROOT / "site" / "CRUST.md"
-SITE_MD_LOWER = ROOT / "site" / "crust.md"
 ROBOTS = ROOT / "site" / "robots.txt"
 REQUIRED_HEADINGS = (
     "# Crust agent onboarding",
@@ -33,12 +33,22 @@ class CrustMarkdownFileTests(unittest.TestCase):
     def test_root_and_site_copies_are_byte_identical(self):
         root = ROOT_MD.read_bytes()
         self.assertEqual(root, SITE_MD.read_bytes())
-        self.assertEqual(root, SITE_MD_LOWER.read_bytes())
         text = root.decode("utf-8")
         for heading in REQUIRED_HEADINGS:
             self.assertIn(heading, text)
         for marker in REQUIRED_MARKERS:
             self.assertIn(marker, text)
+
+    def test_no_tracked_paths_differ_only_by_case(self):
+        # A second site/crust.md beside site/CRUST.md checked out as one file on
+        # macOS and Windows, so the gateway lost /CRUST.md there. /crust.md is an alias.
+        run = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True)
+        if run.returncode:
+            self.skipTest("not a git checkout")
+        seen = {}
+        for path in run.stdout.splitlines():
+            other = seen.setdefault(path.lower(), path)
+            self.assertEqual(other, path, f"{other} and {path} differ only by case")
 
     def test_robots_allows_onboarding_runbook(self):
         robots = ROBOTS.read_text(encoding="utf-8")
