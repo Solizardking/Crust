@@ -65,7 +65,9 @@ CA01_SOURCE=SRC python3 tests/test_verify.py
 ```
 
 `ci/` has an image and a workflow that do the same on Linux with no network.
-It has not been run yet. The committed records were made on macOS arm64.
+The committed records were made on macOS arm64. A run on Linux x86-64 on
+26 December 2026 made them again and they were equal except for the host fields:
+<https://github.com/chenyiheng162-byte/Crust/actions/runs/51878463869>.
 
 ## Files
 
@@ -159,7 +161,8 @@ checks edited source.
   other two builds replace them with a stub. One procedural macro crate is loaded.
   The review was done with AI help and is not an independent audit.
 - The local runs were offline: the inventory under a network-deny sandbox, the other
-  builds with `cargo --offline`. They did not run in a container.
+  builds with `cargo --offline`. They did not run in a container; the Linux run did, with
+  `--network none` after the fetch.
 - The Lean theorems trust `compiler/codegen_lean.py` to model the interpreter.
 
 ## License

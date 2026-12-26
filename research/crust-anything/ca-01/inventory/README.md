@@ -100,7 +100,8 @@ assistance; it is not an independent audit.
 
 - Byte-identical output is expected only on the same host triple with the same
   files in this directory; `toolchain` records the host's `cfg`.
-- Linux replay (`../ci/`) is provided but has not been run yet.
+- The Linux replay (`../ci/`) ran once, on x86-64. Its inventory equals the
+  committed one except for the host fields.
 - The local macOS run is sandboxed against network access; it is not a
   container.
 - Changing `driver.rs`, `inventory.py` or `reviewed-code.json` changes the
