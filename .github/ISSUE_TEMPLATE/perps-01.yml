@@ -1,0 +1,26 @@
+name: "PERPS-01 draft: record schema and provenance"
+description: Draft track only. Not an activated bounty. No budget commitment yet.
+title: "PERPS-01 draft: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **draft** developer track. It is a proposed candidate of 0.25 SOL only after owner approval. No budget is committed by opening this issue.
+        Spec: `research/crust-perps/tracks/PERPS-01.md`.
+        Do not start paid work until a maintainer activates a slot. Claims, if later activated, go only through https://crust.trade/claim and https://bounty.crust.trade. No DMs. One active slot per account.
+        Offline synthetic work only. No keys, signing, broadcast, real funding, deployments, trade placement, security challenges, or exploit replay.
+  - type: textarea
+    id: plan
+    attributes:
+      label: Proposed plan
+      description: Schema or provenance change, acceptance checks, and what you will not claim.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: AI disclosure and DCO
+      description: Name any AI tool used. Confirm you will sign commits with Signed-off-by.
+    validations:
+      required: true

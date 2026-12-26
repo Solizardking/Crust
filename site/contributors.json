@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T15:34:43Z",
+  "snapshot": "2026-12-26T16:29:03Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -107,6 +107,22 @@
       "community_entries": []
     },
     {
+      "github": "8408819-netizen",
+      "bounties": [
+        {
+          "slot_id": "R17-05",
+          "title": "Round 17: cross-document consistency note",
+          "issue": "https://github.com/Solizardking/Crust/issues/716",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/716#issuecomment-8097515489"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "aaa264",
       "bounties": [
         {
@@ -167,6 +183,16 @@
             "https://github.com/Solizardking/Crust/pull/711",
             "https://github.com/Solizardking/Crust/pull/711#issuecomment-8096677119",
             "https://github.com/Solizardking/Crust/issues/650#issuecomment-8084469036"
+          ]
+        },
+        {
+          "slot_id": "R17-03",
+          "title": "Round 17: TCB evidence taxonomy glossary",
+          "issue": "https://github.com/Solizardking/Crust/issues/714",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049"
           ]
         }
       ],
@@ -651,9 +677,11 @@
           "slot_id": "R17-04",
           "title": "Round 17: neutral offline Crust receipt reproducibility",
           "issue": "https://github.com/Solizardking/Crust/issues/715",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/720",
+            "https://github.com/Solizardking/Crust/pull/720#issuecomment-8097491545",
             "https://github.com/Solizardking/Crust/issues/715#issuecomment-8096687888"
           ]
         }
@@ -1302,6 +1330,22 @@
       "community_entries": []
     },
     {
+      "github": "singohitam22",
+      "bounties": [
+        {
+          "slot_id": "R17-02",
+          "title": "Round 17: checksum and version provenance table",
+          "issue": "https://github.com/Solizardking/Crust/issues/713",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/713#issuecomment-8097801130"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
       "github": "TANGJIE-0212",
       "bounties": [
         {
@@ -1532,6 +1576,16 @@
             "https://github.com/Solizardking/Crust/pull/603",
             "https://github.com/Solizardking/Crust/pull/603#issuecomment-8076544168",
             "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
+          ]
+        },
+        {
+          "slot_id": "R17-01",
+          "title": "Round 17: documentation of assurance scope",
+          "issue": "https://github.com/Solizardking/Crust/issues/712",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
           ]
         }
       ],

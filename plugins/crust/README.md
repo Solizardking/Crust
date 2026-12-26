@@ -26,8 +26,11 @@
   | `crust_research_get` | Returns a pinned reference to one note's paper |
   | `crust_research_evidence` | Returns a note's committed receipts and artifact hashes, without running the proof again |
   | `crust_research_status` | Returns a note's recorded verification and independent review status |
-  | `crust_bounty_list` | Lists current open bounties, with source and freshness |
+  | `crust_bounty_list` | Lists current open bounties, with source and freshness; optional track/status/keyword/limit/cursor filters |
   | `crust_bounty_status` | Returns a slot by ID, or the SVM Notes snapshot without an ID |
+  | `crust_bounty_overview` | Returns public board totals, accepted-plus-paid progress toward 100, freshness and board/claim URLs |
+  | `crust_bounty_detail` | Explains one public slot's status, stage, availability, scope and GitHub links; non-binding |
+  | `crust_bounty_tracks` | Aggregates public slot counts by track family derived from slot ID prefixes |
   | `crust_svm_research_wave` | Lists the five conditional SVM Notes assignments and public evidence links |
   | `crust_bounties` | Lists current open slots or labeled fallback |
   | `crust_contributor_guide` | Returns contributor onboarding, public links and optional human-controlled local wallet guidance |
