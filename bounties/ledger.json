@@ -2,8 +2,8 @@
   "schema": "crust-bounty-ledger/v1",
   "repo": "Solizardking/Crust",
   "site": "https://bounty.crust.trade",
-  "payout_deadline": "2026-12-30",
-  "payout_channel": "DM @crustlanguage on X",
+  "payout_deadline": "set when claims open",
+  "payout_channel": "crust.trade/claim, once 100 bounties are accepted",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
   "updated_at": "2026-12-25T20:34:15Z",
   "synced_at": "2026-12-26T04:45:27Z",
@@ -3064,7 +3064,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Raydium replay (PR #239); also landed PRs #246-#249. Awaiting payout address via private DM.",
+      "note": "Raydium replay (PR #239); also landed PRs #246-#249. Claims open at 100 accepted bounties.",
       "claim_require_star_and_fork": false
     },
     {
@@ -3087,7 +3087,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "4-way order-invariance replay + negative controls; accepted 5:37 PM ET Dec 23. Awaiting payout address via private DM.",
+      "note": "4-way order-invariance replay + negative controls; accepted 5:37 PM ET Dec 23. Claims open at 100 accepted bounties.",
       "claim_require_star_and_fork": false
     },
     {
@@ -3135,7 +3135,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "3x Linux clean-room web3.js v4 replay; accepted 6:05 PM ET Dec 23. Awaiting payout address via private DM.",
+      "note": "3x Linux clean-room web3.js v4 replay; accepted 6:05 PM ET Dec 23. Claims open at 100 accepted bounties.",
       "claim_require_star_and_fork": false
     },
     {
@@ -3158,7 +3158,7 @@
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "percolator-crust ABI/fixtures/15 negative controls + 6 discrepancies; accepted 6:05 PM ET Dec 23. Awaiting payout address via private DM.",
+      "note": "percolator-crust ABI/fixtures/15 negative controls + 6 discrepancies; accepted 6:05 PM ET Dec 23. Claims open at 100 accepted bounties.",
       "claim_require_star_and_fork": false
     },
     {

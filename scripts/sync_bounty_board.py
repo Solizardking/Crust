@@ -62,7 +62,7 @@ STAGE_LABEL = {
     "activated_report_pending": "activated · report pending",
     "activated_pr_pending": "activated · PR pending",
     "report_submitted": "report posted · awaiting review",
-    "accepted_awaiting_address": "accepted · awaiting payout address",
+    "accepted_awaiting_address": "accepted · claims open at 100 accepted",
     "paid": "paid",
 }
 API = "https://api.github.com"
@@ -338,7 +338,7 @@ def render_board(ledger: dict) -> str:
     repo = ledger.get("repo", "Solizardking/Crust")
     issues = ledger.get("issues", {})
     site = ledger.get("site", "https://bounty.crust.trade")
-    channel = ledger.get("payout_channel", "DM @crustlanguage on X")
+    channel = ledger.get("payout_channel", "crust.trade/claim")
     deadline = ledger.get("payout_deadline", "TBD")
     synced = ledger.get("synced_at") or "not yet synced"
     lines: list[str] = []
