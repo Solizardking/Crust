@@ -233,6 +233,7 @@ statements.
 | Document | Scope |
 | --- | --- |
 | [repository-map.md](repository-map.md) | What each top-level folder holds |
+| [fellowship/README.md](fellowship/README.md) | Draft fellowship builder-grant and deployment-sponsorship proposals; not funded |
 | [sync-provenance.md](sync-provenance.md) | Pinned commits and licenses of the imported folders |
 | [audit-guide.md](audit-guide.md) | Scope and build steps for an independent reviewer |
 | [bitcoin-script-target.md](bitcoin-script-target.md) | Bitcoin Script target |

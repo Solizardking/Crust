@@ -1,0 +1,48 @@
+{
+  "schema": "crust-fellowship-treasury-reconciliation/v1",
+  "status": "proposed",
+  "read_only": true,
+  "payment_authorized": false,
+  "squads_docs": "https://docs.squads.so/",
+  "multisig_or_vault_address": null,
+  "multisig_or_vault_note": "No multisig or vault address is named in the project records reviewed for this draft. Do not guess one. If a later record names one, treat it as unverified until the owner confirms it.",
+  "units": {
+    "sol": "lamports",
+    "usdc": "separate_base_units_when_applicable"
+  },
+  "buckets_lamports": {
+    "existing_unpaid_commitments": 31500000000,
+    "approved_available_reserves": null,
+    "approved_available_reserves_note": "Unverified. Not a live balance.",
+    "proposed_funding_by_track": {
+      "core_primitive_microgrants_pilot_sol": "8.00",
+      "compiler_quality_pilot_low_sol": "1.25",
+      "compiler_quality_pilot_high_sol": "5.00",
+      "build_sprint_pilot_sol": "5.00",
+      "dep_research_bounties_sol": "1.50",
+      "deployment_sponsorship_pool_unverified_sol": "50.00"
+    },
+    "deployment_working_capital": 0,
+    "recoveries": 0,
+    "fees": 0,
+    "actual_finalized_payouts": 0
+  },
+  "do_not_double_count": [
+    "expected_fee_inflow",
+    "refundable_deposits",
+    "proposed_amounts_as_funded_slots"
+  ],
+  "canonical_ledger": {
+    "slots": 126,
+    "accepted": 90,
+    "active": 31,
+    "open": 5,
+    "paid": 0,
+    "committed_sol": "31.50"
+  },
+  "limitations": [
+    "50 SOL sponsorship is a proposal, not a verified balance.",
+    "No payout is recorded as paid until a finalized receipt matches the approved record.",
+    "Agents may assemble this report; they may not authorize or execute transfers."
+  ]
+}
