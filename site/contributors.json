@@ -629,9 +629,11 @@
           "slot_id": "MET-02",
           "title": "Meteora: synthetic fee allocation conformance",
           "issue": "https://github.com/Solizardking/Crust/issues/653",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/669",
+            "https://github.com/Solizardking/Crust/pull/669#issuecomment-8084819638",
             "https://github.com/Solizardking/Crust/issues/653#issuecomment-8084470118"
           ]
         }
