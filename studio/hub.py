@@ -140,18 +140,26 @@ def _fields(body, required, optional=()):
         raise HubError("Unexpected or missing request fields.")
 
 
-def _scan_strings(value, field="request", depth=0):
+MAX_HUB_SCAN_VALUES = 8192
+
+
+def _scan_strings(value, field="request", depth=0, walked=None):
+    if walked is None:
+        walked = [0]
+    walked[0] += 1
+    if walked[0] > MAX_HUB_SCAN_VALUES:
+        raise HubError("Request has too many values.")
     if depth > 8:
         raise HubError("Request is nested too deeply.")
     if type(value) is str:
         _reject_leaks(value, field)
     elif type(value) is dict:
         for k, v in value.items():
-            _scan_strings(k, field, depth + 1)
-            _scan_strings(v, field, depth + 1)
+            _scan_strings(k, field, depth + 1, walked)
+            _scan_strings(v, field, depth + 1, walked)
     elif type(value) is list:
         for v in value:
-            _scan_strings(v, field, depth + 1)
+            _scan_strings(v, field, depth + 1, walked)
 
 
 def validate_bot(body) -> dict:
@@ -460,13 +468,26 @@ class SlidingWindowLimiter:
         window = self.window if self.window is not None else _env_number("CRUST_HUB_WRITE_WINDOW_S", 60.0, float, 0.001)
         return limit, window
 
+    def _window(self, key: str, now: float, window: float):
+        q = self.events.setdefault(key, deque())
+        while q and now - q[0] >= window:
+            q.popleft()
+        return q
+
+    def peek(self, key: str) -> None:
+        """Raise if the next hit would exceed the limit, without recording it."""
+        limit, window = self._limits()
+        now = self.clock()
+        with self.lock:
+            q = self._window(key, now, window)
+            if len(q) >= limit:
+                raise HubRateLimitError(max(1, math.ceil(window - (now - q[0]))))
+
     def check(self, key: str) -> None:
         limit, window = self._limits()
         now = self.clock()
         with self.lock:
-            q = self.events.setdefault(key, deque())
-            while q and now - q[0] >= window:
-                q.popleft()
+            q = self._window(key, now, window)
             if len(q) >= limit:
                 raise HubRateLimitError(max(1, math.ceil(window - (now - q[0]))))
             q.append(now)
@@ -477,13 +498,24 @@ class SlidingWindowLimiter:
 
 _LIMITER = SlidingWindowLimiter()
 _TOOL_LIMITER = SlidingWindowLimiter(60, 60.0)
+# New handles are cheap to mint, so registration is tighter than ordinary hub writes.
+NEW_HANDLE_CLIENT_LIMITER = SlidingWindowLimiter(3, 600.0)
+NEW_HANDLE_GLOBAL_LIMITER = SlidingWindowLimiter(20, 60.0)
 
 
 def configure_limiter(limit=None, window=None, clock=None) -> SlidingWindowLimiter:
     """Reset the write limiter, optionally injecting limits or a clock (tests)."""
     global _LIMITER
     _LIMITER = SlidingWindowLimiter(limit, window, clock)
+    reset_new_handle_limiters(clock=clock)
     return _LIMITER
+
+
+def reset_new_handle_limiters(client_limit=3, client_window=600.0, global_limit=20, global_window=60.0, clock=None):
+    """Reset the new-handle registration limiters (tests)."""
+    global NEW_HANDLE_CLIENT_LIMITER, NEW_HANDLE_GLOBAL_LIMITER
+    NEW_HANDLE_CLIENT_LIMITER = SlidingWindowLimiter(client_limit, client_window, clock)
+    NEW_HANDLE_GLOBAL_LIMITER = SlidingWindowLimiter(global_limit, global_window, clock)
 
 
 # ---------------------------------------------------------------------- GitHub
@@ -681,11 +713,24 @@ def hub_get(path: str, query: dict | None = None, fetcher=None) -> dict:
 WRITE_ROUTES = POST_ROUTES
 
 
+def register_from_client(body, token=None, client: str = "local") -> dict:
+    """Register or update a bot. Unused handles are limited per caller and globally."""
+    split, token = _split_token(body, token)
+    card = validate_bot(split)
+    if get_store().bots.get(card["handle"]) is None:
+        client_key = str(client or "local")
+        NEW_HANDLE_CLIENT_LIMITER.peek(client_key)
+        NEW_HANDLE_GLOBAL_LIMITER.peek("new-handle")
+        NEW_HANDLE_CLIENT_LIMITER.check(client_key)
+        NEW_HANDLE_GLOBAL_LIMITER.check("new-handle")
+    return get_store().register(body, token)
+
+
 def hub_post(path: str, body, token=None, client: str = "local") -> dict:
     if path in WRITE_ROUTES:
         _LIMITER.check(client)
     if path in ("/api/hub/bots", "/api/hub/register"):
-        return get_store().register(body, token)
+        return register_from_client(body, token, client)
     if path == "/api/hub/receipts":
         return get_store().publish(body, token)
     if path == "/api/hub/github-mirror":
@@ -765,11 +810,11 @@ _TOOL_NAMES = {t["name"] for t in MCP_TOOLS}
 MCP_WRITE_TOOLS = ("crust_hub_register_bot", "crust_hub_publish_receipt", "crust_faucet_claim")
 
 
-def _call_tool(name: str, args: dict, fetcher=None, token=None) -> dict:
+def _call_tool(name: str, args: dict, fetcher=None, token=None, client: str = "local") -> dict:
     if name == "crust_hub_bots":
         return hub_get("/api/hub/bots", {"q": [args["q"]]} if "q" in args else {})
     if name == "crust_hub_register_bot":
-        return get_store().register(args, token)
+        return register_from_client(args, token, client)
     if name == "crust_hub_receipts":
         query = {k: [args[k]] for k in ("git_sha", "handle") if k in args}
         return hub_get("/api/hub/receipts", query)
@@ -874,7 +919,7 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
                     "structuredContent": output,
                     "isError": failed,
                 })
-            output = _call_tool(name, args, fetcher, token)
+            output = _call_tool(name, args, fetcher, token, client)
         except HubRateLimitError as exc:
             err = _rpc_error(rid, -32029, str(exc))
             err["error"]["data"] = {"retry_after": exc.retry_after}

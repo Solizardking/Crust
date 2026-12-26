@@ -92,6 +92,76 @@ def pubkey_on_curve(raw: bytes) -> bool:
     return len(raw) == 32 and on_curve(raw)
 
 
+# Spendable-wallet checks stay here so PDA bump selection can keep using
+# compiler.pda.on_curve, which matches Solana's on-curve test.
+_ED25519_P = 2**255 - 19
+_ED25519_D = -121665 * pow(121666, _ED25519_P - 2, _ED25519_P) % _ED25519_P
+_ED25519_I = pow(2, (_ED25519_P - 1) // 4, _ED25519_P)
+_ED25519_L = 2**252 + 27742317777372353535851937790883648493
+_ED25519_IDENT = (0, 1, 1, 0)
+
+
+def _ed25519_decompress_canonical(raw: bytes):
+    """Decompress a canonical Ed25519 encoding, or return None."""
+    if len(raw) != 32:
+        return None
+    y = int.from_bytes(raw, "little")
+    sign = y >> 255
+    y &= (1 << 255) - 1
+    if y >= _ED25519_P:
+        return None
+    u = (y * y - 1) % _ED25519_P
+    v = (_ED25519_D * y * y + 1) % _ED25519_P
+    xx = u * pow(v, _ED25519_P - 2, _ED25519_P) % _ED25519_P
+    x = pow(xx, (_ED25519_P + 3) // 8, _ED25519_P)
+    if (x * x - xx) % _ED25519_P != 0:
+        x = (x * _ED25519_I) % _ED25519_P
+        if (x * x - xx) % _ED25519_P != 0:
+            return None
+    if x == 0 and sign:
+        return None
+    if (x & 1) != sign:
+        x = _ED25519_P - x
+    return (x, y, 1, (x * y) % _ED25519_P)
+
+
+def _ed25519_add(p1, p2):
+    x1, y1, z1, t1 = p1
+    x2, y2, z2, t2 = p2
+    a = (y1 - x1) * (y2 - x2) % _ED25519_P
+    b = (y1 + x1) * (y2 + x2) % _ED25519_P
+    c = (2 * t1 * t2 * _ED25519_D) % _ED25519_P
+    d = (2 * z1 * z2) % _ED25519_P
+    e, f, g, h = (b - a) % _ED25519_P, (d - c) % _ED25519_P, (d + c) % _ED25519_P, (b + a) % _ED25519_P
+    return (e * f % _ED25519_P, g * h % _ED25519_P, f * g % _ED25519_P, e * h % _ED25519_P)
+
+
+def _ed25519_mul(point, scalar: int):
+    result = _ED25519_IDENT
+    while scalar:
+        if scalar & 1:
+            result = _ed25519_add(result, point)
+        point = _ed25519_add(point, point)
+        scalar >>= 1
+    return result
+
+
+def _ed25519_equal(p1, p2) -> bool:
+    x1, y1, z1, _ = p1
+    x2, y2, z2, _ = p2
+    return (x1 * z2 - x2 * z1) % _ED25519_P == 0 and (y1 * z2 - y2 * z1) % _ED25519_P == 0
+
+
+def is_canonical_wallet_key(raw: bytes) -> bool:
+    """True for a canonical prime-order Ed25519 public key, excluding torsion."""
+    point = _ed25519_decompress_canonical(raw)
+    if point is None:
+        return False
+    if _ed25519_equal(_ed25519_mul(point, 8), _ED25519_IDENT):
+        return False
+    return _ed25519_equal(_ed25519_mul(point, _ED25519_L), _ED25519_IDENT)
+
+
 def decode_pubkey(pubkey: str, *, reject_zero: bool = False, require_on_curve: bool = False) -> bytes:
     """Decode a 32-byte Solana address.
 
@@ -114,12 +184,17 @@ def decode_pubkey(pubkey: str, *, reject_zero: bool = False, require_on_curve: b
 
 
 def is_spendable_wallet(pubkey: str) -> bool:
-    """True when the address is a non-zero on-curve key that can hold funds."""
+    """True when the address is a canonical prime-order wallet key.
+
+    Faucet claims and airdrop destinations use this check. It is stricter than
+    Solana's on-curve test: non-canonical encodings and torsion points fail.
+    Program ids and PDAs stay accepted on routes that only need a 32-byte address.
+    """
     try:
-        decode_pubkey(pubkey, reject_zero=True, require_on_curve=True)
+        raw = decode_pubkey(pubkey, reject_zero=True)
     except ValueError:
         return False
-    return True
+    return is_canonical_wallet_key(raw)
 
 
 def _public_studio() -> bool:
@@ -397,7 +472,8 @@ def _validate_pubkey(pubkey: str) -> str:
 
 
 def _validate_spendable_pubkey(pubkey: str) -> str:
-    decode_pubkey(pubkey, reject_zero=True, require_on_curve=True)
+    if not is_spendable_wallet(pubkey):
+        raise ValueError("Invalid Solana base58 public key.")
     return pubkey.strip()
 
 

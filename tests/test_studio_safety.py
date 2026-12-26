@@ -55,7 +55,8 @@ class Keys(Server):
     def test_requests_that_carry_a_key_are_refused_without_echoing_it(self):
         for body in ({"keypair": KEY}, {"program_keypair": json.dumps(KEY)}, {"x": {"y": KEY}}, {"note": json.dumps(KEY)},
                      {"secret_key": "abc"}, {"mnemonic": "word " * 12}, {"list": [KEY[:32]]},
-                     {"note": "  [ " + " , ".join(["7"] * 64) + " ] "}):
+                     {"note": "  [ " + " , ".join(["7"] * 64) + " ] "},
+                     {"pq_secret_key": "abc"}, {"bunker_secret": "abc"}):
             code, answer = self.post("/api/solana/balance", dict(body, cluster="devnet", pubkey="1" * 32))
             self.assertEqual(code, 422, body)
             self.assertRegex(answer["error"], "key")
