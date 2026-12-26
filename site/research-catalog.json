@@ -1271,12 +1271,14 @@
       "contributor": "Ashlad77",
       "issue_url": "https://github.com/Solizardking/Crust/issues/714",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/739",
+        "https://github.com/Solizardking/Crust/pull/739#issuecomment-8099279193",
         "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049"
       ],
       "reward_sol": 0.25,
       "slot_id": "R17-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 17: TCB evidence taxonomy glossary"
     },
     {
@@ -1950,5 +1952,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T16:55:08Z"
+  "snapshot": "2026-12-26T17:42:29Z"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T16:55:08Z",
+  "snapshot": "2026-12-26T17:42:29Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -189,9 +189,11 @@
           "slot_id": "R17-03",
           "title": "Round 17: TCB evidence taxonomy glossary",
           "issue": "https://github.com/Solizardking/Crust/issues/714",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/739",
+            "https://github.com/Solizardking/Crust/pull/739#issuecomment-8099279193",
             "https://github.com/Solizardking/Crust/issues/714#issuecomment-8097515049"
           ]
         }
