@@ -12,13 +12,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 111 | **27.75 SOL** |
-| Available to earn (open, unclaimed) | 4 | 1.00 SOL |
+| **Total pool** | 116 | **29.00 SOL** |
+| Available to earn (open, unclaimed) | 9 | 2.25 SOL |
 | Claimed / active (in progress or awaiting review) | 25 | 6.25 SOL |
 | Accepted, awaiting payout | 82 | 20.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 27.75 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 29.00 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -135,6 +135,11 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 27.7
 | `BOT-03` | [#666](https://github.com/Solizardking/Crust/issues/666) | Crust Bot: MCP, bounty API and Studio read-only surface verification | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BOT-04` | [#667](https://github.com/Solizardking/Crust/issues/667) | Crust Bot: counter/vault boundary refusal suite with Z3 rule proofs | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `BOT-05` | [#668](https://github.com/Solizardking/Crust/issues/668) | Crust Bot: multilingual onboarding and parity audit | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `R17-01` | [#712](https://github.com/Solizardking/Crust/issues/712) | Round 17: documentation of assurance scope | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `R17-02` | [#713](https://github.com/Solizardking/Crust/issues/713) | Round 17: checksum and version provenance table | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `R17-03` | [#714](https://github.com/Solizardking/Crust/issues/714) | Round 17: TCB evidence taxonomy glossary | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `R17-04` | [#715](https://github.com/Solizardking/Crust/issues/715) | Round 17: neutral offline Crust receipt reproducibility | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `R17-05` | [#716](https://github.com/Solizardking/Crust/issues/716) | Round 17: cross-document consistency note | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -343,6 +348,11 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `BOT-03` (#666): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Crust Bot bounty: request and deliver on GitHub with Crust Bot (https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO) and disclose the Crust Bot run. Wait for explicit activation; one active assignment per GitHub account. Public read-only checks only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `BOT-04` (#667): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Crust Bot bounty: request and deliver on GitHub with Crust Bot (https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO) and disclose the Crust Bot run. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `BOT-05` (#668): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Crust Bot bounty: request and deliver on GitHub with Crust Bot (https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO) and disclose the Crust Bot run. Wait for explicit activation; one active assignment per GitHub account. Offline only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `R17-01` (#712): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #712 (https://github.com/Solizardking/Crust/issues/712); proposed in draft PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
+- `R17-02` (#713): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #713 (https://github.com/Solizardking/Crust/issues/713); proposed in draft PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
+- `R17-03` (#714): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #714 (https://github.com/Solizardking/Crust/issues/714); proposed in draft PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
+- `R17-04` (#715): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #715 (https://github.com/Solizardking/Crust/issues/715); proposed in draft PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
+- `R17-05` (#716): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #716 (https://github.com/Solizardking/Crust/issues/716); proposed in draft PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
