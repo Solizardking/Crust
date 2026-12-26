@@ -14,8 +14,8 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 | --- | ---: | ---: |
 | **Total pool** | 111 | **27.75 SOL** |
 | Available to earn (open, unclaimed) | 5 | 1.25 SOL |
-| Claimed / active (in progress or awaiting review) | 41 | 10.25 SOL |
-| Accepted, awaiting payout | 65 | 16.25 SOL |
+| Claimed / active (in progress or awaiting review) | 40 | 10.00 SOL |
+| Accepted, awaiting payout | 66 | 16.50 SOL |
 | Paid out | 0 | 0.00 SOL |
 
 Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 27.75 SOL is still committed and unpaid.
@@ -89,6 +89,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 27.7
 | `CL-02` | [#558](https://github.com/Solizardking/Crust/issues/558) | Portable synthetic account fixtures | [@imansetiadi27](https://github.com/imansetiadi27) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `CL-04` | [#560](https://github.com/Solizardking/Crust/issues/560) | Native host arithmetic research | [@mmajjd926-netizen](https://github.com/mmajjd926-netizen) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `MPL-02` | [#587](https://github.com/Solizardking/Crust/issues/587) | Crust × Metaplex: Inert agent directory fixtures | [@rozetkaaaa](https://github.com/rozetkaaaa) | 0.25 SOL (or USDC equivalent) | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
+| `MET-02` | [#653](https://github.com/Solizardking/Crust/issues/653) | Meteora: synthetic fee allocation conformance | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL | 🔵 Accepted · payout pending<br><sub>accepted · awaiting payout address</sub> | — |
 | `crust-svm-1` | [crust-svm#3](https://github.com/Solizardking/crust-svm/issues/3) | Round 2: cross-platform reproduction & leanchecker audit | [@1032311094](https://github.com/1032311094) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-4` | [crust-svm#6](https://github.com/Solizardking/crust-svm/issues/6) | Round 2: adversarial fuzzing, ELF/spec mutation suite & CU/size benchmark | [@zxc583700871](https://github.com/zxc583700871) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
 | `crust-svm-5` | [crust-svm#7](https://github.com/Solizardking/crust-svm/issues/7) | Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts) | [@armigv](https://github.com/armigv) | 0.25 SOL (or USDC equivalent) | 🟡 Active<br><sub>activated · PR pending</sub> | — |
@@ -127,7 +128,6 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 27.7
 | `JUP-01` | [#650](https://github.com/Solizardking/Crust/issues/650) | Jupiter: deterministic fictional quote normalization | [@Ashlad77](https://github.com/Ashlad77) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `JUP-02` | [#651](https://github.com/Solizardking/Crust/issues/651) | Jupiter: synthetic quote precision and rounding | [@CedarloopDataAI](https://github.com/CedarloopDataAI) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `MET-01` | [#652](https://github.com/Solizardking/Crust/issues/652) | Meteora: synthetic liquidity-position bookkeeping | [@Rahulboss7788](https://github.com/Rahulboss7788) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
-| `MET-02` | [#653](https://github.com/Solizardking/Crust/issues/653) | Meteora: synthetic fee allocation conformance | [@GalleylaCryptoCurrancy](https://github.com/GalleylaCryptoCurrancy) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `RAY-01` | [#654](https://github.com/Solizardking/Crust/issues/654) | Raydium: CPMM quote arithmetic reproducibility | [@mmajjd926-netizen](https://github.com/mmajjd926-netizen) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `RAY-02` | [#655](https://github.com/Solizardking/Crust/issues/655) | Raydium: synthetic liquidity share arithmetic | [@dmulizhihui](https://github.com/dmulizhihui) | 0.25 SOL | 🟡 Active<br><sub>activation requested</sub> | — |
 | `BOT-01` | [#664](https://github.com/Solizardking/Crust/issues/664) | Crust Bot: one-shot onboarding and first verified .crust program receipt | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
@@ -335,7 +335,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `JUP-01` (#650): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `JUP-02` (#651): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `MET-01` (#652): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
-- `MET-02` (#653): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
+- `MET-02` (#653): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then. Scoped acceptance after independent exact pinned replay: 559 fixture cases, 4 expected traps, 7 interpreter spot checks, 6 tests; results SHA-256 3289bd98daa191eceb2c4290245f1e7b741f54e368e33eb3e4d164c596f6de50. Model-level only. No payout recorded.
 - `RAY-01` (#654): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `RAY-02` (#655): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
 - `BOT-01` (#664): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Crust Bot bounty: request and deliver on GitHub with Crust Bot (https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO) and disclose the Crust Bot run. Wait for explicit activation; one active assignment per GitHub account. Offline only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.
