@@ -398,7 +398,7 @@ class CommissioningChecks(unittest.TestCase):
             calls.append(path)
             if path.startswith(f"repos/{REPO}/issues/comments?"):
                 return feed if path.endswith("page=1") else []
-            m = re.fullmatch(rf"repos/{REPO}/issues/(\d+)/comments\?per_page=100", path)
+            m = re.fullmatch(rf"repos/{REPO}/issues/(\d+)/comments\?per_page=100(?:&page=\d+)?", path)
             if m:
                 n = int(m.group(1))
                 return [c for c in feed if c["issue_url"].endswith(f"/{n}")]
@@ -409,6 +409,11 @@ class CommissioningChecks(unittest.TestCase):
             m = re.fullmatch(rf"repos/{REPO}/pulls/(\d+)", path)
             if m:
                 return {"head": {"sha": heads[int(m.group(1))]}}
+            # Review activity listings (none in this fixture).
+            if path.startswith(f"repos/{REPO}/pulls/comments?") or path.startswith(f"repos/{REPO}/pulls?"):
+                return []
+            if re.fullmatch(rf"repos/{REPO}/pulls/(\d+)/(comments|reviews)\?.*", path):
+                return []
             raise AssertionError(f"unexpected GET {path}")
 
         original = cw.gh_get
@@ -439,6 +444,306 @@ class CommissioningChecks(unittest.TestCase):
         view = cw.LedgerView(ledger())
         self.assertEqual([s["slot_id"] for s in cw.resolve_slot(by_id[3], view)], ["STK-03"])
         self.assertEqual([s["slot_id"] for s in cw.resolve_slot(by_id[5], view)], ["STK-01"])
+
+def gh_comment(cid, number, login="alice", uid=5001, body="I would like to apply for this slot.",
+              created="2026-12-26T15:00:00Z", updated=None, assoc="NONE", kind="User"):
+    base = f"https://api.github.com/repos/{REPO}"
+    return {"id": cid, "issue_url": f"{base}/issues/{number}", "pull_request_url": f"{base}/pulls/{number}",
+            "html_url": f"https://github.com/{REPO}/issues/{number}#issuecomment-{cid}",
+            "user": {"login": login, "id": uid, "type": kind}, "author_association": assoc,
+            "created_at": created, "updated_at": updated or created, "body": body}
+
+
+def paged(items, path):
+    q = dict(x.split("=", 1) for x in path.split("?", 1)[1].split("&"))
+    page = int(q.get("page", 1))
+    per = int(q.get("per_page", 30))
+    return items[(page - 1) * per: page * per]
+
+
+class FakeGitHub:
+    """Minimal read-only GitHub stand-in for fetch_events (no network)."""
+
+    def __init__(self, issue_comments=(), review_comments=(), pulls=(), reviews=None,
+                 bodies=None, pr_numbers=(), threads=None):
+        self.issue_comments = list(issue_comments)
+        self.review_comments = list(review_comments)
+        self.pulls = list(pulls)
+        self.reviews = reviews or {}
+        self.bodies = bodies or {}
+        self.pr_numbers = set(pr_numbers)
+        self.threads = threads or {}
+        self.calls = []
+
+    def __call__(self, path):
+        self.calls.append(path)
+        base = f"repos/{REPO}"
+        if path.startswith(f"{base}/issues/comments?"):
+            return paged(self.issue_comments, path)
+        if path.startswith(f"{base}/pulls/comments?"):
+            return paged(self.review_comments, path)
+        if path.startswith(f"{base}/pulls?"):
+            return paged(self.pulls, path)
+        m = re.fullmatch(rf"{base}/issues/(\d+)/comments\?.*", path)
+        if m:
+            n = int(m.group(1))
+            items = self.threads.get(n, [c for c in self.issue_comments if c["issue_url"].endswith(f"/{n}")])
+            return paged(items, path)
+        m = re.fullmatch(rf"{base}/pulls/(\d+)/comments\?.*", path)
+        if m:
+            n = int(m.group(1))
+            return paged([c for c in self.review_comments if c["pull_request_url"].endswith(f"/{n}")], path)
+        m = re.fullmatch(rf"{base}/pulls/(\d+)/reviews\?.*", path)
+        if m:
+            return paged(self.reviews.get(int(m.group(1)), []), path)
+        m = re.fullmatch(rf"{base}/issues/(\d+)", path)
+        if m:
+            n = int(m.group(1))
+            d = {"number": n, "body": self.bodies.get(n, "")}
+            if n in self.pr_numbers:
+                d["pull_request"] = {"url": f"{base}/pulls/{n}"}
+            return d
+        m = re.fullmatch(rf"{base}/pulls/(\d+)", path)
+        if m:
+            return {"head": {"sha": "d" * 40}}
+        raise AssertionError(f"unexpected GET {path}")
+
+
+def with_fake_gh(fake, fn):
+    original = cw.gh_get
+    cw.gh_get = fake
+    try:
+        return fn()
+    finally:
+        cw.gh_get = original
+
+
+class CodexP2Findings(unittest.TestCase):
+    """Regressions for the seven P2 review findings on #702."""
+
+    # :228 match ledger issues by (issue_repo, issue_number)
+    def test_14_ledger_issue_match_includes_repository(self):
+        led = ledger([
+            slot("BOT-02", 665, "open"),
+            dict(slot("crust-svm-1", 3, "active", 4242, "svmdev"), issue_repo="Solizardking/crust-svm"),
+            dict(slot("crust-svm-2", 4, "accepted", 4343, "svmother"), issue_repo="Solizardking/crust-svm"),
+        ])
+        view = cw.LedgerView(led)
+        self.assertEqual(view.slots_for_issue(3, REPO), [])
+        self.assertEqual([s["slot_id"] for s in view.slots_for_issue(3, "Solizardking/crust-svm")], ["crust-svm-1"])
+        # Default repo argument is the ledger repository.
+        self.assertEqual([s["slot_id"] for s in view.slots_for_issue(665)], ["BOT-02"])
+
+        r = run([ev(number=3, body="I would like to apply for this slot.")], led=led)
+        self.assertNotEqual(r["log"][0]["slot_id"], "crust-svm-1")
+        self.assertIsNone(r["log"][0]["slot_id"])
+        self.assertNotEqual(classes(r), ["occupied_slot"])
+        r = run([ev(number=4, body="I would like to apply for this slot.")], led=led)
+        self.assertNotEqual(classes(r), ["occupied_slot"])
+
+        # A Crust delivery PR that links #3 must not inherit the crust-svm slot either.
+        pr = ev(number=631, is_pull_request=True, body="I would like to apply for this slot.", linked_issues=[3])
+        self.assertEqual(cw.resolve_slot(pr, view), [])
+
+        # The real ledger: crust-svm slots 3..7 never resolve for Solizardking/Crust issues.
+        real = json.loads((ROOT / "bounties" / "ledger.json").read_text())
+        rv = cw.LedgerView(real)
+        foreign = [s for s in real["slots"] if s.get("issue_repo") == "Solizardking/crust-svm"]
+        self.assertTrue(foreign)
+        for s in foreign:
+            self.assertNotIn(s, rv.slots_for_issue(s["issue"], REPO))
+            self.assertIn(s, rv.slots_for_issue(s["issue"], "Solizardking/crust-svm"))
+
+    def test_14b_pr_links_respect_repository(self):
+        led = ledger([
+            dict(slot("crust-svm-2", 4, "accepted", 4343, "svmother",
+                      "Accepted: Solizardking/crust-svm PR #16."),
+                 issue_repo="Solizardking/crust-svm",
+                 pr_url="https://github.com/Solizardking/crust-svm/pull/16"),
+            slot("STK-03", 549, "active", 319890584, "miretti67", "delivery PR #631"),
+        ])
+        view = cw.LedgerView(led)
+        self.assertEqual(view.slot_for_pr(16, REPO), [])
+        self.assertEqual([s["slot_id"] for s in view.slot_for_pr(16, "Solizardking/crust-svm")], ["crust-svm-2"])
+        self.assertEqual([s["slot_id"] for s in view.slot_for_pr(631, REPO)], ["STK-03"])
+
+    # :467 post-answer edits on first observation
+    def test_15_first_observation_edit_after_answer_goes_to_owner(self):
+        thread = [{"id": 9, "author_login": "Solizardking", "author_id": 108096810,
+                   "author_association": "OWNER", "created_at": "2026-12-26T15:05:00Z",
+                   "body": "@alice thanks, recorded."}]
+        e = ev(number=665, body="I would like to apply for this slot. Updated plan.",
+               created_at="2026-12-26T15:00:00Z", updated_at="2026-12-26T15:10:00Z", action="edited")
+        e["thread"] = thread
+        r = run([e])  # empty state: never observed before
+        self.assertEqual(classes(r), ["edited_after_answer"])
+        self.assertEqual(len(r["owner_items"]), 1)
+        self.assertEqual(r["previews"], [])
+        # Later polls see the same version and suppress it as a duplicate.
+        again = run([e], state=r["state"])
+        self.assertEqual(classes(again), ["duplicate_delivery"])
+
+        # Same, detected from timestamps alone (no action field).
+        e2 = dict(e, comment_id=55555, event_id=55555)
+        e2.pop("action")
+        self.assertEqual(classes(run([e2])), ["edited_after_answer"])
+
+    def test_15b_edit_before_answer_or_unedited_stays_already_answered(self):
+        thread = [{"id": 9, "author_login": "Solizardking", "author_id": 108096810,
+                   "author_association": "OWNER", "created_at": "2026-12-26T15:20:00Z",
+                   "body": "@alice thanks, recorded."}]
+        before = ev(body="I would like to apply for this slot. Typo fixed.",
+                    created_at="2026-12-26T15:00:00Z", updated_at="2026-12-26T15:10:00Z", action="edited")
+        before["thread"] = thread
+        self.assertEqual(classes(run([before])), ["already_answered"])
+        plain = ev(body="I would like to apply for this slot.", created_at="2026-12-26T15:00:00Z")
+        plain["thread"] = thread
+        self.assertEqual(classes(run([plain])), ["already_answered"])
+
+    # :524 application intent required
+    def test_16_ordinary_question_on_ledger_issue_is_not_application(self):
+        for number in (665, 650, 649):
+            r = run([ev(number=number, login="curious", uid=6100,
+                        body="What Python version is required to run the tests?")])
+            self.assertEqual(classes(r), ["ordinary_question"], number)
+            self.assertEqual(len(r["owner_items"]), 1)
+            self.assertNotIn("request is recorded", r["previews"][0]["draft"])
+        # Real applications still take the application responses.
+        self.assertEqual(classes(run([ev(number=665, body="Applying for this slot.")])), ["new_application"])
+        self.assertEqual(classes(run([ev(number=650, login="other", uid=6002,
+                                         body="Backup queue request for this slot.")])), ["occupied_slot"])
+        self.assertEqual(classes(run([ev(number=649, body="I would like to apply for this slot.")])),
+                         ["occupied_slot"])
+        # A non-assignee delivery-like comment still goes to the owner.
+        self.assertEqual(classes(run([ev(number=650, login="other", uid=6002,
+                                         body="Status update: replay finished.")])), ["non_assignee_delivery"])
+
+    # :586 invalidate earlier previews on edit/deletion in one offline list
+    def test_17_edit_in_same_list_replaces_earlier_preview(self):
+        e = ev(body="I would like to apply for this slot.")
+        edited = dict(e, body="I would like to apply for this slot. Plan updated.",
+                      updated_at="2026-12-26T15:10:00Z", action="edited")
+        r = run([e, edited])
+        self.assertEqual(classes(r), ["new_application", "new_application"])
+        self.assertEqual(len(r["previews"]), 1)
+        self.assertEqual(r["digest"].count("explicit maintainer activation"), 1)
+        # Order in the input file does not matter: versions are ordered by updated_at.
+        r2 = run([edited, e])
+        self.assertEqual(len(r2["previews"]), 1)
+
+    def test_17b_deletion_or_withdrawal_edit_removes_earlier_preview(self):
+        e = ev(body="I would like to apply for this slot.")
+        deleted = dict(e, action="deleted", updated_at="2026-12-26T15:10:00Z")
+        r = run([e, deleted])
+        self.assertEqual(classes(r), ["new_application", "deleted_comment"])
+        self.assertEqual(r["previews"], [])
+        self.assertNotIn("explicit maintainer activation", r["digest"])
+        withdrawn = dict(e, body="I withdraw my application.", updated_at="2026-12-26T15:10:00Z",
+                         action="edited")
+        r = run([e, withdrawn])
+        self.assertEqual(classes(r), ["new_application", "withdrawal"])
+        self.assertEqual(r["previews"], [])
+        self.assertEqual(len(r["owner_items"]), 1)
+
+    def test_17c_duplicate_redelivery_keeps_preview_and_other_comments_untouched(self):
+        e = ev(body="I would like to apply for this slot.")
+        other = ev(login="bob", uid=5002, body="Applying for this slot.")
+        r = run([e, other, dict(e)])
+        self.assertEqual(sorted(classes(r)), ["duplicate_delivery", "new_application", "new_application"])
+        self.assertEqual(sorted(p["event_id"] for p in r["previews"]),
+                         sorted([cw.event_key(e), cw.event_key(other)]))
+
+    # :665 truncated comment snapshots
+    def test_18_truncated_comment_feed_is_reported_and_cursor_kept(self):
+        feed = [gh_comment(i, 665) for i in range(1, 251)]
+        fake = FakeGitHub(issue_comments=feed)
+        with self.assertRaises(cw.ServiceError):
+            with_fake_gh(fake, lambda: cw.fetch_events(REPO, None, max_pages=2))
+        # Exactly at the bound with nothing beyond it is complete, not truncated.
+        exact = FakeGitHub(issue_comments=feed[:200])
+        events = with_fake_gh(exact, lambda: cw.fetch_events(REPO, None, max_pages=2))
+        self.assertEqual(len(events), 200)
+        # More than five pages (the old silent cap) are now read in full.
+        big = FakeGitHub(issue_comments=[gh_comment(i, 665) for i in range(1, 651)])
+        events = with_fake_gh(big, lambda: cw.fetch_events(REPO, None))
+        self.assertEqual(len(events), 650)
+
+    def test_18b_cli_fetch_truncation_exits_3_and_preserves_state(self):
+        feed = [gh_comment(i, 665) for i in range(1, 251)]
+        fake = FakeGitHub(issue_comments=feed)
+        original_limit = cw.FETCH_PAGE_LIMIT
+        with tempfile.TemporaryDirectory() as td:
+            td = Path(td)
+            st = td / "state.json"
+            state = cw.empty_state()
+            state["cursor"]["last_created_at"] = "2026-12-26T14:00:00Z"
+            st.write_text(json.dumps(state))
+            out = td / "out"
+            cw.FETCH_PAGE_LIMIT = 2
+            try:
+                with redirect_stdout(io.StringIO()):
+                    rc = with_fake_gh(fake, lambda: cw.main(
+                        ["--fetch", "--state", str(st), "--out-dir", str(out)]))
+            finally:
+                cw.FETCH_PAGE_LIMIT = original_limit
+            self.assertEqual(rc, 3)
+            saved = json.loads((out / "state.json").read_text())
+            self.assertEqual(saved["cursor"]["last_created_at"], "2026-12-26T14:00:00Z")
+            self.assertIn("STOPPED", (out / "digest.md").read_text())
+
+    # :676 paginate thread comments
+    def test_19_maintainer_answer_on_second_thread_page_is_seen(self):
+        target = gh_comment(1, 665, body="I would like to apply for this slot.")
+        filler = [gh_comment(100 + i, 665, login="bob", uid=5002, body="Following.") for i in range(120)]
+        answer = gh_comment(999, 665, login="Solizardking", uid=108096810, assoc="OWNER",
+                            body="@alice thanks, recorded.", created="2026-12-26T15:30:00Z")
+        thread = [target] + filler + [answer]  # answer is comment #122, on page 2
+        fake = FakeGitHub(issue_comments=[target], threads={665: thread})
+        events = with_fake_gh(fake, lambda: cw.fetch_events(REPO, None))
+        self.assertEqual(len(events[0]["thread"]), 122)
+        self.assertTrue(any(f"issues/665/comments?per_page=100&page=2" in c for c in fake.calls))
+        r = run(events)
+        self.assertEqual(classes(r), ["already_answered"])
+        self.assertEqual(r["previews"], [])
+
+    # :685 review events in --fetch
+    def test_20_fetch_includes_pr_reviews_and_inline_review_comments(self):
+        issue_c = gh_comment(1, 631, login="miretti67", uid=319890584, body="Status check on STK-03.")
+        inline = gh_comment(2, 631, login="miretti67", uid=319890584, body="Correction: updated receipt.",
+                            created="2026-12-26T15:10:00Z", updated="2026-12-26T15:20:00Z")
+        inline["commit_id"] = "d" * 40
+        reviews = {631: [
+            {"id": 3, "user": {"login": "miretti67", "id": 319890584, "type": "User"},
+             "author_association": "NONE", "state": "COMMENTED", "submitted_at": "2026-12-26T15:15:00Z",
+             "body": "Status update: rebased and replayed.", "commit_id": "d" * 40,
+             "html_url": f"https://github.com/{REPO}/pull/631#pullrequestreview-3"},
+            {"id": 4, "user": {"login": "miretti67", "id": 319890584, "type": "User"},
+             "state": "PENDING", "submitted_at": None, "body": "draft"},
+        ]}
+        pulls = [{"number": 631, "updated_at": "2026-12-26T15:20:00Z", "head": {"sha": "d" * 40}},
+                 {"number": 600, "updated_at": "2026-12-20T00:00:00Z", "head": {"sha": "e" * 40}}]
+        fake = FakeGitHub(issue_comments=[issue_c], review_comments=[inline], pulls=pulls, reviews=reviews,
+                          bodies={631: "STK-03 delivery. refs #549"}, pr_numbers={631})
+        events = with_fake_gh(fake, lambda: cw.fetch_events(REPO, "2026-12-26T14:00:00Z"))
+        kinds = sorted(e["kind"] for e in events)
+        self.assertEqual(kinds, ["issue_comment", "review", "review_comment"])
+        by_kind = {e["kind"]: e for e in events}
+        rc = by_kind["review_comment"]
+        self.assertEqual(rc["action"], "edited")
+        self.assertTrue(rc["is_pull_request"])
+        self.assertEqual(rc["linked_issues"], [549])
+        self.assertEqual(by_kind["review"]["comment_id"], 3)  # pending review skipped
+        self.assertNotEqual(cw.event_key(rc), cw.event_key(by_kind["issue_comment"]))
+        # PRs last updated before --since are not scanned for reviews.
+        self.assertFalse(any("/pulls/600/reviews" in c for c in fake.calls))
+        r = run(events, led=ledger())
+        self.assertEqual({rec["slot_id"] for rec in r["log"]}, {"STK-03"})
+
+    def test_21_post_and_publish_still_refused(self):
+        for flag in ("--post", "--publish"):
+            with redirect_stderr(io.StringIO()):
+                self.assertEqual(cw.main([flag, "--events", "x.json"]), 2)
+
 
 if __name__ == "__main__":
     unittest.main()

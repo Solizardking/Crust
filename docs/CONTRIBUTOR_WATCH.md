@@ -46,6 +46,11 @@ python3 scripts/contributor_watch.py --fetch --since 2026-12-26T14:31:00Z --stat
 python3 scripts/contributor_watch.py --events snapshot.json --quiet-if-unchanged
 ```
 
+The live fetch reads issue and pull request comments, inline review comments
+and pull request review submissions, follows every page of each listing and
+thread, and stops with exit code 3 (cursor unchanged) if a listing is still
+incomplete at its page bound.
+
 Dry-run is the default and the only mode. `--post` / `--publish` are refused
 with exit code 2. The live fetch calls `gh api --method GET` only.
 
@@ -77,6 +82,10 @@ refused repository.
 - The same key with a changed `updated_at` or body hash is an edit. An edit of
   an unanswered comment replaces the earlier preview. An edit made after a
   maintainer reply goes to the owner queue instead of a repeated thank-you.
+  A comment first observed with `action="edited"` or a later `updated_at` that
+  falls after the maintainer answer is treated the same way. When one offline
+  event list holds several versions of a comment, a later edit or deletion
+  replaces or removes that comment's earlier preview and owner-review item.
 - After a service/API error the run stops with exit code 3 and leaves the
   cursor unchanged, so the next run backfills the missed range without
   reposting anything.
@@ -89,8 +98,9 @@ author login and stable numeric account ID, timestamps, current PR head, and
 whether a maintainer (stable IDs of `Solizardking` and `8bitsats`) has already
 replied to that author.
 
-Slots come from the canonical `bounties/ledger.json`, matched by issue number,
-by a linked delivery PR, or by the bounty issue referenced in a delivery PR
+Slots come from the canonical `bounties/ledger.json`, matched by issue
+repository and number (a slot's `issue_repo`, defaulting to the ledger
+repository), by a linked delivery PR, or by the bounty issue referenced in a delivery PR
 body. Identity is compared by stable GitHub account ID across the full active
 assignment list, so a renamed login cannot hide a one-active-slot conflict.
 Slot status is one of `proposed`, `open`, `active`, `accepted`, `paid`. An
