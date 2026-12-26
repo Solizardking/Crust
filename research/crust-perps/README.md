@@ -51,7 +51,10 @@ python3 research/crust-perps/replay.py --negative
 python3 research/crust-perps/bench.py --smoke
 python3 research/crust-perps/evidence/render.py
 python3 research/crust-perps/test_perps.py
+python3 research/crust-perps/litesvm_replay.py
 ```
+
+LiteSVM replay needs `solders==0.29.0`. Full `accounting.crust` and `events.crust` do not lower to current sBPF targets; the harness records that and replays the one-function wide kernels plus Imperial `wide_fee.crust`.
 
 Open [`evidence/index.html`](evidence/index.html) locally. The page is static
 and labeled synthetic/offline.
@@ -62,6 +65,8 @@ and labeled synthetic/offline.
 - Notional quote atoms = `lots * ticks`.
 - Fee = `floor(notional * fee_bps / 10_000)`; remainder numerator stays unallocated.
 - Funding = `floor(notional * funding_ppm / 1_000_000)`; remainder numerator stays with the payer.
+- Canonical record schema: [`schemas/accounting-record.schema.json`](schemas/accounting-record.schema.json) (`crust-perps-accounting-record/v1`), shared with Imperial research MCP lookup.
+- ABI / Anchor / Codama: [`abi/`](abi/README.md).
 - Closed-book conservation: `long_cash + short_cash + fee_pot` is unchanged
   when a fee moves to the fee pot or funding moves between the two fictional sides.
 

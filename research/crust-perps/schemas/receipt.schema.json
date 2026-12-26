@@ -6,6 +6,7 @@
   "additionalProperties": false,
   "required": [
     "schema",
+    "accounting_schema",
     "label",
     "ok",
     "market_id",
@@ -23,15 +24,45 @@
   ],
   "properties": {
     "schema": { "const": "crust-perps-receipt/v1" },
+    "accounting_schema": { "const": "crust-perps-accounting-record/v1" },
     "label": { "const": "synthetic-offline" },
     "ok": { "type": "boolean" },
-    "market_id": { "type": "string" },
+    "market_id": { "type": ["string", "null"] },
     "events_applied": { "type": "integer", "minimum": 0 },
-    "final": { "type": "object" },
+    "final": { "type": ["object", "null"] },
     "failures": { "type": "array" },
-    "source": { "type": "object" },
-    "model": { "type": "object" },
-    "artifact": { "type": "object" },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "accounting_crust_sha256",
+        "events_crust_sha256",
+        "integer_ref_sha256"
+      ],
+      "properties": {
+        "accounting_crust_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "events_crust_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "integer_ref_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "model": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["kind", "engine"],
+      "properties": {
+        "kind": { "const": "offline-fictional-accounting" },
+        "engine": { "type": "string", "minLength": 1 }
+      }
+    },
+    "artifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tape_sha256", "receipt_note"],
+      "properties": {
+        "tape_sha256": { "type": ["string", "null"] },
+        "receipt_note": { "type": "string", "minLength": 1 }
+      }
+    },
     "live_router": { "const": false },
     "quote_validity": { "const": false },
     "custody": { "const": false },

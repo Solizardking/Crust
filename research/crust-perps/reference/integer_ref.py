@@ -36,27 +36,45 @@ def add_fits(a: int, b: int) -> bool:
     return _u64("b", b) <= U64_MAX - _u64("a", a)
 
 
-def price_error(lots: int, ticks: int, fee_bps: int, funding_ppm: int) -> int:
+def fee_price_error(lots: int, ticks: int, fee_bps: int) -> int:
     lots = _u64("lots", lots)
     ticks = _u64("ticks", ticks)
     fee_bps = _u64("fee_bps", fee_bps)
-    funding_ppm = _u64("funding_ppm", funding_ppm)
     if lots == 0 or lots > MAX_LOTS:
         return 1
     if ticks == 0 or ticks > MAX_TICKS:
         return 2
     if fee_bps > MAX_FEE_BPS:
         return 3
+    if not mul_fits(lots, ticks):
+        return 5
+    if not mul_fits(lots * ticks, fee_bps):
+        return 6
+    return 0
+
+
+def funding_price_error(lots: int, ticks: int, funding_ppm: int) -> int:
+    lots = _u64("lots", lots)
+    ticks = _u64("ticks", ticks)
+    funding_ppm = _u64("funding_ppm", funding_ppm)
+    if lots == 0 or lots > MAX_LOTS:
+        return 1
+    if ticks == 0 or ticks > MAX_TICKS:
+        return 2
     if funding_ppm > MAX_FUNDING_PPM:
         return 4
     if not mul_fits(lots, ticks):
         return 5
-    notional = lots * ticks
-    if not mul_fits(notional, fee_bps):
-        return 6
-    if not mul_fits(notional, funding_ppm):
+    if not mul_fits(lots * ticks, funding_ppm):
         return 7
     return 0
+
+
+def price_error(lots: int, ticks: int, fee_bps: int, funding_ppm: int) -> int:
+    fee_err = fee_price_error(lots, ticks, fee_bps)
+    if fee_err:
+        return fee_err
+    return funding_price_error(lots, ticks, funding_ppm)
 
 
 def fee_floor(notional: int, fee_bps: int) -> int:
@@ -93,7 +111,7 @@ def fee_apply(lots: int, ticks: int, fee_bps: int, funding_ppm: int, funding_dir
     fee_pot = _u64("fee_pot", fee_pot)
     if funding_dir > 1:
         return {"ok": False, "code": 8}
-    priced = price_error(lots, ticks, fee_bps, funding_ppm)
+    priced = fee_price_error(lots, ticks, fee_bps)
     if priced:
         return {"ok": False, "code": priced}
     fee = fee_floor(lots * ticks, fee_bps)
@@ -126,7 +144,7 @@ def funding_apply(lots: int, ticks: int, fee_bps: int, funding_ppm: int, funding
     fee_pot = _u64("fee_pot", fee_pot)
     if funding_dir > 1:
         return {"ok": False, "code": 8}
-    priced = price_error(lots, ticks, fee_bps, funding_ppm)
+    priced = funding_price_error(lots, ticks, funding_ppm)
     if priced:
         return {"ok": False, "code": priced}
     pay = funding_floor(lots * ticks, funding_ppm)
@@ -163,7 +181,7 @@ def admit_error(kind: int, seq: int, ts_ms: int, prev_seq: int, prev_ts_ms: int,
         return 6
     if kind not in (KIND_FEE, KIND_FUNDING):
         return 1
-    if seq != prev_seq + 1:
+    if prev_seq == U64_MAX or seq != prev_seq + 1:
         return 2
     if ts_ms < prev_ts_ms:
         return 3
