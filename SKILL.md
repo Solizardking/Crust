@@ -182,6 +182,8 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_bounty_overview` | Returns public board totals, accepted-plus-paid progress toward 100, freshness, and board/claim URLs; no private claim data |
 | `crust_bounty_detail` | Explains one public slot's status, lifecycle stage, availability, scope and GitHub links; non-binding |
 | `crust_bounty_tracks` | Aggregates public slot counts by track family derived from slot ID prefixes |
+| `crust_compiler_info` | Describes compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF); not a general-purpose SVM compiler; includes Crustium research-prototype status |
+| `crust_launch_discovery` | Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example: devnet / TEST ONLY / no real funds, mainnet NO-GO; live public listing or labeled snapshot; no signing, wallet or deployment |
 
 ## Install with MCP guidance
 
