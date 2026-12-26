@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T14:57:49Z",
+  "snapshot": "2026-12-26T15:07:37Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -919,9 +919,11 @@
           "slot_id": "MPL-04",
           "title": "Crust × Metaplex: Cross-language evidence",
           "issue": "https://github.com/Solizardking/Crust/issues/589",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/615",
+            "https://github.com/Solizardking/Crust/pull/615#issuecomment-8096117712",
             "https://github.com/Solizardking/Crust/issues/589#issuecomment-8076232081"
           ]
         }
@@ -1240,9 +1242,11 @@
           "slot_id": "CL-05",
           "title": "Crust Client onboarding and developer experience",
           "issue": "https://github.com/Solizardking/Crust/issues/561",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/661",
+            "https://github.com/Solizardking/Crust/pull/661#issuecomment-8096117154",
             "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
           ]
         }

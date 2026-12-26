@@ -726,12 +726,14 @@
       "contributor": "satoshi891102",
       "issue_url": "https://github.com/Solizardking/Crust/issues/561",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/661",
+        "https://github.com/Solizardking/Crust/pull/661#issuecomment-8096117154",
         "https://github.com/Solizardking/Crust/issues/561#issuecomment-8074290074"
       ],
       "reward_sol": 0.25,
       "slot_id": "CL-05",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Client onboarding and developer experience"
     },
     {
@@ -989,12 +991,14 @@
       "contributor": "oppo2357",
       "issue_url": "https://github.com/Solizardking/Crust/issues/589",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/615",
+        "https://github.com/Solizardking/Crust/pull/615#issuecomment-8096117712",
         "https://github.com/Solizardking/Crust/issues/589#issuecomment-8076232081"
       ],
       "reward_sol": 0.25,
       "slot_id": "MPL-04",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust × Metaplex: Cross-language evidence"
     },
     {
@@ -1778,5 +1782,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T14:57:49Z"
+  "snapshot": "2026-12-26T15:07:37Z"
 }
