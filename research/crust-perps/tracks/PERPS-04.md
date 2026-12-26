@@ -14,6 +14,7 @@ are host observations, not a ranking and not a Solana CU claim.
 
 - [`bench.py`](../bench.py)
 - [`fixtures/synthetic_tape.json`](../fixtures/synthetic_tape.json)
+- [`litesvm_replay.py`](../litesvm_replay.py)
 
 ## Acceptance criteria
 

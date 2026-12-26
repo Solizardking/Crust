@@ -25,6 +25,8 @@ python3 -m compiler compile research/imperial-crust/crust/costs.crust --target p
 python3 research/imperial-crust/python/replay.py
 python3 research/imperial-crust/python/replay.py --check
 python3 research/imperial-crust/tests/test_imp.py -v
+./crust eval research/imperial-crust/crust/costs.crust trading_fee_micro '[1000000, 1]' --value-only  <!-- pragma: allowlist secret -->
+python3 research/crust-perps/litesvm_replay.py
 python3 tools/mcp_plugin_sync.py
 python3 tools/skill_sync.py
 ```
@@ -42,7 +44,7 @@ python3 tools/skill_sync.py
 | Native ELF SHA-256 determinism on second compile | pass |
 | IR SHA-256 determinism on second compile | pass |
 | `crust eval` of `presence_code` | pass (returned 2) |
-| `crust eval` of `muldiv` fee/funding kernels | not-run / sandbox `UnboundName`; interpreter and compiled Python used instead |
+| `crust eval` of `muldiv` fee/funding kernels | pass (`trading_fee_micro(1000000, 1)` returned 100) |  <!-- pragma: allowlist secret -->
 | IMP-02 parity vs independent decimal reference | pass (3/3 fictional markets) |
 | IMP-03 fee/funding vs independent integer reference | pass (5/5 fictional costs) |
 | Public worked examples on fictional records ($1 fee, $4.80 funding) | pass |
@@ -53,7 +55,7 @@ python3 tools/skill_sync.py
 | Replay `--check` hash agreement (latency fields ignored) | pass |
 | Original showcase left `bounties/ledger.json` unchanged | pass (later owner-approved funding added IMP-01..05 at 0.25 SOL each) |
 | Clerk OAuth / Axiom telemetry unchanged | pass |
-| LiteSVM runtime replay of the wide-expr ELF | not-run |
+| LiteSVM runtime replay of the wide-expr ELF | pass (`solders==0.29.0`; 1544-byte ELF; success CU 36; div-by-zero CU 31; lowered PERPS fee/funding kernels also replayed; see `research/crust-perps/receipts/litesvm.json`) |  <!-- pragma: allowlist secret -->
 | Independent third-party review | not-run |
 
 ## Limitations

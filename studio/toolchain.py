@@ -288,12 +288,15 @@ TOOLS = [
     _tool("crust_devnet_compare", "Build one listed program now, read it from Solana devnet, and compare every byte.",
           {"program": {"type": "string", "enum": list(DEVNET_PROGRAMS)}}, ("program",), open_world=True),
     _tool("crust_benchmarks", "Read the recorded compute-unit and size comparisons, including the ones Crust loses."),
+    _tool("crust_compiler_info", "Describe Crust compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability, and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF). Not a general-purpose SVM compiler; includes Crustium research-prototype status."),
+    _tool("crust_launch_discovery", "Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example. Devnet / TEST ONLY / no real funds; mainnet NO-GO. Live public listing when reachable, otherwise a labeled snapshot. No signing, broadcasting, wallet or deployment.", open_world=True),
     _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
 ]
 from studio import farm_preview
 from studio import imp_preview
 TOOLS += farm_preview.tools()
 TOOLS += imp_preview.tools()
+from studio import discovery_preview
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile"})
 
@@ -329,6 +332,10 @@ def call_tool(name: str, args: dict) -> dict:
         return farm_preview.call(name, args)
     if name.startswith("crust_imp_"):
         return imp_preview.call(name, args)
+    if name == "crust_compiler_info":
+        return discovery_preview.compiler_info()
+    if name == "crust_launch_discovery":
+        return discovery_preview.launch_discovery()
     if name in ("crust_check", "crust_compile", "crust_compute_profile"):
         from studio import sandbox
         return sandbox.run("tool", name, args)

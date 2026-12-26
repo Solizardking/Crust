@@ -15,6 +15,8 @@ label. Keep those three labels distinct.
 - [`schemas/event.schema.json`](../schemas/event.schema.json)
 - [`schemas/replay.schema.json`](../schemas/replay.schema.json)
 - [`schemas/receipt.schema.json`](../schemas/receipt.schema.json)
+- [`schemas/accounting-record.schema.json`](../schemas/accounting-record.schema.json)
+- [`abi/`](../abi/README.md)
 - [`replay.py`](../replay.py)
 
 ## Acceptance criteria

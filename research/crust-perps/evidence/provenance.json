@@ -1,4 +1,5 @@
 {
+  "accounting_schema": "crust-perps-accounting-record/v1",
   "artifact": {
     "receipt_note": "local replay artifact, not a compiled sBPF proof",
     "tape_sha256": "9247deb09c22a5ad4754079f363d3f6cd6f55fe725b55bb848167faa02074b49"
@@ -24,8 +25,8 @@
   "returns": false,
   "schema": "crust-perps-receipt/v1",
   "source": {
-    "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-    "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-    "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+    "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+    "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+    "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
   }
 }
