@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: MIT
+// Model-only SVM public wallet preview policy; no wallet or RPC capability.
+// Network selector 1=Devnet, 2=Edgenet; all others denied (including mainnet).
+fn allow_preview(network: u64, is_public: bool, local_fixture: bool, signed_request: bool, writes: bool) -> bool {
+    (network == 1 || network == 2) && is_public && local_fixture && !signed_request && !writes
+}
+fn fits_viewport(x: u64, y: u64, w: u64, h: u64) -> bool {
+    if x >= 320 || y >= 200 || w == 0 || h == 0 { false } else { w <= 320 - x && h <= 200 - y }
+}

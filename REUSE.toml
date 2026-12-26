@@ -95,3 +95,16 @@ path = "svm-notes/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 Crust SVM Notes contributors"
 SPDX-License-Identifier = "Apache-2.0"
+
+# Crustium Nano original experimental engine and fixtures, separately MIT-licensed.
+[[annotations]]
+path = "tools/crustium-nano/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = "tools/crustium-nano/QUICKJS-LICENSE.txt"
+precedence = "override"
+SPDX-FileCopyrightText = ["2017-2026 Fabrice Bellard", "2017-2024 Charlie Gordon", "2023-2026 Ben Noordhuis", "2023-2026 Saúl Ibarra Corretgé"]
+SPDX-License-Identifier = "MIT"

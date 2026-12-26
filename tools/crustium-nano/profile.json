@@ -1,0 +1,206 @@
+{
+  "schema": "crustium-nano-profile/v2",
+  "license": "MIT (tools/crustium-nano/ only)",
+  "status": "experimental-offline-subset",
+  "not_a_general_browser": true,
+  "not_a_security_sandbox": true,
+  "viewport": {
+    "width": 320,
+    "height": 200,
+    "color_format": "RGB8-PNG-24bit",
+    "filter": "none"
+  },
+  "dependencies": {
+    "js_engine": {
+      "name": "quickjs-ng",
+      "version": "v0.19.0",
+      "commit_prefix": "1be9d97",
+      "archive_sha256": "255855fc8253b6db19f7e2155d0e2b0282a60a1005202c9974c57b66619d33c9",
+      "license": "MIT"
+    },
+    "compression": "zlib (static default via -Wl,-Bstatic -lz -Wl,-Bdynamic; optional dynamic via NANO_DYNAMIC_ZLIB=1)",
+    "fonts": "embedded 8x8 monospace bitmap (ASCII 0x20..0x7E + replacement glyph, zero external font files)",
+    "chromium": false
+  },
+  "limits": {
+    "max_input_bytes": 32768,
+    "max_nodes": 64,
+    "max_depth": 16,
+    "max_css_rules": 64,
+    "max_css_decls_per_rule": 16,
+    "max_scripts": 8,
+    "max_text_bytes_per_node": 256,
+    "max_id_len": 32,
+    "max_class_len": 64,
+    "max_border_width_px": 32,
+    "max_listeners_per_node": 4,
+    "max_listeners_total": 32,
+    "max_event_dispatch_depth": 8,
+    "js_memory_limit_bytes": 8388608,
+    "js_stack_limit_bytes": 262144,
+    "js_interrupt_timeout_ms": 200
+  },
+  "supported_html": {
+    "doctype": "<!doctype html>",
+    "tags": [
+      "html",
+      "head",
+      "style",
+      "meta",
+      "body",
+      "div",
+      "section",
+      "p",
+      "span",
+      "h1",
+      "h2",
+      "button",
+      "script"
+    ],
+    "attributes": [
+      "lang",
+      "name",
+      "content",
+      "id",
+      "class",
+      "style"
+    ],
+    "entities": [
+      "&amp;",
+      "&lt;",
+      "&gt;",
+      "&quot;"
+    ],
+    "comments": "refused (E_GRAMMAR)"
+  },
+  "supported_css": {
+    "selectors": [
+      "tag",
+      ".class",
+      "#id",
+      "comma-separated lists",
+      "inline style"
+    ],
+    "specificity": [
+      "inline (1,0,0,0)",
+      "#id (1,0,0)",
+      ".class (0,1,0)",
+      "tag (0,0,1)",
+      "source order tie-break"
+    ],
+    "properties": [
+      "position (static|absolute)",
+      "left",
+      "top",
+      "width",
+      "height",
+      "margin",
+      "margin-top",
+      "margin-right",
+      "margin-bottom",
+      "margin-left",
+      "padding",
+      "padding-top",
+      "padding-right",
+      "padding-bottom",
+      "padding-left",
+      "background",
+      "background-color (#rrggbb|transparent)",
+      "color (#rrggbb)",
+      "border (<u8>px solid #rrggbb)",
+      "border-width",
+      "border-color",
+      "display (block|none)",
+      "font-size (8px|16px)"
+    ],
+    "at_rules": "refused (E_CSS)",
+    "url_var_calc_expression": "refused (E_CSS)"
+  },
+  "text_encoding": {
+    "charset": "UTF-8",
+    "ascii_printable": "0x20..0x7E rendered via embedded 8x8 bitmap font",
+    "valid_non_ascii_utf8": "deterministic 8x8 hollow-box replacement glyph; counted in snapshot.utf8_replacements",
+    "invalid_utf8_or_control_bytes": "hard refusal (E_UTF8)"
+  },
+  "supported_dom_js": {
+    "document": [
+      "getElementById(id)",
+      "querySelector(selector)",
+      "querySelectorAll(selector)"
+    ],
+    "element": [
+      "id",
+      "tagName",
+      "className",
+      "textContent (get/set)",
+      "style.{backgroundColor,color,borderColor,display,left,top,width,height}",
+      "addEventListener(click|input, fn)",
+      "dispatchEvent(type|event)"
+    ],
+    "blocked_or_absent": [
+      "fetch",
+      "XMLHttpRequest",
+      "WebSocket",
+      "localStorage",
+      "sessionStorage",
+      "indexedDB",
+      "navigator",
+      "eval",
+      "Function",
+      "timers",
+      "modules",
+      "async jobs",
+      "filesystem",
+      "network"
+    ]
+  },
+  "wallet_policy": {
+    "source_model": "tools/crustium-nano/wallet_policy.crust",
+    "enforced_in_host": true,
+    "allowed_networks": {
+      "1": "DEVNET (SYNTHETIC)",
+      "2": "EDGENET (SYNTHETIC)"
+    },
+    "denied_networks": "0, 3 (mainnet), and all other u64 values",
+    "allowed_domains": [
+      "local.fixture"
+    ],
+    "allowed_methods": [
+      "previewAccount",
+      "getClusterLabel"
+    ],
+    "requires": {
+      "isPublic": true,
+      "localFixture": true,
+      "signedRequest": false,
+      "writes": false
+    },
+    "meta_enforcement": "<meta name=\"crustium-network\" content=\"devnet|edgenet\">; all other values refused (E_POLICY)",
+    "cli_checkers": [
+      "--check-policy <network> <is_public> <local_fixture> <signed_request> <writes>",
+      "--check-viewport <x> <y> <w> <h>",
+      "--info"
+    ]
+  },
+  "legacy_compat": {
+    "fixture_html_png_sha256": "c6bc744ca6593034c2ae8863da0cb72e1cf67db558bc1c6ce8fa86b39243ad3b",
+    "fixture_html_snapshot_sha256": "63dda4c2ae2bb31ed849187b8cf3ca64b23f02f2f241504e26a8c8a6bb4b6bf9"
+  },
+  "refusal_codes": {
+    "E_INPUT_LIMIT": "Input exceeds 32,768 bytes or contains NUL bytes",
+    "E_GRAMMAR": "Malformed HTML structure, unclosed tag, unexpected text, or unknown entity",
+    "E_TAG": "Unsupported HTML tag (e.g. img, iframe, link, form, svg, a, object, embed)",
+    "E_ATTR": "Unsupported or unsafe HTML attribute (e.g. src, href, onclick, onload)",
+    "E_CSS": "Unsupported CSS selector, at-rule, property, function (url/calc/var), or value",
+    "E_COLOR": "Unsupported color format (only 6-digit #rrggbb or transparent for background)",
+    "E_BOUNDS": "Box coordinates or dimensions overflow or fall outside 320x200 viewport, or zero explicit size",
+    "E_DUPLICATE_ID": "Duplicate element id",
+    "E_DEPTH": "Element nesting exceeds MAX_DEPTH (16)",
+    "E_NODE_LIMIT": "Element count exceeds MAX_NODES (64) or CSS rule count exceeds MAX_RULES (64)",
+    "E_UTF8": "Invalid UTF-8 byte sequence or disallowed ASCII control character",
+    "E_JS": "JS syntax/runtime error, interrupt timeout (200 ms), memory/stack limit, or pending async job",
+    "E_JS_API": "Disabled or unsupported JS API (eval, Function, fetch, missing id, invalid event type)",
+    "E_POLICY": "Wallet policy refusal (mainnet/unknown network, non-public, non-local, signed, write, unknown domain/method)",
+    "E_IO": "File open/read/write or PNG encoding failure"
+  }
+}
