@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 116 | **29.00 SOL** |
-| Available to earn (open, unclaimed) | 8 | 2.00 SOL |
+| **Total pool** | 126 | **31.50 SOL** |
+| Available to earn (open, unclaimed) | 18 | 4.50 SOL |
 | Claimed / active (in progress or awaiting review) | 25 | 6.25 SOL |
 | Accepted, awaiting payout | 83 | 20.75 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 29.00 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 31.50 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -145,6 +145,16 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 29.0
 | `R17-02` | [#713](https://github.com/Solizardking/Crust/issues/713) | Round 17: checksum and version provenance table | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `R17-03` | [#714](https://github.com/Solizardking/Crust/issues/714) | Round 17: TCB evidence taxonomy glossary | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 | `R17-05` | [#716](https://github.com/Solizardking/Crust/issues/716) | Round 17: cross-document consistency note | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-01` | [#725](https://github.com/Solizardking/Crust/issues/725) | Native Builder: Bounded inventory counter | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-02` | [#726](https://github.com/Solizardking/Crust/issues/726) | Native Builder: Points and rewards calculator | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-03` | [#727](https://github.com/Solizardking/Crust/issues/727) | Native Builder: Task status state machine | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-04` | [#728](https://github.com/Solizardking/Crust/issues/728) | Native Builder: Subscription usage ledger | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-05` | [#729](https://github.com/Solizardking/Crust/issues/729) | Native Builder: Fixed-point unit and percentage library | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-06` | [#730](https://github.com/Solizardking/Crust/issues/730) | Native Builder: Ticket reservation allocation | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-07` | [#731](https://github.com/Solizardking/Crust/issues/731) | Native Builder: Bounded byte-record parser | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-08` | [#732](https://github.com/Solizardking/Crust/issues/732) | Native Builder: Two-asset pool accounting teaching model | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-09` | [#733](https://github.com/Solizardking/Crust/issues/733) | Native Builder: Deterministic batch accounting | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
+| `BUILD-10` | [#734](https://github.com/Solizardking/Crust/issues/734) | Native Builder: Reusable stdlib contribution or builder template | — (unclaimed) | 0.25 SOL | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -358,6 +368,16 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `R17-03` (#714): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #714 (https://github.com/Solizardking/Crust/issues/714); approved via merged PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
 - `R17-04` (#715): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #715 (https://github.com/Solizardking/Crust/issues/715); approved via merged PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation. Assigned after verifying no active slot. Fictional local fixture only; no payout.
 - `R17-05` (#716): Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Round 17 constructive lane: offline documentation, provenance and reproducibility only; separate from the upstream live-mainnet challenge. No mainnet/testnet transactions, keys, wallets, live probing, exploit searches, concrete exploit hypotheses or live-protocol gap catalogues. Dedicated bounty issue: #716 (https://github.com/Solizardking/Crust/issues/716); approved via merged PR #710. Wait for explicit activation; one active bounty per stable GitHub numeric account ID. DCO sign-off and AI disclosure required. Claims only at crust.trade/claim; no payout details in public threads. Not an audit or official affiliation.
+- `BUILD-01` (#725): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-02` (#726): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-03` (#727): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-04` (#728): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-05` (#729): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-06` (#730): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-07` (#731): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-08` (#732): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-09` (#733): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
+- `BUILD-10` (#734): Owner-approved commitment, not escrowed or paid. Original native .crust program, local fictional records, reproducible evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No live execution or deployment.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
