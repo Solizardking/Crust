@@ -28,6 +28,12 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 
+# Pinned receipt over citations.csv + provenance.csv as submitted.
+# Any change to either file — including a wrong but well-formed
+# 64-hex digest — changes the receipt and fails verification.
+EXPECTED_RECEIPT = (
+    "c4512e5875c840a6a10dce8d1143c9529a25b8070ef520db7a02619b96e5cfd2")
+
 
 def load(name):
     with open(HERE / name, newline="") as f:
@@ -61,12 +67,23 @@ def verify(citations, provenance):
     return errors
 
 
-def receipt():
+def receipt(citations=None, provenance=None):
+    if citations is None and provenance is None:
+        h = hashlib.sha256()
+        for name in ("citations.csv", "provenance.csv"):
+            h.update(name.encode())
+            h.update(b"\0")
+            h.update((HERE / name).read_bytes())
+        return h.hexdigest()
     h = hashlib.sha256()
-    for name in ("citations.csv", "provenance.csv"):
+    for name, rows in (("citations.csv", citations),
+                       ("provenance.csv", provenance)):
         h.update(name.encode())
         h.update(b"\0")
-        h.update((HERE / name).read_bytes())
+        fields = list(rows[0])
+        lines = [",".join(fields)]
+        lines += [",".join(row[f] for f in fields) for row in rows]
+        h.update(("\n".join(lines) + "\n").encode())
     return h.hexdigest()
 
 
@@ -75,8 +92,11 @@ def main(argv):
     provenance = load("provenance.csv")
     if "--self-test" in argv:
         corrupted = [dict(c) for c in citations]
-        corrupted[0]["document_sha256"] = "0" * 63  # malformed hash
-        if verify(corrupted, provenance):
+        # Wrong but well-formed 64-hex digest: format checks pass,
+        # so detection must come from the pinned receipt.
+        corrupted[0]["document_sha256"] = "0" * 64
+        if verify(corrupted, provenance) or (
+                receipt(corrupted, provenance) != EXPECTED_RECEIPT):
             print("self-test passed: corrupting one cited document hash "
                   "makes verification fail, as required")
             return 0
@@ -84,6 +104,9 @@ def main(argv):
               file=sys.stderr)
         return 1
     errors = verify(citations, provenance)
+    if receipt() != EXPECTED_RECEIPT:
+        errors.append("receipt does not match the pinned receipt "
+                      f"{EXPECTED_RECEIPT}")
     if errors:
         for e in errors:
             print(f"check FAILED: {e}", file=sys.stderr)

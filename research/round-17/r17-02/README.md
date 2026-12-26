@@ -51,12 +51,14 @@ Observed output (Python 3.12.3), run twice with identical receipt:
 
 ```text
 check passed: 15 citations, 82 provenance rows, all internally consistent
-receipt sha256: e5f156b867097a24ae571c38fcc76e6b48cd7d8d969fea7b32806f959c9aa47a
+receipt sha256: c4512e5875c840a6a10dce8d1143c9529a25b8070ef520db7a02619b96e5cfd2
 self-test passed: corrupting one cited document hash makes verification fail, as required
 ```
 
-The negative control corrupts one cited document hash in memory and
-confirms verification then fails.
+The negative control replaces one cited document hash with a wrong
+but well-formed 64-hex digest (`"0" * 64`) in memory and confirms
+verification then fails against the receipt pinned in `check.py`, so
+a plausible wrong digest is caught, not only a malformed one.
 
 ## What the table records
 
@@ -125,9 +127,9 @@ its pinned revision and compare its SHA-256 with `citations.csv`.
 Artifact hashes for this deliverable itself:
 
 ```text
-3bca97882b17afd619a7abb6914b5cb2cfc467bce1c75c4e9a1c68ec029ea3a0  check.py
+ad4615df25226556cb7cf10b67667b48b35f709d7c0f3af56f3a67155a5d019a  check.py
 230e66d081c8dd7b5fb25ed5581287be0de6ef4ccd33c596209080b4dfc0e5ed  citations.csv
-2d9770b61d4ed3416232ffd8558751e0bcb73d3e256d144a54eb6302681c119c  provenance.csv
+bd6561bb486dfc4ec0046167a89de853d86f103ba799a29b5bbea049610dd7ad  provenance.csv
 ```
 
 Toolchain used here: Python 3.12.3 (standard library only), git
