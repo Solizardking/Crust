@@ -27,7 +27,8 @@ This package provides a deterministic local mock directory of fictional agent id
 
 ### Revision Domain (Aligned Across All 4 Tracks)
 
-- **Valid domain:** integer in `[1, 1000000]` inclusive (`1 <= revision <= 1_000_000`), excluding booleans (`true`/`false`), strings, floats, negative integers, `0`, and integers `> 1_000_000`.
+- **Valid domain:** canonical integer JSON notation in `[1, 1000000]` inclusive (`1 <= revision <= 1_000_000`, e.g., `1`, `42`, `1000000`), excluding booleans (`true`/`false`), strings, non-integral floats, negative integers, `0`, and integers `> 1_000_000`.
+- **Canonical JSON lexical scope (boundary note):** the supported fixture domain is **canonical integer JSON notation** only; arbitrary numeric lexical equivalence across JSON parsers (such as IEEE-754 integral float/exponent tokens like `1.0` or `1e0`, which JavaScript `JSON.parse` + `Number.isInteger` accepts as `1` while Python `json.loads` parses as `float` and rejects) is explicitly out of scope and not claimed.
 - **Rejection verdict:** every out-of-domain or non-integer `revision` returns `"err_revision_out_of_range"` identically across `directory.crust` (`compiler.interp` and `compiler.codegen_py`), clean-room Python (`replay.py`), and Node.js (`reference_checker.mjs`).
 - **Boundary & invalid coverage:** `mock:agent:birch-02` exercises the lower valid boundary (`revision = 1`); `mock:agent:fern-06` exercises the upper valid boundary (`revision = 1000000`); invalid fixtures exercise `0` (`neg_04_zero_revision`), `1000001` (`neg_09_revision_above_max`), `-1` (`neg_10_negative_revision`), `"2"` (`neg_11_string_revision`), and `true` (`neg_12_bool_revision`).
 
@@ -37,7 +38,7 @@ This package provides a deterministic local mock directory of fictional agent id
 | :--- | :--- | :--- |
 | `agent_id` | **Validated** | Must be a non-empty trimmed string and unique across `valid_directory` (`err_missing_id`, `err_duplicate_id`). Included in canonical SHA-256. |
 | `display_name` | **Validated** | Must be a non-empty trimmed string (`err_missing_name`). Included in canonical SHA-256. |
-| `revision` | **Validated** | Must be an integer (not bool/str/float) in `[1, 1000000]` (`err_revision_out_of_range`). Included in canonical SHA-256. |
+| `revision` | **Validated** | Must be an integer in canonical integer JSON notation (no bool/str/float; arbitrary lexical tokens like `1.0`/`1e0` out of scope) in `[1, 1000000]` (`err_revision_out_of_range`). Included in canonical SHA-256. |
 | `status` | **Validated** | Must be in `{"active", "deprecated", "draft"}` (`err_bad_status`). Controls lookup/filter visibility. Included in canonical SHA-256. |
 | `service_kind` | **Validated** | Must be in `{"metadata-lint", "fixture-diff", "receipt-verify", "schema-audit"}` (`err_unknown_service`). Included in canonical SHA-256. |
 | `endpoint` | **Validated** | URI scheme before `"://"` must equal `"inert"` (`err_non_inert_endpoint`). Included in canonical SHA-256. |
@@ -96,9 +97,10 @@ Tested locally on CPython `3.14.6` and Node.js `v24.22.1`. `replay.py` compares 
 
 1. **Host projection boundary on Crust tracks:** The current Crust `fn` layer supports `u64`, `bool`, and `str` equality/matching without built-in JSON parsing, signed/non-integer type tags, dynamic arrays/sets, SHA-256, or URI scheme slicing. For Tracks 1 and 2, `replay.py` projects JSON fields, duplicate-set membership, SHA-256 equality, endpoint scheme extraction, and non-negative-integer revision gating (`revision_is_nonneg_int`) into bounded inputs before calling `directory.crust`. Tracks 3 (Python) and 4 (Node.js) execute those parsing, type-checking, and hashing steps independently end-to-end.
 2. **Shared compiler between Tracks 1 and 2:** `compiler.interp` and `compiler.codegen_py` share the Crust parser/typechecker; cross-runtime independence comes from comparing them against Tracks 3 and 4.
-3. **Descriptive metadata fields:** `service_summary`, `capabilities`, and the JSON input `grants_authority` marker are hashed into canonical digests for tamper detection but are not semantically validated; evaluators unconditionally emit `grants_authority == false`.
-4. **Synthetic mock scope only:** Passing these fixtures proves nothing about live Metaplex discovery, on-chain MPL Core registration, network availability, authentication, trust, ownership, or execution permissions. A directory record carries zero authority (`grants_authority == false`).
-5. **Scoped test run:** Only the scoped `MPL-02` replay (`replay.py --require-node`) and standalone `reference_checker.mjs` were executed locally; the full repository test suite was not run on this sparse checkout.
+3. **Canonical integer JSON notation scope (Node.js vs. Python numeric parsing):** Supported fixture inputs use canonical integer JSON notation (e.g., `1`, `1000000`). Arbitrary numeric lexical equivalence across JSON parsers is not claimed: JavaScript `JSON.parse` decodes integral float/exponent tokens such as `1.0` or `1e0` as JS `Number` values accepted by `Number.isInteger`, whereas Python `json.loads` decodes them as `float` and rejects them under `isinstance(v, int)`.
+4. **Descriptive metadata fields:** `service_summary`, `capabilities`, and the JSON input `grants_authority` marker are hashed into canonical digests for tamper detection but are not semantically validated; evaluators unconditionally emit `grants_authority == false`.
+5. **Synthetic mock scope only:** Passing these fixtures proves nothing about live Metaplex discovery, on-chain MPL Core registration, network availability, authentication, trust, ownership, or execution permissions. A directory record carries zero authority (`grants_authority == false`).
+6. **Scoped test run:** Only the scoped `MPL-02` replay (`replay.py --require-node`) and standalone `reference_checker.mjs` were executed locally; the full repository test suite was not run on this sparse checkout.
 
 ## Attribution, License & AI-Assistance Disclosure
 
