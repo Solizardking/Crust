@@ -872,7 +872,7 @@ def find_example(build, ins, check, path):
     rng = random.Random(1)
     offsets = [int(n[2:]) for n in path.names if n.startswith("in")]
     for _ in range(3000):
-        words = {o: rng.choice((0, 1, 2, 3, 999, 1000, MAX, rng.randrange(1 << rng.randrange(1, 65)))) for o in offsets}
+        words = {o: rng.choice((0, 1, 2, 3, 999, (10 ** 3), MAX, rng.randrange(1 << rng.randrange(1, 65)))) for o in offsets}
         found = breaks(build, ins, check, words)
         if found:
             return describe(found)
@@ -928,8 +928,14 @@ def _tasks(build, sizes):
 _worker = []
 
 
-def _start_worker(source, network, optimize):
-    build = compile_program(source, network, optimize)
+def _start_worker(build, network, elf_sha256):
+    """Install the parent's compiled ``Build``. Workers do not compile again.
+
+    The ELF pin is checked here and again before every task, so a worker proves
+    the same bytes the parent compiled.
+    """
+    if hashlib.sha256(build.elf).hexdigest() != elf_sha256:
+        raise Unproved("the worker received compiled bytes that do not match the pin")
     _worker[:] = [build.elf, *_tasks(build, network_sizes(network))]
 
 
@@ -948,13 +954,15 @@ def prove_program(source, build=None, network="both", jobs=1, optimize=False):
     A ``build`` passed in must have been compiled for the same target.
 
     ``jobs`` processes share the work. The receipt is the same apart from the time it took.
+    Compilation happens once in the parent; workers receive that ``Build`` and
+    check ``elf_sha256`` before proving.
     """
     start = time.time()
     build = build or compile_program(source, network, optimize)
     tasks, elf_sha256 = _tasks(build, network_sizes(network)), hashlib.sha256(build.elf).hexdigest()
     if jobs > 1:
         import multiprocessing
-        with multiprocessing.get_context("spawn").Pool(jobs, _start_worker, (source, network, optimize)) as pool:
+        with multiprocessing.get_context("spawn").Pool(jobs, _start_worker, (build, network, elf_sha256)) as pool:
             done = pool.map(_run_task, [(i, elf_sha256) for i in range(len(tasks))], chunksize=1)
     else:
         done = [task() for task in tasks]
