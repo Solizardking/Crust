@@ -1,0 +1,124 @@
+{
+  "profile": "offline-single-fixture-render",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpu_count": 9,
+  "binary_bytes": 1260424,
+  "binary_sha256": "2510d5fa52a154258415fd38184875a102eada3953c84676cff54d61891fc248",
+  "runs": 21,
+  "median": {
+    "wall_ms": 5.380029,
+    "cpu_ms": 4.757,
+    "rss_kib": 14080
+  },
+  "max_rss_kib": 14080,
+  "png_sha256": "c6bc744ca6593034c2ae8863da0cb72e1cf67db558bc1c6ce8fa86b39243ad3b",
+  "snapshot_sha256": "63dda4c2ae2bb31ed849187b8cf3ca64b23f02f2f241504e26a8c8a6bb4b6bf9",
+  "samples": [
+    {
+      "wall_ms": 5.134929,
+      "cpu_ms": 4.044,
+      "rss_kib": 13952
+    },
+    {
+      "wall_ms": 4.797442,
+      "cpu_ms": 3.456,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 4.982721,
+      "cpu_ms": 4.6899999999999995,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 6.482475,
+      "cpu_ms": 5.2490000000000006,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 5.380029,
+      "cpu_ms": 3.6799999999999997,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 4.083188,
+      "cpu_ms": 3.4749999999999996,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 3.893633,
+      "cpu_ms": 2.993,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 3.420041,
+      "cpu_ms": 2.807,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 10.598452,
+      "cpu_ms": 9.653,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 4.526074,
+      "cpu_ms": 3.759,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 7.606014,
+      "cpu_ms": 6.8100000000000005,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 5.106416,
+      "cpu_ms": 4.757,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 6.393291,
+      "cpu_ms": 5.706999999999999,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 7.016127,
+      "cpu_ms": 6.289999999999999,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 5.527219,
+      "cpu_ms": 4.883,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 7.987297,
+      "cpu_ms": 6.890999999999999,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 11.020366,
+      "cpu_ms": 9.838,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 9.909642,
+      "cpu_ms": 9.491,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 7.9488,
+      "cpu_ms": 6.9879999999999995,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 4.928218,
+      "cpu_ms": 4.585999999999999,
+      "rss_kib": 14080
+    },
+    {
+      "wall_ms": 2.829298,
+      "cpu_ms": 2.163,
+      "rss_kib": 14080
+    }
+  ],
+  "chromium_comparison": null
+}
