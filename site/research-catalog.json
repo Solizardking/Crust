@@ -1186,6 +1186,66 @@
       "title": "Percolator-Lean × Crust: PropAMM pricing arithmetic comparison"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/752",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PL-06",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator-Lean × Crust: Reward quiet-epoch clearing-price floor and reserve-rate convergence bounds"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/753",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PL-07",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator-Lean × Crust: Core Cut Sides multi-step bystander contract and margin ceiling"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/754",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PL-08",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator-Lean × Crust: Pages state that calls with too few accounts are refused"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/755",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PL-09",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator-Lean × Crust: Core + LimitBook LimitBookWithCore maker bounds"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/756",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PL-10",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator-Lean × Crust: InsuranceModule deposit floor rounding defensive patch"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/757",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PL-11",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Percolator-Lean × Crust: Core CreateMarket refuses rentTo == market (defensive patch)"
+    },
+    {
       "contributor": "rjrajput-web3",
       "issue_url": "https://github.com/Solizardking/Crust/issues/339",
       "references": [
