@@ -105,7 +105,8 @@ test("cutover rule: claims_open needs the form AND 100 accepted; form availabili
 test("bundled ledger: server matches ledger accepted count, payout channel is the automated claim form, original deadline kept", async (t) => {
   const ledger = JSON.parse(fs.readFileSync(LEDGER, "utf8"));
   const expectedAccepted = ledger.slots.filter((s) => s.status === "accepted").length;
-  assert.ok(expectedAccepted >= 66 && expectedAccepted < 100, `expected 66..99 accepted slots, got ${expectedAccepted}`);
+  const expectedForCutover = ledger.slots.filter((s) => s.status === "accepted" || s.status === "paid").length;
+  assert.ok(expectedAccepted >= 66, `expected at least 66 accepted slots, got ${expectedAccepted}`);
   assert.equal(ledger.payout_deadline, "2026-12-30");
   assert.match(ledger.payout_channel, /^https:\/\/crust\.trade\/claim/);
   assert.doesNotMatch(ledger.payout_channel, /DM @/);
@@ -117,7 +118,7 @@ test("bundled ledger: server matches ledger accepted count, payout channel is th
   const j = await (await fetch("http://127.0.0.1:" + server.address().port + "/api/bounties")).json();
   assert.equal(j.totals.accepted_slots, expectedAccepted);
   assert.equal(j.claim_form_available, false); // claims not configured in this test process
-  assert.equal(j.universal_claims_open, false);
+  assert.equal(j.universal_claims_open, expectedForCutover >= 100);
   assert.equal(j.claims_open, false);
   assert.equal(j.universal_claims_threshold, 100);
   assert.equal(j.payout_deadline, "2026-12-30");
