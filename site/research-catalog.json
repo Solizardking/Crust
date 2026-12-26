@@ -1575,6 +1575,18 @@
       "title": "Rerun three Crust results: models"
     },
     {
+      "contributor": "0sumTX",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/793",
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/793#issuecomment-8103823068"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "SB-TRACK-C-01",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "SolanaBench Track C: independent 48-workload replay"
+    },
+    {
       "contributor": "truckmanacompany-stack",
       "issue_url": "https://github.com/Solizardking/Crust/issues/547",
       "references": [
@@ -2083,5 +2095,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T18:49:01Z"
+  "snapshot": "2026-12-26T21:36:22Z"
 }
