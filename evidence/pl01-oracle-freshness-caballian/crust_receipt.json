@@ -1,0 +1,52 @@
+{
+  "activation": "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784",
+  "artifact_sha256": {
+    "REPORT.md": "9f680a35e75fa3b80576dbc274aea612f5929bc395704f6e3508937a430977ea",
+    "build_receipt.py": "4a2437d117c3a47d5475ffb9833f10f0985744f4ae05e247f1b45be131ce1cfc",
+    "check.log": "656c874060a225ab11826f4a0cc53fe5f33c0ea49df2592bda43124ad0d5672f",
+    "check_pl01.py": "669842b9f3d5ce6419909cdb6f68fded6901965032e70495d9edae21b08591bc",
+    "compile_ir.log": "85db391fdf00409d79f751120dd27dd5acb877fb5d26661142aa6a8de733e2c0",
+    "compile_py.log": "5ea7d57edc12567b426646ec5cde8f124f3ff798e8b4ab991dd6eac600df53dc",
+    "fixtures.json": "10ddf7f8be8312c7c838fae1e0658135c8dab237d751f28b55f09a815edaafd8",
+    "fixtures.log": "2c2c6b3659cf41ffdefde751a752592ad3a87ffdcf2e8ccc6bd4b3d7eb27e7dd",
+    "make_fixtures.py": "177b6953a82906545d6a3e8ae904271e6b027d4eab82c8f83e76d12a6a2269fd",
+    "oracle_freshness.compact.crust": "5566104c8de449c8e05cdb812f446f1d665b8513e5f35cb0a3b43ca0ce463c39",
+    "oracle_freshness.compiled.py": "2382dbb5d0fb6a7c4f78b2fe034800a5c8f2d82051359c876255a773f1e55f52",
+    "oracle_freshness.crust": "7689a038e609cb8bc6ebd6a71e7bfde2f99184d9e3f5f3bfb2ef3367b5313fb4",
+    "oracle_freshness.ir.json": "eb81fcd32c581e017c284263624e5c057de69a8982713ad58e54f89ad8f56d49",
+    "results.json": "34f01720a96ddc205d99afb81349bd3a0e7262e134bfd5ffb15edb5037309c38",
+    "run.sh": "45a54396dcecc97aeb9636b9ed586b371876d4a9c691b053f8fc05dccfdead51",
+    "verify.log": "acc5a5ff1d931c28ce6f358c234bd42223cd13710b4a3d0dcd9fb3ff77fc5a3f"
+  },
+  "claim_confirmation": "https://github.com/Solizardking/Crust/issues/471#issuecomment-8078103194",
+  "commands": [
+    "python3 -m crustcli check oracle_freshness.crust",
+    "python3 -m crustcli compact oracle_freshness.crust",
+    "python3 -m crustcli compile --target python oracle_freshness.crust --out oracle_freshness.compiled.py",
+    "python3 -m crustcli compile --target ir-json oracle_freshness.crust --out oracle_freshness.ir.json",
+    "python3 make_fixtures.py",
+    "python3 check_pl01.py --crust-module oracle_freshness.compiled.py"
+  ],
+  "contributor": "caballian",
+  "issue": "https://github.com/Solizardking/Crust/issues/471",
+  "pinned_crust_revision": "b1708207fa6317869c295c56e04ddb57e74175e1",
+  "pinned_upstream_revision": "8504f03c9fceba94c1f2bf6dcb0d2b74b3236329",
+  "pinned_upstream_source": {
+    "git_blob_sha": "768d224410c8e0728172a2d45382032a108b712c",
+    "path": "Percolator/Oracles/Audit/PriceFromTheFeed.lean"
+  },
+  "results": {
+    "cases_passed": 45,
+    "cases_total": 45,
+    "lemma_failures": 0,
+    "negative_controls_detected": 3
+  },
+  "slot": "PL-01",
+  "tool_versions": {
+    "crustcli_check": "oracle_freshness.crust: ok",
+    "lean": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "machine": "x86_64",
+    "platform": "Linux-7.2.15-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.14.10"
+  }
+}

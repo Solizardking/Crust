@@ -1,0 +1,432 @@
+{
+  "artifact_sha256": {
+    "check_pl01.py": "669842b9f3d5ce6419909cdb6f68fded6901965032e70495d9edae21b08591bc",
+    "fixtures.json": "10ddf7f8be8312c7c838fae1e0658135c8dab237d751f28b55f09a815edaafd8",
+    "make_fixtures.py": "177b6953a82906545d6a3e8ae904271e6b027d4eab82c8f83e76d12a6a2269fd",
+    "oracle_freshness.compact.crust": "5566104c8de449c8e05cdb812f446f1d665b8513e5f35cb0a3b43ca0ce463c39",
+    "oracle_freshness.compiled.py": "2382dbb5d0fb6a7c4f78b2fe034800a5c8f2d82051359c876255a773f1e55f52",
+    "oracle_freshness.crust": "7689a038e609cb8bc6ebd6a71e7bfde2f99184d9e3f5f3bfb2ef3367b5313fb4",
+    "oracle_freshness.ir.json": "eb81fcd32c581e017c284263624e5c057de69a8982713ad58e54f89ad8f56d49"
+  },
+  "case_count": 45,
+  "cases": [
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "A_nonhybrid_slot",
+      "id": "A01_nonhybrid_at_adapter_cutoff",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A02_nonhybrid_adapter_one_older",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "A_nonhybrid_slot",
+      "id": "A03_nonhybrid_at_feed_cutoff",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A04_nonhybrid_feed_one_older_at_crank",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "A_nonhybrid_slot",
+      "id": "A05_nonhybrid_at_combined_cutoff",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A06_nonhybrid_combined_one_older",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "A_nonhybrid_slot",
+      "id": "A07_nonhybrid_zero_age",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A08_nonhybrid_zero_staleness_one_old",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A09_nonhybrid_zero_feed_age_one_old",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A10_nonhybrid_future_pub",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A11_nonhybrid_future_crank",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A12_nonhybrid_pub_after_crank",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "A_nonhybrid_slot",
+      "id": "A13_nonhybrid_8h_staleness_at_cutoff",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "A_nonhybrid_slot",
+      "id": "A14_nonhybrid_8h_staleness_one_over",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "B_nonhybrid_pyth",
+      "id": "B01_pyth_at_both_cutoffs",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "B_nonhybrid_pyth",
+      "id": "B02_pyth_slot_one_older",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "B_nonhybrid_pyth",
+      "id": "B03_pyth_unix_one_older",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "B_nonhybrid_pyth",
+      "id": "B04_pyth_future_pub",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "B_nonhybrid_pyth",
+      "id": "B05_pyth_future_crank_slot",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "C_hybrid_unfixed",
+      "id": "C01_hybrid_unfixed_at_2x_cutoff",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "C_hybrid_unfixed",
+      "id": "C02_hybrid_unfixed_2x_plus_one",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "C_hybrid_unfixed",
+      "id": "C03_hybrid_unfixed_1x_but_feed_2x",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "C_hybrid_unfixed",
+      "id": "C04_hybrid_unfixed_at_combined_bound",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "C_hybrid_unfixed",
+      "id": "C05_hybrid_unfixed_weekly_staleness_14d",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "C_hybrid_unfixed",
+      "id": "C06_hybrid_unfixed_weekly_staleness_14d_plus_one",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "D_hybrid_fixed",
+      "id": "D01_hybrid_fixed_at_cutoff",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "D_hybrid_fixed",
+      "id": "D02_hybrid_fixed_one_over",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "D_hybrid_fixed",
+      "id": "D03_hybrid_fixed_zero_convergence",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "D_hybrid_fixed",
+      "id": "D04_hybrid_fixed_zero_convergence_one_over",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "D_hybrid_fixed",
+      "id": "D05_hybrid_fixed_future_pub",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "E_price",
+      "id": "E01_price_zero",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "E_price",
+      "id": "E02_price_one_tick",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "E_price",
+      "id": "E03_price_at_cap",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "E_price",
+      "id": "E04_price_above_cap",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "E_price",
+      "id": "E05_price_u64_max",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "F_overflow",
+      "id": "F01_window_max_u64",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "F_overflow",
+      "id": "F02_window_max_half",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "F_overflow",
+      "id": "F03_window_safe_large",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "F_overflow",
+      "id": "F04_hybrid_safe_large",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "D_hybrid_fixed",
+      "id": "F05_fixed_window_overflow",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "D_hybrid_fixed",
+      "id": "F06_fixed_window_safe",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "G_young_winddown",
+      "id": "G_00_young_age_0",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": true,
+      "declared": true,
+      "group": "G_young_winddown",
+      "id": "G_1000_young_age_1000",
+      "independent_oracle": true,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "G_young_winddown",
+      "id": "G_1001_young_age_1001",
+      "independent_oracle": false,
+      "pass": true
+    },
+    {
+      "crust_compiled": false,
+      "declared": false,
+      "group": "G_young_winddown",
+      "id": "G_2000_young_age_2000",
+      "independent_oracle": false,
+      "pass": true
+    }
+  ],
+  "environment": {
+    "machine": "x86_64",
+    "platform": "Linux-7.2.15-200.fc44.x86_64-x86_64-with-glibc2.43",
+    "python": "3.14.10"
+  },
+  "failed_cases": [],
+  "lemma_checks": {
+    "convergence_fixed": 99960,
+    "doubling_hybrid": 108780,
+    "failures": [],
+    "transitivity_non_hybrid": 70560,
+    "winddown_duality": 1225
+  },
+  "negative_controls": [
+    {
+      "broken": false,
+      "correct": true,
+      "detected": true,
+      "id": "B1_strict_staleness",
+      "input": {
+        "max_staleness": 1000,
+        "moved_at": 100,
+        "now_slot": 1100
+      }
+    },
+    {
+      "broken": false,
+      "correct": true,
+      "detected": true,
+      "id": "B2_hybrid_doubling_dropped",
+      "input": {
+        "max_feed_age": 100,
+        "max_staleness": 1000,
+        "moved_at": 8000,
+        "now_slot": 10000,
+        "price_ticks": 1000000,
+        "pub_slot": 7900
+      }
+    },
+    {
+      "broken": true,
+      "correct": false,
+      "detected": true,
+      "id": "B3_future_pub_allowed",
+      "input": {
+        "max_feed_age": 100,
+        "max_staleness": 1000,
+        "moved_at": 4000,
+        "now_slot": 5000,
+        "price_ticks": 1000000,
+        "pub_slot": 5001
+      }
+    }
+  ],
+  "negative_controls_detected": 3,
+  "passed": 45,
+  "slot": "PL-01",
+  "verifier": "check_pl01.py"
+}
