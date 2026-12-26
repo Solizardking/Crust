@@ -4,7 +4,7 @@ from .errors import CompileError
 from .parser import parse_source
 from .typecheck import check_module
 from .sbpf_finance_wide import (LDX, LDXB, STX, ADD, ADDI, SUB, MUL, DIV, MOD,
-                                AND, LSH, LSHI, RSH, RSHI, MOV, MOVI, OR, JA,
+                                AND, ANDI, LSH, LSHI, RSH, RSHI, MOV, MOVI, OR, JA,
                                 JEQI, JNEI, JNE, JGT, JGE, EXIT)
 from .sbpf_finance_amm import CallAsm, JEQ, JLT, JLE
 
@@ -32,6 +32,18 @@ KIND, XOFF, YOFF = OUT, OUT + 8, OUT + 16   # 96, 104, 112
 def _signed32(v):
     v &= 0xFFFFFFFF
     return v - (1 << 32) if v >= (1 << 31) else v
+
+
+# Quotient-bounded muldiv specialization (see Expressions.call). The
+# general muldiv path emits a guarded fast path when the runtime operands
+# satisfy a <= d, a < 2^41 and d < 2^43; any other input falls through to
+# the general path unchanged. The flag exists so tests (and bisection)
+# can compile the same source with the specialization disabled and diff
+# the two images; production compilation always enables it.
+BOUNDED_MULDIV = True
+BOUNDED_A_BITS = 41   # fast path requires a < 2^41
+BOUNDED_D_BITS = 43   # fast path requires d < 2^43
+BOUNDED_CHUNK = 20    # a is split as ah * 2^20 + al on the fast path
 
 
 def _load64(asm, reg, value):
@@ -254,6 +266,46 @@ class Expressions:
             fit32 = a.fresh("md.fit32")
             fit64_a, fit64_b = a.fresh("md.fit64a"), a.fresh("md.fit64b")
             a.jmp(JEQI, 8, 0, "arithmetic_error", 0)
+            if BOUNDED_MULDIV:
+                # Quotient-bounded path: three u64 divisions when the
+                # runtime operands satisfy a <= d, a < 2^41, d < 2^43.
+                # a <= d bounds the quotient by b (floor(a*b/d) <= b),
+                # so the general path's overflow reject is unreachable
+                # here. The split is the Claim decomposition of
+                # sbpf_finance_wide with chunk 2^20: writing
+                # b = bq*d + br and a = ah*2^20 + al,
+                #   floor(a*b/d) = a*bq + fh*2^20 + floor(E/d),
+                #   fh = floor(ah*br/d), fm = ah*br mod d,
+                #   E  = fm*2^20 + al*br.
+                # Every intermediate fits u64 under the bounds:
+                # a*bq <= quotient <= b; ah < 2^21 and br < 2^43 give
+                # ah*br < 2^64; fm*2^20 < 2^63 and al*br < 2^63 give
+                # E < 2^64; fh*2^20 is a summand of the quotient.
+                # Any failed bound falls through to the general path,
+                # so every input keeps the general semantics exactly
+                # (divisor zero was already rejected above).
+                general = a.fresh("md.general")
+                a.op(MOV, 2, 6); a.op(RSHI, 2, i=BOUNDED_A_BITS)
+                a.jmp(JNEI, 2, 0, general, 0)      # a >= 2^41
+                a.op(MOV, 2, 8); a.op(RSHI, 2, i=BOUNDED_D_BITS)
+                a.jmp(JNEI, 2, 0, general, 0)      # d >= 2^43
+                a.jmp(JGT, 6, 8, general, 0)       # a > d
+                a.op(MOV, 2, 7); a.op(DIV, 2, 8)   # bq = b / d
+                a.op(MOV, 3, 7); a.op(MOD, 3, 8)   # br = b % d
+                a.op(MOV, 9, 6); a.op(MUL, 9, 2)   # a * bq
+                a.op(MOV, 4, 6); a.op(RSHI, 4, i=BOUNDED_CHUNK)   # ah
+                a.op(MOV, 5, 6); a.op(ANDI, 5, i=(1 << BOUNDED_CHUNK) - 1)  # al
+                a.op(MOV, 7, 4); a.op(MUL, 7, 3)   # t = ah * br
+                a.op(MOV, 4, 7); a.op(DIV, 4, 8)   # fh = t / d
+                a.op(MOD, 7, 8)                    # fm = t % d
+                a.op(LSHI, 7, i=BOUNDED_CHUNK)     # fm * 2^20
+                a.op(MUL, 5, 3)                    # al * br
+                a.op(ADD, 7, 5)                    # E
+                a.op(DIV, 7, 8)                    # floor(E / d)
+                a.op(LSHI, 4, i=BOUNDED_CHUNK)     # fh * 2^20
+                a.op(MOV, 0, 9); a.op(ADD, 0, 4); a.op(ADD, 0, 7)
+                a.jmp(JA, 0, 0, done)
+                a.label(general)
             # 32-bit factors: wrapping mul is exact, then one div64.
             a.op(MOV, 0, 6); a.op(OR, 0, 7); a.op(RSHI, 0, i=32)
             a.jmp(JEQI, 0, 0, fit32, 0)

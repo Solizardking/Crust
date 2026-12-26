@@ -54,7 +54,9 @@ class CompilerTest(unittest.TestCase):
     def test_deterministic_and_sized(self):
         image = compile_arena_amm(SOURCE)
         self.assertEqual(image, compile_arena_amm(SOURCE))
-        self.assertEqual(len(image), 5424)
+        # 5,920 with the quotient-bounded muldiv fast path
+        # (tests/test_muldiv_bounded.py); 5,424 without it.
+        self.assertEqual(len(image), 5920)
         self.assertTrue(image.startswith(b"\x7fELF"))
 
     def test_missing_kernel_rejected(self):
@@ -73,7 +75,7 @@ class VmGateTest(unittest.TestCase):
         self.assertEqual(receipt["corpus"]["passed"], 105)
         self.assertEqual(receipt["fixtures"]["passed"], 19)
         row = receipt["measurements"]["upstream_shaped_row"]
-        self.assertEqual(row["size"], 5424)
+        self.assertEqual(row["size"], 5920)
         self.assertEqual(row["log_syscall_cu"], 200)
 
 
