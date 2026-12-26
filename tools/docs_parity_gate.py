@@ -31,6 +31,20 @@ gate makes both facts mechanical:
     compared (it is supposed to differ across languages); only the
     skeleton is. A section added to the English page, or dropped from
     a translation, changes the skeleton and fails the gate.
+  * Marker parity: some things in a page are not prose and must not
+    drift in translation — the claims URL (claims go through
+    https://crust.trade/claim, never by DM) and the license-scope
+    links (LICENSING.md and the license texts under LICENSES/, which
+    state what is and is not Apache-2.0). When the English source
+    carries the claims URL, every translation must carry that exact
+    URL; when the source links a license-scope target, every
+    translation must link the same target (a relative prefix such as
+    ../../ is fine — translations sit deeper in the tree). The
+    markers are derived from the source page, never hardcoded per
+    document, so a page that carries neither is checked for neither.
+    This is how the README translations came to point at a superseded
+    claim page (and at DMs) after the English README moved claims to
+    crust.trade/claim: the skeleton still matched, so nothing noticed.
 
 Review status is reported, not gated. Entries whose status is
 "machine" or "unreviewed" are listed in the report (and printed as
@@ -43,13 +57,13 @@ fail because they are mechanical drift a change can introduce and
 fix.
 
 Deliberately NOT checked: translation quality, wording, or meaning.
-This gate compares file existence and heading skeletons only. A
-translation can pass this gate and still be wrong in every sentence;
-only a native speaker's review (recorded in the manifest) speaks to
-that.
+This gate compares file existence, heading skeletons, and the
+non-prose markers above only. A translation can pass this gate and
+still be wrong in every sentence; only a native speaker's review
+(recorded in the manifest) speaks to that.
 
 Exit codes: 0 parity holds (review debt may still be listed), 1 an
-existence or structural parity failure, 2 usage/environment errors
+existence, structural, or marker parity failure, 2 usage/environment errors
 (the manifest is missing, unparseable, or has the wrong schema).
 Standard library only.
 """
@@ -70,6 +84,9 @@ DEBT_STATUSES = ("machine", "unreviewed")
 
 _HEADING = re.compile(r"^(#{1,6})\s")
 _FENCE = re.compile(r"^\s*(```|~~~)")
+_LINK_TARGET = re.compile(r"\]\(([^)\s]+)\)")
+
+CLAIM_URL = "https://crust.trade/claim"
 
 
 def heading_levels(text: str) -> list:
@@ -90,6 +107,35 @@ def heading_levels(text: str) -> list:
         if match:
             levels.append(len(match.group(1)))
     return levels
+
+
+def link_targets(text: str) -> list:
+    """The targets of a Markdown document's inline links, in order
+    (the part inside the parentheses, without any title)."""
+    return _LINK_TARGET.findall(text)
+
+
+def required_markers(source_text: str):
+    """The non-prose markers a translation must carry because its
+    English source does. Returns (claim_url, license_targets):
+    claim_url is CLAIM_URL when the source carries it, else None;
+    license_targets is the source's license-scope link targets —
+    LICENSING.md and everything under LICENSES/ — in source order.
+    Both are derived from the source page, so a page that carries
+    neither marker requires neither of its translations."""
+    claim_url = CLAIM_URL if CLAIM_URL in source_text else None
+    license_targets = []
+    for target in link_targets(source_text):
+        if target == "LICENSING.md" or target.startswith("LICENSES/"):
+            if target not in license_targets:
+                license_targets.append(target)
+    return claim_url, license_targets
+
+
+def _carries_target(targets: list, wanted: str) -> bool:
+    """True when one of the targets is the wanted path, allowing a
+    relative prefix (../../LICENSING.md carries LICENSING.md)."""
+    return any(t == wanted or t.endswith("/" + wanted) for t in targets)
 
 
 def _first_divergence(source_levels: list, translation_levels: list) -> str:
@@ -119,12 +165,16 @@ def check(root: Path, manifest: dict) -> dict:
         source = doc.get("source", "")
         source_path = root / source
         source_levels = None
+        source_claim_url = None
+        source_license_targets = []
         if not source_path.is_file():
             failures.append(f"{source}: English source listed in the "
                             f"manifest is missing from the tree")
         else:
-            source_levels = heading_levels(
-                source_path.read_text(encoding="utf-8"))
+            source_text = source_path.read_text(encoding="utf-8")
+            source_levels = heading_levels(source_text)
+            source_claim_url, source_license_targets = \
+                required_markers(source_text)
         for entry in doc.get("translations", []):
             locale = entry.get("locale", "?")
             rel = entry.get("path", "")
@@ -147,23 +197,44 @@ def check(root: Path, manifest: dict) -> dict:
                     "source": source, "locale": locale, "path": rel,
                     "status": status, "exists": False,
                     "source_headings": None, "translation_headings": None,
-                    "structure_ok": False})
+                    "structure_ok": False, "claim_ok": False,
+                    "license_ok": False})
                 continue
-            translation_levels = heading_levels(
-                path.read_text(encoding="utf-8"))
+            translation_text = path.read_text(encoding="utf-8")
+            translation_levels = heading_levels(translation_text)
             structure_ok = source_levels is not None and \
                 translation_levels == source_levels
             if source_levels is not None and not structure_ok:
                 failures.append(
                     f"{label}: heading structure differs from {source} — "
                     + _first_divergence(source_levels, translation_levels))
+            claim_ok = source_claim_url is None or \
+                source_claim_url in translation_text
+            if not claim_ok:
+                failures.append(
+                    f"{label}: missing the claims link "
+                    f"{source_claim_url} that {source} carries — claims "
+                    f"go through that page, never by DM, so a translation "
+                    f"without it (or pointing at another claim page) "
+                    f"has drifted")
+            translation_targets = link_targets(translation_text)
+            missing_license = [t for t in source_license_targets
+                               if not _carries_target(
+                                   translation_targets, t)]
+            license_ok = not missing_license
+            for target in missing_license:
+                failures.append(
+                    f"{label}: missing the license-scope link to "
+                    f"{target} that {source} carries — every translation "
+                    f"must keep the license split linked")
             documents.append({
                 "source": source, "locale": locale, "path": rel,
                 "status": status, "exists": True,
                 "source_headings": None if source_levels is None
                 else len(source_levels),
                 "translation_headings": len(translation_levels),
-                "structure_ok": structure_ok})
+                "structure_ok": structure_ok, "claim_ok": claim_ok,
+                "license_ok": license_ok})
 
     i18n_dir = root / I18N_DIR
     if i18n_dir.is_dir():
@@ -183,8 +254,10 @@ def _print_human(report: dict) -> None:
     for doc in report["documents"]:
         if not doc["exists"]:
             state = "MISSING"
-        elif doc["structure_ok"]:
+        elif doc["structure_ok"] and doc["claim_ok"] and doc["license_ok"]:
             state = f"structure ok ({doc['translation_headings']} headings)"
+        elif doc["structure_ok"]:
+            state = "structure ok, claim/license markers DIFFER"
         else:
             state = f"structure DIFFERS ({doc['translation_headings']} " \
                     f"headings vs {doc['source_headings']} in source)"
@@ -193,9 +266,9 @@ def _print_human(report: dict) -> None:
     for line in report["review_debt"]:
         print(f"review debt: {line}")
     if report["ok"]:
-        print("docs parity gate: PASS (existence and heading structure "
-              "match the manifest; review debt above is reported, "
-              "not gated)")
+        print("docs parity gate: PASS (existence, heading structure and "
+              "claim/license markers match the manifest; review debt "
+              "above is reported, not gated)")
     else:
         for line in report["failures"]:
             print(f"FAIL: {line}")
