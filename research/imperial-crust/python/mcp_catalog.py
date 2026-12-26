@@ -8,9 +8,11 @@ import json
 import allowlist
 
 HERE = Path(__file__).resolve().parents[1]
+REPO = HERE.parents[1]
 ALLOWED_SCHEMAS = {
     "crust-imp-market-record/v1": HERE / "schema" / "market-record.schema.json",
     "crust-imp-cost-display/v1": HERE / "schema" / "cost-display.schema.json",
+    "crust-perps-accounting-record/v1": REPO / "research" / "crust-perps" / "schemas" / "accounting-record.schema.json",
 }
 ALLOWED_LANES = {"IMP-01", "IMP-02", "IMP-03", "IMP-04", "IMP-05"}
 FORBIDDEN = (

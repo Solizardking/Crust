@@ -31,6 +31,16 @@ def main() -> int:
         if crust_err != ref_err:
             mismatches.append({"id": case["id"], "field": "price_error", "crust": crust_err, "ref": ref_err})
             continue
+        if call(ACCOUNTING, "fee_price_error", lots, ticks, fee_bps) != integer_ref.fee_price_error(
+            lots, ticks, fee_bps
+        ):
+            mismatches.append({"id": case["id"], "field": "fee_price_error"})
+            continue
+        if call(ACCOUNTING, "funding_price_error", lots, ticks, funding_ppm) != integer_ref.funding_price_error(
+            lots, ticks, funding_ppm
+        ):
+            mismatches.append({"id": case["id"], "field": "funding_price_error"})
+            continue
         if "expect_price_error" in case:
             if crust_err != case["expect_price_error"]:
                 mismatches.append({"id": case["id"], "field": "expect_price_error", "got": crust_err})
