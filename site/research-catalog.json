@@ -470,6 +470,106 @@
       "title": "Bitcoin policy prototype: independent expert review"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/725",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Bounded inventory counter"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/726",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Points and rewards calculator"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/727",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Task status state machine"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/728",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Subscription usage ledger"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/729",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Fixed-point unit and percentage library"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/730",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-06",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Ticket reservation allocation"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/731",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-07",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Bounded byte-record parser"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/732",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-08",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Two-asset pool accounting teaching model"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/733",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-09",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Deterministic batch accounting"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/734",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "BUILD-10",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Native Builder: Reusable stdlib contribution or builder template"
+    },
+    {
       "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/Crust/issues/512",
       "references": [
@@ -868,12 +968,14 @@
       "contributor": "deveshreddyp",
       "issue_url": "https://github.com/Solizardking/Crust/issues/767",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/784",
+        "https://github.com/Solizardking/Crust/pull/784#issuecomment-8100426275",
         "https://github.com/Solizardking/Crust/issues/767#issuecomment-8099864157"
       ],
       "reward_sol": 0.25,
       "slot_id": "IMP-04",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Imperial × Crust: read-only schema and evidence lookup"
     },
     {
@@ -1977,5 +2079,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T18:10:55Z"
+  "snapshot": "2026-12-26T18:49:01Z"
 }
