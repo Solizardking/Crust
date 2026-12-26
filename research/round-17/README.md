@@ -2,7 +2,7 @@
 
 > Crust is undertaking an independent review of Percolator's published proof and toolchain evidence. Our goal is to improve reproducibility and clarity about formal assurance, not to imply an audit or official affiliation.
 
-Status: draft proposal in an unmerged pull request. Slots `R17-01` through `R17-05` are recorded as `open` in [`bounties/ledger.json`](../../bounties/ledger.json) at 0.25 SOL each (1.25 SOL total). A commitment is not escrow and not a payment. No slot is activated by this page; each slot counts as claimed only after a maintainer activates it on GitHub. This page is not an audit, not a security assessment, and not an official affiliation with Percolator or its authors.
+Status: owner-approved research tracks, merged in PR #710. Slots `R17-01` through `R17-05` are recorded in [`bounties/ledger.json`](../../bounties/ledger.json) at 0.25 SOL each (1.25 SOL total). A commitment is not escrow and not a payment. No slot is activated by this page; each slot counts as claimed only after a maintainer activates it on GitHub. This page is not an audit, not a security assessment, and not an official affiliation with Percolator or its authors.
 
 ## Scope
 
@@ -41,7 +41,7 @@ Published wording that the lanes quote, not reinterpret:
 
 ## Slots
 
-Each slot is 0.25 SOL, asset SOL, status `open`, deadline 2027-01-06. Total 1.25 SOL.
+Each slot is 0.25 SOL, asset SOL, deadline 2027-01-06. See the live ledger for status. Total 1.25 SOL.
 
 | Slot | Lane | Deliverable |
 |---|---|---|
@@ -71,4 +71,4 @@ Each slot has its own dedicated GitHub bounty issue, and the ledger links each s
 | `R17-04` | [#715](https://github.com/Solizardking/Crust/issues/715) |
 | `R17-05` | [#716](https://github.com/Solizardking/Crust/issues/716) |
 
-The ledger change is proposed in draft pull request #710. Do not start work before maintainer activation.
+The ledger change was approved and merged in pull request #710. Do not start work before maintainer activation.
