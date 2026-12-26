@@ -149,3 +149,37 @@ Independent reproduction in the frozen runtime is required before any
 public performance claim.
 
 Build faster. Prove more. Trust less.
+
+## Portable matched replay (LiteSVM 0.18.4)
+
+The matched five-way receipt
+[`results/matched-5way-litesvm0184-receipt.json`](results/matched-5way-litesvm0184-receipt.json)
+(SHA-256 `3a38b58f27d2fa6f25ad4fca838db00b687e7ac28ba0fa9ec7b7948163249635`)
+is kept byte-identical. It names its runner sources, ELFs and per-lane receipts by
+absolute paths on the machine that recorded it, and those files were not committed
+with it. This section adds them with repository-relative paths:
+
+| Path | What it is |
+| --- | --- |
+| `runner/raw/` | Raw-ABI LiteSVM 0.18.4 runner (`Cargo.toml`, `Cargo.lock`, `src/main.rs`), unchanged from the recording |
+| `runner/anchor/` | Anchor-ABI LiteSVM 0.18.4 runner, unchanged from the recording |
+| `corpus-expect.txt` | Oracle expectations for the 105 corpus calls (SHA-256 `cbdc1c1d…a281`); `run_matched.sh` regenerates it from `oracle.py` |
+| `artifacts/*.so` | The ELFs replayed by the receipt: optimized Crust, the #646 Crust baseline, Rattle (two commits, byte-identical), Pinocchio, native Rust, Anchor |
+| `results/lanes/*.json` | The seven recorded per-lane receipts, unchanged |
+| `results/matched-5way-litesvm0184-receipt.portable.json` | The same results with relative paths, lane-receipt hashes, and the disclosed cold-path regressions |
+| `results/SHA256SUMS` | Pins every file above plus `native/examples/arena_amm.crust` |
+| `run_matched.sh` | Rebuilds both runners (`--locked --offline`), rebuilds the optimized Crust ELF, replays every lane and requires byte-identical lane receipts |
+
+```sh
+sh benchmarks/amm-arena/run_matched.sh
+```
+
+The competitor ELFs are unmodified builds of `RattleSolana/rattlec` (Apache-2.0)
+at `35110d3c` / `f3051535`, recorded by the #674 matched replay. The #646 baseline
+ELF is vendored because this tree carries the optimized compiler. Rebuilding the
+competitor ELFs from upstream source is a separate step.
+
+Results stay author-reported until an independent reviewer reproduces them. The
+disclosed cold-path regressions remain: `quote rounds to zero` 72 → 73 CU (+1) and
+`u64max amount aborts` 259 → 294 CU (+35). No scoped Lean 4.36.0 exact-ELF proof
+has been run for `sbpf-arena-amm`.
