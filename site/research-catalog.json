@@ -347,23 +347,27 @@
       "title": "Crust Bot: one-shot onboarding and first verified .crust program receipt"
     },
     {
-      "contributor": null,
+      "contributor": "Mrgon134",
       "issue_url": "https://github.com/Solizardking/Crust/issues/665",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/665#issuecomment-8099864809"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BOT-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Bot: offline CTC1 replay and exact-ELF verification reproduction"
     },
     {
-      "contributor": null,
+      "contributor": "Shbryuu",
       "issue_url": "https://github.com/Solizardking/Crust/issues/666",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/666#issuecomment-8099865089"
+      ],
       "reward_sol": 0.25,
       "slot_id": "BOT-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Bot: MCP, bounty API and Studio read-only surface verification"
     },
     {
@@ -827,13 +831,15 @@
       "title": "Vietnamese README and getting started translation"
     },
     {
-      "contributor": null,
+      "contributor": "bebek22-jpg",
       "issue_url": "https://github.com/Solizardking/Crust/issues/764",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/764#issuecomment-8099863454"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Imperial × Crust: documentation and version matrix"
     },
     {
@@ -847,33 +853,39 @@
       "title": "Imperial × Crust: fictional market-record normalization"
     },
     {
-      "contributor": null,
+      "contributor": "eliviafiaa-ai",
       "issue_url": "https://github.com/Solizardking/Crust/issues/766",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/766#issuecomment-8099863803"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Imperial × Crust: fictional fee and funding display"
     },
     {
-      "contributor": null,
+      "contributor": "deveshreddyp",
       "issue_url": "https://github.com/Solizardking/Crust/issues/767",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/767#issuecomment-8099864157"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-04",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Imperial × Crust: read-only schema and evidence lookup"
     },
     {
-      "contributor": null,
+      "contributor": "franklin52448-max",
       "issue_url": "https://github.com/Solizardking/Crust/issues/768",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/768#issuecomment-8099864504"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Imperial × Crust: static paper-only evidence view"
     },
     {
@@ -1117,12 +1129,13 @@
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/763",
       "references": [
+        "https://github.com/Solizardking/Crust/issues/763#issuecomment-8099851558",
         "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
       ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-05",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Perps: independent review"
     },
     {
@@ -1267,12 +1280,14 @@
       "contributor": "singohitam22",
       "issue_url": "https://github.com/Solizardking/Crust/issues/713",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/776",
+        "https://github.com/Solizardking/Crust/pull/776#issuecomment-8099851222",
         "https://github.com/Solizardking/Crust/issues/713#issuecomment-8097801130"
       ],
       "reward_sol": 0.25,
       "slot_id": "R17-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 17: checksum and version provenance table"
     },
     {
@@ -1307,12 +1322,14 @@
       "contributor": "8408819-netizen",
       "issue_url": "https://github.com/Solizardking/Crust/issues/716",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/740",
+        "https://github.com/Solizardking/Crust/pull/740#issuecomment-8099851926",
         "https://github.com/Solizardking/Crust/issues/716#issuecomment-8097515489"
       ],
       "reward_sol": 0.25,
       "slot_id": "R17-05",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 17: cross-document consistency note"
     },
     {
@@ -1960,5 +1977,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T17:53:10Z"
+  "snapshot": "2026-12-26T18:10:55Z"
 }
