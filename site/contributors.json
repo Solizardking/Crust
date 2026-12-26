@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T15:07:37Z",
+  "snapshot": "2026-12-26T15:23:58Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -457,10 +457,11 @@
           "slot_id": "R3-01",
           "title": "Round 3: joint invariant reference model (Crust × Percolator)",
           "issue": "https://github.com/Solizardking/Crust/issues/321",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/percolator-crust/pull/34",
+            "https://github.com/Solizardking/percolator-crust/pull/34#issuecomment-8096486042",
             "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750537"
           ]
         }
@@ -1207,10 +1208,11 @@
           "slot_id": "R3-03",
           "title": "Round 3: compiler artifact reproducibility",
           "issue": "https://github.com/Solizardking/Crust/issues/321",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/percolator-crust/pull/33",
+            "https://github.com/Solizardking/percolator-crust/pull/33#issuecomment-8096485680",
             "https://github.com/Solizardking/Crust/issues/321#issuecomment-8040750537"
           ]
         }
