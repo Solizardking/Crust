@@ -11,7 +11,7 @@ Official documentation was re-read on 2026-12-26. See [SOURCES.md](SOURCES.md). 
 | IMP-01 | Documentation and version matrix |
 | IMP-02 | Fictional market-record normalization with native Crust checked conversions |
 | IMP-03 | Fictional fee and funding display, rounding, and reconciliation |
-| IMP-04 | Read-only mock catalog and Crust MCP schema/evidence lookup |
+| IMP-04 | Read-only mock catalog and Crust MCP schema/evidence lookup, including the shared `crust-perps-accounting-record/v1` schema |
 | IMP-05 | Static evidence view and independent replay |
 
 Open the static view at [showcase/index.html](showcase/index.html) after replay.

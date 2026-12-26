@@ -12,6 +12,7 @@ Mock public responses, status/error handling, and explicit data freshness for sc
 - Clerk OAuth and Axiom telemetry stay unchanged.
 - Unknown schema/lane and forbidden tool names fail closed.
 - Freshness states bundled snapshot, not live fetch.
+- Schema lookup includes the shared `crust-perps-accounting-record/v1` record used by PERPS-01.
 - No private data or secrets.
 - Commands, versions, pass/fail/not-run, limitations, AI disclosure, DCO.
 

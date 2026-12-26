@@ -6,6 +6,7 @@
       "id": "unknown-kind",
       "ok": true,
       "receipt": {
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "artifact": {
           "receipt_note": "local replay artifact, not a compiled sBPF proof",
           "tape_sha256": "e3a6ca965ccb875fe2e8f0cff0e1eef98bb4dd4824ccecdb790eb14eaed16671"
@@ -37,9 +38,9 @@
         "returns": false,
         "schema": "crust-perps-receipt/v1",
         "source": {
-          "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-          "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-          "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+          "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+          "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+          "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
         }
       }
     },
@@ -49,6 +50,7 @@
       "id": "seq-gap",
       "ok": true,
       "receipt": {
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "artifact": {
           "receipt_note": "local replay artifact, not a compiled sBPF proof",
           "tape_sha256": "4f473fc0c2dd52c7d3435142f4df333b0fef402ce68a3ec584874e85f40ba3c2"
@@ -80,9 +82,9 @@
         "returns": false,
         "schema": "crust-perps-receipt/v1",
         "source": {
-          "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-          "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-          "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+          "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+          "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+          "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
         }
       }
     },
@@ -92,6 +94,7 @@
       "id": "timestamp-backwards",
       "ok": true,
       "receipt": {
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "artifact": {
           "receipt_note": "local replay artifact, not a compiled sBPF proof",
           "tape_sha256": "a56c97bae093be930988a597c437fa0ae2446de2e726fe3f7a240fc8840fb238"
@@ -123,9 +126,9 @@
         "returns": false,
         "schema": "crust-perps-receipt/v1",
         "source": {
-          "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-          "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-          "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+          "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+          "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+          "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
         }
       }
     },
@@ -135,6 +138,7 @@
       "id": "fee-bps-too-large",
       "ok": true,
       "receipt": {
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "artifact": {
           "receipt_note": "local replay artifact, not a compiled sBPF proof",
           "tape_sha256": "a126ab74c0013640add927c46af8b1f67d4fc197721e0c1704bb6b52dd78e3ce"
@@ -166,9 +170,9 @@
         "returns": false,
         "schema": "crust-perps-receipt/v1",
         "source": {
-          "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-          "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-          "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+          "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+          "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+          "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
         }
       }
     },
@@ -178,6 +182,7 @@
       "id": "payer-short",
       "ok": true,
       "receipt": {
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "artifact": {
           "receipt_note": "local replay artifact, not a compiled sBPF proof",
           "tape_sha256": "8f4c00d43cbe3bad7aa2fd2094dcf5f5f395937cc700d8a5ac790e1e415014fc"
@@ -209,9 +214,9 @@
         "returns": false,
         "schema": "crust-perps-receipt/v1",
         "source": {
-          "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-          "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-          "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+          "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+          "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+          "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
         }
       }
     },
@@ -221,6 +226,7 @@
       "id": "too-many-events",
       "ok": true,
       "receipt": {
+        "accounting_schema": "crust-perps-accounting-record/v1",
         "artifact": {
           "receipt_note": "local replay artifact, not a compiled sBPF proof",
           "tape_sha256": "73513c84a0e705e11d648cde0ebda4df6448c693841a1fc1bd7ab89398530b9e"
@@ -248,9 +254,9 @@
         "returns": false,
         "schema": "crust-perps-receipt/v1",
         "source": {
-          "accounting_crust_sha256": "90d02d1dd31c6e4ca58bfb635f3b8347a54cca6a4d3125e287d44d9199137896",
-          "events_crust_sha256": "29c38e053727ea94eadbbcf9b104b8e221fae6c4bde61378d9fdecbec80d868c",
-          "integer_ref_sha256": "e1b95308f3ac9edc3bf6f75f46cb45676ae46315cbc086e903940a0b52d39297"
+          "accounting_crust_sha256": "a025f8d86b0ea5317f5af8ac92a209d0d4021c58d61212840f4bd3bab5bb26fc",
+          "events_crust_sha256": "7918f46b6342e0659dcfa29518cb608c6399ca0abe9640637844e84724657265",
+          "integer_ref_sha256": "fa354c1781c3bd5cabfbb4e1e759649cccd8b4911742c50b633bbfc91b2d6fdd"
         }
       }
     }

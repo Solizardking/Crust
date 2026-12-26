@@ -47,6 +47,10 @@ class ImperialShowcaseTests(unittest.TestCase):
 
     def test_mcp_readonly_errors(self):
         self.assertEqual(mcp_catalog.schema_lookup("crust-imp-cost-display/v1")["status"], "ok")
+        shared = mcp_catalog.schema_lookup("crust-perps-accounting-record/v1")
+        self.assertEqual(shared["status"], "ok")
+        self.assertEqual(shared["schema"]["properties"]["schema"]["const"], "crust-perps-accounting-record/v1")
+        self.assertEqual(shared["schema"]["properties"]["scale_invariants"]["properties"]["fee_denom_bps"]["const"], 10000)  # pragma: allowlist secret
         self.assertEqual(mcp_catalog.schema_lookup("nope")["status"], "not_found")
         self.assertEqual(mcp_catalog.evidence_lookup("NOPE")["status"], "error")
         self.assertEqual(mcp_catalog.refuse_forbidden("wallet_sign")["error"], "forbidden_tool")
@@ -56,6 +60,9 @@ class ImperialShowcaseTests(unittest.TestCase):
         schema = toolchain.call_tool("crust_imp_schema", {"schema_id": "crust-imp-market-record/v1"})
         self.assertEqual(schema["status"], "ok")
         self.assertFalse(schema["live_api_called"])
+        shared = toolchain.call_tool("crust_imp_schema", {"schema_id": "crust-perps-accounting-record/v1"})
+        self.assertEqual(shared["status"], "ok")
+        self.assertFalse(shared["freshness"]["live_fetch"])
         with self.assertRaises(ValueError):
             toolchain.call_tool("crust_imp_schema", {"schema_id": "x", "wallet": "no"})
         names = toolchain.TOOL_NAMES
