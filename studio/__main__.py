@@ -210,7 +210,8 @@ class LocalHandler(BaseHTTPRequestHandler):
         return gateway.site_for(self.headers.get("Host")) if self._public_mode() else "studio"
 
     def _public_site(self, site: str, path: str):
-        status, body, headers = gateway.respond(site, path, self.headers.get("If-None-Match"))
+        status, body, headers = gateway.respond(site, path, self.headers.get("If-None-Match"),
+                                                self.headers.get("Range"))
         self.send_response(status)
         if status != 304:
             self.send_header("Content-Length", str(len(body)))
