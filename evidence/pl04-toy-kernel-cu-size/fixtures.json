@@ -1,0 +1,1292 @@
+{
+  "schema": "pl04-toy-kernel-fixtures/v1",
+  "generated_by": "oracle.py",
+  "constants": {
+    "uint64_max": 18446744073709551615,
+    "bps_denom": 10000,
+    "sum_rows_cap": 64,
+    "sum_rows_formula": "sum_{i=0}^{n-1} (((i + 1) * 37) ^ ((i * i) + 11))"
+  },
+  "counts_per_kernel": {
+    "checked_add": 13,
+    "mul_div_floor": 20,
+    "mul_div_ceil": 20,
+    "clamp": 12,
+    "fee_split_bps": 19,
+    "sum_rows": 9
+  },
+  "total_vectors": 93,
+  "vectors": [
+    {
+      "id": "checked_add_01",
+      "kernel": "checked_add",
+      "inputs": [
+        0,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "zero plus zero"
+    },
+    {
+      "id": "checked_add_02",
+      "kernel": "checked_add",
+      "inputs": [
+        0,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1
+      },
+      "note": "zero plus one"
+    },
+    {
+      "id": "checked_add_03",
+      "kernel": "checked_add",
+      "inputs": [
+        1,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1
+      },
+      "note": "one plus zero"
+    },
+    {
+      "id": "checked_add_04",
+      "kernel": "checked_add",
+      "inputs": [
+        1,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 2
+      },
+      "note": "one plus one"
+    },
+    {
+      "id": "checked_add_05",
+      "kernel": "checked_add",
+      "inputs": [
+        123456789,
+        987654321
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1111111110
+      },
+      "note": "typical mid-range sum"
+    },
+    {
+      "id": "checked_add_06",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551615,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "UINT64_MAX plus zero"
+    },
+    {
+      "id": "checked_add_07",
+      "kernel": "checked_add",
+      "inputs": [
+        0,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "zero plus UINT64_MAX"
+    },
+    {
+      "id": "checked_add_08",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551614,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "exact UINT64_MAX boundary"
+    },
+    {
+      "id": "checked_add_09",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551615,
+        1
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "overflow by 1"
+    },
+    {
+      "id": "checked_add_10",
+      "kernel": "checked_add",
+      "inputs": [
+        1,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "overflow by 1 symmetric"
+    },
+    {
+      "id": "checked_add_11",
+      "kernel": "checked_add",
+      "inputs": [
+        9223372036854775808,
+        9223372036854775807
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "2^63 + (2^63 - 1) exact max"
+    },
+    {
+      "id": "checked_add_12",
+      "kernel": "checked_add",
+      "inputs": [
+        9223372036854775808,
+        9223372036854775808
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "2^63 + 2^63 overflow"
+    },
+    {
+      "id": "checked_add_13",
+      "kernel": "checked_add",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "UINT64_MAX + UINT64_MAX overflow"
+    },
+    {
+      "id": "mul_div_floor_01",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        0,
+        0,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "zero numerator"
+    },
+    {
+      "id": "mul_div_floor_02",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        0,
+        18446744073709551615,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "zero times max"
+    },
+    {
+      "id": "mul_div_floor_03",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1
+      },
+      "note": "unit exact"
+    },
+    {
+      "id": "mul_div_floor_04",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        1,
+        1,
+        0
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse divisor zero"
+    },
+    {
+      "id": "mul_div_floor_05",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse divisor zero with zero numerator"
+    },
+    {
+      "id": "mul_div_floor_06",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        10,
+        20,
+        5
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 40
+      },
+      "note": "exact division"
+    },
+    {
+      "id": "mul_div_floor_07",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        7,
+        3,
+        4
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 5
+      },
+      "note": "remainder 1 (21 / 4)"
+    },
+    {
+      "id": "mul_div_floor_08",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        7,
+        3,
+        5
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 4
+      },
+      "note": "remainder 1 (21 / 5)"
+    },
+    {
+      "id": "mul_div_floor_09",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        10,
+        20,
+        3
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 66
+      },
+      "note": "remainder d-1 (200 / 3, rem 2)"
+    },
+    {
+      "id": "mul_div_floor_10",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        7,
+        3,
+        22
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "quotient 0, remainder d-1 (21 / 22)"
+    },
+    {
+      "id": "mul_div_floor_11",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        100,
+        100,
+        99
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 101
+      },
+      "note": "10000 / 99, remainder 1"
+    },
+    {
+      "id": "mul_div_floor_12",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        100,
+        100,
+        101
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 99
+      },
+      "note": "10000 / 101, remainder 1"
+    },
+    {
+      "id": "mul_div_floor_13",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        1,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "UINT64_MAX exact"
+    },
+    {
+      "id": "mul_div_floor_14",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "128-bit intermediate exact UINT64_MAX"
+    },
+    {
+      "id": "mul_div_floor_15",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        2,
+        2
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "128-bit intermediate exact (M*2)/2"
+    },
+    {
+      "id": "mul_div_floor_16",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        1,
+        7
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 2635249153387078802
+      },
+      "note": "UINT64_MAX / 7, remainder 1"
+    },
+    {
+      "id": "mul_div_floor_17",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        6,
+        7
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 15811494920322472812
+      },
+      "note": "128-bit intermediate, remainder d-1 (6)"
+    },
+    {
+      "id": "mul_div_floor_18",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551614,
+        18446744073709551614,
+        18446744073709551613
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "floor == UINT64_MAX with remainder 1"
+    },
+    {
+      "id": "mul_div_floor_19",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        2,
+        1
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse quotient overflow (M*2)/1"
+    },
+    {
+      "id": "mul_div_floor_20",
+      "kernel": "mul_div_floor",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551614
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse quotient overflow M+1"
+    },
+    {
+      "id": "mul_div_ceil_01",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        0,
+        0,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "zero numerator"
+    },
+    {
+      "id": "mul_div_ceil_02",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        0,
+        18446744073709551615,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "zero times max"
+    },
+    {
+      "id": "mul_div_ceil_03",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        1,
+        1,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1
+      },
+      "note": "unit exact"
+    },
+    {
+      "id": "mul_div_ceil_04",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        1,
+        1,
+        0
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse divisor zero"
+    },
+    {
+      "id": "mul_div_ceil_05",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse divisor zero with zero numerator"
+    },
+    {
+      "id": "mul_div_ceil_06",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        10,
+        20,
+        5
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 40
+      },
+      "note": "exact division"
+    },
+    {
+      "id": "mul_div_ceil_07",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        7,
+        3,
+        4
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 6
+      },
+      "note": "remainder 1 rounds up (21 / 4)"
+    },
+    {
+      "id": "mul_div_ceil_08",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        7,
+        3,
+        5
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 5
+      },
+      "note": "remainder 1 rounds up (21 / 5)"
+    },
+    {
+      "id": "mul_div_ceil_09",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        10,
+        20,
+        3
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 67
+      },
+      "note": "remainder d-1 rounds up (200 / 3, rem 2)"
+    },
+    {
+      "id": "mul_div_ceil_10",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        7,
+        3,
+        22
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1
+      },
+      "note": "quotient 0, remainder d-1 rounds up to 1"
+    },
+    {
+      "id": "mul_div_ceil_11",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        100,
+        100,
+        99
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 102
+      },
+      "note": "10000 / 99, remainder 1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_12",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        100,
+        100,
+        101
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 100
+      },
+      "note": "10000 / 101, remainder 1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_13",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        1,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "UINT64_MAX exact"
+    },
+    {
+      "id": "mul_div_ceil_14",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "128-bit intermediate exact UINT64_MAX"
+    },
+    {
+      "id": "mul_div_ceil_15",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        2,
+        2
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "128-bit intermediate exact (M*2)/2"
+    },
+    {
+      "id": "mul_div_ceil_16",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        1,
+        7
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 2635249153387078803
+      },
+      "note": "UINT64_MAX / 7, remainder 1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_17",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        6,
+        7
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 15811494920322472813
+      },
+      "note": "128-bit intermediate, remainder d-1 rounds up"
+    },
+    {
+      "id": "mul_div_ceil_18",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551614,
+        18446744073709551614,
+        18446744073709551613
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse ceil overflow (floor==UINT64_MAX, rem 1)"
+    },
+    {
+      "id": "mul_div_ceil_19",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        2,
+        1
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse quotient overflow (M*2)/1"
+    },
+    {
+      "id": "mul_div_ceil_20",
+      "kernel": "mul_div_ceil",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615,
+        18446744073709551614
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse quotient overflow M+1"
+    },
+    {
+      "id": "clamp_01",
+      "kernel": "clamp",
+      "inputs": [
+        0,
+        0,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "all zero"
+    },
+    {
+      "id": "clamp_02",
+      "kernel": "clamp",
+      "inputs": [
+        5,
+        10,
+        20
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 10
+      },
+      "note": "below lower bound"
+    },
+    {
+      "id": "clamp_03",
+      "kernel": "clamp",
+      "inputs": [
+        10,
+        10,
+        20
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 10
+      },
+      "note": "at lower bound"
+    },
+    {
+      "id": "clamp_04",
+      "kernel": "clamp",
+      "inputs": [
+        15,
+        10,
+        20
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 15
+      },
+      "note": "strictly inside bounds"
+    },
+    {
+      "id": "clamp_05",
+      "kernel": "clamp",
+      "inputs": [
+        20,
+        10,
+        20
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 20
+      },
+      "note": "at upper bound"
+    },
+    {
+      "id": "clamp_06",
+      "kernel": "clamp",
+      "inputs": [
+        25,
+        10,
+        20
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 20
+      },
+      "note": "above upper bound"
+    },
+    {
+      "id": "clamp_07",
+      "kernel": "clamp",
+      "inputs": [
+        0,
+        1,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1
+      },
+      "note": "below at zero"
+    },
+    {
+      "id": "clamp_08",
+      "kernel": "clamp",
+      "inputs": [
+        18446744073709551615,
+        0,
+        18446744073709551614
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551614
+      },
+      "note": "above at UINT64_MAX"
+    },
+    {
+      "id": "clamp_09",
+      "kernel": "clamp",
+      "inputs": [
+        18446744073709551615,
+        0,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 18446744073709551615
+      },
+      "note": "at UINT64_MAX upper bound"
+    },
+    {
+      "id": "clamp_10",
+      "kernel": "clamp",
+      "inputs": [
+        42,
+        42,
+        42
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 42
+      },
+      "note": "point range lo == hi"
+    },
+    {
+      "id": "clamp_11",
+      "kernel": "clamp",
+      "inputs": [
+        10,
+        20,
+        10
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse inverted bounds lo > hi"
+    },
+    {
+      "id": "clamp_12",
+      "kernel": "clamp",
+      "inputs": [
+        0,
+        18446744073709551615,
+        0
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse extreme inverted bounds"
+    },
+    {
+      "id": "fee_split_bps_01",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        0,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 0
+      },
+      "note": "zero amount, 0 bps"
+    },
+    {
+      "id": "fee_split_bps_02",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        0,
+        10000
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 0
+      },
+      "note": "zero amount, 10000 bps"
+    },
+    {
+      "id": "fee_split_bps_03",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 1
+      },
+      "note": "unit amount, 0 bps"
+    },
+    {
+      "id": "fee_split_bps_04",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 1
+      },
+      "note": "unit amount, 1 bps rounds fee to 0"
+    },
+    {
+      "id": "fee_split_bps_05",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        9999
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 1
+      },
+      "note": "unit amount, 9999 bps remainder d-1"
+    },
+    {
+      "id": "fee_split_bps_06",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1,
+        10000
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 1,
+        "net": 0
+      },
+      "note": "unit amount, 10000 bps full fee"
+    },
+    {
+      "id": "fee_split_bps_07",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        9999,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 9999
+      },
+      "note": "9999 * 1 bps remainder d-1 -> fee 0"
+    },
+    {
+      "id": "fee_split_bps_08",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 1,
+        "net": 9999
+      },
+      "note": "10000 * 1 bps exact -> fee 1"
+    },
+    {
+      "id": "fee_split_bps_09",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10001,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 1,
+        "net": 10000
+      },
+      "note": "10001 * 1 bps remainder 1 -> fee 1"
+    },
+    {
+      "id": "fee_split_bps_10",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        9999
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 9999,
+        "net": 1
+      },
+      "note": "10000 * 9999 bps exact"
+    },
+    {
+      "id": "fee_split_bps_11",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        10000
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 10000,
+        "net": 0
+      },
+      "note": "10000 * 10000 bps exact"
+    },
+    {
+      "id": "fee_split_bps_12",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        1000000,
+        250
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 25000,
+        "net": 975000
+      },
+      "note": "typical 2.5% fee"
+    },
+    {
+      "id": "fee_split_bps_13",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 0,
+        "net": 18446744073709551615
+      },
+      "note": "UINT64_MAX, 0 bps"
+    },
+    {
+      "id": "fee_split_bps_14",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 1844674407370955,
+        "net": 18444899399302180660
+      },
+      "note": "UINT64_MAX, 1 bps (128-bit intermediate)"
+    },
+    {
+      "id": "fee_split_bps_15",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        9999
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 18444899399302180659,
+        "net": 1844674407370956
+      },
+      "note": "UINT64_MAX, 9999 bps (128-bit intermediate)"
+    },
+    {
+      "id": "fee_split_bps_16",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        10000
+      ],
+      "expected": {
+        "ok": 1,
+        "fee": 18446744073709551615,
+        "net": 0
+      },
+      "note": "UINT64_MAX, 10000 bps full fee"
+    },
+    {
+      "id": "fee_split_bps_17",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        10000,
+        10001
+      ],
+      "expected": {
+        "ok": 0,
+        "fee": 0,
+        "net": 0
+      },
+      "note": "refuse bps == 10001"
+    },
+    {
+      "id": "fee_split_bps_18",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        0,
+        10001
+      ],
+      "expected": {
+        "ok": 0,
+        "fee": 0,
+        "net": 0
+      },
+      "note": "refuse bps == 10001 with zero amount"
+    },
+    {
+      "id": "fee_split_bps_19",
+      "kernel": "fee_split_bps",
+      "inputs": [
+        18446744073709551615,
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 0,
+        "fee": 0,
+        "net": 0
+      },
+      "note": "refuse bps == UINT64_MAX"
+    },
+    {
+      "id": "sum_rows_01",
+      "kernel": "sum_rows",
+      "inputs": [
+        0
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 0
+      },
+      "note": "n = 0 empty loop"
+    },
+    {
+      "id": "sum_rows_02",
+      "kernel": "sum_rows",
+      "inputs": [
+        1
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 46
+      },
+      "note": "n = 1"
+    },
+    {
+      "id": "sum_rows_03",
+      "kernel": "sum_rows",
+      "inputs": [
+        4
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 340
+      },
+      "note": "n = 4"
+    },
+    {
+      "id": "sum_rows_04",
+      "kernel": "sum_rows",
+      "inputs": [
+        8
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 1328
+      },
+      "note": "n = 8"
+    },
+    {
+      "id": "sum_rows_05",
+      "kernel": "sum_rows",
+      "inputs": [
+        16
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 5216
+      },
+      "note": "n = 16"
+    },
+    {
+      "id": "sum_rows_06",
+      "kernel": "sum_rows",
+      "inputs": [
+        32
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 22016
+      },
+      "note": "n = 32"
+    },
+    {
+      "id": "sum_rows_07",
+      "kernel": "sum_rows",
+      "inputs": [
+        64
+      ],
+      "expected": {
+        "ok": 1,
+        "value": 70144
+      },
+      "note": "n = cap (64)"
+    },
+    {
+      "id": "sum_rows_08",
+      "kernel": "sum_rows",
+      "inputs": [
+        65
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse n = cap + 1 (65)"
+    },
+    {
+      "id": "sum_rows_09",
+      "kernel": "sum_rows",
+      "inputs": [
+        18446744073709551615
+      ],
+      "expected": {
+        "ok": 0,
+        "value": 0
+      },
+      "note": "refuse n = UINT64_MAX"
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "schema": "pl04-toy-kernel-measurements/v1",
+  "upstream_commit_pinned": "8a4c33706bdf7570876e55c54f2006e7ede643d1",
+  "note": "Local x86_64 artifact sizes, static instruction counts, and wall-clock ns/op on synthetic inputs. NOT Solana CU (Crust/LiteSVM toolchain not executed in this environment).",
+  "environment": {
+    "gcc_version_line": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+    "objdump_version_line": "GNU objdump (GNU Binutils for Ubuntu) 2.42",
+    "python_version": "3.12.3",
+    "uname": {
+      "system": "Linux",
+      "node": "htch-runtime",
+      "release": "7.0.0-58-generic",
+      "version": "#1 SMP PREEMPT_DYNAMIC Thu Dec 17 13:49:52 UTC 2026",
+      "machine": "x86_64"
+    },
+    "cpu_model": "AMD EPYC 9D25 126-Core Processor",
+    "logical_cpus": 4
+  },
+  "bench_config": {
+    "iters_per_rep": 500000,
+    "repetitions": 5,
+    "clock": "CLOCK_MONOTONIC",
+    "inlining_policy": "kernels marked __attribute__((noinline)) with external linkage"
+  },
+  "fixtures_total_vectors": 93,
+  "fixtures_counts_per_kernel": {
+    "checked_add": 13,
+    "mul_div_floor": 20,
+    "mul_div_ceil": 20,
+    "clamp": 12,
+    "fee_split_bps": 19,
+    "sum_rows": 9
+  },
+  "all_builds_verified": true,
+  "cross_build_checksums_match": true,
+  "builds": {
+    "-O2": {
+      "opt_flag": "-O2",
+      "compile_commands": {
+        "binary": "gcc -std=c11 -Wall -Wextra -Werror -O2 -o _build/kernels_O2 kernels.c",
+        "object": "gcc -std=c11 -Wall -Wextra -Werror -O2 -c -o _build/kernels_O2.o kernels.c",
+        "kernels_only_object": "gcc -std=c11 -Wall -Wextra -Werror -O2 -DKERNELS_ONLY -c -o _build/kernels_only_O2.o kernels.c"
+      },
+      "verified": true,
+      "verification_errors": [],
+      "artifact_sizes": {
+        "binary_file_bytes": 21496,
+        "binary_text_section_bytes": 7150,
+        "binary_berkeley_size": {
+          "text_ro_total": 12772,
+          "data": 800,
+          "bss": 16,
+          "dec": 13588
+        },
+        "full_object_file_bytes": 17800,
+        "full_object_text_section_bytes": 2500,
+        "full_object_berkeley_size": {
+          "text_ro_total": 8210,
+          "data": 48,
+          "bss": 0,
+          "dec": 8258
+        },
+        "kernels_only_object_file_bytes": 2400,
+        "kernels_only_text_section_bytes": 500,
+        "kernels_only_berkeley_size": {
+          "text_ro_total": 724,
+          "data": 0,
+          "bss": 0,
+          "dec": 724
+        }
+      },
+      "per_kernel": {
+        "checked_add": {
+          "symbol_text_bytes": 27,
+          "instructions_total": 10,
+          "instructions_non_nop": 10,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 6500000,
+            "checksum": "0x83c5d6167d664100",
+            "median_ns_per_op": 3.0491,
+            "min_ns_per_op": 2.9704,
+            "max_ns_per_op": 3.608,
+            "reps_ns_per_op": [
+              2.9704,
+              3.0491,
+              3.2371,
+              2.9803,
+              3.608
+            ],
+            "reps_elapsed_ns": [
+              19307916,
+              19819072,
+              21040876,
+              19371862,
+              23452045
+            ]
+          }
+        },
+        "mul_div_floor": {
+          "symbol_text_bytes": 89,
+          "instructions_total": 30,
+          "instructions_non_nop": 29,
+          "internal_nops": 1,
+          "bench": {
+            "ops_per_rep": 10000000,
+            "checksum": "0x0f21f1c02985ef80",
+            "median_ns_per_op": 5.3966,
+            "min_ns_per_op": 5.1791,
+            "max_ns_per_op": 6.2892,
+            "reps_ns_per_op": [
+              5.1791,
+              5.3966,
+              6.2892,
+              5.1921,
+              5.6758
+            ],
+            "reps_elapsed_ns": [
+              51791074,
+              53966477,
+              62891982,
+              51921429,
+              56758228
+            ]
+          }
+        },
+        "mul_div_ceil": {
+          "symbol_text_bytes": 121,
+          "instructions_total": 40,
+          "instructions_non_nop": 39,
+          "internal_nops": 1,
+          "bench": {
+            "ops_per_rep": 10000000,
+            "checksum": "0x00b58249041f5c00",
+            "median_ns_per_op": 6.6718,
+            "min_ns_per_op": 6.2124,
+            "max_ns_per_op": 9.2855,
+            "reps_ns_per_op": [
+              6.2124,
+              9.2855,
+              7.4805,
+              6.6718,
+              6.5609
+            ],
+            "reps_elapsed_ns": [
+              62123690,
+              92854648,
+              74805371,
+              66717894,
+              65608929
+            ]
+          }
+        },
+        "clamp": {
+          "symbol_text_bytes": 48,
+          "instructions_total": 16,
+          "instructions_non_nop": 15,
+          "internal_nops": 1,
+          "bench": {
+            "ops_per_rep": 6000000,
+            "checksum": "0x6177d5ca84760d80",
+            "median_ns_per_op": 2.751,
+            "min_ns_per_op": 2.6819,
+            "max_ns_per_op": 2.8988,
+            "reps_ns_per_op": [
+              2.751,
+              2.6838,
+              2.6819,
+              2.8746,
+              2.8988
+            ],
+            "reps_elapsed_ns": [
+              16506101,
+              16103006,
+              16091529,
+              17247483,
+              17392702
+            ]
+          }
+        },
+        "fee_split_bps": {
+          "symbol_text_bytes": 88,
+          "instructions_total": 30,
+          "instructions_non_nop": 29,
+          "internal_nops": 1,
+          "bench": {
+            "ops_per_rep": 9500000,
+            "checksum": "0x7d1bcf4d0fec2100",
+            "median_ns_per_op": 4.6171,
+            "min_ns_per_op": 4.5677,
+            "max_ns_per_op": 4.8654,
+            "reps_ns_per_op": [
+              4.8418,
+              4.6171,
+              4.5677,
+              4.6097,
+              4.8654
+            ],
+            "reps_elapsed_ns": [
+              45997559,
+              43862104,
+              43393621,
+              43792219,
+              46221365
+            ]
+          }
+        },
+        "sum_rows": {
+          "symbol_text_bytes": 100,
+          "instructions_total": 31,
+          "instructions_non_nop": 28,
+          "internal_nops": 3,
+          "bench": {
+            "ops_per_rep": 4500000,
+            "checksum": "0xe540c462eea8a680",
+            "median_ns_per_op": 14.7888,
+            "min_ns_per_op": 14.2265,
+            "max_ns_per_op": 15.2264,
+            "reps_ns_per_op": [
+              14.8101,
+              14.4025,
+              14.2265,
+              14.7888,
+              15.2264
+            ],
+            "reps_elapsed_ns": [
+              66645305,
+              64811122,
+              64019214,
+              66549681,
+              68518867
+            ]
+          }
+        }
+      },
+      "sum_rows_scaling": {
+        "n=1": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x764ca5fc6b310c00",
+          "median_ns_per_op": 2.5556,
+          "min_ns_per_op": 2.5075,
+          "max_ns_per_op": 2.9443,
+          "reps_ns_per_op": [
+            2.5556,
+            2.5426,
+            2.5075,
+            2.9443,
+            2.7599
+          ],
+          "reps_elapsed_ns": [
+            10222231,
+            10170313,
+            10030193,
+            11777344,
+            11039498
+          ]
+        },
+        "n=4": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x66fdc294ba647600",
+          "median_ns_per_op": 5.8753,
+          "min_ns_per_op": 5.2223,
+          "max_ns_per_op": 6.0961,
+          "reps_ns_per_op": [
+            5.9052,
+            5.3419,
+            5.2223,
+            5.8753,
+            6.0961
+          ],
+          "reps_elapsed_ns": [
+            23620678,
+            21367527,
+            20889018,
+            23501289,
+            24384444
+          ]
+        },
+        "n=8": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x4789b80f70130600",
+          "median_ns_per_op": 8.84,
+          "min_ns_per_op": 8.7016,
+          "max_ns_per_op": 9.401,
+          "reps_ns_per_op": [
+            8.8024,
+            8.84,
+            8.7016,
+            9.401,
+            9.2073
+          ],
+          "reps_elapsed_ns": [
+            35209549,
+            35360075,
+            34806374,
+            37604183,
+            36829340
+          ]
+        },
+        "n=16": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x4c7e5bad4c060600",
+          "median_ns_per_op": 16.0769,
+          "min_ns_per_op": 15.7584,
+          "max_ns_per_op": 17.3263,
+          "reps_ns_per_op": [
+            16.0769,
+            15.943,
+            15.7584,
+            17.3263,
+            16.7099
+          ],
+          "reps_elapsed_ns": [
+            64307576,
+            63772073,
+            63033795,
+            69305337,
+            66839456
+          ]
+        }
+      }
+    },
+    "-Os": {
+      "opt_flag": "-Os",
+      "compile_commands": {
+        "binary": "gcc -std=c11 -Wall -Wextra -Werror -Os -o _build/kernels_Os kernels.c",
+        "object": "gcc -std=c11 -Wall -Wextra -Werror -Os -c -o _build/kernels_Os.o kernels.c",
+        "kernels_only_object": "gcc -std=c11 -Wall -Wextra -Werror -Os -DKERNELS_ONLY -c -o _build/kernels_only_Os.o kernels.c"
+      },
+      "verified": true,
+      "verification_errors": [],
+      "artifact_sizes": {
+        "binary_file_bytes": 21560,
+        "binary_text_section_bytes": 5406,
+        "binary_berkeley_size": {
+          "text_ro_total": 11020,
+          "data": 800,
+          "bss": 16,
+          "dec": 11836
+        },
+        "full_object_file_bytes": 14968,
+        "full_object_text_section_bytes": 1967,
+        "full_object_berkeley_size": {
+          "text_ro_total": 6425,
+          "data": 48,
+          "bss": 0,
+          "dec": 6473
+        },
+        "kernels_only_object_file_bytes": 2304,
+        "kernels_only_text_section_bytes": 410,
+        "kernels_only_berkeley_size": {
+          "text_ro_total": 634,
+          "data": 0,
+          "bss": 0,
+          "dec": 634
+        }
+      },
+      "per_kernel": {
+        "checked_add": {
+          "symbol_text_bytes": 22,
+          "instructions_total": 9,
+          "instructions_non_nop": 9,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 6500000,
+            "checksum": "0x83c5d6167d664100",
+            "median_ns_per_op": 3.5966,
+            "min_ns_per_op": 3.429,
+            "max_ns_per_op": 6.6332,
+            "reps_ns_per_op": [
+              3.5492,
+              3.5966,
+              3.7736,
+              6.6332,
+              3.429
+            ],
+            "reps_elapsed_ns": [
+              23069942,
+              23378144,
+              24528620,
+              43115964,
+              22288218
+            ]
+          }
+        },
+        "mul_div_floor": {
+          "symbol_text_bytes": 77,
+          "instructions_total": 28,
+          "instructions_non_nop": 28,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 10000000,
+            "checksum": "0x0f21f1c02985ef80",
+            "median_ns_per_op": 6.2172,
+            "min_ns_per_op": 5.9017,
+            "max_ns_per_op": 7.5074,
+            "reps_ns_per_op": [
+              6.2172,
+              6.5624,
+              6.0536,
+              7.5074,
+              5.9017
+            ],
+            "reps_elapsed_ns": [
+              62171872,
+              65624493,
+              60536327,
+              75073944,
+              59017368
+            ]
+          }
+        },
+        "mul_div_ceil": {
+          "symbol_text_bytes": 131,
+          "instructions_total": 44,
+          "instructions_non_nop": 44,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 10000000,
+            "checksum": "0x00b58249041f5c00",
+            "median_ns_per_op": 7.7204,
+            "min_ns_per_op": 7.2267,
+            "max_ns_per_op": 8.2849,
+            "reps_ns_per_op": [
+              8.2849,
+              8.1436,
+              7.7204,
+              7.2267,
+              7.3471
+            ],
+            "reps_elapsed_ns": [
+              82848531,
+              81435631,
+              77204040,
+              72266731,
+              73470858
+            ]
+          }
+        },
+        "clamp": {
+          "symbol_text_bytes": 39,
+          "instructions_total": 15,
+          "instructions_non_nop": 15,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 6000000,
+            "checksum": "0x6177d5ca84760d80",
+            "median_ns_per_op": 4.3249,
+            "min_ns_per_op": 4.2808,
+            "max_ns_per_op": 4.948,
+            "reps_ns_per_op": [
+              4.948,
+              4.3249,
+              4.3419,
+              4.2905,
+              4.2808
+            ],
+            "reps_elapsed_ns": [
+              29687803,
+              25949372,
+              26051636,
+              25743003,
+              25684725
+            ]
+          }
+        },
+        "fee_split_bps": {
+          "symbol_text_bytes": 77,
+          "instructions_total": 29,
+          "instructions_non_nop": 29,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 9500000,
+            "checksum": "0x7d1bcf4d0fec2100",
+            "median_ns_per_op": 6.3209,
+            "min_ns_per_op": 6.0953,
+            "max_ns_per_op": 8.642,
+            "reps_ns_per_op": [
+              8.642,
+              6.3209,
+              6.2545,
+              6.3243,
+              6.0953
+            ],
+            "reps_elapsed_ns": [
+              82098746,
+              60048966,
+              59417698,
+              60081074,
+              57905159
+            ]
+          }
+        },
+        "sum_rows": {
+          "symbol_text_bytes": 64,
+          "instructions_total": 23,
+          "instructions_non_nop": 23,
+          "internal_nops": 0,
+          "bench": {
+            "ops_per_rep": 4500000,
+            "checksum": "0xe540c462eea8a680",
+            "median_ns_per_op": 16.464,
+            "min_ns_per_op": 16.208,
+            "max_ns_per_op": 26.2699,
+            "reps_ns_per_op": [
+              21.1209,
+              26.2699,
+              16.464,
+              16.2607,
+              16.208
+            ],
+            "reps_elapsed_ns": [
+              95044183,
+              118214745,
+              74088015,
+              73173031,
+              72935785
+            ]
+          }
+        }
+      },
+      "sum_rows_scaling": {
+        "n=1": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x764ca5fc6b310c00",
+          "median_ns_per_op": 3.5765,
+          "min_ns_per_op": 3.5572,
+          "max_ns_per_op": 3.686,
+          "reps_ns_per_op": [
+            3.6367,
+            3.686,
+            3.5595,
+            3.5572,
+            3.5765
+          ],
+          "reps_elapsed_ns": [
+            14546750,
+            14743946,
+            14237897,
+            14228763,
+            14306039
+          ]
+        },
+        "n=4": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x66fdc294ba647600",
+          "median_ns_per_op": 6.9646,
+          "min_ns_per_op": 6.617,
+          "max_ns_per_op": 8.0602,
+          "reps_ns_per_op": [
+            8.0602,
+            7.0792,
+            6.617,
+            6.9646,
+            6.9264
+          ],
+          "reps_elapsed_ns": [
+            32240894,
+            28316986,
+            26467970,
+            27858457,
+            27705799
+          ]
+        },
+        "n=8": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x4789b80f70130600",
+          "median_ns_per_op": 11.5422,
+          "min_ns_per_op": 10.5668,
+          "max_ns_per_op": 11.676,
+          "reps_ns_per_op": [
+            10.5668,
+            11.5422,
+            11.676,
+            11.6519,
+            10.6244
+          ],
+          "reps_elapsed_ns": [
+            42267130,
+            46168946,
+            46704019,
+            46607434,
+            42497636
+          ]
+        },
+        "n=16": {
+          "ops_per_rep": 4000000,
+          "checksum": "0x4c7e5bad4c060600",
+          "median_ns_per_op": 20.5407,
+          "min_ns_per_op": 19.0447,
+          "max_ns_per_op": 21.4385,
+          "reps_ns_per_op": [
+            21.4385,
+            20.6965,
+            20.2241,
+            20.5407,
+            19.0447
+          ],
+          "reps_elapsed_ns": [
+            85753831,
+            82786017,
+            80896312,
+            82162882,
+            76178702
+          ]
+        }
+      }
+    }
+  }
+}
