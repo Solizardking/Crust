@@ -27,7 +27,7 @@ Change the source and the panel says that it is out of date. A replay is a test,
 ## Limits
 
 - The genesis check shows which network an endpoint claims to serve. A dishonest endpoint can still lie about balances.
-- Key detection knows common and nested secret field names, the JSON array format, a pasted 64-byte base58 secret key, a 128-character hex encoding of 64 bytes, and hub-style secret markers. It does not recognise every way to paste a key. Requests nested deeper than the scan limit, or with too many values, are refused. SHA-256 digests, public keys, and GitHub tokens on the push route stay accepted.
+- Key detection knows common and nested secret field names, the JSON array format, a pasted 64-byte base58 secret key, a 128-character hex encoding of 64 bytes, and token-shaped secret markers. Marker checks use token boundaries and a minimum length, so ordinary source, names, branches, and commands that merely contain a marker substring stay accepted. It does not recognise every way to paste a key. Requests nested deeper than the scan limit, or with too many values, are refused. SHA-256 digests, public keys, and GitHub tokens on the push route stay accepted.
 - Faucet claims and local airdrops require a canonical prime-order wallet address. Program ids and PDAs stay accepted on read routes.
 - Quotas are held in memory and restart with the server.
 - New-handle limits slow faucet farming by minting fresh bot names. They do not bind a handle to a wallet, so rotating network addresses can still mint more handles over time.

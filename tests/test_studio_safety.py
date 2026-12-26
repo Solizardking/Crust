@@ -62,6 +62,26 @@ class Keys(Server):
             self.assertRegex(answer["error"], "key")
             self.assertNotIn("7, 7", json.dumps(answer))
 
+    def test_ordinary_marker_substrings_are_accepted_before_dispatch(self):
+        source = HELLO + "\n// risk-free example\n"
+        code, answer = self.post("/api/check", {"source": source})
+        self.assertEqual(code, 200, answer)
+        self.assertEqual(answer["status"], "type_checked")
+        code, answer = self.post("/api/github/scaffold", {"name": "task-runner", "source": HELLO})
+        self.assertEqual(code, 200, answer)
+        self.assertEqual(answer["status"], "scaffolded")
+        self.assertEqual(answer["name"], "task-runner")
+
+    def test_token_shaped_secrets_are_refused_on_ordinary_routes(self):
+        token = "sk-" + "A" * 24
+        code, answer = self.post("/api/check", {"source": HELLO + "\n// " + token + "\n"})
+        self.assertEqual(code, 422)
+        self.assertRegex(answer["error"], "key")
+        self.assertNotIn(token, json.dumps(answer))
+        code, answer = self.post("/api/github/scaffold", {"name": "ghp_" + "B" * 36, "source": HELLO})
+        self.assertEqual(code, 422)
+        self.assertRegex(answer["error"], "key")
+
     def test_the_page_has_no_place_for_a_key(self):
         page = (ROOT / "studio/index.html").read_text(encoding="utf-8")
         script = (ROOT / "studio/studio.js").read_text(encoding="utf-8")
