@@ -107,12 +107,14 @@ def queue_model(messages, capacity):
             if queue_push(q, pending, capacity):
                 pending += 1
                 pushed += 1
-            elif q:
-                value = q.popleft()
-                digest.update(value.to_bytes(8, "little"))
-                popped += 1
             else:
+                # The push was refused because the queue is full: count it
+                # before draining, so measured-loop backpressure is reported.
                 refused_full += 1
+                if q:
+                    value = q.popleft()
+                    digest.update(value.to_bytes(8, "little"))
+                    popped += 1
         elif q:
             value = q.popleft()
             digest.update(value.to_bytes(8, "little"))

@@ -97,6 +97,36 @@ class BenchTests(unittest.TestCase):
         self.assertFalse(bench_client.queue_push(full, 99, 4))
         self.assertEqual(list(full), [0, 1, 2, 3])
 
+    def test_queue_model_counts_measured_loop_full_refusals(self):
+        # Count every refused queue_push independently of the model's own counter.
+        original = bench_client.queue_push
+        refused = []
+
+        def counting_push(queue, value, capacity):
+            ok = original(queue, value, capacity)
+            if not ok:
+                refused.append(value)
+            return ok
+
+        bench_client.queue_push = counting_push
+        try:
+            q = bench_client.queue_model(5000, 64)
+            measured_refusals = len(refused)
+            refused.clear()
+            small = bench_client.queue_model(32, 64)
+            small_refusals = len(refused)
+        finally:
+            bench_client.queue_push = original
+        # 5000 - 64 refused pushes in the measured loop + 1 overflow control.
+        self.assertEqual(measured_refusals, 4937)
+        self.assertEqual(q["refused_full"], measured_refusals)
+        self.assertEqual(q["refused_full"], 4937)
+        self.assertEqual(q["pushed"], q["popped"])
+        self.assertEqual(q["popped"], 5000)
+        # Workload that fits in the queue: only the separate overflow control refuses.
+        self.assertEqual(small_refusals, 1)
+        self.assertEqual(small["refused_full"], small_refusals)
+
     def test_transcript_load_negative_controls(self):
         candidate = (CLIENT / "candidate-transcript.json").read_bytes()
         with tempfile.TemporaryDirectory() as tmp:

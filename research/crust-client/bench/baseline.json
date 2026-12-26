@@ -15,7 +15,7 @@
       "producer_mismatch_refused": true,
       "prove_once_elf_sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705",
       "queue_order_sha256": "bc63e2ee9410408b591c8d1dbcd32e84f3aeb7320698dbdfda7c2b05a4edf838",
-      "queue_refused_full": 1,
+      "queue_refused_full": 158977,
       "receipt_sha256": "9877a457256d792d1dc13e70507d5f785139e7aabac6d6c72bb3d63fd34008f4",
       "reference_transcript_sha256": "993bbf0f298a37f15f3d3ec53c0fdc059ec648053b61154ac62f7ffddff818b4",
       "replay_pinned_elf_sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705",
@@ -52,7 +52,7 @@
       "overflow_refused": true,
       "popped": 160000,
       "pushed": 160000,
-      "refused_full": 1
+      "refused_full": 158977
     },
     "schema": "crust-client/bench-client/v1",
     "scope": "fixed synthetic piggy-bank fixture; offline; not a validator, RPC client or network benchmark",
