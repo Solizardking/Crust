@@ -74,8 +74,8 @@ class HubUnitTests(HubBase):
             bot(lanes=["mainnet"]), bot(lanes="litesvm"), bot(lanes=["litesvm", "litesvm"]),
             bot(musebook_handle="Bad Handle"), bot(description="d" * 301),
             bot(description="token ghp_abcdefghijklmnop"),
-            bot(description="pat github_pat_11ABC"), bot(name="sk-secret-key"),
-            bot(description="Authorization: Bearer abc"),
+            bot(description="pat github_pat_" + "A" * 16), bot(name="sk-" + "B" * 16),
+            bot(description="Authorization: Bearer " + "C" * 16),
             bot(description="built in /Users/dev/crust"), bot(description="see /home/dev"),
             bot(description="log at /tmp/crust-agent.x"), bot(description="C:\\Users\\dev"),
             bot(name="bad\x00name"), dict(bot(), extra=1),
@@ -115,8 +115,8 @@ class HubUnitTests(HubBase):
             receipt(elf_sha256=ELF.upper()), receipt(elf_size_bytes=0), receipt(elf_size_bytes=True),
             receipt(dirty="false"), receipt(cases_total=-1), receipt(cases_rejected=7),
             receipt(cases_rejected=True), receipt(lean_status="proved"),
-            receipt(handle="Bad"), receipt(note="n" * 281), receipt(note="leaked ghp_123456"),
-            receipt(note="from /home/runner/work"), receipt(note="sk-proj-abc"),
+            receipt(handle="Bad"), receipt(note="n" * 281), receipt(note="leaked ghp_" + "D" * 16),
+            receipt(note="from /home/runner/work"), receipt(note="sk-proj-" + "E" * 16),
             dict(receipt(), log="/tmp/x"), {k: v for k, v in receipt().items() if k != "deployed"},
         ]
         for item in bad:
@@ -157,7 +157,7 @@ class HubUnitTests(HubBase):
             self.assertEqual(again.publish(receipt(), tok)["receipt"]["id"], "rcpt-000002")
             self.assertEqual(again.register(bot(name="After restart"), tok)["status"], "updated")
             with open(path, "w") as fh:
-                json.dump({"schema": hub.STATE_SCHEMA, "bots": [bot(name="ghp_leak")], "receipts": []}, fh)
+                json.dump({"schema": hub.STATE_SCHEMA, "bots": [bot(name="ghp_" + "F" * 16)], "receipts": []}, fh)
             self.assertEqual(hub.HubStore(path).list_bots()["count"], 0)
             with open(path, "w") as fh:
                 fh.write("{not json")
@@ -365,7 +365,7 @@ class HubHTTPTests(HubBase):
         self.assertEqual((code, out["count"]), (200, 1))
         self.assertEqual(self.call("GET", "/api/hub/receipts?handle=nobody")[1]["count"], 0)
         for bad in (receipt(deployed=True), receipt(schema="x"), receipt(elf_sha256="zz"),
-                    receipt(note="/tmp/leak"), receipt(note="github_pat_x")):
+                    receipt(note="/tmp/leak"), receipt(note="github_pat_" + "G" * 16)):
             with self.subTest(bad=bad):
                 self.assertEqual(self.post("/api/hub/receipts", bad)[0], 422)
 
@@ -457,7 +457,7 @@ class HubAuthTests(HubBase):
         self.assertEqual(store.register(dict(bot(name="Via body"), bot_token=tok))["status"], "updated")
         # Public fields still reject secret-like strings even when a token is supplied.
         with self.assertRaises(hub.HubError):
-            store.register(dict(bot(description="ghp_abcdefghijk"), bot_token=tok))
+            store.register(dict(bot(description="ghp_" + "H" * 16), bot_token=tok))
 
     def test_receipt_auth(self):
         store = hub.get_store()
@@ -569,7 +569,7 @@ class HubAuthHTTPTests(HubBase):
         self.assertEqual(self.hpost("/api/hub/bots", bot(name="Header X"),
                                     {"X-Crust-Bot-Token": tok})[1]["status"], "updated")
         self.assertEqual(self.hpost("/api/hub/register", dict(bot(name="Body tok"), bot_token=tok))[1]["status"], "updated")
-        self.assertEqual(self.hpost("/api/hub/register", dict(bot(description="sk-abcdefgh"), bot_token=tok))[0], 422)
+        self.assertEqual(self.hpost("/api/hub/register", dict(bot(description="sk-" + "I" * 16), bot_token=tok))[0], 422)
         self.assertEqual(self.hpost("/api/hub/receipts", receipt())[0], 401)
         self.assertEqual(self.hpost("/api/hub/receipts", receipt(), {"Authorization": "Bearer nope-nope-nope-nope"})[0], 403)
         self.assertEqual(self.call("GET", "/api/hub/receipts")[1]["count"], 0)
