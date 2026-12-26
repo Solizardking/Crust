@@ -27,3 +27,12 @@ Keep the native Crust AMM and launchpad benchmark suites useful over compiler re
 Open small PRs with the research question, input and toolchain pins, regression-test results, output hashes, limitations and AI-assistance disclosure. Maintainers review before merge. The contributor can propose follow-up experiments with a specific deliverable. Any paid bounty requires explicit owner approval, a ledger slot, and one-active-slot eligibility; no ongoing compensation is promised by this lane. Claims and payouts remain governed by the existing program.
 
 Build faster. Prove more. Trust less.
+
+## Catalog
+
+| Slot | Research | Bounty | Assigned | Deadline |
+| --- | --- | --- | --- | --- |
+| PUMP-02 | [pump02-lifecycle](pump02-lifecycle/) | 0.25 SOL | @naanoohaanaa | 2027-01-06 |
+
+
+
