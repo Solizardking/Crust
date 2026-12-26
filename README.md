@@ -191,7 +191,7 @@ Bounties pay for independent replays, reviews and offline research. The card at 
 
 1. **Ask first.** Read the terms on the bounty issue, then comment with the slot and your plan. Some slots also ask you to star and fork this repository. Wait for a maintainer to activate you. Only one active slot per GitHub account; finish and receive acceptance before requesting another. Work started before activation does not count toward payment.
 2. **Submit evidence.** A maintainer reviews it and posts acceptance on the issue.
-3. **Claim.** Payout claims open when Crust reaches 100 accepted bounties. Until then, accepted work stays accepted and you don't need to send an address. Once claims open, submit it privately on the [claim page](https://bounty.crust.trade/claim). Never post wallet addresses, keys or seed phrases publicly.
+3. **Claim.** The only claim channel is the automated claim form at [crust.trade/claim](https://crust.trade/claim); there are no DM claims. Payout claims open for everyone when Crust reaches 100 accepted bounties. Until then, accepted work stays accepted and nothing is paid. A submitted claim is not a payment. Slots whose original terms made stars and forks optional keep those terms; a star or fork requirement applies only where the slot’s published terms require it. Never post wallet addresses, keys or seed phrases publicly.
 
 Accepted means approved, not paid. A merged PR is not by itself a payout, and there is no escrow. Check each slot’s deadline and original terms.
 

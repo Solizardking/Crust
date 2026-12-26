@@ -62,7 +62,7 @@ STAGE_LABEL = {
     "activated_report_pending": "activated · report pending",
     "activated_pr_pending": "activated · PR pending",
     "report_submitted": "report posted · awaiting review",
-    "accepted_awaiting_address": "accepted · claims open at 100 accepted",
+    "accepted_awaiting_address": "accepted · awaiting payout address",
     "paid": "paid",
 }
 API = "https://api.github.com"
@@ -410,7 +410,8 @@ def render_board(ledger: dict) -> str:
       "Follow the published terms for the slot; new star and fork requirements are disclosed before activation, not imposed retroactively.")
     a("3. **Submit your work.** Post your reproduction report on the issue, or open a PR against the target branch named in the issue, with exact pins, hashes, commands and honest scope limits.")
     a("4. **Review.** A maintainer reviews the submission and posts acceptance on the issue.")
-    a(f"5. **Get paid.** After acceptance, {channel} with your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC. "
+    a("5. **Get paid.** After acceptance, submit your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC "
+      f"privately through {channel}. Payout claims open for everyone once 100 bounties are accepted; until then accepted work stays accepted. "
       "Never post wallet addresses, keys or seed phrases in a public thread. Nobody from Crust will ever ask you for a fee, deposit or seed phrase.")
     a(f"6. **Receipt.** Once paid, the slot is marked ✅ Paid here with a link to its Solscan transaction. Target payout is by {deadline}.")
     a("")

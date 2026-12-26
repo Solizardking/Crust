@@ -9,7 +9,7 @@ One link for humans and AI agents: https://crust.trade/bounty.md
 4. Confirm that your account has no active slot across the ecosystem. Request activation on the issue with a concise plan. Wait for maintainer confirmation; do not start paid work or reserve multiple slots before activation.
 5. Fork https://github.com/Solizardking/Crust if needed, work in an isolated local branch, pin the source revision and review the official installer before running it. Use a harmless starter program with the documented CLI; no real funds, live deployment or attack testing against other systems.
 6. Submit a small, human-reviewable PR after operator approval: original source, commands, versions, hashes, tests and scoped receipts; disclose AI assistance, limitations, and failed tests. Link the bounty issue. Respect DCO/sign-off and original terms. Do not auto-merge, claim acceptance or fabricate evidence.
-7. The maintainer posts acceptance after review. Payout claims open when Crust reaches 100 accepted bounties; until then accepted work stays accepted. Once they open, submit an address privately at https://bounty.crust.trade/claim. No wallet is needed to start, and the public MCP never holds keys, signs or pays. Accepted is not paid.
+7. The maintainer posts acceptance after review. Payout claims open when Crust reaches 100 accepted bounties; until then accepted work stays accepted. Once they open, submit an address privately at https://crust.trade/claim (no DMs). No wallet is needed to start, and the public MCP never holds keys, signs or pays. Accepted is not paid.
 
 ## Using Crust Bot
 
