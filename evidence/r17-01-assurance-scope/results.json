@@ -1,0 +1,84 @@
+{
+  "slot": "R17-01",
+  "checks_total": 19,
+  "checks_passed": 19,
+  "all_passed": true,
+  "checks": [
+    {
+      "check": "quote present: Research software. No independent production audit is claime",
+      "passed": true
+    },
+    {
+      "check": "quote present: For education only. Not audited:",
+      "passed": true
+    },
+    {
+      "check": "quote present: proofs in Lean are not an audit.",
+      "passed": true
+    },
+    {
+      "check": "quote present: The programs are proven, not audited.",
+      "passed": true
+    },
+    {
+      "check": "quote present: Do not put in money that you cannot lose.",
+      "passed": true
+    },
+    {
+      "check": "quote present: What is proven, and what it assumes, is in `AUDIT.md` there.",
+      "passed": true
+    },
+    {
+      "check": "source sha256 present: 85e555fc4b14",
+      "passed": true
+    },
+    {
+      "check": "source sha256 present: 219d006902c7",
+      "passed": true
+    },
+    {
+      "check": "source sha256 present: 0292aa02d955",
+      "passed": true
+    },
+    {
+      "check": "source sha256 present: f2457df614f7",
+      "passed": true
+    },
+    {
+      "check": "source sha256 present: faf0ede13866",
+      "passed": true
+    },
+    {
+      "check": "pin present: 54c7ebe641",
+      "passed": true
+    },
+    {
+      "check": "pin present: 8504f03c9f",
+      "passed": true
+    },
+    {
+      "check": "pin present: 9aa6ff63b8",
+      "passed": true
+    },
+    {
+      "check": "status line: Build | not run",
+      "passed": true
+    },
+    {
+      "check": "status line: Runtime replay (LiteSVM/Agave) | not run",
+      "passed": true
+    },
+    {
+      "check": "status line: Scoped proof | not run",
+      "passed": true
+    },
+    {
+      "check": "status line: Lean exact-ELF proof | not run",
+      "passed": true
+    },
+    {
+      "check": "status line: Deployment | not run",
+      "passed": true
+    }
+  ]
+}
