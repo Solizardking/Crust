@@ -922,12 +922,14 @@
       "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/653",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/669",
+        "https://github.com/Solizardking/Crust/pull/669#issuecomment-8084819638",
         "https://github.com/Solizardking/Crust/issues/653#issuecomment-8084470118"
       ],
       "reward_sol": 0.25,
       "slot_id": "MET-02",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Meteora: synthetic fee allocation conformance"
     },
     {
