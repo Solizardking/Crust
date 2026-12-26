@@ -7,7 +7,7 @@ funding rates are invented. Identifiers start with `FICT:`.
 The research plan asked for Solana perpetuals work that can be replayed from
 source. This directory is the first offline slice: fictional fee and funding
 accounting, deterministic event replay, a local host benchmark, a static
-evidence view, and proposed developer tracks `PERPS-01` through `PERPS-05`.
+evidence view, and funded developer tracks `PERPS-01` through `PERPS-05`.
 
 ## Labels (kept distinct)
 
@@ -75,17 +75,19 @@ and labeled synthetic/offline.
 - The owner Imperial adapter described in the research plan (`imperial.md`) is
   not present in this checkout. This lane does not invent that adapter.
 
-## Proposed tracks
+## Funded tracks
 
-See [`tracks/README.md`](tracks/README.md). Each of `PERPS-01` … `PERPS-05` is a
-**proposed candidate of 0.25 SOL only after owner approval**. Nothing in this
-directory commits budget, activates a slot, or changes `bounties/ledger.json`.
+See [`tracks/README.md`](tracks/README.md). Each of `PERPS-01` … `PERPS-05` is
+funded in `bounties/ledger.json` at **0.25 SOL** (1.25 SOL total). The slots
+are open for activation and unpaid. A commitment is not escrow and not a
+payment.
 
-Claims, if a track is later activated, go only through
+Claims go only through
 [https://crust.trade/claim](https://crust.trade/claim) /
 [https://bounty.crust.trade](https://bounty.crust.trade) under the original
 terms: no DMs, one active slot per account, prospective star/fork disclosure
-when activated, and no retroactive changes.
+when activated, and no retroactive changes. No security challenge, exploit
+replay, or live mainnet signing, broadcast, or trading.
 
 ## Related public references (documents only)
 

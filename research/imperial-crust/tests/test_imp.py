@@ -63,6 +63,22 @@ class ImperialShowcaseTests(unittest.TestCase):
         self.assertIn("crust_imp_evidence", names)
         self.assertNotIn("crust_imp_order", names)
 
+    def test_funded_imp_slots_are_open_commitments(self):
+        ledger = json.loads((ROOT / "bounties" / "ledger.json").read_text(encoding="utf-8"))
+        slots = {s["slot_id"]: s for s in ledger["slots"]}
+        for sid in ("IMP-01", "IMP-02", "IMP-03", "IMP-04", "IMP-05"):
+            slot = slots[sid]
+            self.assertEqual(slot["status"], "open")
+            self.assertEqual(slot["stage"], "open_for_activation")
+            self.assertEqual(slot["reward_sol"], 0.25)
+            self.assertEqual(slot["reward_label"], "0.25 SOL")
+            self.assertIs(slot["claim_require_star_and_fork"], True)
+            self.assertIsNone(slot["contributor"])
+            self.assertIsNone(slot["tx_signature"])
+            self.assertIn("https://crust.trade/claim", slot["note"])
+            self.assertIn("No affiliation", slot["note"])
+            self.assertIn("one active slot", slot["note"])
+
 
 if __name__ == "__main__":
     unittest.main()

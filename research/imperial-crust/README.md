@@ -1,6 +1,6 @@
 # Imperial × Crust independent interface research
 
-Paper-only showcase and draft lanes `IMP-01` through `IMP-05`. This work is independent. It does **not** claim affiliation or partnership with Imperial.
+Paper-only showcase and funded lanes `IMP-01` through `IMP-05`. This work is independent. It does **not** claim affiliation or partnership with Imperial.
 
 Official documentation was re-read on 2026-12-26. See [SOURCES.md](SOURCES.md). Live Imperial APIs were not called.  <!-- pragma: allowlist secret -->
 
@@ -34,11 +34,11 @@ The unittest module path with a hyphen is awkward; this also works:
 python3 research/imperial-crust/tests/test_imp.py -v
 ```
 
-## Draft bounties
+## Funded bounties
 
-Lane specs and issue templates are drafts only. Each lane is a proposed candidate of **0.25 SOL only if the owner explicitly funds it** (five lanes = 1.25 SOL total). Nothing here activates a slot or changes [`bounties/ledger.json`](../../bounties/ledger.json). Claims, if a lane is later funded and accepted, go only through https://crust.trade/claim and https://bounty.crust.trade.
+Each of `IMP-01` … `IMP-05` is funded in [`bounties/ledger.json`](../../bounties/ledger.json) at **0.25 SOL** (five lanes = 1.25 SOL total). The slots are open for activation and unpaid. A commitment is not escrow and not a payment. Dedicated GitHub bounty issues are not opened yet; the ledger currently links merged research PR [#724](https://github.com/Solizardking/Crust/pull/724) as the tracking thread. Claims go only through https://crust.trade/claim and https://bounty.crust.trade.
 
-One active slot per account. When a lane is published, star/fork may be required prospectively; this draft does not change past bounty terms.
+One active slot per account. Prospective star/fork requirement on `Solizardking/Crust` when these newly published lanes are activated. Existing funded tracks and past payouts/terms are unchanged.
 
 ## Guardrails
 

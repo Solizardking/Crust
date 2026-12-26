@@ -827,6 +827,56 @@
       "title": "Vietnamese README and getting started translation"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/724",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "IMP-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Imperial × Crust: documentation and version matrix"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/724",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "IMP-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Imperial × Crust: fictional market-record normalization"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/724",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "IMP-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Imperial × Crust: fictional fee and funding display"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/724",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "IMP-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Imperial × Crust: read-only schema and evidence lookup"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/724",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "IMP-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Imperial × Crust: static paper-only evidence view"
+    },
+    {
       "contributor": "Ashlad77",
       "issue_url": "https://github.com/Solizardking/Crust/issues/650",
       "references": [
@@ -1016,6 +1066,56 @@
       "stage": "accepted_awaiting_address",
       "status": "accepted",
       "title": "Crust × Metaplex: Developer onboarding"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/723",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PERPS-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Perps: record schema and provenance"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/723",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PERPS-02",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Perps: fictional accounting parity"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/723",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PERPS-03",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Perps: replay receipts"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/723",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PERPS-04",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Perps: host performance"
+    },
+    {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/723",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "PERPS-05",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Crust Perps: independent review"
     },
     {
       "contributor": "caballian",
@@ -1850,5 +1950,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T16:29:03Z"
+  "snapshot": "2026-12-26T16:55:08Z"
 }

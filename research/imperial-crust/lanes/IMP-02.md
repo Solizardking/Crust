@@ -1,6 +1,6 @@
-# IMP-02 Synthetic market record normalization (draft)
+# IMP-02 Synthetic market record normalization
 
-**Status:** proposed candidate. **0.25 SOL only if the owner explicitly funds it.** Not funded. No award yet.
+**Status:** funded in `bounties/ledger.json`. **0.25 SOL.** Open for activation. Unpaid and not escrowed.
 
 ## Scope
 
@@ -17,3 +17,7 @@ Pin an original fixture schema, compile native Crust checked numeric conversions
 ## Out of scope
 
 Live markets, live quotes, and unverified historical wire scales presented as current fact.
+
+## Slot rules
+
+One active slot per account. Prospective star/fork requirement on `Solizardking/Crust` when this lane is published. Claims only through https://crust.trade/claim. No live API calls, signing, wallets, or order execution.

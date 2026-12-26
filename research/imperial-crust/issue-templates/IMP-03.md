@@ -1,10 +1,10 @@
 ---
-name: IMP-03 draft — fictional cost display
-about: Draft only. Proposed 0.25 SOL candidate if the owner funds it. Not an active bounty.
+name: IMP-03 — fictional cost display
+about: Funded lane. 0.25 SOL. Open for activation. Not assigned.
 ---
 
 **Lane:** IMP-03  
-**Reward:** proposed 0.25 SOL only if owner explicitly funds it. Not awarded.
+**Reward:** 0.25 SOL owner-approved commitment. Unpaid and not escrowed.
 
 **Fee and funding fixtures**
 
