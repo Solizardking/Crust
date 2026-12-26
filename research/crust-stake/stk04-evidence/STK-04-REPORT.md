@@ -30,7 +30,8 @@ Host hash: 812628b804adc465
 | Artifact | Size (bytes) | SHA-256 |
 |----------|--------------|---------|
 | `stake_model.so` (ELF) | 1,704 | `a345411dfc02d1cc...` |
-| `stake_model.crust` (source) | 1,097 | `69c52bc3137a20bc...` |
+| `stake_model.crust` (source) | 1,162 | `69c52bc3137a20bc...` |
+| `stake_model.py` (Python reference) | 3,090 | `e97b4d2d5cb1746c...` |
 
 **Note:** ELF size is directly measurable. Python has no equivalent (interpreted bytecode is loaded at runtime).
 
@@ -70,17 +71,25 @@ Host hash: 812628b804adc465
 
 ## 5. Comparisons
 
+### Same-Harness Comparison (Fixture Execution)
+
+| Implementation | Fixtures Executed | Passed | Failed | Notes |
+|----------------|-------------------|--------|--------|-------|
+| Python model | 15 | 15 | 0 | Full execution possible |
+| Crust ELF | N/A | N/A | N/A | Requires LiteSVM runtime (not available offline) |
+
 ### Size Comparison
 
 | Metric | Crust | Python | Comparable? |
 |--------|-------|--------|-------------|
-| Artifact size | 1,704 bytes | N/A (interpreted) | ❌ No |
+| ELF size | 1,704 bytes | N/A (interpreted) | ❌ No |
+| Source size | 1,162 bytes (.crust) | 3,090 bytes (.py) | ✅ Yes (both bytes on disk) |
 
 ### Timing Comparison
 
 | Metric | Crust | Python | Ratio | Comparable? |
 |--------|-------|--------|-------|-------------|
-| Load/execution time | 0.008 ms (load) | 0.521 ms (execute) | ~0.015x | ❌ No |
+| Load/execution time | 0.040 ms (load) | 2.354 ms (execute 1000 ops) | ~0.017x | ❌ No |
 
 **Why not comparable:**
 1. Python timing measures **interpreted execution** of 1,000 operations
@@ -99,10 +108,32 @@ This is **not possible offline** without the Solana runtime.
 
 ## 6. Fixtures
 
-15 deterministic fixtures generated covering:
-- `open` with totals: 0, 1, 100, 1000, u64::MAX
-- `delegate` from delegated states: 0, 1, 50, 99, 100
-- `release` from delegated states: 0, 1, 50, 99, 100
+15 deterministic fixtures generated and **executed** against the Python model:
+
+| # | Fixture | Action | Expected | Actual | Status |
+|---|---------|--------|----------|--------|--------|
+| 1 | open_total_0 | open | None | None | ✅ PASS |
+| 2 | open_total_1 | open | None | None | ✅ PASS |
+| 3 | open_total_100 | open | None | None | ✅ PASS |
+| 4 | open_total_1000 | open | None | None | ✅ PASS |
+| 5 | open_total_18446744073709551615 | open | None | None | ✅ PASS |
+| 6 | delegate_from_0 | delegate | None | None | ✅ PASS |
+| 7 | release_from_0_exceeds | release | 6005 | 6005 | ✅ PASS |
+| 8 | delegate_from_1 | delegate | None | None | ✅ PASS |
+| 9 | release_from_1 | release | None | None | ✅ PASS |
+| 10 | delegate_from_50 | delegate | None | None | ✅ PASS |
+| 11 | release_from_50 | release | None | None | ✅ PASS |
+| 12 | delegate_from_99 | delegate | None | None | ✅ PASS |
+| 13 | release_from_99 | release | None | None | ✅ PASS |
+| 14 | delegate_from_100_exceeds | delegate | 6002 | 6002 | ✅ PASS |
+| 15 | release_from_100 | release | None | None | ✅ PASS |
+
+**Result: 15/15 fixtures passed (100%)**
+
+### Fixture Coverage
+- `open` with totals: 0, 1, 100, 1000, u64::MAX (5 cases)
+- `delegate` from delegated states: 0, 1, 50, 99, 100 (5 cases, including exceeds)
+- `release` from delegated states: 0, 1, 50, 99, 100 (5 cases, including exceeds)
 
 ## 7. Methodology Notes
 
@@ -133,11 +164,17 @@ This is **not possible offline** without the Solana runtime.
 ## 9. Reproduction
 
 ```bash
-cd /tmp/opencode/crust-work/fixtures
+cd research/crust-stake/stk04-evidence
 python3 measure_stk04.py
 ```
 
 Output saved to `measurement_results.json` with SHA-256.
+
+**Prerequisites:**
+- Python 3.15.3+
+- `stake_model.py` (Python reference implementation) — included in this directory
+- `stake_model.elf` (compiled Crust ELF) — included in this directory
+- `stake_model.crust` (Crust source) — in parent directory
 
 ## 10. Files
 
@@ -145,8 +182,10 @@ Output saved to `measurement_results.json` with SHA-256.
 |------|-------------|
 | `measure_stk04.py` | Measurement harness script |
 | `measurement_results.json` | Raw measurement results |
-| `stake_model.so` | Compiled ELF (1,704 bytes) |
-| `stake_model.py` | Python reference implementation |
+| `stake_model.elf` | Compiled ELF (1,704 bytes) — renamed from .so to avoid Python import shadowing |
+| `stake_model.py` | Python reference implementation (3,090 bytes) |
+| `stake_model.crust` | Crust source (1,162 bytes) — in parent directory |
+| `STK-04-REPORT.md` | This report |
 
 ---
 
