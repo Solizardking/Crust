@@ -47,18 +47,33 @@ Do the [five-minute guide](docs/FIVE-MINUTES.md). You write the rules, compile a
 
 Use Python 3.10 or newer. Run every command from the repository root. You do not need a wallet or an RPC endpoint.
 
-Install Lean 4.36.0 for step 2 and step 3. The version is in [`lean-toolchain`](lean-toolchain).
-
-Install these packages for step 4 and step 6:
+Install these packages for step 2, step 5, and step 7:
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+You only need Lean 4.36.0 for the optional spec steps (step 3 and step 4). The version is in [`lean-toolchain`](lean-toolchain).
+
+<a id="new-program"></a>
+
+## 2. Create and prove a program
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+You do not need Lean for this step. Crust compiles the program, proves its rules, and writes the `.so` file, IDL, and proof receipt into `/tmp/hello`.
+
+Crust can also build 14 fixed program shapes. To see them, run `./crust build --list-targets`.
+
 <a id="prove"></a>
 
-## 2. Prove a spec
+## 3. Prove a spec (Lean)
+
+Install Lean 4.36.0 first if you want to prove a `.crust` spec.
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ The last line must say `VERIFIED: 3/3 obligations proved (model-level)`. "Model-
 
 <a id="verify"></a>
 
-## 3. Verify the receipt
+## 4. Verify the receipt (Lean)
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ This command runs the Lean check again. Exit code 0 means that the receipt is co
 
 <a id="artifact"></a>
 
-## 4. Build a program and check its bytes
+## 5. Build a program and check its bytes
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust can build 14 program shapes. To see them, run `./crust build --list-target
 
 <a id="export"></a>
 
-## 5. Generate clients
+## 6. Generate clients
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust also reads Anchor IDLs and Rootbit manifests. See [IDL import and export](
 
 <a id="benchmark"></a>
 
-## 6. Measure compute units
+## 7. Measure compute units
 
 ```bash
 ./crust bench draft-amm
