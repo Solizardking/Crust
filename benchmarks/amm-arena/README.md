@@ -180,6 +180,36 @@ ELF is vendored because this tree carries the optimized compiler. Rebuilding the
 competitor ELFs from upstream source is a separate step.
 
 Results stay author-reported until an independent reviewer reproduces them. The
-disclosed cold-path regressions remain: `quote rounds to zero` 72 → 73 CU (+1) and
-`u64max amount aborts` 259 → 294 CU (+35). No scoped Lean 4.36.0 exact-ELF proof
-has been run for `sbpf-arena-amm`.
+#674 recording disclosed cold-path regressions: `quote rounds to zero` 72 → 73 CU
+(+1) and `u64max amount aborts` 259 → 294 CU (+35). Those figures describe the
+#674 ELF (`519adb22…b381`), which remains the vendored matched-replay artifact.
+
+## Follow-up lowering (this tree)
+
+The current compiler keeps the AST-gated 95.50 non-log hot path and moves the
+3-tier divider into `compiler/sbpf_finance_wide.py` (`emit_muldiv_tiered`).
+Tier 3 divides the `(hi, lo)` product already formed for Tier 2. Checked-add
+overflow aborts without the `mul_div` log; `mul_div` faults still log the spec
+message. Shared syscall helpers live in `compiler/sbpf_syscalls.py`.
+
+Local measurement after this follow-up, LiteSVM as bundled with **solders
+0.29.0**, mainnet features — **not** LiteSVM 0.18.4:
+
+| Image | ELF bytes | Swap CU mean (logged) | Non-log mean | Init CU | `u64max amount aborts` |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| #674 optimized | 3,288 | 295.50 | 95.50 | 247 | 294 |
+| Current compiler | 3,152 | 295.50 | 95.50 | 247 | 172 |
+
+Corpus 105/105 and fixtures 19/19 still agree with the oracle. The current
+compiler ELF is vendored as
+[`artifacts/crust_current_amm.so`](artifacts/crust_current_amm.so)
+(3,152 bytes). Draft-AMM `sbpf-draft-amm` is unchanged at 4,744 bytes
+(`c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c`);
+the 802-swap replay still passes 802/802.
+
+Algebra: Lean 4.36.0 accepted `native/ArenaAmm.lean` (fee identity for
+`a < 2^54`, Tier 1 identity, Tier 2 identity and remainder bound) under
+`prover/lean_audit.py`. Those theorems are about `Nat`, not the ELF bytes.
+`verify/arena_exact.py` replays the 105-call corpus on the exact interpreter;
+that is concrete agreement, not a symbolic whole-program proof. No scoped
+Lean exact-ELF certificate has been produced for `sbpf-arena-amm`.

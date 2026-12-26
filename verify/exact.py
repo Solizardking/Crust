@@ -27,6 +27,8 @@ MAX = W - 1
 INPUT = 0x4_0000_0000
 STACK = 0x2_0000_0000 + 0x1000
 SOL_LOG = 0x207559BD
+SOL_LOG_64 = 0x5C2A3178
+ABORT = 0xB6FC1A11
 SOL_INVOKE_SIGNED = 0xA22B9C85
 SOL_FIND_PDA = 0x48504A38
 # TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA
@@ -538,7 +540,7 @@ class Machine:
             raise Unproved("write at an unknown or unaligned address")
         if INPUT <= addr < INPUT + (1 << 20):
             self.stores[addr - INPUT] = value
-        elif STACK - 0x1000 <= addr < STACK:
+        elif STACK - (8 << 12) <= addr < STACK:
             self.stack[addr] = value
         else:
             raise Unproved(f"write outside the input and stack at {addr:#x}")
@@ -555,6 +557,17 @@ class Machine:
                     self.reg[r] = None
                 return
         raise Unproved("log of memory outside the read-only data")
+
+
+    def _log_64(self):
+        """sol_log_64_: five u64 values in r1-r5. Unknowns stay unmodelled."""
+        values = self.reg[1:6]
+        if not all(isinstance(v, int) for v in values):
+            raise Unproved("sol_log_64 of an unknown value")
+        self.logs.append(("log64", tuple(values)))
+        self.reg[0] = 0
+        for r in range(1, 6):
+            self.reg[r] = None
 
     def _surely(self, value, want, what):
         """The value is ``want`` on this path, or the call is outside the model."""
@@ -737,11 +750,18 @@ class Machine:
                 if len(self.calls) == 8:
                     raise Unproved("calls nested too deeply")
                 self.calls.append((pc + 1, R[6:11]))
-                R[10] = None  # callee frames are not modelled, so using one fails the proof
+                # sBPF v3 gives the callee a fresh 4 KiB frame below the caller's r10.
+                if not isinstance(R[10], int):
+                    raise Unproved("internal call with an unknown frame pointer")
+                R[10] = R[10] - (1 << 12)
                 pc += 1 + imm
                 continue
             if op == 0x85 and s == 0 and imm & 0xFFFFFFFF == SOL_LOG:
                 self._log()
+            elif op == 0x85 and s == 0 and imm & 0xFFFFFFFF == SOL_LOG_64:
+                self._log_64()
+            elif op == 0x85 and s == 0 and imm & 0xFFFFFFFF == ABORT:
+                return "fault", pc
             elif op == 0x85 and s == 0 and imm & 0xFFFFFFFF == SOL_FIND_PDA:
                 self._find_pda()
             elif op == 0x85 and s == 0 and imm & 0xFFFFFFFF == SOL_INVOKE_SIGNED:
