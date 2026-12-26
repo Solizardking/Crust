@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="crustium-network" content="devnet">
+<style>
+  body { background: #f4f6fb; margin: 0; }
+  section { position: static; margin: 6px; padding: 6px; background: #ffffff; border: 2px solid #2b3a67; }
+  .title { font-size: 16px; color: #111827; padding-bottom: 4px; }
+  .badge { padding: 4px; background: #14f195; color: #052e16; border: 1px solid #047857; }
+  #status { padding: 4px; background: #e5e7eb; color: #111827; margin-top: 4px; }
+  #btn { padding: 4px; background: #6366f1; color: #ffffff; margin-top: 4px; }
+</style>
+</head>
+<body>
+  <section id="card" class="panel">
+    <h1 id="heading" class="title">CRUSTIUM</h1>
+    <div id="badge" class="badge">DEVNET</div>
+    <p id="status" class="info">pending</p>
+    <button id="btn" class="action">PREVIEW</button>
+  </section>
+  <script>
+    const btn = document.querySelector("#btn");
+    const status = document.getElementById("status");
+    const badge = document.querySelector(".badge");
+    btn.addEventListener("click", function(ev) {
+      const preview = crustPolicy.requestPreview({
+        network: 1,
+        isPublic: true,
+        localFixture: true,
+        signedRequest: false,
+        writes: false,
+        domain: "local.fixture",
+        method: "previewAccount"
+      });
+      badge.textContent = preview.cluster;
+      status.textContent = "OK " + preview.lamports + " RO";
+      status.style.backgroundColor = "#dcfce7";
+      btn.style.backgroundColor = "#16a34a";
+    });
+    btn.dispatchEvent("click");
+  </script>
+</body>
+</html>
