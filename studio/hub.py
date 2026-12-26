@@ -853,14 +853,20 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
                 args, token = _split_token(args, token)
             _scan_strings(args)
             if name == "crust_faucet_claim":
-                require_registered_bot(token)
+                handle = require_registered_bot(token)
                 from studio.playground import check_faucet_limits, crust_faucet_claim
                 unexpected = set(args) - {"pubkey", "cluster"}
                 missing = {"pubkey", "cluster"} - set(args)
                 if unexpected or missing:
                     raise HubError("crust_faucet_claim needs pubkey and cluster.")
                 wallet = args.get("pubkey")
-                check_faucet_limits(client, wallet if isinstance(wallet, str) else None)
+                cluster = args.get("cluster")
+                check_faucet_limits(
+                    client,
+                    wallet if isinstance(wallet, str) else None,
+                    cluster if isinstance(cluster, str) else None,
+                    handle,
+                )
                 output = crust_faucet_claim({"pubkey": args.get("pubkey"), "cluster": args.get("cluster")})
                 failed = not isinstance(output, dict) or output.get("ok") is not True
                 return 200, _rpc_result(rid, {

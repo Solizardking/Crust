@@ -38,6 +38,11 @@ GENESIS = {
     "mainnet-beta": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
 }
 B58_ALPHABET = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
+# A 64-byte value encodes to at most 88 base58 characters. Cap decode work well above that.
+B58_DECODE_MAX_CHARS = 128
+B58_SECRET_KEY_MIN_CHARS = 64
+B58_SECRET_KEY_MAX_CHARS = 88
+_ZERO_PUBKEY = bytes(32)
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -60,9 +65,9 @@ def _b58encode(data: bytes) -> str:
     return ("1" * leading) + "".join(reversed(chars))
 
 
-def b58_decoded_length(text: str) -> int | None:
-    """Return the decoded byte length of a base58 string, or None if it is not base58."""
-    if not isinstance(text, str) or not text:
+def b58_decode(text: str) -> bytes | None:
+    """Decode a bounded base58 string, or return None if it is not usable base58."""
+    if not isinstance(text, str) or not text or len(text) > B58_DECODE_MAX_CHARS:
         return None
     n = 0
     for ch in text:
@@ -72,7 +77,49 @@ def b58_decoded_length(text: str) -> int | None:
         n = n * 58 + i
     raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
     pad = len(text) - len(text.lstrip("1"))
-    return pad + len(raw)
+    return (b"\x00" * pad) + raw
+
+
+def b58_decoded_length(text: str) -> int | None:
+    """Return the decoded byte length of a base58 string, or None if it is not base58."""
+    raw = b58_decode(text)
+    return None if raw is None else len(raw)
+
+
+def pubkey_on_curve(raw: bytes) -> bool:
+    """Whether 32 bytes decompress to an ed25519 point."""
+    from compiler.pda import on_curve
+    return len(raw) == 32 and on_curve(raw)
+
+
+def decode_pubkey(pubkey: str, *, reject_zero: bool = False, require_on_curve: bool = False) -> bytes:
+    """Decode a 32-byte Solana address.
+
+    Program ids and PDAs stay accepted unless the caller asks for a spendable
+    wallet: reject the all-zero System Program address and require an on-curve key.
+    """
+    if not isinstance(pubkey, str):
+        raise ValueError("Invalid Solana base58 public key.")
+    text = pubkey.strip()
+    if not 32 <= len(text) <= 44:
+        raise ValueError("Invalid Solana base58 public key.")
+    raw = b58_decode(text)
+    if raw is None or len(raw) != 32:
+        raise ValueError("Invalid Solana base58 public key.")
+    if reject_zero and raw == _ZERO_PUBKEY:
+        raise ValueError("Invalid Solana base58 public key.")
+    if require_on_curve and not pubkey_on_curve(raw):
+        raise ValueError("Invalid Solana base58 public key.")
+    return raw
+
+
+def is_spendable_wallet(pubkey: str) -> bool:
+    """True when the address is a non-zero on-curve key that can hold funds."""
+    try:
+        decode_pubkey(pubkey, reject_zero=True, require_on_curve=True)
+    except ValueError:
+        return False
+    return True
 
 
 def _public_studio() -> bool:
@@ -345,8 +392,12 @@ def generate_keypair() -> dict:
 
 
 def _validate_pubkey(pubkey: str) -> str:
-    if not isinstance(pubkey, str) or b58_decoded_length(pubkey.strip()) != 32:
-        raise ValueError("Invalid Solana base58 public key.")
+    decode_pubkey(pubkey)
+    return pubkey.strip()
+
+
+def _validate_spendable_pubkey(pubkey: str) -> str:
+    decode_pubkey(pubkey, reject_zero=True, require_on_curve=True)
     return pubkey.strip()
 
 
@@ -451,7 +502,7 @@ def probe_all_clusters() -> dict:
 
 
 def request_airdrop(cluster: str, pubkey: str, sol: float = 2.0, rpc_url_override: str | None = None) -> dict:
-    pubkey = _validate_pubkey(pubkey)
+    pubkey = _validate_spendable_pubkey(pubkey)
     if cluster == "mainnet-beta":
         raise ValueError("Airdrop is disabled on mainnet-beta.")
     cfg = cluster_config(cluster, rpc_url_override)

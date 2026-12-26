@@ -12,7 +12,11 @@ from urllib.parse import parse_qs, urlparse
 
 from compiler.errors import CompileError
 from crustcli.codegen import list_templates
-from crustcli.solana_ops import b58_decoded_length
+from crustcli.solana_ops import (
+    B58_SECRET_KEY_MAX_CHARS,
+    B58_SECRET_KEY_MIN_CHARS,
+    b58_decoded_length,
+)
 from crustcli.github_app import (
     build_oauth_authorize_url,
     delete_oauth_session,
@@ -132,7 +136,7 @@ def starts_machine(path: str, body) -> bool:
 def refuse_keys(value, depth=0) -> None:
     """Stop a request that carries a wallet key, whatever field it is in. The value is never echoed."""
     if depth > 6:
-        return
+        raise ValueError("Request is nested too deeply.")
     if isinstance(value, dict):
         for name, item in value.items():
             if str(name).lower().replace("-", "_") in SECRET_FIELDS and item not in (None, "", [], {}):
@@ -145,7 +149,9 @@ def refuse_keys(value, depth=0) -> None:
             refuse_keys(item, depth + 1)
     elif isinstance(value, str):
         text = value.strip()
-        if b58_decoded_length(text) == 64:
+        # A 64-byte secret key is 64-88 base58 characters. Skip the decoder otherwise.
+        if (B58_SECRET_KEY_MIN_CHARS <= len(text) <= B58_SECRET_KEY_MAX_CHARS
+                and b58_decoded_length(text) == 64):
             raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
         if len(value) < 2000 and text[:1] == "[":
             try:
@@ -465,7 +471,12 @@ class LocalHandler(BaseHTTPRequestHandler):
                 return self.json(403, {"error": "Cluster airdrop is available only on local Studio. Use the Crust faucet."}, uid_headers)
             if path == "/api/solana/crust-faucet" and self._public_mode():
                 wallet = body.get("pubkey") if isinstance(body, dict) else None
-                check_faucet_limits(hub_client, wallet if isinstance(wallet, str) else None)
+                cluster = body.get("cluster", "edgenet") if isinstance(body, dict) else None
+                check_faucet_limits(
+                    hub_client,
+                    wallet if isinstance(wallet, str) else None,
+                    cluster if isinstance(cluster, str) else None,
+                )
             if path in BUILD_ROUTES:
                 BUILD_LIMITER.check(hub_client)
             owner = uid
