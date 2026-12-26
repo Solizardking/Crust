@@ -47,11 +47,18 @@ def _hint_other_command(path, used) -> None:
     print(f"hint: this file is {kind}. Try: crust {command} {shlex.quote(str(path))}", file=sys.stderr)
 
 
+def _report_missing_file(path, code: int) -> int:
+    print(f"crust: no such file: {path}", file=sys.stderr)
+    return code
+
+
 def _cmd_check(args) -> int:
     from compiler.__main__ import _load, _load_spec
     from compiler.spec import is_spec_source
     try:
         source = args.source.read_text(encoding="utf-8")
+    except FileNotFoundError:
+        return _report_missing_file(args.source, 3)
     except (OSError, UnicodeError) as exc:
         print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
         return 3
@@ -73,6 +80,8 @@ def _cmd_check(args) -> int:
 def _cmd_explain(args) -> int:
     from chains import get_chain
     from compiler.__main__ import _load_spec
+    if not args.source.exists():
+        return _report_missing_file(args.source, 2)
     try:
         spec, _ = _load_spec(args.source)
     except CompileError as exc:
@@ -342,6 +351,8 @@ def _cmd_program(args) -> int:
         print(exc.format(str(args.source)), file=sys.stderr)
         _hint_other_command(args.source, "program")
         return 2
+    except FileNotFoundError:
+        return _report_missing_file(args.source, 3)
     except (OSError, UnicodeError) as exc:
         print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
         return 3
@@ -657,6 +668,8 @@ def _cmd_bench(args) -> int:
 
 def _cmd_prove(args) -> int:
     from prover.engine import ProverError, prove_spec, receipt_bytes
+    if not args.source.exists():
+        return _report_missing_file(args.source, 2)
     try:
         receipt = prove_spec(args.source)
     except ProverError as exc:
