@@ -47,10 +47,10 @@ def _pow2(v):
 
 
 class Val:
-    __slots__ = ("reg", "lo", "hi", "owned", "name")
+    __slots__ = ("reg", "lo", "hi", "owned", "name", "cached")
 
-    def __init__(self, reg, lo, hi, owned, name=None):
-        self.reg, self.lo, self.hi, self.owned, self.name = reg, lo, hi, owned, name
+    def __init__(self, reg, lo, hi, owned, name=None, cached=False):
+        self.reg, self.lo, self.hi, self.owned, self.name, self.cached = reg, lo, hi, owned, name, cached
 
 
 class StandaloneGen:
@@ -65,8 +65,11 @@ class StandaloneGen:
         self.r0_dirty = False
         self.live_after = set()
         self.reads_left = {}
+        self.cache = []
+        self.nest = 0
         self.live_out = set()
         self.rels = set()
+        self.expr_rels = []
 
     def alloc(self):
         if not self.free:
@@ -77,6 +80,8 @@ class StandaloneGen:
         return r
 
     def release(self, val):
+        if val is not None and val.cached:
+            return
         if val is not None and val.owned and val.reg not in self.pinned and val.reg not in self.free:
             self.free.append(val.reg)
 
@@ -114,6 +119,14 @@ class StandaloneGen:
     def clobber(self, val, other):
         """Register that may hold this value's result: itself if it is a temporary,
         or a named register whose name is dead after this use."""
+        if val.cached:
+            if not self.contains_cached(other, val.reg):
+                self.cache = [(n, v) for n, v in self.cache if v.reg != val.reg]
+                self.pinned.discard(val.reg)
+                return val.reg
+            r = self.alloc()
+            self.asm.op(MOV, r, val.reg)
+            return r
         if val.owned:
             return val.reg
         if val.name and self.reads_left.get(val.name, 0) == 0 and val.name not in self.used(other) and val.name not in self.live_after:
@@ -185,15 +198,19 @@ class StandaloneGen:
         return a.code()
 
     def nested(self, body):
+        self.nest += 1
         saved = self.live_out
         self.live_out = set(self.live_after)
         self.statements(body)
         self.live_out = saved
+        self.nest -= 1
 
     def statements(self, body):
         for i, s in enumerate(body):
             self.live_after = set(self.live_out)
             self.reads_left = self.count_reads(s)
+            if self.nest == 0:
+                self.cache_clear()
             for later in body[i + 1:]:
                 self.used(later, self.live_after)
             if isinstance(s, Require):
@@ -219,6 +236,7 @@ class StandaloneGen:
             elif isinstance(s, IfStmt):
                 saved = dict(self.bounds)
                 saved_rels = set(self.rels)
+                saved_expr_rels = list(self.expr_rels)
                 if s.otherwise:
                     other, end = self.asm.fresh("else"), self.asm.fresh("endif")
                     self.branch(s.cond, other, False)
@@ -228,6 +246,7 @@ class StandaloneGen:
                     self.asm.label(other)
                     self.bounds = dict(saved)
                     self.rels = set(saved_rels)
+                    self.expr_rels = list(saved_expr_rels)
                     self.learn_false(s.cond)
                     self.nested(s.otherwise)
                     self.asm.label(end)
@@ -239,6 +258,7 @@ class StandaloneGen:
                     self.asm.label(end)
                 self.bounds = saved
                 self.rels = saved_rels
+                self.expr_rels = saved_expr_rels
             else:
                 raise CompileError("standalone programs do not support this statement (%s)" % type(s).__name__,
                                    getattr(s, "line", None), getattr(s, "col", None))
@@ -313,6 +333,12 @@ class StandaloneGen:
         self.release(lv)
 
     def expr(self, node):
+        hit = self.cache_lookup(node)
+        if hit is not None:
+            for name, n in self.count_reads(node).items():
+                if name in self.reads_left:
+                    self.reads_left[name] -= n
+            return hit
         form = self.select_form(node)
         if form is not None:
             return self.emit_select(node, *form)
@@ -365,12 +391,41 @@ class StandaloneGen:
         self.asm.op(MOV, r, val.reg)
         return r, True
 
+
+    def quotient_not_above(self, left, right):
+        """floor(left * q / d) <= left when 0 <= q <= d and d > 0, and left >= 0."""
+        if not isinstance(right, A.BinOp) or right.op != "/":
+            return False
+        num, den = right.left, right.right
+        if not isinstance(num, A.BinOp) or num.op != "*":
+            return False
+        for a, q in ((num.left, num.right), (num.right, num.left)):
+            if self.same(a, left):
+                qhi = self.bounds_of(q)[1]
+                dlo, dhi = self.bounds_of(den)
+                if dlo >= 1 and qhi <= dlo:
+                    return True
+        return False
+
+
+    def expr_not_below(self, left, right):
+        for a, op, b in self.expr_rels:
+            if op in (">", ">=") and self.same(a, left) and self.same(b, right):
+                return True
+            if op in ("<", "<=") and self.same(a, right) and self.same(b, left):
+                return True
+        return False
+
     def not_below(self, left, right):
         """True when a learned comparison proves left >= right."""
+        if self.quotient_not_above(left, right):
+            return True
         if not (isinstance(left, A.Ident) and isinstance(right, A.Ident)):
-            return False
+            return self.expr_not_below(left, right)
         a, b = left.name, right.name
-        return (a, ">=", b) in self.rels or (a, ">", b) in self.rels or (b, "<=", a) in self.rels or (b, "<", a) in self.rels
+        if (a, ">=", b) in self.rels or (a, ">", b) in self.rels or (b, "<=", a) in self.rels or (b, "<", a) in self.rels:
+            return True
+        return self.expr_not_below(left, right)
 
     def note_rel(self, cond, truth=True):
         if isinstance(cond, A.Unary) and cond.op == "!":
@@ -382,10 +437,11 @@ class StandaloneGen:
             return
         if isinstance(cond, A.Compare) and len(cond.ops) == 1:
             left, (op, right) = cond.first, cond.ops[0]
+            if not truth:
+                op = INVERSE[op]
             if isinstance(left, A.Ident) and isinstance(right, A.Ident):
-                if not truth:
-                    op = INVERSE[op]
                 self.rels.add((left.name, op, right.name))
+            self.expr_rels.append((left, op, right))
 
 
     def bounds_of(self, node):
@@ -458,9 +514,70 @@ class StandaloneGen:
         self.release(av)
         return Val(reg, 0, U64, True)
 
+
+
+    def contains_cached(self, node, reg):
+        if node is None:
+            return False
+        hit = None
+        for cached_node, val in self.cache:
+            if val.reg == reg and self.same(cached_node, node):
+                return True
+        if isinstance(node, (list, tuple)):
+            return any(self.contains_cached(n, reg) for n in node)
+        for f in getattr(node, "__dataclass_fields__", {}):
+            if self.contains_cached(getattr(node, f), reg):
+                return True
+        return False
+
+    def cache_lookup(self, node):
+        if not isinstance(node, (A.BinOp, A.Unary)):
+            return None
+        for cached_node, val in self.cache:
+            if self.same(cached_node, node):
+                return Val(val.reg, val.lo, val.hi, False, cached=True)
+        return None
+
+    def cache_store(self, node, val):
+        if not isinstance(node, A.BinOp) or node.op in ("&&", "||"):
+            return val
+        if val.reg in self.pinned:
+            return val
+        self.pinned.add(val.reg)
+        self.cache.append((node, Val(val.reg, val.lo, val.hi, True)))
+        return Val(val.reg, val.lo, val.hi, False, cached=True)
+
+    def cache_clear(self):
+        for _, val in self.cache:
+            self.pinned.discard(val.reg)
+            if val.reg not in self.free and val.reg not in self.names.values():
+                self.free.append(val.reg)
+        self.cache = []
+
     def binop(self, node):
+        return self.cache_store(node, self.binop_uncached(node))
+
+    def binop_uncached(self, node):
         op = node.op
         left, right = node.left, node.right
+        if op == "*" and self.same(left, right):
+            lv = self.expr(left)
+            same_right = isinstance(right, A.Ident) and lv.name == right.name
+            pending = self.reads_left.get(lv.name, 0) - (1 if same_right else 0)
+            if lv.name and (pending > 0 or lv.name in self.live_after):
+                reg = self.alloc()
+                self.asm.op(MOV, reg, lv.reg)
+            elif lv.owned or lv.cached:
+                reg = lv.reg
+            elif lv.name and pending <= 0 and lv.name not in self.live_after:
+                reg = lv.reg
+            else:
+                reg = self.alloc()
+                self.asm.op(MOV, reg, lv.reg)
+            self.cache = [(n, v) for n, v in self.cache if v.reg != reg]
+            self.asm.op(MUL, reg, reg)
+            self.release(lv)
+            return Val(reg, lv.lo * lv.lo, min(U64, lv.hi * lv.hi), True)
         if op in ("+", "*", "&", "|", "^") and isinstance(left, A.IntLit) and not isinstance(right, A.IntLit):
             left, right = right, left
         # Division or remainder by a power of two is a shift or mask, exactly.
