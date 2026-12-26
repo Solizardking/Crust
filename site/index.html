@@ -24,6 +24,7 @@
 <link rel="stylesheet" href="tokens.css">
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="clawd.css">
+<link rel="stylesheet" href="race-media.css">
 <script src="home.js" defer></script>
 <script src="clawd.js" defer></script>
 </head>
@@ -127,6 +128,31 @@
   </div>
 </div>
 
+
+<section class="race-feature alt" id="solanabench" aria-labelledby="h-solanabench">
+  <div class="head"><p class="eyebrow">Featured · SolanaBench</p><h2 id="h-solanabench">Featured: the SolanaBench 48-workload race.</h2><p>Mean compute units over the 48 SolanaBench workloads. Lower is faster. Crust's number is a local replay; the other three are published baselines.</p></div>
+  <div class="race-grid">
+    <figure class="race-media">
+      <video class="race-video" autoplay muted loop playsinline controls preload="metadata" poster="benchmarks/solanabench-race-comparison.png" width="1280" height="720" aria-label="Ten-second animation of the SolanaBench 48-workload race. SolanaBench 48-workload race: Crust 35.61 CU from a local LiteSVM 1.6.4 replay, ahead of the published baselines Rootbit 38.83 CU, Anza Rust 44.28 CU and Rattlec 63.54 CU. Lower CU is faster.">
+        <source src="benchmarks/solanabench-race-10s.mp4" type="video/mp4">
+        <img src="benchmarks/solanabench-race-comparison.png" width="1280" height="720" alt="SolanaBench 48-workload race: Crust 35.61 CU from a local LiteSVM 1.6.4 replay, ahead of the published baselines Rootbit 38.83 CU, Anza Rust 44.28 CU and Rattlec 63.54 CU. Lower CU is faster.">
+      </video>
+      <figcaption>The 10-second animation loops without sound. Use the player controls to pause it or turn sound on. If the video does not play, the still image is shown instead.</figcaption>
+    </figure>
+    <div class="card race-board">
+      <h3>Four-way comparison, full 48</h3>
+      <ol class="race-list">
+        <li class="lead"><span class="who">Crust</span><span class="cu">35.61 CU</span><span class="track" aria-hidden="true"><i style="width:56.04%"></i></span><span class="src">Local LiteSVM 1.6.4 replay · 35.6115 CU mean · 48/48 programs</span></li>
+        <li><span class="who">Rootbit</span><span class="cu">38.83 CU</span><span class="track" aria-hidden="true"><i style="width:61.11%"></i></span><span class="src">Published baseline · 38.8269 CU</span></li>
+        <li><span class="who">Anza Rust</span><span class="cu">44.28 CU</span><span class="track" aria-hidden="true"><i style="width:69.68%"></i></span><span class="src">Published baseline · 44.2760 CU</span></li>
+        <li><span class="who">Rattlec</span><span class="cu">63.54 CU</span><span class="track" aria-hidden="true"><i style="width:100.00%"></i></span><span class="src">Published baseline · 63.5442 CU</span></li>
+      </ol>
+      <p class="race-note">The local replay matched 480,000 of 480,000 valid outputs and refused 672 of 672 inputs that should be refused. It comes from draft <a href="https://github.com/Solizardking/Crust/pull/773">PR #773</a>, which is not merged. It is not an independent SolanaBench replay and not an official win. Crust is a proof-oriented language with experimental Solana sBPF targets. It is not an official Solana language, a general SVM compiler, or audited production infrastructure.</p>
+      <p class="race-links"><a class="btn small" href="/competition#solanabench">See it on the competition page</a><a class="btn small" href="https://benchmarks.crust.trade/#solanabench">Live benchmarks</a><a class="btn small" href="https://github.com/Solizardking/Crust/pull/773">Draft PR #773</a></p>
+    </div>
+  </div>
+  <details class="race-still"><summary>Show the still comparison image</summary><a href="benchmarks/solanabench-race-comparison.png"><img loading="lazy" src="benchmarks/solanabench-race-comparison.png" width="1280" height="720" alt="SolanaBench 48-workload race: Crust 35.61 CU from a local LiteSVM 1.6.4 replay, ahead of the published baselines Rootbit 38.83 CU, Anza Rust 44.28 CU and Rattlec 63.54 CU. Lower CU is faster."></a></details>
+</section>
 
 <section id="build-paths" aria-labelledby="h-build">
   <div class="head"><p class="eyebrow">Build</p><h2 id="h-build">Four ways to write and check a program.</h2><p>Pick the path that fits. None of them needs a wallet, and none of them deploys anything.</p></div>
@@ -474,5 +500,6 @@ Crust is ready.
   <button class="btn" type="button" data-close>Close</button>
 </div></dialog>
 <button class="clawd-open" id="clawd-open" type="button" hidden><i aria-hidden="true">🦞</i>Ask Clawd</button>
+<script src="race-media.js" defer></script>
 </body>
 </html>
