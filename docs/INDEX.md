@@ -41,6 +41,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 - [Machine-readable catalog](../conformance/catalog.json): versioned reference paths and Git blob identities.
 - [SVM notes](../svm-notes/README.md): Crust's own research notes, and how to write one.
 - [Contribute an SVM crypto note](CONTRIBUTING-SVM.md): pinned research collection and submission checklist.
+- [Imperial × Crust research showcase](../research/imperial-crust/README.md): independent paper-only interface notes and draft IMP-01..IMP-05 lanes. No affiliation claim.
 
 ## Language, compiler, and CLI
 
