@@ -1,0 +1,5 @@
+{
+  "checks": 2005,
+  "source_sha256": "2048625ff87c26a03dfbfc7a9d8db77aaf39ea62a8d5b9414eec276093d825e8",
+  "scope": "scalar lexical state; sha256 word primitives; interpreter and generated Python; no full parser/hash/proof"
+}
