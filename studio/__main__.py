@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import argparse
+import re
 import time
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
@@ -118,6 +119,11 @@ BUILD_LIMITER = hub.SlidingWindowLimiter(30, 60.0)
 MACHINE_LIMITER = hub.SlidingWindowLimiter(10, 600.0)
 SECRET_FIELDS = {"keypair", "program_keypair", "secret_key", "secretkey", "secret_key_array", "secret_key_b64",
                  "private_key", "privatekey", "seed_phrase", "mnemonic"}
+# Hub receipts take a 64-character SHA-256. A 64-byte key or signature is 128 hex characters.
+# Studio POST routes do not take a transaction signature as input.
+HEX_SECRET_RE = re.compile(r"^(?:0x)?[0-9a-fA-F]{128}$")
+MAX_KEY_SCAN_VALUES = 8192
+LEAK_SCAN_SKIP_FIELDS = {"github_token"}
 
 
 def uses_machine(path: str, body) -> bool:
@@ -133,32 +139,61 @@ def starts_machine(path: str, body) -> bool:
     return path in MACHINE_ROUTES or path in ("/api/clawd/prove", "/api/solana/rehearsal") and uses_machine(path, body)
 
 
-def refuse_keys(value, depth=0) -> None:
+def _normalized_field(name) -> str:
+    return str(name).lower().replace("-", "_")
+
+
+def _secret_field_name(name) -> bool:
+    field = _normalized_field(name)
+    if field in SECRET_FIELDS:
+        return True
+    if "secret" in field:
+        return True
+    return "private_key" in field or "privatekey" in field or field in {"privkey", "priv_key"}
+
+
+def _looks_like_secret_text(text: str) -> bool:
+    if (B58_SECRET_KEY_MIN_CHARS <= len(text) <= B58_SECRET_KEY_MAX_CHARS
+            and b58_decoded_length(text) == 64):
+        return True
+    return bool(HEX_SECRET_RE.fullmatch(text))
+
+
+def refuse_keys(value, depth=0, walked=None, field="") -> None:
     """Stop a request that carries a wallet key, whatever field it is in. The value is never echoed."""
+    if walked is None:
+        walked = [0]
+    walked[0] += 1
+    if walked[0] > MAX_KEY_SCAN_VALUES:
+        raise ValueError("Request has too many values.")
     if depth > 6:
         raise ValueError("Request is nested too deeply.")
     if isinstance(value, dict):
         for name, item in value.items():
-            if str(name).lower().replace("-", "_") in SECRET_FIELDS and item not in (None, "", [], {}):
+            if _secret_field_name(name) and item not in (None, "", [], {}):
                 raise ValueError("Studio does not accept private keys or seed phrases. Sign in your own wallet or terminal.")
-            refuse_keys(item, depth + 1)
+            refuse_keys(item, depth + 1, walked, _normalized_field(name))
     elif isinstance(value, list):
         if len(value) in (32, 64) and all(type(x) is int and 0 <= x <= 255 for x in value):
             raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
         for item in value:
-            refuse_keys(item, depth + 1)
+            refuse_keys(item, depth + 1, walked, field)
     elif isinstance(value, str):
         text = value.strip()
         # A 64-byte secret key is 64-88 base58 characters. Skip the decoder otherwise.
-        if (B58_SECRET_KEY_MIN_CHARS <= len(text) <= B58_SECRET_KEY_MAX_CHARS
-                and b58_decoded_length(text) == 64):
+        if _looks_like_secret_text(text):
             raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
+        if field not in LEAK_SCAN_SKIP_FIELDS:
+            lowered = text.lower()
+            for marker in hub.SECRET_MARKERS:
+                if marker in lowered:
+                    raise ValueError("Studio does not accept private keys or seed phrases. Sign in your own wallet or terminal.")
         if len(value) < 2000 and text[:1] == "[":
             try:
                 parsed = json.loads(value)
             except (ValueError, RecursionError):
                 return
-            refuse_keys(parsed, depth + 1)
+            refuse_keys(parsed, depth + 1, walked, field)
 
 
 class LocalHandler(BaseHTTPRequestHandler):

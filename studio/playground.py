@@ -202,13 +202,21 @@ def faucet_limit_target(cluster, wallet) -> tuple[str, str] | None:
 def check_faucet_limits(client: str, wallet: str | None = None, cluster: str | None = None,
                         handle: str | None = None) -> None:
     """Limit hosted faucet claims by caller, and valid claims by cluster wallet and bot handle."""
-    FAUCET_CLIENT_LIMITER.check(str(client or "local"))
+    client_key = str(client or "local")
     target = faucet_limit_target(cluster, wallet)
+    handle_key = handle.strip() if isinstance(handle, str) and handle.strip() else None
+    FAUCET_CLIENT_LIMITER.peek(client_key)
+    if target is not None:
+        network, address = target
+        if handle_key:
+            FAUCET_HANDLE_LIMITER.peek(handle_key)
+        FAUCET_WALLET_LIMITER.peek(f"{network}:{address}")
+    FAUCET_CLIENT_LIMITER.check(client_key)
     if target is None:
         return
     network, address = target
-    if isinstance(handle, str) and handle.strip():
-        FAUCET_HANDLE_LIMITER.check(handle.strip())
+    if handle_key:
+        FAUCET_HANDLE_LIMITER.check(handle_key)
     FAUCET_WALLET_LIMITER.check(f"{network}:{address}")
 
 
