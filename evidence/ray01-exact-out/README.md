@@ -113,7 +113,10 @@ compute units on average and 350 at most when it accepts. That is the pricing al
 - The fee file runs in native Rust, the interpreter and Python. It is not in the compiled program or the proof.
 - "Native" in the comparison is Crust to Rust to x86-64, through `compiler/codegen_rust.py`.
 - Not covered: Token-2022 transfer fees, pool accounts, status, open time, token transfers, and Raydium's
-  deployed program. Everything ran on one machine.
+  deployed program.
+- The numbers above come from one Linux machine. On GitHub's clean machines `run.py` gave the same
+  `results.json` on Linux x86-64, Linux ARM64 and Windows, and `prove.py` and `binary.py` passed on Linux
+  x86-64 with the same `binary.json` ([run](https://github.com/mmajjd926-netizen/Crust/actions/runs/51900163716)).
 - Synthetic numbers only. This is not a security audit, and Raydium has not reviewed or endorsed it.
 
 ## License and AI use
