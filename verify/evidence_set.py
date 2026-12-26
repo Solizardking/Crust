@@ -503,14 +503,50 @@ def check_cu_compare(compare_pin, left_elf, right_elf, root=ROOT) -> list:
     )
     if saved.get("left", {}).get("sha256") != left_pin["sha256"] or saved.get("right", {}).get("sha256") != right_pin["sha256"]:
         wrong.append("cu_compare ELF hashes differ")
-    if saved.get("delta") != fresh.get("delta") or saved.get("schema") != fresh.get("schema"):
+    # Compare the complete regenerated report. Only each side's recorded path
+    # is presentation (it names where the ELF was read), so it is normalized
+    # away; every per-side field, including the CU bounds, must match the fresh
+    # report even when the saved delta is unchanged.
+    def substantive(report):
+        out = {}
+        for key, value in report.items():
+            if key in ("left", "right") and isinstance(value, dict):
+                value = {k: v for k, v in value.items() if k != "path"}
+            out[key] = value
+        return out
+    if substantive(saved) != substantive(fresh):
         wrong.append("cu_compare differs from a fresh crust/cu-report-compare/v1 receipt")
-    for side in ("left", "right"):
-        for key in ("sha256", "elf_bytes", "text_bytes", "instruction_count"):
-            if (saved.get(side) or {}).get(key) != (fresh.get(side) or {}).get(key):
-                wrong.append(f"cu_compare {side}.{key} differs")
-                break
+        for side in ("left", "right"):
+            saved_side = saved.get(side) if isinstance(saved.get(side), dict) else {}
+            fresh_side = fresh.get(side) if isinstance(fresh.get(side), dict) else {}
+            for key in sorted((set(saved_side) | set(fresh_side)) - {"path"}):
+                if saved_side.get(key) != fresh_side.get(key):
+                    wrong.append(f"cu_compare {side}.{key} differs")
+        if saved.get("delta") != fresh.get("delta"):
+            wrong.append("cu_compare delta differs")
     return wrong
+
+
+def _profile_input(value, root):
+    """Resolve a file-backed ABI or specification against the certificate root.
+
+    Built-in profile names stay names. A relative path is read under the root
+    when the file is there, so generation and re-check agree even when the
+    working directory is not the root. Anything else is passed through unchanged.
+    """
+    if not isinstance(value, str) or not value:
+        return value
+    from verify.abi import BUILTIN_LAYOUTS
+    from verify.profiles import BUILTIN_SPECS
+    if value in set(BUILTIN_LAYOUTS) | set(BUILTIN_SPECS) | {"finance", "finance-full"}:
+        return value
+    path = Path(value)
+    if path.is_absolute():
+        return value
+    candidate = Path(root) / path
+    if candidate.is_file():
+        return str(candidate.resolve())
+    return value
 
 
 def export_clean_room(subject, elf, abi, root=ROOT, receipt=None, vectors=None, lean=None,
@@ -524,12 +560,12 @@ def export_clean_room(subject, elf, abi, root=ROOT, receipt=None, vectors=None, 
     vectors_pin = _optional_pin(vectors, root)
     if receipt is None:
         built = verify_artifact(
-            Path(root, elf_pin["path"]), abi=abi, spec=spec, vectors=None if vectors is None else Path(root, vectors_pin["path"]),
+            Path(root, elf_pin["path"]), abi=_profile_input(abi, root), spec=_profile_input(spec, root), vectors=None if vectors is None else Path(root, vectors_pin["path"]),
             opcode=opcode, timeout_ms=timeout_ms, replay=replay, symbolic=symbolic)
         receipt_path = write_receipt or (Path(elf_pin["path"]).with_suffix(".receipt.json").as_posix())
         dest = Path(receipt_path) if Path(receipt_path).is_absolute() else Path(root, receipt_path)
         dest.write_bytes(receipt_bytes(built))
-        receipt_pin, receipt_obj = file_pin(dest, root)
+        receipt_pin, receipt_obj = _read_receipt(dest, root)
     else:
         receipt_pin, receipt_obj = _read_receipt(receipt, root)
         if receipt_obj.get("elf_sha256") != elf_pin["sha256"] or receipt_obj.get("elf_bytes") != len(elf_raw):
@@ -653,7 +689,8 @@ def again_clean_room(data, root=ROOT, lean=None) -> list:
     vectors = None if artifact["vectors"] is None else Path(root, artifact["vectors"]["path"])
     try:
         fresh_receipt = verify_artifact(
-            elf_path, abi=artifact["abi"], spec=artifact["spec"], vectors=vectors,
+            elf_path, abi=_profile_input(artifact["abi"], root), spec=_profile_input(artifact["spec"], root),
+            vectors=vectors,
             opcode=artifact["opcode"], timeout_ms=artifact["timeout_ms"],
             replay=artifact["replay"], symbolic=artifact["symbolic"])
     except Exception as exc:

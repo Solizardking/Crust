@@ -28,12 +28,17 @@ python3 -m verify.evidence_set check research/clean-room/certificate.json
 
 When a run includes both a `.crust` sBPF ELF and a reference ELF (Pinocchio, Anchor, or Rust), also emit and pin a `crust/cu-report-compare/v1` receipt next to `crust/replay-vectors/v1`:
 
+Name the ELF `program.so`, not `token.so`: a file named `token.so` in the working directory shadows the Python standard-library `token` module and breaks these commands.
+
 ```sh
-python3 -m crustcli cu-report token.so --compare reference.so --json > token.cu-compare.json
+python3 -m crustcli compile native/examples/counter.crust --target sbpf-counter --out program.so
+python3 -m crustcli compile native/examples/hello.crust --target sbpf-hello --out reference.so
+python3 -m crustcli cu-report program.so --compare reference.so --json > program.cu-compare.json
 python3 -m verify.evidence_set make research/clean-room/certificate.json --preset clean-room \
-  --subject "token pair" --elf token.so --abi counter \
+  --subject "token pair" --elf program.so --abi counter \
   --vectors research/clean-room/replay-vectors.example.json \
-  --reference-elf reference.so --cu-compare token.cu-compare.json
+  --reference-elf reference.so --cu-compare program.cu-compare.json
+python3 -m verify.evidence_set check research/clean-room/certificate.json
 ```
 
 The static CU compare is not a LiteSVM measurement and is not a proof. Replay vectors check the listed cases only.

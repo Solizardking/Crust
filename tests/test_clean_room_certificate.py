@@ -1,5 +1,8 @@
 """Clean Room certificates are rebuilt from receipts. Drift, missing pairs, and extra claims are refused."""
 import json
+import os
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -196,6 +199,100 @@ class ExistingEvidenceSetStillLoads(unittest.TestCase):
         data = es.load_any(raw)
         self.assertEqual(data["schema"], es.SCHEMA)
         self.assertEqual(es.canonical(data), raw)
+
+
+class ReviewRegressions(unittest.TestCase):
+    """Regressions for the Codex review of the Clean Room preset."""
+
+    setUp = CertificateRoundTrip.setUp
+    export = CertificateRoundTrip.export
+
+    def run_cli(self, *args, cwd):
+        return subprocess.run(
+            [sys.executable, "-m", "verify.evidence_set", *map(str, args)],
+            cwd=cwd, env=dict(os.environ, PYTHONPATH=str(ROOT)),
+            capture_output=True, text=True, timeout=300)
+
+    def test_make_without_receipt_builds_and_pins_the_receipt(self):
+        out = self.root / "auto.json"
+        done = self.run_cli(
+            "make", out, "--preset", "clean-room", "--root", self.root,
+            "--subject", "auto receipt", "--elf", "counter.so", "--abi", "counter",
+            "--no-replay", "--timeout-ms", "15000", cwd=ROOT)
+        self.assertEqual(done.returncode, 0, done.stderr)
+        self.assertNotIn("Traceback", done.stderr)
+        loaded = es.load_clean_room(out.read_bytes())
+        receipt_path = self.root / loaded["artifact"]["receipt"]["path"]
+        self.assertTrue(receipt_path.is_file())
+        self.assertEqual(json.loads(receipt_path.read_text(encoding="utf-8"))["schema"], "crust/verify-artifact/v1")
+        self.assertEqual(loaded["artifact"]["receipt"], es.file_pin(receipt_path, self.root)[0])
+        self.assertEqual(es.again_clean_room(loaded, root=self.root), [])
+
+    def test_relative_custom_abi_and_spec_resolve_against_root(self):
+        profile = json.loads((ROOT / "verify/profiles/counter.abi.json").read_text(encoding="utf-8"))
+        spec = profile.pop("spec")
+        (self.root / "local-profile.json").write_text(json.dumps(profile), encoding="utf-8")
+        (self.root / "local-spec.json").write_text(json.dumps(spec), encoding="utf-8")
+        other = tempfile.TemporaryDirectory()
+        self.addCleanup(other.cleanup)
+        elsewhere = Path(other.name)
+        for abi, extra in (("local-profile.json", {}), ("local-profile.json", {"spec": "local-spec.json"})):
+            with self.subTest(abi=abi, extra=extra):
+                # Codex case: exported with an existing receipt made from the custom ABI under the root.
+                kw = dict(extra)
+                if 'spec' in kw:
+                    kw['spec'] = str(self.root / kw['spec'])
+                receipt = verify_artifact(self.root / 'counter.so', str(self.root / abi), replay=False,
+                                          symbolic=True, timeout_ms=15_000, **kw)
+                (self.root / 'custom.receipt.json').write_bytes(receipt_bytes(receipt))
+                cert = self.export(abi=abi, receipt='custom.receipt.json', **extra)
+                self.assertEqual(cert["artifact"]["abi"], abi)
+                previous = os.getcwd()
+                os.chdir(elsewhere)
+                try:
+                    wrong = es.again_clean_room(cert, root=self.root)
+                finally:
+                    os.chdir(previous)
+                self.assertEqual(wrong, [])
+                path = self.root / "custom.json"
+                path.write_bytes(es.canonical_clean_room(cert))
+                done = self.run_cli("check", path, "--root", self.root, cwd=elsewhere)
+                self.assertNotIn("unknown ABI profile", done.stdout + done.stderr)
+                self.assertNotIn("unknown specification", done.stdout + done.stderr)
+                self.assertIn("Done again on this machine: the same", done.stdout)
+        # Built-in names are still names, even if a file with that name sits under the root.
+        self.assertEqual(es._profile_input("counter", self.root), "counter")
+
+    def test_changed_per_side_cu_bounds_are_detected_when_delta_is_unchanged(self):
+        compare = compare_reports(
+            analyze_elf((self.root / "counter.so").read_bytes(), path="counter.so"),
+            analyze_elf((self.root / "hello.so").read_bytes(), path="hello.so"),
+        )
+        (self.root / "pair.cu-compare.json").write_text(dumps(compare), encoding="utf-8")
+        cert = self.export(reference_elf="hello.so", cu_compare="pair.cu-compare.json")
+        self.assertEqual(es.again_clean_room(cert, root=self.root), [])
+        for field in ("max", "min"):
+            with self.subTest(field=field):
+                stale = json.loads(json.dumps(compare))
+                stale["left"]["cu"][field] += 7
+                stale["right"]["cu"][field] += 7
+                self.assertEqual(stale["delta"], compare["delta"])
+                (self.root / "pair.cu-compare.json").write_text(dumps(stale), encoding="utf-8")
+                pinned = dict(cert, cu_compare=es.file_pin("pair.cu-compare.json", self.root)[0])
+                wrong = es.again_clean_room(pinned, root=self.root)
+                self.assertTrue(any("cu_compare left.cu differs" in item for item in wrong), wrong)
+                self.assertTrue(any("cu_compare right.cu differs" in item for item in wrong), wrong)
+        # A changed per-side path alone is presentation and still re-checks.
+        moved = json.loads(json.dumps(compare))
+        moved["left"]["path"] = "/elsewhere/counter.so"
+        (self.root / "pair.cu-compare.json").write_text(dumps(moved), encoding="utf-8")
+        pinned = dict(cert, cu_compare=es.file_pin("pair.cu-compare.json", self.root)[0])
+        self.assertEqual(es.again_clean_room(pinned, root=self.root), [])
+
+    def test_readme_paired_example_does_not_shadow_stdlib_token(self):
+        readme = (ROOT / "research/clean-room/README.md").read_text(encoding="utf-8")
+        self.assertNotIn(" token.so", readme)
+        self.assertIn("program.so", readme)
 
 
 if __name__ == "__main__":
