@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T14:06:24Z",
+  "snapshot": "2026-12-26T14:11:05Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -177,9 +177,11 @@
           "slot_id": "CA-10",
           "title": "Crust Anything: rust-lang/libm automatic translation",
           "issue": "https://github.com/Solizardking/Crust/issues/521",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/612",
+            "https://github.com/Solizardking/Crust/pull/612#issuecomment-8095000806",
             "https://github.com/Solizardking/Crust/issues/521#issuecomment-8071797582"
           ]
         }
@@ -530,9 +532,11 @@
           "slot_id": "MPL-01",
           "title": "Crust × Metaplex: Registration metadata schema",
           "issue": "https://github.com/Solizardking/Crust/issues/586",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/622",
+            "https://github.com/Solizardking/Crust/pull/622#issuecomment-8095000586",
             "https://github.com/Solizardking/Crust/issues/586#issuecomment-8075939299"
           ]
         }
@@ -650,9 +654,11 @@
           "slot_id": "PL-04",
           "title": "Percolator-Lean × Crust: Reproducible toy kernel CU measurement",
           "issue": "https://github.com/Solizardking/Crust/issues/471",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/663",
+            "https://github.com/Solizardking/Crust/pull/663#issuecomment-8095001035",
             "https://github.com/Solizardking/Crust/issues/471#issuecomment-8067973784"
           ]
         }
@@ -1442,9 +1448,11 @@
           "slot_id": "BOT-01",
           "title": "Crust Bot: one-shot onboarding and first verified .crust program receipt",
           "issue": "https://github.com/Solizardking/Crust/issues/664",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/690",
+            "https://github.com/Solizardking/Crust/pull/690#issuecomment-8095000369",
             "https://github.com/Solizardking/Crust/issues/664#issuecomment-8086462446"
           ]
         }
