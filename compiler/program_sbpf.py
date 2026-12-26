@@ -21,6 +21,7 @@ from .sbpf_finance_amm import CallAsm
 from .sbpf_finance_wide import (ADD, ADDI, DIV, EXIT, JA, JEQI, JNE, JNEI, LDX, LDXB, MOD, MOV, MOVI, MUL, ST, STX,
                                 SUB, elf)
 XOR = 0xaf
+XORI = 0xa7
 from .sbpf_finance_wide import OR, AND
 
 JUMP = {"==": 0x1d, "!=": 0x5d, ">": 0x2d, ">=": 0x3d, "<": 0xad, "<=": 0xbd}
@@ -588,6 +589,9 @@ class _Gen:
             self.op(LDX, dst, base, off)
         elif isinstance(node, A.BinOp) and node.op not in ("&&", "||"):
             self.arithmetic(node, env, dst)
+        elif isinstance(node, A.Unary) and node.op == "~":
+            self.value(node.expr, env, dst)
+            self.op(XORI, dst, i=-1)
         elif isinstance(node, (A.BinOp, A.Unary, A.Compare)):
             end = self.asm.fresh("bool")
             false = self.asm.fresh("false")
@@ -723,7 +727,7 @@ class _Gen:
     # --- conditions ---
     def jump(self, node, env, dst, label, when):
         """Jump to ``label`` if the condition equals ``when``; otherwise fall through."""
-        if isinstance(node, A.Unary):
+        if isinstance(node, A.Unary) and node.op == "!":
             self.jump(node.expr, env, dst, label, not when)
         elif isinstance(node, A.BinOp) and node.op in ("&&", "||"):
             if when == (node.op == "||"):

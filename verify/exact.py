@@ -299,12 +299,43 @@ class Path:
         return self.floors[key]
 
 
+    def _has_bitwise(self, p, seen=None):
+        seen = set() if seen is None else seen
+        for m in p:
+            for name in m:
+                if name in seen:
+                    continue
+                seen.add(name)
+                info = self.meaning.get(name)
+                if not info:
+                    continue
+                if info[0] in ("and", "or", "xor"):
+                    return True
+                if info[0] == "floor" and (self._has_bitwise(info[1], seen) or self._has_bitwise(info[2], seen)):
+                    return True
+        return False
+
+    def _fits_u64(self, p):
+        """True if the exact integer polynomial p is proved to satisfy 0 <= p < W on this path."""
+        c = _const(p)
+        if c is not None:
+            return 0 <= c < W
+        return self.refuted(_padd({(): -1}, p, -1)) and self.refuted(_padd(p, {(): -W}))
+
     def bitwise_equal(self, a, b):
         """Fallback: the same values as 64-bit bit-vectors, under the facts already assumed on this path.
 
+        Only applies when at least one operand depends on bitwise operations, and both operands
+        plus every sub-expression converted to a 64-bit bit-vector are independently proved to fit
+        in [0, 2**64 - 1], preserving exact integer equality.
         Used only when the linear check cannot decide. A failure here leaves the result unproved.
         """
+        pa, pb = _poly(a), _poly(b)
+        if not (self._has_bitwise(pa) or self._has_bitwise(pb)):
+            return False
         try:
+            if not (self._fits_u64(pa) and self._fits_u64(pb)):
+                return False
             left, right = self._bv(a), self._bv(b)
         except Unproved:
             return False
@@ -357,18 +388,22 @@ class Path:
         return total
 
     def _bv_name(self, name):
-        if name.startswith("in"):
-            return z3.BitVec(name, 64)
         info = self.meaning.get(name)
         if not info:
+            if not self._fits_u64({(name,): 1}):
+                return None
             return z3.BitVec(name, 64)
         kind = info[0]
         if kind in ("and", "or", "xor"):
+            if not (self._fits_u64(info[1]) and self._fits_u64(info[2])):
+                return None
             a, b = self._bv_poly(info[1]), self._bv_poly(info[2])
             if a is None or b is None:
                 return None
             return {"and": a & b, "or": a | b, "xor": a ^ b}[kind]
         if kind == "floor":
+            if not (self._fits_u64(info[1]) and self._fits_u64(info[2])):
+                return None
             a, d = self._bv_poly(info[1]), self._bv_poly(info[2])
             if a is None or d is None:
                 return None

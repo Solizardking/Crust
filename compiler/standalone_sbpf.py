@@ -79,10 +79,10 @@ class StandaloneGen:
             self.r0_dirty = True
         return r
 
-    def release(self, val):
-        if val is not None and val.cached:
+    def release(self, val, keep=None):
+        if val is None or val.cached or (keep is not None and val.reg == keep):
             return
-        if val is not None and val.owned and val.reg not in self.pinned and val.reg not in self.free:
+        if val.owned and val.reg not in self.pinned and val.reg not in self.free:
             self.free.append(val.reg)
 
     def error(self, code):
@@ -197,6 +197,41 @@ class StandaloneGen:
                 a.rows[k] = (EXIT, 0, 0, 0, 0)
         return a.code()
 
+    def _has_short_circuit(self, node):
+        if node is None:
+            return False
+        if isinstance(node, A.BinOp) and node.op in ("&&", "||"):
+            return True
+        for f in getattr(node, "__dataclass_fields__", {}):
+            v = getattr(node, f)
+            if isinstance(v, (list, tuple)):
+                if any(self._has_short_circuit(x) for x in v):
+                    return True
+            elif self._has_short_circuit(v):
+                return True
+        return False
+
+    def _snap_state(self):
+        return (list(self.cache), set(self.pinned), list(self.free), dict(self.names))
+
+    def _restore_state(self, snap):
+        cache, pinned, free, names = snap
+        self.cache = list(cache)
+        self.pinned = set(pinned)
+        self.free = list(free)
+        self.names = dict(names)
+
+    def _join_state(self, base, *branch_caches):
+        base_cache, _, _, base_names = base
+        surviving = []
+        for node, val in base_cache:
+            if all(any(bv.reg == val.reg and self.same(bn, node) for bn, bv in bc) for bc in branch_caches):
+                surviving.append((node, val))
+        self.cache = surviving
+        self.names = dict(base_names)
+        self.pinned = set(self.names.values()) | {v.reg for _, v in surviving}
+        self.free = [r for r in POOL if r not in self.pinned]
+
     def nested(self, body):
         self.nest += 1
         saved = self.live_out
@@ -237,25 +272,40 @@ class StandaloneGen:
                 saved = dict(self.bounds)
                 saved_rels = set(self.rels)
                 saved_expr_rels = list(self.expr_rels)
+                short_circuit = self._has_short_circuit(s.cond)
+                if short_circuit:
+                    self.cache_clear()
                 if s.otherwise:
                     other, end = self.asm.fresh("else"), self.asm.fresh("endif")
                     self.branch(s.cond, other, False)
+                    if short_circuit:
+                        self.cache_clear()
+                    after_cond = self._snap_state()
                     self.learn(s.cond)
                     self.nested(s.then)
+                    then_cache = list(self.cache)
                     self.asm.jmp(JA, 0, 0, end)
                     self.asm.label(other)
+                    self._restore_state(after_cond)
                     self.bounds = dict(saved)
                     self.rels = set(saved_rels)
                     self.expr_rels = list(saved_expr_rels)
                     self.learn_false(s.cond)
                     self.nested(s.otherwise)
+                    else_cache = list(self.cache)
                     self.asm.label(end)
+                    self._join_state(after_cond, then_cache, else_cache)
                 else:
                     end = self.asm.fresh("endif")
                     self.branch(s.cond, end, False)
+                    if short_circuit:
+                        self.cache_clear()
+                    after_cond = self._snap_state()
                     self.learn(s.cond)
                     self.nested(s.then)
+                    then_cache = list(self.cache)
                     self.asm.label(end)
+                    self._join_state(after_cond, then_cache)
                 self.bounds = saved
                 self.rels = saved_rels
                 self.expr_rels = saved_expr_rels
@@ -298,14 +348,19 @@ class StandaloneGen:
         if isinstance(node, A.Unary) and node.op == "!":
             self.branch(node.expr, label, not when)
         elif isinstance(node, A.BinOp) and node.op in ("&&", "||"):
+            snap = self._snap_state()
             if when == (node.op == "||"):
                 self.branch(node.left, label, when)
+                self._restore_state(snap)
                 self.branch(node.right, label, when)
+                self._restore_state(snap)
             else:
                 skip = self.asm.fresh("skip")
                 self.branch(node.left, skip, not when)
+                self._restore_state(snap)
                 self.branch(node.right, label, when)
                 self.asm.label(skip)
+                self._restore_state(snap)
         elif isinstance(node, A.Compare):
             self.compare_branch(node, label, when)
         else:
@@ -468,8 +523,8 @@ class StandaloneGen:
             return a.op == b.op and self.same(a.expr, b.expr)
         return False
 
-    def masked_complement(self, node, mask):
-        """True if node equals ~mask on every bit that can be set, given proved ranges."""
+    def masked_complement(self, node, mask, other=None):
+        """True if node equals ~mask on every bit that can be set in mask and other."""
         if isinstance(node, A.Unary) and node.op == "~" and self.same(node.expr, mask):
             return True
         if isinstance(node, A.BinOp) and node.op == "^":
@@ -478,8 +533,12 @@ class StandaloneGen:
                 k, m = m, k
             if isinstance(k, A.IntLit) and self.same(m, mask):
                 width = k.value + 1
-                if k.value >= 0 and width & k.value == 0:
-                    return self.bounds_of(mask)[1] <= k.value
+                if 0 <= k.value <= U64 and width & k.value == 0:
+                    if self.bounds_of(mask)[1] > k.value:
+                        return False
+                    if k.value == U64:
+                        return True
+                    return other is not None and self.bounds_of(other)[1] <= k.value
         return False
 
     def select_form(self, node):
@@ -491,7 +550,7 @@ class StandaloneGen:
                 continue
             for a, m in ((left.left, left.right), (left.right, left.left)):
                 for b, comp in ((right.left, right.right), (right.right, right.left)):
-                    if self.masked_complement(comp, m):
+                    if self.masked_complement(comp, m, b):
                         return a, b, m
         return None
 
@@ -509,9 +568,9 @@ class StandaloneGen:
         self.asm.op(XOR, reg, bv.reg)
         self.asm.op(AND, reg, mv.reg)
         self.asm.op(XOR, reg, bv.reg)
-        self.release(mv)
-        self.release(bv)
-        self.release(av)
+        self.release(mv, reg)
+        self.release(bv, reg)
+        self.release(av, reg)
         return Val(reg, 0, U64, True)
 
 
@@ -562,8 +621,11 @@ class StandaloneGen:
         left, right = node.left, node.right
         if op == "*" and self.same(left, right):
             lv = self.expr(left)
-            same_right = isinstance(right, A.Ident) and lv.name == right.name
-            pending = self.reads_left.get(lv.name, 0) - (1 if same_right else 0)
+            right_reads = self.count_reads(right)
+            pending = (self.reads_left.get(lv.name, 0) - right_reads.get(lv.name, 0)) if lv.name else 0
+            for n, k in right_reads.items():
+                if n in self.reads_left:
+                    self.reads_left[n] -= k
             if lv.name and (pending > 0 or lv.name in self.live_after):
                 reg = self.alloc()
                 self.asm.op(MOV, reg, lv.reg)
@@ -575,16 +637,31 @@ class StandaloneGen:
                 reg = self.alloc()
                 self.asm.op(MOV, reg, lv.reg)
             self.cache = [(n, v) for n, v in self.cache if v.reg != reg]
+            if reg == lv.reg and lv.cached and reg not in self.names.values():
+                self.pinned.discard(reg)
+            if lv.hi >= (1 << 32):
+                bad = self.error(ERR_ARITHMETIC)
+                if lv.lo >= (1 << 32):
+                    self.asm.jmp(JA, 0, 0, bad)
+                    self.release(lv, reg)
+                    return Val(reg, 0, 0, True)
+                scratch = self.alloc()
+                self.asm.op(MOV, scratch, reg)
+                self.asm.op(RSHI, scratch, i=32)
+                self.asm.jmp(JNEI, scratch, 0, bad, 0)
+                if scratch not in self.pinned and scratch not in self.free:
+                    self.free.append(scratch)
             self.asm.op(MUL, reg, reg)
-            self.release(lv)
-            return Val(reg, lv.lo * lv.lo, min(U64, lv.hi * lv.hi), True)
+            self.release(lv, reg)
+            lo_out = lv.lo * lv.lo if lv.lo < (1 << 32) else 0
+            return Val(reg, lo_out, min(U64, lv.hi * lv.hi), True)
         if op in ("+", "*", "&", "|", "^") and isinstance(left, A.IntLit) and not isinstance(right, A.IntLit):
             left, right = right, left
         # Division or remainder by a power of two is a shift or mask, exactly.
         if op in ("/", "%") and isinstance(right, A.IntLit) and _pow2(right.value) and right.value < (1 << 31):
             lv = self.expr(left)
             reg = self.clobber(lv, right)
-            self.release(lv)
+            self.release(lv, reg)
             if op == "/":
                 self.asm.op(RSHI, reg, i=right.value.bit_length() - 1)
                 return Val(reg, lv.lo // right.value, lv.hi // right.value, True)
@@ -596,7 +673,7 @@ class StandaloneGen:
         llo, lhi = lv.lo, lv.hi
         if isinstance(right, A.IntLit) and (_fits_imm(right.value) or (op in ("&", "|", "^") and 0 <= right.value <= U64)):
             c = right.value
-            self.release(lv)
+            self.release(lv, reg)
             if op in ("&", "|", "^") and not _fits_imm(c):
                 # 32-bit immediate is sign-extended; large masks use a register.
                 rv_reg = self.alloc()
@@ -687,8 +764,8 @@ class StandaloneGen:
             out = (0, U64)
         else:
             raise CompileError("unsupported operator %s" % op, node.line, node.col)
-        self.release(rv)
-        self.release(lv)
+        self.release(rv, reg)
+        self.release(lv, reg)
         return Val(reg, out[0], out[1], True)
 
 

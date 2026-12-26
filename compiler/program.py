@@ -791,6 +791,22 @@ def parse_program(source):
 def idl(program):
     """An Anchor-format IDL, for wallets and client generators."""
     kind = {"u64": "u64", "key": "pubkey"}
+    if getattr(program, "standalone", False):
+        return {
+            "address": "",
+            "metadata": {"name": program.name, "version": "0.1.0", "spec": "0.1.0", "abi": "crust-standalone-raw"},
+            "instructions": [{
+                "name": i.name,
+                "discriminator": [],
+                "accounts": [{"name": n, "writable": True, "signer": True} for n, _, _ in i.accounts],
+                "args": [{"name": n, "type": kind[t]} for n, t in i.args],
+            } for i in program.instructions],
+            "accounts": [{"name": a.name, "discriminator": []} for a in program.accounts.values()],
+            "types": [{"name": a.name, "type": {"kind": "struct", "fields": [
+                {"name": n, "type": kind[t]} for n, t in a.fields]}} for a in program.accounts.values()],
+            "errors": [{"code": r.code, "name": f"Require{r.code}", "msg": f"required: {r.text}"}
+                       for r in program.requires],
+        }
     raw = lambda tag: list(tag.to_bytes(8, "little"))
     mark_seeds = lambda i: [{"kind": "account", "path": i.mark.account}, {"kind": "const", "value": raw(i.tag)},
                             {"kind": "arg", "path": i.mark.arg}]
