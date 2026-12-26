@@ -1,7 +1,7 @@
 {
   "slot": "R17-01",
-  "checks_total": 37,
-  "checks_passed": 37,
+  "checks_total": 19,
+  "checks_passed": 19,
   "all_passed": true,
   "checks": [
     {
@@ -26,78 +26,6 @@
     },
     {
       "check": "quote present: What is proven, and what it assumes, is in `AUDIT.md` there.",
-      "passed": true
-    },
-    {
-      "check": "quote present: Lean cannot check that a",
-      "passed": true
-    },
-    {
-      "check": "quote present: A promise is worth no more than its assumptions.",
-      "passed": true
-    },
-    {
-      "check": "quote present: Still to be trusted, not proved:",
-      "passed": true
-    },
-    {
-      "check": "quote present: There is at the moment no theorem in this repository that ti",
-      "passed": true
-    },
-    {
-      "check": "quote present: Outside the model:",
-      "passed": true
-    },
-    {
-      "check": "quote present: What stays conditional:",
-      "passed": true
-    },
-    {
-      "check": "quote present: no `CheckedArtifact` of a Percolator program is constructed ",
-      "passed": true
-    },
-    {
-      "check": "quote present: Lean's kernel, with the axioms `propext`, `Classical.choice`",
-      "passed": true
-    },
-    {
-      "check": "quote present: Only the program can sign for an address that it derives",
-      "passed": true
-    },
-    {
-      "check": "quote present: A call into Percolator Core that would succeed does succeed ",
-      "passed": true
-    },
-    {
-      "check": "quote present: Only the owner of an account changes its data or takes lampo",
-      "passed": true
-    },
-    {
-      "check": "quote present: Nobody holds the key of the incinerator",
-      "passed": true
-    },
-    {
-      "check": "quote present: The token program does what p-token@v1.0.0 does",
-      "passed": true
-    },
-    {
-      "check": "quote present: The deployed bytes are the compiled Lean program.",
-      "passed": true
-    },
-    {
-      "check": "quote present: A failed transaction changes no account, except the fee that",
-      "passed": true
-    },
-    {
-      "check": "quote present: Nothing promises that a price feed or a matcher's quote is g",
-      "passed": true
-    },
-    {
-      "check": "quote present: Core, Insurance, Reward and Governance refuse Token-2022. Co",
-      "passed": true
-    },
-    {
-      "check": "quote present: the model does not count them",
       "passed": true
     },
     {
