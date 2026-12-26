@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-25T20:34:15Z",
+  "snapshot": "2026-12-26T14:06:24Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -869,9 +869,11 @@
           "slot_id": "PUMP-02",
           "title": "Pump: synthetic launch accounting lifecycle",
           "issue": "https://github.com/Solizardking/Crust/issues/649",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/695",
+            "https://github.com/Solizardking/Crust/pull/695#issuecomment-8094910912",
             "https://github.com/Solizardking/Crust/issues/649#issuecomment-8084468648"
           ]
         }

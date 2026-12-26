@@ -1113,12 +1113,14 @@
       "contributor": "naanoohaanaa",
       "issue_url": "https://github.com/Solizardking/Crust/issues/649",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/695",
+        "https://github.com/Solizardking/Crust/pull/695#issuecomment-8094910912",
         "https://github.com/Solizardking/Crust/issues/649#issuecomment-8084468648"
       ],
       "reward_sol": 0.25,
       "slot_id": "PUMP-02",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Pump: synthetic launch accounting lifecycle"
     },
     {
@@ -1762,5 +1764,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-25T20:34:15Z"
+  "snapshot": "2026-12-26T14:06:24Z"
 }

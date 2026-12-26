@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-25T20:34:15Z",
+  "updated_at": "2026-12-26T14:06:24Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -5697,21 +5697,23 @@
       "contributor": "naanoohaanaa",
       "contributor_id": 353205978,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activation_requested",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": false,
       "reward_label": "0.25 SOL",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-26T04:24:51Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-26T14:06:24Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then.",
+      "note": "Owner-approved 0.25 SOL commitment; unpaid and not escrowed. Wait for explicit activation; one active assignment per GitHub account. Offline synthetic research only. Claims at crust.trade/claim once universally open; no DMs or payouts until then. Scoped acceptance at 8a1003feadfc50073034363c22b17a259b1753dd; independent Python replay 207 fixtures and 8,226 source-level comparisons matched, exact differential JSON SHA-256 5b416ca57cecdc9c85fdb0d5e40969ab13dad00bdbcff7cdb3cd961a9307b439. Fresh pinned Crust/Z3 replay proved 41/41 rules, 102 paths, 1,388 queries, identical 2,608-byte ELF and IDL. Synthetic model only; PR not merged, hosted CI action-required. No payment recorded.",
       "claim_require_star_and_fork": false,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/649#issuecomment-8084468648"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/649#issuecomment-8084468648",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/695",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/695#issuecomment-8094910912"
     },
     {
       "slot_id": "JUP-01",
