@@ -1,0 +1,25 @@
+name: "PERPS-03 draft: replay receipts"
+description: Draft track only. Not an activated bounty. No budget commitment yet.
+title: "PERPS-03 draft: "
+labels: []
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a **draft** developer track. It is a proposed candidate of 0.25 SOL only after owner approval. No budget is committed by opening this issue.
+        Spec: `research/crust-perps/tracks/PERPS-03.md`.
+        Do not start paid work until a maintainer activates a slot. Claims, if later activated, go only through https://crust.trade/claim and https://bounty.crust.trade. No DMs. One active slot per account.
+        Offline synthetic work only. No keys, signing, broadcast, real funding, deployments, trade placement, security challenges, or exploit replay.
+  - type: textarea
+    id: plan
+    attributes:
+      label: Proposed plan
+      description: Replay commands, rejection cases, and receipt comparison.
+    validations:
+      required: true
+  - type: textarea
+    id: disclosure
+    attributes:
+      label: AI disclosure and DCO
+    validations:
+      required: true

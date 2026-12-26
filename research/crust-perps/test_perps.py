@@ -1,0 +1,58 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Local tests for the Crust Perps synthetic research lane."""
+from __future__ import annotations
+
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent
+import sys
+
+sys.path.insert(0, str(ROOT.parent.parent))
+sys.path.insert(0, str(ROOT))
+sys.path.insert(0, str(ROOT / "reference"))
+
+import integer_ref  # noqa: E402
+import replay  # noqa: E402
+
+
+class PerpsResearchTests(unittest.TestCase):
+    def test_integer_fee_example(self) -> None:
+        self.assertEqual(integer_ref.fee_floor(1_000, 25), 2)
+        self.assertEqual(integer_ref.fee_remainder_num(1_000, 25), 5000)
+        self.assertEqual(integer_ref.funding_floor(1_000, 2000), 2)
+
+    def test_positive_replay(self) -> None:
+        tape = replay.load_json_bounded(ROOT / "fixtures" / "synthetic_tape.json")
+        rec = replay.replay_tape(tape)
+        self.assertTrue(rec["ok"])
+        self.assertEqual(rec["events_applied"], 3)
+        self.assertEqual(rec["final"], {"long_cash": 4996, "short_cash": 5001, "fee_pot": 3})
+        self.assertFalse(rec["live_router"])
+        self.assertFalse(rec["deployed_code_proof"])
+        self.assertEqual(rec["label"], "synthetic-offline")
+
+    def test_negative_tapes(self) -> None:
+        bundle = replay.load_json_bounded(ROOT / "fixtures" / "negative_tapes.json")
+        engine = replay.Engine()
+        for case in bundle["cases"]:
+            rec = replay.replay_tape(replay.expand_bound_case(case), engine)
+            self.assertFalse(rec["ok"], case["id"])
+            self.assertEqual(rec["failures"][0]["code"], case["expect_code"], case["id"])
+
+    def test_receipt_flags(self) -> None:
+        rec = replay.replay_tape(replay.load_json_bounded(ROOT / "fixtures" / "synthetic_tape.json"))
+        for key in ("live_router", "quote_validity", "custody", "returns", "deployed_code_proof"):
+            self.assertIs(rec[key], False)
+
+    def test_ledger_untouched_by_this_lane(self) -> None:
+        ledger = json.loads((ROOT.parent.parent / "bounties" / "ledger.json").read_text(encoding="utf-8"))
+        dumped = json.dumps(ledger)
+        self.assertNotIn("PERPS-01", dumped)
+        self.assertNotIn("PERPS-05", dumped)
+
+
+if __name__ == "__main__":
+    unittest.main()

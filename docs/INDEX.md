@@ -57,6 +57,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [i18n/README.de.md](i18n/README.de.md) | German translation of the README |
 | [i18n/README.ja.md](i18n/README.ja.md) | Japanese translation of the README, with the [quickstart](i18n/GETTING_STARTED.ja.md) and [five-minute guide](i18n/FIVE-MINUTES.ja.md) |
 | [../research/lab/README.md](../research/lab/README.md) | Research Lab: `crust lab` replays every Lean proof and compares reports; how to record an independent reproduction |
+| [../research/crust-perps/README.md](../research/crust-perps/README.md) | Offline fictional Crust Perps accounting, replay, local bench, and draft PERPS-01..05 tracks |
 | [language.md](language.md) | Crust grammar, checked `u64` arithmetic, IR/Python backends, and the 14 native sBPF v3 targets |
 | [write-a-program.md](write-a-program.md) | `crust program`: write your own Solana program and prove its rules. No Lean needed |
 | [negative-tests.md](negative-tests.md) | `tools/negative_tests.py`: the good program must prove and every broken variant must be refused -- negative tests declared as data in `tools/negative-tests.json` |
@@ -244,6 +245,7 @@ statements.
 | [../chains/starter/COMPRESSED-TOKENS.md](../chains/starter/COMPRESSED-TOKENS.md) | Compressed token starter |
 | [../examples/launchpad/DEVNET.md](../examples/launchpad/DEVNET.md) | The launchpad on Devnet: what is ready and the owner's steps |
 | [../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md](../examples/launchpad/RAYDIUM-GRADUATION-DESIGN.md) | Raydium graduation design |
+| [../research/crust-perps/tracks/README.md](../research/crust-perps/tracks/README.md) | Proposed PERPS-01..05 tracks; 0.25 SOL only after owner approval; no ledger commitment |
 | [archive/](archive/) | Inactive drafts: two unfunded bounties and the first protocol challenge |
 
 ## Workflows
