@@ -1145,12 +1145,14 @@
       "contributor": "Yulius03",
       "issue_url": "https://github.com/Solizardking/Crust/issues/712",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/737",
+        "https://github.com/Solizardking/Crust/pull/737#issuecomment-8098230548",
         "https://github.com/Solizardking/Crust/issues/712#issuecomment-8097514484"
       ],
       "reward_sol": 0.25,
       "slot_id": "R17-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 17: documentation of assurance scope"
     },
     {
