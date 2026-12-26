@@ -1068,13 +1068,15 @@
       "title": "Crust × Metaplex: Developer onboarding"
     },
     {
-      "contributor": null,
+      "contributor": "Mamco1ntrg",
       "issue_url": "https://github.com/Solizardking/Crust/issues/759",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/759#issuecomment-8098918233"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Perps: record schema and provenance"
     },
     {
@@ -1088,13 +1090,15 @@
       "title": "Crust Perps: fictional accounting parity"
     },
     {
-      "contributor": null,
+      "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/761",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-03",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Perps: replay receipts"
     },
     {
@@ -1108,13 +1112,15 @@
       "title": "Crust Perps: host performance"
     },
     {
-      "contributor": null,
+      "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/763",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-05",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Crust Perps: independent review"
     },
     {
