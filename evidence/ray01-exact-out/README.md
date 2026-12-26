@@ -101,6 +101,19 @@ replay and an axiom check.
 paths. In LiteSVM the program gives Raydium's answer on 90,490 cases (50,252 accepted), and costs 181
 compute units on average and 350 at most when it accepts. That is the pricing alone, not a swap.
 
+## Follow-ups
+
+`followup.py` is a later check. It does not replace the comparison above.
+
+| Check | Result of the run recorded in `followup.json` |
+| --- | --- |
+| `exact_out_checked.crust` refuses when `x + gross` passes `u64` | Z3 proved 624 paths. On 2,184 cases it refused the 6 cases the Raydium curve accepted with that overflow |
+| Quote and fee split as one program, six `u64` results | 2,184 cases, 0 mismatches. The Z3 proof of those bytes did not finish, so it is unresolved |
+| Token-2022 inverse fee in the interpreter | 1,575 cases, 0 mismatches. The composed swap agreement is not proved |
+| Quote-only sBPF build of `swap_base_output` | 9,320-byte ELF, 2,184 cases, 0 mismatches, 854.2 mean and 1,300 max CU when accepted |
+
+`exact_out.crust` is unchanged, so the Raydium comparison still includes the overflow cases. The 128-bit helper is partly proved in `MulDiv.lean`: the limb product, the fast path, the overflow path, and base-2^32 schoolbook division. Normalisation and Knuth digit correction, and the claim that the helper bytes implement that algorithm, remain assumed. The existing 21,872-case test is still only a test.
+
 ## Limits
 
 - The link to Raydium is a comparison on the cases above, not a proof about Raydium's Rust.
