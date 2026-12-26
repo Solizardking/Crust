@@ -6,7 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <title>Beat this curve: the Crust compute competition</title>
-<meta name="description" content="One Solana bonding curve, any language, and the fewest compute units wins. Round 3 is frozen. The next goal is a buy under 100.">
+<meta name="description" content="One Solana bonding curve, any language, and the fewest compute units wins. Round 4 is open worldwide: an accepted buy below 100 CU and combined medians below 300.">
 <meta property="og:title" content="Beat this curve.">
 <meta property="og:description" content="One Solana bonding curve. Any language. The fewest compute units wins.">
 <meta property="og:type" content="website">
@@ -37,7 +37,7 @@
     <a class="opt" href="#record">The record</a>
     <a href="#scores">Scoreboard</a>
     <a class="opt" href="#limits">Limits</a>
-    <a class="opt" href="launchpad.html">Launchpad</a>
+    <a class="opt" href="/amm-arena">AMM Arena</a><a class="opt" href="launchpad.html">Launchpad</a>
     <a href="https://github.com/Solizardking/Crust/tree/main/examples/launchpad/entries">Entries</a>
   </nav>
   <a class="btn small primary" href="#enter">Enter</a>
@@ -47,10 +47,10 @@
 <div class="hero lp-hero">
   <div class="pitch">
     <h1>Beat this <span class="grad">curve.</span></h1>
-    <p class="lede">One Solana bonding curve. Any language. The fewest compute units wins. 0sumTX won the first two rounds. Crust leads round 3. Next goal: a buy under 100.</p>
-    <div class="lp-chips"><span class="chip ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 11V1.5h6.5L7.8 4l1.7 2.5H3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>Next: a buy under 100</span><span class="chip ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-cu="facts.rules">103</span> rules proved</span><span class="chip ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-cu="facts.cases">20,000</span> trades, <span data-cu="facts.disagreements">0</span> differences</span><span class="chip warn"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 11 10.5H1ZM6 5v2.6M6 8.9v.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Local test VM</span></div>
-    <div class="cta"><a class="btn primary" href="#enter">Enter the competition</a><a class="btn" href="https://github.com/Solizardking/Crust/blob/main/examples/launchpad/CHALLENGE.md">Read the rules</a></div>
-    <p class="fine">There is no prize. The curve is experimental and unaudited, so don't fund it.</p>
+    <p class="lede">One Solana bonding curve. Any language. The fewest compute units wins. 0sumTX won the first two rounds. Crust leads round 3. Round 4 is open worldwide: accepted buy ≤99 CU, combined medians <300 CU.</p>
+    <div class="lp-chips"><span class="chip ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 11V1.5h6.5L7.8 4l1.7 2.5H3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>ROUND 4 OPEN</span><span class="chip ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-cu="facts.rules">103</span> rules reported proved; independent proof replay pending</span><span class="chip ok"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6.5 4.8 9 10 3.5" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-cu="facts.cases">20,000</span> trades, <span data-cu="facts.disagreements">0</span> differences</span><span class="chip warn"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M6 1.5 11 10.5H1ZM6 5v2.6M6 8.9v.4" fill="none" stroke="currentColor" stroke-width="1.3"/></svg>Local test VM</span></div>
+    <div class="cta"><a class="btn primary" href="#enter">Enter Round 4</a><a class="btn" href="https://github.com/Solizardking/Crust/blob/main/examples/launchpad/CHALLENGE.md">Read the rules</a></div>
+    <p class="fine">An open research competition, not a deployment or a funded prize. No real funds, wallets or network transactions.</p>
   </div>
 
   <div class="card desk race-card" id="race">
@@ -73,11 +73,11 @@
     <div class="card score"><span class="label">Claim fees</span><b class="big" data-cu="r3.crust.claim_fees">78</b><p>Held by Crust</p><p class="fine">0sumTX takes <span data-cu="r2.entry.claim_fees">79</span></p></div>
     <div class="card score"><span class="label">All three, with a proof</span><b class="big" data-cu="r3.crust.total">333</b><p>Held by Crust</p><p class="fine">0sumTX takes <span data-cu="r2.entry.total">341</span></p></div>
   </div>
-  <p class="fine" style="margin-top:20px;max-width:60em">The last one is for entries with a machine-checked proof that the compiled program gives the right answer for every input. Any prover counts.</p>
+  <p class="fine" style="margin-top:20px;max-width:60em">Round 3 medians and the 20,000-trade replay were independently reproduced on Dec 24; 103/103 is reported by #462, with independent checker replay pending. Any prover may be used if the claim and exact compiled bytes are independently checked.</p>
 </section>
 
 <section id="goal" aria-labelledby="h-goal">
-  <div class="head"><h2 id="h-goal">Next goal: a buy under 100.</h2><p>Same curve, same trades, same refusals. Nobody has entered one yet. This is where the <span data-cu="r3.crust.buy">117</span> of our median buy go.</p></div>
+  <div class="head"><h2 id="h-goal">Round 4 · Break 100.</h2><p>Same curve, same frozen trades, same refusals. Targets: accepted buy ≤99 CU and combined medians <300 CU. No verified Round 4 winner yet. This is where the <span data-cu="r3.crust.buy">117</span> of our median buy go.</p></div>
   <div class="card map">
     <div class="stack" aria-hidden="true"><i style="flex:20">20</i><i style="flex:20">20</i><i style="flex:8">8</i><i style="flex:24">24</i><i class="trade" style="flex:45">45</i><u style="left:85.47%">100</u></div>
     <ul>
@@ -89,9 +89,9 @@
     </ul>
   </div>
   <div class="trio">
-    <div class="card"><h3>Solana may do a check for you</h3><p>It stops any program that changes an account it doesn't own. So an owner check can go if every accepted buy changes that account. List what you leave to Solana, and why it always works.</p></div>
-    <div class="card"><h3>It looks possible</h3><p>A scratch copy of our program without the two owner checks takes 97, and every bad call still fails. We haven't proved that version, so it doesn't count. The spot is open.</p></div>
-    <div class="card"><h3>Two titles</h3><p><b>Fast</b> goes to the lowest median buy. <b>Proved</b> goes to the lowest one with a machine-checked proof for every input. <a href="https://github.com/Solizardking/Crust/blob/main/examples/launchpad/CHALLENGE.md#2-get-a-buy-under-100">Read the exact goal</a>.</p></div>
+    <div class="card"><h3>All checks stay inside</h3><p>Decision D1-a: preserve every in-program check and checked arithmetic. No transfer of checks to the runtime. Publish misses as well as improvements.</p></div>
+    <div class="card"><h3>Four research lanes</h3><p><a href="https://github.com/Solizardking/Crust/issues/466">Register pressure</a> · <a href="https://github.com/Solizardking/Crust/issues/467">Instruction selection</a> · <a href="https://github.com/Solizardking/Crust/issues/468">Performance profiles</a> · <a href="https://github.com/Solizardking/Crust/issues/469">Independent validation</a>.</p></div>
+    <div class="card"><h3>Evidence wins</h3><p>Report all three medians, worst cases, refused calls, proof receipt and source/ELF hashes. <a href="https://github.com/Solizardking/Crust/issues/465">Round 4 rules and tracking ↗</a></p></div>
   </div>
 </section>
 
@@ -141,18 +141,19 @@
 </section>
 
 <section id="enter" aria-labelledby="h-enter">
-  <div class="head"><h2 id="h-enter">Enter in three steps.</h2><p>Scoring a program takes about a minute, with no key, network or SOL.</p></div>
+  <div class="head"><h2 id="h-enter">Enter in three steps.</h2><p>Build and replay locally on synthetic fixtures. No key, network or SOL needed for the replay.</p></div>
   <ol class="steps">
     <li class="card"><h3>Write it</h3><p>Implement <code>buy</code>, <code>sell</code> and <code>claim_fees</code> from <a href="https://github.com/Solizardking/Crust/blob/main/examples/launchpad/launchpad.crust">launchpad.crust</a>, with the same accounts, checks and results. <a href="https://github.com/Solizardking/Crust/blob/main/examples/launchpad/rust/src/lib.rs">Our Rust version</a> and <a href="https://github.com/Solizardking/Crust/tree/main/examples/launchpad/entries">past entries</a> are working starts.</p></li>
     <li class="card"><h3>Score it</h3><p>Run it on the same calls as ours, from a copy of the repository. Your numbers appear under <code>rust</code>, whatever language you used.</p>
       <div class="cmd"><code id="c-pip">pip install z3-solver==5.5.0 solders==0.29.0</code><button class="btn small" type="button" data-copy="c-pip">Copy</button></div>
       <div class="cmd"><code id="c-run">python3 -m native.launchpad_replay --cases 20000 --rust your_program.so --out my-result.json</code><button class="btn small" type="button" data-copy="c-run">Copy</button></div></li>
-    <li class="card"><h3>Send it</h3><p>Open a pull request that adds <code>examples/launchpad/entries/your-name/</code> with your source and <code>my-result.json</code>. We rebuild it, run it again and list it here, win or lose.</p></li>
+    <li class="card"><h3>Send it</h3><p>Open a pull request with original source, reproducible build, source/ELF hashes, <code>my-result.json</code> and a scoped proof receipt. Link <a href="https://github.com/Solizardking/Crust/issues/465">#465</a>. Maintainers replay before adding validated entries; losses and regressions stay visible.</p></li>
   </ol>
-  <h3 class="sub">Four rules</h3>
+  <h3 class="sub">Round 4 rules</h3>
   <ul class="gaps">
     <li><b>Same answers.</b> All <span data-cu="facts.cases">20,000</span> trades match, with the default seed.</li>
     <li><b>Same refusals.</b> All <span data-cu="facts.bad_calls">52</span> bad calls fail, and so does everything else the source refuses. We also read each entry, because <span data-cu="facts.bad_calls">52</span> calls can't cover everything.</li>
+    <li><b>D1-a.</b> All existing checks stay in-program. Checked arithmetic and error semantics must be preserved.</li>
     <li><b>General code.</b> No special cases for the test's seed, keys or amounts.</li>
     <li><b>Anyone can rebuild it.</b> Include the source, a lock file, the build command with tool versions, and the program's SHA-256.</li>
   </ul>

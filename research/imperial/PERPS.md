@@ -1,0 +1,9 @@
+# Crust Perps | research plan
+Objective: make Solana perpetuals research reproducible, not create a trading agent. Reuse https://github.com/Solizardking/percolator-crust and established proof-oriented models, https://github.com/Solizardking/lean-solana-client and owner Imperial adapter described in imperial.md. Separate external documentation from implemented code and verified evidence.
+
+1. Build offline fictional accounting types and fixed-point units. Model fee and funding accounting and conservation using tiny synthetic examples and checked arithmetic; compare independent integer reference. No actual positions, trading advice, keys or orders.
+2. Add deterministic event/replay formats, timestamp ordering, explicit rejection semantics, bounded inputs and failure reporting. Keep protocol-specific models independent.
+3. Measure parsing, arithmetic and serialization on identical local workload with separate compile and replay timings. Never call mainnet or public trading endpoints for testing.
+4. Add a static evidence view for fictional market stats, mock quote/fee/funding receipts and provenance. Never imply a live router, quote validity, custody, returns or a production proof.
+5. Proposed open developer tracks: PERPS-01 record schema/provenance; PERPS-02 fictional accounting parity; PERPS-03 replay receipts; PERPS-04 host performance; PERPS-05 independent review. Each can be 0.25 SOL only after approval; no budget commitment here. No security challenge/exploit reproduction or target-specific vulnerability research. No transaction signing, broadcast, real funding, deployments or trade placement.
+6. Reuse existing proof and claim systems; keep source, exact artifact and model labels distinct. Open draft PRs; include source license, DCO and AI usage; review before merge. Claims only through official portal under original terms, no DMs.

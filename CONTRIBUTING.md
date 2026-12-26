@@ -85,3 +85,7 @@ We love celebrating the developers and researchers behind Crust. If you would li
 
 Maintainers must not infer a handle from a GitHub username or tag anyone without their explicit opt-in. Record only the public handle, GitHub account identity and opt-in comment reference; honor corrections and withdrawals before future posts. Recognition is optional and never affects bounty eligibility, acceptance, rewards, or the claim process. Do not share wallet addresses, private contact details or other personal information in the recognition thread.
 
+
+## Bounty participation
+
+For newly opened bounty tracks, star and fork [Crust](https://github.com/Solizardking/Crust) before requesting activation, as disclosed in the individual bounty terms. One active slot per GitHub account; wait for a maintainer, then supply reproducible work. Earlier awards keep their original terms. Stars and forks alone never count as completed work or guarantee payment.
