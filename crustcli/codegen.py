@@ -8,6 +8,17 @@ import sys
 ROOT = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent.parent))
 
 TEMPLATES: dict[str, dict] = {
+    "solana-piggy-bank": {
+        "id": "solana-piggy-bank",
+        "title": "A Checked Piggy Bank",
+        "chain": "solana",
+        "kind": "sbpf",
+        "target": "sbpf-program",
+        "filename": "piggy_bank.crust",
+        "description": "Add coins without exceeding the chosen cap. Compile and prove with crust program.",
+        "source_path": "examples/programs/piggy_bank.crust",
+        "params": [],
+    },
     "solana-program": {
         "id": "solana-program",
         "title": "Your Own Proved Solana Program",
