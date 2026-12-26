@@ -4,7 +4,7 @@ One process serves every public Crust site. `studio/gateway.py` picks the site f
 
 | Address | What it serves |
 | --- | --- |
-| `https://crust.trade` | The website in `site/`, plus `/SKILL.md`, `/CRUST.md`, `/llms.txt` and `/install.sh` |
+| `https://crust.trade` | The website in `site/`, plus `/SKILL.md`, `/CRUST.md`, `/llms.txt`, `/competition.md` and `/install.sh` |
 | `https://crust.trade/mcp` | The MCP server with Clerk OAuth. POST only |
 | `https://studio.crust.trade` | Crust Studio |
 | `https://benchmarks.crust.trade` | `site/benchmarks.html`, the live benchmark page |
