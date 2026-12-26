@@ -110,7 +110,7 @@ def main():
     lines += [f"C {v}" for v in COMPACT_VALUES]
     lines += [f"T {encoded[0][:79].hex()}", f"T {(encoded[0] + b'0').hex()}"]
     proc = subprocess.run(
-        ["cargo", "run", "--quiet", "--manifest-path",
+        ["cargo", "run", "--quiet", "--offline", "--manifest-path",
          str(HERE / "rust-harness" / "Cargo.toml")],
         input="\n".join(lines) + "\n", capture_output=True, text=True)
     if proc.returncode != 0:

@@ -37,8 +37,10 @@ block-header fields — version (raw 32-bit pattern), time, bits, nonce, the
 
 ## Reproduce
 
-From the Crust checkout (needs Python 3 and a Rust toolchain; first cargo
-run fetches the pinned rust-bitcoin rev):
+From the Crust checkout (needs Python 3 and a Rust toolchain; no network:
+the pinned rust-bitcoin crates are vendored under
+`rust-harness/vendor/` at rev `8f7d59ae…`, see
+`rust-harness/vendor/VENDOR-MANIFEST.json`, and cargo runs `--offline`):
 
     python3 evidence/btcr3-header-repr-creasylol/run_evidence.py
 
