@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T17:42:29Z",
+  "snapshot": "2026-12-26T17:53:10Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -691,9 +691,11 @@
           "slot_id": "PERPS-03",
           "title": "Crust Perps: replay receipts",
           "issue": "https://github.com/Solizardking/Crust/issues/761",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/778",
+            "https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415",
             "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
           ]
         }

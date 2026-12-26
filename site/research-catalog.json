@@ -1093,12 +1093,14 @@
       "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/761",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/778",
+        "https://github.com/Solizardking/Crust/pull/778#issuecomment-8099491415",
         "https://github.com/Solizardking/Crust/issues/761#issuecomment-8098918474"
       ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Perps: replay receipts"
     },
     {
@@ -1958,5 +1960,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-26T17:42:29Z"
+  "snapshot": "2026-12-26T17:53:10Z"
 }
