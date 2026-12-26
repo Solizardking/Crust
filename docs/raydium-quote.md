@@ -69,8 +69,9 @@ same results as the source on 12,764 cases chosen for the limits, so they appear
 
 ## Not covered
 
-- Raydium's deployed program, or its code compiled to sBPF.
-- Exact-out swaps, which have [their own comparison](../evidence/ray01-exact-out/README.md), and mints with a
-  Token-2022 transfer fee.
+- Raydium's deployed program. A quote-only sBPF build of exact-out is in the
+  [exact-out follow-up](../evidence/ray01-exact-out/README.md).
+- Exact-out swaps, which have [their own comparison](../evidence/ray01-exact-out/README.md). Token-2022
+  inverse fees are modelled there; the composed swap is not proved.
 - Pool accounts, pool status, open time and token transfers. No pool was forked and no liquidity is involved.
 - This is not a security audit, and Raydium has not reviewed or endorsed it.

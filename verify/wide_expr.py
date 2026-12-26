@@ -31,7 +31,7 @@ MAX = (1 << 64) - 1
 HEADER = 120
 JUMPS = {0x1d: "eq", 0x15: "eq", 0x5d: "ne", 0x55: "ne", 0x2d: "gt", 0x25: "gt", 0x3d: "ge", 0x35: "ge",
          0xad: "lt", 0xa5: "lt", 0xbd: "le", 0xb5: "le"}
-ALU = {0x0: "add", 0x1: "sub", 0x2: "mul", 0x3: "div", 0x9: "mod", 0xb: "mov"}
+ALU = {0x0: "add", 0x1: "sub", 0x2: "mul", 0x3: "div", 0x9: "mod", 0xa: "xor", 0xb: "mov"}
 
 
 class Unproved(Exception):
@@ -111,22 +111,146 @@ class Terms:
 class Spec:
     """The checked meaning of the source: a value, and the condition that nothing traps."""
 
-    def __init__(self, terms, words, source):
-        fn = parse_source(source).items[0]
-        self.t, self.env, self.ok = terms, {n: words[i] for i, (n, _) in enumerate(fn.params)}, []
-        self.lets = []                           # each let's value, and the conditions up to it
+    def __init__(self, terms, words, source, outputs=None):
+        module = parse_source(source)
+        self.fns = {item.name: item for item in module.items if isinstance(item, A.FnDecl)}
+        fn = module.items[-1] if outputs else module.items[0]
+        self.outputs = list(outputs) if outputs else [fn.name]
+        self.t, self.words = terms, words
+        self.env = {n: words[i] for i, (n, _) in enumerate(fn.params)}
+        self.ok = []
+        for i, (_, typ) in enumerate(fn.params):
+            if typ == "bool":
+                self.ok.append(words[i] <= 1)
+        self.lets = []
+        self.values = []
+        for name in self.outputs:
+            self.values.append(self.call(self.fns[name], [words[i] for i in range(len(fn.params))]))
+        self.value = self.values[0]
+        self.name = fn.name
+        # Straight-line cuts still look at the entry function's lets.
+        if not outputs and len(self.fns) == 1 and not fn.body.stmts == []:
+            saved_env, saved_ok = dict(self.env), list(self.ok)
+            self.env = {n: words[i] for i, (n, _) in enumerate(fn.params)}
+            self.ok = list(saved_ok)
+            for stmt in fn.body.stmts:
+                if isinstance(stmt, A.Let):
+                    self.env[stmt.name] = self.eval(stmt.expr)
+                    self.lets.append((self.env[stmt.name], list(self.ok)))
+            self.env, self.ok = saved_env, saved_ok
+
+    def call(self, fn, args):
+        saved_env, saved_ok = self.env, self.ok
+        self.env = {n: args[i] for i, (n, _) in enumerate(fn.params)}
+        # Traps inside a call are traps of the caller.
         for stmt in fn.body.stmts:
             self.env[stmt.name] = self.eval(stmt.expr)
-            self.lets.append((self.env[stmt.name], list(self.ok)))
-        self.value = self.eval(fn.body.tail)
-        self.name = fn.name
+        value = self.eval(fn.body.tail)
+        self.env = saved_env
+        return value
+
+    def eval_bool(self, node):
+        if isinstance(node, A.BoolLit):
+            return z3.BoolVal(node.value)
+        if isinstance(node, A.Ident):
+            return self.env[node.name] != 0
+        if isinstance(node, A.Unary) and node.op == "!":
+            return z3.Not(self.eval_bool(node.expr))
+        if isinstance(node, A.BinOp) and node.op == "&&":
+            return z3.And(self.eval_bool(node.left), self.eval_bool(node.right))
+        if isinstance(node, A.BinOp) and node.op == "||":
+            return z3.Or(self.eval_bool(node.left), self.eval_bool(node.right))
+        if isinstance(node, A.Compare):
+            left = self.eval(node.first) if getattr(node.first, "typ", "u64") != "bool" else self.eval_bool(node.first)
+            for op, rhs in node.ops:
+                right = self.eval(rhs) if getattr(rhs, "typ", "u64") != "bool" else self.eval_bool(rhs)
+                pred = {"==": left == right, "!=": left != right, "<": left < right,
+                        "<=": left <= right, ">": left > right, ">=": left >= right}[op]
+                left = right
+            return pred
+        if isinstance(node, A.If):
+            return self.eval_bool_if(node)
+        if isinstance(node, A.Call) and node.name in self.fns:
+            args = [self.eval_bool(a) if t == "bool" else self.eval(a)
+                    for a, (_, t) in zip(node.args, self.fns[node.name].params)]
+            # bool results are 0/1 integers when used as values; as conditions, nonzero.
+            return self.call_bool(self.fns[node.name], args)
+        raise Unproved("unmodelled bool expression")
+
+    def call_bool(self, fn, args):
+        saved = self.env
+        self.env = {n: args[i] for i, (n, _) in enumerate(fn.params)}
+        for stmt in fn.body.stmts:
+            self.env[stmt.name] = self.eval(stmt.expr) if stmt.expr.typ != "bool" else self.eval_bool(stmt.expr)
+        value = self.eval_bool(fn.body.tail)
+        self.env = saved
+        return value
+
+    def eval_bool_if(self, node):
+        cond = self.eval_bool(node.cond)
+        # Both sides are evaluated for the term; trap conditions are guarded below.
+        then_ok_start = len(self.ok)
+        then_v = self.block_bool(node.then)
+        then_ok = self.ok[then_ok_start:]
+        del self.ok[then_ok_start:]
+        else_v = (self.eval_bool_if(node.otherwise) if isinstance(node.otherwise, A.If)
+                  else self.block_bool(node.otherwise))
+        else_ok = self.ok[then_ok_start:]
+        del self.ok[then_ok_start:]
+        self.ok += [z3.Implies(cond, c) for c in then_ok]
+        self.ok += [z3.Implies(z3.Not(cond), c) for c in else_ok]
+        return z3.If(cond, then_v, else_v)
+
+    def block_bool(self, block):
+        saved = dict(self.env)
+        for stmt in block.stmts:
+            self.env[stmt.name] = (self.eval_bool(stmt.expr) if stmt.expr.typ == "bool"
+                                   else self.eval(stmt.expr))
+        value = self.eval_bool(block.tail)
+        self.env = saved
+        return value
+
+    def block_u64(self, block):
+        saved = dict(self.env)
+        for stmt in block.stmts:
+            self.env[stmt.name] = (self.eval_bool(stmt.expr) if stmt.expr.typ == "bool"
+                                   else self.eval(stmt.expr))
+        value = self.eval(block.tail)
+        self.env = saved
+        return value
 
     def eval(self, node):
         t = self.t
         if isinstance(node, A.IntLit):
             return z3.IntVal(node.value)
+        if isinstance(node, A.BoolLit):
+            return z3.IntVal(1 if node.value else 0)
         if isinstance(node, A.Ident):
-            return self.env[node.name] if node.name in self.env else z3.IntVal(MAX)
+            v = self.env[node.name] if node.name in self.env else z3.IntVal(MAX)
+            return v
+        if isinstance(node, A.If):
+            cond = self.eval_bool(node.cond)
+            start = len(self.ok)
+            then_v = self.block_u64(node.then)
+            then_ok = self.ok[start:]
+            del self.ok[start:]
+            else_v = (self.eval(node.otherwise) if isinstance(node.otherwise, A.If)
+                      else self.block_u64(node.otherwise))
+            else_ok = self.ok[start:]
+            del self.ok[start:]
+            self.ok += [z3.Implies(cond, c) for c in then_ok]
+            self.ok += [z3.Implies(z3.Not(cond), c) for c in else_ok]
+            return z3.If(cond, then_v, else_v)
+        if isinstance(node, A.Compare) or (isinstance(node, A.BinOp) and node.op in ("&&", "||")) \
+                or isinstance(node, A.Unary):
+            return z3.If(self.eval_bool(node), 1, 0)
+        if isinstance(node, A.Call) and node.name in self.fns:
+            args = []
+            for arg, (_, typ) in zip(node.args, self.fns[node.name].params):
+                args.append(self.eval_bool(arg) if typ == "bool" else self.eval(arg))
+            # bool args stored as 0/1 for the callee environment
+            args = [z3.If(a, 1, 0) if z3.is_bool(a) else a for a in args]
+            return self.call(self.fns[node.name], args)
         if isinstance(node, A.Call):
             a, b, d = map(self.eval, node.args)
             n = t.mul(a, b)
@@ -165,7 +289,7 @@ def helper_is_contained(code, start):
             raise Unproved("the muldiv subroutine jumps out")
 
 
-def prove(source, image, timeout_ms=20_000, cuts=()):
+def prove(source, image, timeout_ms=20_000, cuts=(), outputs=None):
     """Prove that ``image`` is ``source``, or raise Unproved.
 
     Paths multiply when a source divides often. ``cuts`` lists (instruction, stack slot), one per
@@ -186,7 +310,8 @@ def prove(source, image, timeout_ms=20_000, cuts=()):
             solver.add(v >= 0, v < 1 << 8 * size)
         return memory[off, size]
     words = [field(IX + 8 + 8 * i) for i in range(10)]
-    spec = Spec(terms, words, source)
+    spec = Spec(terms, words, source, outputs)
+    n_out = len(spec.values)
     account = z3.And(field(0) == 1, field(10, 1) == 1, field(88) == 48, field(IX) == 80,
                      *[field(48 + j) == field(IX + 88 + j) for j in range(0, 32, 8)])
     valid = z3.And(account, *spec.ok)
@@ -264,9 +389,13 @@ def prove(source, image, timeout_ms=20_000, cuts=()):
             if op == 0x95:
                 code_out = literal(z3.simplify(integer(value(0))))
                 if code_out == 0:
-                    if s.out is None:
+                    if s.out is None or (isinstance(s.out, dict) and len(s.out) != n_out):
                         raise Unproved("accepts without writing the result")
-                    settle(s, z3.Not(z3.And(valid, s.out == spec.value)), "accepted, but the source differs")
+                    if isinstance(s.out, dict):
+                        matched = z3.And(*[s.out[i] == spec.values[i] for i in range(n_out)])
+                    else:
+                        matched = s.out == spec.value
+                    settle(s, z3.Not(z3.And(valid, matched)), "accepted, but the source differs")
                     counts["accepting"] += 1
                 elif code_out == 1:
                     if s.out is not None:
@@ -307,8 +436,18 @@ def prove(source, image, timeout_ms=20_000, cuts=()):
             elif op == 0x7b:
                 if s.reg[dst] == FRAME and -512 <= off < 0 and off % 8 == 0:
                     s.stack[off] = value(src)
-                elif s.reg[dst] == INPUT and off == OUT and s.out is None:
-                    s.out = value(src)
+                elif s.reg[dst] == INPUT and off >= OUT and (off - OUT) % 8 == 0 and (off - OUT) // 8 < n_out:
+                    idx = (off - OUT) // 8
+                    if n_out == 1:
+                        if s.out is not None:
+                            raise Unproved("store to unmodelled memory")
+                        s.out = value(src)
+                    else:
+                        if s.out is None:
+                            s.out = {}
+                        if idx in s.out:
+                            raise Unproved("store to unmodelled memory")
+                        s.out[idx] = value(src)
                 else:
                     raise Unproved("store to unmodelled memory")
             elif op == 0x05:
@@ -329,6 +468,12 @@ def prove(source, image, timeout_ms=20_000, cuts=()):
                 elif name == "mul":
                     n = terms.mul(a, b)
                     s.reg[dst] = n if ask(s, n > MAX) == z3.unsat else terms.low(n)
+                elif name == "xor":
+                    s.reg[dst] = a + b - 2 * terms.mul(a, b) if False else None
+                    # 0/1 xor 1 is enough for bool not; model the two values the lowering uses.
+                    s.reg[dst] = z3.If(z3.And(a <= 1, b <= 1), z3.If(a == b, 0, 1), terms.low(a))
+                    if ask(s, z3.Or(a > 1, b > 1)) != z3.unsat:
+                        raise Unproved("xor outside the bool lowering")
                 else:                            # split on wrapping, so each path has plain sums
                     total = z3.simplify(a + b if name == "add" else a - b)
                     wraps = total > MAX if name == "add" else total < 0

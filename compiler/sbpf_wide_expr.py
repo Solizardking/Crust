@@ -52,16 +52,24 @@ def _calls(node):
     return False
 
 
-def compile_wide_expr(source, spill_params=False, cuts=None):
+def compile_wide_expr(source, spill_params=False, cuts=None, outputs=None):
     """Compile one straight-line u64 function to an sBPF ELF.
 
     Parameters are read from the instruction where they are used (r1 survives
     every emitted call).  ``spill_params`` restores the earlier lowering, which
     first copies every parameter to the frame; it is kept for measurement.
     A list given as ``cuts`` receives (instruction, stack slot) after each let:
-    hints for ``verify.wide_expr``, which checks them. The bytes do not change."""
+    hints for ``verify.wide_expr``, which checks them. The bytes do not change.
+    ``outputs`` names one to six u64 functions that share the last function's
+    parameters; each result is written to the next word of the output account.
+    Helper functions, bool parameters and ``if`` are lowered only on that path."""
     mod = parse_source(source)
     check_module(mod)
+    from .sbpf_wide_rich import compile_rich, needs_rich
+    if needs_rich(mod, outputs):
+        if spill_params or cuts is not None:
+            raise CompileError("spill_params and cuts apply to the straight-line lowering")
+        return compile_rich(mod, outputs)
     if len(mod.items) != 1 or not isinstance(mod.items[0], A.FnDecl):
         raise CompileError("sbpf-wide-expr expects one function")
     fn = mod.items[0]

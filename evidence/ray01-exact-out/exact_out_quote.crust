@@ -1,0 +1,76 @@
+// Exact-out quote and the fee split, as one native program.
+// Arguments match the comparison: x y out trade creator protocol fund on maximum.
+// Results, in order: gross input, trade fee, protocol fee, fund fee, creator fee,
+// output reserve after the swap. Defined only when exact_out accepts.
+
+fn before_fee(amount: u64, rate: u64) -> u64 { ceildiv(amount, 1000000, 1000000 - rate) }  // pragma: allowlist secret
+
+fn input_rate(trade_rate: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    if creator_on_input { trade_rate + creator_rate } else { trade_rate }
+}
+
+fn taken(out: u64, creator_rate: u64, creator_on_input: bool) -> u64 {
+    if creator_on_input { out } else { before_fee(out, creator_rate) }
+}
+
+fn quote(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, protocol_rate: u64,
+         fund_rate: u64, creator_on_input: bool, maximum: u64) -> u64 {
+    let on = creator_on_input;
+    let input_rate_set = 1 / (input_rate(trade_rate, creator_rate, on) + (if on { 0 } else { 1 }));
+    let out_set = 1 / out;
+    let gone = taken(out, creator_rate, on);
+    let net = ceildiv(x, gone, y - gone);
+    let gross = ceildiv(net, 1000000, 1000000 - input_rate(trade_rate, creator_rate, on));  // pragma: allowlist secret
+    let gross_set = 1 / gross;
+    let below_maximum = maximum - gross;
+    let _protocol = protocol_rate;
+    let _fund = fund_rate;
+    gross
+}
+
+fn trade_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, protocol_rate: u64,
+             fund_rate: u64, creator_on_input: bool, maximum: u64) -> u64 {
+    let gross = quote(x, y, out, trade_rate, creator_rate, protocol_rate, fund_rate,
+                      creator_on_input, maximum);
+    let net = taken(out, creator_rate, creator_on_input);
+    let swapped = ceildiv(x, net, y - net);
+    let fee = before_fee(swapped, input_rate(trade_rate, creator_rate, creator_on_input)) - swapped;
+    let _g = gross;
+    if creator_on_input {
+        fee - muldiv(fee, creator_rate, trade_rate + creator_rate)
+    } else { fee }
+}
+
+fn protocol_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, protocol_rate: u64,
+                fund_rate: u64, creator_on_input: bool, maximum: u64) -> u64 {
+    muldiv(trade_fee(x, y, out, trade_rate, creator_rate, protocol_rate, fund_rate,
+                     creator_on_input, maximum), protocol_rate, 1000000)  // pragma: allowlist secret
+}
+
+fn fund_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, protocol_rate: u64,
+            fund_rate: u64, creator_on_input: bool, maximum: u64) -> u64 {
+    muldiv(trade_fee(x, y, out, trade_rate, creator_rate, protocol_rate, fund_rate,
+                     creator_on_input, maximum), fund_rate, 1000000)  // pragma: allowlist secret
+}
+
+fn creator_fee(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64, protocol_rate: u64,
+               fund_rate: u64, creator_on_input: bool, maximum: u64) -> u64 {
+    let gross = quote(x, y, out, trade_rate, creator_rate, protocol_rate, fund_rate,
+                      creator_on_input, maximum);
+    let _g = gross;
+    if creator_on_input {
+        let net = taken(out, creator_rate, true);
+        let swapped = ceildiv(x, net, y - net);
+        let fee = before_fee(swapped, trade_rate + creator_rate) - swapped;
+        muldiv(fee, creator_rate, trade_rate + creator_rate)
+    } else { taken(out, creator_rate, false) - out }
+}
+
+fn output_reserve_after(x: u64, y: u64, out: u64, trade_rate: u64, creator_rate: u64,
+                        protocol_rate: u64, fund_rate: u64, creator_on_input: bool,
+                        maximum: u64) -> u64 {
+    let gross = quote(x, y, out, trade_rate, creator_rate, protocol_rate, fund_rate,
+                      creator_on_input, maximum);
+    let _g = gross;
+    y - taken(out, creator_rate, creator_on_input)
+}

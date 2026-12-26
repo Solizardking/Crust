@@ -1,0 +1,89 @@
+{
+ "schema": "crust/ray01-exact-out-followup/v1",
+ "cases": 2184,
+ "overflow_accepted_by_raydium_curve": 6,
+ "checked_refused_those_overflow_cases": 6,
+ "original_quote_elf": {
+  "bytes": 2472,
+  "sha256": "ddf2945e38423ebaf96d34c16ee1230f342f8f05d2e6fb81b88946e8fe0fe497"
+ },
+ "checked_quote": {
+  "elf_bytes": 2512,
+  "sha256": "05b48ae91c0a249dc12875c3a84b4c4c8857b91334b4ba0c5cad60238d7fd27b",
+  "z3": {
+   "status": "proved",
+   "paths": 624,
+   "accepting": 128,
+   "rejecting": 496
+  },
+  "comparison": {
+   "mismatches": 0,
+   "accepted": 1560,
+   "refused": 624,
+   "compute_units_when_accepted": {
+    "cases": 1560,
+    "mean": 184.7,
+    "max": 358
+   }
+  }
+ },
+ "fee_program": {
+  "elf_bytes": 20656,
+  "sha256": "6337a7b8c9427b4160d4e329053fbecd6986290f4a82d4fc8b91e52c898a0018",
+  "outputs": [
+   "quote",
+   "trade_fee",
+   "protocol_fee",
+   "fund_fee",
+   "creator_fee",
+   "output_reserve_after"
+  ],
+  "z3": "unresolved: the six-result proof did not finish",
+  "comparison": {
+   "mismatches": 0,
+   "accepted": 1566,
+   "refused": 618,
+   "compute_units_when_accepted": {
+    "cases": 1566,
+    "mean": 2230.6,
+    "max": 3937
+   }
+  },
+  "fee_conservation_failures_on_host_answers": 0
+ },
+ "crust_quote_comparison": {
+  "mismatches": 0,
+  "accepted": 1566,
+  "refused": 618,
+  "compute_units_when_accepted": {
+   "cases": 1566,
+   "mean": 179.7,
+   "max": 353
+  }
+ },
+ "token2022_inverse_fee": {
+  "cases": 1575,
+  "mismatches": 0,
+  "note": "interpreter against the 3d69122 inverse-fee rule; overflow refuses"
+ },
+ "raydium_sbf": {
+  "elf_bytes": 9320,
+  "sha256": "89c335abfc18a7d5031f58cfc5480e8c831bd94a3e90e0b57db4a828a7207102",
+  "mismatches": 0,
+  "accepted": 1566,
+  "refused": 618,
+  "compute_units_when_accepted": {
+   "cases": 1566,
+   "mean": 854.2,
+   "max": 1300
+  },
+  "scope": "quote-only swap_base_output math, not the deployed Anchor program"
+ },
+ "muldiv": {
+  "lean": "MulDiv.lean: limb product, fast path, overflow path, base-2^32 schoolbook",
+  "still_assumed": [
+   "normalisation and Knuth digit correction when the divisor is at least 2^32",
+   "that the emitted helper bytes implement emit_muldiv"
+  ]
+ }
+}
