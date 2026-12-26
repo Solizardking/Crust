@@ -729,7 +729,7 @@ class _Gen:
         return Divider(entry, start, split, normal, done, overflow, (done + 1, overflow + 1))
 
 
-def compile_program(source, network="both", optimize=False):
+def compile_program(source, network="both", optimize=False, base_dir=None):
     """Compile checked source. Returns a ``Build`` with the ELF and hints for the prover.
 
     ``network`` is the compile-time target: "both" (the default) emits a layout
@@ -737,7 +737,7 @@ def compile_program(source, network="both", optimize=False):
     network's layout, so the ELF is smaller and runs only there.
     ``optimize`` keeps values in registers; see ``program_opt``.
     """
-    program = parse_program(source)
+    program = parse_program(source, base_dir)
     gen = _Gen(program, network_sizes(network), optimize)
     divider = gen.build()
     try:
