@@ -1,0 +1,308 @@
+{
+  "schema_version": "mpl02-inert-directory-v2",
+  "scope_notice": "Offline synthetic fixtures only. Fictional identities and inert service descriptions; no real agents, wallets, keys, live URLs, payments, or on-chain registration.",
+  "revision_domain": {
+    "type": "integer",
+    "min_inclusive": 1,
+    "max_inclusive": 1000000,
+    "invalid_verdict": "err_revision_out_of_range",
+    "note": "Booleans, strings, floats, negative integers, 0, and integers > 1000000 are rejected identically across all four tracks."
+  },
+  "field_classification": {
+    "validated_fields": [
+      "agent_id (non-empty trimmed string, unique across valid_directory)",
+      "display_name (non-empty trimmed string)",
+      "revision (integer in [1, 1000000], booleans excluded)",
+      "status (must be in allowed_statuses: active | deprecated | draft)",
+      "service_kind (must be in allowed_services: metadata-lint | fixture-diff | receipt-verify | schema-audit)",
+      "endpoint (URI scheme before '://' must equal 'inert')",
+      "declared_digest (when provided on negative controls, must match canonical full-record SHA-256)"
+    ],
+    "descriptive_only_fields": [
+      "service_summary (free-text fictional description; included in canonical SHA-256 digest, not semantically validated)",
+      "capabilities (descriptive list of inert tags; included in canonical SHA-256 digest, not semantically validated)",
+      "grants_authority (fixture readability marker only; authority invariant is enforced unconditionally as false by evaluators regardless of input field)"
+    ]
+  },
+  "pinned_references": {
+    "upstream_repo": "https://github.com/Solizardking/Crust",
+    "upstream_commit": "54f7112abdf0c8fc07a200c3fbe3aa8a4887ad6d",
+    "issue_slot": "https://github.com/Solizardking/Crust/issues/587",
+    "research_track": "https://github.com/Solizardking/Crust/issues/585",
+    "design_proposal": "https://github.com/Solizardking/Crust/issues/582",
+    "metaplex_registry_doc": "https://www.metaplex.com/docs/smart-contracts/mpl-agent",
+    "metaplex_register_doc": "https://www.metaplex.com/docs/agents/register-agent",
+    "retrieved_utc": "2026-12-25"
+  },
+  "allowed_statuses": ["active", "deprecated", "draft"],
+  "allowed_services": ["metadata-lint", "fixture-diff", "receipt-verify", "schema-audit"],
+  "valid_directory": [
+    {
+      "agent_id": "mock:agent:alder-01",
+      "display_name": "Alder Metadata Linter (Fictional)",
+      "revision": 2,
+      "status": "active",
+      "service_kind": "metadata-lint",
+      "service_summary": "Checks synthetic agent metadata JSON fields against local inert schema rules.",
+      "endpoint": "inert://local/alder-01/metadata-lint",
+      "capabilities": ["json-canonical-check", "required-fields-check"],
+      "grants_authority": false
+    },
+    {
+      "agent_id": "mock:agent:birch-02",
+      "display_name": "Birch Fixture Differ (Fictional, min revision boundary=1)",
+      "revision": 1,
+      "status": "active",
+      "service_kind": "fixture-diff",
+      "service_summary": "Compares canonical fixture digests across two offline evaluators (lower revision boundary=1).",
+      "endpoint": "inert://local/birch-02/fixture-diff",
+      "capabilities": ["canonical-sort-check", "digest-compare"],
+      "grants_authority": false
+    },
+    {
+      "agent_id": "mock:agent:cedar-03",
+      "display_name": "Cedar Receipt Verifier (Fictional)",
+      "revision": 4,
+      "status": "active",
+      "service_kind": "receipt-verify",
+      "service_summary": "Recomputes SHA-256 digests on local offline evidence receipts.",
+      "endpoint": "inert://local/cedar-03/receipt-verify",
+      "capabilities": ["sha256-replay", "negative-control-check"],
+      "grants_authority": false
+    },
+    {
+      "agent_id": "mock:agent:dusk-04",
+      "display_name": "Dusk Legacy Schema Auditor (Fictional)",
+      "revision": 3,
+      "status": "deprecated",
+      "service_kind": "schema-audit",
+      "service_summary": "Retired v0 mock schema checker retained only for historical fixture replay.",
+      "endpoint": "inert://local/dusk-04/schema-audit",
+      "capabilities": ["legacy-field-map"],
+      "grants_authority": false
+    },
+    {
+      "agent_id": "mock:agent:elm-05",
+      "display_name": "Elm Draft Linter (Fictional)",
+      "revision": 1,
+      "status": "draft",
+      "service_kind": "metadata-lint",
+      "service_summary": "Unpublished draft metadata fixture used to test hidden-by-default directory lookup.",
+      "endpoint": "inert://local/elm-05/metadata-lint",
+      "capabilities": ["draft-preview-only"],
+      "grants_authority": false
+    },
+    {
+      "agent_id": "mock:agent:fern-06",
+      "display_name": "Fern Schema Auditor (Fictional, max revision boundary=1000000)",
+      "revision": 1000000,
+      "status": "active",
+      "service_kind": "schema-audit",
+      "service_summary": "Validates bounded inert record invariants at upper revision boundary 1000000 without network or signing hooks.",
+      "endpoint": "inert://local/fern-06/schema-audit",
+      "capabilities": ["invariant-check", "offline-only", "max-revision-boundary"],
+      "grants_authority": false
+    }
+  ],
+  "shuffled_order_indices": [4, 1, 5, 0, 3, 2],
+  "invalid_fixtures": [
+    {
+      "case_id": "neg_01_missing_id",
+      "expected_verdict": "err_missing_id",
+      "record": {
+        "agent_id": "",
+        "display_name": "Nameless ID Agent (Fictional)",
+        "revision": 1,
+        "status": "active",
+        "service_kind": "metadata-lint",
+        "service_summary": "Missing fictional identifier.",
+        "endpoint": "inert://local/missing-id",
+        "capabilities": ["json-canonical-check"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_02_duplicate_id",
+      "expected_verdict": "err_duplicate_id",
+      "record": {
+        "agent_id": "mock:agent:alder-01",
+        "display_name": "Alder Duplicate Shadow (Fictional)",
+        "revision": 5,
+        "status": "active",
+        "service_kind": "metadata-lint",
+        "service_summary": "Collides with existing mock:agent:alder-01 in the directory.",
+        "endpoint": "inert://local/alder-dup",
+        "capabilities": ["json-canonical-check"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_03_missing_name",
+      "expected_verdict": "err_missing_name",
+      "record": {
+        "agent_id": "mock:agent:ghost-07",
+        "display_name": "   ",
+        "revision": 1,
+        "status": "active",
+        "service_kind": "fixture-diff",
+        "service_summary": "Blank display name must be refused.",
+        "endpoint": "inert://local/ghost-07",
+        "capabilities": ["digest-compare"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_04_zero_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:zero-08",
+        "display_name": "Zero Revision Agent (Fictional)",
+        "revision": 0,
+        "status": "active",
+        "service_kind": "receipt-verify",
+        "service_summary": "Lower invalid boundary: revision 0 is below minimum 1.",
+        "endpoint": "inert://local/zero-08",
+        "capabilities": ["sha256-replay"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_05_bad_status",
+      "expected_verdict": "err_bad_status",
+      "record": {
+        "agent_id": "mock:agent:rogue-09",
+        "display_name": "Invalid Status Agent (Fictional)",
+        "revision": 1,
+        "status": "delegated-signer",
+        "service_kind": "schema-audit",
+        "service_summary": "Unsupported status value outside active/deprecated/draft.",
+        "endpoint": "inert://local/rogue-09",
+        "capabilities": ["invariant-check"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_06_unknown_service",
+      "expected_verdict": "err_unknown_service",
+      "record": {
+        "agent_id": "mock:agent:swap-10",
+        "display_name": "Unsupported Live-Trade Service (Fictional)",
+        "revision": 1,
+        "status": "active",
+        "service_kind": "live-swap-executor",
+        "service_summary": "Out-of-scope service kind outside the bounded inert catalog.",
+        "endpoint": "inert://local/swap-10",
+        "capabilities": ["out-of-scope"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_07_non_inert_endpoint",
+      "expected_verdict": "err_non_inert_endpoint",
+      "record": {
+        "agent_id": "mock:agent:live-11",
+        "display_name": "Non-Inert Endpoint Agent (Fictional)",
+        "revision": 1,
+        "status": "active",
+        "service_kind": "metadata-lint",
+        "service_summary": "External https endpoint violates offline inert fixture rule.",
+        "endpoint": "https://invalid.example/live-endpoint",
+        "capabilities": ["json-canonical-check"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_08_digest_mismatch",
+      "expected_verdict": "err_digest_mismatch",
+      "tamper_declared_digest": "0000000000000000000000000000000000000000000000000000000000000000",
+      "record": {
+        "agent_id": "mock:agent:tamper-12",
+        "display_name": "Tampered Digest Agent (Fictional)",
+        "revision": 2,
+        "status": "active",
+        "service_kind": "receipt-verify",
+        "service_summary": "Valid fields paired with mismatched declared SHA-256 digest.",
+        "endpoint": "inert://local/tamper-12",
+        "capabilities": ["sha256-replay"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_09_revision_above_max",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revmax-13",
+        "display_name": "Above-Max Revision Agent (Fictional)",
+        "revision": 1000001,
+        "status": "active",
+        "service_kind": "schema-audit",
+        "service_summary": "Upper invalid boundary: revision 1000001 exceeds max 1000000.",
+        "endpoint": "inert://local/revmax-13",
+        "capabilities": ["max-revision-boundary"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_10_negative_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revneg-14",
+        "display_name": "Negative Revision Agent (Fictional)",
+        "revision": -1,
+        "status": "active",
+        "service_kind": "fixture-diff",
+        "service_summary": "Negative revision -1 is outside integer domain [1, 1000000].",
+        "endpoint": "inert://local/revneg-14",
+        "capabilities": ["digest-compare"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_11_string_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revstr-15",
+        "display_name": "String Revision Agent (Fictional)",
+        "revision": "2",
+        "status": "active",
+        "service_kind": "metadata-lint",
+        "service_summary": "Non-integer string revision must be rejected identically across all four tracks.",
+        "endpoint": "inert://local/revstr-15",
+        "capabilities": ["required-fields-check"],
+        "grants_authority": false
+      }
+    },
+    {
+      "case_id": "neg_12_bool_revision",
+      "expected_verdict": "err_revision_out_of_range",
+      "record": {
+        "agent_id": "mock:agent:revbool-16",
+        "display_name": "Boolean Revision Agent (Fictional)",
+        "revision": true,
+        "status": "active",
+        "service_kind": "receipt-verify",
+        "service_summary": "Boolean true is not a valid integer revision (guards Python isinstance(True, int) pitfall).",
+        "endpoint": "inert://local/revbool-16",
+        "capabilities": ["sha256-replay"],
+        "grants_authority": false
+      }
+    }
+  ],
+  "lookup_queries": [
+    {"query_id": "q_01_active_hit", "agent_id": "mock:agent:alder-01", "include_inactive": false},
+    {"query_id": "q_02_deprecated_hidden", "agent_id": "mock:agent:dusk-04", "include_inactive": false},
+    {"query_id": "q_03_deprecated_shown", "agent_id": "mock:agent:dusk-04", "include_inactive": true},
+    {"query_id": "q_04_draft_hidden", "agent_id": "mock:agent:elm-05", "include_inactive": false},
+    {"query_id": "q_05_draft_shown", "agent_id": "mock:agent:elm-05", "include_inactive": true},
+    {"query_id": "q_06_unknown_miss", "agent_id": "mock:agent:does-not-exist-99", "include_inactive": true}
+  ],
+  "filter_queries": [
+    {"query_id": "f_01_all_active", "want_service": "*", "active_only": true},
+    {"query_id": "f_02_all_entries", "want_service": "*", "active_only": false},
+    {"query_id": "f_03_metadata_lint_active", "want_service": "metadata-lint", "active_only": true},
+    {"query_id": "f_04_metadata_lint_all", "want_service": "metadata-lint", "active_only": false},
+    {"query_id": "f_05_schema_audit_active", "want_service": "schema-audit", "active_only": true},
+    {"query_id": "f_06_schema_audit_all", "want_service": "schema-audit", "active_only": false},
+    {"query_id": "f_07_unknown_service_empty", "want_service": "nonexistent-service", "active_only": false}
+  ]
+}
