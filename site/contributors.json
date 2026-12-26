@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-26T14:11:05Z",
+  "snapshot": "2026-12-26T14:57:49Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -783,9 +783,11 @@
           "slot_id": "STK-03",
           "title": "Local stake bookkeeping accounting parity",
           "issue": "https://github.com/Solizardking/Crust/issues/549",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/631",
+            "https://github.com/Solizardking/Crust/pull/631#issuecomment-8095923325",
             "https://github.com/Solizardking/Crust/issues/549#issuecomment-8076030245"
           ]
         }
@@ -1254,9 +1256,11 @@
           "slot_id": "MPL-05",
           "title": "Crust × Metaplex: Developer onboarding",
           "issue": "https://github.com/Solizardking/Crust/issues/590",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/613",
+            "https://github.com/Solizardking/Crust/pull/613#issuecomment-8095927302",
             "https://github.com/Solizardking/Crust/issues/590#issuecomment-8075998589"
           ]
         }
@@ -1342,9 +1346,11 @@
           "slot_id": "MPL-03",
           "title": "Crust × Metaplex: Lifecycle teaching model",
           "issue": "https://github.com/Solizardking/Crust/issues/588",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/618",
+            "https://github.com/Solizardking/Crust/pull/618#issuecomment-8095925311",
             "https://github.com/Solizardking/Crust/issues/588#issuecomment-8075995944"
           ]
         }
