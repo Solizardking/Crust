@@ -83,7 +83,7 @@ Activated for bebek22-jpg in issue #764 (activation comment 8099863454, 2026-12-
 
 ### Method, tool versions, exact commands
 
-- Fetched 2026-12-26T18:23:45Z–18:26Z (UTC) with curl 8.5.0; hashes with sha256sum (GNU coreutils); text checks with grep; Python 3.12.3 was present but no repository code was executed for this verification (see pass/fail/not-run).  <!-- pragma: allowlist secret -->
+- Fetched 2026-12-26T18:23:45Z–18:26Z (UTC) with curl 8.5.0; hashes with sha256sum (GNU coreutils); text checks with grep; Python 3.12.3 / git 2.43.0; the repository replay/test commands were executed afterwards and passed (see pass/fail/not-run).  <!-- pragma: allowlist secret -->
 - Per URL: `curl -sL -o <file> -w "%{http_code} %{size_download} %{url_effective}" --max-time 60 <url>`, then `sha256sum <file>` and `grep -c "Page Not Found" <file>`.  <!-- pragma: allowlist secret -->
 
 ### Re-fetch log: the 17 URLs pinned above
@@ -148,16 +148,16 @@ The index lists 22 documentation pages. The 14 not pinned above were also fetche
 | Fetch of the remaining 14 index pages, availability incl. Page Not Found body check | pass — 14/14 HTTP 200, none not-found |  <!-- pragma: allowlist secret -->
 | Unavailable-but-200 pages recorded | pass — three `/trade/*.md` paths, re-confirmed |  <!-- pragma: allowlist secret -->
 | Historical encodings marked unverified unless restated | pass — none restated; `marketPrice` named without encoding |  <!-- pragma: allowlist secret -->
-| `python3 research/imperial-crust/python/replay.py` | not-run in this submission environment |
-| `python3 research/imperial-crust/python/replay.py --check` | not-run in this submission environment |
-| `python3 research/imperial-crust/tests/test_imp.py -v` | not-run in this submission environment |
+| `python3 research/imperial-crust/python/replay.py` | pass — exit 0, `mcp_evidence_status ok`, `evidence_sha256 137359aa8fb597812c6cec1612c8f05b52a65b4a92607fc80bd33d8a5d576ba2` (run 2026-12-26T18:35Z, Python 3.12.3, git 2.43.0) |
+| `python3 research/imperial-crust/python/replay.py --check` | pass — exit 0, `replay check ok`, same `evidence_sha256` |
+| `python3 research/imperial-crust/tests/test_imp.py -v` | pass — exit 0, 5 tests ran, `OK` |
 | Live Imperial API / OpenAPI / reference probing | not-run — prohibited by the lane; URLs recorded only |
 
 ### Limitations
 
 - This verifies the published documentation as fetched at the timestamps above, from one network vantage point. GitBook HTML can vary by client; the markdown pins are the stable reference, and the one HTML hash recorded here may differ for other clients.  <!-- pragma: allowlist secret -->
 - Endpoint field schemas, types, units on the wire, and nullability are not published on the narrative docs pages and were not probed; the matrix records them as unknown rather than inferred.
-- The replay/test commands from the issue were not run in this submission environment, so no claim is made about them here; they are listed as not-run above for the maintainer to run.
+- The replay/test commands from the issue were run after the initial submission (2026-12-26T18:35Z, Python 3.12.3) and all passed; see the pass/fail/not-run table. The regenerated `showcase/evidence.json` differed only in `latency_ns` timing values, so it was not committed.
 - Docs can change after the fetch timestamps; hashes pin the fetched bytes, not future content.
 
 ### AI disclosure
