@@ -14,6 +14,7 @@ on:
       - 'native/**'
       - 'stdlib/**'
       - 'benchmarks/loop/**'
+      - 'benchmarks/dgp01_lp_replay.py'
       - 'tests/test_bench_loop.py'
       - '.github/workflows/benchmark-loop.yml'
   pull_request:
@@ -23,6 +24,7 @@ on:
       - 'native/**'
       - 'stdlib/**'
       - 'benchmarks/loop/**'
+      - 'benchmarks/dgp01_lp_replay.py'
       - 'tests/test_bench_loop.py'
       - '.github/workflows/benchmark-loop.yml'
   workflow_dispatch:
@@ -124,8 +126,29 @@ jobs:
           path: results/
           retention-days: 7
 
+  dgp01:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - name: Rebuild and replay the pinned DGP-01 snapshot
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          python -m native.bench_loop dgp01 --workdir "$RUNNER_TEMP/dgp01" > results/dgp01.json
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: bench-dgp01
+          path: results/
+          retention-days: 7
+
   gate:
-    needs: [plan, load, search]
+    needs: [plan, load, search, dgp01]
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:

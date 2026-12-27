@@ -23,10 +23,14 @@ class BenchLoop(unittest.TestCase):
             n: dict(elf_bytes=t["elf_bytes"], compile_ms=1.0, search="0 rewrites in 1 rounds", candidate=None,
                     **({"fixed": dict(mismatches=0, cu_mean=t["cu_mean"], cu_max=t["cu_max"])} if "cu_mean" in t else {}))
             for n, t in self.base["targets"].items()}}
+        self.dgp01 = {"kind": "dgp01", "snapshot": self.base["dgp01"]["snapshot"],
+                      "runs": {n: dict(r, elf_sha256="0" * 64)
+                               for n, r in self.base["dgp01"]["runs"].items()}}
 
-    def gate(self, found=None, mismatches=0, expected=5):
+    def gate(self, found=None, mismatches=0, expected=5, **kw):
         loads = [{"kind": "load", "lanes": {"draft-amm": result(mismatches)}}]
-        return loop.gate(found or self.found, loads, self.base, expected)
+        kw.setdefault("dgp01", self.dgp01)
+        return loop.gate(found or self.found, loads, self.base, expected, **kw)
 
     def test_load_and_shards_grow_then_cap(self):
         plans = [loop.plan(n, "schedule") for n in (1, 2, 10, 20, 9999)]
@@ -60,6 +64,31 @@ class BenchLoop(unittest.TestCase):
         report = self.gate()
         self.assertTrue(report["passed"])
         self.assertEqual(len(report["improvements"]), 1)
+
+    def test_dgp01_missing_or_moved_lane_fails(self):
+        self.assertFalse(self.gate(dgp01=None)["passed"])
+        for edit in (lambda f: f.update(snapshot="0" * 40),
+                     lambda f: f["runs"].pop("pr808"),
+                     lambda f: f["runs"]["standard"].update(elf_bytes=9_800),
+                     lambda f: f["runs"]["optimized"].update(cu_total=2_935),
+                     lambda f: f["runs"]["pr808"].update(cu_refused=1_006)):
+            found = copy.deepcopy(self.dgp01)
+            edit(found)
+            self.assertFalse(self.gate(dgp01=found)["passed"], found)
+
+    def test_dgp01_smaller_elf_is_an_improvement(self):
+        found = copy.deepcopy(self.dgp01)
+        found["runs"]["standard"]["elf_bytes"] -= 8
+        report = self.gate(dgp01=found)
+        self.assertTrue(report["passed"], report["regressions"])
+        self.assertEqual(len([x for x in report["improvements"] if x.startswith("dgp01")]), 1)
+        self.assertIn("DGP-01 pinned snapshot", loop.markdown(report))
+
+    def test_update_keeps_the_dgp01_baseline(self):
+        base = loop.baseline_from(self.found, keep=self.base)
+        self.assertEqual(base["dgp01"], self.base["dgp01"])
+        moved = loop.baseline_from(self.found, keep=self.base, dgp01=self.dgp01)
+        self.assertEqual(moved["dgp01"], loop.dgp01_baseline(self.dgp01))
 
     def test_update_refuses_wrong_results(self):
         self.found["targets"]["draft-amm"]["fixed"]["mismatches"] = 1

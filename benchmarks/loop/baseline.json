@@ -141,5 +141,28 @@
    "cu_mean": 57.7395,
    "cu_max": 58
   }
+ },
+ "dgp01": {
+  "snapshot": "aafafdc7a7a5a01b29b4c164b0478b1b996f6158",
+  "runs": {
+   "standard": {
+    "elf_bytes": 9792,
+    "cu_mean": 235.0,
+    "cu_total": 2941,
+    "cu_refused": 1045
+   },
+   "optimized": {
+    "elf_bytes": 9736,
+    "cu_mean": 235.0,
+    "cu_total": 2934,
+    "cu_refused": 1045
+   },
+   "pr808": {
+    "elf_bytes": 6856,
+    "cu_mean": 218.43,
+    "cu_total": 2758,
+    "cu_refused": 1005
+   }
+  }
  }
 }
