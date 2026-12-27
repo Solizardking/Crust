@@ -1,0 +1,121 @@
+{
+  "bytes": {
+    "lemmas": {
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      }
+    },
+    "paths": 110,
+    "queries": 1882,
+    "status": "proved"
+  },
+  "elf_bytes": 3536,
+  "elf_sha256": "c20a21d92742c5fa86930ae02c56e5a68ea81fc759ed9681a1ae01ab8f27123f",
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "network": "both",
+  "program": "share_model",
+  "rules": [
+    {
+      "instruction": "initialize",
+      "line": 15,
+      "rule": "ensure pool.assets == pool.supply",
+      "status": "proved"
+    },
+    {
+      "instruction": "initialize",
+      "line": 8,
+      "rule": "always assets >= supply (pool: Pool)",
+      "status": "proved"
+    },
+    {
+      "instruction": "credit_units",
+      "line": 22,
+      "rule": "ensure pool.assets == old(pool.assets) + units",
+      "status": "proved"
+    },
+    {
+      "instruction": "credit_units",
+      "line": 23,
+      "rule": "ensure pool.supply == old(pool.supply)",
+      "status": "proved"
+    },
+    {
+      "instruction": "credit_units",
+      "line": 7,
+      "rule": "always owner == old(owner) (pool: Pool)",
+      "status": "proved"
+    },
+    {
+      "instruction": "credit_units",
+      "line": 8,
+      "rule": "always assets >= supply (pool: Pool)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 35,
+      "rule": "ensure pool.assets == old(pool.assets) + units",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 36,
+      "rule": "ensure pool.supply == old(pool.supply) + minted",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 7,
+      "rule": "always owner == old(owner) (pool: Pool)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 8,
+      "rule": "always assets >= supply (pool: Pool)",
+      "status": "proved"
+    },
+    {
+      "instruction": "exit_all",
+      "line": 42,
+      "rule": "ensure pool.assets == 0 && pool.supply == 0",
+      "status": "proved"
+    },
+    {
+      "instruction": "exit_all",
+      "line": 7,
+      "rule": "always owner == old(owner) (pool: Pool)",
+      "status": "proved"
+    },
+    {
+      "instruction": "exit_all",
+      "line": 8,
+      "rule": "always assets >= supply (pool: Pool)",
+      "status": "proved"
+    }
+  ],
+  "schema": "crust/program-proof/v1",
+  "source_sha256": "ac4dba6a1117474e94bfdb81b346386083e07d72f317ba8fc130bed4acdc9a1d",
+  "status": "proved",
+  "toolchain": {
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "crust": "0.1.0",
+    "z3": "5.5.0"
+  }
+}
