@@ -1,0 +1,16 @@
+// GOV-04 fictional decision table, written for the Crust reference interpreter
+// and the checked-u64 Lean translation. Research only: a display rule, never
+// authority, a transaction or deployed software.
+
+fn yes_count(a: u64, b: u64, c: u64) -> u64 {
+    a + b + c
+}
+
+fn endorsed(a: u64, b: u64, c: u64) -> bool {
+    yes_count(a, b, c) >= 2
+}
+
+// a, b, c are 1 for a yes vote and 0 otherwise; withdrawn and window_open are 0 or 1.
+fn review_ready(a: u64, b: u64, c: u64, withdrawn: u64, window_open: u64) -> bool {
+    endorsed(a, b, c) && withdrawn == 0 && window_open == 1
+}
