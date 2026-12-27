@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "description": "Synthetic fictional valid and invalid batch accounting scenarios for BUILD-09",
+  "scenarios": [
+    {
+      "id": "valid_empty_batch_open_and_seal",
+      "kind": "valid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 1001, "max_items": 8, "max_gross": 100000, "fee_bps": 250}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 0, "expected_gross": 0, "expected_fee": 0, "expected_net": 0}, "expect_ok": true}
+      ],
+      "expected_final": {"batch_id": 1001, "max_items": 8, "max_gross": 100000, "fee_bps": 250, "item_count": 0, "credit_count": 0, "debit_count": 0, "gross_total": 0, "credit_gross": 0, "debit_gross": 0, "fee_total": 0, "net_total": 0, "status": 1}
+    },
+    {
+      "id": "valid_single_credit_floor_fee",
+      "kind": "valid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 1002, "max_items": 4, "max_gross": 50000, "fee_bps": 333}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 9999}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 1, "expected_gross": 9999, "expected_fee": 332, "expected_net": 9667}, "expect_ok": true}
+      ],
+      "expected_final": {"batch_id": 1002, "max_items": 4, "max_gross": 50000, "fee_bps": 333, "item_count": 1, "credit_count": 1, "debit_count": 0, "gross_total": 9999, "credit_gross": 9999, "debit_gross": 0, "fee_total": 332, "net_total": 9667, "status": 1}
+    },
+    {
+      "id": "valid_single_debit_zero_fee",
+      "kind": "valid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 1003, "max_items": 1, "max_gross": 7500, "fee_bps": 0}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 1, "gross": 7500}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 1, "expected_gross": 7500, "expected_fee": 0, "expected_net": 7500}, "expect_ok": true}
+      ],
+      "expected_final": {"batch_id": 1003, "max_items": 1, "max_gross": 7500, "fee_bps": 0, "item_count": 1, "credit_count": 0, "debit_count": 1, "gross_total": 7500, "credit_gross": 0, "debit_gross": 7500, "fee_total": 0, "net_total": 7500, "status": 1}
+    },
+    {
+      "id": "valid_mixed_credit_debit_rounding_remainders",
+      "kind": "valid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 1004, "max_items": 6, "max_gross": 200000, "fee_bps": 333}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 1}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 2, "gross": 7}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 3, "gross": 100}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 4, "gross": 10000}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 5, "gross": 123456}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 5, "expected_gross": 133564, "expected_fee": 4447, "expected_net": 129117}, "expect_ok": true}
+      ],
+      "expected_final": {"batch_id": 1004, "max_items": 6, "max_gross": 200000, "fee_bps": 333, "item_count": 5, "credit_count": 3, "debit_count": 2, "gross_total": 133564, "credit_gross": 123557, "debit_gross": 10007, "fee_total": 4447, "net_total": 129117, "status": 1}
+    },
+    {
+      "id": "valid_full_fee_10000_bps",
+      "kind": "valid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 1005, "max_items": 2, "max_gross": 5000, "fee_bps": 10000}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 1234}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 2, "gross": 3766}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 2, "expected_gross": 5000, "expected_fee": 5000, "expected_net": 0}, "expect_ok": true}
+      ],
+      "expected_final": {"batch_id": 1005, "max_items": 2, "max_gross": 5000, "fee_bps": 10000, "item_count": 2, "credit_count": 1, "debit_count": 1, "gross_total": 5000, "credit_gross": 1234, "debit_gross": 3766, "fee_total": 5000, "net_total": 0, "status": 1}
+    },
+    {
+      "id": "valid_large_u64_near_max",
+      "kind": "valid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 1006, "max_items": 1024, "max_gross": 18446744073709551615, "fee_bps": 175}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 9000000000000000000}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 2, "gross": 9000000000000000000}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 2, "expected_gross": 18000000000000000000, "expected_fee": 315000000000000000, "expected_net": 17685000000000000000}, "expect_ok": true}
+      ],
+      "expected_final": {"batch_id": 1006, "max_items": 1024, "max_gross": 18446744073709551615, "fee_bps": 175, "item_count": 2, "credit_count": 1, "debit_count": 1, "gross_total": 18000000000000000000, "credit_gross": 9000000000000000000, "debit_gross": 9000000000000000000, "fee_total": 315000000000000000, "net_total": 17685000000000000000, "status": 1}
+    },
+    {
+      "id": "invalid_open_zero_batch_id",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 0, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": false, "expect_code": 6000}
+      ]
+    },
+    {
+      "id": "invalid_open_zero_max_items",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2001, "max_items": 0, "max_gross": 1000, "fee_bps": 100}, "expect_ok": false, "expect_code": 6001}
+      ]
+    },
+    {
+      "id": "invalid_open_oversized_max_items",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2002, "max_items": 1025, "max_gross": 1000, "fee_bps": 100}, "expect_ok": false, "expect_code": 6001}
+      ]
+    },
+    {
+      "id": "invalid_open_zero_max_gross",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2003, "max_items": 4, "max_gross": 0, "fee_bps": 100}, "expect_ok": false, "expect_code": 6002}
+      ]
+    },
+    {
+      "id": "invalid_open_fee_bps_over_10000",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2004, "max_items": 4, "max_gross": 1000, "fee_bps": 10001}, "expect_ok": false, "expect_code": 6003}
+      ]
+    },
+    {
+      "id": "invalid_credit_wrong_authority",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2005, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "stranger", "args": {"seq": 1, "gross": 100}, "expect_ok": false, "expect_code": 6004}
+      ]
+    },
+    {
+      "id": "invalid_debit_wrong_authority",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2006, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_debit", "signer": "stranger", "args": {"seq": 1, "gross": 100}, "expect_ok": false, "expect_code": 6010}
+      ]
+    },
+    {
+      "id": "invalid_seal_wrong_authority",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2007, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "stranger", "args": {"expected_items": 0, "expected_gross": 0, "expected_fee": 0, "expected_net": 0}, "expect_ok": false, "expect_code": 6016}
+      ]
+    },
+    {
+      "id": "invalid_credit_zero_gross",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2008, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 0}, "expect_ok": false, "expect_code": 6008}
+      ]
+    },
+    {
+      "id": "invalid_debit_zero_gross",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2009, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 1, "gross": 0}, "expect_ok": false, "expect_code": 6014}
+      ]
+    },
+    {
+      "id": "invalid_credit_seq_skip",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2010, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 2, "gross": 100}, "expect_ok": false, "expect_code": 6007}
+      ]
+    },
+    {
+      "id": "invalid_debit_seq_duplicate",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2011, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": false, "expect_code": 6013}
+      ]
+    },
+    {
+      "id": "invalid_exceed_max_items",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2012, "max_items": 1, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "record_debit", "signer": "authority", "args": {"seq": 2, "gross": 100}, "expect_ok": false, "expect_code": 6012}
+      ]
+    },
+    {
+      "id": "invalid_exceed_max_gross",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2013, "max_items": 4, "max_gross": 150, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 2, "gross": 51}, "expect_ok": false, "expect_code": 6009}
+      ]
+    },
+    {
+      "id": "invalid_credit_after_seal",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2014, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 0, "expected_gross": 0, "expected_fee": 0, "expected_net": 0}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": false, "expect_code": 6005}
+      ]
+    },
+    {
+      "id": "invalid_double_seal",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2015, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 0, "expected_gross": 0, "expected_fee": 0, "expected_net": 0}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 0, "expected_gross": 0, "expected_fee": 0, "expected_net": 0}, "expect_ok": false, "expect_code": 6017}
+      ]
+    },
+    {
+      "id": "invalid_seal_mismatched_items",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2016, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 2, "expected_gross": 100, "expected_fee": 1, "expected_net": 99}, "expect_ok": false, "expect_code": 6018}
+      ]
+    },
+    {
+      "id": "invalid_seal_mismatched_gross",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2017, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 1, "expected_gross": 101, "expected_fee": 1, "expected_net": 99}, "expect_ok": false, "expect_code": 6019}
+      ]
+    },
+    {
+      "id": "invalid_seal_mismatched_fee",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2018, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 1, "expected_gross": 100, "expected_fee": 2, "expected_net": 99}, "expect_ok": false, "expect_code": 6020}
+      ]
+    },
+    {
+      "id": "invalid_seal_mismatched_net",
+      "kind": "invalid",
+      "steps": [
+        {"op": "open_batch", "signer": "authority", "args": {"batch_id": 2019, "max_items": 4, "max_gross": 1000, "fee_bps": 100}, "expect_ok": true},
+        {"op": "record_credit", "signer": "authority", "args": {"seq": 1, "gross": 100}, "expect_ok": true},
+        {"op": "seal_batch", "signer": "authority", "args": {"expected_items": 1, "expected_gross": 100, "expected_fee": 1, "expected_net": 98}, "expect_ok": false, "expect_code": 6021}
+      ]
+    }
+  ]
+}

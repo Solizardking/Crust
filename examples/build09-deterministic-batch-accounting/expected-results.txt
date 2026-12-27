@@ -1,0 +1,29 @@
+BUILD-09 Expected Results (batch_accounting)
+============================================
+
+1. Syntax & Type Check
+Command: python crust check examples/build09-deterministic-batch-accounting/batch_accounting.crust
+Expected output:
+examples\build09-deterministic-batch-accounting\batch_accounting.crust: ok
+
+2. Proof Receipt Verification
+Command: python crust program examples/build09-deterministic-batch-accounting/batch_accounting.crust --receipt examples/build09-deterministic-batch-accounting/batch_accounting.proof.json
+Expected output:
+MATCHES: proved again, 110 rules, the same 4856 bytes
+  program dd7bcb5d072a6ce190198a7a3196a68384b696dbee7e1e19a3275774b8cd0683
+
+3. Full Parity, Determinism & Negative-Control Harness
+Command: python examples/build09-deterministic-batch-accounting/check.py --verify-receipt
+Expected output:
+BUILD-09 PASS: 110 proved rules | 4856 bytes ELF | 6 valid + 20 invalid VM/ref parity | 4 ref-boundary | 4 negative controls | suite_sha256=19fa1aba242b287e...
+
+4. Expected Counts & Digests
+- Proved rules: 110 / 110 (0 broken, 0 unreachable)
+- Compiled sBPF v3 ELF size: 4856 bytes
+- Valid scenarios (LocalVm vs reference.py): 6 / 6 exact state parity
+- Invalid scenarios (LocalVm vs reference.py): 20 / 20 exact refusal code parity (6000-6021)
+- Reference malformed-input boundary checks: 4 / 4 refused
+- Negative controls: 4 / 4 triggered and caught
+- Repeat-run suite SHA-256: 19fa1aba242b287ed93a6f45b5778815a7e8f953b00313c42b9a2f7fb5a62d49
+- Compiled ELF SHA-256: dd7bcb5d072a6ce190198a7a3196a68384b696dbee7e1e19a3275774b8cd0683
+- Canonical IDL SHA-256: 47c3cbedd8ae077200a1d8d27d738d5f087d4ab0d59ac2a73876cd2c53f3e5d7
