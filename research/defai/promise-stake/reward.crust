@@ -1,5 +1,13 @@
 // Fictional reward units, no real tokens or Solana authority.
+// The domain is enforced here, in the kernel: any refused input traps.
+// Refused: total == 0 (nothing to share out of), or balance > total
+// (a part larger than the whole). The two guard lets below exist for
+// their trap effect, in the checked-arithmetic idiom of this target:
+// 1 / total traps on a zero divisor, and total - balance traps on
+// underflow. In-domain calls compute exactly what they computed before.
 fn reward_share(balance: u64, total: u64, budget: u64) -> u64 {
+    let nonzero_total = 1 / total;
+    let part_room = total - balance;
     let part = muldiv(balance, budget, total);
     part
 }

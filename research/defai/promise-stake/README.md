@@ -3,7 +3,7 @@
 Build on the existing [DeFAI Round 1](../README.md), existing [Crust Stake research](../../crust-stake/README.md) and the user's reference fork [Solizardking/stake](https://github.com/Solizardking/stake/tree/2ad0a955a4e670fc287f32f735b6319cc09f2176), whose current HEAD was independently checked. It contains the BPF Stake Program, Rust interface and generated Rust/JS clients. Its historical approximate CU costs are not measured Crust costs. No replacement for the official stake program is proposed.
 
 ## First educational primitive
-`reward.crust` computes fictional integer share units on an explicitly prevalidated domain of balance <= total and total > 0. The caller is responsible for those bounds; the function is not a complete rewards system and does not enforce those conditions itself. Fresh local result: 1,000 positive synthetic inputs, interpreter and LiteSVM matched separate integer arithmetic exactly; 1,544-byte ELF; 36 CU each. No formal proof in this lane. See receipt.json.
+`reward.crust` computes fictional integer share units on a domain of balance <= total and total > 0, and the function enforces that domain itself: two guard lets at its entry trap on any out-of-domain call (a zero total, or a balance above the total), in the interpreter and in the compiled ELF alike. Callers no longer prevalidate; refused inputs return nothing. The function is still not a complete rewards system. Fresh local result: 1,000 positive synthetic inputs, interpreter and LiteSVM matched separate integer arithmetic exactly, 5 in-domain boundary cases exact, and 5 out-of-domain cases (each boundary violated one at a time) rejected by both legs; 1,624-byte ELF; 46 CU each in-domain, 25–30 CU to reject. No formal proof in this lane. See receipt.json.
 
 ## Next integrations (existing slots only)
 - DEFAI-01 (#811): canonical Stake interface, read-only account/lifecycle views and cluster provenance.
@@ -18,4 +18,4 @@ Adopt the PDD pattern (Impl/Audit/Proofs), preserving source hashes and each pro
 ## Replay
 From a Crust checkout with solders 0.29.0 and matching compiler:
 `python3 crust compile reward.crust --target sbpf-wide-expr --out reward.so`
-Compare interpreter and local VM on benign prevalidated inputs using a pinned seed and integer reference. Details in replay.py.
+Compare interpreter and local VM on in-domain inputs using a pinned seed and integer reference, and confirm both legs refuse the out-of-domain cases. Details in replay.py.
