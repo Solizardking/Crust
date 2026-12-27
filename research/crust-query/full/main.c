@@ -2,6 +2,7 @@
 // Dispatches fast streaming queries to unchanged stream/stream.crust and all other queries
 // to cq_full.crust (both genuine host Crust compiled via host.py -> emit_c.py -> gcc).
 #define _POSIX_C_SOURCE 200809L
+#define _DEFAULT_SOURCE
 #include <errno.h>
 #include <fcntl.h>
 #include <stdbool.h>

@@ -364,19 +364,24 @@ fn cq_obj_new(hdr: mut words, heap: mut words, cap_in: u64) -> u64 {
     let doff = hdr[5];
     assert(doff + cap * 2 <= hdr[39]);
     hdr[5] = doff + cap * 2;
-    let mut htsz = 8;
-    while htsz < cap * 2 limit 64 { htsz = htsz * 2; }
-    let htoff = hdr[5];
-    assert(htoff + htsz <= hdr[39]);
-    hdr[5] = htoff + htsz;
-    let ht_abs = hdr[37] + htoff;
-    for i in 0 to htsz { heap[ht_abs + i] = 0; }
+    let mut ht_abs = 0;
+    let mut ht_mask = 0;
+    if cap > 8 {
+        let mut htsz = 8;
+        while htsz < cap * 2 limit 64 { htsz = htsz * 2; }
+        let htoff = hdr[5];
+        assert(htoff + htsz <= hdr[39]);
+        hdr[5] = htoff + htsz;
+        ht_abs = hdr[37] + htoff;
+        for i in 0 to htsz { heap[ht_abs + i] = 0; }
+        ht_mask = htsz - 1;
+    }
     heap[meta] = 1;
     heap[meta + 1] = 0;
     heap[meta + 2] = cap;
     heap[meta + 3] = hdr[37] + doff;
     heap[meta + 4] = ht_abs;
-    heap[meta + 5] = htsz - 1;
+    heap[meta + 5] = ht_mask;
     hdr[4] = h + 1;
     cq_vobj(h)
 }
@@ -394,6 +399,16 @@ fn cq_obj_find(hdr: words, heap: words, sbuf: bytes, v: u64, key: u64) -> u64 {
     let d = heap[meta + 3];
     let ht = heap[meta + 4];
     let mask = heap[meta + 5];
+    if mask == 0 {
+        let klen = cq_str_len(hdr, heap, key);
+        for i in 0 to olen {
+            let ek = heap[d + i * 2];
+            if cq_str_len(hdr, heap, ek) == klen && (cq_str_eq(hdr, heap, sbuf, ek, key) == 1) {
+                return i + 1;
+            }
+        }
+        return 0;
+    }
     let h = cq_str_hash_fast(sbuf, cq_str_off(hdr, heap, key), cq_str_len(hdr, heap, key));
     let mut slot = h % (mask + 1);
     let mut probes = 0;
@@ -452,6 +467,26 @@ fn cq_obj_set_inplace(hdr: mut words, heap: mut words, sbuf: bytes, v: u64, key:
     let mut d = heap[meta + 3];
     let mut ht = heap[meta + 4];
     let mut mask = heap[meta + 5];
+    if mask == 0 {
+        let klen = cq_str_len(hdr, heap, key);
+        for i in 0 to olen {
+            let ek = heap[d + i * 2];
+            if cq_str_len(hdr, heap, ek) == klen && (cq_str_eq(hdr, heap, sbuf, ek, key) == 1) {
+                heap[d + i * 2 + 1] = val;
+                return v;
+            }
+        }
+        if olen < cap {
+            heap[d + olen * 2] = key;
+            heap[d + olen * 2 + 1] = val;
+            heap[meta + 1] = olen + 1;
+            return v;
+        }
+        cq_obj_rehash(hdr, heap, sbuf, v, cap * 2);
+        d = heap[meta + 3];
+        ht = heap[meta + 4];
+        mask = heap[meta + 5];
+    }
     let h = cq_str_hash_fast(sbuf, cq_str_off(hdr, heap, key), cq_str_len(hdr, heap, key));
     let mut htsz = mask + 1;
     let mut slot = h % htsz;
@@ -770,6 +805,7 @@ fn cq_is_ws(c: u64) -> u64 { if c == 32 || c == 9 || c == 10 || c == 13 { 1 } el
 fn cq_is_digit(c: u64) -> u64 { if c >= 48 && c <= 57 { 1 } else { 0 } }
 
 fn cq_skip_ws(sbuf: bytes, at: u64, end: u64) -> u64 {
+    if at < end && sbuf[at] > 32 { return at; }
     let mut p = at;
     while p < end && (cq_is_ws(sbuf[p]) == 1) limit 100000000 { p = p + 1; }
     p
@@ -4151,9 +4187,23 @@ fn cq_full_run(hdr: mut words, heap: mut words, sbuf: mut bytes, prog: words, st
         return cq_vm_exec(hdr, heap, sbuf, prog, stk, out, arr);
     }
     while p < end limit 20000000 {
+        let w0 = hdr[0];
+        let w1 = hdr[1];
+        let w2 = hdr[2];
+        let w3 = hdr[3];
+        let w4 = hdr[4];
+        let w5 = hdr[5];
+        let w6 = hdr[6];
         let v = cq_json_parse_val(hdr, heap, sbuf, stk, p, end);
         p = cq_skip_ws(sbuf, hdr[15], end);
         cq_vm_exec(hdr, heap, sbuf, prog, stk, out, v);
+        hdr[0] = w0;
+        hdr[1] = w1;
+        hdr[2] = w2;
+        hdr[3] = w3;
+        hdr[4] = w4;
+        hdr[5] = w5;
+        hdr[6] = w6;
         if hdr[13] != 0 { return 1; }
     }
     0
