@@ -2,7 +2,10 @@
 """Execute stake_model.elf fixtures and compare with the Python reference.
 
 Runs the same 19 shared fixtures (stake_model.generate_fixtures) on both
-sides and compares accept/reject, error code, and post-state.
+sides and compares accept/reject, error code, and post-state.  On a
+rejection the post-state is compared too: a ``require`` failure must leave
+the account data byte-for-byte unchanged (the reference mutates only after
+all requires pass), so both sides' post-state is the unchanged input record.
 
 The ELF runs on the pinned in-repo sBPF engine (verify/sbpf.py) with the
 pinned ABI serializer (verify/abi.py, ACCOUNT_HEADER=88).  This is a local,
@@ -110,12 +113,20 @@ DISCS = {"open": DISC_OPEN, "delegate": DISC_DELEGATE, "release": DISC_RELEASE}
 # ---------------------------------------------------------------------------
 
 def execute_python(fixture):
-    """Run one fixture on the Python reference. Returns dict with accepted/error/state."""
+    """Run one fixture on the Python reference. Returns dict with accepted/error/state.
+
+    On rejection the returned state is the *unchanged input record*: the
+    reference returns (None, error) before any mutation, so the post-state
+    of a rejected call is the input it was given.
+    """
     action, owner = fixture["action"], fixture["owner"]
     if action == "open":
         record, error = open_record(owner, fixture["total"])
         if error is not None:
-            return {"accepted": False, "error": error}
+            # Unreachable in this model (open has no requires); the fresh
+            # input record is all zeros, so report that as the post-state.
+            return {"accepted": False, "error": error,
+                    "owner": 0, "total": 0, "delegated": 0}
         return {"accepted": True, "error": 0,
                 "owner": record.owner, "total": record.total, "delegated": record.delegated}
 
@@ -123,7 +134,8 @@ def execute_python(fixture):
     fn = delegate_units if action == "delegate" else release_units
     result, error = fn(record, owner, fixture["units"])
     if error is not None:
-        return {"accepted": False, "error": error}
+        return {"accepted": False, "error": error,
+                "owner": record.owner, "total": record.total, "delegated": record.delegated}
     return {"accepted": True, "error": 0,
             "owner": result.owner, "total": result.total, "delegated": result.delegated}
 
@@ -191,7 +203,14 @@ def execute_elf(image, fixture):
 
     accepted = (kind == "exit" and r0 == layout.accept_r0)
     if not accepted:
-        return {"accepted": False, "error": r0}
+        # Rejection: still decode the post-state so compare() can verify the
+        # require failed *before* any mutation (state must equal the input).
+        state = {}
+        if len(post) >= RECORD_WORD_COUNT:
+            owner_key = b"".join(struct.pack("<Q", w) for w in post[1:5])
+            state = {"owner": int.from_bytes(owner_key, "little"),
+                     "total": post[5], "delegated": post[6]}
+        return {"accepted": False, "error": r0, **state}
 
     if len(post) >= RECORD_WORD_COUNT:
         owner_key = b"".join(struct.pack("<Q", w) for w in post[1:5])
@@ -208,7 +227,12 @@ def execute_elf(image, fixture):
 # ---------------------------------------------------------------------------
 
 def compare(py, elf, expected_error):
-    """Compare Python vs ELF: accept/reject, error code, and state."""
+    """Compare Python vs ELF: accept/reject, error code, and post-state.
+
+    Rejections are compared on *both* the error code and the post-state:
+    a ``require`` failure fires before any write, so both sides must leave
+    the record exactly as the fixture's input record.
+    """
     if "exception" in elf:
         return False, f"ELF execution error: {elf['exception']}"
 
@@ -223,17 +247,18 @@ def compare(py, elf, expected_error):
 
     if py["accepted"] != elf["accepted"]:
         return False, f"accept mismatch py={py['accepted']} elf={elf['accepted']}"
-    if not py["accepted"]:
-        return True, f"both_reject({expected})"
 
+    # Post-state compared on BOTH paths (accept and reject).
     state_match = (
         py.get("total") == elf.get("total")
         and py.get("delegated") == elf.get("delegated")
         and py.get("owner") == elf.get("owner")
     )
-    if state_match:
-        return True, "state_match"
-    return False, f"STATE MISMATCH py={py} elf={elf}"
+    if not state_match:
+        return False, f"STATE MISMATCH py={py} elf={elf}"
+    if not py["accepted"]:
+        return True, f"both_reject({expected})+state_unchanged"
+    return True, "state_match"
 
 # ---------------------------------------------------------------------------
 # Main

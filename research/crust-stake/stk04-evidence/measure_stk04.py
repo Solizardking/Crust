@@ -437,42 +437,45 @@ def run_full_measurement_suite():
     # Look for stake_model.elf in same directory (renamed from .so to avoid Python import shadowing)
     elf_path = os.path.join(script_dir, "stake_model.elf")
 
+    # Required artifacts: a missing one is a FAILED check, never a silent skip.
+    required = [
+        ("stake_model.elf", elf_path),
+        ("stake_model.crust", os.path.join(script_dir, "..", "stake_model.crust")),
+        ("stake_model.py", os.path.join(script_dir, "stake_model.py")),
+    ]
     sizes = []
-    if os.path.exists(elf_path):
-        size = measure_size(elf_path, "stake_model.elf")
-        sizes.append(size)
-        print(f"  {size.artifact}: {size.bytes} bytes (sha256: {size.sha256[:16]}...)")
-
-    # Look for stake_model.crust in parent directory
-    source_path = os.path.join(script_dir, "..", "stake_model.crust")
-    if os.path.exists(source_path):
-        size = measure_size(source_path, "stake_model.crust")
-        sizes.append(size)
-        print(f"  {size.artifact}: {size.bytes} bytes (sha256: {size.sha256[:16]}...)")
-
-    # Look for stake_model.py in same directory
-    py_path = os.path.join(script_dir, "stake_model.py")
-    if os.path.exists(py_path):
-        size = measure_size(py_path, "stake_model.py")
-        sizes.append(size)
-        print(f"  {size.artifact}: {size.bytes} bytes (sha256: {size.sha256[:16]}...)")
+    missing = []
+    for name, path in required:
+        if os.path.exists(path):
+            size = measure_size(path, name)
+            sizes.append(size)
+            print(f"  {size.artifact}: {size.bytes} bytes (sha256: {size.sha256[:16]}...)")
+        else:
+            missing.append(name)
+            print(f"  MISSING: {name} (expected at {path})")
 
     # Verify artifacts against pinned SHA-256 (fail fast on drift)
     print("\n  Pinned hash verification:")
     pinned_ok = True
-    for s, expected in [
-        (next((x for x in sizes if x.artifact == "stake_model.elf"), None),
+    for name, expected in [
+        ("stake_model.elf",
          "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952"),
-        (next((x for x in sizes if x.artifact == "stake_model.crust"), None),
+        ("stake_model.crust",
          "69c52bc3137a20bc1f7f1ae5ac92217f13857307c5e27ec6919c1ef4c7e322e4"),
-        (next((x for x in sizes if x.artifact == "stake_model.py"), None),
+        ("stake_model.py",
          "6f7456305c0f0c52ec79129e4f88425de8f5e6c60223ef231b5a6006bbf5e9f3"),
     ]:
+        s = next((x for x in sizes if x.artifact == name), None)
         if s is None:
+            pinned_ok = False
+            print(f"    FAIL {name}: artifact missing, pinned hash cannot be verified")
             continue
         ok = s.sha256 == expected
         pinned_ok = pinned_ok and ok
         print(f"    {'OK  ' if ok else 'FAIL'} {s.artifact}: {s.sha256[:16]}...")
+    if missing:
+        print(f"  FATAL: required artifact(s) missing: {', '.join(missing)}")
+        return None
     if not pinned_ok:
         print("  FATAL: pinned hash mismatch — artifacts have drifted.")
         return None
@@ -487,11 +490,14 @@ def run_full_measurement_suite():
 
     same_harness_results = run_same_harness_comparison(fixtures, iterations=10, warmup=3)
 
-    # Count results
+    # Count results — a failed fixture check fails the whole run
     python_results = same_harness_results.get("python_results", [])
     passed = sum(1 for r in python_results if r.get("passed", False))
     failed = sum(1 for r in python_results if not r.get("passed", False))
     print(f"  Python execution: {passed} passed, {failed} failed")
+    if failed:
+        print(f"  FATAL: {failed} fixture check(s) failed")
+        return None
 
     # Timing measurements - small workload
     print("\n" + "-" * 70)
@@ -579,4 +585,7 @@ def run_full_measurement_suite():
 
 
 if __name__ == "__main__":
-    run_full_measurement_suite()
+    results = run_full_measurement_suite()
+    # Nonzero exit if any required artifact is missing, a pinned hash drifts,
+    # or a fixture check fails (run_full_measurement_suite returns None).
+    sys.exit(0 if results is not None else 1)

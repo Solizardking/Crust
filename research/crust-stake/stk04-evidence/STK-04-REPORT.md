@@ -67,7 +67,7 @@ Coverage of every `require` in `stake_model.crust`:
 | 18 | delegate_units_zero | delegate | reject 6001 | 6001 | 6001 | ✅ |
 | 19 | release_units_zero | release | reject 6004 | 6004 | 6004 | ✅ |
 
-**Result: 19/19 fixtures matched (100%)** — accept/reject bit, require error code, and post-state all identical.
+**Result: 19/19 fixtures matched (100%)** — accept/reject bit, require error code, and post-state all identical. On the six rejections the post-state is compared too: a `require` fires before any write, so both sides must leave the record byte-for-byte unchanged (`both_reject(600X)+state_unchanged`).
 
 ### Error-path coverage (6/6)
 
@@ -90,19 +90,19 @@ Both sides use the **same method**: `3 warmup + 5 iterations per fixture`, 19 fi
 
 | Metric | Python reference | Crust ELF (verify/sbpf.py) |
 |--------|------------------|----------------------------|
-| Median | 0.015 ms | 3.734 ms |
-| Mean | 0.014 ms | 3.888 ms |
-| Stdev | 0.005 ms | 0.697 ms |
+| Median | 0.017 ms | 4.129 ms |
+| Mean | 0.017 ms | 4.550 ms |
+| Stdev | 0.006 ms | 1.255 ms |
 | Samples | 95 | 95 |
 
-**Ratio (median): ~254x** — the ELF runs on `verify/sbpf.py`'s symbolic/concrete interpreter, which has per-instruction overhead; this is interpreter speed, not native sBPF.
+**Ratio (median): ~242x** — the ELF runs on `verify/sbpf.py`'s symbolic/concrete interpreter, which has per-instruction overhead; this is interpreter speed, not native sBPF. (Wall-clock varies per run; the committed `elf_results.json` is the receipt of record.)
 
 ### Python Workload Timing (from `measure_stk04.py`)
 
 | Workload | Median | Ops/sec |
 |----------|--------|---------|
-| Small (100 ops/iter, 100 iters, 20 warmup) | 0.236 ms | ~375K |
-| Large (1000 ops/iter, 50 iters, 10 warmup) | 2.427 ms | ~375K |
+| Small (100 ops/iter, 100 iters, 20 warmup) | 0.238 ms | ~414K |
+| Large (1000 ops/iter, 50 iters, 10 warmup) | 2.972 ms | ~284K |
 
 ### ELF File-Load Time (separate, NOT execution)
 
@@ -117,7 +117,7 @@ Both sides use the **same method**: `3 warmup + 5 iterations per fixture`, 19 fi
 ### What Is Comparable
 
 - **File sizes** (bytes on disk) — direct measurement
-- **Fixture outcomes** — accept/reject, error code, post-state (identical inputs)
+- **Fixture outcomes** — accept/reject, error code, post-state (identical inputs); rejections additionally assert post-state unchanged
 - **Execution timing** — same fixtures, same warmup/iteration method
 - **Rule counts** (10/10 proved), **path/query counts** (80/1316) — from proof receipts
 
@@ -154,6 +154,11 @@ python3 measure_stk04.py
 Each script prints a **Results SHA-256** of the receipt it writes:
 `measurement_results.json` and `elf_results.json`.
 
+`measure_stk04.py` exits **nonzero** if a required artifact is missing, a
+pinned hash drifts, or any fixture check fails (each path verified by fault
+injection). Exact Z3 and interpreter replay transcripts are in
+[`REPLAY-REPORT.md`](REPLAY-REPORT.md).
+
 **Prerequisites:**
 - Python 3.15.3+
 - `stake_model.py` (Python reference + shared fixtures) — this directory
@@ -173,6 +178,7 @@ Each script prints a **Results SHA-256** of the receipt it writes:
 | `stake_model.py` | Python reference + shared 19-fixture set |
 | `stake_model.crust` | Crust source (1,162 bytes) — parent directory |
 | `STK-04-REPORT.md` | This report |
+| `REPLAY-REPORT.md` | Pinned Z3 + interpreter replay, verbatim outputs, exit-code checks |
 
 ---
 
