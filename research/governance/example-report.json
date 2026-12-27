@@ -1,0 +1,109 @@
+{
+  "schema_version": "gov-evidence-report/1",
+  "report_id": "gov-02-fictional-advisory-example",
+  "subject": "Fictional advisory vote feeding a human-managed external Squads multisig (no live account inspected)",
+  "fictional": true,
+  "notes": "Every governance detail below is fictional. Only the pinned published documents are real, and they are read as documents only.",
+  "sources": [
+    {
+      "id": "S-01",
+      "kind": "repository-file",
+      "locator": "Solizardking/Crust tools/token-lab/README.md",
+      "revision": "e2af294a9165f9ce19658b58afbaa452c26664f0",
+      "accessed": "2026-12-27",
+      "sha256": "e892ecb315db2656fb11d53b90dd03acd45c3d3c4c6d75ef6bd142adbab14a14"
+    },
+    {
+      "id": "S-02",
+      "kind": "repository-file",
+      "locator": "Solizardking/Crust chains/starter/compact_token.crust",
+      "revision": "e2af294a9165f9ce19658b58afbaa452c26664f0",
+      "accessed": "2026-12-27",
+      "sha256": "1cfcf93f0735abbbca4a74e059f9982d9701e2fb0d1ab98efd2e489012bdb0cc"
+    },
+    {
+      "id": "S-03",
+      "kind": "documentation-page",
+      "locator": "https://docs.squads.xyz/app-guide/transactions/how-transactions-work",
+      "revision": "fetched 2026-12-27, markdown form (.md)",
+      "accessed": "2026-12-27",
+      "sha256": "76714a757e96e5f667bb24b04a862db536bbc973e6ac466c5e0a3abe5dc5754c"
+    },
+    {
+      "id": "S-04",
+      "kind": "documentation-page",
+      "locator": "https://docs.squads.xyz/app-guide/members/permissions",
+      "revision": "fetched 2026-12-27, markdown form (.md)",
+      "accessed": "2026-12-27",
+      "sha256": "4a09208342bf0dd1388fb4bad9f960da400633d21b61f39a20fa4e4417395c68"
+    }
+  ],
+  "entries": [
+    {
+      "claim_id": "C-01",
+      "claim": "A Squads transaction moves to Ready once it reaches the approval threshold.",
+      "category": "CLAIM",
+      "source_refs": ["S-03"],
+      "evidence_kind": "document",
+      "checker": "document-quote",
+      "status": "passed",
+      "does_not_establish": "That any particular multisig exists, is configured with that threshold, or was inspected."
+    },
+    {
+      "claim_id": "C-02",
+      "claim": "The compact token prototype is 'not an SPL token replacement or deployable Solana program'.",
+      "category": "CLAIM",
+      "source_refs": ["S-01"],
+      "evidence_kind": "document",
+      "checker": "document-quote",
+      "status": "passed",
+      "does_not_establish": "That no other implementation is SPL-compatible; it records only what this README says."
+    },
+    {
+      "claim_id": "C-03",
+      "claim": "The compact token model's six Lean obligations were rechecked for the PR #41 prototype.",
+      "category": "SCOPED_PROOF",
+      "source_refs": ["S-01", "S-02"],
+      "evidence_kind": "theorem",
+      "checker": "lean",
+      "status": "not_run",
+      "does_not_establish": "That the deployed program implements the model, or that the cryptographic library, decoder or integration are verified."
+    },
+    {
+      "claim_id": "C-04",
+      "claim": "The fictional external 2-of-3 multisig can act only after the fictional community advisory vote passes.",
+      "category": "UNVERIFIED_ASSERTION",
+      "source_refs": [],
+      "evidence_kind": "none",
+      "checker": "none",
+      "status": "not_run",
+      "does_not_establish": "Anything beyond the statement existing: no document is cited and no check is named."
+    },
+    {
+      "claim_id": "C-05",
+      "claim": "The signers of the fictional external multisig are published somewhere.",
+      "category": "UNKNOWN",
+      "source_refs": [],
+      "evidence_kind": "none",
+      "checker": "none",
+      "status": "not_run",
+      "does_not_establish": "That no such list exists; only that none was found in the searched material on 2026-12-27."
+    },
+    {
+      "claim_id": "C-06",
+      "claim": "Any member with Executor permission can execute a Ready transaction onchain.",
+      "category": "CLAIM",
+      "source_refs": ["S-03", "S-04"],
+      "evidence_kind": "document",
+      "checker": "document-quote",
+      "status": "passed",
+      "does_not_establish": "How permissions are set on any real Squad, or whether the on-chain program enforces them as documented."
+    }
+  ],
+  "limitations": [
+    "Fictional advisory model only: no live Squads account, program or authority was inspected.",
+    "For a CLAIM, status passed means the quote was found at the pinned source; it does not mean the statement is true.",
+    "No transactions, keys, signing or deployment were used.",
+    "UNKNOWN records absence in the material searched on 2026-12-27 only."
+  ]
+}
