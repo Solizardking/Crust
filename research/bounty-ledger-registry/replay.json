@@ -1,0 +1,32 @@
+{
+  "elf_bytes": 1120,
+  "elf_sha256": "9a06ba6e3bcb4a643c3718025d633b8d2e233c3a062e75e7bb7fcbeeb11e72fc",
+  "rows": [
+    {
+      "account_bytes": 184,
+      "cu_including_create": 263,
+      "name_length": 0,
+      "state": 1
+    },
+    {
+      "account_bytes": 184,
+      "cu_including_create": 263,
+      "name_length": 15,
+      "state": 2
+    },
+    {
+      "account_bytes": 184,
+      "cu_including_create": 263,
+      "name_length": 39,
+      "state": 3
+    },
+    {
+      "account_bytes": 184,
+      "cu_including_create": 263,
+      "name_length": 9,
+      "state": 4
+    }
+  ],
+  "scope": "fictional local LiteSVM only; no live networks, payments or contributor disclosure",
+  "solders": "0.29.0"
+}
