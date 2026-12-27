@@ -1,0 +1,8 @@
+// SPDX-License-Identifier: Apache-2.0
+// Static two-panel training fixture, no browser operations.
+fn next_panel(panel: u64, action: u64) -> u64 {
+    if panel <= 1 && action == 1 { 1 } else { panel }
+}
+fn task_complete(panel: u64, goal: u64) -> bool {
+    panel <= 1 && goal <= 1 && panel == goal
+}
