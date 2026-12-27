@@ -1,0 +1,231 @@
+// DEFAI-02 (#812): Strictly offline fictional stake accounting and proof receipts.
+// Extends #546 (total/delegated unit counter) and #599 (split/merge/move/withdraw
+// without warmup, cooldown, rewards, or slashing) with:
+//   - Explicit lifecycle states: 0=Inactive, 1=Warmup, 2=Active, 3=Cooldown, 4=Withdrawn
+//   - Monotonic epoch replay protection (`once epoch per ledger` via `next_epoch`)
+//   - Floor-rounded reward accrual (`muldiv`) with explicit dust conservation
+//   - Proportional slashing accounting with global principal+reward conservation
+//   - Explicit rejection of unsupported/out-of-order states
+//
+// Research only: no wallets, live accounts, real SOL, lamport transfers, token CPIs,
+// validator vote accounts, signing, broadcasting, or on-chain deployment.
+program stake_accounting;
+
+account StakeLedger {
+    authority: key,
+    status: u64,
+    next_epoch: u64,
+    cooldown_end_epoch: u64,
+    principal_deposited: u64,
+    inactive_units: u64,
+    warmup_units: u64,
+    active_units: u64,
+    cooling_units: u64,
+    withdrawn_units: u64,
+    slashed_units: u64,
+    total_rewards_credited: u64,
+    total_dust_retained: u64,
+    total_reward_budget_seen: u64,
+
+    // Authority immutability and finite lifecycle domain
+    always authority == old(authority);
+    always status <= 4;
+
+    // Monotonic epoch replay counter (never decreases)
+    always next_epoch >= old(next_epoch);
+
+    // Exact reward rounding conservation: credited + retained floor dust == observed reward budget
+    always total_rewards_credited <= total_reward_budget_seen;
+    always total_dust_retained <= total_reward_budget_seen;
+    always total_rewards_credited + total_dust_retained == total_reward_budget_seen;
+
+    // Exact global unit conservation across all lifecycle buckets
+    always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units
+        == principal_deposited + total_rewards_credited;
+
+    // Principal immutability once opened
+    always principal_deposited == old(principal_deposited);
+}
+
+instruction open_ledger(
+    ledger: new StakeLedger,
+    authority: signer,
+    initial_units: u64,
+    open_epoch: u64
+) {
+    require initial_units > 0;
+    ledger.authority = authority;
+    ledger.status = 0;
+    ledger.next_epoch = open_epoch + 1;
+    ledger.cooldown_end_epoch = 0;
+    ledger.principal_deposited = initial_units;
+    ledger.inactive_units = initial_units;
+    ledger.warmup_units = 0;
+    ledger.active_units = 0;
+    ledger.cooling_units = 0;
+    ledger.withdrawn_units = 0;
+    ledger.slashed_units = 0;
+    ledger.total_rewards_credited = 0;
+    ledger.total_dust_retained = 0;
+    ledger.total_reward_budget_seen = 0;
+
+    ensure ledger.status == 0;
+    ensure ledger.inactive_units == initial_units;
+    ensure ledger.principal_deposited == initial_units;
+    ensure ledger.next_epoch == open_epoch + 1;
+}
+
+instruction begin_warmup(
+    ledger: mut StakeLedger,
+    authority: signer,
+    epoch: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 0;
+    require epoch >= ledger.next_epoch;
+    require ledger.inactive_units > 0;
+    require ledger.warmup_units == 0;
+
+    let amt: u64 = ledger.inactive_units;
+    ledger.inactive_units = 0;
+    ledger.warmup_units = amt;
+    ledger.status = 1;
+    ledger.next_epoch = epoch + 1;
+
+    once epoch per ledger;
+    ensure ledger.status == 1;
+    ensure ledger.inactive_units == 0;
+    ensure ledger.warmup_units == old(ledger.inactive_units);
+}
+
+instruction complete_activation(
+    ledger: mut StakeLedger,
+    authority: signer,
+    epoch: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 1;
+    require epoch >= ledger.next_epoch;
+    require ledger.warmup_units > 0;
+    require ledger.active_units == 0;
+
+    let amt: u64 = ledger.warmup_units;
+    ledger.warmup_units = 0;
+    ledger.active_units = amt;
+    ledger.status = 2;
+    ledger.next_epoch = epoch + 1;
+
+    once epoch per ledger;
+    ensure ledger.status == 2;
+    ensure ledger.warmup_units == 0;
+    ensure ledger.active_units == old(ledger.warmup_units);
+}
+
+instruction accrue_reward(
+    ledger: mut StakeLedger,
+    authority: signer,
+    reward_budget: u64,
+    pool_total_units: u64,
+    epoch: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 2;
+    require epoch >= ledger.next_epoch;
+    require ledger.active_units > 0;
+    require reward_budget > 0;
+    require pool_total_units >= ledger.active_units;
+
+    let credit: u64 = muldiv(reward_budget, ledger.active_units, pool_total_units);
+    let dust: u64 = reward_budget - credit;
+
+    ledger.active_units = ledger.active_units + credit;
+    ledger.total_rewards_credited = ledger.total_rewards_credited + credit;
+    ledger.total_dust_retained = ledger.total_dust_retained + dust;
+    ledger.total_reward_budget_seen = ledger.total_reward_budget_seen + reward_budget;
+    ledger.next_epoch = epoch + 1;
+
+    once epoch per ledger;
+    ensure credit <= reward_budget;
+    ensure credit + dust == reward_budget;
+    ensure ledger.active_units == old(ledger.active_units) + credit;
+    ensure ledger.total_rewards_credited == old(ledger.total_rewards_credited) + credit;
+    ensure ledger.total_dust_retained == old(ledger.total_dust_retained) + dust;
+    ensure ledger.total_reward_budget_seen == old(ledger.total_reward_budget_seen) + reward_budget;
+}
+
+instruction record_slash(
+    ledger: mut StakeLedger,
+    authority: signer,
+    slash_bps: u64,
+    epoch: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 2;
+    require epoch >= ledger.next_epoch;
+    require ledger.active_units > 0;
+    require slash_bps > 0;
+    require slash_bps <= 10000;
+
+    let penalty: u64 = muldiv(ledger.active_units, slash_bps, 10000);
+    require penalty > 0;
+    require penalty <= ledger.active_units;
+
+    ledger.active_units = ledger.active_units - penalty;
+    ledger.slashed_units = ledger.slashed_units + penalty;
+    ledger.next_epoch = epoch + 1;
+
+    once epoch per ledger;
+    ensure ledger.active_units == old(ledger.active_units) - penalty;
+    ensure ledger.slashed_units == old(ledger.slashed_units) + penalty;
+    ensure ledger.active_units + ledger.slashed_units == old(ledger.active_units) + old(ledger.slashed_units);
+}
+
+instruction begin_cooldown(
+    ledger: mut StakeLedger,
+    authority: signer,
+    cooldown_epochs: u64,
+    epoch: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 2;
+    require epoch >= ledger.next_epoch;
+    require cooldown_epochs > 0;
+    require cooldown_epochs <= 10;
+    require ledger.cooling_units == 0;
+
+    let amt: u64 = ledger.active_units;
+    ledger.active_units = 0;
+    ledger.cooling_units = amt;
+    ledger.cooldown_end_epoch = epoch + cooldown_epochs;
+    ledger.status = 3;
+    ledger.next_epoch = epoch + 1;
+
+    once epoch per ledger;
+    ensure ledger.status == 3;
+    ensure ledger.active_units == 0;
+    ensure ledger.cooling_units == old(ledger.active_units);
+    ensure ledger.cooldown_end_epoch == epoch + cooldown_epochs;
+}
+
+instruction finalize_withdraw(
+    ledger: mut StakeLedger,
+    authority: signer,
+    epoch: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 3;
+    require epoch >= ledger.next_epoch;
+    require epoch >= ledger.cooldown_end_epoch;
+    require ledger.withdrawn_units == 0;
+
+    let amt: u64 = ledger.cooling_units;
+    ledger.cooling_units = 0;
+    ledger.withdrawn_units = amt;
+    ledger.status = 4;
+    ledger.next_epoch = epoch + 1;
+
+    once epoch per ledger;
+    ensure ledger.status == 4;
+    ensure ledger.cooling_units == 0;
+    ensure ledger.withdrawn_units == old(ledger.cooling_units);
+}

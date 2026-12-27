@@ -1,0 +1,497 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "stake_accounting",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open_ledger",
+      "discriminator": [
+        54,
+        103,
+        189,
+        232,
+        236,
+        251,
+        119,
+        42
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "initial_units",
+          "type": "u64"
+        },
+        {
+          "name": "open_epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "begin_warmup",
+      "discriminator": [
+        230,
+        23,
+        131,
+        114,
+        150,
+        241,
+        79,
+        14
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "complete_activation",
+      "discriminator": [
+        124,
+        206,
+        32,
+        209,
+        129,
+        248,
+        229,
+        226
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "accrue_reward",
+      "discriminator": [
+        56,
+        27,
+        2,
+        160,
+        70,
+        176,
+        171,
+        65
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "reward_budget",
+          "type": "u64"
+        },
+        {
+          "name": "pool_total_units",
+          "type": "u64"
+        },
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "record_slash",
+      "discriminator": [
+        29,
+        255,
+        241,
+        210,
+        188,
+        77,
+        59,
+        190
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "slash_bps",
+          "type": "u64"
+        },
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "begin_cooldown",
+      "discriminator": [
+        212,
+        244,
+        115,
+        254,
+        112,
+        138,
+        18,
+        180
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "cooldown_epochs",
+          "type": "u64"
+        },
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "finalize_withdraw",
+      "discriminator": [
+        17,
+        72,
+        11,
+        172,
+        214,
+        42,
+        12,
+        23
+      ],
+      "accounts": [
+        {
+          "name": "ledger",
+          "writable": true
+        },
+        {
+          "name": "authority",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "epoch",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "StakeLedger",
+      "discriminator": [
+        218,
+        60,
+        47,
+        76,
+        221,
+        103,
+        161,
+        189
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "StakeLedger",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "authority",
+            "type": "pubkey"
+          },
+          {
+            "name": "status",
+            "type": "u64"
+          },
+          {
+            "name": "next_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "cooldown_end_epoch",
+            "type": "u64"
+          },
+          {
+            "name": "principal_deposited",
+            "type": "u64"
+          },
+          {
+            "name": "inactive_units",
+            "type": "u64"
+          },
+          {
+            "name": "warmup_units",
+            "type": "u64"
+          },
+          {
+            "name": "active_units",
+            "type": "u64"
+          },
+          {
+            "name": "cooling_units",
+            "type": "u64"
+          },
+          {
+            "name": "withdrawn_units",
+            "type": "u64"
+          },
+          {
+            "name": "slashed_units",
+            "type": "u64"
+          },
+          {
+            "name": "total_rewards_credited",
+            "type": "u64"
+          },
+          {
+            "name": "total_dust_retained",
+            "type": "u64"
+          },
+          {
+            "name": "total_reward_budget_seen",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: initial_units > 0"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: authority == ledger.authority"
+    },
+    {
+      "code": 6002,
+      "name": "Require6002",
+      "msg": "required: ledger.status == 0"
+    },
+    {
+      "code": 6003,
+      "name": "Require6003",
+      "msg": "required: epoch >= ledger.next_epoch"
+    },
+    {
+      "code": 6004,
+      "name": "Require6004",
+      "msg": "required: ledger.inactive_units > 0"
+    },
+    {
+      "code": 6005,
+      "name": "Require6005",
+      "msg": "required: ledger.warmup_units == 0"
+    },
+    {
+      "code": 6006,
+      "name": "Require6006",
+      "msg": "required: authority == ledger.authority"
+    },
+    {
+      "code": 6007,
+      "name": "Require6007",
+      "msg": "required: ledger.status == 1"
+    },
+    {
+      "code": 6008,
+      "name": "Require6008",
+      "msg": "required: epoch >= ledger.next_epoch"
+    },
+    {
+      "code": 6009,
+      "name": "Require6009",
+      "msg": "required: ledger.warmup_units > 0"
+    },
+    {
+      "code": 6010,
+      "name": "Require6010",
+      "msg": "required: ledger.active_units == 0"
+    },
+    {
+      "code": 6011,
+      "name": "Require6011",
+      "msg": "required: authority == ledger.authority"
+    },
+    {
+      "code": 6012,
+      "name": "Require6012",
+      "msg": "required: ledger.status == 2"
+    },
+    {
+      "code": 6013,
+      "name": "Require6013",
+      "msg": "required: epoch >= ledger.next_epoch"
+    },
+    {
+      "code": 6014,
+      "name": "Require6014",
+      "msg": "required: ledger.active_units > 0"
+    },
+    {
+      "code": 6015,
+      "name": "Require6015",
+      "msg": "required: reward_budget > 0"
+    },
+    {
+      "code": 6016,
+      "name": "Require6016",
+      "msg": "required: pool_total_units >= ledger.active_units"
+    },
+    {
+      "code": 6017,
+      "name": "Require6017",
+      "msg": "required: authority == ledger.authority"
+    },
+    {
+      "code": 6018,
+      "name": "Require6018",
+      "msg": "required: ledger.status == 2"
+    },
+    {
+      "code": 6019,
+      "name": "Require6019",
+      "msg": "required: epoch >= ledger.next_epoch"
+    },
+    {
+      "code": 6020,
+      "name": "Require6020",
+      "msg": "required: ledger.active_units > 0"
+    },
+    {
+      "code": 6021,
+      "name": "Require6021",
+      "msg": "required: slash_bps > 0"
+    },
+    {
+      "code": 6022,
+      "name": "Require6022",
+      "msg": "required: slash_bps <= 10000"
+    },
+    {
+      "code": 6023,
+      "name": "Require6023",
+      "msg": "required: penalty > 0"
+    },
+    {
+      "code": 6024,
+      "name": "Require6024",
+      "msg": "required: penalty <= ledger.active_units"
+    },
+    {
+      "code": 6025,
+      "name": "Require6025",
+      "msg": "required: authority == ledger.authority"
+    },
+    {
+      "code": 6026,
+      "name": "Require6026",
+      "msg": "required: ledger.status == 2"
+    },
+    {
+      "code": 6027,
+      "name": "Require6027",
+      "msg": "required: epoch >= ledger.next_epoch"
+    },
+    {
+      "code": 6028,
+      "name": "Require6028",
+      "msg": "required: cooldown_epochs > 0"
+    },
+    {
+      "code": 6029,
+      "name": "Require6029",
+      "msg": "required: cooldown_epochs <= 10"
+    },
+    {
+      "code": 6030,
+      "name": "Require6030",
+      "msg": "required: ledger.cooling_units == 0"
+    },
+    {
+      "code": 6031,
+      "name": "Require6031",
+      "msg": "required: authority == ledger.authority"
+    },
+    {
+      "code": 6032,
+      "name": "Require6032",
+      "msg": "required: ledger.status == 3"
+    },
+    {
+      "code": 6033,
+      "name": "Require6033",
+      "msg": "required: epoch >= ledger.next_epoch"
+    },
+    {
+      "code": 6034,
+      "name": "Require6034",
+      "msg": "required: epoch >= ledger.cooldown_end_epoch"
+    },
+    {
+      "code": 6035,
+      "name": "Require6035",
+      "msg": "required: ledger.withdrawn_units == 0"
+    }
+  ]
+}
