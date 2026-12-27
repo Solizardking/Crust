@@ -1,0 +1,84 @@
+// TEST ONLY - fixed-point unit and percentage helpers over fictional values.
+// No wallets, keys, real amounts, or live data. Standalone functions, run
+// with `./crust eval`; the rules program that proves their properties is
+// fixed_point_rules.crust.
+//
+// Design, fixed up front:
+//   * type      u64 only (the whole function layer), so unsigned; a negative
+//               input cannot even be written - see README for the refusal.
+//   * scale     1000000 base units per human unit (6 decimal places).
+//   * percents  basis points over 10000 (10000 bps = 100%), supported up to
+//               65535 bps (655.35%). The cap is asserted, not silently clipped.
+//   * rounding  half-up: the discarded fraction >= 1/2 rounds away from zero.
+//               from_base_floor and bps_floor are the explicitly truncating
+//               variants, provided beside the rounding ones rather than hidden.
+//   * overflow  every arithmetic step is checked; refusal (trap) is the
+//               correct answer, never a wrapped value.
+//
+// This file is deliberately muldiv-free: the SDK sandbox behind `./crust eval`
+// does not provide muldiv (see examples/fair-launch/README.md), so percentage
+// arithmetic uses the split form amount/10000*bps + amount%10000*bps/10000,
+// which is exact and overflow-safe under the documented bps cap.
+
+// Base units for one human unit. Fixed by design, not inferred.
+fn scale() -> u64 {
+    1000000
+}
+
+// Half of the scale: the exact rounding tie for from_base_round.
+fn scale_half() -> u64 {
+    500000
+}
+
+// Denominator for basis points: 10000 bps == 100%.
+fn bps_denom() -> u64 {
+    10000
+}
+
+// human * 1000000, exact. Traps (checked overflow) when the product does not
+// fit u64, i.e. for human > 18446744073709. Refusal, never wrap.
+fn to_base(human: u64) -> u64 {
+    human * 1000000
+}
+
+// Truncating conversion: base / 1000000. Never traps; always <= the input.
+fn from_base_floor(base: u64) -> u64 {
+    base / 1000000
+}
+
+// Half-up conversion: rounds up exactly when the remainder is >= 500000.
+// Written as quotient + conditional increment so the intermediate base + 500000
+// can never overflow; this function never traps for any u64 input.
+fn from_base_round(base: u64) -> u64 {
+    let q = base / 1000000;
+    if base % 1000000 >= 500000 { q + 1 } else { q }
+}
+
+// floor(amount * bps / 10000) without forming amount * bps.
+// Split form: amount/10000*bps + amount%10000*bps/10000.
+//   * amount%10000*bps < 10000*65536 < 2^27, never overflows.
+//   * amount/10000*bps <= the true quotient, so if that term overflows then
+//     the true result exceeds u64 as well: the trap is the correct refusal.
+// The bps cap is asserted (CSB-E012), not clipped.
+fn bps_floor(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 65535);
+    amount / 10000 * bps + amount % 10000 * bps / 10000
+}
+
+// The discarded fraction of amount * bps / 10000, in ten-thousandths.
+// (amount*bps) mod 10000 == ((amount mod 10000) * (bps mod 10000)) mod 10000,
+// and the product stays below 10^8, so no intermediate overflows.
+fn bps_remainder(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 65535);
+    (amount % 10000) * (bps % 10000) % 10000
+}
+
+// Half-up percentage: bps_floor, plus one when the remainder is >= 5000.
+// Traps exactly when bps_floor does, or when rounding would carry past u64
+// (which can only happen when the floor result is already u64::MAX).
+fn bps_round(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 65535);
+    let q = amount / 10000 * bps + amount % 10000 * bps / 10000;
+    let rem = (amount % 10000) * (bps % 10000) % 10000;
+    if rem * 2 >= 10000 { q + 1 } else { q }
+}

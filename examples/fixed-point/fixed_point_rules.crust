@@ -1,0 +1,93 @@
+// TEST ONLY - proved properties of the fixed-point helpers, over fictional
+// values only. No wallets, keys, real amounts, or live data. This program
+// holds nothing and moves nothing; its instructions exist only so Z3 can check
+// the rules against the compiled bytes for EVERY u64 input, not just fixtures.
+//
+// The helper bodies below are vendored copies of the helpers in
+// fixed_point.crust (Crust has no imports). check.py extracts both copies
+// and fails if they ever drift apart, so these rules always describe the model
+// that `./crust eval` runs.
+program fixed_point_rules;
+
+// ---- vendored from fixed_point.crust (check.py compares these bodies) ----
+
+fn to_base(human: u64) -> u64 {
+    human * 1000000
+}
+
+fn from_base_floor(base: u64) -> u64 {
+    base / 1000000
+}
+
+fn from_base_round(base: u64) -> u64 {
+    let q = base / 1000000;
+    if base % 1000000 >= 500000 { q + 1 } else { q }
+}
+
+fn bps_floor(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 65535);
+    amount / 10000 * bps + amount % 10000 * bps / 10000
+}
+
+fn bps_remainder(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 65535);
+    (amount % 10000) * (bps % 10000) % 10000
+}
+
+fn bps_round(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 65535);
+    let q = amount / 10000 * bps + amount % 10000 * bps / 10000;
+    let rem = (amount % 10000) * (bps % 10000) % 10000;
+    if rem * 2 >= 10000 { q + 1 } else { q }
+}
+
+// ---- rules ----
+
+// Truncating conversion, for every u64 base:
+// the floor property base - (base/1000000)*1000000 < 1000000, with no
+// underflow and no overflow in the rule itself (base/1000000 <= 18446744073709).
+instruction conv(base: u64) {
+    let f = from_base_floor(base);
+    let r = from_base_round(base);
+    ensure f * 1000000 <= base;
+    ensure base - f * 1000000 < 1000000;
+    // half-up: the rounded value is the floor or one more, never anything else
+    ensure r == f || r == f + 1;
+    // below the tie (remainder < 500000) stays at the floor
+    ensure base % 1000000 >= 500000 || r == f;
+    // at or above the tie (remainder >= 500000) goes up exactly one
+    ensure base % 1000000 < 500000 || r == f + 1;
+}
+
+// Percentage, for every u64 amount and every supported bps:
+// floor and half-up results, the tie behaviour, and the caps.
+instruction pct(amount: u64, bps: u64) {
+    require bps <= 65535;
+    let p = bps_floor(amount, bps);
+    let pr = bps_round(amount, bps);
+    let rem = bps_remainder(amount, bps);
+    // at most 100% of the amount (holds when bps <= 10000; above that a
+    // larger-than-input result is correct, so the rule is scoped to it)
+    ensure bps > 10000 || p <= amount;
+    // rounding up can only ever add one
+    ensure p <= pr;
+    ensure pr - p <= 1;
+    // 0 bps is 0, whatever the amount
+    ensure bps != 0 || p == 0;
+    ensure bps != 0 || pr == 0;
+    // exactly 100% is exactly the amount
+    ensure bps != 10000 || p == amount;
+    // the tie itself: remainder below half stays, at-or-above half goes up
+    ensure rem >= 5000 || pr == p;
+    ensure rem < 5000 || pr - p == 1;
+}
+
+// Exact inverse of to_base, for the human values where to_base does not
+// overflow (human <= 18446744073709): scaling and dividing round-trips, and
+// the base value carries no fractional dust.
+instruction inv(human: u64) {
+    require human <= 18446744073709;
+    let b = to_base(human);
+    ensure b / 1000000 == human;
+    ensure b % 1000000 == 0;
+}
