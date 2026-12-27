@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-27T01:03:00Z",
+  "snapshot": "2026-12-27T01:29:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -660,9 +660,11 @@
           "slot_id": "BTC-R2",
           "title": "Canonical encoding utilities for inert numeric fixtures",
           "issue": "https://github.com/Solizardking/Crust/issues/552",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/610",
+            "https://github.com/Solizardking/Crust/pull/610#issuecomment-8108666340",
             "https://github.com/Solizardking/Crust/issues/552#issuecomment-8076038010"
           ]
         }
