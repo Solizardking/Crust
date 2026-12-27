@@ -1,0 +1,68 @@
+{
+  "checks": {
+    "allAgree_true": true,
+    "axiom:ready_iff_display": true,
+    "axiom:ready_requires_endorsement": true,
+    "axiom:ready_requires_review_window": true,
+    "axiom:single_yes_not_endorsed": true,
+    "axiom:withdrawn_not_ready": true,
+    "axiom:yesCount_bounded": true,
+    "cases_162": true,
+    "governance_exit_0": true,
+    "leanchecker_exit_0": true,
+    "named:ready_iff_display": true,
+    "named:ready_requires_endorsement": true,
+    "named:ready_requires_review_window": true,
+    "named:single_yes_not_endorsed": true,
+    "named:withdrawn_not_ready": true,
+    "named:yesCount_bounded": true,
+    "ready_14": true,
+    "review_exit_0": true,
+    "sha256_pins_match": true
+  },
+  "commands": [
+    {
+      "cmd": "/root/.elan/bin/lean -o Governance.olean Governance.lean",
+      "exit": 0,
+      "seconds": 1.286
+    },
+    {
+      "cmd": "/root/.elan/bin/lean -o Review.olean Review.lean",
+      "exit": 0,
+      "seconds": 1.095
+    },
+    {
+      "cmd": "/root/.elan/bin/leanchecker Review",
+      "exit": 0,
+      "seconds": 0.855
+    }
+  ],
+  "files": {
+    "Governance.lean": "35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764",
+    "README.md": "4c3c9955492aebfbf7ff208bc0d2e8f5b2f6820c9ce8a5fef0225d73cfa53eaa",
+    "REPLAY.md": "a587e125f6792fd7aa40303bd69166d0cb0753b3c33f0d08aa67ae88a353a54f",
+    "Review.lean": "5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a"
+  },
+  "fixtures": {
+    "allAgree": true,
+    "cases": 162,
+    "readyForHumanReview": 14
+  },
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "ok": true,
+  "pin": {
+    "commit": "b52ebca693586ebba8f1c7ddb6f96cde0b59176f",
+    "path": "research/governance-lean",
+    "pull": 41,
+    "repo": "Solizardking/percolator-crust"
+  },
+  "python": "3.12.3",
+  "theorems": {
+    "CrustGovernance.ready_iff_display": true,
+    "CrustGovernance.ready_requires_endorsement": true,
+    "CrustGovernance.ready_requires_review_window": true,
+    "CrustGovernance.single_yes_not_endorsed": true,
+    "CrustGovernance.withdrawn_not_ready": true,
+    "CrustGovernance.yesCount_bounded": true
+  }
+}
