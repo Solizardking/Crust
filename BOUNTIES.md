@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 143 | **35.75 SOL** |
-| Available to earn (open, unclaimed) | 17 | 4.25 SOL |
+| **Total pool** | 144 | **36.00 SOL** |
+| Available to earn (open, unclaimed) | 18 | 4.50 SOL |
 | Claimed / active (in progress or awaiting review) | 34 | 8.50 SOL |
 | Accepted, awaiting payout | 92 | 23.00 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 35.75 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 36.00 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -172,6 +172,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 35.7
 | `DEFAI-04` | [#814](https://github.com/Solizardking/Crust/issues/814) | DeFAI: LP accounting and reward distribution | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `DEFAI-05` | [#815](https://github.com/Solizardking/Crust/issues/815) | DeFAI: Human-controlled Devnet Studio workflow | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `DEFAI-06` | [#816](https://github.com/Solizardking/Crust/issues/816) | DeFAI: Read-only DeFAI MCP and independent conformance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `DEFAI-07` | [#820](https://github.com/Solizardking/Crust/issues/820) | DeFAI: reBase public evidence and exit assurance | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -270,6 +271,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 35.7
 | [#814 [Crust DeFAI bounty] DEFAI-04: LP accounting and reward distribution (0.25 SOL)](https://github.com/Solizardking/Crust/issues/814) | open | 0 | — | — |
 | [#815 [Crust DeFAI bounty] DEFAI-05: Human-controlled Devnet Studio workflow (0.25 SOL)](https://github.com/Solizardking/Crust/issues/815) | open | 0 | — | — |
 | [#816 [Crust DeFAI bounty] DEFAI-06: Read-only DeFAI MCP and independent conformance (0.25 SOL)](https://github.com/Solizardking/Crust/issues/816) | open | 0 | — | — |
+| [#820 [Crust DeFAI bounty] DEFAI-07: reBase public evidence and exit assurance (0.25 SOL)](https://github.com/Solizardking/Crust/issues/820) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 17 | [@BobAshfordWorks](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8074342221) · 2026-12-25T19:15:14Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 14 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519) · 2026-12-25T07:56:08Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (merged, @TANGJIE-0212) |
@@ -418,6 +420,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `DEFAI-04` (#814): Owner-approved commitment, not escrowed or paid. Research only: reproducible local or fictional evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No signing, broadcast, live deployment or autonomous fund movement.
 - `DEFAI-05` (#815): Owner-approved commitment, not escrowed or paid. Research only: reproducible local or fictional evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No signing, broadcast, live deployment or autonomous fund movement.
 - `DEFAI-06` (#816): Owner-approved commitment, not escrowed or paid. Research only: reproducible local or fictional evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No signing, broadcast, live deployment or autonomous fund movement.
+- `DEFAI-07` (#820): Owner-approved commitment, not escrowed or paid. Documentary independent assurance only; no live testing, fund movement, signing or deployment. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
