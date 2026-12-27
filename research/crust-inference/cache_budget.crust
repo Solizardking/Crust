@@ -1,0 +1,17 @@
+// Fictional expert-cache accounting; no model parsing or device access.
+fn cache_fits(budget: u64, used: u64, bytes: u64) -> bool {
+    used <= budget && bytes <= budget - used
+}
+fn cache_add(budget: u64, used: u64, bytes: u64) -> u64 {
+    if cache_fits(budget, used, bytes) { used + bytes } else { used }
+}
+fn cache_remove(used: u64, bytes: u64) -> u64 {
+    if bytes <= used { used - bytes } else { used }
+}
+fn cache_available(budget: u64, used: u64) -> u64 {
+    if used <= budget { budget - used } else { 0 }
+}
+fn weighted_pair(a: u64, b: u64, wa: u64, wb: u64) -> u64 {
+    // Tiny exact nonnegative integer reference, not model floating-point math.
+    a * wa + b * wb
+}
