@@ -1,0 +1,40 @@
+{
+  "schema_version": "rebase-evidence-matrix/1",
+  "subject": "reBase mainnet release — public-claim evidence matrix (read-only documentary)",
+  "reviewed_at": "2026-12-27",
+  "sources": [
+    {"id": "S-01", "path": "README.md", "revision": "21067e0c5433e5dcde1573f72913d26c8b1112b8", "sha256": "1aada4e190f85ed72c8b9166250edb0beb7aacf991dbb519f14f58df553ae9e6"},
+    {"id": "S-02", "path": "docs/protocol.md", "revision": "21067e0c5433e5dcde1573f72913d26c8b1112b8", "sha256": "6984202f530037123312351fff868122a2ee087cefafe7f21374554b9e642aa1"},
+    {"id": "S-03", "path": "proofs/README.md", "revision": "21067e0c5433e5dcde1573f72913d26c8b1112b8", "sha256": "3750eb1f0789355e326a385bf5ce7359846758829199c667e59035799e698ed4"},
+    {"id": "S-04", "path": "config/deployment.json", "revision": "21067e0c5433e5dcde1573f72913d26c8b1112b8", "sha256": "c5a89843a805b9db9639de4dfd5d17efadab0786dbdfb5d4c0b25763c4df27b7"},
+    {"id": "S-05", "path": "config/mainnet.json", "revision": "21067e0c5433e5dcde1573f72913d26c8b1112b8", "sha256": "69ce93038fa08678837d39d045f68948c75ba9c02c8a6edfccc2dfea6de4f6be"},
+    {"id": "S-06", "path": "docs/testing.md", "revision": "21067e0c5433e5dcde1573f72913d26c8b1112b8", "sha256": "341d6cdf6916ace16d3d9d4ebc0f3dab51307138024bcca59387f8d136b92b40"}
+  ],
+  "rows": [
+    {"id": "M-01", "claim": "Both reBase programs are immutable.", "source_refs": ["S-01"], "class": "DOCUMENTED", "does_not_establish": "That the authorities are null on-chain today; no cluster was queried."},
+    {"id": "M-02", "claim": "The finalization transaction removed both upgrade authorities at slot 484,348,360.", "source_refs": ["S-01", "S-04"], "class": "DEPLOYMENT_RECORD", "does_not_establish": "That the transaction is confirmed as described; it is a document record."},
+    {"id": "M-03", "claim": "The deployment record confirms unchanged payloads and null authorities at slot 484,348,367.", "source_refs": ["S-01", "S-04"], "class": "DEPLOYMENT_RECORD", "does_not_establish": "That no later change occurred; sizes and hashes identify bytes at that slot."},
+    {"id": "M-04", "claim": "Both program hashes match the reproducible build.", "source_refs": ["S-01", "S-06"], "class": "DOCUMENTED", "does_not_establish": "That the build was repeated in this lane (not run here)."},
+    {"id": "M-05", "claim": "Four Lean Client model proofs cover farm/LP handover, rebase rates, settlement/treasury and the price observer.", "source_refs": ["S-03"], "class": "MODEL_PROOF", "does_not_establish": "Equivalence to the compiled program; see M-07."},
+    {"id": "M-06", "claim": "A proof establishes its Lean statement under the listed assumptions.", "source_refs": ["S-03"], "class": "DOCUMENTED", "does_not_establish": "That those assumptions hold on mainnet."},
+    {"id": "M-07", "claim": "Equivalence between the model and the Rust or compiled program remains unproved.", "source_refs": ["S-03"], "class": "DOCUMENTED", "does_not_establish": "Nothing further: this is the residual gap of every proof in M-05."},
+    {"id": "M-08", "claim": "The checker flagged unmodelled Solana system calls in every preflight.", "source_refs": ["S-03"], "class": "DOCUMENTED", "does_not_establish": "Whether any flagged call changes a result."},
+    {"id": "M-09", "claim": "Anyone can request a price observation, settle a rebase, or trigger an eligible treasury trade.", "source_refs": ["S-01"], "class": "DOCUMENTED", "does_not_establish": "That a permissionless call succeeds today; no live test."},
+    {"id": "M-10", "claim": "Settlement is permissionless after 120 seconds.", "source_refs": ["S-02"], "class": "DOCUMENTED", "does_not_establish": "That the timing holds in the deployed program."},
+    {"id": "M-11", "claim": "Anyone can request payment of both protocol positions' LP fees to Ei5R9iiaRryKPpGzXt4ZJUjZq6Bc6WfyPEG64nya4KLZ, which has no authority over either LP.", "source_refs": ["S-02"], "class": "DOCUMENTED", "does_not_establish": "Who controls that address, or that it has no authority elsewhere."},
+    {"id": "M-12", "claim": "A withdrawal closes the earning position and collects principal and whole earned token units together.", "source_refs": ["S-02"], "class": "DOCUMENTED", "does_not_establish": "That a withdrawal cannot be delayed or blocked in practice."},
+    {"id": "M-13", "claim": "The mint metadata remains mutable.", "source_refs": ["S-01"], "class": "DOCUMENTED", "does_not_establish": "What the metadata says or who can change it (authority not stated there)."},
+    {"id": "M-14", "claim": "Meteora DAMM v2 is an external program with its own authority.", "source_refs": ["S-01"], "class": "DOCUMENTED", "does_not_establish": "That program's own behaviour or authority state."},
+    {"id": "M-15", "claim": "Upgrade authority at deployment was 4Q48SakfFLW1uhkuDRBz1KQFa5oY18si7VXbJ9zm3Yxj for both programs.", "source_refs": ["S-04"], "class": "DEPLOYMENT_RECORD", "does_not_establish": "Whether that key was used only for the recorded finalization."},
+    {"id": "M-16", "claim": "The on-chain state of both upgrade authorities and payloads today.", "source_refs": [], "class": "UNKNOWN", "does_not_establish": "Nothing: no cluster query was made in this lane."},
+    {"id": "M-17", "claim": "Whether the recorded handover and farm activation actually occurred on mainnet.", "source_refs": [], "class": "UNKNOWN", "does_not_establish": "Nothing: reported in a configuration file, not re-verified here."},
+    {"id": "M-18", "claim": "Whether mint authority sits where the Activation section says after handover.", "source_refs": ["S-02"], "class": "DOCUMENTED", "does_not_establish": "That it was executed as written on-chain."}
+  ],
+  "not_used_as_evidence": ["TVL or yield figures"],
+  "limitations": [
+    "Read-only documentary review: no live testing, no wallet, no transaction.",
+    "Absence of evidence is recorded as UNKNOWN, never as safe.",
+    "Documents are snapshots fetched 2026-12-27; re-fetch and hash to compare.",
+    "Not affiliated with reBase; not a safety endorsement."
+  ]
+}
