@@ -1,0 +1,68 @@
+// BUILD-TEMPLATE-PLACEHOLDER — broken variant: a transfer between counters never releases the source: `confirm`
+// adds to confirmed but never subtracts from held, so one unit
+// counts twice.
+// Keeps every stated rule of the positive program verbatim and
+// breaks exactly this one mechanism. Replace the placeholders
+// (inherited from program.crust) with your example's own names,
+// keep the broken line exactly as broken, then delete this
+// marker line.
+program <example_name>;
+
+account <Account> {
+    owner: key,
+    capacity: u64,
+    held: u64,
+    confirmed: u64,
+
+    // Rules that hold for every account, forever.
+    always held + confirmed <= capacity;
+    always owner == old(owner);
+}
+
+instruction open(record: new <Account>, owner: signer, capacity: u64) {
+    record.owner = owner;
+    record.capacity = capacity;
+    ensure record.held == 0;
+    ensure record.confirmed == 0;
+}
+
+instruction hold(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.capacity - record.held - record.confirmed;
+    record.held = record.held + count;
+    ensure record.held == old(record.held) + count;
+    ensure record.confirmed == old(record.confirmed);
+}
+
+instruction release_hold(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.held;
+    record.held = record.held - count;
+    ensure record.held == old(record.held) - count;
+    ensure record.confirmed == old(record.confirmed);
+}
+
+instruction confirm(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.held;
+    record.confirmed = record.confirmed + count;
+    ensure record.held == old(record.held) - count;
+    ensure record.confirmed == old(record.confirmed) + count;
+}
+
+instruction cancel(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.confirmed;
+    record.confirmed = record.confirmed - count;
+    ensure record.confirmed == old(record.confirmed) - count;
+    ensure record.held == old(record.held);
+}
+
+instruction resize(record: mut <Account>, owner: signer, new_capacity: u64) {
+    require owner == record.owner;
+    require new_capacity >= record.held + record.confirmed;
+    record.capacity = new_capacity;
+    ensure record.capacity == new_capacity;
+    ensure record.held == old(record.held);
+    ensure record.confirmed == old(record.confirmed);
+}

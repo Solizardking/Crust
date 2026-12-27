@@ -1,0 +1,69 @@
+// BUILD-TEMPLATE-PLACEHOLDER — replace every <...> placeholder, then
+// delete this marker line. This skeleton is the pattern's canonical
+// shape: a bounded fictional ledger whose two counters together never
+// exceed a capacity. Rename the program, the account, the fields and
+// the instructions to your example's own domain; keep the shape —
+// one `always` capacity rule, one owner rule, and per-instruction
+// `ensure` rules that pin each mechanism the broken variants break.
+// This program is fictional. It holds no real funds or assets.
+program <example_name>;
+
+account <Account> {
+    owner: key,
+    capacity: u64,
+    held: u64,
+    confirmed: u64,
+
+    // Rules that hold for every account, forever.
+    always held + confirmed <= capacity;
+    always owner == old(owner);
+}
+
+instruction open(record: new <Account>, owner: signer, capacity: u64) {
+    record.owner = owner;
+    record.capacity = capacity;
+    ensure record.held == 0;
+    ensure record.confirmed == 0;
+}
+
+instruction hold(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.capacity - record.held - record.confirmed;
+    record.held = record.held + count;
+    ensure record.held == old(record.held) + count;
+    ensure record.confirmed == old(record.confirmed);
+}
+
+instruction release_hold(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.held;
+    record.held = record.held - count;
+    ensure record.held == old(record.held) - count;
+    ensure record.confirmed == old(record.confirmed);
+}
+
+instruction confirm(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.held;
+    record.held = record.held - count;
+    record.confirmed = record.confirmed + count;
+    ensure record.held == old(record.held) - count;
+    ensure record.confirmed == old(record.confirmed) + count;
+}
+
+instruction cancel(record: mut <Account>, count: u64) {
+    require count > 0;
+    require count <= record.confirmed;
+    record.confirmed = record.confirmed - count;
+    ensure record.confirmed == old(record.confirmed) - count;
+    ensure record.held == old(record.held);
+}
+
+instruction resize(record: mut <Account>, owner: signer, new_capacity: u64) {
+    require owner == record.owner;
+    require new_capacity >= record.held + record.confirmed;
+    record.capacity = new_capacity;
+    ensure record.capacity == new_capacity;
+    ensure record.held == old(record.held);
+    ensure record.confirmed == old(record.confirmed);
+}

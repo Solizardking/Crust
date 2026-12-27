@@ -1,0 +1,46 @@
+{
+ "_about": "TEMPLATE receipt skeleton for examples/build-template. This is not a result: no replay has been run with this file. An instantiated package lets replay.py --write-receipt write receipt.json itself. Field documentation: RECEIPT.md.",
+ "checks": {
+  "cases_byte_compare": {
+   "bytes": 0,
+   "cases": 0,
+   "pass": false
+  },
+  "sweep_byte_compare": {
+   "accepted": 0,
+   "pass": false,
+   "refused": 0,
+   "sequences": 0,
+   "steps": 0
+  },
+  "variant_broken_01": {
+   "first_broken_contains": "<instruction>: <stated rule>",
+   "flaw": "<the one mechanism this variant breaks>",
+   "pass": false
+  },
+  "variant_broken_02": {
+   "first_broken_contains": "<instruction>: <stated rule>",
+   "flaw": "<the one mechanism this variant breaks>",
+   "pass": false
+  },
+  "variant_broken_03": {
+   "first_broken_contains": "<instruction>: <stated rule>",
+   "flaw": "<the one mechanism this variant breaks>",
+   "pass": false
+  },
+  "variant_broken_04": {
+   "first_broken_contains": "<instruction>: <stated rule>",
+   "flaw": "<the one mechanism this variant breaks>",
+   "pass": false
+  }
+ },
+ "example": "<example-slug>",
+ "issue": "<https://github.com/Solizardking/Crust/issues/NNN>",
+ "run_utc": "<YYYY-MM-DDTHH:MM:SSZ>",
+ "slot": "<BUILD-NN>",
+ "source_sha256": {
+  "<package-relative path>": "<SHA256>"
+ },
+ "template": true,
+ "verdict": "template_not_run"
+}

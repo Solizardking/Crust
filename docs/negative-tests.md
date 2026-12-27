@@ -19,6 +19,17 @@ the programs under test are declared as data in
 `tools/negative-tests.json`, so a new program's negative tests are a
 manifest entry, not another checker.
 
+## Starting a new case: the BUILD-* template
+
+`examples/build-template/` is the shared template factored out of the
+BUILD-06 package (PR #890): copy it to start a new example and the
+four broken variants, their expected-refusal pins, the independent
+reference, the named cases, the bounded sweep and the pinned replay
+come with it — including the manifest entry for this harness, as a
+ready-to-paste fragment. The template fails closed until it is
+instantiated. See `examples/build-template/README.md` for the pattern
+and the step-by-step.
+
 ## Declaring a case
 
 Add one entry to `tools/negative-tests.json`:

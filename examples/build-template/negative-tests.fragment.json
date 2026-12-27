@@ -1,0 +1,32 @@
+{
+ "_about": "BUILD-TEMPLATE-PLACEHOLDER \u2014 the tools/negative-tests.json entry for this example. On instantiation, paste the object under \"case\" into the \"cases\" list of tools/negative-tests.json (schema crust/negative-tests/v1), replacing every placeholder, then run `python3 tools/negative_tests.py --case <example-slug>`. Keep the variant order and the first_broken_contains values identical to broken/*.expected.json \u2014 the two declarations must not drift.",
+ "case": {
+  "about": "<BUILD-NN> (#<issue>): the native Crust fictional <example> must prove, and each variant that breaks one mechanism must be refused. Declared for tools/negative_tests.py; see examples/<example-slug>/README.md.",
+  "good": {
+   "path": "examples/programs/<example_name>.crust"
+  },
+  "name": "<example-slug>",
+  "variants": [
+   {
+    "first_broken_contains": "hold: always held + confirmed <= capacity",
+    "flaw": "hold counts only held units, not units already confirmed",
+    "path": "examples/<example-slug>/broken/broken_01.crust"
+   },
+   {
+    "first_broken_contains": "confirm: ensure record.held == old(account.held) - count",
+    "flaw": "confirm never releases the hold, so one unit counts twice",
+    "path": "examples/<example-slug>/broken/broken_02.crust"
+   },
+   {
+    "first_broken_contains": "resize: always held + confirmed <= capacity",
+    "flaw": "resize may shrink capacity below the units already allocated",
+    "path": "examples/<example-slug>/broken/broken_03.crust"
+   },
+   {
+    "first_broken_contains": "hold: ensure record.confirmed == old(account.confirmed)",
+    "flaw": "hold books each unit as both held and confirmed",
+    "path": "examples/<example-slug>/broken/broken_04.crust"
+   }
+  ]
+ }
+}
