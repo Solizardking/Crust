@@ -1,0 +1,5 @@
+// Fictional reward units, no real tokens or Solana authority.
+fn reward_share(balance: u64, total: u64, budget: u64) -> u64 {
+    let part = muldiv(balance, budget, total);
+    part
+}
