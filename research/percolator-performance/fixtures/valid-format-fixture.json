@@ -1,0 +1,155 @@
+{
+  "aggregates": {
+    "optimized.rejection": {
+      "count": 2,
+      "max_cu": 196,
+      "mean_cu": 193.0,
+      "median_cu": 193.0,
+      "p90_cu": 196.0,
+      "total_cu": 386
+    },
+    "optimized.success": {
+      "count": 3,
+      "max_cu": 731,
+      "mean_cu": 679.6666666666666,
+      "median_cu": 720.0,
+      "p90_cu": 731.0,
+      "total_cu": 2039
+    },
+    "plain.rejection": {
+      "count": 2,
+      "max_cu": 214,
+      "mean_cu": 210.5,
+      "median_cu": 210.5,
+      "p90_cu": 214.0,
+      "total_cu": 421
+    },
+    "plain.success": {
+      "count": 3,
+      "max_cu": 812,
+      "mean_cu": 749.3333333333334,
+      "median_cu": 796.0,
+      "p90_cu": 812.0,
+      "total_cu": 2248
+    }
+  },
+  "benchmark_ref": "https://github.com/Solizardking/percolator-crust/pull/42",
+  "builds": [
+    {
+      "elf_bytes": 1008,
+      "elf_sha256": "d35057504cbe4b060bb1000e7663286961347298e9f81d4e7e1f88b4c3625672",
+      "name": "plain"
+    },
+    {
+      "elf_bytes": 920,
+      "elf_sha256": "ae703e313f507e341abbbf1da9fa661daaed7bfcd8ffc2aabde34b9233e43d51",
+      "name": "optimized"
+    }
+  ],
+  "cases": [
+    {
+      "build": "plain",
+      "case_id": "alloc-01",
+      "cu": 812,
+      "expected_outcome": "success",
+      "outcome": "success"
+    },
+    {
+      "build": "plain",
+      "case_id": "alloc-02",
+      "cu": 796,
+      "expected_outcome": "success",
+      "outcome": "success"
+    },
+    {
+      "build": "plain",
+      "case_id": "release-01",
+      "cu": 640,
+      "expected_outcome": "success",
+      "outcome": "success"
+    },
+    {
+      "build": "plain",
+      "case_id": "refusal-01",
+      "cu": 214,
+      "expected_outcome": "rejection",
+      "outcome": "rejection"
+    },
+    {
+      "build": "plain",
+      "case_id": "refusal-02",
+      "cu": 207,
+      "expected_outcome": "rejection",
+      "outcome": "rejection"
+    },
+    {
+      "build": "optimized",
+      "case_id": "alloc-01",
+      "cu": 731,
+      "expected_outcome": "success",
+      "outcome": "success"
+    },
+    {
+      "build": "optimized",
+      "case_id": "alloc-02",
+      "cu": 720,
+      "expected_outcome": "success",
+      "outcome": "success"
+    },
+    {
+      "build": "optimized",
+      "case_id": "release-01",
+      "cu": 588,
+      "expected_outcome": "success",
+      "outcome": "success"
+    },
+    {
+      "build": "optimized",
+      "case_id": "refusal-01",
+      "cu": 196,
+      "expected_outcome": "rejection",
+      "outcome": "rejection"
+    },
+    {
+      "build": "optimized",
+      "case_id": "refusal-02",
+      "cu": 190,
+      "expected_outcome": "rejection",
+      "outcome": "rejection"
+    }
+  ],
+  "challenge_ref": "https://github.com/Solizardking/Crust/pull/888",
+  "environment": {
+    "arch": "x86_64",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "litesvm_version": "0.18.4",
+    "os": "Ubuntu 24.04 (Linux x86_64)",
+    "z3_version": null
+  },
+  "fixture_pin": {
+    "commit": "0611d7013d755a952b0c61f9e16afe4d0a45bec5",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "source_sha256": "20726577fb0a5cf9f1d6f71d52d4edcabb59667d9ef924fda727ff4266e2d5d7"
+  },
+  "measurement": {
+    "compute_limit": null,
+    "method": "litesvm_measured",
+    "setup_exclusions": "FORMAT FIXTURE ONLY: the CU figures in this file are invented to exercise check_receipt.py; they are not measurements of anything.",
+    "vm": "LiteSVM 0.18.4 local"
+  },
+  "not_tested": [
+    "Everything: this fixture exercises the checker only and reports no measurement."
+  ],
+  "proof": {
+    "scope": "Format fixture: no proof was run; the pins and ELF hashes are the real values published in challenge.md, the CU figures are invented.",
+    "status": "not_run"
+  },
+  "receipt_kind": "format-fixture",
+  "schema": "crust/percolator-performance-replay/v1",
+  "submitted_utc": "2026-12-27T00:00:00Z",
+  "submitter": "format-fixture",
+  "verification": {
+    "runs": 2,
+    "runs_identical": true
+  }
+}
