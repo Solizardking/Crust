@@ -1,0 +1,22 @@
+namespace crust_idl_fixture
+
+test "generated escrow encoder" {
+    let seller: Vec<u8> = []
+    for i in 0u64..32u64 { seller.push(i.to_u8()) }
+    let .Some(bytes) = encode_open(seller, 42) else { assert false; return }
+    assert bytes == [228u8,220,155,71,199,189,60,45,0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,42,0,0,0,0,0,0,0]
+    assert encode_open([], 42).is_none()
+}
+test "generated no-argument discriminators" {
+    let .Some(release) = encode_release() else { assert false; return }
+    let .Some(refund) = encode_refund() else { assert false; return }
+    assert release == [253u8,249,15,206,28,127,193,241]
+    assert refund == [2u8,96,183,251,63,208,46,46]
+}
+test "generated u64 bounds" {
+    let seller: Vec<u8> = []
+    for i in 0u64..32u64 { seller.push(0) }
+    let .Some(zero) = encode_open(seller, 0) else { assert false; return }
+    let .Some(max) = encode_open(seller, std.u64.MAX) else { assert false; return }
+    for i in 40u64..48u64 { assert zero[i] == 0; assert max[i] == 255 }
+}
