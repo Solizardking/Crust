@@ -3,7 +3,9 @@
 """Local tests for the Crust Perps synthetic research lane."""
 from __future__ import annotations
 
+import copy
 import json
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -113,6 +115,66 @@ class PerpsResearchTests(unittest.TestCase):
         receipt_schema = json.loads((ROOT / "schemas" / "receipt.schema.json").read_text(encoding="utf-8"))
         self.assertIn("accounting_schema", receipt_schema["required"])
         self.assertEqual(set(rec["source"]), set(receipt_schema["properties"]["source"]["required"]))
+
+    def test_perps01_market_id_pattern_enforced(self) -> None:
+        base = replay.load_json_bounded(ROOT / "fixtures" / "synthetic_tape.json")
+        for bad in ("FICT:lower", "FICT:", "FICT:" + "A" * 33, "REAL:ABC", "FICT:has space"):
+            tape = copy.deepcopy(base)
+            tape["market_id"] = bad
+            rec = replay.replay_tape(tape)
+            self.assertFalse(rec["ok"], bad)
+            self.assertEqual(rec["failures"][0]["code"], "parse_rejected", bad)
+        tape = copy.deepcopy(base)
+        tape["market_id"] = "FICT:" + "A" * 32
+        self.assertTrue(replay.replay_tape(tape)["ok"])
+
+    def test_perps01_out_of_u64_values_rejected_not_crash(self) -> None:
+        base = replay.load_json_bounded(ROOT / "fixtures" / "synthetic_tape.json")
+        cases = [
+            ("initial", "long_cash", -5),
+            ("initial", "fee_pot", 1 << 64),
+            ("event", "lots", -1),
+            ("event", "seq", -1),
+            ("event", "ts_ms", -1),
+            ("event", "funding_dir", -1),
+            ("event", "ticks", 1 << 64),
+        ]
+        for where, field, value in cases:
+            tape = copy.deepcopy(base)
+            if where == "initial":
+                tape["initial"][field] = value
+            else:
+                tape["events"][0][field] = value
+            rec = replay.replay_tape(tape)  # must not raise
+            self.assertFalse(rec["ok"], (field, value))
+            self.assertEqual(rec["failures"][0]["code"], "parse_rejected", (field, value))
+            self.assertIn("outside u64", rec["failures"][0]["detail"])
+
+    def test_perps01_duplicate_keys_and_non_finite_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            dup = Path(tmp) / "dup.json"
+            dup.write_text('{"schema": "a", "schema": "b"}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "duplicate JSON key"):
+                replay.load_json_bounded(dup)
+            nan = Path(tmp) / "nan.json"
+            nan.write_text('{"x": NaN}', encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "non-finite"):
+                replay.load_json_bounded(nan)
+
+    def test_perps01_receipt_provenance_labels_distinct(self) -> None:
+        rec = replay.replay_tape(replay.load_json_bounded(ROOT / "fixtures" / "synthetic_tape.json"))
+        self.assertEqual(rec["schema"], "crust-perps-receipt/v1")
+        self.assertEqual(
+            set(rec["source"]),
+            {"accounting_crust_sha256", "events_crust_sha256", "integer_ref_sha256"},
+        )
+        for digest in rec["source"].values():
+            self.assertRegex(digest, r"^[0-9a-f]{64}$")
+        self.assertEqual(rec["model"]["kind"], "offline-fictional-accounting")
+        self.assertRegex(rec["artifact"]["tape_sha256"], r"^[0-9a-f]{64}$")
+        # Source, model and artifact are separate label groups.
+        self.assertTrue(set(rec["source"]).isdisjoint(rec["model"]))
+        self.assertTrue(set(rec["model"]).isdisjoint(rec["artifact"]))
 
 
 if __name__ == "__main__":

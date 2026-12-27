@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -57,6 +58,9 @@ EVENT_FIELDS = (
     "funding_dir",
 )
 MAX_INPUT_BYTES = 65536
+U64_MAX = (1 << 64) - 1
+# Must stay identical to schemas/replay.schema.json market_id pattern.
+MARKET_ID_RE = re.compile(r"^FICT:[A-Z0-9-]{1,32}$")
 
 
 def sha256_text(text: str) -> str:
@@ -75,16 +79,47 @@ def fail(code: str, index: int | None, detail: str) -> dict:
     return {"code": code, "index": index, "detail": detail}
 
 
+def _reject_duplicate_keys(pairs: list) -> dict:
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ValueError(f"duplicate JSON key: {key}")
+        obj[key] = value
+    return obj
+
+
+def _reject_non_finite(name: str) -> object:
+    raise ValueError(f"non-finite JSON constant: {name}")
+
+
 def load_json_bounded(path: Path) -> object:
     data = path.read_bytes()
     if len(data) > MAX_INPUT_BYTES:
         raise ValueError("input exceeds bounded size")
-    return json.loads(data.decode("utf-8"))
+    return json.loads(
+        data.decode("utf-8"),
+        object_pairs_hook=_reject_duplicate_keys,
+        parse_constant=_reject_non_finite,
+    )
 
 
 def require_int(name: str, value: object) -> int:
     if type(value) is not int or isinstance(value, bool):
         raise ValueError(f"{name} must be an integer")
+    return value
+
+
+def require_u64(name: str, value: object) -> int:
+    """Integer inside the u64 domain the Crust model and reference accept.
+
+    Values outside it (negative or above u64) used to escape parse_tape and
+    crash the engine/reference instead of producing a structured failure.
+    In-domain but out-of-schema values keep their existing engine codes
+    (seq_zero, timestamp_bound, price_rejected, ...).
+    """
+    value = require_int(name, value)
+    if value < 0 or value > U64_MAX:
+        raise ValueError(f"{name} is outside u64")
     return value
 
 
@@ -99,8 +134,8 @@ def parse_tape(raw: object) -> dict:
     if raw.get("label") != "synthetic-offline":
         raise ValueError("tape must be labeled synthetic-offline")
     market_id = raw.get("market_id")
-    if not isinstance(market_id, str) or not market_id.startswith("FICT:"):
-        raise ValueError("market_id must be a FICT: label")
+    if not isinstance(market_id, str) or not MARKET_ID_RE.fullmatch(market_id):
+        raise ValueError("market_id must match ^FICT:[A-Z0-9-]{1,32}$")
     initial = raw.get("initial")
     if not isinstance(initial, dict) or set(initial) != {"long_cash", "short_cash", "fee_pot"}:
         raise ValueError("initial book is incomplete")
@@ -124,14 +159,14 @@ def parse_tape(raw: object) -> dict:
         parsed_events.append(
             {
                 "schema": event["schema"],
-                "seq": require_int("seq", event["seq"]),
-                "ts_ms": require_int("ts_ms", event["ts_ms"]),
+                "seq": require_u64("seq", event["seq"]),
+                "ts_ms": require_u64("ts_ms", event["ts_ms"]),
                 "kind": event["kind"],
-                "lots": require_int("lots", event["lots"]),
-                "ticks": require_int("ticks", event["ticks"]),
-                "fee_bps": require_int("fee_bps", event["fee_bps"]),
-                "funding_ppm": require_int("funding_ppm", event["funding_ppm"]),
-                "funding_dir": require_int("funding_dir", event["funding_dir"]),
+                "lots": require_u64("lots", event["lots"]),
+                "ticks": require_u64("ticks", event["ticks"]),
+                "fee_bps": require_u64("fee_bps", event["fee_bps"]),
+                "funding_ppm": require_u64("funding_ppm", event["funding_ppm"]),
+                "funding_dir": require_u64("funding_dir", event["funding_dir"]),
             }
         )
     return {
@@ -139,9 +174,9 @@ def parse_tape(raw: object) -> dict:
         "market_id": market_id,
         "label": raw["label"],
         "initial": {
-            "long_cash": require_int("long_cash", initial["long_cash"]),
-            "short_cash": require_int("short_cash", initial["short_cash"]),
-            "fee_pot": require_int("fee_pot", initial["fee_pot"]),
+            "long_cash": require_u64("long_cash", initial["long_cash"]),
+            "short_cash": require_u64("short_cash", initial["short_cash"]),
+            "fee_pot": require_u64("fee_pot", initial["fee_pot"]),
         },
         "events": parsed_events,
     }

@@ -1,0 +1,141 @@
+{
+  "checks": [
+    {
+      "detail": "{'long_cash': 4996, 'short_cash': 5001, 'fee_pot': 3}",
+      "name": "positive-tape-ok",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "receipt-schema-id",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "source-hashes-hex64",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "model-label",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "artifact-hash-hex64",
+      "passed": true
+    },
+    {
+      "detail": "",
+      "name": "disclaimer-flags-false",
+      "passed": true
+    },
+    {
+      "detail": "market_id must match ^FICT:[A-Z0-9-]{1,32}$",
+      "name": "market-id-lowercase",
+      "passed": true
+    },
+    {
+      "detail": "market_id must match ^FICT:[A-Z0-9-]{1,32}$",
+      "name": "market-id-empty-suffix",
+      "passed": true
+    },
+    {
+      "detail": "market_id must match ^FICT:[A-Z0-9-]{1,32}$",
+      "name": "market-id-too-long",
+      "passed": true
+    },
+    {
+      "detail": "market_id must match ^FICT:[A-Z0-9-]{1,32}$",
+      "name": "market-id-non-fict",
+      "passed": true
+    },
+    {
+      "detail": "long_cash is outside u64",
+      "name": "initial-negative",
+      "passed": true
+    },
+    {
+      "detail": "long_cash is outside u64",
+      "name": "initial-above-u64",
+      "passed": true
+    },
+    {
+      "detail": "lots is outside u64",
+      "name": "lots-negative",
+      "passed": true
+    },
+    {
+      "detail": "seq is outside u64",
+      "name": "seq-negative",
+      "passed": true
+    },
+    {
+      "detail": "ts_ms is outside u64",
+      "name": "ts-negative",
+      "passed": true
+    },
+    {
+      "detail": "funding_dir is outside u64",
+      "name": "funding-dir-negative",
+      "passed": true
+    },
+    {
+      "detail": "unknown tape fields: ['extra']",
+      "name": "unknown-tape-field",
+      "passed": true
+    },
+    {
+      "detail": "unknown event fields: ['extra']",
+      "name": "unknown-event-field",
+      "passed": true
+    },
+    {
+      "detail": "lots must be an integer",
+      "name": "bool-is-not-int",
+      "passed": true
+    },
+    {
+      "detail": "lots must be an integer",
+      "name": "float-is-not-int",
+      "passed": true
+    },
+    {
+      "detail": "admit_error=6",
+      "name": "seq-zero-engine-code",
+      "passed": true
+    },
+    {
+      "detail": "admit_error=4",
+      "name": "ts-above-bound-engine-code",
+      "passed": true
+    },
+    {
+      "detail": "duplicate JSON key: schema",
+      "name": "duplicate-json-key",
+      "passed": true
+    },
+    {
+      "detail": "non-finite JSON constant: Infinity",
+      "name": "non-finite-constant",
+      "passed": true
+    },
+    {
+      "detail": "6 cases",
+      "name": "shipped-negative-bundle",
+      "passed": true
+    }
+  ],
+  "checks_passed": 25,
+  "checks_total": 25,
+  "label": "synthetic-offline",
+  "limits": [
+    "Offline fictional replay only; no network, signing, trading, or deployment.",
+    "In-u64 but out-of-schema values keep existing engine failure codes.",
+    "Oversize input files are still rejected pre-parse on stderr, not as a receipt."
+  ],
+  "passed": true,
+  "positive_receipt_sha256": "601d74b50d80dcd41541d6c11fb471265fee6801d8a1b9f48161b109f15948ca",
+  "python_version": "3.12.3",
+  "schema": "perps-01-verification/v1"
+}

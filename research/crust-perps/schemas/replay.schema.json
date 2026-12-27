@@ -14,9 +14,9 @@
       "additionalProperties": false,
       "required": ["long_cash", "short_cash", "fee_pot"],
       "properties": {
-        "long_cash": { "type": "integer", "minimum": 0 },
-        "short_cash": { "type": "integer", "minimum": 0 },
-        "fee_pot": { "type": "integer", "minimum": 0 }
+        "long_cash": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+        "short_cash": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 },
+        "fee_pot": { "type": "integer", "minimum": 0, "maximum": 18446744073709551615 }
       }
     },
     "events": {
