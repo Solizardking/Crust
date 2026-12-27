@@ -1,0 +1,180 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "bounded_inventory",
+  "network": "both",
+  "source_sha256": "2e9f6d3b39cc7194098d19889de405313e464bcb2f52f855ae597bd56b07dd2c",
+  "elf_sha256": "70235709aca8429f5791f10da74ae0b96a469b464bdc2b7a01a4e79fdf852d27",
+  "elf_bytes": 2048,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "8304df7622320aba8c4ee2b3d2ac82412ee2cba75d4164b952d87e075b955ba2",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 90,
+    "queries": 1144
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure inventory.on_hand == 0",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure inventory.reserved == 0",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure inventory.capacity == capacity",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always reserved <= on_hand (inventory: Inventory)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always on_hand <= capacity (inventory: Inventory)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "restock",
+      "rule": "ensure inventory.on_hand == old(inventory.on_hand) + quantity",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "restock",
+      "rule": "ensure inventory.reserved == old(inventory.reserved)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "restock",
+      "rule": "ensure inventory.capacity == old(inventory.capacity)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "restock",
+      "rule": "always reserved <= on_hand (inventory: Inventory)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "restock",
+      "rule": "always on_hand <= capacity (inventory: Inventory)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "reserve",
+      "rule": "ensure inventory.reserved == old(inventory.reserved) + quantity",
+      "line": 53,
+      "status": "proved"
+    },
+    {
+      "instruction": "reserve",
+      "rule": "ensure inventory.on_hand == old(inventory.on_hand)",
+      "line": 54,
+      "status": "proved"
+    },
+    {
+      "instruction": "reserve",
+      "rule": "ensure inventory.capacity == old(inventory.capacity)",
+      "line": 55,
+      "status": "proved"
+    },
+    {
+      "instruction": "reserve",
+      "rule": "always reserved <= on_hand (inventory: Inventory)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "reserve",
+      "rule": "always on_hand <= capacity (inventory: Inventory)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure inventory.reserved == old(inventory.reserved) - quantity",
+      "line": 63,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure inventory.on_hand == old(inventory.on_hand)",
+      "line": 64,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure inventory.capacity == old(inventory.capacity)",
+      "line": 65,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "always reserved <= on_hand (inventory: Inventory)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "always on_hand <= capacity (inventory: Inventory)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "ship",
+      "rule": "ensure inventory.on_hand == old(inventory.on_hand) - quantity",
+      "line": 75,
+      "status": "proved"
+    },
+    {
+      "instruction": "ship",
+      "rule": "ensure inventory.reserved == old(inventory.reserved) - quantity",
+      "line": 76,
+      "status": "proved"
+    },
+    {
+      "instruction": "ship",
+      "rule": "ensure inventory.capacity == old(inventory.capacity)",
+      "line": 77,
+      "status": "proved"
+    },
+    {
+      "instruction": "ship",
+      "rule": "always reserved <= on_hand (inventory: Inventory)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "ship",
+      "rule": "always on_hand <= capacity (inventory: Inventory)",
+      "line": 26,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 1.9
+}

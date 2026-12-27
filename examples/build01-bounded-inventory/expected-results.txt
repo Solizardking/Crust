@@ -1,0 +1,31 @@
+BUILD-01 bounded inventory — expected results (stated before running)
+State is (capacity, on_hand, reserved). "refused" means the operation
+fails and the state is unchanged.
+
+capacity=0:  restock(1) refused (0,0,0); reserve(1) refused (0,0,0)
+capacity=5:  restock(5) ok (5,5,0)        # exactly to capacity
+             restock(1) refused (5,5,0)   # one over capacity
+             reserve(5) ok (5,5,5)        # reserve all stock
+             reserve(1) refused (5,5,5)   # one over unreserved
+             release(6) refused (5,5,5)   # more than reserved
+             release(2) ok (5,5,3)
+             ship(4) refused (5,5,3)      # more than reserved; unreserved cannot ship
+             ship(3) ok (5,2,0)
+             restock(0) refused (5,2,0)   # zero quantity
+             reserve(0) refused (5,2,0)
+             release(0) refused (5,2,0)
+             ship(0) refused (5,2,0)
+             restock(3) ok (5,5,0)        # back to capacity after shipping
+             restock(1) refused (5,5,0)
+capacity=10: restock(4) ok (10,4,0); reserve(3) ok (10,4,3);
+             restock(6) ok (10,10,3); reserve(7) ok (10,10,10);
+             ship(10) ok (10,0,0)
+
+Observed (reference.py, re-run 2026-12-27): 21/21 cases PASS, matching
+the expectations above, invariant reserved <= on_hand <= capacity held
+after every step.
+
+Observed (Crust compiler, 2026-12-27, crust 0.1.0, z3-solver 5.5.0,
+Python 3.12.3): check ok; program PROVED, 25 of 25 rules, 2048 bytes;
+receipt re-check MATCHES. Full output and SHA-256 hashes are in
+README.md; the receipt is bounded_inventory.proof.json.
