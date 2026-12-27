@@ -1,0 +1,1160 @@
+{
+  "schema": "crust-dx/local-vm/v1",
+  "runtime": "LiteSVM solders 0.29.0",
+  "z3": "5.5.0.0",
+  "scope": "identical benign local test workloads; wrapper versus direct Crust only; no Anchor/Blood comparison, no live network, no signature verification",
+  "results": {
+    "starter": {
+      "elf_bytes": 1744,
+      "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+      "rules": 9,
+      "byte_identical": true,
+      "matched_steps": 2,
+      "cu_wrapper": [
+        217,
+        73
+      ],
+      "cu_direct": [
+        217,
+        73
+      ],
+      "steps": [
+        "open",
+        "spend"
+      ]
+    },
+    "escrow": {
+      "elf_bytes": 4656,
+      "sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
+      "rules": 9,
+      "byte_identical": true,
+      "matched_steps": 2,
+      "cu_wrapper": [
+        1420,
+        135
+      ],
+      "cu_direct": [
+        1420,
+        135
+      ],
+      "steps": [
+        "open",
+        "release"
+      ]
+    },
+    "swap": {
+      "elf_bytes": 2568,
+      "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+      "rules": 5,
+      "byte_identical": true,
+      "matched_steps": 2,
+      "cu_wrapper": [
+        211,
+        172
+      ],
+      "cu_direct": [
+        211,
+        172
+      ],
+      "steps": [
+        "create",
+        "swap"
+      ]
+    },
+    "lending": {
+      "elf_bytes": 2728,
+      "sha256": "09b2e5082d79ee34d604ece878aacb05e312eb6c2dc3d03624c94b174f00b671",
+      "rules": 9,
+      "byte_identical": true,
+      "matched_steps": 5,
+      "cu_wrapper": [
+        203,
+        67,
+        88,
+        100,
+        118
+      ],
+      "cu_direct": [
+        203,
+        67,
+        88,
+        100,
+        118
+      ],
+      "steps": [
+        "open",
+        "supply",
+        "borrow",
+        "repay",
+        "withdraw"
+      ]
+    }
+  },
+  "grand_prix_evidence": {
+    "schema": "crust-dx/grand-prix-evidence/v1",
+    "contract": {
+      "source": "docs/dx-grand-prix.md (#896)",
+      "workloads": [
+        "agent-budget",
+        "amm",
+        "escrow",
+        "fictional-lending"
+      ]
+    },
+    "workloads": [
+      {
+        "workload_id": "agent-budget",
+        "implementation": "crust (wrapper and direct builds; byte-identical ELFs, matched steps)",
+        "comparable": true,
+        "source_revision": "15cfd990359fc1974a28b0d908864d24c4a951b1",
+        "compiler_version": "crust 0.1.0",
+        "runtime_version": "LiteSVM solders 0.29.0",
+        "build_command": "python3 research/solana-dx/quickstart.py starter <out> --repo . ; python3 crust program agent_budget.crust --out-dir <build>",
+        "replay_command": "python3 research/solana-dx/runtime_replay.py --repo . --out <receipt.json>",
+        "fixture_hash": "31e726e9c75c08998d6a68c4080c19d311729ab6619c8e9b7d3cfe45f554e8c3",
+        "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+        "elf_bytes": 1744,
+        "cases": [
+          {
+            "name": "open",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 217,
+            "pre_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 10000000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000000000000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 11111111111111111111111111111111 invoke [1]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP invoke [1]",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP consumed 67 of 202850 compute units",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP success"
+            ],
+            "expected_output": {
+              "spent": 0,
+              "limit": 100
+            },
+            "actual_output": {
+              "spent": 0,
+              "limit": 100
+            }
+          },
+          {
+            "name": "spend",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 73,
+            "pre_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000000000000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP invoke [1]",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP consumed 73 of 200000 compute units",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP success"
+            ],
+            "expected_output": {
+              "spent": 25
+            },
+            "actual_output": {
+              "spent": 25
+            }
+          },
+          {
+            "name": "spend_over_limit",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 68,
+            "pre_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP invoke [1]",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP consumed 68 of 200000 compute units",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP failed: custom program error: 0x1772"
+            ],
+            "state_unchanged": true,
+            "error": "required: amount <= budget.limit - budget.spent"
+          },
+          {
+            "name": "wrong_agent",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 51,
+            "pre_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e64000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998496640,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP invoke [1]",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP consumed 51 of 200000 compute units",
+              "Program 82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP failed: custom program error: 0x1770"
+            ],
+            "state_unchanged": true,
+            "error": "required: agent == budget.agent"
+          }
+        ],
+        "cu_summary": {
+          "accepted_count": 2,
+          "rejected_count": 2,
+          "rejected_cu": [
+            68,
+            51
+          ],
+          "mean": 145,
+          "median": 145.0,
+          "max": 217
+        },
+        "dx_timing": {
+          "setup_seconds": 6.766,
+          "time_to_first_passing_program_seconds": "not_run",
+          "assistance": "not_run",
+          "experience_level": "not_run",
+          "participant_count": "not_run",
+          "failures": 0
+        },
+        "sdk_gates": {
+          "pda": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "cpi": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "spl": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "offline_pyth": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          }
+        },
+        "blood_parity": {
+          "status": "not_applicable",
+          "reason": "Blood has no sBPF program target for account-program workloads; the Blood comparison in this repo covers only the shared scalar subset (research/solana-dx/blood-common.py) and reports its own receipt there. No Blood CU figure is attached to this workload."
+        },
+        "proof_scope": {
+          "status": "proved",
+          "rule_names": [
+            "open: ensure budget.spent == 0",
+            "open: always spent <= limit (budget: Budget)",
+            "spend: ensure budget.spent == old(budget.spent) + amount",
+            "spend: ensure budget.limit == old(budget.limit)",
+            "spend: always spent <= limit (budget: Budget)",
+            "spend: always owner == old(owner) (budget: Budget)",
+            "set_limit: ensure budget.spent == old(budget.spent)",
+            "set_limit: always spent <= limit (budget: Budget)",
+            "set_limit: always owner == old(owner) (budget: Budget)"
+          ],
+          "solver": "z3 5.5.0.0",
+          "toolchain": {
+            "crust": "0.1.0",
+            "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+            "z3": "5.5.0"
+          },
+          "artifact_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+          "scope": "written-rule proofs over the Crust model from the compiler receipt; model-level, not a proof about any other binary"
+        },
+        "independent_replay": {
+          "status": "not_run",
+          "reason": "no reviewer distinct from the implementation author has rerun this exact head yet; per #896 a result is not independently reproduced until that occurs"
+        }
+      },
+      {
+        "workload_id": "escrow",
+        "implementation": "crust (wrapper and direct builds; byte-identical ELFs, matched steps)",
+        "comparable": true,
+        "source_revision": "15cfd990359fc1974a28b0d908864d24c4a951b1",
+        "compiler_version": "crust 0.1.0",
+        "runtime_version": "LiteSVM solders 0.29.0",
+        "build_command": "python3 research/solana-dx/quickstart.py escrow <out> --repo . ; python3 crust program escrow.crust --out-dir <build>",
+        "replay_command": "python3 research/solana-dx/runtime_replay.py --repo . --out <receipt.json>",
+        "fixture_hash": "931a87616a0c6faee6d5bb41f57f28d4eaf10dbc4db60cbde9130cee46e1ceaf",
+        "elf_sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
+        "elf_bytes": 4656,
+        "cases": [
+          {
+            "name": "initialize",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 1420,
+            "pre_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 10000000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "7ddfa0ea47a2b6dbcd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e40420f0000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997552320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 11111111111111111111111111111111 invoke [1]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 invoke [1]",
+              "Program 11111111111111111111111111111111 invoke [2]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 consumed 1270 of 202850 compute units",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 success"
+            ],
+            "expected_output": {
+              "amount": 1000000,
+              "buyer": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+              "seller": "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1"
+            },
+            "actual_output": {
+              "amount": 1000000,
+              "buyer": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+              "seller": "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1"
+            }
+          },
+          {
+            "name": "release",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 135,
+            "pre_state": {
+              "account_data": "7ddfa0ea47a2b6dbcd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e40420f0000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997552320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9999000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "logs": [
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 invoke [1]",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 consumed 135 of 200000 compute units",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 success"
+            ],
+            "expected_output": {
+              "seller_lamports_delta": 1000000
+            },
+            "actual_output": {
+              "seller_lamports_delta": 1000000
+            }
+          },
+          {
+            "name": "duplicate_release",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 26,
+            "pre_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9999000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "post_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9999000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "logs": [
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 invoke [1]",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 consumed 26 of 200000 compute units",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 failed: custom program error: 0x3"
+            ],
+            "state_unchanged": true,
+            "error": "no instruction matches the accounts and data sent, or one account was given twice"
+          },
+          {
+            "name": "refund",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 131,
+            "pre_state": {
+              "account_data": "7ddfa0ea47a2b6dbcd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8e20a1070000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997052320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "post_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9999000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "logs": [
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 invoke [1]",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 consumed 131 of 200000 compute units",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 success"
+            ],
+            "expected_output": {
+              "account_closed": true
+            },
+            "actual_output": {
+              "account_closed": true
+            }
+          },
+          {
+            "name": "wrong_authority",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 50,
+            "pre_state": {
+              "account_data": "7ddfa0ea47a2b6dbcd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8ee803000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997551320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "post_state": {
+              "account_data": "7ddfa0ea47a2b6dbcd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399f20da87ded35169b2b9b859b4ac35aae90511f20ee741ce3623e89a753a0ee8ee803000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997551320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "logs": [
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 invoke [1]",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 consumed 50 of 200000 compute units",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 failed: custom program error: 0x3"
+            ],
+            "state_unchanged": true,
+            "error": "no instruction matches the accounts and data sent, or one account was given twice"
+          },
+          {
+            "name": "insufficient_balance",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 244,
+            "pre_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997551320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "post_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9997551320,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10001000000
+              }
+            },
+            "logs": [
+              "Program 11111111111111111111111111111111 invoke [1]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 invoke [1]",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 consumed 94 of 202850 compute units",
+              "Program 5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3 failed: custom program error: 0x4"
+            ],
+            "state_unchanged": true,
+            "error": "not enough SOL or tokens to send"
+          }
+        ],
+        "cu_summary": {
+          "accepted_count": 3,
+          "rejected_count": 3,
+          "rejected_cu": [
+            26,
+            50,
+            244
+          ],
+          "mean": 562,
+          "median": 135,
+          "max": 1420
+        },
+        "dx_timing": {
+          "setup_seconds": 13.361,
+          "time_to_first_passing_program_seconds": "not_run",
+          "assistance": "not_run",
+          "experience_level": "not_run",
+          "participant_count": "not_run",
+          "failures": 0
+        },
+        "sdk_gates": {
+          "pda": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "cpi": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "spl": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "offline_pyth": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          }
+        },
+        "blood_parity": {
+          "status": "not_applicable",
+          "reason": "Blood has no sBPF program target for account-program workloads; the Blood comparison in this repo covers only the shared scalar subset (research/solana-dx/blood-common.py) and reports its own receipt there. No Blood CU figure is attached to this workload."
+        },
+        "proof_scope": {
+          "status": "proved",
+          "rule_names": [
+            "open: ensure buyer.lamports == old(buyer.lamports) - amount",
+            "open: always available >= amount (deal: Deal)",
+            "release: ensure seller.lamports == old(seller.lamports) + old(deal.amount)",
+            "release: always available >= amount (deal: Deal)",
+            "release: always buyer == old(buyer) && seller == old(seller) (deal: Deal)",
+            "refund: ensure buyer.lamports >= old(buyer.lamports) + old(deal.amount)",
+            "refund: always available >= amount (deal: Deal)",
+            "refund: always buyer == old(buyer) && seller == old(seller) (deal: Deal)",
+            "anyone sends SOL to it: always available >= amount (Deal)"
+          ],
+          "solver": "z3 5.5.0.0",
+          "toolchain": {
+            "crust": "0.1.0",
+            "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+            "z3": "5.5.0"
+          },
+          "artifact_sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
+          "scope": "written-rule proofs over the Crust model from the compiler receipt; model-level, not a proof about any other binary"
+        },
+        "independent_replay": {
+          "status": "not_run",
+          "reason": "no reviewer distinct from the implementation author has rerun this exact head yet; per #896 a result is not independently reproduced until that occurs"
+        }
+      },
+      {
+        "workload_id": "amm",
+        "implementation": "crust (wrapper and direct builds; byte-identical ELFs, matched steps)",
+        "comparable": false,
+        "source_revision": "15cfd990359fc1974a28b0d908864d24c4a951b1",
+        "compiler_version": "crust 0.1.0",
+        "runtime_version": "LiteSVM solders 0.29.0",
+        "build_command": "python3 research/solana-dx/quickstart.py swap <out> --repo . ; python3 crust program swap_pool.crust --out-dir <build>",
+        "replay_command": "python3 research/solana-dx/runtime_replay.py --repo . --out <receipt.json>",
+        "fixture_hash": "c68c783b56ef349da081f0b5f50f2e6c19971634380278d3569c3b846de88883",
+        "elf_sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+        "elf_bytes": 2568,
+        "cases": [
+          {
+            "name": "create",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 211,
+            "pre_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 10000000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399e803000000000000e803000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 11111111111111111111111111111111 invoke [1]",
+              "Program 11111111111111111111111111111111 success",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE invoke [1]",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE consumed 61 of 202850 compute units",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE success"
+            ],
+            "expected_output": {
+              "x": 1000,
+              "y": 1000
+            },
+            "actual_output": {
+              "x": 1000,
+              "y": 1000
+            }
+          },
+          {
+            "name": "swap_x_for_y",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 172,
+            "pre_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399e803000000000000e803000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653994c040000000000008e03000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE invoke [1]",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE consumed 172 of 200000 compute units",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE success"
+            ],
+            "expected_output": {
+              "x": 1100,
+              "y": 910
+            },
+            "actual_output": {
+              "x": 1100,
+              "y": 910
+            }
+          },
+          {
+            "name": "swap_y_for_x",
+            "kind": "positive",
+            "actual_status": "not_applicable",
+            "reason": "The pinned swap_pool template exposes only swap_x_for_y; no y-to-x instruction exists, so this contract case cannot be matched by this implementation.",
+            "cu": null,
+            "pre_state": null,
+            "post_state": null,
+            "logs": []
+          },
+          {
+            "name": "swap_rounding_boundary",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 172,
+            "pre_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653994c040000000000008e03000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE invoke [1]",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE consumed 172 of 200000 compute units",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE success"
+            ],
+            "expected_output": {
+              "x": 1107,
+              "y": 905
+            },
+            "actual_output": {
+              "x": 1107,
+              "y": 905
+            }
+          },
+          {
+            "name": "zero_input",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 53,
+            "pre_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE invoke [1]",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE consumed 53 of 200000 compute units",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE failed: custom program error: 0x1771"
+            ],
+            "state_unchanged": true,
+            "error": "required: amount > 0"
+          },
+          {
+            "name": "overflow",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 221,
+            "pre_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE invoke [1]",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE consumed 221 of 200000 compute units",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE failed: custom program error: 0x2"
+            ],
+            "state_unchanged": true,
+            "error": "arithmetic failed, or trap or assert stopped it"
+          },
+          {
+            "name": "slippage_rejection",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 162,
+            "pre_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "f19a6d0411b16dbccd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539953040000000000008903000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE invoke [1]",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE consumed 162 of 200000 compute units",
+              "Program 3mx8N25qsxBEEwWzpS6C5ubT4H6twg63JV5ijDswvoYE failed: custom program error: 0x1772"
+            ],
+            "state_unchanged": true,
+            "error": "required: out > 0 && out >= minimum"
+          }
+        ],
+        "cu_summary": {
+          "accepted_count": 3,
+          "rejected_count": 3,
+          "rejected_cu": [
+            53,
+            221,
+            162
+          ],
+          "mean": 185,
+          "median": 172,
+          "max": 211
+        },
+        "dx_timing": {
+          "setup_seconds": 38.12,
+          "time_to_first_passing_program_seconds": "not_run",
+          "assistance": "not_run",
+          "experience_level": "not_run",
+          "participant_count": "not_run",
+          "failures": 0
+        },
+        "sdk_gates": {
+          "pda": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "cpi": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "spl": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "offline_pyth": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          }
+        },
+        "blood_parity": {
+          "status": "not_applicable",
+          "reason": "Blood has no sBPF program target for account-program workloads; the Blood comparison in this repo covers only the shared scalar subset (research/solana-dx/blood-common.py) and reports its own receipt there. No Blood CU figure is attached to this workload."
+        },
+        "proof_scope": {
+          "status": "proved",
+          "rule_names": [
+            "create: always x > 0 && y > 0 (pool: Pool)",
+            "swap_x_for_y: ensure pool.x == old(pool.x) + amount",
+            "swap_x_for_y: ensure old(pool.y) - pool.y >= minimum",
+            "swap_x_for_y: ensure pool.x * pool.y >= old(pool.x) * old(pool.y)",
+            "swap_x_for_y: always x > 0 && y > 0 (pool: Pool)"
+          ],
+          "solver": "z3 5.5.0.0",
+          "toolchain": {
+            "crust": "0.1.0",
+            "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+            "z3": "5.5.0"
+          },
+          "artifact_sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+          "scope": "written-rule proofs over the Crust model from the compiler receipt; model-level, not a proof about any other binary"
+        },
+        "independent_replay": {
+          "status": "not_run",
+          "reason": "no reviewer distinct from the implementation author has rerun this exact head yet; per #896 a result is not independently reproduced until that occurs"
+        }
+      },
+      {
+        "workload_id": "fictional-lending",
+        "implementation": "crust (wrapper and direct builds; byte-identical ELFs, matched steps)",
+        "comparable": false,
+        "source_revision": "15cfd990359fc1974a28b0d908864d24c4a951b1",
+        "compiler_version": "crust 0.1.0",
+        "runtime_version": "LiteSVM solders 0.29.0",
+        "build_command": "python3 research/solana-dx/quickstart.py lending <out> --repo . ; python3 crust program lending_book.crust --out-dir <build>",
+        "replay_command": "python3 research/solana-dx/runtime_replay.py --repo . --out <receipt.json>",
+        "fixture_hash": "2c1d170ed0eb162cdca093bd699a11c36648dafd561e92ac0ad6418b4c9a1c02",
+        "elf_sha256": "09b2e5082d79ee34d604ece878aacb05e312eb6c2dc3d03624c94b174f00b671",
+        "elf_bytes": 2728,
+        "cases": [
+          {
+            "name": "open",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 203,
+            "pre_state": {
+              "account_data": "",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 10000000000,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539900000000000000000000000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program 11111111111111111111111111111111 invoke [1]",
+              "Program 11111111111111111111111111111111 success",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 53 of 202850 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn success"
+            ],
+            "expected_output": {
+              "supplied": 0,
+              "borrowed": 0
+            },
+            "actual_output": {
+              "supplied": 0,
+              "borrowed": 0
+            }
+          },
+          {
+            "name": "deposit",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 67,
+            "pre_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539900000000000000000000000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539964000000000000000000000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 67 of 200000 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn success"
+            ],
+            "expected_output": {
+              "supplied": 100,
+              "borrowed": 0
+            },
+            "actual_output": {
+              "supplied": 100,
+              "borrowed": 0
+            }
+          },
+          {
+            "name": "borrow",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 88,
+            "pre_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539964000000000000000000000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539964000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 88 of 200000 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn success"
+            ],
+            "expected_output": {
+              "supplied": 100,
+              "borrowed": 25
+            },
+            "actual_output": {
+              "supplied": 100,
+              "borrowed": 25
+            }
+          },
+          {
+            "name": "repay",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 100,
+            "pre_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539964000000000000001900000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539964000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 100 of 200000 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn success"
+            ],
+            "expected_output": {
+              "supplied": 100,
+              "borrowed": 15
+            },
+            "actual_output": {
+              "supplied": 100,
+              "borrowed": 15
+            }
+          },
+          {
+            "name": "withdraw",
+            "kind": "positive",
+            "actual_status": "accepted",
+            "cu": 118,
+            "pre_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539964000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539950000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 118 of 200000 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn success"
+            ],
+            "expected_output": {
+              "supplied": 80,
+              "borrowed": 15
+            },
+            "actual_output": {
+              "supplied": 80,
+              "borrowed": 15
+            }
+          },
+          {
+            "name": "insufficient_collateral",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 83,
+            "pre_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539950000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539950000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 83 of 200000 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn failed: custom program error: 0x1774"
+            ],
+            "state_unchanged": true,
+            "error": "required: amount <= book.supplied - book.borrowed"
+          },
+          {
+            "name": "overflow",
+            "kind": "negative_control",
+            "actual_status": "rejected",
+            "cu": 66,
+            "pre_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539950000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "post_state": {
+              "account_data": "792279235b3e55decd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539950000000000000000f00000000000000",
+              "lamports": {
+                "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn": 9998719360,
+                "HHsk3ovRo7vX4Z1yqN8zyJEcUTt2w4GDmk7t4CbnZkn1": 10000000000
+              }
+            },
+            "logs": [
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn invoke [1]",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn consumed 66 of 200000 compute units",
+              "Program FQ9B9xosvLBTcrGe93X19FJHQHHXWRz9ecfNxMz69RMn failed: custom program error: 0x2"
+            ],
+            "state_unchanged": true,
+            "error": "arithmetic failed, or trap or assert stopped it"
+          },
+          {
+            "name": "invalid_price",
+            "kind": "negative_control",
+            "actual_status": "not_applicable",
+            "reason": "The fictional lending book has no price input: no instruction in lending_book.crust accepts a price, so an invalid-price control cannot be exercised against this workload.",
+            "cu": null,
+            "pre_state": null,
+            "post_state": null,
+            "logs": []
+          }
+        ],
+        "cu_summary": {
+          "accepted_count": 5,
+          "rejected_count": 2,
+          "rejected_cu": [
+            83,
+            66
+          ],
+          "mean": 115.2,
+          "median": 100,
+          "max": 203
+        },
+        "dx_timing": {
+          "setup_seconds": 5.734,
+          "time_to_first_passing_program_seconds": "not_run",
+          "assistance": "not_run",
+          "experience_level": "not_run",
+          "participant_count": "not_run",
+          "failures": 0
+        },
+        "sdk_gates": {
+          "pda": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "cpi": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "spl": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          },
+          "offline_pyth": {
+            "status": "not_run",
+            "reason": "runtime_replay.py exercises VM workloads only; SDK gate results are reported by grand-prix/sdk_examples.py"
+          }
+        },
+        "blood_parity": {
+          "status": "not_applicable",
+          "reason": "Blood has no sBPF program target for account-program workloads; the Blood comparison in this repo covers only the shared scalar subset (research/solana-dx/blood-common.py) and reports its own receipt there. No Blood CU figure is attached to this workload."
+        },
+        "proof_scope": {
+          "status": "proved",
+          "rule_names": [
+            "open: always borrowed <= supplied (book: Book)",
+            "supply: always borrowed <= supplied (book: Book)",
+            "supply: always owner == old(owner) (book: Book)",
+            "borrow: always borrowed <= supplied (book: Book)",
+            "borrow: always owner == old(owner) (book: Book)",
+            "repay: always borrowed <= supplied (book: Book)",
+            "repay: always owner == old(owner) (book: Book)",
+            "withdraw: always borrowed <= supplied (book: Book)",
+            "withdraw: always owner == old(owner) (book: Book)"
+          ],
+          "solver": "z3 5.5.0.0",
+          "toolchain": {
+            "crust": "0.1.0",
+            "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+            "z3": "5.5.0"
+          },
+          "artifact_sha256": "09b2e5082d79ee34d604ece878aacb05e312eb6c2dc3d03624c94b174f00b671",
+          "scope": "written-rule proofs over the Crust model from the compiler receipt; model-level, not a proof about any other binary"
+        },
+        "independent_replay": {
+          "status": "not_run",
+          "reason": "no reviewer distinct from the implementation author has rerun this exact head yet; per #896 a result is not independently reproduced until that occurs"
+        }
+      }
+    ]
+  }
+}
