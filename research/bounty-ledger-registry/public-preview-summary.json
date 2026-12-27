@@ -1,0 +1,13 @@
+{
+  "rows": 155,
+  "scope": "local export of already public GitHub ledger only; no on-chain action",
+  "snapshot_sha256": "fb30e82a9fb6d30ab6b2e0ef55c62b01fd28d76b3a0af7de4f96979f75aef037",
+  "source_blob_sha": "c20a7ae5d18c94dcfc08eecf5a68ff3fdeaad159",
+  "source_commit": "77185d28caf9ffc5676cd53119e68c26a9165fd3",
+  "state_counts": {
+    "1": 4,
+    "2": 51,
+    "3": 100
+  },
+  "unique_named_github_ids": 90
+}
