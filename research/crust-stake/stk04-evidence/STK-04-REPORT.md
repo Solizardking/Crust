@@ -179,7 +179,7 @@ cd research/crust-stake/stk04-evidence
 python3 measure_stk04.py
 
 # ELF execution harness (requires repo .venv with z3-solver)
-../.venv/bin/python3 litesvm_harness.py
+../../../.venv/bin/python3 litesvm_harness.py
 ```
 
 Output saved to `measurement_results.json` and `litesvm_results.json` with SHA-256.

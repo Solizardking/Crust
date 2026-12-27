@@ -23,7 +23,7 @@
 cd research/crust-stake/stk04-evidence
 python3 measure_stk04.py
 # ELF execution (requires repo .venv with z3-solver):
-../.venv/bin/python3 litesvm_harness.py
+../../../.venv/bin/python3 litesvm_harness.py
 ```
 
 ## Results Summary
