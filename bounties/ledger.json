@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-27T01:03:00Z",
+  "updated_at": "2026-12-27T01:42:04Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -2957,6 +2957,18 @@
       ],
       "comments": 0,
       "updated_at": "2026-12-27T01:03:24Z",
+      "last_comment": null,
+      "linked_prs": []
+    },
+    "820": {
+      "title": "[Crust DeFAI bounty] DEFAI-07: reBase public evidence and exit assurance (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/820",
+      "state": "open",
+      "labels": [
+        "bounty"
+      ],
+      "comments": 0,
+      "updated_at": "2026-12-27T01:42:04Z",
       "last_comment": null,
       "linked_prs": []
     },
@@ -6932,6 +6944,31 @@
       "paid_asset": null,
       "paid_amount": null,
       "note": "Owner-approved commitment, not escrowed or paid. Research only: reproducible local or fictional evidence, DCO and AI disclosure. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs. No signing, broadcast, live deployment or autonomous fund movement.",
+      "claim_require_star_and_fork": true
+    },
+    {
+      "slot_id": "DEFAI-07",
+      "issue": 820,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/820",
+      "round": 21,
+      "title": "DeFAI: reBase public evidence and exit assurance",
+      "scope": "Review public documentary claims and published proof scope; cite precise sources, separate model evidence from deployment guarantees and mark unknowns. No live or target-specific security testing, funds or execution.",
+      "contributor": null,
+      "contributor_id": null,
+      "contributor_x": null,
+      "status": "open",
+      "stage": "open_for_activation",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": "2027-01-06",
+      "activated_at": null,
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner-approved commitment, not escrowed or paid. Documentary independent assurance only; no live testing, fund movement, signing or deployment. Star and fork before activation; one active slot per account. Claims via crust.trade/claim under published terms; no DMs.",
       "claim_require_star_and_fork": true
     }
   ],
