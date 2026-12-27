@@ -9,8 +9,8 @@
   "fixtures_matched": 15,
   "fixtures_mismatched": 0,
   "match_rate": "100.0%",
-  "timing_python_median_ms": 0.0238900029216893,
-  "timing_elf_median_ms": 4.362892999779433,
+  "timing_python_median_ms": 0.025586006813682616,
+  "timing_elf_median_ms": 4.331233001721557,
   "results": [
     {
       "name": "open_total_0",
