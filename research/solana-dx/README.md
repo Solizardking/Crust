@@ -46,3 +46,7 @@ Run `python3 research/solana-dx/runtime_replay.py --repo . --out /tmp/crust-dx-v
 | Fictional lending book | 9 | 2,728 | open 203; supply 67; borrow 88; repay 100; withdraw 118 |
 
 Open/create entries include the account-create instruction in the same local transaction. Zero measured CU overhead **relative to the same Crust compiler and these cases**; not an Anchor or Blood comparison or a claim about network fees. See [runtime_receipt.json](runtime_receipt.json). No asset deployment or production assurance.
+
+## M2 fresh Anchor AMM cross-check
+
+Separate workload from M1: replay the pinned Arena Crust and Anchor artifacts with solders 0.29.0 in one runtime. `python3 research/solana-dx/anchor-replay_common.py --repo . --out /tmp/crust-anchor-common.json` produces the [per-call receipt](anchor-receipt.json). Both lanes matched 105/105 frozen ordinary calls against the integer oracle (including accepted/refused outcome, reserves and numeric log output). Anchor-specific error codes and ABI discriminators differ. Across 100 accepted swaps, Crust 295.50 logged mean CU (95.50 non-log) and Anchor 2099.98 logged mean CU (1799.98 non-log); 3,288 B and 102,616 B respectively. Pinned existing binary hashes matched; no Anchor source rebuild in this run. No new boundary or exploit testing, no production claims. Blood remains a distinct scalar subset comparison: no Blood binary installed here, and no new three-way numbers. Earlier dual-compiler evidence is separate from this AMM comparison.
