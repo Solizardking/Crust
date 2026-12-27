@@ -971,6 +971,16 @@
       "title": "DeFAI: Read-only DeFAI MCP and independent conformance"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/820",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DEFAI-07",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "DeFAI: reBase public evidence and exit assurance"
+    },
+    {
       "contributor": "FluxSurgeDreamer",
       "issue_url": "https://github.com/Solizardking/Crust/issues/488",
       "references": [
@@ -2161,5 +2171,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T01:03:00Z"
+  "snapshot": "2026-12-27T01:42:04Z"
 }
