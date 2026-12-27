@@ -31,6 +31,17 @@ and `bytes_seen <= 16384` hold always, a record is accepted only
 when every header field is in bounds and the checksum matches, and
 a refused record moves nothing.
 
+It is not a raw-byte parser. Its inputs are projected header/state
+values (magic packed as one number, version, tag, payload length,
+the two checksum sums, the stored checksum); finding record
+boundaries in raw bytes is the framing layer's job, done here by
+`reference.py` / `model_compare.py`. The checksum sums are bound to
+values real bytes can produce: the header sum must equal exactly
+`150 + tag + low + high` (the six header bytes are 67, 82, 1, tag
+and the two length bytes), the payload sum is at most
+`255 * payload_len`, and the stored checksum is at most 65535, so
+an impossible sum like 65536 cannot satisfy the modulo check.
+
 Strictly local and fictional: no funds, wallets, signing,
 broadcasts, live APIs, or deployment.
 
@@ -47,9 +58,14 @@ broadcasts, live APIs, or deployment.
   65 records, and an oversized stream.
 - `expected-results.txt` — the same expectations stated separately
   from observed output.
+- `model_compare.py` — local comparison of the native projected
+  model against the raw-byte reference on all 20 fixtures.
+- `prove.py` — Z3 proof of the model's rules (below).
+- `proof-receipt.json` — pinned proof receipt: Z3 version, source
+  SHA-256, and the SHA-256 of every SMT-LIB query.
 - `check.py` — one-command checker (below), including negative
-  controls: a flipped payload byte, a truncated record, and a
-  tampered hash must all be caught.
+  controls: a flipped payload byte, a truncated record, a
+  tampered hash, and an impossible checksum sum must all be caught.
 - `receipt.json` — SHA-256 of every other file in this directory.
 
 ## Reproduce
@@ -59,6 +75,9 @@ Python 3.10+, no dependencies, from the repository root:
 ```bash
 python3 examples/build07-bounded-byte-record-parser/check.py
 python3 examples/build07-bounded-byte-record-parser/reference.py
+python3 examples/build07-bounded-byte-record-parser/model_compare.py
+pip install z3-solver==4.13.0.0
+python3 examples/build07-bounded-byte-record-parser/prove.py
 ```
 
 Observed output (2026-12-27, Python 3.12.3):
@@ -66,14 +85,24 @@ Observed output (2026-12-27, Python 3.12.3):
 ```text
 $ python3 examples/build07-bounded-byte-record-parser/check.py
 ok   20 fixtures match expected results
+ok   native projected model agrees on 20 fixtures
+ok   proof receipt pinned to source, 10 rules proved (z3 4.13.0)
 ok   expected-results.txt covers every fixture
-ok   6 receipt hashes match files
-ok   3 negative controls caught (flip, truncate, hash tamper)
+ok   9 receipt hashes match files
+ok   4 negative controls caught (flip, truncate, hash tamper, impossible checksum)
 BUILD-07 check: PASS
 
 $ python3 examples/build07-bounded-byte-record-parser/reference.py
 ...
 20/20 reference cases pass
+
+$ python3 examples/build07-bounded-byte-record-parser/model_compare.py
+...
+20/20 fixtures agree (native projected model vs raw-byte reference)
+
+$ python3 examples/build07-bounded-byte-record-parser/prove.py
+...
+proof receipt: 10 rules proved, 1 control caught, z3 4.13.0
 ```
 
 Crust compiler, from the repository root:
@@ -85,13 +114,18 @@ Crust compiler, from the repository root:
 
 ## What was not run or proved
 
-- The Crust compiler was not run in the contributor's environment
-  for this submission, so there is no proof receipt yet; the
-  commands above are the exact ones to run. The `.crust` source
-  follows the same shape as the BUILD-01 example.
-- The reference parser and fixtures are a cross-check of the
-  format rules, not a proof. Only the 20 synthetic cases above
-  were run.
+- The Z3 receipt proves an integer transcription of the `.crust`
+  requires/ensures/invariants (values inside the stated bounds stay
+  far below 2^64, so u64 wraparound is out of scope). It is not the
+  Crust compiler's own proof over compiled bytes; the maintainer
+  reproduced `crust check` and the compile-only build on the first
+  submission, and the compiler commands above remain the exact
+  ones to re-run on this revision.
+- The model comparison covers the 20 synthetic fixtures only. The
+  reference refuses a bad stream atomically (no partial result);
+  the native model keeps the state of records accepted before the
+  refusal, with the caller stopping at the first refusal. Both
+  behaviours are shown per fixture by `model_compare.py`.
 - Nothing was deployed and no cluster, validator, wallet, or live
   API was touched.
 

@@ -7,8 +7,12 @@ Verifies, from a clean checkout:
   1. every fixture in fixtures.json parses to its expected result;
   2. expected-results.txt states the same expectations;
   3. receipt.json SHA-256 hashes match the committed files;
-  4. negative controls: flipping one payload byte, truncating one
-     record, and tampering with one hash are all caught.
+  4. the native projected model agrees with the reference on
+     every fixture, and the Z3 proof receipt is pinned to the
+     current .crust source;
+  5. negative controls: flipping one payload byte, truncating one
+     record, tampering with one hash, and an impossible checksum
+     sum are all caught.
 Exits non-zero on the first mismatch.
 """
 
@@ -19,6 +23,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
+import model_compare  # noqa: E402
 import reference  # noqa: E402
 
 
@@ -51,6 +56,25 @@ def main():
             return 1
     print(f"ok   {len(fixtures)} fixtures match expected results")
 
+    rows = model_compare.compare(fixtures)
+    bad = [r["name"] for r in rows if not r["ok"]]
+    if bad:
+        print(f"FAIL native model disagrees on {bad}")
+        return 1
+    print(f"ok   native projected model agrees on {len(rows)} fixtures")
+
+    proof = json.loads(load("proof-receipt.json"))
+    src = hashlib.sha256(
+        load("bounded_byte_record_parser.crust")).hexdigest()
+    if proof["source_sha256"] != src:
+        print("FAIL proof receipt not pinned to current .crust source")
+        return 1
+    if any(r["result"] != r["expected"] for r in proof["rules"]):
+        print("FAIL proof receipt has an unproved rule")
+        return 1
+    print(f"ok   proof receipt pinned to source, "
+          f"{proof['proved']} rules proved (z3 {proof['z3_version']})")
+
     stated = load("expected-results.txt").decode()
     for entry in fixtures:
         if entry["name"] not in stated:
@@ -80,7 +104,17 @@ def main():
     if tampered == receipt["sha256"]["reference.py"]:
         print("FAIL negative control: tampered hash not detected")
         return 1
-    print("ok   3 negative controls caught (flip, truncate, hash tamper)")
+    model = model_compare.NativeModel()
+    try:
+        model.accept_record(magic=17234, version=1, tag=1,
+                            payload_len=0, header_checksum=65536,
+                            payload_checksum=0, stored_checksum=0)
+        print("FAIL negative control: impossible checksum accepted")
+        return 1
+    except model_compare.Refused:
+        pass
+    print("ok   4 negative controls caught "
+          "(flip, truncate, hash tamper, impossible checksum)")
     print("BUILD-07 check: PASS")
     return 0
 

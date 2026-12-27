@@ -48,6 +48,14 @@ instruction accept_record(parser: mut Parser, magic: u64, version: u64,
     require payload_len <= 256;
     require parser.records_seen < 64;
     require parser.bytes_seen + 8 + payload_len <= 16384;
+    // Bound the checksum summaries to values real bytes can produce,
+    // so an impossible sum cannot satisfy the modulo comparison.
+    // Header bytes 0..5 are 67, 82, 1, tag, and the two length
+    // bytes, so their sum is exactly 150 + tag + low + high.
+    require header_checksum
+        == 150 + tag + payload_len % 256 + payload_len / 256;
+    require payload_checksum <= 255 * payload_len;
+    require stored_checksum <= 65535;
     require (header_checksum + payload_checksum) % 65536
         == stored_checksum;
     parser.records_seen = parser.records_seen + 1;
