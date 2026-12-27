@@ -20,6 +20,13 @@ Error codes match stake_model.idl.json:
 from dataclasses import dataclass
 from typing import Optional, Tuple
 
+# Shared fixture owner: the 32-byte account key the ELF sees (verify/abi.py
+# ACCOUNT_KEY0=43, account index 1).  Both harnesses import this so the
+# fixtures are byte-for-byte identical on the Python and ELF sides.
+ACCOUNT_KEY0 = 43
+OWNER_KEY_BYTES = bytes([ACCOUNT_KEY0 + 1]) * 32  # account 1 key
+OWNER_INT = int.from_bytes(OWNER_KEY_BYTES, "little")
+
 
 @dataclass
 class StakeRecord:
@@ -100,3 +107,64 @@ def release_units(
         delegated=record.delegated - units,
     )
     return new_record, None
+
+
+# ---------------------------------------------------------------------------
+# Shared fixture set (single source of truth for both harnesses)
+# ---------------------------------------------------------------------------
+
+def generate_fixtures() -> list:
+    """The same 19 fixtures for the Python reference and the compiled ELF.
+
+    Covers every ``require`` in stake_model.crust:
+      6000 delegate owner mismatch, 6001 delegate units<=0,
+      6002 delegate exceeds remaining,
+      6003 release owner mismatch,  6004 release units<=0,
+      6005 release exceeds delegated.
+    """
+    fixtures = []
+    owner = OWNER_INT  # signer, identical on both sides
+    other = int.from_bytes(bytes([ACCOUNT_KEY0 + 2]) * 32, "little")  # a different key
+
+    # Boundary cases for open (open has no require; delegated stays 0)
+    for total in [0, 1, 100, 1000, 2**64 - 1]:
+        fixtures.append(dict(name=f"open_total_{total}", action="open",
+                             owner=owner, record_owner=owner, total=total,
+                             delegated=0, units=0, expected_error=None))
+
+    # Delegate / release from various delegated states
+    for delegated in [0, 1, 50, 99, 100]:
+        if delegated < 100:
+            fixtures.append(dict(name=f"delegate_from_{delegated}", action="delegate",
+                                 owner=owner, record_owner=owner, total=100,
+                                 delegated=delegated, units=1, expected_error=None))
+        else:
+            fixtures.append(dict(name=f"delegate_from_{delegated}_exceeds", action="delegate",
+                                 owner=owner, record_owner=owner, total=100,
+                                 delegated=delegated, units=1, expected_error=6002))
+        if delegated > 0:
+            fixtures.append(dict(name=f"release_from_{delegated}", action="release",
+                                 owner=owner, record_owner=owner, total=100,
+                                 delegated=delegated, units=1, expected_error=None))
+        else:
+            fixtures.append(dict(name=f"release_from_{delegated}_exceeds", action="release",
+                                 owner=owner, record_owner=owner, total=100,
+                                 delegated=delegated, units=1, expected_error=6005))
+
+    # Owner-mismatch require paths (record owned by a different key)
+    fixtures.append(dict(name="delegate_owner_mismatch", action="delegate",
+                         owner=owner, record_owner=other, total=100,
+                         delegated=50, units=1, expected_error=6000))
+    fixtures.append(dict(name="release_owner_mismatch", action="release",
+                         owner=owner, record_owner=other, total=100,
+                         delegated=50, units=1, expected_error=6003))
+
+    # units <= 0 require paths
+    fixtures.append(dict(name="delegate_units_zero", action="delegate",
+                         owner=owner, record_owner=owner, total=100,
+                         delegated=50, units=0, expected_error=6001))
+    fixtures.append(dict(name="release_units_zero", action="release",
+                         owner=owner, record_owner=owner, total=100,
+                         delegated=50, units=0, expected_error=6004))
+
+    return fixtures

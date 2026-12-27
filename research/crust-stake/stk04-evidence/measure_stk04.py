@@ -23,7 +23,7 @@ from pathlib import Path
 
 # Add script directory to path for stake_model import (same directory)
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from stake_model import StakeRecord, open_record, delegate_units, release_units
+from stake_model import StakeRecord, open_record, delegate_units, release_units, OWNER_INT, generate_fixtures
 
 
 @dataclass
@@ -107,66 +107,16 @@ def measure_size(filepath: str, artifact_name: str) -> SizeMeasurement:
     )
 
 
-def generate_fixtures() -> List[Dict[str, Any]]:
-    """Generate deterministic fixtures for the measurement workload."""
-    fixtures = []
-    owner = 12345
-
-    # Boundary cases for open
-    for total in [0, 1, 100, 1000, 2**64 - 1]:
-        fixtures.append({
-            "name": f"open_total_{total}",
-            "action": "open",
-            "inputs": {"owner": owner, "total": total},
-            "expected_error": None,  # open always succeeds
-        })
-
-    # Delegate/release patterns
-    for delegated in [0, 1, 50, 99, 100]:
-        # Delegate from various states
-        if delegated < 100:
-            fixtures.append({
-                "name": f"delegate_from_{delegated}",
-                "action": "delegate",
-                "inputs": {"owner": owner, "total": 100, "delegated": delegated, "units": 1},
-                "expected_error": None,  # should succeed (delegated < total)
-            })
-        else:
-            fixtures.append({
-                "name": f"delegate_from_{delegated}_exceeds",
-                "action": "delegate",
-                "inputs": {"owner": owner, "total": 100, "delegated": delegated, "units": 1},
-                "expected_error": 6002,  # EXCEEDS_REMAINING
-            })
-
-        # Release from various states
-        if delegated > 0:
-            fixtures.append({
-                "name": f"release_from_{delegated}",
-                "action": "release",
-                "inputs": {"owner": owner, "total": 100, "delegated": delegated, "units": 1},
-                "expected_error": None,  # should succeed (delegated > 0)
-            })
-        else:
-            fixtures.append({
-                "name": f"release_from_{delegated}_exceeds",
-                "action": "release",
-                "inputs": {"owner": owner, "total": 100, "delegated": delegated, "units": 1},
-                "expected_error": 6005,  # EXCEEDS_DELEGATED
-            })
-
-    return fixtures
-
-
 def execute_fixture(fixture: Dict[str, Any]) -> FixtureResult:
     """Execute a single fixture against the Python model."""
     action = fixture["action"]
-    inputs = fixture["inputs"]
+    # Flat fixture keys -> inputs dict (kept for FixtureResult reporting)
+    inputs = {k: fixture[k] for k in ("owner", "record_owner", "total", "delegated", "units")}
     expected_error = fixture["expected_error"]
 
     try:
         if action == "open":
-            record, error = open_record(inputs["owner"], inputs["total"])
+            record, error = open_record(fixture["owner"], fixture["total"])
             output_state = {
                 "owner": record.owner,
                 "total": record.total,
@@ -174,13 +124,13 @@ def execute_fixture(fixture: Dict[str, Any]) -> FixtureResult:
             } if record else None
 
         elif action == "delegate":
-            # Create initial record
+            # Record pre-state uses record_owner; the signer passes owner
             record = StakeRecord(
-                owner=inputs["owner"],
-                total=inputs["total"],
-                delegated=inputs["delegated"],
+                owner=fixture["record_owner"],
+                total=fixture["total"],
+                delegated=fixture["delegated"],
             )
-            new_record, error = delegate_units(record, inputs["owner"], inputs["units"])
+            new_record, error = delegate_units(record, fixture["owner"], fixture["units"])
             output_state = {
                 "owner": new_record.owner,
                 "total": new_record.total,
@@ -188,13 +138,12 @@ def execute_fixture(fixture: Dict[str, Any]) -> FixtureResult:
             } if new_record else None
 
         elif action == "release":
-            # Create initial record
             record = StakeRecord(
-                owner=inputs["owner"],
-                total=inputs["total"],
-                delegated=inputs["delegated"],
+                owner=fixture["record_owner"],
+                total=fixture["total"],
+                delegated=fixture["delegated"],
             )
-            new_record, error = release_units(record, inputs["owner"], inputs["units"])
+            new_record, error = release_units(record, fixture["owner"], fixture["units"])
             output_state = {
                 "owner": new_record.owner,
                 "total": new_record.total,
@@ -247,7 +196,7 @@ def run_workload_python(
 
     Workload: open, then alternate delegate/release operations.
     """
-    owner = 12345
+    owner = OWNER_INT
     total = 1000
 
     # Warmup
@@ -305,7 +254,7 @@ def run_workload_python_batch(
     """
     Run a larger batch workload for more stable timing.
     """
-    owner = 12345
+    owner = OWNER_INT
     total = 1000000
 
     # Warmup
@@ -382,8 +331,8 @@ def run_same_harness_comparison(
     if os.path.exists(elf_path):
         results["crust_elf_status"] = "present_executable"
         results["crust_elf_note"] = (
-            "ELF present. Execution via verify/sbpf.py is done in litesvm_harness.py. "
-            "File size and hash measurable here; execution timing in litesvm_results.json."
+            "ELF present. Execution via verify/sbpf.py is done in elf_harness.py. "
+            "File size and hash measurable here; execution timing in elf_results.json."
         )
 
         # Measure ELF load time (same fixtures conceptually, but only file I/O)
@@ -425,14 +374,14 @@ def compare_implementations(
 
     comparisons.append(ComparisonResult(
         workload="fixture_execution",
-        crust_value=None,  # ELF execution in litesvm_harness.py (verify/sbpf.py)
+        crust_value=None,  # ELF execution in elf_harness.py (verify/sbpf.py)
         reference_value=f"{passed_count}/{total_count} passed",
         ratio=None,
         difference=None,
         comparable=False,
         notes=f"Python: {passed_count}/{total_count} fixtures passed. "
-              f"ELF execution: see litesvm_harness.py (verify/sbpf.py), "
-              f"15/15 matched in litesvm_results.json.",
+              f"ELF execution: see elf_harness.py (verify/sbpf.py); "
+              f"current match rate in elf_results.json.",
     ))
 
     # Size comparison
@@ -458,8 +407,7 @@ def compare_implementations(
             comparable=False,
             notes="NOT comparable: Python measures execution of 1000 ops, "
                   "Crust measures file load time. Different operations. "
-                  "Execution timing comparison: see litesvm_results.json "
-                  "(Python 0.024 ms vs ELF 4.363 ms per fixture).",
+                  "For execution-vs-execution timing see elf_results.json.",
         ))
 
     return comparisons
@@ -508,6 +456,26 @@ def run_full_measurement_suite():
         size = measure_size(py_path, "stake_model.py")
         sizes.append(size)
         print(f"  {size.artifact}: {size.bytes} bytes (sha256: {size.sha256[:16]}...)")
+
+    # Verify artifacts against pinned SHA-256 (fail fast on drift)
+    print("\n  Pinned hash verification:")
+    pinned_ok = True
+    for s, expected in [
+        (next((x for x in sizes if x.artifact == "stake_model.elf"), None),
+         "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952"),
+        (next((x for x in sizes if x.artifact == "stake_model.crust"), None),
+         "69c52bc3137a20bc1f7f1ae5ac92217f13857307c5e27ec6919c1ef4c7e322e4"),
+        (next((x for x in sizes if x.artifact == "stake_model.py"), None),
+         "6f7456305c0f0c52ec79129e4f88425de8f5e6c60223ef231b5a6006bbf5e9f3"),
+    ]:
+        if s is None:
+            continue
+        ok = s.sha256 == expected
+        pinned_ok = pinned_ok and ok
+        print(f"    {'OK  ' if ok else 'FAIL'} {s.artifact}: {s.sha256[:16]}...")
+    if not pinned_ok:
+        print("  FATAL: pinned hash mismatch — artifacts have drifted.")
+        return None
 
     # Generate and execute fixtures
     print("\n" + "-" * 70)
@@ -585,10 +553,10 @@ def run_full_measurement_suite():
         "limitations": [
             "Python timing measures interpreted execution, not native code.",
             "ELF execution timing via verify/sbpf.py reflects sBPF interpreter speed, not native sBPF.",
-            "ELF file-load time (this script) is not execution time; see litesvm_harness.py for execution.",
+            "ELF file-load time (this script) is not execution time; see elf_harness.py for execution.",
             "Sizes are comparable (bytes on disk); execution timing is comparable (same workload).",
             "This measures synthetic bookkeeping only, not real stake operations.",
-            "ELF execution: see litesvm_harness.py (verify/sbpf.py), 15/15 matched.",
+            "ELF execution: see elf_harness.py (verify/sbpf.py); match rate in elf_results.json.",
         ],
     }
 
