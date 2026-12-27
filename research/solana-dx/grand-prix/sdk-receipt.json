@@ -1,0 +1,15 @@
+{
+  "token_escrow_source_sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+  "local_vault_authority_matches_solders": true,
+  "fixture_address": "AR8hDw8RhnmQevCoZ2B9iup95fL3NEUy6cqwtkehDZUj",
+  "bump": 255,
+  "idl_instruction_names": [
+    "open",
+    "release",
+    "refund"
+  ],
+  "fixed_program_metas": [
+    "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+  ],
+  "scope": "local unsigned client metadata, not new general CPI or PDA codegen"
+}
