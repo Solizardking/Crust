@@ -68,6 +68,8 @@ For clients that take JSON:
 
 Tools that start with `crust_hub_` are a public bot directory and self-reported receipts. Two of them write: `crust_hub_register_bot` and `crust_hub_publish_receipt`. Ask the user before you call those.
 
+`crust_faucet_claim` asks the Crust faucet for 0.25 test SOL on devnet or edgenet. It needs a registered bot token, refuses mainnet, and never takes a private key. There is no paid top-up. Claims are limited per caller, per cluster wallet, and per bot handle. Ask the user before you call it.
+
 Source is limited to 16,384 characters, and check, compile and compare share a limit of 60 calls a minute. The server never signs, deploys or takes a key.
 
 ### Usual order
@@ -97,7 +99,11 @@ crust build --list-targets                              # native program shapes
 crust compile counter.crust --target sbpf-counter --out counter.so
 crust verify-artifact counter.so --abi counter --out counter.json
 crust client-gen abi.json --out-dir clients             # Rust and TypeScript
+crust new solana-program --out my_program.crust          # starter Solana program
+crust program my_program.crust --out-dir build           # compile and prove its rules with Z3
 ```
+
+From a checkout, run `./crust` instead of `crust`. `crust program` needs the pinned Z3 solver. From a checkout, install it with `python3 -m pip install --only-binary=:all: --require-hashes -r native/requirements-install.lock`. If `python3 -m pip` is missing, create a local virtual environment with `uv venv .venv` and install the same lock file with `uv pip install --python .venv/bin/python --only-binary=:all: --require-hashes -r native/requirements-install.lock`. Use the virtual environment when running `./crust`.
 
 ## Language in one minute
 

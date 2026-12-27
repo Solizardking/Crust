@@ -19,7 +19,9 @@ from crustcli.solana_ops import (
     CLUSTERS,
     GENESIS,
     _find_solana_cli,
+    b58_decoded_length,
     cluster_config,
+    is_spendable_wallet,
     cluster_info,
     execute_rpc_method,
     network_identity,
@@ -28,6 +30,7 @@ from crustcli.solana_ops import (
     probe_all_clusters,
     request_airdrop,
 )
+from studio.hub import SlidingWindowLimiter
 from e2b_runtime.controller import (
     e2b_status,
     exec_in_computer,
@@ -159,8 +162,24 @@ def _artifact(body: dict) -> bytes:
 
 CRUST_FAUCET_CLAIM = "https://launch.crust.trade/api/faucet/claim"
 CRUST_FAUCET_NETWORKS = {"devnet": "devnet", "edgenet": "edgenet"}
-_B58 = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"
 _MAINNET_REFUSAL = "Choose devnet or edgenet. This faucet never pays on mainnet."
+_PRIVATE_KEY_REFUSAL = "That looks like a private key. Studio does not accept keys. Nothing was stored."
+# Hosted Studio posts from one server IP, so the caller, the cluster wallet, and a bot handle are limited.
+FAUCET_CLIENT_LIMITER = SlidingWindowLimiter(6, 60.0)
+FAUCET_WALLET_LIMITER = SlidingWindowLimiter(3, 60.0)
+FAUCET_HANDLE_LIMITER = SlidingWindowLimiter(6, 60.0)
+_FAUCET_RESPONSE_FIELDS = {
+    "ok": bool,
+    "network": str,
+    "wallet": str,
+    "amountSol": (int, float),
+    "signature": str,
+    "confirmed": bool,
+    "code": str,
+    "error": str,
+    "retryAt": (int, float),
+    "balanceSol": (int, float),
+}
 
 
 class _NoRedirect(HTTPRedirectHandler):
@@ -168,23 +187,61 @@ class _NoRedirect(HTTPRedirectHandler):
         raise HTTPError(req.full_url, code, "redirect refused", headers, fp)
 
 
-def _b58_len(text: str) -> int | None:
-    n = 0
-    for ch in text:
-        i = _B58.find(ch)
-        if i < 0:
-            return None
-        n = n * 58 + i
-    raw = n.to_bytes((n.bit_length() + 7) // 8, "big") if n else b""
-    pad = len(text) - len(text.lstrip("1"))
-    return pad + len(raw)
+def faucet_limit_target(cluster, wallet) -> tuple[str, str] | None:
+    """Return (network, wallet) when a claim may be charged, else None."""
+    if not isinstance(cluster, str) or cluster not in CRUST_FAUCET_NETWORKS:
+        return None
+    if not isinstance(wallet, str) or not wallet.strip():
+        return None
+    wallet = wallet.strip()
+    if not is_spendable_wallet(wallet):
+        return None
+    return CRUST_FAUCET_NETWORKS[cluster], wallet
+
+
+def check_faucet_limits(client: str, wallet: str | None = None, cluster: str | None = None,
+                        handle: str | None = None) -> None:
+    """Limit hosted faucet claims by caller, and valid claims by cluster wallet and bot handle."""
+    client_key = str(client or "local")
+    target = faucet_limit_target(cluster, wallet)
+    handle_key = handle.strip() if isinstance(handle, str) and handle.strip() else None
+    FAUCET_CLIENT_LIMITER.peek(client_key)
+    if target is not None:
+        network, address = target
+        if handle_key:
+            FAUCET_HANDLE_LIMITER.peek(handle_key)
+        FAUCET_WALLET_LIMITER.peek(f"{network}:{address}")
+    FAUCET_CLIENT_LIMITER.check(client_key)
+    if target is None:
+        return
+    network, address = target
+    if handle_key:
+        FAUCET_HANDLE_LIMITER.check(handle_key)
+    FAUCET_WALLET_LIMITER.check(f"{network}:{address}")
+
+
+def _allowlisted_faucet_response(data: dict) -> dict:
+    out = {}
+    for name, expected in _FAUCET_RESPONSE_FIELDS.items():
+        if name not in data:
+            continue
+        value = data[name]
+        if expected is bool:
+            if type(value) is bool:
+                out[name] = value
+        elif expected is str:
+            if type(value) is str:
+                out[name] = value
+        elif type(value) in expected and type(value) is not bool:
+            out[name] = value
+    return out
 
 
 def crust_faucet_claim(body: dict) -> dict:
     """Ask the Crust faucet on launch.crust.trade for test SOL.
 
     Only the public address and the network name are sent. The faucet decides;
-    its own success or refusal is returned unchanged, including HTTP refusals,
+    Studio returns an allowlisted subset of that answer, including HTTP refusals,
     so the playground can show the reason instead of reporting an airdrop.
     """
     cluster = body.get("cluster", "edgenet")
@@ -204,7 +261,10 @@ def crust_faucet_claim(body: dict) -> dict:
     if not isinstance(wallet, str) or not wallet.strip():
         raise ValueError("Enter a public wallet address. Never paste a private key.")
     wallet = wallet.strip()
-    if _b58_len(wallet) != 32:
+    decoded = b58_decoded_length(wallet)
+    if decoded == 64:
+        raise ValueError(_PRIVATE_KEY_REFUSAL)
+    if not is_spendable_wallet(wallet):
         return {
             "ok": False,
             "source": "crust-faucet",
@@ -253,10 +313,12 @@ def crust_faucet_claim(body: dict) -> dict:
             "faucet_status": status,
             "claimed": False,
         }
-    out = dict(data)
+    out = _allowlisted_faucet_response(data)
     out["source"] = "crust-faucet"
     out["faucet_status"] = status
     out["claimed"] = data.get("ok") is True
+    if "ok" not in out:
+        out["ok"] = False
     return out
 
 

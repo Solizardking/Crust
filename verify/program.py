@@ -223,6 +223,8 @@ class Meaning:
         if isinstance(n, Field):
             return self.field(n.account, n.name, old)
         if isinstance(n, A.Unary):
+            if n.op == "~":
+                return (~self.value(n.expr, env, old)) & MAX
             return not self.value(n.expr, env, old)
         if isinstance(n, A.BinOp):
             return self.binary(n, env, old)
@@ -266,6 +268,8 @@ class Meaning:
         a, b = self.value(n.left, env, old), self.value(n.right, env, old)
         if n.op in "/%":
             return self.divide(a, b)[n.op == "%"]
+        if n.op in ("&", "|", "^"):
+            return {"&": lambda: a & b, "|": lambda: a | b, "^": lambda: a ^ b}[n.op]()
         return self.number(a + b if n.op == "+" else a - b if n.op == "-" else a * b)
 
     def divide(self, a, b):
@@ -323,8 +327,61 @@ class Meaning:
         return self.rule(rule.expr, env)
 
 
+def standalone_meaning(program, src):
+    """Raw standalone ABI: one account, 8 data bytes, arguments without discriminators.
+
+    Layout failures, a missing signer or writable flag, a duplicate marker other
+    than 0xff, an executable account, and an owner other than the program id
+    return error 1. The result word is the first 8 bytes of account data.
+    """
+    ins = program.instructions[0]
+    if src.word(0) != 1:
+        return Reject(ERR_ACCOUNT)
+    flags = src.word(8) % (1 << 32)
+    if flags != 0x000101FF:
+        return Reject(ERR_ACCOUNT)
+    if src.word(88) != 8:
+        return Reject(ERR_ACCOUNT)
+    ix_len_at = 8 + 88 + 8 + 10240 + 8
+    ix = ix_len_at + 8
+    ix_size = 8 * len(ins.args)
+    if src.word(ix_len_at) != ix_size:
+        return Reject(ERR_ACCOUNT)
+    program_id = ix + ix_size
+    if not all(src.word(48 + k) == src.word(program_id + k) for k in range(0, 32, 8)):
+        return Reject(ERR_ACCOUNT)
+    m = Meaning(program, ins, src)
+    env = {"U64_MAX": MAX}
+    for i, (name, typ) in enumerate(ins.args):
+        env[name] = src.word(ix + 8 * i)
+    try:
+        for st in ins.body:
+            standalone_statement(m, st, env)
+    except Stop as stop:
+        return Reject(stop.code)
+    return Accept(m.writes)
+
+
+def standalone_statement(m, s, env):
+    if isinstance(s, Require):
+        if not m.value(s.expr, env):
+            raise Stop(s.code)
+    elif isinstance(s, Assign):
+        m.writes[96] = m.value(s.expr, env)
+    elif isinstance(s, A.Let):
+        env[s.name] = m.value(s.expr, env)
+    elif isinstance(s, IfStmt):
+        body = s.then if m.value(s.cond, env) else s.otherwise
+        for t in body or ():
+            standalone_statement(m, t, env)
+    else:
+        raise Unproved("standalone specification does not cover this statement")
+
+
 def meaning(program, src, sizes=SYSTEM_SIZES):
     """The whole program as a specification, over the given account layouts."""
+    if getattr(program, "standalone", False):
+        return standalone_meaning(program, src)
     for ins in (layout for i in program.instructions for layout in layouts(i, sizes)):
         m = Meaning(program, ins, src)
         if m.matches():
