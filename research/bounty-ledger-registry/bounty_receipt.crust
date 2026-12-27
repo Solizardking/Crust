@@ -1,0 +1,56 @@
+// Immutable public attestation of one bounty record in a versioned snapshot.
+// A GitHub login is packed as five little-endian u64 words (up to 39 ASCII bytes).
+// The registry is an attestation by the chosen publisher, not payment or GitHub authentication.
+program bounty_receipt;
+
+account Receipt {
+    publisher: key,
+    snapshot: key,
+    row_hash: key,
+    github_id: u64,
+    name_len: u64,
+    name0: u64,
+    name1: u64,
+    name2: u64,
+    name3: u64,
+    name4: u64,
+    issue: u64,
+    state: u64,
+    reward_lamports: u64,
+    always name_len <= 39;
+    always state >= 1 && state <= 4;
+    always publisher == old(publisher);
+}
+
+instruction record(receipt: new Receipt, publisher: signer, snapshot: key, row_hash: key,
+                   github_id: u64, name_len: u64, name0: u64, name1: u64, name2: u64,
+                   name3: u64, name4: u64, issue: u64, state: u64, reward_lamports: u64) {
+    require name_len <= 39;
+    require state >= 1 && state <= 4;
+    require issue > 0;
+    receipt.publisher = publisher;
+    receipt.snapshot = snapshot;
+    receipt.row_hash = row_hash;
+    receipt.github_id = github_id;
+    receipt.name_len = name_len;
+    receipt.name0 = name0;
+    receipt.name1 = name1;
+    receipt.name2 = name2;
+    receipt.name3 = name3;
+    receipt.name4 = name4;
+    receipt.issue = issue;
+    receipt.state = state;
+    receipt.reward_lamports = reward_lamports;
+    ensure receipt.snapshot == snapshot;
+    ensure receipt.row_hash == row_hash;
+    ensure receipt.github_id == github_id;
+    ensure receipt.name_len == name_len;
+    ensure receipt.name0 == name0;
+    ensure receipt.name1 == name1;
+    ensure receipt.name2 == name2;
+    ensure receipt.name3 == name3;
+    ensure receipt.name4 == name4;
+    ensure receipt.issue == issue;
+    ensure receipt.state == state;
+    ensure receipt.reward_lamports == reward_lamports;
+}
