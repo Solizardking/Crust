@@ -1,12 +1,17 @@
 {
-  "scope": "fictional single share arithmetic on prevalidated 0 <= balance <= total, total > 0; no lifecycle, token or financial protocol",
+  "scope": "fictional single share arithmetic; domain 0 <= balance <= total, total > 0 enforced in-kernel (out-of-domain calls trap in both the interpreter and the compiled ELF); no lifecycle, token or financial protocol",
   "cases": 1000,
   "mismatches": 0,
-  "elf_bytes": 1544,
-  "elf_sha256": "491be38988515152b5723e988cb1cec55782e36f9a77dfe243c1e3db7b1da07c",
-  "cu_min": 36,
-  "cu_max": 36,
-  "cu_mean": 36.0,
+  "edge_cases": 5,
+  "negative_cases": 5,
+  "negative_rejected": 5,
+  "negative_cu_min": 25,
+  "negative_cu_max": 30,
+  "elf_bytes": 1624,
+  "elf_sha256": "53eeb96ff8b9569f2737b0d25b8d0a63e49575780f12cd5fb64110347118ec31",
+  "cu_min": 46,
+  "cu_max": 46,
+  "cu_mean": 46.0,
   "runtime": "solders LiteSVM 0.29.0",
   "formal_proof": "not run"
 }
