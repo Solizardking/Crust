@@ -15,7 +15,7 @@ python3 research/solana-dx/quickstart.py lending /tmp/my-lending
 
 Paths must not exist. It never signs or deploys. `--compile-only` explicitly skips proof; generated client smoke testing is not VM runtime testing. The lending template models fictional units in one bookkeeping record, not a real lending market. Neither the swap accounting template nor the lending book transfers assets. The escrow source is a local educational example only, unaudited.
 
-Local M0 smoke results (Python and Node 24.24.0; checkout base 24d6d5b, key compiler/CLI blobs matched main d801cae): four of four compile-only builds and generated TypeScript smoke tests succeeded. Existing output directory was refused. Z3 not installed; proofs, VM replay, CU and Blood build not run. No comparison with Anchor measured. See receipt.json for artifact sizes and hashes. The wrapper invokes the existing CLI and does not modify code generation or emitted ELF. The actual equality of CU with a direct build is a future measured gate.
+Local M0 smoke results (Python and Node 24.24.0; checkout base 24d6d5b, key compiler/CLI blobs matched main d801cae): four of four compile-only builds and generated TypeScript smoke tests succeeded. Existing output directory was refused. The initial compile-only run had no Z3 or runtime replay. See receipt.json for that historical snapshot. A subsequent matched local LiteSVM run, below, independently proved and exercised all four examples; no Blood or Anchor comparison was run. The wrapper invokes the existing CLI and does not modify code generation.
 
 ## Existing foundations and next work
 
@@ -33,3 +33,16 @@ Local M0 smoke results (Python and Node 24.24.0; checkout base 24d6d5b, key comp
 Developer acceptance: five independent builders using one command; median setup/build/proof/client times reported separately from VM CU. Measure same input, output, checks, runtime, compiler flags, ELF sizes, and CU distributions against reviewed equivalent local baselines. No reduction of required validation to achieve a number. Publish fail/pass/not-run independently; no claims of complete Anchor or Blood replacement or EdgeNet production readiness.
 
 AI-assisted. Reuses existing Apache-2.0 Crust source and tooling. No third-party code included. No bounty or monetary commitment added.
+
+## M1 local matched runtime results
+
+Run `python3 research/solana-dx/runtime_replay.py --repo . --out /tmp/crust-dx-vm.json` with the pinned Z3 5.5.0 and solders 0.29.0 dependencies plus Node. The wrapper and direct compiler outputs match byte-for-byte for all four examples. Both runs independently prove 32 written rules across four artifacts, and all 11 benign transaction steps match outcome, account state and compute units. The two VM runs have signature verification disabled by the existing local SDK; no live network.
+
+| Fixture | Rules | ELF bytes | Matched CU (wrapper/direct) |
+| --- | ---: | ---: | --- |
+| Agent budget | 9 | 1,744 | open 217; spend 73 |
+| Escrow | 9 | 4,656 | open 1,420; release 135 |
+| Swap accounting | 5 | 2,568 | create 211; swap 172 |
+| Fictional lending book | 9 | 2,728 | open 203; supply 67; borrow 88; repay 100; withdraw 118 |
+
+Open/create entries include the account-create instruction in the same local transaction. Zero measured CU overhead **relative to the same Crust compiler and these cases**; not an Anchor or Blood comparison or a claim about network fees. See [runtime_receipt.json](runtime_receipt.json). No asset deployment or production assurance.
