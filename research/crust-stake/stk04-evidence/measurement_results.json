@@ -28,25 +28,25 @@
     "workload": "python_small",
     "iterations": 100,
     "warmup_iterations": 20,
-    "total_seconds": 0.023510131,
-    "mean_seconds": 0.00023510131,
-    "median_seconds": 0.000228568,
-    "stdev_seconds": 1.2138809615556516e-05,
-    "min_seconds": 0.000223612,
-    "max_seconds": 0.000279098,
-    "operations_per_second": 425348.54442112637
+    "total_seconds": 0.025349098,
+    "mean_seconds": 0.00025349098,
+    "median_seconds": 0.000237335,
+    "stdev_seconds": 4.2001251288714934e-05,
+    "min_seconds": 0.00022657,
+    "max_seconds": 0.000514112,
+    "operations_per_second": 394491.3542880303
   },
   "timing_large": {
     "workload": "python_large",
     "iterations": 50,
     "warmup_iterations": 10,
-    "total_seconds": 0.119200683,
-    "mean_seconds": 0.00238401366,
-    "median_seconds": 0.0023527195,
-    "stdev_seconds": 9.682204297736444e-05,
-    "min_seconds": 0.002292076,
-    "max_seconds": 0.002839493,
-    "operations_per_second": 419460.68379490747
+    "total_seconds": 0.14057958,
+    "mean_seconds": 0.0028115916,
+    "median_seconds": 0.002467411,
+    "stdev_seconds": 0.0007363455678251584,
+    "min_seconds": 0.002324752,
+    "max_seconds": 0.004742283,
+    "operations_per_second": 355670.4323629363
   },
   "same_harness_results": {
     "python_results": [
@@ -306,8 +306,8 @@
     "crust_elf_status": "present_executable",
     "crust_elf_note": "ELF present. Execution via verify/sbpf.py is done in litesvm_harness.py. File size and hash measurable here; execution timing in litesvm_results.json.",
     "crust_elf_load_time": {
-      "median_seconds": 4.36465e-05,
-      "mean_seconds": 4.78879e-05,
+      "median_seconds": 4.1269499999999995e-05,
+      "mean_seconds": 4.37549e-05,
       "note": "File load time only, NOT execution time"
     }
   },
@@ -332,10 +332,10 @@
     },
     {
       "workload": "timing_same_harness",
-      "crust_value": 4.36465e-05,
-      "reference_value": 0.0023527195,
-      "ratio": 0.01855151028416265,
-      "difference": -0.002309073,
+      "crust_value": 4.1269499999999995e-05,
+      "reference_value": 0.002467411,
+      "ratio": 0.016725831245787585,
+      "difference": -0.0024261415,
       "comparable": false,
       "notes": "NOT comparable: Python measures execution of 1000 ops, Crust measures file load time. Different operations. Execution timing comparison: see litesvm_results.json (Python 0.024 ms vs ELF 4.363 ms per fixture)."
     }
