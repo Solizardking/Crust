@@ -1,0 +1,69 @@
+{
+  "schema": "crust-blood/shared-scalar-cu/v1",
+  "runtime": "LiteSVM solders 0.29.0",
+  "seed": 20261227,
+  "scope": "positive bounded arithmetic; one-function shared subset; Blood-hosted Crust is not native Blood Solana program framework; no Anchor equivalence or deployment",
+  "results": {
+    "add": {
+      "source": "fn f(a: u64, b: u64, c: u64) -> u64 { a + b }\n",
+      "crust_bytes": 352,
+      "blood_crust_bytes": 352,
+      "crust_sha256": "6850858c27d8ef66e20b4b799120fc4b664b17a2da3695e3db5a57006d229010",
+      "blood_crust_sha256": "6850858c27d8ef66e20b4b799120fc4b664b17a2da3695e3db5a57006d229010",
+      "same_bytes": true,
+      "count": 200,
+      "crust_mean_cu": 27.0,
+      "blood_crust_mean_cu": 27.0
+    },
+    "mul": {
+      "source": "fn f(a: u64, b: u64, c: u64) -> u64 { a * b }\n",
+      "crust_bytes": 376,
+      "blood_crust_bytes": 376,
+      "crust_sha256": "0ebec04dc1b42929b4c988c8d78661a9d737e2ab7a1d7be7e2f19cd84be0827b",
+      "blood_crust_sha256": "0ebec04dc1b42929b4c988c8d78661a9d737e2ab7a1d7be7e2f19cd84be0827b",
+      "same_bytes": true,
+      "count": 200,
+      "crust_mean_cu": 30.0,
+      "blood_crust_mean_cu": 30.0
+    },
+    "division": {
+      "source": "fn f(a: u64, b: u64, c: u64) -> u64 { a / b }\n",
+      "crust_bytes": 352,
+      "blood_crust_bytes": 352,
+      "crust_sha256": "00cc1e15476dd05622f8950c2fd0a9e99a982c651dc66c21fdec346262ee5662",
+      "blood_crust_sha256": "00cc1e15476dd05622f8950c2fd0a9e99a982c651dc66c21fdec346262ee5662",
+      "same_bytes": true,
+      "count": 200,
+      "crust_mean_cu": 27.0,
+      "blood_crust_mean_cu": 27.0
+    },
+    "pro_rata": {
+      "source": "fn f(a: u64, b: u64, c: u64) -> u64 { muldiv(a, b, c) }\n",
+      "crust_bytes": 1528,
+      "blood_crust_bytes": 1528,
+      "crust_sha256": "87285a2d15148b0d9ed166ba9c473c0f450be73358f0e34046200288397aa8db",
+      "blood_crust_sha256": "87285a2d15148b0d9ed166ba9c473c0f450be73358f0e34046200288397aa8db",
+      "same_bytes": true,
+      "count": 200,
+      "crust_mean_cu": 34.0,
+      "blood_crust_mean_cu": 34.0
+    },
+    "fee": {
+      "source": "fn f(a: u64, b: u64, c: u64) -> u64 { a - muldiv(a, b, 10000) }\n",
+      "crust_bytes": 1568,
+      "blood_crust_bytes": 1568,
+      "crust_sha256": "20f8b80caad6b166d721c5a93e42a29710c7689a5be3318f0db6ab0b63b09755",
+      "blood_crust_sha256": "20f8b80caad6b166d721c5a93e42a29710c7689a5be3318f0db6ab0b63b09755",
+      "same_bytes": true,
+      "count": 200,
+      "crust_mean_cu": 39.0,
+      "blood_crust_mean_cu": 39.0
+    }
+  },
+  "source_commit_blood_crust": "3a0c3d202868c22bc45ff6ac5a8d92d3a9c53f1f",
+  "reference_commit": "24d6d5b864a57b9c7d0886ad132be549dad73ea9",
+  "full_receipt_sha256": "59a97cd0e10e3f490bd92e2cdffb6c51bf2d3c42f1d0dabb62ae7ec7b32506c2",
+  "blood_release": "v0.0.22",
+  "blood_archive_sha256": "f2189452575967f00d754e8a9c67dc6a915f9d8e8110b65514dcf52547e20b7b",
+  "built_compiler_sha256": "562bb65dd724d08f07f0b07903663afbec2b5f23ca54b2d018434ed970d8ff94"
+}
