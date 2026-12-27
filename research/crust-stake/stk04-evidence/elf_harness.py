@@ -265,19 +265,29 @@ def compare(py, elf, expected_error):
 # ---------------------------------------------------------------------------
 
 def verify_pinned_hashes():
-    """Fail fast if any artifact differs from its pinned SHA-256 (Issue I)."""
+    """Fail fast if any artifact is missing or differs from its pinned SHA-256.
+
+    Same exit contract as measure_stk04.py: a missing artifact or a drifted
+    hash is a FAILED check that stops the run (main() then exits nonzero).
+    """
     checks = [
         (ELF_PATH, EXPECTED_ELF_SHA256, "stake_model.elf"),
         (HERE.parent / "stake_model.crust", EXPECTED_SOURCE_SHA256, "stake_model.crust"),
         (HERE / "stake_model.py", EXPECTED_PY_SHA256, "stake_model.py"),
     ]
+    ok = True
     for path, expected, label in checks:
+        if not path.is_file():
+            print(f"FATAL: required artifact missing: {label} (expected at {path})")
+            ok = False
+            continue
         actual = hashlib.sha256(path.read_bytes()).hexdigest()
         if actual != expected:
             print(f"FATAL: {label} hash mismatch\n  expected {expected}\n  actual   {actual}")
-            return False
+            ok = False
+            continue
         print(f"  pinned hash OK: {label} {actual[:16]}...")
-    return True
+    return ok
 
 
 def main():

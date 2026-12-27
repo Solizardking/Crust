@@ -90,25 +90,25 @@ Both sides use the **same method**: `3 warmup + 5 iterations per fixture`, 19 fi
 
 | Metric | Python reference | Crust ELF (verify/sbpf.py) |
 |--------|------------------|----------------------------|
-| Median | 0.017 ms | 4.129 ms |
-| Mean | 0.017 ms | 4.550 ms |
-| Stdev | 0.006 ms | 1.255 ms |
+| Median | 0.015 ms | 4.166 ms |
+| Mean | 0.016 ms | 4.344 ms |
+| Stdev | 0.005 ms | 0.567 ms |
 | Samples | 95 | 95 |
 
-**Ratio (median): ~242x** — the ELF runs on `verify/sbpf.py`'s symbolic/concrete interpreter, which has per-instruction overhead; this is interpreter speed, not native sBPF. (Wall-clock varies per run; the committed `elf_results.json` is the receipt of record.)
+**Ratio (median): ~271x** — the ELF runs on `verify/sbpf.py`'s symbolic/concrete interpreter, which has per-instruction overhead; this is interpreter speed, not native sBPF. (Wall-clock varies per run; the committed `elf_results.json` is the receipt of record.)
 
 ### Python Workload Timing (from `measure_stk04.py`)
 
 | Workload | Median | Ops/sec |
 |----------|--------|---------|
-| Small (100 ops/iter, 100 iters, 20 warmup) | 0.238 ms | ~414K |
-| Large (1000 ops/iter, 50 iters, 10 warmup) | 2.972 ms | ~284K |
+| Small (100 ops/iter, 100 iters, 20 warmup) | 0.234 ms | ~419K |
+| Large (1000 ops/iter, 50 iters, 10 warmup) | 2.370 ms | ~427K |
 
 ### ELF File-Load Time (separate, NOT execution)
 
 | Metric | Value |
 |--------|-------|
-| Median | 0.044 ms |
+| Median | 0.041 ms |
 
 **Note:** file I/O only (reading bytes from disk), reported separately for completeness.
 

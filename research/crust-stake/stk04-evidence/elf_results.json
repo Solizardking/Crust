@@ -12,17 +12,17 @@
   "match_rate": "100.0%",
   "timing_python": {
     "samples": 95,
-    "median_ms": 0.01706100010778755,
-    "mean_ms": 0.017259473679587245,
-    "stdev_ms": 0.006103418932085082
+    "median_ms": 0.015377000181615585,
+    "mean_ms": 0.01568778946564539,
+    "stdev_ms": 0.004993444707606201
   },
   "timing_elf": {
     "samples": 95,
-    "median_ms": 4.128647000015917,
-    "mean_ms": 4.549770473668583,
-    "stdev_ms": 1.2551685276813203
+    "median_ms": 4.165914999703091,
+    "mean_ms": 4.344131684248216,
+    "stdev_ms": 0.5674098590895047
   },
-  "timing_ratio_median": 241.99325795276107,
+  "timing_ratio_median": 270.91857647786014,
   "results": [
     {
       "name": "open_total_0",

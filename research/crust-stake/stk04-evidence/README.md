@@ -42,9 +42,9 @@ injection, see [`REPLAY-REPORT.md`](REPLAY-REPORT.md).
 | Fixtures | 19 | — | Shared set from `stake_model.py` |
 | Match rate (Python vs ELF) | 19/19 | — | Accept/reject + **error code** + post-state |
 | Error paths covered | 6/6 | — | require codes 6000–6005; rejections also verify **post-state unchanged** |
-| Python timing (median) | 0.017 | ms/fixture | 3 warmup + 5 iterations, n=95 |
-| ELF timing (median) | 4.129 | ms/fixture | 3 warmup + 5 iterations, n=95 |
-| ELF file-load time | 0.044 | ms | **File I/O only, NOT execution** |
+| Python timing (median) | 0.015 | ms/fixture | 3 warmup + 5 iterations, n=95 |
+| ELF timing (median) | 4.166 | ms/fixture | 3 warmup + 5 iterations, n=95 |
+| ELF file-load time | 0.041 | ms | **File I/O only, NOT execution** |
 
 ## Key Findings
 

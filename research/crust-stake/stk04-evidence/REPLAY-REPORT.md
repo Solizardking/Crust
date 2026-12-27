@@ -128,9 +128,9 @@ Correctness: Python reference vs compiled ELF
 
 Timing: 3 warmup + 5 iterations per fixture
 ----------------------------------------------------------------------
-  Python: median=0.017 ms  mean=0.017 ms  stdev=0.006 ms  n=95
-  ELF:    median=4.129 ms  mean=4.550 ms  stdev=1.255 ms  n=95
-  Ratio (ELF / Python): 242.0x
+  Python: median=0.015 ms  mean=0.016 ms  stdev=0.005 ms  n=95
+  ELF:    median=4.166 ms  mean=4.344 ms  stdev=0.567 ms  n=95
+  Ratio (ELF / Python): 270.9x
 
 SUMMARY
 ======================================================================
@@ -139,7 +139,7 @@ Matched:  19/19 (100.0%)
 Failed:   0/19
 
 Results saved to: elf_results.json
-Results SHA-256: 30c8b77afaabbbdfd78b2d8560635862afeb7ff1b096093744cb481886e89885
+Results SHA-256: 07805c76a29da05a44d7fd7bb27d3ba907336a3b84f6362c7063a7fd79a7fb95
 ```
 
 Exit status: **0**.
@@ -155,6 +155,22 @@ including the six rejections:
    both sides (`both_reject(600X)+state_unchanged`).
 
 Coverage: 6/6 require paths (6000, 6001, 6002, 6003, 6004, 6005).
+
+**The rejection comparison was fault-injected to prove it is not vacuous.**
+`compare()` was called directly with crafted pairs; each mutation must fail:
+
+| Crafted pair | Result |
+|--------------|--------|
+| rejection, ELF mutated `delegated` (100 → 99) | **FAIL** `STATE MISMATCH` |
+| rejection, ELF changed `owner` | **FAIL** `STATE MISMATCH` |
+| rejection, ELF post-state empty (faulted VM) | **FAIL** `STATE MISMATCH` |
+| rejection, ELF raised an exception | **FAIL** `ELF execution error` |
+| rejection, wrong error code (6001 vs 6002) | **FAIL** `ELF ERROR MISMATCH` |
+| acceptance, post-state mismatch | **FAIL** `STATE MISMATCH` |
+| rejection, both sides unchanged | **PASS** `both_reject(6002)+state_unchanged` |
+
+So a rejection can only pass when the error code matches *and* the post-state
+is byte-identical to the input record on both sides.
 
 Timing is wall-clock on this machine, n=95 per side, stdev reported. The ELF
 figure is **sBPF interpreter** time from `verify/sbpf.py`, not native sBPF and
@@ -176,38 +192,55 @@ Size Measurements:
   Generated 19 fixtures
   Python execution: 19 passed, 0 failed
 
-  Python: 0.238 ms median   (small workload, 100 ops/iter)
-  Python: 2.972 ms median   (large workload, 1000 ops/iter)
-  ELF load time: 0.044 ms median   (file I/O only, NOT execution)
+  Python: 0.234 ms median   (small workload, 100 ops/iter)
+  Python: 2.370 ms median   (large workload, 1000 ops/iter)
+  ELF load time: 0.041 ms median   (file I/O only, NOT execution)
 
 Results saved to: measurement_results.json
-Results SHA-256: 8e3029d27c75267b2499362000121de88d5766096e14cb408c8d089c2d77cc9f
+Results SHA-256: 021fc7d4eb8ec3edceb8db6ef7fc9defd32cc76b97eef24bf7c1582501f641a5
 MEASUREMENT SUITE COMPLETE
 ```
 
 Exit status: **0**.
 
-### Exit-code contract (verified by fault injection)
+### Exit-code contract (verified by fault injection, both harnesses)
 
-`measure_stk04.py` exits **nonzero** when any required check is missing or
-fails. Each path was exercised:
+A checker that cannot run its checks must not report success. Every path
+below was exercised by injecting the fault, observing the output, and
+restoring the artifact — none of these are asserted-only claims.
+
+**`measure_stk04.py`** — exits `1` on any missing/failed check:
 
 | Injected fault | Observed output | Exit |
 |----------------|-----------------|-----:|
 | `stake_model.elf` renamed away | `MISSING: stake_model.elf` → `FATAL: required artifact(s) missing` | 1 |
+| `stake_model.py` modified (pinned hash left stale) | `FAIL stake_model.py: 26bc1b90…` → `FATAL: pinned hash mismatch — artifacts have drifted.` | 1 |
 | error code mutated (6001 → 9999) | `FAIL: delegate_units_zero` → `FATAL: 1 fixture check(s) failed` | 1 |
 | none (clean run) | `MEASUREMENT SUITE COMPLETE` | 0 |
 
-Pinned-hash drift likewise returns `FATAL: pinned hash mismatch` with exit 1
-(same code path as the missing-artifact check: `run_full_measurement_suite`
-returns `None` → `sys.exit(1)`).
+**`elf_harness.py`** — same contract, `2` for an artifact problem, `1` for a
+failed fixture:
+
+| Injected fault | Observed output | Exit |
+|----------------|-----------------|-----:|
+| `stake_model.elf` renamed away | `FATAL: required artifact missing: stake_model.elf` (other two hashes still verified) | 2 |
+| one byte appended to `stake_model.elf` | `FATAL: stake_model.elf hash mismatch / expected a345411d… / actual 3c71282e…` | 2 |
+| none (clean run) | `Matched: 19/19 (100.0%)` | 0 |
+
+Previously the ELF harness raised an uncaught `FileNotFoundError` traceback
+on a missing artifact; it now reports the same clean `FATAL` line as the
+measurement checker and still exits nonzero. A Python exception during ELF
+execution is never counted as a match (`compare()` returns
+`ELF execution error: …`), and a rejection with an empty/un-decodable
+post-state fails as `STATE MISMATCH` rather than passing on the error code
+alone.
 
 ## 6. Receipt hashes from these runs
 
 | Receipt | SHA-256 |
 |---------|---------|
-| `elf_results.json` | `30c8b77afaabbbdfd78b2d8560635862afeb7ff1b096093744cb481886e89885` |
-| `measurement_results.json` | `8e3029d27c75267b2499362000121de88d5766096e14cb408c8d089c2d77cc9f` |
+| `elf_results.json` | `07805c76a29da05a44d7fd7bb27d3ba907336a3b84f6362c7063a7fd79a7fb95` |
+| `measurement_results.json` | `021fc7d4eb8ec3edceb8db6ef7fc9defd32cc76b97eef24bf7c1582501f641a5` |
 | `stake_model.proof.json` | `53aa44bc15e7f1b4f8ddc337c5f32826e466f12ffe3473e0fe87b6ac6e400ac0` |
 
 Timing values are wall-clock and will vary per machine; fixture outcomes,
