@@ -1,0 +1,114 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "bounty_receipt",
+  "network": "both",
+  "source_sha256": "d44920b259b73f9f0063d2453ac80c6b70e51d695699d297e869c33ca71f33bb",
+  "elf_sha256": "9a06ba6e3bcb4a643c3718025d633b8d2e233c3a062e75e7bb7fcbeeb11e72fc",
+  "elf_bytes": 1120,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 31,
+    "queries": 474
+  },
+  "rules": [
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.snapshot == snapshot",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.row_hash == row_hash",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.github_id == github_id",
+      "line": 46,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.name_len == name_len",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.name0 == name0",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.name1 == name1",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.name2 == name2",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.name3 == name3",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.name4 == name4",
+      "line": 52,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.issue == issue",
+      "line": 53,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.state == state",
+      "line": 54,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "ensure receipt.reward_lamports == reward_lamports",
+      "line": 55,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "always name_len <= 39 (receipt: Receipt)",
+      "line": 20,
+      "status": "proved"
+    },
+    {
+      "instruction": "record",
+      "rule": "always state >= 1 && state <= 4 (receipt: Receipt)",
+      "line": 21,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 1.4
+}
