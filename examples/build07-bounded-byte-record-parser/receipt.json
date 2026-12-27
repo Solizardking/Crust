@@ -1,0 +1,13 @@
+{
+  "slot": "BUILD-07",
+  "issue": 731,
+  "python": "3.12.3",
+  "sha256": {
+    "README.md": "5ca44894a91350735d1844ffc3c0df371d0f1865258487afe08c35216ca54492",
+    "bounded_byte_record_parser.crust": "645bd1737e3b139a4bad5ab57f6c1255bd5d21603bc97c2b49d13e837a56fb9c",
+    "reference.py": "8b5bcf61d528a7612da069ff479a9f8f002e0239d60fd7831fbd0b32f03794d3",
+    "fixtures.json": "a014731bfa8f0186db21fb248ade01dff548f04a09c0a469cb72f707b4dbfe9c",
+    "expected-results.txt": "5a1a4048dffa41506ed1dea0c7a39170f3d4b35378d5adb8477b603cc1bfa163",
+    "check.py": "c5ea5c68bda56752b9c341b7a24b2191a198518a608ebf658d895f3cd974e672"
+  }
+}
