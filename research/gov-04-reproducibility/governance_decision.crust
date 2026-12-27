@@ -1,0 +1,53 @@
+// Fictional governance advisory decision table in Crust (checked u64).
+// Research only: no signatures, keys, accounts, transactions, or authority changes.
+// Vote encoding: 0 = abstain, 1 = yes, 2 = no.
+// Status encoding: 0 = withdrawn, 1 = pendingEndorsement, 2 = pendingReviewWindow, 3 = readyForHumanReview.
+
+fn yes_weight(v: u64) -> u64 {
+    if v == 1 {
+        1
+    } else {
+        0
+    }
+}
+
+fn yes_count(a: u64, b: u64, c: u64) -> u64 {
+    yes_weight(a) + yes_weight(b) + yes_weight(c)
+}
+
+fn endorsed(a: u64, b: u64, c: u64) -> bool {
+    yes_count(a, b, c) >= 2
+}
+
+fn review_ready(a: u64, b: u64, c: u64, review_after: u64, now: u64, withdrawn: u64) -> bool {
+    endorsed(a, b, c) && review_after <= now && withdrawn == 0
+}
+
+fn status_code(a: u64, b: u64, c: u64, review_after: u64, now: u64, withdrawn: u64) -> u64 {
+    if withdrawn != 0 {
+        0
+    } else {
+        if !endorsed(a, b, c) {
+            1
+        } else {
+            if now < review_after {
+                2
+            } else {
+                3
+            }
+        }
+    }
+}
+
+// Explicit negative/unmatched mutation variants for differential divergence testing:
+fn review_ready_strict_window(a: u64, b: u64, c: u64, review_after: u64, now: u64, withdrawn: u64) -> bool {
+    endorsed(a, b, c) && review_after < now && withdrawn == 0
+}
+
+fn review_ready_threshold_3(a: u64, b: u64, c: u64, review_after: u64, now: u64, withdrawn: u64) -> bool {
+    yes_count(a, b, c) >= 3 && review_after <= now && withdrawn == 0
+}
+
+fn review_ready_ignore_withdrawn(a: u64, b: u64, c: u64, review_after: u64, now: u64, withdrawn: u64) -> bool {
+    endorsed(a, b, c) && review_after <= now && withdrawn <= 1
+}

@@ -1,0 +1,228 @@
+{
+  "bounty_slot": "GOV-04",
+  "issue": "https://github.com/Solizardking/Crust/issues/826",
+  "scope": "fictional_offline_reproducibility_only",
+  "pins": {
+    "percolator_crust_pr41_commit": "b52ebca693586ebba8f1c7ddb6f96cde0b59176f",
+    "governance_lean_sha256": "35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764",
+    "review_lean_sha256": "5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a",
+    "crust_base_commit": "63d151f86f1774990ee1e2a5d86baf84304b1331",
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "python_version": "3.12.3"
+  },
+  "tools": {
+    "lean_4_36_0": {
+      "status": "passed",
+      "two_clean_runs_byte_identical": true,
+      "leanchecker_exit": 0,
+      "cases_evaluated": 162
+    },
+    "crust_reference_interpreter": {
+      "status": "passed",
+      "cases_evaluated": 162
+    },
+    "crust_compiled_python_backend": {
+      "status": "passed",
+      "compiled_py_sha256": "8f7bc6a5aa57026478cceb1a4a4e1244a2f1e84623c9018a095fc9dc5b647379",
+      "cases_evaluated": 162
+    },
+    "crust_compiled_lean_backend": {
+      "status": "unsupported_for_fn_module",
+      "lean_check_exit": null
+    },
+    "independent_python_oracle": {
+      "status": "passed",
+      "cases_evaluated": 162
+    },
+    "antt_local": {
+      "status": "passed",
+      "version": "antt 0.0.0 (build src-84206f3683e9863fa6b36ad2603925dcde76001f6a97e32112480b8f396e57ec.bid-065dbc38db02bbf5d95e10b6dbc149fac1828207)",
+      "rattle_commit": "3237c1496",
+      "two_no_cache_runs_byte_identical": true,
+      "check_exit": 0,
+      "declarations_admitted": 185,
+      "declarations_rejected": 0,
+      "holes": 0,
+      "cases_evaluated": 162,
+      "cases_matched": 162,
+      "cases_unverified": 0
+    }
+  },
+  "summary": {
+    "baseline_total_cases": 162,
+    "baseline_matched_cases": 162,
+    "baseline_unmatched_cases": 0,
+    "ready_for_human_review_count": 14,
+    "status_distribution": {
+      "withdrawn": 81,
+      "pendingEndorsement": 60,
+      "pendingReviewWindow": 7,
+      "readyForHumanReview": 14
+    },
+    "unmatched_mutation_counts": {
+      "strict_window_now_gt_review_after": 7,
+      "threshold_3_of_3": 12,
+      "ignore_withdrawn": 14
+    },
+    "antt_unverified_cases": 0
+  },
+  "unmatched_baseline_details": [],
+  "unmatched_mutation_examples": {
+    "strict_window_now_gt_review_after": [
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 2,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      }
+    ],
+    "threshold_3_of_3": [
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "review_after": 10,
+        "now": 11,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "review_after": 10,
+        "now": 11,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 0,
+        "baseline_ready": 1,
+        "mutant_ready": 0
+      }
+    ],
+    "ignore_withdrawn": [
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 1,
+        "baseline_ready": 0,
+        "mutant_ready": 1
+      },
+      {
+        "a": 0,
+        "b": 1,
+        "c": 1,
+        "review_after": 10,
+        "now": 11,
+        "withdrawn": 1,
+        "baseline_ready": 0,
+        "mutant_ready": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 1,
+        "baseline_ready": 0,
+        "mutant_ready": 1
+      },
+      {
+        "a": 1,
+        "b": 0,
+        "c": 1,
+        "review_after": 10,
+        "now": 11,
+        "withdrawn": 1,
+        "baseline_ready": 0,
+        "mutant_ready": 1
+      },
+      {
+        "a": 1,
+        "b": 1,
+        "c": 0,
+        "review_after": 10,
+        "now": 10,
+        "withdrawn": 1,
+        "baseline_ready": 0,
+        "mutant_ready": 1
+      }
+    ]
+  }
+}
