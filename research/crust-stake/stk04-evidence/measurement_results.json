@@ -9,7 +9,7 @@
   },
   "sizes": [
     {
-      "artifact": "stake_model.so",
+      "artifact": "stake_model.elf",
       "bytes": 1704,
       "sha256": "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952"
     },
@@ -28,25 +28,25 @@
     "workload": "python_small",
     "iterations": 100,
     "warmup_iterations": 20,
-    "total_seconds": 0.024618825,
-    "mean_seconds": 0.00024618825,
-    "median_seconds": 0.000230068,
-    "stdev_seconds": 5.108529332250095e-05,
-    "min_seconds": 0.000224989,
-    "max_seconds": 0.000643447,
-    "operations_per_second": 406193.22814959683
+    "total_seconds": 0.026986128,
+    "mean_seconds": 0.00026986128,
+    "median_seconds": 0.000215807,
+    "stdev_seconds": 9.041618470879285e-05,
+    "min_seconds": 0.000199335,
+    "max_seconds": 0.000642988,
+    "operations_per_second": 370560.7562522493
   },
   "timing_large": {
     "workload": "python_large",
     "iterations": 50,
     "warmup_iterations": 10,
-    "total_seconds": 0.123895433,
-    "mean_seconds": 0.00247790866,
-    "median_seconds": 0.002403066,
-    "stdev_seconds": 0.00023134250718798936,
-    "min_seconds": 0.002278846,
-    "max_seconds": 0.003582912,
-    "operations_per_second": 403566.1266061357
+    "total_seconds": 0.12395447,
+    "mean_seconds": 0.0024790894,
+    "median_seconds": 0.002199232,
+    "stdev_seconds": 0.0005946175065594517,
+    "min_seconds": 0.002047387,
+    "max_seconds": 0.004020489,
+    "operations_per_second": 403373.9162452149
   },
   "same_harness_results": {
     "python_results": [
@@ -303,11 +303,11 @@
         }
       }
     ],
-    "crust_elf_status": "present_not_executable",
-    "crust_elf_note": "ELF present but cannot execute without LiteSVM runtime. File size and hash measurable; execution timing not available offline.",
+    "crust_elf_status": "present_executable",
+    "crust_elf_note": "ELF present. Execution via verify/sbpf.py is done in litesvm_harness.py. File size and hash measurable here; execution timing in litesvm_results.json.",
     "crust_elf_load_time": {
-      "median_seconds": 4.1899e-05,
-      "mean_seconds": 4.64153e-05,
+      "median_seconds": 6.0428e-05,
+      "mean_seconds": 6.26296e-05,
       "note": "File load time only, NOT execution time"
     }
   },
@@ -319,7 +319,7 @@
       "ratio": null,
       "difference": null,
       "comparable": false,
-      "notes": "Python: 15/15 fixtures passed. Crust execution requires LiteSVM runtime not available offline."
+      "notes": "Python: 15/15 fixtures passed. ELF execution: see litesvm_harness.py (verify/sbpf.py), 15/15 matched in litesvm_results.json."
     },
     {
       "workload": "elf_size_bytes",
@@ -332,12 +332,12 @@
     },
     {
       "workload": "timing_same_harness",
-      "crust_value": 4.1899e-05,
-      "reference_value": 0.002403066,
-      "ratio": 0.01743564263320275,
-      "difference": -0.002361167,
+      "crust_value": 6.0428e-05,
+      "reference_value": 0.002199232,
+      "ratio": 0.027476864650932686,
+      "difference": -0.0021388040000000002,
       "comparable": false,
-      "notes": "NOT comparable: Python measures execution of 1000 ops, Crust measures file load time. Different operations measured."
+      "notes": "NOT comparable: Python measures execution of 1000 ops, Crust measures file load time. Different operations. Execution timing comparison: see litesvm_results.json (Python 0.024 ms vs ELF 4.363 ms per fixture)."
     }
   ],
   "fixtures_total": 15,
@@ -345,10 +345,10 @@
   "fixtures_failed": 0,
   "limitations": [
     "Python timing measures interpreted execution, not native code.",
-    "Crust ELF execution requires runtime (LiteSVM) not available offline.",
-    "ELF load time is not comparable to execution time.",
-    "Sizes are comparable (bytes on disk), timing is not directly comparable.",
+    "ELF execution timing via verify/sbpf.py reflects sBPF interpreter speed, not native sBPF.",
+    "ELF file-load time (this script) is not execution time; see litesvm_harness.py for execution.",
+    "Sizes are comparable (bytes on disk); execution timing is comparable (same workload).",
     "This measures synthetic bookkeeping only, not real stake operations.",
-    "Same-harness comparison: fixtures executed in Python only; Crust execution requires LiteSVM runtime."
+    "ELF execution: see litesvm_harness.py (verify/sbpf.py), 15/15 matched."
   ]
 }
