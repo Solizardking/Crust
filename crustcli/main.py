@@ -80,11 +80,11 @@ def _cmd_check(args) -> int:
 def _cmd_explain(args) -> int:
     from chains import get_chain
     from compiler.__main__ import _load_spec
-    if not args.source.exists():
-        return _report_missing_file(args.source, 2)
     try:
         spec, _ = _load_spec(args.source)
     except CompileError as exc:
+        if isinstance(exc.__cause__, FileNotFoundError):
+            return _report_missing_file(args.source, 2)
         print(exc.format(str(args.source)), file=sys.stderr)
         _hint_other_command(args.source, "explain")
         return 2
@@ -668,11 +668,11 @@ def _cmd_bench(args) -> int:
 
 def _cmd_prove(args) -> int:
     from prover.engine import ProverError, prove_spec, receipt_bytes
-    if not args.source.exists():
-        return _report_missing_file(args.source, 2)
     try:
         receipt = prove_spec(args.source)
     except ProverError as exc:
+        if isinstance(exc.__cause__, FileNotFoundError):
+            return _report_missing_file(args.source, 2)
         print(f"crust: {exc}", file=sys.stderr)
         _hint_other_command(args.source, "prove")
         return 2

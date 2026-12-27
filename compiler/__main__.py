@@ -39,7 +39,7 @@ def _compile_contract(args) -> int:
     try:
         source = args.source.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
-        raise CompileError(f"cannot read UTF-8 source: {exc}")
+        raise CompileError(f"cannot read UTF-8 source: {exc}") from exc
     ir = load_contract(source)
     if args.command == "check":
         print(f"{args.source}: ok (contract)")
@@ -59,7 +59,7 @@ def _load(path: Path):
     try:
         source = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
-        raise CompileError(f"cannot read UTF-8 source: {exc}")
+        raise CompileError(f"cannot read UTF-8 source: {exc}") from exc
     module = parse_source(source)
     protections = check_module(module)
     return module, protections
@@ -70,7 +70,7 @@ def _load_spec(path: Path):
     try:
         source = path.read_text(encoding="utf-8")
     except (OSError, UnicodeError) as exc:
-        raise CompileError(f"cannot read UTF-8 source: {exc}")
+        raise CompileError(f"cannot read UTF-8 source: {exc}") from exc
     if not is_spec_source(source):
         raise CompileError(
             "not a chain spec: this path expects a file whose first "
