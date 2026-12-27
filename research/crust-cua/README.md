@@ -62,3 +62,7 @@ local run; it is not a formal proof, external reproduction, or production result
 Crust CUA is an independent research effort, not an official trycua product.
 No funds, live websites, accounts, desktop actions, or real browser automation
 are involved in M0.
+
+## M1 static task and evidence concept
+
+See [M1 replay](m1/README.md) and the [static Studio-inspired evidence page](m1/evidence.html). A local finite replay compared 243 fictional sequences across both backends with 1,944 comparisons and no mismatches. Screenshot fidelity and actual browser control remain unmeasured.
