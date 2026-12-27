@@ -1,0 +1,199 @@
+{
+  "schema": "crust/cq-race38-baseline/v2-jq-only/v1",
+  "scope": "jq 1.8.2 only, median of three repeats on one machine; compare ratios within this run only. Other contenders NOT re-run (their pins are unchanged from v1); no full-ranking claim.",
+  "label": "2026-12-27, median of three repeats. cc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0. Cold release build and release runs.",
+  "machine": {
+    "started": "2026-12-27T21:53:42.133386+00:00",
+    "kernel": "7.0.0-58-generic",
+    "cpu": "AMD EPYC 9D25 126-Core Processor",
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "memory": "MemTotal:        8189768 kB",
+    "system": {
+      "NAME": "Ubuntu",
+      "ID": "ubuntu",
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo",
+      "IMAGE_ID": "hatch-image",
+      "IMAGE_VERSION": "0.1.46"
+    },
+    "commit": "63de13906e5e139070f46ab55ae739548c575c3f",
+    "versions": {
+      "cc": [
+        "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+        "GNU ld (GNU Binutils for Ubuntu) 2.42",
+        "GNU Make 4.3"
+      ]
+    },
+    "python": "3.12.3"
+  },
+  "harness": {
+    "repo": "https://github.com/kovalang-org/kova",
+    "commit": "63de13906e5e139070f46ab55ae739548c575c3f"
+  },
+  "pins": {
+    "jq": [
+      "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz",
+      "34f7186b86743a083a589741b6cea95293524108",
+      "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"
+    ],
+    "jaq": [
+      "https://github.com/01mf02/jaq",
+      "6ff4cef8c8ed6ad4bcf6684771e5776786896cfc"
+    ],
+    "zq": [
+      "https://github.com/Enriquefft/zq",
+      "794f544380df7be5ffae9ac192dbfffd5392580c"
+    ],
+    "kova": "63de13906e5e139070f46ab55ae739548c575c3f",
+    "kjq": "b1b6c7a372fe1db983377f1563d92520aab245d1"
+  },
+  "checks": {
+    "jq": {
+      "own": 879,
+      "wrong": {
+        "defs": "exit 3"
+      }
+    }
+  },
+  "binaries_sha256": {
+    "jq": "765fc91eb5a3fa108c1d283fecc579ca872f9c0a05306d9b9485e3ec258025ec"
+  },
+  "run_seconds": {
+    "empty": 1.62137,
+    "bf-fib": 1.42219,
+    "defs": 0.02141,
+    "upto": 0.73654,
+    "reduce-update": 1.49583,
+    "reverse": 0.798,
+    "sort": 0.86802,
+    "group-by": 2.93303,
+    "min-max": 0.39121,
+    "add": 0.93131,
+    "kv": 0.22219,
+    "kv-update": 0.63025,
+    "kv-entries": 1.43695,
+    "ex-implode": 1.52924,
+    "reduce": 1.2177,
+    "try-catch": 0.42854,
+    "repeat": 1.02165,
+    "from": 1.16903,
+    "last": 0.20273,
+    "pyramid": 0.50642,
+    "tree-contains": 1.14819,
+    "tree-flatten": 0.4535,
+    "tree-update": 1.39814,
+    "tree-paths": 0.39919,
+    "to-fromjson": 0.49641,
+    "ack": 0.86886,
+    "range-prop": 0.36016,
+    "cumsum": 0.45775,
+    "cumsum-xy": 0.64774,
+    "str-slice": 1.08321,
+    "zq-tiny": 0.35902,
+    "zq-id": 2.48225,
+    "zq-complex": 6.75126,
+    "zq-select": 2.75203,
+    "zq-select-wide": 3.00201,
+    "blood-levels": 0.40046,
+    "blood-select": 0.44627,
+    "blood-array": 0.62939
+  },
+  "run_wall_seconds": {
+    "empty": 2.52192,
+    "bf-fib": 2.2434,
+    "defs": 0.06949,
+    "upto": 1.32764,
+    "reduce-update": 2.40939,
+    "reverse": 1.01379,
+    "sort": 0.94478,
+    "group-by": 3.96888,
+    "min-max": 0.44042,
+    "add": 1.00219,
+    "kv": 0.23293,
+    "kv-update": 0.95824,
+    "kv-entries": 1.98035,
+    "ex-implode": 2.58787,
+    "reduce": 1.99598,
+    "try-catch": 0.75028,
+    "repeat": 1.09417,
+    "from": 1.85007,
+    "last": 0.4485,
+    "pyramid": 1.16423,
+    "tree-contains": 2.25702,
+    "tree-flatten": 0.55407,
+    "tree-update": 1.8251,
+    "tree-paths": 0.58437,
+    "to-fromjson": 0.84691,
+    "ack": 1.75431,
+    "range-prop": 0.75057,
+    "cumsum": 0.83521,
+    "cumsum-xy": 1.25133,
+    "str-slice": 1.73074,
+    "zq-tiny": 0.70983,
+    "zq-id": 3.37158,
+    "zq-complex": 11.84135,
+    "zq-select": 4.70479,
+    "zq-select-wide": 5.69468,
+    "blood-levels": 0.53313,
+    "blood-select": 0.59229,
+    "blood-array": 0.90645
+  },
+  "builds_cpu_seconds": [
+    31.78982,
+    32.67178,
+    33.367
+  ],
+  "correct_cases": [
+    "ack",
+    "add",
+    "bf-fib",
+    "blood-array",
+    "blood-levels",
+    "blood-select",
+    "cumsum",
+    "cumsum-xy",
+    "empty",
+    "ex-implode",
+    "from",
+    "group-by",
+    "kv",
+    "kv-entries",
+    "kv-update",
+    "last",
+    "min-max",
+    "pyramid",
+    "range-prop",
+    "reduce",
+    "reduce-update",
+    "repeat",
+    "reverse",
+    "sort",
+    "str-slice",
+    "to-fromjson",
+    "tree-contains",
+    "tree-flatten",
+    "tree-paths",
+    "tree-update",
+    "try-catch",
+    "upto",
+    "zq-complex",
+    "zq-id",
+    "zq-select",
+    "zq-select-wide",
+    "zq-tiny"
+  ]
+}

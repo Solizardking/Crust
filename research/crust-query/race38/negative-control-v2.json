@@ -1,0 +1,29 @@
+{
+  "case": "add",
+  "filter": "[range(.) | [.]] | add | length",
+  "original_input": "1048576\n",
+  "original_output": "1048576\n",
+  "original_digest_jq": "be3b3a973edc5f34763d5808c7d0866e068ff309898e83e80bb37674405ce7a7",
+  "original_digest_cq": "be3b3a973edc5f34763d5808c7d0866e068ff309898e83e80bb37674405ce7a7",
+  "mutations": [
+    {
+      "name": "M1 input mutation",
+      "change": "input 1048576 -> 1048577",
+      "expected_output": "1048577\n",
+      "digest_jq": "e1a1c2f848432d3f9fe68c441105a8f60596913f06bfbaf86d61f31d151f812d",
+      "digest_cq": "e1a1c2f848432d3f9fe68c441105a8f60596913f06bfbaf86d61f31d151f812d",
+      "jq_eq_cq": true,
+      "differs_from_original": true
+    },
+    {
+      "name": "M2 query mutation",
+      "change": "filter + ' | .+1'",
+      "expected_output": "1048577\n",
+      "digest_jq": "e1a1c2f848432d3f9fe68c441105a8f60596913f06bfbaf86d61f31d151f812d",
+      "digest_cq": "e1a1c2f848432d3f9fe68c441105a8f60596913f06bfbaf86d61f31d151f812d",
+      "jq_eq_cq": true,
+      "differs_from_original": true
+    }
+  ],
+  "note": "M1 and M2 land on the same output value (1048577) by arithmetic: 1048577 elements summed then length, vs 1048576 elements + 1. Both mutations change the digest and CQ tracks jq exactly on each, so the comparison is live, not canned. Digests are sha256 of the -c stdout bytes; verified independently: sha256('1048576\\n')=be3b3a97..., sha256('1048577\\n')=e1a1c2f8..."
+}
