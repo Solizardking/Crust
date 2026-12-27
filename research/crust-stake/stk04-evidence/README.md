@@ -34,9 +34,9 @@ python3 measure_stk04.py
 | Fixture pass rate (Python) | 15/15 | — | All fixtures executed |
 | Fixture pass rate (ELF) | 15/15 | — | All fixtures executed via verify/sbpf.py |
 | Match rate (Python vs ELF) | 15/15 | — | Accept/reject + state identical |
-| Python timing (median) | 0.024 | ms/fixture | Execution time |
-| ELF timing (median) | 4.363 | ms/fixture | Execution time via sBPF engine |
-| ELF file-load time | 0.040 | ms | **File I/O only, NOT execution** |
+| Python timing (median) | 0.022 | ms/fixture | Execution time |
+| ELF timing (median) | 4.293 | ms/fixture | Execution time via sBPF engine |
+| ELF file-load time | 0.041 | ms | **File I/O only, NOT execution** |
 
 ## Key Findings
 

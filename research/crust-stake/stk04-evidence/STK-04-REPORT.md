@@ -43,15 +43,15 @@ Host hash: 812628b804adc465
 
 | Metric | Value |
 |--------|-------|
-| Median | 0.024 ms |
-| Mean | ~0.026 ms |
+| Median | 0.022 ms |
+| Mean | ~0.025 ms |
 
 ### Crust ELF Execution Timing (per fixture, via verify/sbpf.py)
 
 | Metric | Value |
 |--------|-------|
-| Median | 4.363 ms |
-| Mean | ~5.1 ms |
+| Median | 4.293 ms |
+| Mean | ~5.0 ms |
 
 **Both timings measure full fixture execution** — same workload, same measurement methodology (wall-clock per fixture).
 
@@ -59,7 +59,7 @@ Host hash: 812628b804adc465
 
 | Metric | Value |
 |--------|-------|
-| Median | 0.040 ms |
+| Median | 0.041 ms |
 
 **Note:** This is file I/O only (reading bytes from disk), reported separately for completeness.
 
@@ -106,7 +106,7 @@ Host hash: 812628b804adc465
 
 | Metric | Crust ELF | Python | Ratio | Comparable? |
 |--------|-----------|--------|-------|-------------|
-| Per-fixture execution | 4.363 ms | 0.024 ms | ~182x | ✅ Yes (same workload) |
+| Per-fixture execution | 4.293 ms | 0.022 ms | ~195x | ✅ Yes (same workload) |
 
 **Why comparable:** Both measure full execution of the same 15 fixtures with the same inputs. The ELF is executed via `verify/sbpf.py`'s sBPF interpreter; Python runs the reference model directly.
 
