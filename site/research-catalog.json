@@ -435,12 +435,14 @@
       "contributor": "FandeadAlter",
       "issue_url": "https://github.com/Solizardking/Crust/issues/552",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/610",
+        "https://github.com/Solizardking/Crust/pull/610#issuecomment-8108666340",
         "https://github.com/Solizardking/Crust/issues/552#issuecomment-8076038010"
       ],
       "reward_sol": 0.25,
       "slot_id": "BTC-R2",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Canonical encoding utilities for inert numeric fixtures"
     },
     {
@@ -2161,5 +2163,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T01:03:00Z"
+  "snapshot": "2026-12-27T01:29:00Z"
 }
