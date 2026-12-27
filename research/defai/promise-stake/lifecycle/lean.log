@@ -1,0 +1,5 @@
+'deposit_valid' depends on axioms: [propext, Quot.sound]
+'delegate_valid' depends on axioms: [propext]
+'deactivate_valid' depends on axioms: [propext]
+'redeemed_valid' depends on axioms: [propext, Quot.sound]
+'full_cycle' does not depend on any axioms

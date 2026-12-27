@@ -1,0 +1,143 @@
+{
+  "bytes": {
+    "paths": 107,
+    "queries": 1770,
+    "status": "proved"
+  },
+  "elf_bytes": 2088,
+  "elf_sha256": "6309819076366003d946d719fb02a250ad0f0d8fe770386564ea3d0e551841e5",
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "network": "both",
+  "program": "lifecycle",
+  "rules": [
+    {
+      "instruction": "deposit",
+      "line": 20,
+      "rule": "ensure position.shares == amount && position.principal == amount",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 21,
+      "rule": "ensure position.phase == 0",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 11,
+      "rule": "always phase <= 3 (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "line": 12,
+      "rule": "always shares <= principal (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "line": 27,
+      "rule": "ensure position.phase == 1",
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "line": 28,
+      "rule": "ensure position.shares == old(position.shares) && position.principal == old(position.principal)",
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "line": 10,
+      "rule": "always owner == old(owner) (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "line": 11,
+      "rule": "always phase <= 3 (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "delegate",
+      "line": 12,
+      "rule": "always shares <= principal (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "line": 34,
+      "rule": "ensure position.phase == 2",
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "line": 35,
+      "rule": "ensure position.shares == old(position.shares) && position.principal == old(position.principal)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "line": 10,
+      "rule": "always owner == old(owner) (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "line": 11,
+      "rule": "always phase <= 3 (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "deactivate",
+      "line": 12,
+      "rule": "always shares <= principal (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "line": 42,
+      "rule": "ensure position.shares == 0 && position.phase == 3",
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "line": 43,
+      "rule": "ensure position.principal == old(position.principal)",
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "line": 10,
+      "rule": "always owner == old(owner) (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "line": 11,
+      "rule": "always phase <= 3 (position: Position)",
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "line": 12,
+      "rule": "always shares <= principal (position: Position)",
+      "status": "proved"
+    }
+  ],
+  "schema": "crust/program-proof/v1",
+  "source_sha256": "8c2a5880bc7bad0936872739256d5364391a5d3299983667358f2d65b26437dd",
+  "status": "proved",
+  "toolchain": {
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "crust": "0.1.0",
+    "z3": "5.5.0"
+  }
+}

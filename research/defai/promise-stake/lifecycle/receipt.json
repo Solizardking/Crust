@@ -1,0 +1,74 @@
+{
+  "elf_bytes": 2088,
+  "elf_sha256": "6309819076366003d946d719fb02a250ad0f0d8fe770386564ea3d0e551841e5",
+  "rent": 2282880,
+  "rows": [
+    {
+      "cu": 7928,
+      "epoch": 0,
+      "ledger": {
+        "phase": 0,
+        "principal": 2000000000,
+        "shares": 2000000000
+      },
+      "stage": "initialize",
+      "stake_data_sha256": "f3defb5113eeb5d84c9528041ff8e137ba0669948193929774760cdf6aa85f4b",
+      "stake_lamports": 2002282880,
+      "state_tag": 1
+    },
+    {
+      "cu": 2250,
+      "epoch": 0,
+      "ledger": {
+        "phase": 0,
+        "principal": 2000000000,
+        "shares": 2000000000
+      },
+      "stage": "vote_initialize",
+      "stake_data_sha256": "f3defb5113eeb5d84c9528041ff8e137ba0669948193929774760cdf6aa85f4b",
+      "stake_lamports": 2002282880,
+      "state_tag": 1
+    },
+    {
+      "cu": 11602,
+      "epoch": 0,
+      "ledger": {
+        "phase": 1,
+        "principal": 2000000000,
+        "shares": 2000000000
+      },
+      "stage": "delegate",
+      "stake_data_sha256": "e5ba16d25ac14ece172279fe29cdfd4d8d0c15c2d53344a1f9bdd6a1b0cb98d1",
+      "stake_lamports": 2002282880,
+      "state_tag": 2
+    },
+    {
+      "cu": 10811,
+      "epoch": 1,
+      "ledger": {
+        "phase": 2,
+        "principal": 2000000000,
+        "shares": 2000000000
+      },
+      "stage": "deactivate",
+      "stake_data_sha256": "00b7157123d5e06118e943d5d49bd22e5065da27807f94075c17661db032af7e",
+      "stake_lamports": 2002282880,
+      "state_tag": 2
+    },
+    {
+      "cu": 7610,
+      "epoch": 2,
+      "ledger": {
+        "phase": 3,
+        "principal": 2000000000,
+        "shares": 0
+      },
+      "stage": "withdraw",
+      "stake_data_sha256": null,
+      "stake_lamports": 0,
+      "state_tag": null
+    }
+  ],
+  "scope": "isolated LiteSVM native Stake instructions with host-paired Crust ledger; synthetic epochs; no rewards or SPL mint",
+  "solders": "0.29.0"
+}
