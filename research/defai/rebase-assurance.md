@@ -1,6 +1,6 @@
 # reBase × Crust DeFAI — independent evidence assurance proposal
 
-**DRAFT / proposed research slot; not yet funded, allocated or open.** No affiliation with or endorsement from reBase. No claim of safety, formal verification of deployment, or investment recommendation.
+**Owner-approved research slot; open for activation requests, not allocated or paid.** No affiliation with or endorsement from reBase. No claim of safety, formal verification of deployment, or investment recommendation.
 
 ## Motivation and documented claims
 
@@ -12,7 +12,7 @@ Public references:
 
 ## Proposed slot: DEFAI-07 / reBase public evidence review
 
-Proposed reward: **0.25 SOL or USDC equivalent** only after owner approves the new commitment. No live protocol testing, asset access, signing, broadcast, deployment, transactions or automated investigation. No publicly posting potential unresolved weaknesses or probing external infrastructure. This is a documentary review of public claims and already-published evidence, with optional local-only fictional models that do not reproduce or target the deployed protocol.
+Reward: **0.25 SOL or USDC equivalent** owner-approved commitment, not escrowed or paid. [Issue #820](https://github.com/Solizardking/Crust/issues/820). No live protocol testing, asset access, signing, broadcast, deployment, transactions or automated investigation. No publicly posting potential unresolved weaknesses or probing external infrastructure. This is a documentary review of public claims and already-published evidence, with optional local-only fictional models that do not reproduce or target the deployed protocol.
 
 ### Deliverables
 
@@ -30,4 +30,4 @@ Proposed reward: **0.25 SOL or USDC equivalent** only after owner approves the n
 - DCO sign-off, attribution and AI-assistance disclosure. Approval is by maintainer, not the AI's confidence.
 - New contributors must star and fork before activation, one active slot per account, and wait for explicit activation. Claims only through https://crust.trade/claim once eligible. Do not change existing eligibility or payout commitments.
 
-No network or transaction actions are authorized by this proposal. No fund movement or ledger addition until the owner authorizes reward terms.
+No network or transaction actions are authorized by this proposal. No fund movement. Ledger addition records the approved commitment only.
