@@ -28,25 +28,25 @@
     "workload": "python_small",
     "iterations": 100,
     "warmup_iterations": 20,
-    "total_seconds": 0.026399655,
-    "mean_seconds": 0.00026399655,
-    "median_seconds": 0.0002318185,
-    "stdev_seconds": 6.726892592436479e-05,
-    "min_seconds": 0.00022708,
-    "max_seconds": 0.000503835,
-    "operations_per_second": 378792.8289214386
+    "total_seconds": 0.024618825,
+    "mean_seconds": 0.00024618825,
+    "median_seconds": 0.000230068,
+    "stdev_seconds": 5.108529332250095e-05,
+    "min_seconds": 0.000224989,
+    "max_seconds": 0.000643447,
+    "operations_per_second": 406193.22814959683
   },
   "timing_large": {
     "workload": "python_large",
     "iterations": 50,
     "warmup_iterations": 10,
-    "total_seconds": 0.127922424,
-    "mean_seconds": 0.00255844848,
-    "median_seconds": 0.002353751,
-    "stdev_seconds": 0.00040989889344087116,
-    "min_seconds": 0.002292208,
-    "max_seconds": 0.004082849,
-    "operations_per_second": 390861.8867322277
+    "total_seconds": 0.123895433,
+    "mean_seconds": 0.00247790866,
+    "median_seconds": 0.002403066,
+    "stdev_seconds": 0.00023134250718798936,
+    "min_seconds": 0.002278846,
+    "max_seconds": 0.003582912,
+    "operations_per_second": 403566.1266061357
   },
   "same_harness_results": {
     "python_results": [
@@ -306,8 +306,8 @@
     "crust_elf_status": "present_not_executable",
     "crust_elf_note": "ELF present but cannot execute without LiteSVM runtime. File size and hash measurable; execution timing not available offline.",
     "crust_elf_load_time": {
-      "median_seconds": 4.026e-05,
-      "mean_seconds": 4.20821e-05,
+      "median_seconds": 4.1899e-05,
+      "mean_seconds": 4.64153e-05,
       "note": "File load time only, NOT execution time"
     }
   },
@@ -332,10 +332,10 @@
     },
     {
       "workload": "timing_same_harness",
-      "crust_value": 4.026e-05,
-      "reference_value": 0.002353751,
-      "ratio": 0.017104613019813905,
-      "difference": -0.002313491,
+      "crust_value": 4.1899e-05,
+      "reference_value": 0.002403066,
+      "ratio": 0.01743564263320275,
+      "difference": -0.002361167,
       "comparable": false,
       "notes": "NOT comparable: Python measures execution of 1000 ops, Crust measures file load time. Different operations measured."
     }

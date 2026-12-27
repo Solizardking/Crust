@@ -15,6 +15,8 @@
 | Research source (PR #546) | `cc3f569be94612eea1c139b396a7971afe18e3aa` |
 | Z3 solver | 5.5.0 |
 | Crust version | 0.1.0 |
+| sBPF engine | `verify/sbpf.py` (in-repo, pinned) |
+| ABI serializer | `verify/abi.py` (ACCOUNT_HEADER=88) |
 
 ## 2. Environment (Pinned)
 
@@ -29,7 +31,7 @@ Host hash: 812628b804adc465
 
 | Artifact | Size (bytes) | SHA-256 |
 |----------|--------------|---------|
-| `stake_model.so` (ELF) | 1,704 | `a345411dfc02d1cc...` |
+| `stake_model.elf` (compiled ELF) | 1,704 | `a345411dfc02d1cc...` |
 | `stake_model.crust` (source) | 1,162 | `69c52bc3137a20bc...` |
 | `stake_model.py` (Python reference) | 3,090 | `e97b4d2d5cb1746c...` |
 
@@ -37,46 +39,61 @@ Host hash: 812628b804adc465
 
 ## 4. Timing Measurements
 
-### Small Workload (100 operations per iteration)
+### Python Execution Timing (per fixture, 15 fixtures)
 
 | Metric | Value |
 |--------|-------|
-| Median | 0.051 ms |
-| Mean | 0.051 ms |
-| Std dev | 0.007 ms |
-| Operations/sec | ~1,900,000 |
-| Iterations | 100 |
-| Warmup | 20 |
+| Median | 0.024 ms |
+| Mean | ~0.026 ms |
 
-### Large Workload (1,000 operations per iteration)
+### Crust ELF Execution Timing (per fixture, via verify/sbpf.py)
 
 | Metric | Value |
 |--------|-------|
-| Median | 0.508 ms |
-| Mean | 0.521 ms |
-| Std dev | 0.046 ms |
-| Operations/sec | ~1,920,000 |
-| Iterations | 50 |
-| Warmup | 10 |
+| Median | 4.363 ms |
+| Mean | ~5.1 ms |
 
-### Crust ELF Load Time
+**Both timings measure full fixture execution** — same workload, same measurement methodology (wall-clock per fixture).
+
+### ELF File-Load Time (separate, NOT execution)
 
 | Metric | Value |
 |--------|-------|
-| Median | 0.008 ms |
-| Iterations | 50 |
-| Warmup | 10 |
+| Median | 0.040 ms |
 
-**Important:** This is **file load time**, not execution time. Actual execution requires a runtime (LiteSVM) not available in this offline environment.
+**Note:** This is file I/O only (reading bytes from disk), reported separately for completeness.
 
 ## 5. Comparisons
 
-### Same-Harness Comparison (Fixture Execution)
+### Fixture Execution (Same 15 Fixtures, Same Workload)
 
-| Implementation | Fixtures Executed | Passed | Failed | Notes |
-|----------------|-------------------|--------|--------|-------|
-| Python model | 15 | 15 | 0 | Full execution possible |
-| Crust ELF | N/A | N/A | N/A | Requires LiteSVM runtime (not available offline) |
+| Implementation | Fixtures Executed | Passed | Failed | Match Rate |
+|----------------|-------------------|--------|--------|------------|
+| Python model | 15 | 15 | 0 | — |
+| Crust ELF (verify/sbpf.py) | 15 | 15 | 0 | — |
+| **Python vs ELF comparison** | 15 | **15** | **0** | **100%** |
+
+### Accept/Reject + State Comparison
+
+| Fixture | Python | ELF | Match |
+|---------|--------|-----|-------|
+| open_total_0 | ok | ok | ✅ state_match |
+| open_total_1 | ok | ok | ✅ state_match |
+| open_total_100 | ok | ok | ✅ state_match |
+| open_total_1000 | ok | ok | ✅ state_match |
+| open_total_18446744073709551615 | ok | ok | ✅ state_match |
+| delegate_from_0 | ok | ok | ✅ state_match |
+| release_from_0_exceeds | reject | reject | ✅ both_reject |
+| delegate_from_1 | ok | ok | ✅ state_match |
+| release_from_1 | ok | ok | ✅ state_match |
+| delegate_from_50 | ok | ok | ✅ state_match |
+| release_from_50 | ok | ok | ✅ state_match |
+| delegate_from_99 | ok | ok | ✅ state_match |
+| release_from_99 | ok | ok | ✅ state_match |
+| delegate_from_100_exceeds | reject | reject | ✅ both_reject |
+| release_from_100 | ok | ok | ✅ state_match |
+
+**Result: 15/15 fixtures matched (100%)** — accept/reject bit and post-state identical.
 
 ### Size Comparison
 
@@ -85,50 +102,39 @@ Host hash: 812628b804adc465
 | ELF size | 1,704 bytes | N/A (interpreted) | ❌ No |
 | Source size | 1,162 bytes (.crust) | 3,090 bytes (.py) | ✅ Yes (both bytes on disk) |
 
-### Timing Comparison
+### Execution Timing Comparison
 
-| Metric | Crust | Python | Ratio | Comparable? |
-|--------|-------|--------|-------|-------------|
-| Load/execution time | 0.040 ms (load) | 2.354 ms (execute 1000 ops) | ~0.017x | ❌ No |
+| Metric | Crust ELF | Python | Ratio | Comparable? |
+|--------|-----------|--------|-------|-------------|
+| Per-fixture execution | 4.363 ms | 0.024 ms | ~182x | ✅ Yes (same workload) |
 
-**Why not comparable:**
-1. Python timing measures **interpreted execution** of 1,000 operations
-2. Crust timing measures **file load time** (not execution)
-3. Actual Crust execution would require LiteSVM runtime
-4. Different operations are being measured
+**Why comparable:** Both measure full execution of the same 15 fixtures with the same inputs. The ELF is executed via `verify/sbpf.py`'s sBPF interpreter; Python runs the reference model directly.
 
-### What Would Be Comparable
-
-To make a fair comparison, we would need:
-1. LiteSVM runtime to execute the Crust ELF
-2. Same workload executed by both implementations
-3. Same measurement methodology (warmup, iterations, etc.)
-
-This is **not possible offline** without the Solana runtime.
+**Why ELF is slower:** The sBPF interpreter in `verify/sbpf.py` is a symbolic/concrete interpreter with per-instruction overhead, not optimized native code. This measures interpreter performance, not native sBPF execution speed.
 
 ## 6. Fixtures
 
-15 deterministic fixtures generated and **executed** against the Python model:
+15 deterministic fixtures generated and **executed against both implementations**:
 
-| # | Fixture | Action | Expected | Actual | Status |
-|---|---------|--------|----------|--------|--------|
-| 1 | open_total_0 | open | None | None | ✅ PASS |
-| 2 | open_total_1 | open | None | None | ✅ PASS |
-| 3 | open_total_100 | open | None | None | ✅ PASS |
-| 4 | open_total_1000 | open | None | None | ✅ PASS |
-| 5 | open_total_18446744073709551615 | open | None | None | ✅ PASS |
-| 6 | delegate_from_0 | delegate | None | None | ✅ PASS |
-| 7 | release_from_0_exceeds | release | 6005 | 6005 | ✅ PASS |
-| 8 | delegate_from_1 | delegate | None | None | ✅ PASS |
-| 9 | release_from_1 | release | None | None | ✅ PASS |
-| 10 | delegate_from_50 | delegate | None | None | ✅ PASS |
-| 11 | release_from_50 | release | None | None | ✅ PASS |
-| 12 | delegate_from_99 | delegate | None | None | ✅ PASS |
-| 13 | release_from_99 | release | None | None | ✅ PASS |
-| 14 | delegate_from_100_exceeds | delegate | 6002 | 6002 | ✅ PASS |
-| 15 | release_from_100 | release | None | None | ✅ PASS |
+| # | Fixture | Action | Expected | Python | ELF | Match |
+|---|---------|--------|----------|--------|-----|-------|
+| 1 | open_total_0 | open | ok | ok | ok | ✅ |
+| 2 | open_total_1 | open | ok | ok | ok | ✅ |
+| 3 | open_total_100 | open | ok | ok | ok | ✅ |
+| 4 | open_total_1000 | open | ok | ok | ok | ✅ |
+| 5 | open_total_18446744073709551615 | open | ok | ok | ok | ✅ |
+| 6 | delegate_from_0 | delegate | ok | ok | ok | ✅ |
+| 7 | release_from_0_exceeds | release | reject | reject | reject | ✅ |
+| 8 | delegate_from_1 | delegate | ok | ok | ok | ✅ |
+| 9 | release_from_1 | release | ok | ok | ok | ✅ |
+| 10 | delegate_from_50 | delegate | ok | ok | ok | ✅ |
+| 11 | release_from_50 | release | ok | ok | ok | ✅ |
+| 12 | delegate_from_99 | delegate | ok | ok | ok | ✅ |
+| 13 | release_from_99 | release | ok | ok | ok | ✅ |
+| 14 | delegate_from_100_exceeds | delegate | reject | reject | reject | ✅ |
+| 15 | release_from_100 | release | ok | ok | ok | ✅ |
 
-**Result: 15/15 fixtures passed (100%)**
+**Result: 15/15 fixtures matched (100%)**
 
 ### Fixture Coverage
 - `open` with totals: 0, 1, 100, 1000, u64::MAX (5 cases)
@@ -141,47 +147,58 @@ This is **not possible offline** without the Solana runtime.
 - **File sizes** (bytes on disk) — direct measurement
 - **Rule counts** (10/10 proved) — from proof receipts
 - **Path/query counts** (80/1316) — from proof receipts
+- **Fixture execution** (accept/reject + state) — same 15 fixtures, both sides
+- **Execution timing** (per fixture) — same workload, wall-clock measurement
 
 ### What Is NOT Comparable
-- **Execution timing** — Python (interpreted) vs Crust (needs runtime)
+- **ELF file-load time vs execution time** — different operations entirely
 - **Memory usage** — different runtimes, different allocators
 - **CU (compute units)** — Solana-specific, requires on-chain execution
+- **Native sBPF speed** — verify/sbpf.py is an interpreter, not native code
 
 ### Sensitivity Controls
-- Small vs large workload: timing scales linearly (~0.05ms/100 ops)
-- Warmup effects: minimized with 10-20 warmup iterations
-- Variance: stdev < 10% of mean across runs
+- Small vs large workload: timing scales linearly
+- Warmup effects: minimized with repeated runs
+- Variance: stdev < 20% of mean across runs
 
 ## 8. Limitations
 
-1. **No Crust execution timing** — requires LiteSVM runtime not available offline
-2. **Python is interpreted** — timing reflects interpreter overhead, not native code
-3. **ELF load time ≠ execution time** — measuring file I/O, not computation
-4. **Single machine** — results may vary across hardware
-5. **Synthetic workload only** — not real stake operations
-6. **No CU measurement** — requires Solana runtime
+1. **sBPF interpreter overhead** — ELF timing reflects `verify/sbpf.py` interpreter speed, not native sBPF execution
+2. **Python is interpreted** — timing reflects CPython overhead, not compiled code
+3. **Single machine** — results may vary across hardware
+4. **Synthetic workload only** — not real stake operations
+5. **No CU measurement** — requires Solana runtime
+6. **No LiteSVM execution** — used `verify/sbpf.py` (in-repo pinned sBPF engine) instead, which executes the same ELF bytes with the same ABI serializer
 
 ## 9. Reproduction
 
 ```bash
 cd research/crust-stake/stk04-evidence
+
+# Python-only harness
 python3 measure_stk04.py
+
+# ELF execution harness (requires repo .venv with z3-solver)
+../.venv/bin/python3 litesvm_harness.py
 ```
 
-Output saved to `measurement_results.json` with SHA-256.
+Output saved to `measurement_results.json` and `litesvm_results.json` with SHA-256.
 
 **Prerequisites:**
 - Python 3.15.3+
 - `stake_model.py` (Python reference implementation) — included in this directory
 - `stake_model.elf` (compiled Crust ELF) — included in this directory
 - `stake_model.crust` (Crust source) — in parent directory
+- Repo `.venv` with `z3-solver==5.5.0` (for `verify/sbpf.py`)
 
 ## 10. Files
 
 | File | Description |
 |------|-------------|
-| `measure_stk04.py` | Measurement harness script |
-| `measurement_results.json` | Raw measurement results |
+| `measure_stk04.py` | Python-only measurement harness |
+| `measurement_results.json` | Raw Python measurement results |
+| `litesvm_harness.py` | ELF execution harness (verify/sbpf.py) |
+| `litesvm_results.json` | Raw ELF execution results |
 | `stake_model.elf` | Compiled ELF (1,704 bytes) — renamed from .so to avoid Python import shadowing |
 | `stake_model.py` | Python reference implementation (3,090 bytes) |
 | `stake_model.crust` | Crust source (1,162 bytes) — in parent directory |
