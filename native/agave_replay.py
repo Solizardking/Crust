@@ -47,6 +47,36 @@ def fixtures():
             for b, a, z in values] + [(bytes(n), False) for n in (0, 8, 23, 25, 32)]
 
 
+def ready_blockhash(port, deployment_slot, timeout=90):
+    """A healthy RPC can still serve the genesis bank before program visibility."""
+    deadline = time.monotonic() + timeout
+    while True:
+        reply = rpc(port, "getLatestBlockhash", {"commitment": "finalized"})
+        slot = reply["context"]["slot"]
+        if slot > deployment_slot:
+            return slot, reply["value"]["blockhash"]
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f"finalized slot {slot} did not advance past "
+                               f"ProgramData slot {deployment_slot}")
+        time.sleep(0.5)
+
+
+def simulate(port, encoded, min_slot, idx, expected, logname):
+    reply = rpc(port, "simulateTransaction", encoded,
+                {"encoding": "base64", "sigVerify": False,
+                 "commitment": "finalized", "minContextSlot": min_slot})
+    slot = reply["context"]["slot"]
+    result = reply["value"]
+    if slot < min_slot or result["err"] != expected:
+        details = {"case": idx, "expected": expected, "error": result["err"],
+                   "min_slot": min_slot, "simulation_slot": slot,
+                   "logs": result.get("logs"), "units": result.get("unitsConsumed")}
+        path = logname.with_suffix(".failure.json")
+        path.write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError(f"simulation mismatch: {details}; see {path} and {logname}")
+    return result
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--agave-version", choices=("4.3.2", "4.5.2"), default="4.3.2")
@@ -121,19 +151,21 @@ def main():
                 raw = base64.b64decode(payload["data"][0], validate=True)
                 if len(raw) < 45 or raw[:4] != struct.pack("<I", 3) or raw[45:] != image:
                     raise RuntimeError("genesis ProgramData does not contain the exact ELF")
+                deployment_slot = struct.unpack_from("<Q", raw, 4)[0]
+                first_slot, first_hash = ready_blockhash(port, deployment_slot)
                 cases = fixtures()
                 max_units = 0
                 for idx, (data, accept) in enumerate(cases):
-                    bh = Hash.from_string(rpc(port, "getLatestBlockhash")["value"]["blockhash"])
+                    slot, blockhash = (first_slot, first_hash) if idx == 0 else ready_blockhash(port, deployment_slot)
+                    bh = Hash.from_string(blockhash)
                     message = Message.new_with_blockhash([Instruction(program, data, [])], payer, bh)
                     tx = Transaction.new_unsigned(message)
-                    result = rpc(port, "simulateTransaction", base64.b64encode(bytes(tx)).decode(),
-                                 {"encoding": "base64", "sigVerify": False})["value"]
                     expected = None if accept else {"InstructionError": [0, {"Custom": 1}]}
-                    if result["err"] != expected:
-                        raise RuntimeError(f"case {idx}: expected {expected}, got {result['err']}")
+                    result = simulate(port, base64.b64encode(bytes(tx)).decode(),
+                                      slot, idx, expected, logname)
                     max_units = max(max_units, result.get("unitsConsumed") or 0)
                 print(json.dumps({"schema": "crust/agave-replay/v1", "agave": version_rpc,
+                    "programdata_slot": deployment_slot, "first_blockhash_slot": first_slot,
                     "genesis": genesis, "elf_sha256": PIN, "cases": len(cases),
                     "matched": len(cases), "max_units_consumed": max_units,
                     "mode": "unsigned-loopback-simulation"}, indent=2))
