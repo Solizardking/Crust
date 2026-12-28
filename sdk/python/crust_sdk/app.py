@@ -141,6 +141,20 @@ class App:
             out[name], at = int.from_bytes(raw, "little") if typ == "u64" else address(raw), at + _SIZE[typ]
         return out
 
+    def encode_account(self, account: str, values: dict) -> bytes:
+        """Encode explicit field values into local account-layout bytes, not a transaction."""
+        fields = _find(self._fields, account, "account type")
+        if set(values) != {name for name, _ in fields}:
+            raise ValueError(f"{account}: account field names must match the IDL")
+        return self._tags[account] + b''.join(_encode(name, typ, values[name]) for name, typ in fields)
+
+    def decode_owned(self, account: str, owner: str, data: bytes) -> dict:
+        """Decode bytes with explicit program-owner metadata supplied by the caller."""
+        address_bytes(owner)
+        if owner != self.program_id:
+            raise ValueError(f"{account}: account owner does not match program")
+        return self.decode(account, data)
+
     def explain(self, code: int) -> str:
         """What an error code from this program means."""
         for e in self.idl["errors"]:
