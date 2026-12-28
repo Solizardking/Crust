@@ -1,0 +1,12 @@
+// Fixed-width educational byte word, M0. This is a scalar representation,
+// not a general array, dynamic record or transaction serializer.
+fn byte_at(word: u64, index: u64) -> u64 {
+    assert(index < 8);
+    let scale = match index { 0 => 1, 1 => 256, 2 => 65536, 3 => 16777216, 4 => 4294967296, 5 => 1099511627776, 6 => 281474976710656, _ => 72057594037927936 };
+    (word / scale) % 256
+}
+
+fn word_from_bytes(b0: u64, b1: u64, b2: u64, b3: u64, b4: u64, b5: u64, b6: u64, b7: u64) -> u64 {
+    assert(b0 < 256 && b1 < 256 && b2 < 256 && b3 < 256 && b4 < 256 && b5 < 256 && b6 < 256 && b7 < 256);
+    b0 + b1 * 256 + b2 * 65536 + b3 * 16777216 + b4 * 4294967296 + b5 * 1099511627776 + b6 * 281474976710656 + b7 * 72057594037927936
+}
