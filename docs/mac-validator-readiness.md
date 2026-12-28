@@ -1,0 +1,37 @@
+# Crust client on Apple Silicon
+
+At 06ecbc76 the native client can replay synthetic data offline. CV-05
+checks journal persistence across process restarts. It has no public
+cluster participation path. Keep its receipts separate from the Agave run.
+
+## Local reference test
+
+Use a clean checkout, native arm64 shell, Python 3.12 and macOS command line
+tools. Run `bash scripts/mac_agave_canary.sh` from the root. The script
+downloads the CI-pinned Agave 4.3.2 test validator and Python dependencies.
+It checks the archive digest before extraction and installs into a temporary
+environment. The harness uses only loopback unsigned simulations. No wallet
+or Solana CLI configuration is needed. Keep the printed temporary directory
+for logs, revision and ELF digest. Require a byte match and all 141 cases.
+A startup failure leaves the reference test incomplete.
+
+## Public devnet decision
+
+Hold deployment. A passing reference run exercises one Crust ELF under
+Agave. The independent client still needs a local single-node lifecycle,
+real ledger replay, peer discovery, block and transaction processing,
+state comparison against a pinned reference, recovery and monitoring.
+Record unsupported interfaces and separate host timings from cluster TPS.
+Require an independent compatibility review, current cluster version check,
+resource budget, rollback plan and explicit authorization before joining
+devnet. Keep voting and signing disabled during planning.
+
+Read-only cluster check from a Mac with Solana CLI installed
+
+```sh
+solana --url https://api.devnet.solana.com genesis-hash
+solana --url https://api.devnet.solana.com cluster-version
+```
+
+These queries identify the remote cluster only. See [Solana clusters](https://solana.com/docs/references/clusters)
+and [Agave operator requirements](https://docs.anza.xyz/operations/requirements).
