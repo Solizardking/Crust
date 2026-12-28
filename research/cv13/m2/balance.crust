@@ -1,0 +1,3 @@
+// Arithmetic projection of a captured local test transfer, not a Solana runtime.
+fn debit_with_fee(before: u64, amount: u64, fee: u64) -> u64 { before - amount - fee }
+fn credit(before: u64, amount: u64) -> u64 { before + amount }

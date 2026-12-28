@@ -1,0 +1,12 @@
+{
+  "accounts": 12,
+  "block_commitments_matched": 100,
+  "blocks": 100,
+  "checkpoint": 50,
+  "final_sha256": "2e4b7004b64649acc33909dc7485866ed0978c37c1646b5de5d0371130e9b2ba",
+  "fixture_sha256": "09cc014a59f1a12adf98dc86a371986c9511eb5eba49d68152bac1d10eb3c21d",
+  "local_database_rollback_matches": true,
+  "ordinary_records": 2000,
+  "schema": "crust/cv10-fictional-state/v0",
+  "scope": "Fictional SQLite bookkeeping, ordinary clean reopen and explicit database rollback only; not Solana transaction rollback, execution, Lean proof, crash recovery, or network client."
+}

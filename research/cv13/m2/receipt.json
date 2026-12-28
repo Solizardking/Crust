@@ -1,0 +1,17 @@
+{
+  "amount_lamports": 1000000000,
+  "captures_sha256": {
+    "block.json": "7abc971d1d489e9929683d8ab659f72637139b111122a2665a63bd21ed9bb728",
+    "transaction.json": "b37229ffbcf2167c6a3cb4a7a5d9d615ddbe4228644143e75d2f4b648c3de95e"
+  },
+  "fee_lamports": 5000,
+  "interpreted_and_generated_python_match": true,
+  "matched_balance_fields": 3,
+  "observed_transactions": 1,
+  "projection_sha256": "fef30c3e21fb1b7a2b8f1dde178adfa36c404ddfed8d07ee17cb7132888cbbee",
+  "reported_agave_cu": 150,
+  "schema": "crust/cv13-m2-local-ordinary-projection/v0",
+  "scope": "Pinned local test faucet transfer, observed instruction and three balance fields; arithmetic model only, no signature verification, transaction execution, bank state or validator claim.",
+  "slot": 754,
+  "source_sha256": "0375e73475cf86432bbd6fe0f7c329f5afee928ae1bff12c9dd210c9693802d8"
+}

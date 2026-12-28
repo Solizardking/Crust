@@ -1,0 +1,18 @@
+{
+  "account_continuity_matches": true,
+  "clean_reopen_matches": true,
+  "fixture_sha256": "cbed632f74a1a84d0c5997d3c0ce7211105916c031527c1ec28aa965cab19f7d",
+  "generated_source_sha256": "83ac7533b0b17d4e3d70891f425bade7088e64ef31075f61070c28ff14b9d5af",
+  "last_state_sha256": "a795f4961bcd3c6e65933f68190a35171d81ae1bcaf0900f0564edf30d60c1ff",
+  "matching_checkpoints_per_run": 2,
+  "native_balance_fields_matched_per_run": 6,
+  "observed_slots": [
+    754,
+    1857
+  ],
+  "observed_transactions": 2,
+  "restart_after_slot": 754,
+  "schema": "crust/cv14-m0-local-account-continuity/v0",
+  "scope": "Two selected, non-contiguous local faucet observations by stable address aliases, native arithmetic and persisted observed values only; gaps are unobserved, no bank execution, signatures, full account data or consensus.",
+  "stable_account_aliases": 3
+}

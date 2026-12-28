@@ -1,0 +1,15 @@
+{
+  "source": "Owner-supplied Mac console summary, not the full agave.json",
+  "revision": "a725774e5dd069dc5dbbca6a22b447e9a2278dc8",
+  "agave_version": "4.5.2",
+  "mode": "unsigned-loopback-simulation",
+  "local_lean_and_litesvm_matched_reference": true,
+  "cv07": {
+    "shared_cases": 10000,
+    "probes": 1000,
+    "shared_commitment": "7dbb423360f5750e82b2f1be57b3e4539b97e6507a0e968fed8dc6557fe344dc",
+    "crust_commitment": "6eb223a864ff98feb5bfd090d7c5d555fba2bd06ac0f211c74b9ec24ca1a6175",
+    "peak_cu": 74,
+    "rejection_state_checked": false
+  }
+}
