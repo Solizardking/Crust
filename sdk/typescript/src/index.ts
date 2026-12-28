@@ -13,7 +13,7 @@ export interface Idl {
   instructions: {
     name: string;
     discriminator: number[];
-    accounts: { name: string; signer?: boolean; writable?: boolean; address?: string; pda?: { seeds: { kind: string; path: string }[] } }[];
+    accounts: { name: string; signer?: boolean; writable?: boolean; address?: string; pda?: { seeds: { kind: string; path?: string; value?: number[] }[] } }[];
     args: { name: string; type: string }[];
   }[];
   /** `owner` is set only for accounts that another program writes. */
@@ -116,6 +116,26 @@ export async function matchReceipt(receipt: Receipt, elf: Uint8Array, source: st
   return wrong;
 }
 
+/** What `crust client-gen --sdk` writes for one program: the names and types in its IDL. */
+export interface AppTypes {
+  instructions: Record<string, { accounts: object; args: object }>;
+  accounts: Record<string, object>;
+}
+type Name<T> = keyof T & string;
+
+/** An `App` that knows one program's names and types. The code is the same; only the checks in your editor differ. */
+export interface TypedApp<T extends AppTypes> extends Omit<App, "instruction" | "space" | "reserve" | "create" | "decode" | "encodeAccount" | "owner" | "decodeOwned"> {
+  instruction<N extends Name<T["instructions"]>>(name: N, accounts: T["instructions"][N]["accounts"],
+    ...args: {} extends T["instructions"][N]["args"] ? [args?: T["instructions"][N]["args"]] : [args: T["instructions"][N]["args"]]): Promise<Instruction>;
+  space(account: Name<T["accounts"]>): number;
+  reserve(account: Name<T["accounts"]>): bigint;
+  create(account: Name<T["accounts"]>, created: string, payer: string): Instruction;
+  decode<N extends Name<T["accounts"]>>(account: N, data: Uint8Array): T["accounts"][N];
+  encodeAccount<N extends Name<T["accounts"]>>(account: N, values: T["accounts"][N]): Uint8Array;
+  owner(account: Name<T["accounts"]>): string;
+  decodeOwned<N extends Name<T["accounts"]>>(account: N, owner: string, data: Uint8Array): T["accounts"][N];
+}
+
 /** One program at one address. */
 export class App {
   readonly idl: Idl;
@@ -127,7 +147,7 @@ export class App {
     this.programId = programId;
   }
 
-  /** Fixed programs and the vault authority are filled in. Everything else must be given, and nothing extra. */
+  /** Fixed programs and derived accounts are filled in. Everything else must be given, and nothing extra. */
   async instruction(name: string, accounts: Record<string, string>, args: Record<string, Value> = {}): Promise<Instruction> {
     const ins = find(this.idl.instructions, name, "instruction");
     const known = new Set(ins.accounts.map((a) => a.name)), values = new Set(ins.args.map((a) => a.name));
@@ -141,9 +161,15 @@ export class App {
         if ((key ?? a.address) !== a.address) throw new Error(`${name}: ${a.name} is always ${a.address}`);
         key = a.address;
       } else if (a.pda) {
-        const path = a.pda.seeds[0]?.path ?? "", holder = own(path);
-        if (holder === undefined) throw new Error(`${name}: missing account ${path}`);
-        const right = await this.authority(holder);
+        const seeds = a.pda.seeds.map((seed) => {
+          const path = seed.path ?? "";
+          if (seed.kind === "const") return Uint8Array.from(seed.value ?? []);
+          if (seed.kind !== "account" && seed.kind !== "arg") throw new Error(`${name}: ${a.name} has an unsupported seed`);
+          const source: Record<string, Value> = seed.kind === "account" ? accounts : args;
+          if (!Object.hasOwn(source, path)) throw new Error(`${name}: missing ${seed.kind === "account" ? "account" : "value"} ${path}`);
+          return seed.kind === "account" ? addressBytes(source[path] as string) : encode(find(ins.args, path, "value"), source[path]);
+        });
+        const right = await this.derive(...seeds);
         if ((key ?? right) !== right) throw new Error(`${name}: ${a.name} must be ${right}`);
         key = right;
       } else if (key === undefined) throw new Error(`${name}: missing account ${a.name}`);
@@ -153,10 +179,13 @@ export class App {
     const data: Uint8Array[] = [Uint8Array.from(ins.discriminator)];
     for (const a of ins.args) {
       if (!Object.hasOwn(args, a.name)) throw new Error(`${name}: missing value ${a.name}`);
-      const value = args[a.name];
-      data.push(kind(a) === "u64" ? u64(a.name, value) : addressBytes(value as string));
+      data.push(encode(a, args[a.name]));
     }
     return { programId: this.programId, accounts: metas, data: join(...data) };
+  }
+
+  private tag(account: string): Uint8Array {
+    return Uint8Array.from(find(this.idl.accounts, account, "account type").discriminator);
   }
 
   private fields(account: string) {
@@ -165,7 +194,7 @@ export class App {
 
   /** Bytes to allocate for a new account of this type. */
   space(account: string): number {
-    return this.fields(account).reduce((n, f) => n + SIZE[f.kind], 8);
+    return this.fields(account).reduce((n, f) => n + SIZE[f.kind], this.tag(account).length);
   }
 
   /** Lamports a program account always keeps, so Solana does not delete it. */
@@ -183,9 +212,15 @@ export class App {
 
   /** The address that owns the token vaults of `holder`. Only the program can approve its transfers. */
   async authority(holder: string): Promise<string> {
-    const seed = addressBytes(holder), program = addressBytes(this.programId), end = new TextEncoder().encode("ProgramDerivedAddress");
+    return this.derive(addressBytes(holder));
+  }
+
+  /** The address this program derives from `seeds`. Nobody has a key for it. */
+  async derive(...seeds: Uint8Array[]): Promise<string> {
+    if (seeds.length > 15 || seeds.some((s) => s.length > 32)) throw new Error("Solana takes at most 15 seeds of 32 bytes here");
+    const program = addressBytes(this.programId), end = new TextEncoder().encode("ProgramDerivedAddress");
     for (let bump = 255; bump >= 0; bump--) {
-      const raw = await sha256(join(seed, Uint8Array.of(bump), program, end));
+      const raw = await sha256(join(...seeds, Uint8Array.of(bump), program, end));
       if (!onCurve(raw)) return address(raw);
     }
     throw new Error("no derived address");
@@ -193,10 +228,10 @@ export class App {
 
   /** Read an account's fields. Check that the account belongs to `programId` before you trust them. */
   decode(account: string, data: Uint8Array): Record<string, Value> {
-    const tag = find(this.idl.accounts, account, "account type").discriminator;
+    const tag = this.tag(account);
     if (data.length !== this.space(account) || tag.some((b, i) => data[i] !== b)) throw new Error(`these bytes are not a ${account} account`);
     const view = new DataView(data.buffer, data.byteOffset, data.byteLength), out: Record<string, Value> = {};
-    let at = 8;
+    let at = tag.length;
     for (const f of this.fields(account)) {
       out[f.name] = f.kind === "u64" ? view.getBigUint64(at, true) : address(data.subarray(at, at + 32));
       at += SIZE[f.kind];
@@ -210,8 +245,7 @@ export class App {
     if (Object.keys(values).length !== fields.length || fields.some(f => !Object.hasOwn(values, f.name))) {
       throw new Error(`${account}: account field names must match the IDL`);
     }
-    const tag = Uint8Array.from(find(this.idl.accounts, account, "account type").discriminator);
-    return join(tag, ...fields.map(f => f.kind === "u64" ? u64(f.name, values[f.name]) : addressBytes(values[f.name] as string)));
+    return join(this.tag(account), ...fields.map(f => f.kind === "u64" ? u64(f.name, values[f.name]) : addressBytes(values[f.name] as string)));
   }
 
   /** The program that writes this type of account: this one, unless it was declared `from` another. */
@@ -239,6 +273,10 @@ function find<T extends { name: string }>(list: T[], name: string, what: string)
   const found = list.find((x) => x.name === name);
   if (!found) throw new Error(`unknown ${what} ${JSON.stringify(name)}. There is: ${list.map((x) => x.name).join(", ")}`);
   return found;
+}
+
+function encode(field: { name: string; type: string }, value: unknown): Uint8Array {
+  return kind(field) === "u64" ? u64(field.name, value) : addressBytes(value as string);
 }
 
 function kind(field: { name: string; type: string }): Kind {

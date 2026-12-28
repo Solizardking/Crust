@@ -15,13 +15,14 @@ Neither holds a key, signs or contacts a network. They return unsigned instructi
 
 ## Examples
 
-All six run on your machine and start by proving the program they use.
+All eight run on your machine and start by proving the program they use.
 
 | | Program | Python | TypeScript |
 | --- | --- | --- | --- |
 | Payments | [`escrow.crust`](../examples/programs/escrow.crust) | [`payments.py`](python/examples/payments.py) | [`payments.ts`](typescript/examples/payments.ts) |
 | Token accounting | [`token_escrow.crust`](../examples/programs/token_escrow.crust) | [`token_accounting.py`](python/examples/token_accounting.py) | [`token-accounting.ts`](typescript/examples/token-accounting.ts) |
 | Agent policy | [`agent_budget.crust`](../examples/programs/agent_budget.crust) | [`agent_policy.py`](python/examples/agent_policy.py) | [`agent-policy.ts`](typescript/examples/agent-policy.ts) |
+| Paying invoices once | [`pay_once.crust`](../examples/programs/pay_once.crust) | [`invoices.py`](python/examples/invoices.py) | [`invoices.ts`](typescript/examples/invoices.ts), with a typed client |
 
 ```bash
 crust python sdk/python/examples/payments.py
@@ -90,13 +91,22 @@ new TransactionInstruction({
 
 `matchReceipt` catches a mix-up between files. It cannot catch a forged receipt, because it proves nothing again. For that, run `crust program <source> --receipt <receipt>`.
 
+### A typed client for your program
+
+```bash
+crust program my_program.crust --out-dir build
+crust client-gen build/my_program.idl.json --sdk --sdk-import ./sdk/typescript/src/index.ts --out-dir .
+```
+
+This writes `my_program.ts`. Its `myProgramApp(address)` returns the same `App`, with the names and types of your program. Your editor then catches a wrong instruction, a missing account, or a `number` where a `bigint` belongs. The file holds types and the IDL, and the SDK does the encoding. Write it again when the program changes. `standalone program` files are not supported yet.
+
 ## `App`, in both languages
 
 Addresses are base58 strings. A `u64` is an `int` in Python and a `bigint` in TypeScript.
 
 | Method | What it does |
 | --- | --- |
-| `instruction(name, accounts, args)` | An unsigned instruction. It fills in the system and token programs and the vault authority, and refuses missing or unknown names |
+| `instruction(name, accounts, args)` | An unsigned instruction. It fills in the system and token programs, the vault authority and the account of a `mark`, and refuses missing or unknown names |
 | `create(account, new, payer)` | Solana's create-account instruction, with the right size and reserve. Send it in the same transaction as the instruction that takes a `new` account |
 | `authority(holder)` | The address that must own a token vault of `holder` |
 | `decode(account, data)` | The fields of an account. First check that your program owns the account |
