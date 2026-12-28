@@ -1124,6 +1124,16 @@
       "title": "Vietnamese README and getting started translation"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/924",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DOCS-ZH-TW-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "Traditional Chinese (Taiwan) README and getting started translation"
+    },
+    {
       "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/822",
       "references": [
@@ -2346,5 +2356,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-27T23:44:40Z"
+  "snapshot": "2026-12-28T02:21:55Z"
 }
