@@ -31,7 +31,11 @@ const features = {
   "Lexer, parser and type checker": [],
   "PDA and CPI lowering": [],
   "sBPF optimization": [],
-  "Native ownership preview": []
+  "C debit obligations and swap counterexample": ["EV-0001", "EV-0002"],
+  "Fee rounding and numeric bounds": ["EV-0008", "EV-0009"],
+  "Compiled launchpad rules": ["EV-0011"],
+  "Lean order admission and replay": ["EV-0022", "EV-0023"],
+  "Bitcoin policy compilation": ["EV-0036"]
 };
 
 function dashboard(data) {

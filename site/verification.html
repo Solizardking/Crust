@@ -12,6 +12,15 @@
 <h1>Verification dashboard</h1>
 <p>Explore individual claims at their recorded revisions. A replay may come from a maintainer. No entry certifies the whole compiler or its current build.</p>
 <div id="metrics"></div>
+<details id="ownership">
+<summary><span>OWNERSHIP / LEAN 4.36.0</span><b>20 declarations checked · 3,906 traces matched</b>Separate replay · third-party review pending</summary>
+<div>
+<p>At <a href="https://github.com/Solizardking/Crust/tree/06ecbc76a315c1c45dee950e452594600ba4b461/research/ownership-model">06ecbc76</a>, Lean checked six lexical invariants and fourteen correspondence, environment and abstract lowering declarations.</p>
+<p>All 95 single-step comparisons passed. Starting from one fresh owner, Python and Lean agreed on all sequences of up to five operations. Both accepted 50 and rejected 3,856. Changing the empty trace result triggered the mismatch check.</p>
+<p class="limit">The proofs cover abstract models. The finite comparisons leave Python implementation refinement, native execution and emitted bytes unproved. This run is outside the catalog totals.</p>
+<a href="https://github.com/Solizardking/Crust/blob/3adc28a489040c51d18d8343a2a17b3d95d50a33/site/ownership-replay.json">Receipt and input hashes ↗</a> ·
+<a href="https://github.com/Solizardking/Crust/pull/1044">Replay instructions ↗</a>
+</div></details>
 <details id="compiler"><summary>Compiler feature index</summary>
 <p>Selected claims by topic. A missing link means the mapping is open. Tests and proofs apply only to the linked cases. Select an ID to see its scope.</p>
 <div id="features"></div></details>

@@ -68,3 +68,11 @@ test("render, combine filters, reset and open a feature", async () => {
     delete global.Option;
   }
 });
+
+test("ownership receipt remains outside catalog counts", () => {
+  const html = require("node:fs").readFileSync(require.resolve("../site/verification.html"), "utf8");
+  assert.match(html, /3,906 traces matched/);
+  assert.match(html, /third-party review pending/);
+  assert.match(html, /blob\/[a-f0-9]{40}\/site\/ownership-replay.json/);
+  assert.ok(!Object.hasOwn(features, "Native ownership preview"));
+});
