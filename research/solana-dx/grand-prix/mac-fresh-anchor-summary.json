@@ -1,0 +1,42 @@
+{
+  "schema": "crust-dx/fresh-anchor-owner-console/v1",
+  "crust_revision": "bd758c26fc99c4b69822d041e841a3b9879c4b48",
+  "upstream": "RattleSolana/rattlec",
+  "upstream_revision": "35110d3c13d1686f3be198c75ee42656a5c41c5f",
+  "upstream_clean_checkout": true,
+  "anchor_lang": "1.2.2",
+  "cargo_build_sbf": "4.5.0",
+  "platform_tools": "v1.57",
+  "scope": "Owner Mac fresh Anchor source build and replay console summary. Crust uses pinned ELF, not a fresh source rebuild in this run. Full rows stored separately by owner; no general framework or production claim.",
+  "crust": {
+    "sha256": "519adb22ae86b62f2479e4402e86918ecb4a19bdeba06787de82cdd7aeeeb381",
+    "elf_bytes": 3288,
+    "matched": 105,
+    "corpus": 105,
+    "successful_swaps": 100,
+    "logged_cu": {
+      "mean": 295.5,
+      "median": 295.5,
+      "min": 295,
+      "p95": 296,
+      "max": 296
+    },
+    "non_log_mean": 95.5
+  },
+  "anchor": {
+    "sha256": "b419c1a644cf99ea3b98db056d3c1d086aa07392a2f460f89e70dbd91ae83472",
+    "historical_sha256": "c72cf067bab5f470cfe6303a51b37d0cef8486581181b6000b4edad5bf7f93ef",
+    "elf_bytes": 102616,
+    "matched": 105,
+    "corpus": 105,
+    "successful_swaps": 100,
+    "logged_cu": {
+      "mean": 2099.98,
+      "median": 2100,
+      "min": 2030,
+      "p95": 2107,
+      "max": 2118
+    },
+    "non_log_mean": 1799.98
+  }
+}

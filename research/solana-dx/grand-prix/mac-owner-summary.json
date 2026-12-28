@@ -1,0 +1,38 @@
+{
+  "schema": "crust-dx/owner-macos-console/v1",
+  "revision": "c62f00d02135796007ca23cba4a4256ea01c2108",
+  "platform": "macOS Apple Silicon owner console",
+  "node": "24.15.0",
+  "template_rules": {
+    "starter": 9,
+    "escrow": 9,
+    "swap": 5,
+    "lending": 9
+  },
+  "template_bytes": {
+    "starter": 1744,
+    "escrow": 4656,
+    "swap": 2568,
+    "lending": 2728
+  },
+  "template_client_smokes": 4,
+  "wrapper_direct_runtime_steps": 22,
+  "amm": {
+    "corpus_per_lane": 105,
+    "accepted_swaps_per_lane": 100,
+    "crust": {
+      "elf_sha256": "519adb22ae86b62f2479e4402e86918ecb4a19bdeba06787de82cdd7aeeeb381",
+      "bytes": 3288,
+      "mean_logged_cu": 295.5,
+      "mean_without_log_cu": 95.5
+    },
+    "anchor": {
+      "elf_sha256": "c72cf067bab5f470cfe6303a51b37d0cef8486581181b6000b4edad5bf7f93ef",
+      "bytes": 102616,
+      "mean_logged_cu": 2099.98,
+      "mean_without_log_cu": 1799.98
+    }
+  },
+  "sdk_tests": 3,
+  "scope": "Owner console summary, not full raw receipt hashes; pinned AMM ELF replay, no fresh Anchor source rebuild, no deployment."
+}
