@@ -18,7 +18,7 @@ It expects the existing sibling agave-4.5.2 source build or AGAVE_VALIDATOR.
 With no matching Lean binary, the script compares against the checked-in
 reference only. It records this choice. No dependencies are installed.
 A successful agave.json contains a cv07 section separate from the legacy
-canary and four-program controls. No Agave result is included here.
+canary and four-program controls.
 
 Each row resets to reserves 500000 and 750000. The first 10000 cases
 cover both directions and amounts 1000 through 2500000 in steps of 1000.
@@ -38,3 +38,12 @@ LiteSVM. Agave checks error codes only on rejection. Its complete
 commitment must match Crust, while the common prefix also matches Lean.
 These are independent fixture simulations, not bank hashes, persistent
 ledger recovery, deployment or a proof of general equivalence.
+
+## Owner Mac replay at a725774e5
+
+The [console summary](mac-agave-summary.json) reports a fresh Lean and
+LiteSVM reference match and an Agave 4.5.2 peak of 74 CU for this corpus.
+The common commitment agrees across all three paths for 10,000 cases.
+The full 11,000-case commitment agrees between the two Crust ELF runtimes.
+The 831 Lean rounding differences remain. The transcript omits the full
+validator log and binary digest. It gives no evidence of Agave rollback.

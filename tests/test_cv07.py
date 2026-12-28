@@ -38,3 +38,16 @@ class CrossReplay(unittest.TestCase):
                  {"owner": "wrong", "data": ["", "base64"], "lamports": 10000000}]}):
             with self.assertRaisesRegex(ValueError, "0, 500000"):
                 c.agave(18899, c.PAYER, c.build(), 0, None)
+
+
+class OwnerReceipt(unittest.TestCase):
+    def test_mac_summary_against_reference(self):
+        from pathlib import Path
+        folder = Path(__file__).resolve().parents[1] / "research/cv07"
+        ref = json.loads((folder / "reference.json").read_text())
+        mac = json.loads((folder / "mac-agave-summary.json").read_text())["cv07"]
+        for key in ("shared_cases", "shared_commitment", "crust_commitment"):
+            self.assertEqual(mac[key], ref[key])
+        self.assertEqual(mac["probes"], ref["rounding_probes"])
+        self.assertNotEqual(mac["crust_commitment"], ref["lean_commitment"])
+        self.assertIs(mac["rejection_state_checked"], False)
