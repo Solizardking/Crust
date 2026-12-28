@@ -7,6 +7,7 @@ import json
 import re
 from dataclasses import dataclass
 from compiler.errors import CompileError
+from .ownership_model import State, next_state
 
 TOKEN = re.compile(r"//[^\n]*|\s+|[A-Za-z_][A-Za-z_0-9]*|[{};]")
 KEYWORDS = {"own", "move", "use", "drop", "borrow", "mut", "as", "scope"}
@@ -15,9 +16,25 @@ KEYWORDS = {"own", "move", "use", "drop", "borrow", "mut", "as", "scope"}
 @dataclass
 class Owner:
     region: int
-    available: bool = True
-    readers: int = 0
-    writer: bool = False
+    state: State = State()
+
+    @property
+    def available(self):
+        return self.state.live
+
+    @property
+    def readers(self):
+        return self.state.readers
+
+    @property
+    def writer(self):
+        return self.state.writer
+
+    def transition(self, op):
+        result = next_state(self.state, op)
+        if result is None:
+            raise CompileError("resource transition is not permitted: " + op)
+        self.state = result
 
 
 @dataclass
@@ -30,16 +47,23 @@ class Loan:
 class Checker:
     def __init__(self, source):
         self.tokens = []
-        pos = 0
+        self.positions = []          # 1-based (line, column) of each token
+        self.at = (1, 1)             # where a diagnostic raised now should point
+        pos, line, start = 0, 1, 0
         for token in TOKEN.finditer(source):
             if token.start() != pos:
-                raise CompileError("unrecognized ownership syntax")
+                break
             pos = token.end()
             val = token.group()
             if not val.isspace() and not val.startswith("//"):
                 self.tokens.append(val)
+                self.positions.append((line, token.start() - start + 1))
+            if "\n" in val:
+                line += val.count("\n")
+                start = token.start() + val.rindex("\n") + 1
+        self.end = (line, pos - start + 1)
         if pos != len(source):
-            raise CompileError("unrecognized ownership syntax")
+            raise CompileError("unrecognized ownership syntax", *self.end)
         self.index = 0
         self.frames = []
         self.regions = []
@@ -48,14 +72,17 @@ class Checker:
 
     def take(self):
         if self.index == len(self.tokens):
+            self.at = self.end
             raise CompileError("unexpected end of ownership input")
-        token = self.tokens[self.index]
+        token, self.at = self.tokens[self.index], self.positions[self.index]
         self.index += 1
         return token
 
     def expect(self, token):
+        before = self.at
         if self.take() != token:
             raise CompileError("expected " + token)
+        self.at = before             # keep pointing at the name or operation being checked
 
     def name(self):
         token = self.take()
@@ -91,10 +118,7 @@ class Checker:
         self.event("enter", "")
         if loan:
             name, value, mutable = loan
-            if mutable:
-                value.writer = True
-            else:
-                value.readers += 1
+            value.transition("exclusive" if mutable else "shared")
             self.bind(name, Loan(value, mutable, region))
             self.event("borrow", name, mode="mutable" if mutable else "shared")
         while self.index < len(self.tokens) and self.tokens[self.index] != "}":
@@ -117,7 +141,7 @@ class Checker:
                 else:
                     self.event("drop", name)
                 self.expect(";")
-                obj.available = False
+                obj.transition("consume")
             elif op == "use":
                 name = self.name()
                 obj = self.lookup(name)
@@ -144,20 +168,24 @@ class Checker:
         for name in reversed(self.frames.pop()):
             value = self.names.pop(name)
             if isinstance(value, Loan):
-                if value.mutable:
-                    value.owner.writer = False
-                else:
-                    value.owner.readers -= 1
+                value.owner.transition("endExclusive" if value.mutable else "endShared")
                 self.event("end-loan", name)
             elif value.available:
+                value.transition("consume")
                 self.event("implicit-drop", name)
         self.event("exit", "")
         self.regions.pop()
 
     def check(self):
-        self.block()
-        if self.index != len(self.tokens):
-            raise CompileError("trailing ownership input")
+        try:
+            self.block()
+            if self.index != len(self.tokens):
+                self.at = self.positions[self.index]
+                raise CompileError("trailing ownership input")
+        except CompileError as exc:
+            if exc.line is None:
+                exc.line, exc.col = self.at
+            raise
         return {"schema": "crust/lexical-ownership-preview/v1", "regions": self.events,
                 "scope": "straight-line lexical resource model", "formal_proof": False,
                 "codegen": False, "full_lifetime_inference": False}
