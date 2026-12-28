@@ -1,0 +1,27 @@
+{
+  "fee": 5000,
+  "instruction_accounts": [
+    0,
+    1
+  ],
+  "instruction_data": "3Bxs3zzLZLuLQEYX",
+  "parent_slot": 753,
+  "post_balances": [
+    999998999995000,
+    1000000000,
+    1
+  ],
+  "pre_balances": [
+    1000000000000000,
+    0,
+    1
+  ],
+  "program_id": "11111111111111111111111111111111",
+  "reported_agave_cu": 150,
+  "slot": 754,
+  "source_capture_sha256": {
+    "block.json": "7abc971d1d489e9929683d8ab659f72637139b111122a2665a63bd21ed9bb728",
+    "transaction.json": "b37229ffbcf2167c6a3cb4a7a5d9d615ddbe4228644143e75d2f4b648c3de95e"
+  },
+  "version": "legacy"
+}
