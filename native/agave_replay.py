@@ -99,6 +99,7 @@ def verify_image(port, program, image):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--cv07", action="store_true")
     p.add_argument("--suite", action="store_true")
     p.add_argument("--agave-version", choices=("4.3.2", "4.4.2", "4.5.2"), default="4.3.2")
     p.add_argument("--validator", required=True)
@@ -106,6 +107,8 @@ def main():
     p.add_argument("--rpc-port", type=int, default=18899)
     p.add_argument("--log-dir", type=Path, required=True)
     a = p.parse_args()
+    if a.cv07:
+        a.suite = True
     if not a.validator.strip():
         p.error("--validator is empty: install the selected official Agave version on a supported host and pass its executable path")
     validator = Path(a.validator).expanduser().resolve()
@@ -141,6 +144,9 @@ def main():
         if a.suite:
             from native import agave_suite
             suite = agave_suite.build()
+            if a.cv07:
+                from native import cv07
+                suite[1][cv07.POOL] = (suite[0]["amm"][0], agave_suite.pack(*cv07.STATE))
             extra = agave_suite.genesis(root, suite[0], suite[1])
         with logname.open("w", encoding="utf-8") as log:
             child = subprocess.Popen([str(validator), "--ledger", str(root / "ledger"),
@@ -180,6 +186,9 @@ def main():
                 extended = {}
                 if a.suite:
                     extended["programs"] = agave_suite.run(port, payer, suite, logname)
+                if a.cv07:
+                    extended["cv07"] = cv07.agave(port, payer, suite,
+                        extended["programs"]["amm"]["deployment_slot"], logname)
                 print(json.dumps({**extended, "schema": "crust/agave-suite/v1" if a.suite else "crust/agave-replay/v1", "agave": version_rpc,
                     "programdata_slot": deployment_slot, "first_blockhash_slot": first_slot,
                     "genesis": genesis, "elf_sha256": PIN, "cases": len(cases),
