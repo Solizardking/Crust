@@ -1,0 +1,31 @@
+// SPDX-License-Identifier: Apache-2.0
+// Fictional ticket/v1. Inputs are unsigned decimal components.
+fn amount_micro(units: u64, tail: u64) -> u64 {
+    assert(tail < 1000000);
+    units * 1000000 + tail
+}
+
+fn quote_nano(units: u64, tail: u64) -> u64 {
+    assert(tail < 1000000000);
+    units * 1000000000 + tail
+}
+
+// 0 absent, 1 explicit null, 2 supplied (including zero).
+fn fee_state(present: bool, empty: bool, bps: u64) -> u64 {
+    if !present {
+        assert(!empty);
+        assert(bps == 0);
+        return 0;
+    };
+    if empty {
+        assert(bps == 0);
+        return 1;
+    };
+    assert(bps <= 100);
+    2
+}
+
+fn charge_micro(amount: u64, bps: u64) -> u64 {
+    assert(bps <= 100);
+    muldiv(amount, bps, 10000)
+}
