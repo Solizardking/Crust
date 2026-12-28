@@ -40,3 +40,15 @@ run_refines, trace_preserves, run_preserves, trace_complete, all depending only
 on the standard Lean axioms. This does not lift the bounded Python comparison
 to a proof of the Python parser/interpreter, lexical name environments,
 multi-resource moves, general lifetime inference, or generated native code.
+
+## Multi-resource environment and abstract lowering
+Six additional environment lemmas establish preservation for any finite
+sequence of indexed-resource operations on an initially valid environment,
+noninterference for different keys, and stack-based lexical lookup/restoration.
+One additional lowering theorem proves scalar value preservation for an
+abstract literal, conditional, owned-read, and moved-read fragment.
+These are **abstract models**: they do not cover all actual Python name/loan
+bindings, alias identity, reallocations, full resource transfer, Rust execution
+semantics, or generated machine bytes. Full implementation refinement and
+native lowering proof remain open. The source and target value semantics of
+the lowering theorem are deliberately minimal, and should not be overstated.

@@ -128,4 +128,126 @@ theorem trace_complete (s t : State) (ops : List Op)
 #print axioms trace_complete
 
 #print axioms accepted_step
+
+-- Resource identifiers are abstract keys; the environment may contain any
+-- number of resources. Name lookup/loan handles form a separate layer.
+abbrev Env := Nat → State
+def EnvValid (e : Env) : Prop := ∀ k, Valid (e k)
+def update (e : Env) (k : Nat) (s : State) : Env :=
+  fun j => if j = k then s else e j
+
+def envNext (e : Env) (k : Nat) (op : Op) : Option Env :=
+  (next (e k) op).map (update e k)
+
+theorem update_other (e : Env) (k j : Nat) (s : State) (h : j ≠ k) :
+    update e k s j = e j := by simp [update, h]
+
+theorem env_step_preserves (e f : Env) (k : Nat) (op : Op)
+    (he : EnvValid e) (h : envNext e k op = some f) : EnvValid f := by
+  cases hn : next (e k) op with
+  | none => simp [envNext, hn] at h
+  | some s =>
+      have hf : update e k s = f := by simpa [envNext, hn] using h
+      subst f
+      intro j
+      by_cases hj : j = k
+      · subst j
+        simpa [update] using step_preserves (e k) s op (he k) (accepted_step (e k) s op hn)
+      · simpa [update, hj] using he j
+
+def envRun (e : Env) : List (Nat × Op) → Option Env
+  | [] => some e
+  | (k, op) :: rest => (envNext e k op).bind (fun f => envRun f rest)
+
+theorem env_run_preserves (ops : List (Nat × Op)) (e f : Env)
+    (he : EnvValid e) (h : envRun e ops = some f) : EnvValid f := by
+  induction ops generalizing e with
+  | nil =>
+      simp [envRun] at h
+      subst f
+      exact he
+  | cons x rest ih =>
+      obtain ⟨k, op⟩ := x
+      cases hn : envNext e k op with
+      | none => simp [envRun, hn] at h
+      | some m =>
+          have hr : envRun m rest = some f := by simpa [envRun, hn] using h
+          exact ih m (env_step_preserves e m k op he hn) hr
+
+-- A lexical name environment is a stack of frames. A local binding is
+-- visible until that frame is removed; lookup selects the innermost match.
+abbrev Frame := List (Nat × Nat)
+abbrev Scope := List Frame
+
+def lookupFrame (n : Nat) : Frame → Option Nat
+  | [] => none
+  | (name, key) :: rest => if n = name then some key else lookupFrame n rest
+
+def lookup (n : Nat) : Scope → Option Nat
+  | [] => none
+  | frame :: rest => (lookupFrame n frame).orElse (fun _ => lookup n rest)
+
+theorem scope_local (n k : Nat) (frame : Frame) (rest : Scope) :
+    lookup n (((n, k) :: frame) :: rest) = some k := by simp [lookup, lookupFrame]
+
+theorem scope_empty (n : Nat) (rest : Scope) :
+    lookup n ([] :: rest) = lookup n rest := by simp [lookup, lookupFrame]
+
+def enter (frame : Frame) (rest : Scope) : Scope := frame :: rest
+def leave : Scope → Scope
+  | [] => []
+  | _ :: rest => rest
+
+theorem scope_restore (n : Nat) (frame : Frame) (rest : Scope) :
+    lookup n (leave (enter frame rest)) = lookup n rest := rfl
+
+#print axioms update_other
+#print axioms env_step_preserves
+#print axioms env_run_preserves
+#print axioms scope_local
+#print axioms scope_empty
+#print axioms scope_restore
+
+
+-- Native-lowering contract for the tiny pure scalar expression fragment.
+-- This is an abstract target semantics, not Rust machine-code semantics.
+inductive Src where
+  | lit (n : Nat)
+  | choose (flag : Bool) (left right : Src)
+  | ownedRead (n : Nat)
+  | movedRead (n : Nat)
+
+inductive Target where
+  | lit (n : Nat)
+  | branch (flag : Bool) (left right : Target)
+  | boxRead (n : Nat)
+  | boxMoveRead (n : Nat)
+
+def sourceValue : Src → Nat
+  | .lit n => n
+  | .choose flag l r => if flag then sourceValue l else sourceValue r
+  | .ownedRead n => n
+  | .movedRead n => n
+
+def lower : Src → Target
+  | .lit n => .lit n
+  | .choose flag l r => .branch flag (lower l) (lower r)
+  | .ownedRead n => .boxRead n
+  | .movedRead n => .boxMoveRead n
+
+def targetValue : Target → Nat
+  | .lit n => n
+  | .branch flag l r => if flag then targetValue l else targetValue r
+  | .boxRead n => n
+  | .boxMoveRead n => n
+
+theorem lowering_value (s : Src) : targetValue (lower s) = sourceValue s := by
+  induction s with
+  | lit n => rfl
+  | choose flag l r ihl ihr => simp [lower, targetValue, sourceValue, ihl, ihr]
+  | ownedRead n => rfl
+  | movedRead n => rfl
+
+#print axioms lowering_value
+
 end CrustOwnershipCorrespondence
