@@ -93,7 +93,7 @@ cases a program gets right, and `enter.py` races it on those cases:
 python3 enter.py --kova /path/to/kova-0.2.0/kova --cq /path/to/cq --repeats 5
 ```
 
-## Refreshed comparison v2 (not run)
+## Refreshed comparison v2 (partial replay recorded)
 
 The separately pinned v2 lane uses Kova v0.3.0, kjq v0.2.0 and jq 1.8.2.
 See [repins-v2.json](repins-v2.json) for exact immutable source revisions and
@@ -111,4 +111,4 @@ its scratch build; record that as part of the build provenance. The v2
 **partial** runner compares only matching cases excluding `defs`; it cannot
 establish a 38-case ranking. For a full race report, run the pinned upstream
 38-case harness and independently establish output parity, retaining all
-unsupported, miscompare and timeout outcomes. No v2 timings exist yet.
+unsupported, miscompare and timeout outcomes. The initial pin manifest remains a historical not-run record; a later 37-paired-case jq 1.8.2 replay (five repeats, 370 timing samples, 37/37 wins, 8.59552x geometric mean) is documented in [HARNESS-V2-COMPATIBILITY.md](HARNESS-V2-COMPATIBILITY.md) and [the separate receipt](patched-harness-replay-20261227.json). It is not a new full race or a fresh independent CQ source rebuild.
