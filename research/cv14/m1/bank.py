@@ -83,6 +83,9 @@ class _Failed(Exception):
 
 
 class Bank:
+    schema = SCHEMA                     # these two, _before and _rent_ok differ in cv14/m2/bank.py
+    no_payer = "AccountNotFound"
+
     def __init__(self, accounts: dict[str, Account], config: Config):
         for key, account in accounts.items():
             address_bytes(key)
@@ -99,21 +102,21 @@ class Bank:
 
     def digest(self) -> str:
         """Binds the whole state of this bank. Not a Solana bank hash."""
-        out = hashlib.sha256(SCHEMA.encode() + struct.pack("<QQ", self.config.lamports_per_signature, self.config.rent_per_byte))
+        out = hashlib.sha256(self.schema.encode() + struct.pack("<QQ", self.config.lamports_per_signature, self.config.rent_per_byte))
         for key, a in sorted((address_bytes(k), a) for k, a in self.accounts.items()):
             out.update(key + struct.pack("<QQ?", a.lamports, len(a.data), a.executable) + address_bytes(a.owner) + a.data)
         return out.hexdigest()
 
     def snapshot(self) -> dict:
         """The complete state as JSON. ``restore`` refuses it if the digest no longer matches."""
-        return {"schema": SCHEMA, "config": vars(self.config).copy(), "state_sha256": self.digest(), "accounts": {
+        return {"schema": self.schema, "config": vars(self.config).copy(), "state_sha256": self.digest(), "accounts": {
             k: {"lamports": str(a.lamports), "data": a.data.hex(), "owner": a.owner, "executable": a.executable}
             for k, a in sorted(self.accounts.items())}}
 
     @classmethod
     def restore(cls, saved: dict) -> "Bank":
-        if saved.get("schema") != SCHEMA:
-            raise ValueError(f"not a {SCHEMA} snapshot")
+        if saved.get("schema") != cls.schema:
+            raise ValueError(f"not a {cls.schema} snapshot")
         bank = cls({k: Account(int(a["lamports"]), bytes.fromhex(a["data"]), a["owner"], a["executable"])
                     for k, a in saved["accounts"].items()}, Config(**saved["config"]))
         if bank.digest() != saved["state_sha256"]:
@@ -128,7 +131,7 @@ class Bank:
         payer = self.get(tx.payer)
         # Admission. A refusal here changes nothing, not even the fee.
         if payer == ABSENT:
-            return Outcome("rejected", "AccountNotFound", 0, 0)
+            return Outcome("rejected", self.no_payer, 0, 0)
         if payer.owner != SYSTEM_PROGRAM or payer.data:
             raise Unsupported("a fee payer that is not a plain wallet")
         if not _RULE["covers"](payer.lamports, fee):
@@ -148,7 +151,7 @@ class Bank:
                 break
         if error is None:
             for index, key in enumerate(keys):
-                if key in writable and not self._rent_ok(self.get(key), work.get(key, ABSENT)):
+                if key in writable and not self._rent_ok(self._before(key, base), work.get(key, ABSENT)):
                     error = f"InsufficientFundsForRent({index})"
                     break
         final = base if error else work
@@ -181,6 +184,10 @@ class Bank:
                 raise Unsupported(f"executable account {key}")
         order = sorted((k for k in flags if k != tx.payer), key=lambda k: (not flags[k][0], not flags[k][1], address_bytes(k)))
         return ({k for k, f in flags.items() if f[0]}, {k for k, f in flags.items() if f[1]}, [tx.payer, *order])
+
+    def _before(self, key, charged):
+        """What the rent rule compares with. The payer counts with its balance from before the fee."""
+        return self.get(key)
 
     def _rent_ok(self, before: Account, after: Account) -> bool:
         """An account may not end between zero and its rent-exempt minimum, unless it only shrank there."""

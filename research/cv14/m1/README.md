@@ -61,8 +61,10 @@ Lamport arithmetic is in [`rules.crust`](rules.crust), compiled by Crust to chec
 
 LiteSVM uses Agave's code but is not a validator. The captures are the only results here from Agave itself.
 
+## Not the rules of Agave 4.5.2
+
+LiteSVM in solders 0.29.0 contains older Agave code. Two of the 33 cases come out differently on Agave 4.5.2: a payer left below the rent minimum is rejected there, and a missing payer has another error name. This interface stays as it is, because it matches its reference. [CV-14 M2](../m2/README.md) has the newer rules as `crust/local-bank/v2`.
+
 ## Next
 
-1. Store each block's state in SQLite and restart it after a forced exit, as CV-08 and CV-12 do.
-2. Run the 33 cases against the owner's Agave 4.5.2 and compare complete accounts.
-3. Add one `.crust` program, with an independent sBPF interpreter. Until then, programs stay `Unsupported`.
+[CV-14 M2](../m2/README.md) stores blocks, recovers them after a forced exit, and compares with Agave 4.5.2. After that, add one `.crust` program, with an independent sBPF interpreter. Until then, programs stay `Unsupported`.

@@ -1,0 +1,98 @@
+{
+  "all_digests_equal_the_uninterrupted_run": true,
+  "blocks": 40,
+  "final_chain_sha256": "fb4884a60d94ab1f9e8eeba9f0261a4c0166cac30188088c655601867dc58e94",
+  "final_state_sha256": "f77539a8872577c93e8e1006cb316a23d4169d78ac1865f9a73b4c3bb9b771a5",
+  "forced_exits": [
+    {
+      "blocks_kept": 0,
+      "in_block": 1,
+      "stopped": "after a transaction",
+      "write_was_undone": false
+    },
+    {
+      "blocks_kept": 16,
+      "in_block": 17,
+      "stopped": "after a transaction",
+      "write_was_undone": false
+    },
+    {
+      "blocks_kept": 39,
+      "in_block": 40,
+      "stopped": "after a transaction",
+      "write_was_undone": false
+    },
+    {
+      "blocks_kept": 0,
+      "in_block": 1,
+      "stopped": "while writing",
+      "write_was_undone": true
+    },
+    {
+      "blocks_kept": 16,
+      "in_block": 17,
+      "stopped": "while writing",
+      "write_was_undone": true
+    },
+    {
+      "blocks_kept": 39,
+      "in_block": 40,
+      "stopped": "while writing",
+      "write_was_undone": true
+    },
+    {
+      "blocks_kept": 0,
+      "in_block": 1,
+      "stopped": "before the commit",
+      "write_was_undone": true
+    },
+    {
+      "blocks_kept": 16,
+      "in_block": 17,
+      "stopped": "before the commit",
+      "write_was_undone": true
+    },
+    {
+      "blocks_kept": 39,
+      "in_block": 40,
+      "stopped": "before the commit",
+      "write_was_undone": true
+    },
+    {
+      "blocks_kept": 1,
+      "in_block": 1,
+      "stopped": "after the commit",
+      "write_was_undone": false
+    },
+    {
+      "blocks_kept": 17,
+      "in_block": 17,
+      "stopped": "after the commit",
+      "write_was_undone": false
+    },
+    {
+      "blocks_kept": 40,
+      "in_block": 40,
+      "stopped": "after the commit",
+      "write_was_undone": false
+    }
+  ],
+  "interface": "crust/local-bank/v2",
+  "one_file_stopped": 12,
+  "outcomes": {
+    "failed": 117,
+    "processed": 276,
+    "rejected": 7
+  },
+  "schema": "crust/cv14-m2-recovery/v1",
+  "scope": "SIGKILL of the process. Power loss and faulty disks were not tested. Not Solana blocks.",
+  "source_sha256": {
+    "../m1/bank.py": "3e512a7f03a0589a80c3c56d12a0a36bb61c901b6f942e167539d87b595b237d",
+    "../m1/rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94",
+    "bank.py": "a31763bdb473258b8922b641f912d480cdde1026024f4c7d854abeaa3e4b5e23",
+    "replay.py": "11b61218d4bb4d11a69fef4847af4ede2bab21cb0fea0f7d613a7d286d76dc45",
+    "store.py": "7bd1eb177686047c03f1ae0be7b02e328b3bdf53e602533007e4caeafdfb8a19"
+  },
+  "storage": "crust/local-blocks/v1",
+  "transactions_in_a_block": 10
+}
