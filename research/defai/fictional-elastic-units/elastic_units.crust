@@ -1,0 +1,47 @@
+// Original offline teaching example: fictional game score credits only.
+// No tokens, prices, wallets, CPI, keeper, custody, or deployment.
+program elastic_units;
+
+account ScorePool {
+    owner: key,
+    cap: u64,
+    issued: u64,
+    remaining: u64,
+    retired: u64,
+    always owner == old(owner);
+    always issued <= cap;
+    always remaining <= issued;
+    always retired == issued - remaining;
+}
+
+instruction open(pool: new ScorePool, owner: signer, cap: u64) {
+    pool.owner = owner;
+    pool.cap = cap;
+    pool.issued = 0;
+    pool.remaining = 0;
+    pool.retired = 0;
+    ensure pool.cap == cap;
+    ensure pool.issued == 0;
+}
+
+instruction award(pool: mut ScorePool, owner: signer, units: u64) {
+    require owner == pool.owner;
+    require units <= pool.cap - pool.issued;
+    pool.issued = pool.issued + units;
+    pool.remaining = pool.remaining + units;
+    ensure pool.issued == old(pool.issued) + units;
+    ensure pool.remaining == old(pool.remaining) + units;
+    ensure pool.retired == old(pool.retired);
+    ensure pool.cap == old(pool.cap);
+}
+
+instruction retire(pool: mut ScorePool, owner: signer, units: u64) {
+    require owner == pool.owner;
+    require units <= pool.remaining;
+    pool.remaining = pool.remaining - units;
+    pool.retired = pool.retired + units;
+    ensure pool.remaining == old(pool.remaining) - units;
+    ensure pool.retired == old(pool.retired) + units;
+    ensure pool.issued == old(pool.issued);
+    ensure pool.cap == old(pool.cap);
+}
