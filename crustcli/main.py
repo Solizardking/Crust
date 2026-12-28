@@ -1156,6 +1156,15 @@ def main(argv=None) -> int:
     p.add_argument("--cache-dir", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.set_defaults(func=incremental.run)
+    from crustcli import ownership
+    p = sub.add_parser("ownership", help="check experimental affine resources and lexical regions")
+    p.add_argument("source", type=Path)
+    p.set_defaults(func=ownership.run)
+    from crustcli import resource_native
+    p = sub.add_parser("ownership-native", help="compile experimental affine scalar resources to Rust")
+    p.add_argument("source", type=Path)
+    p.add_argument("--out", type=Path)
+    p.set_defaults(func=resource_native.run)
     p = sub.add_parser("explain", help="show proof goals and model limits without running proofs")
     p.add_argument("source", type=Path)
     p.add_argument("--json", action="store_true")
