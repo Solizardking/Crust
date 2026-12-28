@@ -1,0 +1,102 @@
+{
+  "about": "Named synthetic valid and invalid cases for BUILD-04 subscription usage ledger.",
+  "cases": [
+    {
+      "name": "zero-quota-refuses-usage",
+      "owner": "alice",
+      "quota": 0,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 1}
+      ]
+    },
+    {
+      "name": "exact-quota-boundary",
+      "owner": "alice",
+      "quota": 100,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 60},
+        {"op": "record_usage", "signer": "alice", "units": 40},
+        {"op": "record_usage", "signer": "alice", "units": 1}
+      ]
+    },
+    {
+      "name": "zero-usage-refused",
+      "owner": "alice",
+      "quota": 50,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 0},
+        {"op": "record_usage", "signer": "alice", "units": 10}
+      ]
+    },
+    {
+      "name": "inactive-ledger-refuses-usage-and-rollover",
+      "owner": "alice",
+      "quota": 50,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 20},
+        {"op": "set_active", "signer": "alice", "active": 0},
+        {"op": "record_usage", "signer": "alice", "units": 5},
+        {"op": "rollover_epoch", "signer": "alice", "new_quota": 50},
+        {"op": "set_active", "signer": "alice", "active": 1},
+        {"op": "record_usage", "signer": "alice", "units": 5}
+      ]
+    },
+    {
+      "name": "unauthorized-signer-refused-all-ops",
+      "owner": "alice",
+      "quota": 50,
+      "steps": [
+        {"op": "record_usage", "signer": "mallory", "units": 5},
+        {"op": "rollover_epoch", "signer": "mallory", "new_quota": 100},
+        {"op": "set_quota", "signer": "mallory", "new_quota": 100},
+        {"op": "set_active", "signer": "mallory", "active": 0},
+        {"op": "record_usage", "signer": "alice", "units": 10}
+      ]
+    },
+    {
+      "name": "rollover-resets-usage-and-updates-quota",
+      "owner": "alice",
+      "quota": 40,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 40},
+        {"op": "rollover_epoch", "signer": "alice", "new_quota": 25},
+        {"op": "record_usage", "signer": "alice", "units": 25},
+        {"op": "rollover_epoch", "signer": "alice", "new_quota": 0}
+      ]
+    },
+    {
+      "name": "set-quota-below-used-refused-then-valid-shrink",
+      "owner": "alice",
+      "quota": 100,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 60},
+        {"op": "set_quota", "signer": "alice", "new_quota": 59},
+        {"op": "set_quota", "signer": "alice", "new_quota": 60},
+        {"op": "record_usage", "signer": "alice", "units": 1},
+        {"op": "set_quota", "signer": "alice", "new_quota": 120},
+        {"op": "record_usage", "signer": "alice", "units": 60}
+      ]
+    },
+    {
+      "name": "invalid-active-flag-refused",
+      "owner": "alice",
+      "quota": 10,
+      "steps": [
+        {"op": "set_active", "signer": "alice", "active": 2},
+        {"op": "set_active", "signer": "alice", "active": 0},
+        {"op": "set_active", "signer": "alice", "active": 1}
+      ]
+    },
+    {
+      "name": "u64-boundary-quota-no-overflow",
+      "owner": "alice",
+      "quota": 18446744073709551615,
+      "steps": [
+        {"op": "record_usage", "signer": "alice", "units": 18446744073709551610},
+        {"op": "record_usage", "signer": "alice", "units": 6},
+        {"op": "record_usage", "signer": "alice", "units": 5},
+        {"op": "rollover_epoch", "signer": "alice", "new_quota": 100}
+      ]
+    }
+  ]
+}

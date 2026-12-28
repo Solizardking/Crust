@@ -1,0 +1,397 @@
+{
+ "about": "Expected results for the fictional subscription usage ledger, produced by the independent integer reference in reference/ledger_ref.py. No Crust import.",
+ "cases": [
+  {
+   "name": "zero-quota-refuses-usage",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 0,
+     "refusal": "record_usage:exceeds_quota",
+     "status": "refused",
+     "step": 0,
+     "used": 0
+    }
+   ]
+  },
+  {
+   "name": "exact-quota-boundary",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 100,
+     "refusal": null,
+     "status": "accepted",
+     "step": 0,
+     "used": 60
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 100,
+     "refusal": null,
+     "status": "accepted",
+     "step": 1,
+     "used": 100
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 100,
+     "refusal": "record_usage:exceeds_quota",
+     "status": "refused",
+     "step": 2,
+     "used": 100
+    }
+   ]
+  },
+  {
+   "name": "zero-usage-refused",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": "record_usage:zero_or_invalid_units",
+     "status": "refused",
+     "step": 0,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": null,
+     "status": "accepted",
+     "step": 1,
+     "used": 10
+    }
+   ]
+  },
+  {
+   "name": "inactive-ledger-refuses-usage-and-rollover",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": null,
+     "status": "accepted",
+     "step": 0,
+     "used": 20
+    },
+    {
+     "active": 0,
+     "epoch": 0,
+     "op": "set_active",
+     "quota": 50,
+     "refusal": null,
+     "status": "accepted",
+     "step": 1,
+     "used": 20
+    },
+    {
+     "active": 0,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": "record_usage:inactive",
+     "status": "refused",
+     "step": 2,
+     "used": 20
+    },
+    {
+     "active": 0,
+     "epoch": 0,
+     "op": "rollover_epoch",
+     "quota": 50,
+     "refusal": "rollover_epoch:inactive",
+     "status": "refused",
+     "step": 3,
+     "used": 20
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_active",
+     "quota": 50,
+     "refusal": null,
+     "status": "accepted",
+     "step": 4,
+     "used": 20
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": null,
+     "status": "accepted",
+     "step": 5,
+     "used": 25
+    }
+   ]
+  },
+  {
+   "name": "unauthorized-signer-refused-all-ops",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": "record_usage:not_owner",
+     "status": "refused",
+     "step": 0,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "rollover_epoch",
+     "quota": 50,
+     "refusal": "rollover_epoch:not_owner",
+     "status": "refused",
+     "step": 1,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_quota",
+     "quota": 50,
+     "refusal": "set_quota:not_owner",
+     "status": "refused",
+     "step": 2,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_active",
+     "quota": 50,
+     "refusal": "set_active:not_owner",
+     "status": "refused",
+     "step": 3,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 50,
+     "refusal": null,
+     "status": "accepted",
+     "step": 4,
+     "used": 10
+    }
+   ]
+  },
+  {
+   "name": "rollover-resets-usage-and-updates-quota",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 40,
+     "refusal": null,
+     "status": "accepted",
+     "step": 0,
+     "used": 40
+    },
+    {
+     "active": 1,
+     "epoch": 1,
+     "op": "rollover_epoch",
+     "quota": 25,
+     "refusal": null,
+     "status": "accepted",
+     "step": 1,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 1,
+     "op": "record_usage",
+     "quota": 25,
+     "refusal": null,
+     "status": "accepted",
+     "step": 2,
+     "used": 25
+    },
+    {
+     "active": 1,
+     "epoch": 2,
+     "op": "rollover_epoch",
+     "quota": 0,
+     "refusal": null,
+     "status": "accepted",
+     "step": 3,
+     "used": 0
+    }
+   ]
+  },
+  {
+   "name": "set-quota-below-used-refused-then-valid-shrink",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 100,
+     "refusal": null,
+     "status": "accepted",
+     "step": 0,
+     "used": 60
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_quota",
+     "quota": 100,
+     "refusal": "set_quota:below_used",
+     "status": "refused",
+     "step": 1,
+     "used": 60
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_quota",
+     "quota": 60,
+     "refusal": null,
+     "status": "accepted",
+     "step": 2,
+     "used": 60
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 60,
+     "refusal": "record_usage:exceeds_quota",
+     "status": "refused",
+     "step": 3,
+     "used": 60
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_quota",
+     "quota": 120,
+     "refusal": null,
+     "status": "accepted",
+     "step": 4,
+     "used": 60
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 120,
+     "refusal": null,
+     "status": "accepted",
+     "step": 5,
+     "used": 120
+    }
+   ]
+  },
+  {
+   "name": "invalid-active-flag-refused",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_active",
+     "quota": 10,
+     "refusal": "set_active:invalid_active",
+     "status": "refused",
+     "step": 0,
+     "used": 0
+    },
+    {
+     "active": 0,
+     "epoch": 0,
+     "op": "set_active",
+     "quota": 10,
+     "refusal": null,
+     "status": "accepted",
+     "step": 1,
+     "used": 0
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "set_active",
+     "quota": 10,
+     "refusal": null,
+     "status": "accepted",
+     "step": 2,
+     "used": 0
+    }
+   ]
+  },
+  {
+   "name": "u64-boundary-quota-no-overflow",
+   "rows": [
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 18446744073709551615,
+     "refusal": null,
+     "status": "accepted",
+     "step": 0,
+     "used": 18446744073709551610
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 18446744073709551615,
+     "refusal": "record_usage:exceeds_quota",
+     "status": "refused",
+     "step": 1,
+     "used": 18446744073709551610
+    },
+    {
+     "active": 1,
+     "epoch": 0,
+     "op": "record_usage",
+     "quota": 18446744073709551615,
+     "refusal": null,
+     "status": "accepted",
+     "step": 2,
+     "used": 18446744073709551615
+    },
+    {
+     "active": 1,
+     "epoch": 1,
+     "op": "rollover_epoch",
+     "quota": 100,
+     "refusal": null,
+     "status": "accepted",
+     "step": 3,
+     "used": 0
+    }
+   ]
+  }
+ ],
+ "schema": "subscription-ledger-expected/v1",
+ "sweep": {
+  "accepted": 468,
+  "refused": 180,
+  "sequences": 216,
+  "steps": 648
+ }
+}
