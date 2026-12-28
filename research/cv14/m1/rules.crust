@@ -1,0 +1,6 @@
+// Lamport rules of the local bank. Every operation is checked, so an overflow stops.
+fn transaction_fee(signatures: u64, per_signature: u64) -> u64 { signatures * per_signature }
+fn exempt_minimum(data_bytes: u64, per_byte: u64) -> u64 { (128 + data_bytes) * per_byte }
+fn covers(balance: u64, amount: u64) -> bool { amount <= balance }
+fn debit(balance: u64, amount: u64) -> u64 { balance - amount }
+fn credit(balance: u64, amount: u64) -> u64 { balance + amount }

@@ -1,0 +1,297 @@
+{
+  "agave_4.5.2_captures": {
+    "projection_sha256": "cbed632f74a1a84d0c5997d3c0ce7211105916c031527c1ec28aa965cab19f7d",
+    "rows": [
+      {
+        "assumed": [
+          "data",
+          "owner",
+          "executable"
+        ],
+        "calculated_equals_observed": true,
+        "captures_sha256": {
+          "block.json": "7abc971d1d489e9929683d8ab659f72637139b111122a2665a63bd21ed9bb728",
+          "transaction.json": "b37229ffbcf2167c6a3cb4a7a5d9d615ddbe4228644143e75d2f4b648c3de95e"
+        },
+        "not_calculated": [
+          "local-account-2"
+        ],
+        "observed": [
+          "lamports",
+          "fee",
+          "units"
+        ],
+        "slot": 754
+      },
+      {
+        "assumed": [
+          "data",
+          "owner",
+          "executable"
+        ],
+        "calculated_equals_observed": true,
+        "captures_sha256": {
+          "block.json": "bdbde1bd46e158c78622022dad14f72981dba81e955dd18761baf21492a5b1ce",
+          "transaction.json": "310d13d18d13226ca7fe4de167479cd5c0c726869caef2938d6000bc9ac5df78"
+        },
+        "not_calculated": [
+          "local-account-2"
+        ],
+        "observed": [
+          "lamports",
+          "fee"
+        ],
+        "slot": 1857
+      }
+    ]
+  },
+  "cases": {
+    "a new wallet below the rent minimum": {
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a payer below the fee": {
+      "error": "InsufficientFundsForFee",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "a payer left below the rent minimum": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer left exactly at the rent minimum": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer with exactly the fee": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "create": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 150
+    },
+    "create below the rent minimum": {
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create over a used account": {
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create over a used account, not signed": {
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create too large": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create twice": {
+      "error": "InstructionError(1, Custom(0))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "create with too little SOL": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create without lamports": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 150
+    },
+    "create, not signed": {
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create, then add SOL": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "empty a wallet": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "empty a wallet and refill it": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "leave less than the rent minimum": {
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "more than itself holds": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "no payer account": {
+      "error": "AccountNotFound",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "nothing to a new wallet": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer empties itself": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer forgets the fee": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the payer keeps too little": {
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the payer sends": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the second transfer fails": {
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 300
+    },
+    "the sender did not sign": {
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "to a new wallet": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to an account with data": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to itself": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "too much": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "transfer": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "two transfers in order": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    }
+  },
+  "compared_fields": [
+    "status",
+    "error",
+    "fee",
+    "units",
+    "lamports",
+    "data",
+    "owner",
+    "executable"
+  ],
+  "config": {
+    "lamports_per_signature": 5000,
+    "rent_per_byte": 6960
+  },
+  "interface": "crust/local-bank/v1",
+  "not_compared": [
+    "rent_epoch",
+    "logs",
+    "fee distribution"
+  ],
+  "reference": {
+    "independent_of_bank": true,
+    "name": "LiteSVM",
+    "solders": "0.29.0"
+  },
+  "schema": "crust/cv14-m1-local-bank-comparison/v1",
+  "sequence": {
+    "accounts_compared_after_each": 108,
+    "final_state_sha256": "d40bf5d62a835509f5bed93dd92049ee6f869f494f5d143636508e4a66df1119",
+    "outcomes": {
+      "failed": 117,
+      "processed": 276,
+      "rejected": 7
+    },
+    "restored_after": 200,
+    "restored_run_matches": true,
+    "transactions": 400
+  },
+  "source_sha256": {
+    "bank.py": "6baaa8d063cf2490bf6e341e4ca45a3eedcb2bea7b49550cace81156c4ab628c",
+    "reference.py": "43e2883856074e596b5ee66fb89f4a8b603a0795e52a5ba35bc30258a3575afd",
+    "replay.py": "a7d4c1cca3a60db0313709b3c333189e89b43c8f2027fee1f888e45ed8f8e19f",
+    "rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94"
+  },
+  "verification": {
+    "blockhash_age": "not checked",
+    "consensus": "not present",
+    "signatures": "not checked"
+  }
+}
