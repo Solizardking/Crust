@@ -16,7 +16,8 @@ export interface Idl {
     accounts: { name: string; signer?: boolean; writable?: boolean; address?: string; pda?: { seeds: { kind: string; path: string }[] } }[];
     args: { name: string; type: string }[];
   }[];
-  accounts: { name: string; discriminator: number[] }[];
+  /** `owner` is set only for accounts that another program writes. */
+  accounts: { name: string; discriminator: number[]; owner?: string }[];
   types: { name: string; type: { kind: string; fields: { name: string; type: string }[] } }[];
   errors: { code: number; name: string; msg: string }[];
 }
@@ -63,7 +64,7 @@ export function address(raw: Uint8Array): string {
 
 /** A base58 address as 32 bytes. Refuses anything that is not one. */
 export function addressBytes(text: string): Uint8Array {
-  const bad = new Error(`not a Solana address: ${JSON.stringify(text)}`);
+  const bad = new Error(`not a Solana address: ${typeof text === "string" ? JSON.stringify(text) : String(text)}`);
   if (typeof text !== "string" || !/^[1-9A-HJ-NP-Za-km-z]{32,44}$/.test(text)) throw bad;
   let number = 0n;
   for (const c of text) number = number * 58n + BigInt(ALPHABET.indexOf(c));
@@ -213,10 +214,18 @@ export class App {
     return join(tag, ...fields.map(f => f.kind === "u64" ? u64(f.name, values[f.name]) : addressBytes(values[f.name] as string)));
   }
 
-  /** Decode bytes with explicit program-owner metadata supplied by the caller. */
+  /** The program that writes this type of account: this one, unless it was declared `from` another. */
+  owner(account: string): string {
+    return find(this.idl.accounts, account, "account type").owner ?? this.programId;
+  }
+
+  /**
+   * Decode bytes only if `owner` is the program that writes this type of account. `owner` comes from
+   * the caller, usually an RPC answer. This compares it and cannot authenticate it.
+   */
   decodeOwned(account: string, owner: string, data: Uint8Array): Record<string, Value> {
     addressBytes(owner);
-    if (owner !== this.programId) throw new Error(`${account}: account owner does not match program`);
+    if (owner !== this.owner(account)) throw new Error(`${account}: the owner must be ${this.owner(account)}`);
     return this.decode(account, data);
   }
 

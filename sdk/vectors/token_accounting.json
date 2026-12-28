@@ -1,6 +1,8 @@
 {
  "schema": "crust/sdk-vector/v1",
  "example": "token_accounting",
+ "source_sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+ "elf_sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
  "program_id": "2EQDjV3upzg3tsLRBgbbjDBCK7xs4uwcxqqh3rP3tM7m",
  "idl": {
   "address": "",
@@ -243,6 +245,19 @@
    "amount": "4"
   }
  },
+ "stored": [
+  {
+   "after": 1,
+   "owner": "2EQDjV3upzg3tsLRBgbbjDBCK7xs4uwcxqqh3rP3tM7m",
+   "data": "7ddfa0ea47a2b6db1ff63260df43241461de28738f22c3fbf0a737722e743f813edfcdba1da5631a55ce22c83bb3f26f0008a07283210fe207cb11a93bd44b4918bad0d01ace5f18ce0634750e3cbea84909ce5defa68a3fcf85b7901bdbb9fc38673d68b0fcd30780b2e60e00000000",
+   "fields": {
+    "buyer": "39mNpwcM91qBg9XPmYq9RS1NhTtmf8zVQ11bVYHS3GZX",
+    "seller": "6mwxntPea7f1eShZXnvN5bENnZCEAeTmde82YgUiSMWX",
+    "vault": "EsEUTVnc6kQy9pRKPxSyPK6xdQqemc2D9akrG7q5FE8n",
+    "amount": "250000000"
+   }
+  }
+ ],
  "sent": [
   {
    "name": "create",

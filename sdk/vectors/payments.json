@@ -1,6 +1,8 @@
 {
  "schema": "crust/sdk-vector/v1",
  "example": "payments",
+ "source_sha256": "8d6685e938ec9d122de9df3912a45851dc8c6570727b1ec5d4707a54c7c8d88b",
+ "elf_sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
  "program_id": "5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3",
  "idl": {
   "address": "",
@@ -190,6 +192,18 @@
    "amount": "3"
   }
  },
+ "stored": [
+  {
+   "after": 1,
+   "owner": "5jMwf18MuRMSq5vPdG3bcYbtLJ2XGHHFcSeuAHfnQEx3",
+   "data": "7ddfa0ea47a2b6db1ff63260df43241461de28738f22c3fbf0a737722e743f813edfcdba1da5631a55ce22c83bb3f26f0008a07283210fe207cb11a93bd44b4918bad0d01ace5f180094357700000000",
+   "fields": {
+    "buyer": "39mNpwcM91qBg9XPmYq9RS1NhTtmf8zVQ11bVYHS3GZX",
+    "seller": "6mwxntPea7f1eShZXnvN5bENnZCEAeTmde82YgUiSMWX",
+    "amount": "2000000000"
+   }
+  }
+ ],
  "sent": [
   {
    "name": "create",

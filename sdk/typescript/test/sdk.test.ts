@@ -51,6 +51,15 @@ for (const v of vectors) {
     const fields = Object.entries(app.decode(account.type, Buffer.from(account.data, "hex"))).map(([k, x]) => [k, String(x)]);
     assert.deepEqual(Object.fromEntries(fields), account.fields);
   });
+
+  test(`${v.example}: the account bytes the VM stored, read and written again`, () => {
+    assert.ok(v.stored.length > 0);
+    for (const s of v.stored) {
+      const values = app.decodeOwned(account.type, s.owner, Buffer.from(s.data, "hex"));
+      assert.deepEqual(Object.fromEntries(Object.entries(values).map(([k, x]) => [k, String(x)])), s.fields);
+      assert.equal(hex(app.encodeAccount(account.type, values)), s.data);
+    }
+  });
 }
 
 test("mistakes are refused instead of guessed", async () => {

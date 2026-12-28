@@ -17,6 +17,8 @@ import re
 from dataclasses import dataclass, field
 from typing import Any
 
+from .program import address_bytes
+
 
 class AnchorIdlError(ValueError):
     """The IDL is missing, malformed, or disagrees with Anchor encoding."""
@@ -125,6 +127,7 @@ class TypeLayout:
     size: int | None = None
     variable: bool = False
     discriminator: bytes | None = None
+    owner: str | None = None  # the other program that writes this account, which also chose its tag
 
 
 @dataclass
@@ -185,6 +188,8 @@ class AnchorAbi:
             }
             if layout.discriminator is not None:
                 entry["discriminator"] = disc_entry(layout.discriminator)
+            if layout.owner is not None:
+                entry["owner"] = layout.owner
             return entry
 
         return {
@@ -495,6 +500,19 @@ def _check_discriminator(provided: Any, expected: bytes, what: str) -> bytes:
     return expected
 
 
+def _foreign_tag(owner: Any, provided: Any, name: str) -> bytes:
+    """The tag of an account that another program writes. Its name says nothing about it."""
+    if not isinstance(owner, str) or address_bytes(owner) is None:
+        raise AnchorIdlError(f"account {name} owner is not a Solana address")
+    what = f"account {name} discriminator"
+    if provided is None:
+        raise AnchorIdlError(f"{what} is missing; it cannot be derived for another program's account")
+    tag = _as_bytes(provided, what)
+    if len(tag) != DISCRIMINATOR_LEN:
+        raise AnchorIdlError(f"{what} must be {DISCRIMINATOR_LEN} bytes, got {len(tag)}")
+    return tag
+
+
 def parse_idl(idl: dict) -> AnchorAbi:
     if not isinstance(idl, dict):
         raise AnchorIdlError("IDL must be a JSON object")
@@ -544,14 +562,19 @@ def parse_idl(idl: dict) -> AnchorAbi:
     accounts = []
     for item in idl.get("accounts") or []:
         acc_name = item["name"]
-        expected = account_discriminator(acc_name)
-        disc = _check_discriminator(item.get("discriminator"), expected,
-                                    f"account {acc_name} discriminator")
+        owner = item.get("owner")
+        if owner is None:
+            disc = _check_discriminator(item.get("discriminator"), account_discriminator(acc_name),
+                                        f"account {acc_name} discriminator")
+        else:
+            disc = _foreign_tag(owner, item.get("discriminator"), acc_name)
         body = _account_body(acc_name, item, types)
         kind = body.get("kind", "struct")
         if kind != "struct":
             raise AnchorIdlError(f"account {acc_name!r} must be a struct, got {kind}")
-        accounts.append(resolver.layout_struct(acc_name, body, disc))
+        layout = resolver.layout_struct(acc_name, body, disc)
+        layout.owner = owner
+        accounts.append(layout)
 
     type_layouts = []
     account_names = {a.name for a in accounts}

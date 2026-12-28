@@ -1,6 +1,8 @@
 {
  "schema": "crust/sdk-vector/v1",
  "example": "agent_policy",
+ "source_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
+ "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
  "program_id": "82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP",
  "idl": {
   "address": "",
@@ -186,6 +188,41 @@
    "spent": "4"
   }
  },
+ "stored": [
+  {
+   "after": 1,
+   "owner": "82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP",
+   "data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653990497cd00bf1fc0e166736eb68a36e438d90ab75f263f5fb5195606dfc5b74b5d64000000000000000000000000000000",
+   "fields": {
+    "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+    "agent": "JvtHPSTwWKMYAzhTiQneVbTBQr1eXqz3oyJRbCbvpJY",
+    "limit": "100",
+    "spent": "0"
+   }
+  },
+  {
+   "after": 2,
+   "owner": "82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP",
+   "data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653990497cd00bf1fc0e166736eb68a36e438d90ab75f263f5fb5195606dfc5b74b5d64000000000000003c00000000000000",
+   "fields": {
+    "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+    "agent": "JvtHPSTwWKMYAzhTiQneVbTBQr1eXqz3oyJRbCbvpJY",
+    "limit": "100",
+    "spent": "60"
+   }
+  },
+  {
+   "after": 5,
+   "owner": "82xjMwzd6Mc61aQNi5ADu9737GhLJU3B38Z3r9V143hP",
+   "data": "23973a41bb9477dacd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653990497cd00bf1fc0e166736eb68a36e438d90ab75f263f5fb5195606dfc5b74b5d64000000000000006400000000000000",
+   "fields": {
+    "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+    "agent": "JvtHPSTwWKMYAzhTiQneVbTBQr1eXqz3oyJRbCbvpJY",
+    "limit": "100",
+    "spent": "100"
+   }
+  }
+ ],
  "sent": [
   {
    "name": "create",

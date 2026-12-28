@@ -19,6 +19,7 @@ from .anchor_idl import (
     instruction_discriminator,
     parse_idl,
 )
+from .program import address_bytes
 from .rootbit_abi import (
     ROOTBIT_ABI_FORMAT,
     ROOTBIT_ABI_PROFILES,
@@ -159,7 +160,10 @@ def validate_manifest(manifest: dict) -> dict:
             raise AnchorIdlError("each ABI account needs a name")
         expected = account_discriminator(account["name"])
         got = _disc_bytes(account.get("discriminator"), f"account {account['name']}")
-        if got != expected:
+        if "owner" in account:  # another program writes it and chose the tag
+            if not isinstance(account["owner"], str) or address_bytes(account["owner"]) is None:
+                raise AnchorIdlError(f"account {account['name']} owner is not a Solana address")
+        elif got != expected:
             raise AnchorIdlError(
                 f"account {account['name']} discriminator {got.hex()} "
                 f"does not match sha256(account:{account['name']})[:8]")

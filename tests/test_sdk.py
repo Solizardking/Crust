@@ -61,6 +61,20 @@ class AppTest(unittest.TestCase):
             for account in parse_program(source).accounts.values():
                 self.assertEqual((app.space(account.name), app.reserve(account.name)), (account.size, account.reserve))
 
+    def test_an_account_of_another_program_must_belong_to_it(self):
+        made = sdk.build("""program reader;
+            account Verdict from "%s" tagged "crustplv" { epoch: u64, }
+            account Log { seen: u64, }
+            instruction note(log: mut Log, verdict: Verdict) { log.seen = verdict.epoch; }""" % B)
+        self.assertEqual([a.get("owner") for a in made.idl["accounts"]], [B, None])
+        app = sdk.App(made.idl, A)
+        for account, right, wrong in (("Verdict", B, A), ("Log", A, B)):
+            data = app.encode_account(account, {"epoch" if account == "Verdict" else "seen": 3})
+            self.assertEqual(app.owner(account), right)
+            self.assertEqual(list(app.decode_owned(account, right, data).values()), [3])
+            with self.assertRaisesRegex(ValueError, "the owner must be"):
+                app.decode_owned(account, wrong, data)
+
     def test_a_fixed_or_derived_account_cannot_be_replaced(self):
         app = sdk.App(sdk.build(ROOT / "examples/programs/token_escrow.crust").idl, A)
         accounts = dict.fromkeys(("deal", "buyer", "seller", "vault", "to"), B)
@@ -122,6 +136,17 @@ class ProofTest(unittest.TestCase):
         sent = [s for name in vectors.EXAMPLES for s in json.loads((ROOT / f"sdk/vectors/{name}.json").read_text())["sent"]]
         self.assertTrue([s for s in sent if s["code"]], "the vectors must include refused calls")
 
+    def test_the_bytes_the_vm_stored_are_read_and_written_again(self):
+        """``sdk/vectors`` holds real compiled programs; the test above makes sure they are up to date."""
+        for path in sorted((ROOT / "sdk/vectors").glob("*.json")):
+            vector = json.loads(path.read_text(encoding="utf-8"))
+            app, account = sdk.App(vector["idl"], vector["program_id"]), vector["account"]["type"]
+            self.assertTrue(vector["stored"], path.name)
+            for s in vector["stored"]:
+                values = app.decode_owned(account, s["owner"], bytes.fromhex(s["data"]))
+                self.assertEqual({k: str(v) for k, v in values.items()}, s["fields"])
+                self.assertEqual(app.encode_account(account, values).hex(), s["data"])
+
     @unittest.skipUnless(HAS_VM, "needs solders")
     def test_a_failed_transaction_changes_nothing(self):
         vm = sdk.LocalVm(sdk.prove(ROOT / "examples/programs/escrow.crust"))
@@ -138,7 +163,7 @@ class TypeScriptTest(unittest.TestCase):
         found = subprocess.run([node, "--version"], capture_output=True, text=True).stdout if node else ""
         if tuple(int(n) for n in re.findall(r"\d+", found)[:2]) < (22, 18):
             self.skipTest("needs Node 22.18")
-        done = subprocess.run([node, "--test", str(ROOT / "sdk/typescript/test/sdk.test.ts")], capture_output=True, text=True)
+        done = subprocess.run([node, "--test", *map(str, sorted((ROOT / "sdk/typescript/test").glob("*.test.ts")))], capture_output=True, text=True)
         self.assertEqual(done.returncode, 0, done.stdout[-2000:])
 
 

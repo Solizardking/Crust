@@ -105,11 +105,11 @@ Addresses are base58 strings. A `u64` is an `int` in Python and a `bigint` in Ty
 
 ## How the two stay the same
 
-[`vectors/`](vectors/) records every instruction the Python examples sent to the VM and what the VM answered. The tests run those examples again and compare. The TypeScript tests must then build the same bytes from the same inputs.
+[`vectors/`](vectors/) records every instruction the Python examples sent to the VM, what the VM answered, and the account bytes it stored, with the hashes of the source and the compiled program. The tests run those examples again and compare. The TypeScript tests must then build the same bytes from the same inputs.
 
 ```bash
 crust python sdk/python/make_vectors.py --check
-node --test sdk/typescript/test/sdk.test.ts
+(cd sdk/typescript && npm test)
 ```
 
 ## Other folders here
@@ -121,8 +121,10 @@ The rest are reference integrations and generated clients for one program each, 
 The Python `app.encode_account(type, values)` and TypeScript
 `app.encodeAccount(type, values)` encode explicit IDL fields into local account
 bytes. The corresponding `decode_owned(type, owner, data)` and
-`decodeOwned(type, owner, data)` additionally compare supplied owner metadata
-with the app's program ID. Existing `decode` remains the byte-layout-only API.
+`decodeOwned(type, owner, data)` also compare the owner you supply with
+`app.owner(type)`. That is the app's program ID, or the other program for an
+account declared `from "<address>"`. The IDL names that program, so build it
+again if yours is older. `decode` still checks the byte layout only.
 The caller is responsible for obtaining trustworthy owner metadata; equality
 does not authenticate an RPC response. Encoding does not create an account or
 construct, sign, submit, or simulate a transaction. Useful for local clients,
