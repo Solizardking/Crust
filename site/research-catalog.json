@@ -1472,12 +1472,14 @@
       "contributor": "zhangtianruiwork-droid",
       "issue_url": "https://github.com/Solizardking/Crust/issues/762",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/927",
+        "https://github.com/Solizardking/Crust/pull/927#issuecomment-8137704744",
         "https://github.com/Solizardking/Crust/issues/762#issuecomment-8129723331"
       ],
       "reward_sol": 0.25,
       "slot_id": "PERPS-04",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust Perps: host performance"
     },
     {
