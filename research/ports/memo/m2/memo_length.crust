@@ -1,0 +1,2 @@
+// Bounded experiment: a source predicate for a nonempty local memo payload.
+fn allowed_length(n: u64) -> bool { n >= 1 && n <= 64 }
