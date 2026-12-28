@@ -1,0 +1,8 @@
+{
+  "backend_comparisons": 20298,
+  "ordinary_cases": 9033,
+  "schema": "crust/port01-ascii-model/v0",
+  "scope": "Fixed-width ASCII and ordinary Unicode scalar acceptance model only; not arbitrary UTF-8 payload support, ABI, logging, signature checks, native sBPF or complete SPL Memo port.",
+  "source_sha256": "da72918aeb495bbce50ec401bf69061833156eca872718944f48414bda607ae1",
+  "unicode_scalar_cases": 1116
+}
