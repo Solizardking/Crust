@@ -1,0 +1,17 @@
+// Original fictional display label. No account assets or network operations.
+program inert_label;
+account Label {
+    first: u64,
+    second: u64,
+    third: u64,
+    always first <= 255 && second <= 255 && third <= 255;
+}
+instruction initialize(label: new Label, a: u64, b: u64, c: u64) {
+    require a <= 255 && b <= 255 && c <= 255;
+    label.first = a;
+    label.second = b;
+    label.third = c;
+    ensure label.first == a;
+    ensure label.second == b;
+    ensure label.third == c;
+}
