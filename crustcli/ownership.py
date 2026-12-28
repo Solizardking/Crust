@@ -7,6 +7,7 @@ import json
 import re
 from dataclasses import dataclass
 from compiler.errors import CompileError
+from .ownership_model import State, next_state
 
 TOKEN = re.compile(r"//[^\n]*|\s+|[A-Za-z_][A-Za-z_0-9]*|[{};]")
 KEYWORDS = {"own", "move", "use", "drop", "borrow", "mut", "as", "scope"}
@@ -15,9 +16,25 @@ KEYWORDS = {"own", "move", "use", "drop", "borrow", "mut", "as", "scope"}
 @dataclass
 class Owner:
     region: int
-    available: bool = True
-    readers: int = 0
-    writer: bool = False
+    state: State = State()
+
+    @property
+    def available(self):
+        return self.state.live
+
+    @property
+    def readers(self):
+        return self.state.readers
+
+    @property
+    def writer(self):
+        return self.state.writer
+
+    def transition(self, op):
+        result = next_state(self.state, op)
+        if result is None:
+            raise CompileError("resource transition is not permitted: " + op)
+        self.state = result
 
 
 @dataclass
@@ -91,10 +108,7 @@ class Checker:
         self.event("enter", "")
         if loan:
             name, value, mutable = loan
-            if mutable:
-                value.writer = True
-            else:
-                value.readers += 1
+            value.transition("exclusive" if mutable else "shared")
             self.bind(name, Loan(value, mutable, region))
             self.event("borrow", name, mode="mutable" if mutable else "shared")
         while self.index < len(self.tokens) and self.tokens[self.index] != "}":
@@ -117,7 +131,7 @@ class Checker:
                 else:
                     self.event("drop", name)
                 self.expect(";")
-                obj.available = False
+                obj.transition("consume")
             elif op == "use":
                 name = self.name()
                 obj = self.lookup(name)
@@ -144,12 +158,10 @@ class Checker:
         for name in reversed(self.frames.pop()):
             value = self.names.pop(name)
             if isinstance(value, Loan):
-                if value.mutable:
-                    value.owner.writer = False
-                else:
-                    value.owner.readers -= 1
+                value.owner.transition("endExclusive" if value.mutable else "endShared")
                 self.event("end-loan", name)
             elif value.available:
+                value.transition("consume")
                 self.event("implicit-drop", name)
         self.event("exit", "")
         self.regions.pop()

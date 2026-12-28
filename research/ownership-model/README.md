@@ -18,3 +18,13 @@ correspondence, but the Python checker/parser has not been formally linked
 to this transition function. It is not a claim of full compiler soundness.
 Run `lean -DwarningAsError=true research/ownership-model/Correspondence.lean`.
 The theorem uses only the three standard Lean axioms.
+
+## Python checker integration
+The lexical checker now delegates single-owner state changes to
+`crustcli/ownership_model.py`: loan creation, loan termination, explicit
+consumption and implicit scope cleanup. The Python function mirrors
+`next` in Lean. `check_correspondence.py --lean /path/to/lean` compares
+the two implementations across 95 bounded single-resource transitions.
+The checker end-to-end regression tests also pass. This is executable
+differential correspondence, not a proof of the Python interpreter or
+parser, nor an unbounded proof that Python equals Lean.
