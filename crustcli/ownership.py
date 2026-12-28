@@ -1,0 +1,181 @@
+"""Experimental affine resource checker for an isolated lexical DSL.
+
+The inferred regions are lexical block extents. No reference escape, aliases,
+control-flow joins, FFI, heap layout, or runtime code generation are admitted.
+"""
+import json
+import re
+from dataclasses import dataclass
+from compiler.errors import CompileError
+
+TOKEN = re.compile(r"//[^\n]*|\s+|[A-Za-z_][A-Za-z_0-9]*|[{};]")
+KEYWORDS = {"own", "move", "use", "drop", "borrow", "mut", "as", "scope"}
+
+
+@dataclass
+class Owner:
+    region: int
+    available: bool = True
+    readers: int = 0
+    writer: bool = False
+
+
+@dataclass
+class Loan:
+    owner: Owner
+    mutable: bool
+    region: int
+
+
+class Checker:
+    def __init__(self, source):
+        self.tokens = []
+        pos = 0
+        for token in TOKEN.finditer(source):
+            if token.start() != pos:
+                raise CompileError("unrecognized ownership syntax")
+            pos = token.end()
+            val = token.group()
+            if not val.isspace() and not val.startswith("//"):
+                self.tokens.append(val)
+        if pos != len(source):
+            raise CompileError("unrecognized ownership syntax")
+        self.index = 0
+        self.frames = []
+        self.regions = []
+        self.events = []
+        self.names = {}
+
+    def take(self):
+        if self.index == len(self.tokens):
+            raise CompileError("unexpected end of ownership input")
+        token = self.tokens[self.index]
+        self.index += 1
+        return token
+
+    def expect(self, token):
+        if self.take() != token:
+            raise CompileError("expected " + token)
+
+    def name(self):
+        token = self.take()
+        if token in KEYWORDS or not token.isidentifier():
+            raise CompileError("expected an identifier")
+        return token
+
+    def bind(self, name, value):
+        if name in self.names:
+            raise CompileError("duplicate active binding " + name)
+        self.names[name] = value
+        self.frames[-1].append(name)
+
+    def lookup(self, name):
+        if name not in self.names:
+            raise CompileError("unknown or out-of-scope binding " + name)
+        return self.names[name]
+
+    def available(self, name):
+        value = self.lookup(name)
+        if not isinstance(value, Owner) or not value.available:
+            raise CompileError("expected an available owner: " + name)
+        return value
+
+    def event(self, action, name, **extra):
+        self.events.append(dict(action=action, name=name, region=self.regions[-1], **extra))
+
+    def block(self, loan=None):
+        self.expect("{")
+        region = len(self.events) + 1
+        self.frames.append([])
+        self.regions.append(region)
+        self.event("enter", "")
+        if loan:
+            name, value, mutable = loan
+            if mutable:
+                value.writer = True
+            else:
+                value.readers += 1
+            self.bind(name, Loan(value, mutable, region))
+            self.event("borrow", name, mode="mutable" if mutable else "shared")
+        while self.index < len(self.tokens) and self.tokens[self.index] != "}":
+            op = self.take()
+            if op == "own":
+                name = self.name()
+                self.expect(";")
+                self.bind(name, Owner(region))
+                self.event("own", name)
+            elif op in {"move", "drop"}:
+                name = self.name()
+                obj = self.available(name)
+                if obj.readers or obj.writer:
+                    raise CompileError("cannot consume a borrowed owner: " + name)
+                if op == "move":
+                    self.expect("as")
+                    dest = self.name()
+                    self.bind(dest, Owner(region))
+                    self.event("move", name, destination=dest)
+                else:
+                    self.event("drop", name)
+                self.expect(";")
+                obj.available = False
+            elif op == "use":
+                name = self.name()
+                obj = self.lookup(name)
+                if isinstance(obj, Owner) and (not obj.available or obj.writer):
+                    raise CompileError("owner is unavailable: " + name)
+                self.expect(";")
+                self.event("use", name)
+            elif op == "scope":
+                self.block()
+            elif op == "borrow":
+                mutable = self.index < len(self.tokens) and self.tokens[self.index] == "mut"
+                if mutable:
+                    self.take()
+                name = self.name()
+                obj = self.available(name)
+                if obj.writer or (mutable and obj.readers):
+                    raise CompileError("conflicting lexical borrow: " + name)
+                self.expect("as")
+                alias = self.name()
+                self.block((alias, obj, mutable))
+            else:
+                raise CompileError("unsupported ownership operation: " + op)
+        self.expect("}")
+        for name in reversed(self.frames.pop()):
+            value = self.names.pop(name)
+            if isinstance(value, Loan):
+                if value.mutable:
+                    value.owner.writer = False
+                else:
+                    value.owner.readers -= 1
+                self.event("end-loan", name)
+            elif value.available:
+                self.event("implicit-drop", name)
+        self.event("exit", "")
+        self.regions.pop()
+
+    def check(self):
+        self.block()
+        if self.index != len(self.tokens):
+            raise CompileError("trailing ownership input")
+        return {"schema": "crust/lexical-ownership-preview/v1", "regions": self.events,
+                "scope": "straight-line lexical resource model", "formal_proof": False,
+                "codegen": False, "full_lifetime_inference": False}
+
+
+def check(source):
+    return Checker(source).check()
+
+
+def run(args):
+    import sys
+    try:
+        result = check(args.source.read_text(encoding="utf-8"))
+    except CompileError as exc:
+        print(exc.format(str(args.source)), file=sys.stderr)
+        return 2
+    except (OSError, UnicodeError) as exc:
+        print("crust: " + str(exc), file=sys.stderr)
+        return 3
+    print(json.dumps(result, sort_keys=True, indent=2))
+    return 0

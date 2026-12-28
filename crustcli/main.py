@@ -1156,6 +1156,10 @@ def main(argv=None) -> int:
     p.add_argument("--cache-dir", required=True, type=Path)
     p.add_argument("--out", required=True, type=Path)
     p.set_defaults(func=incremental.run)
+    from crustcli import ownership
+    p = sub.add_parser("ownership", help="check experimental affine resources and lexical regions")
+    p.add_argument("source", type=Path)
+    p.set_defaults(func=ownership.run)
     p = sub.add_parser("explain", help="show proof goals and model limits without running proofs")
     p.add_argument("source", type=Path)
     p.add_argument("--json", action="store_true")
