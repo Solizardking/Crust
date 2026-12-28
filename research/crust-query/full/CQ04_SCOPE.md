@@ -50,8 +50,8 @@ python3 research/crust-query/full/cq04_bench.py \
 
 ---
 
-## 4. Scope, Limitations & AI Disclosure
+## 4. Scope, Limitations, Regressions & AI Disclosure
 
-- **Stream lane unchanged:** `research/crust-query/stream/stream.crust` was left unmodified, so queries handled by `try_stream()` (`jsonl-select-proj`, `jsonl-raw-field`, `jsonl-complex-500k`) execute identical code in both builds (any single-run difference on those 3 cases reflects host scheduling variance).
-- **Toolchain note:** Built and measured locally with `emit_c.py` + `gcc 11.4.0 -O3 -std=c11` and `jq-1.6` (pinned Zig `0.15.2` / `jq 1.8.2` were not installed on this host).
+- **Smaller-workload regressions recorded explicitly:** On independent GCC 14.2 / `jq 1.7` replay, the large full-VM JSONL workloads improved (`jsonl-full-cond-500k`: CPU `407.211 -> 233.995 ms`, Peak RSS `247,108 -> 79,176 KiB`; `jsonl-full-cond-100k`: CPU `214.451 -> 145.096 ms`, Peak RSS `163,156 -> 47,128 KiB`), whereas **two smaller workloads (`select/projection` and `reduce sum`) were slower** on that host. On our local `gcc 11.4.0` host, `sort-100k` (`34.09 -> 34.43 ms`) and `reduce-sum-100k` (`29.55 -> 29.68 ms`) also showed slight variance/overhead, and `stream/stream.crust` was left unmodified (`try_stream()` queries share identical codegen).
+- **Toolchain & race scope:** Built and measured locally with `emit_c.py` + `gcc 11.4.0 -O3 -std=c11` and `jq-1.6` (pinned Zig `0.15.2` / `jq 1.8.2` were not installed on this host). Baseline compilation on glibc hosts only required adding `_DEFAULT_SOURCE` for `MAP_ANONYMOUS`. The newer pinned jq/Kova 38-case race and remaining controls are not independently verified here.
 - **AI / Crust Bot Disclosure:** Drafted and verified with Crust Bot / AI assistance (`deliremzi80`), with all builds, parity hashes, and negative controls reproduced locally.
