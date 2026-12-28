@@ -1150,6 +1150,12 @@ def main(argv=None) -> int:
     p.add_argument("--allow", nargs="*", choices=sorted(effects.EFFECTS),
                    help="reject any effect outside this budget; no values means empty budget")
     p.set_defaults(func=effects.run)
+    from crustcli import incremental
+    p = sub.add_parser("incremental", help="opt-in local scalar Python build cache")
+    p.add_argument("source", type=Path)
+    p.add_argument("--cache-dir", required=True, type=Path)
+    p.add_argument("--out", required=True, type=Path)
+    p.set_defaults(func=incremental.run)
     p = sub.add_parser("explain", help="show proof goals and model limits without running proofs")
     p.add_argument("source", type=Path)
     p.add_argument("--json", action="store_true")
