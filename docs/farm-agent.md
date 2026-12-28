@@ -14,3 +14,14 @@ The assistant should present unknowns clearly, distinguish protocol documentatio
 Future milestones: independently reviewed provider adapters for published farm data, a human-reviewed permission summary design, actual protocol-specific read-only simulations in an isolated test harness, fresh evidence with pinned source and runtime scope, and a production review before integrating any live data or execution. No automatic transactions or autonomous strategies.
 
 Install the existing Crust MCP via its documented endpoint only after the new read-only preview is deployed and independently checked. This PR does not change hosted infrastructure.
+
+## DEFAI-06 Read-Only Contracts & Independent Conformance (`crust-defai-farm-preview/v2`)
+
+Every `crust_farm_*` response now includes a closed `provenance` card (`crust-defai-provenance/v1`) reporting `source`, `provider`, `cluster`, `captured_at_utc`, `as_of_utc`, `max_age_seconds`, `freshness`, `evidence_sha256`, `proof_status`, `live_network_called: false`, and `scope_limitations`. Missing or unverifiable metadata is reported explicitly as `"unknown"`.
+
+Deterministic offline conformance fixtures, closed JSON schemas, fixed fail-closed error codes (`STALE_EVIDENCE`, `CLOCK_SKEW`, `MISSING_EVIDENCE`, `ALTERED_EVIDENCE`, `OFFLINE_FAILURE`, `UNKNOWN_PROVIDER`, `UNKNOWN_CLUSTER`, `FORBIDDEN_OPERATION`), and a zero-import stdio conformance runner with broken-server negative controls live in [`research/defai/mcp-conformance/`](../research/defai/mcp-conformance/README.md).
+
+```bash
+python -m unittest tests/test_farm_preview.py tests/test_defai_mcp_conformance.py -v
+python research/defai/mcp-conformance/independent_runner.py --with-negative-controls
+```

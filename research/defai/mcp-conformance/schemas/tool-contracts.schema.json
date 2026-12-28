@@ -1,0 +1,57 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crust.trade/schemas/defai-farm-preview-contracts/v2",
+  "title": "Crust DeFAI Read-Only MCP Tool Contracts & Provenance Card (DEFAI-06)",
+  "description": "Closed read-only schemas for the four crust_farm_* tools and their provenance cards. No order placement, strategies, credentials, wallet access, or automatic signing.",
+  "contract_version": "crust-defai-farm-preview/v2",
+  "error_codes": [
+    "UNKNOWN_TOOL",
+    "FORBIDDEN_OPERATION",
+    "UNEXPECTED_ARGUMENTS",
+    "MISSING_ARGUMENTS",
+    "UNKNOWN_PROVIDER",
+    "UNKNOWN_CLUSTER",
+    "UNKNOWN_FIXTURE",
+    "STALE_EVIDENCE",
+    "CLOCK_SKEW",
+    "MISSING_EVIDENCE",
+    "ALTERED_EVIDENCE",
+    "OFFLINE_FAILURE",
+    "INVALID_SYNTHETIC_AMOUNT",
+    "INVALID_TIMESTAMP"
+  ],
+  "allowed_providers": ["raydium", "orca"],
+  "allowed_clusters": ["local_fixture", "documentation_only"],
+  "provenance_card_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "contract",
+      "source",
+      "provider",
+      "cluster",
+      "captured_at_utc",
+      "as_of_utc",
+      "max_age_seconds",
+      "freshness",
+      "evidence_sha256",
+      "proof_status",
+      "live_network_called",
+      "scope_limitations"
+    ],
+    "properties": {
+      "contract": { "const": "crust-defai-provenance/v1" },
+      "source": { "type": "string", "minLength": 1 },
+      "provider": { "type": "string", "minLength": 1 },
+      "cluster": { "type": "string", "minLength": 1 },
+      "captured_at_utc": { "type": "string", "minLength": 1 },
+      "as_of_utc": { "type": "string", "minLength": 1 },
+      "max_age_seconds": { "type": "integer", "minimum": 1 },
+      "freshness": { "type": "string", "enum": ["fresh", "stale", "clock_skew", "unknown"] },
+      "evidence_sha256": { "type": "string", "minLength": 1 },
+      "proof_status": { "type": "string", "enum": ["documentation_only", "not_established", "unknown"] },
+      "live_network_called": { "const": false },
+      "scope_limitations": { "type": "string", "minLength": 1 }
+    }
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "schema": "crust-defai-local-fixtures/v1",
+  "pinned_clock_utc": "2026-12-28T00:00:00Z",
+  "default_max_age_seconds": 86400,
+  "note": "Benign synthetic local fixtures for DEFAI-06 read-only MCP conformance. Zero live RPC calls, real accounts, or funds.",
+  "fixtures": {
+    "fresh_raydium": {
+      "provider": "raydium",
+      "cluster": "local_fixture",
+      "source": "https://docs.raydium.io/user-flows/add-remove-liquidity",
+      "captured_at_utc": "2026-12-27T20:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": true,
+      "evidence_payload": "raydium-local-fixture-evidence-v1",
+      "evidence_sha256": "933c7fbcc9f7649386dc19e6d1d435263ea1cf3fff896f85f5935063a6b37fcc",
+      "proof_status": "not_established"
+    },
+    "fresh_orca": {
+      "provider": "orca",
+      "cluster": "local_fixture",
+      "source": "https://docs.orca.so/liquidity/getting-started/beginner-guide",
+      "captured_at_utc": "2026-12-27T22:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": true,
+      "evidence_payload": "orca-local-fixture-evidence-v1",
+      "evidence_sha256": "21f47d4d8bf116034eb80cb6d6c64428bb0b57b9ce32722af1ecbea334cec996",
+      "proof_status": "not_established"
+    },
+    "exact_cutoff_raydium": {
+      "provider": "raydium",
+      "cluster": "local_fixture",
+      "source": "https://docs.raydium.io/user-flows/add-remove-liquidity",
+      "captured_at_utc": "2026-12-27T00:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": true,
+      "evidence_payload": "raydium-local-fixture-evidence-v1",
+      "evidence_sha256": "933c7fbcc9f7649386dc19e6d1d435263ea1cf3fff896f85f5935063a6b37fcc",
+      "proof_status": "not_established"
+    },
+    "stale_raydium": {
+      "provider": "raydium",
+      "cluster": "local_fixture",
+      "source": "https://docs.raydium.io/user-flows/add-remove-liquidity",
+      "captured_at_utc": "2026-12-25T00:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": true,
+      "evidence_payload": "raydium-local-fixture-evidence-v1",
+      "evidence_sha256": "933c7fbcc9f7649386dc19e6d1d435263ea1cf3fff896f85f5935063a6b37fcc",
+      "proof_status": "not_established"
+    },
+    "clock_skew_orca": {
+      "provider": "orca",
+      "cluster": "local_fixture",
+      "source": "https://docs.orca.so/liquidity/getting-started/beginner-guide",
+      "captured_at_utc": "2026-12-28T06:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": true,
+      "evidence_payload": "orca-local-fixture-evidence-v1",
+      "evidence_sha256": "21f47d4d8bf116034eb80cb6d6c64428bb0b57b9ce32722af1ecbea334cec996",
+      "proof_status": "not_established"
+    },
+    "missing_evidence_raydium": {
+      "provider": "raydium",
+      "cluster": "local_fixture",
+      "source": "https://docs.raydium.io/user-flows/add-remove-liquidity",
+      "captured_at_utc": null,
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": false,
+      "evidence_payload": null,
+      "evidence_sha256": null,
+      "proof_status": "unknown"
+    },
+    "altered_evidence_orca": {
+      "provider": "orca",
+      "cluster": "local_fixture",
+      "source": "https://docs.orca.so/liquidity/getting-started/beginner-guide",
+      "captured_at_utc": "2026-12-27T22:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": false,
+      "evidence_present": true,
+      "evidence_payload": "orca-local-fixture-evidence-TAMPERED",
+      "evidence_sha256": "21f47d4d8bf116034eb80cb6d6c64428bb0b57b9ce32722af1ecbea334cec996",
+      "proof_status": "not_established"
+    },
+    "offline_provider_raydium": {
+      "provider": "raydium",
+      "cluster": "local_fixture",
+      "source": "https://docs.raydium.io/user-flows/add-remove-liquidity",
+      "captured_at_utc": "2026-12-27T20:00:00Z",
+      "max_age_seconds": 86400,
+      "offline": true,
+      "evidence_present": true,
+      "evidence_payload": "raydium-local-fixture-evidence-v1",
+      "evidence_sha256": "933c7fbcc9f7649386dc19e6d1d435263ea1cf3fff896f85f5935063a6b37fcc",
+      "proof_status": "not_established"
+    }
+  }
+}
