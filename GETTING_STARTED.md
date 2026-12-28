@@ -6,7 +6,7 @@
 
 This page uses short sentences. The full page is [README.md](README.md).
 
-It is also translated: [Deutsch](README.de.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md)
+It is also translated: [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/GETTING_STARTED.ja.md) · [한국어](docs/i18n/README.ko.md)
 
 > [!IMPORTANT]
 > The Crust language and tools are free to use under [Apache 2.0](LICENSING.md), including commercially. Crust is unaudited, so do not trust it with real funds yet.
@@ -87,7 +87,7 @@ This command runs the Lean check again. Exit code 0 means that the receipt is co
 
 The output must say `symbolic: proved` and `bytecode_verified: True`. This result is about this file only. It does not cover compute units, or the parts of Solana that Crust does not model.
 
-Crust can build 14 program shapes. To see them, run `./crust build --list-targets`.
+Crust can build 15 program shapes. To see them, run `./crust build --list-targets`.
 
 <a id="export"></a>
 
