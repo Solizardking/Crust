@@ -31,3 +31,7 @@ LEAN_PATH=. leanchecker ElasticUnits
 ```
 
 Five theorems checked; independent leanchecker replay exit 0. `award_valid`, `retire_valid` depend on propext, Classical.choice and Quot.sound; the remaining three are axiom-free. Model assumptions are explicit. No full program safety claim, real runtime replay, economic validation, original reBase parity or audit.
+
+## Local execution (not Devnet deployment)
+
+With `solders==0.29.0`, run `python replay.py /tmp/elastic-units-build/elastic_units.so` from this directory. Five fictional instructions (initialize, award twice, retire twice) were executed in a fresh in-process LiteSVM, using ephemeral test keys and precreated synthetic account storage. All five states matched the written expected snapshots; two runs produced identical JSON. Observed CU: 63, 79, 79, 91, 91. This does not exercise a real farm, real deposits, or payout. No network traffic or funds.
