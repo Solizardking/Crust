@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification dashboard · Crust</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="verification.css">
+<script defer src="verification.js"></script>
+<header><a href="/">CRUST</a><a href="evidence.html">Evidence guide ↗</a></header>
+<main>
+<small id="stamp">CRUST / RESEARCH</small>
+<h1>Verification dashboard</h1>
+<p>Explore individual claims at their recorded revisions. A replay may come from a maintainer. No entry certifies the whole compiler or its current build.</p>
+<div id="metrics"></div>
+<details id="compiler"><summary>Compiler feature index</summary>
+<p>Selected claims by topic. A missing link means the mapping is open. Tests and proofs apply only to the linked cases. Select an ID to see its scope.</p>
+<div id="features"></div></details>
+<form hidden role="search">
+<label>Search<input type="search" placeholder="Feature, author, ID…" id="query"></label>
+<label>Evidence<select id="kind"><option value="">All evidence</option></select></label>
+<label>Review<select id="level"><option value="">All levels</option></select></label>
+<label>Track<select id="track"><option value="">All tracks</option></select></label>
+<button type="reset">Reset</button></form>
+<p role="status" id="status">Loading evidence…</p>
+<noscript>Enable JavaScript or open the evidence guide above.</noscript>
+<section aria-label="Evidence records" id="rows"></section>
+<footer><a href="evidence-catalog.json">Source catalog ↗</a> · Counts reflect catalog classifications. Proof counts exclude prototypes. Expand a result for limits and checks.</footer>
+</main></html>
