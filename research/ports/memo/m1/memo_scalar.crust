@@ -1,0 +1,17 @@
+// PORT-01 M1: one ordinary two-byte Unicode scalar in a fictional record.
+// This is a Crust ABI model, not the SPL Memo ABI or logging implementation.
+program memo_scalar;
+account TextRecord {
+    first: u64,
+    second: u64,
+    always first <= 255;
+    always second <= 255;
+}
+instruction initialize(record: new TextRecord, a: u64, b: u64) {
+    require a >= 194 && a <= 223;
+    require b >= 128 && b <= 191;
+    record.first = a;
+    record.second = b;
+    ensure record.first == a;
+    ensure record.second == b;
+}
