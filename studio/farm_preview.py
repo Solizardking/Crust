@@ -238,7 +238,7 @@ def _handle_fixture_evidence(provider: str, cluster: str, as_of_utc: str, fixtur
             freshness="unknown",
             evidence_sha256="unknown",
             proof_status="unknown",
-            scope_limitations="Offline fixture failure; no live RPC or network fallback was attempted.",
+            scope_limitations="Offline fixture failure; evidence_sha256 is unknown and no live RPC or network fallback was attempted.",
         )
         return {
             "contract": CONTRACT_VERSION,
@@ -267,7 +267,7 @@ def _handle_fixture_evidence(provider: str, cluster: str, as_of_utc: str, fixtur
             freshness="unknown",
             evidence_sha256="unknown",
             proof_status="unknown",
-            scope_limitations="Required evidence payload or digest is missing; reported explicitly as unknown.",
+            scope_limitations="Required local fixture evidence payload or digest is missing; reported explicitly as unknown.",
         )
         return {
             "contract": CONTRACT_VERSION,
@@ -295,7 +295,7 @@ def _handle_fixture_evidence(provider: str, cluster: str, as_of_utc: str, fixtur
             freshness="unknown",
             evidence_sha256="unknown",
             proof_status="unknown",
-            scope_limitations="Fixture payload SHA-256 mismatch; tampered evidence refused.",
+            scope_limitations="Local fixture payload SHA-256 mismatch; tampered fixture evidence refused.",
         )
         return {
             "contract": CONTRACT_VERSION,
@@ -323,7 +323,7 @@ def _handle_fixture_evidence(provider: str, cluster: str, as_of_utc: str, fixtur
             freshness="stale",
             evidence_sha256=actual_hash,
             proof_status=fx.get("proof_status", "not_established"),
-            scope_limitations="Fixture evidence exceeded max_age_seconds; refused as stale.",
+            scope_limitations="Local fixture exceeded max_age_seconds; fail-closed refusal as stale (evidence_sha256 hashes local fixture payload only, not upstream docs bytes).",
         )
         return {
             "contract": CONTRACT_VERSION,
@@ -349,7 +349,7 @@ def _handle_fixture_evidence(provider: str, cluster: str, as_of_utc: str, fixtur
             freshness="clock_skew",
             evidence_sha256=actual_hash,
             proof_status=fx.get("proof_status", "not_established"),
-            scope_limitations="Reference clock precedes fixture capture timestamp; refused as clock_skew.",
+            scope_limitations="Reference clock precedes local fixture capture timestamp; fail-closed refusal as clock_skew (evidence_sha256 hashes local fixture payload only).",
         )
         return {
             "contract": CONTRACT_VERSION,
@@ -375,7 +375,7 @@ def _handle_fixture_evidence(provider: str, cluster: str, as_of_utc: str, fixtur
         freshness="fresh",
         evidence_sha256=actual_hash,
         proof_status=fx.get("proof_status", "not_established"),
-        scope_limitations="Synthetic local fixture only; no live on-chain farm verification or yield claim.",
+        scope_limitations="Synthetic local fixture only; evidence_sha256 hashes the local fixture payload string, not fetched upstream documentation or on-chain bytes.",
     )
     return {
         "contract": CONTRACT_VERSION,
@@ -418,7 +418,7 @@ def call(name, args):
             freshness=docs_freshness,
             evidence_sha256=docs_digest,
             proof_status="documentation_only",
-            scope_limitations="Curated documentation links only; no live APR, TVL, or farm addresses fetched.",
+            scope_limitations="Curated local provider metadata only; evidence_sha256 hashes the local curated metadata dictionary, not fetched upstream documentation bytes. Freshness is advisory in docs mode.",
         )
         return {
             "contract": CONTRACT_VERSION,
@@ -445,7 +445,7 @@ def call(name, args):
                 freshness=docs_freshness,
                 evidence_sha256=docs_digest,
                 proof_status="documentation_only",
-                scope_limitations="Manual review checklist only; zero on-chain account or permission inspection.",
+                scope_limitations="Manual review checklist only; evidence_sha256 hashes local curated metadata, not fetched upstream documentation bytes. Freshness is advisory in docs mode.",
             )
             return {
                 "contract": CONTRACT_VERSION,
@@ -489,7 +489,7 @@ def call(name, args):
             freshness=docs_freshness if evidence else "unknown",
             evidence_sha256=ev_digest,
             proof_status="not_established" if evidence else "unknown",
-            scope_limitations="Research index only; benchmark receipts are not deployed farm safety proofs.",
+            scope_limitations="Curated research index only; evidence_sha256 hashes the local curated evidence index payload, not fetched upstream documentation bytes. Freshness is advisory in docs mode.",
         )
         return {
             "contract": CONTRACT_VERSION,

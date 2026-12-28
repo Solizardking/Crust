@@ -26,6 +26,30 @@ class DefaiMcpConformanceTests(unittest.TestCase):
             self.assertTrue(tool["annotations"]["readOnlyHint"])
             self.assertFalse(tool["annotations"]["openWorldHint"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"])
+        schema_doc = json.loads((CONFORMANCE_DIR / "schemas" / "tool-contracts.schema.json").read_text(encoding="utf-8"))
+        self.assertEqual(tools, schema_doc["tools"])
+
+    def test_distinct_freshness_behavior_docs_vs_fixtures(self):
+        # Documentation mode: advisory freshness label while keeping curated docs readable
+        docs_stale = toolchain.call_tool("crust_farm_discover", {"as_of_utc": "2026-12-30T00:00:00Z"})
+        self.assertEqual(docs_stale["mode"], "documentation_only")
+        self.assertEqual(docs_stale["provenance"]["freshness"], "stale")
+        self.assertTrue(len(docs_stale["providers"]) == 2)
+        self.assertIn("not fetched upstream documentation bytes", docs_stale["provenance"]["scope_limitations"])
+
+        # Local fixture mode: fail-closed refusal when stale
+        fx_stale = toolchain.call_tool(
+            "crust_farm_evidence",
+            {
+                "provider": "raydium",
+                "cluster": "local_fixture",
+                "fixture_id": "stale_raydium",
+                "as_of_utc": PINNED_CLOCK,
+            },
+        )
+        self.assertEqual(fx_stale["status"], "refused_stale")
+        self.assertEqual(fx_stale["error_code"], "STALE_EVIDENCE")
+        self.assertEqual(fx_stale["evidence"], [])
 
     def test_every_tool_returns_complete_provenance_card(self):
         calls = [

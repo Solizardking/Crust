@@ -100,6 +100,13 @@ def run_suite(server_cmd: list[str]) -> dict:
         if not ok_list:
             failures.append(f"tools_list_readonly: unexpected tools or annotations: {sorted(names)}")
 
+        # 1b. Standalone contract schema artifact 1:1 parity with runtime tools/list
+        schema_doc = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+        ok_parity = tools == schema_doc.get("tools")
+        checks.append({"id": "tools_schema_parity", "pass": ok_parity})
+        if not ok_parity:
+            failures.append("tools_schema_parity: runtime tools/list does not match schemas/tool-contracts.schema.json")
+
         # 2. Fresh fixture (Raydium)
         r_fresh = client.request(
             "tools/call",
