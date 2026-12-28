@@ -1,6 +1,6 @@
 # Percolator × Crust: upstream assurance and reproducibility wave 2
 
-Status: proposed research track, not funded or activated. Independent collaboration; no upstream endorsement. No changes to deployed programs.
+Status: three owner-approved bounty slots opened, awaiting contributor activation. No payouts made. Independent collaboration; no upstream endorsement. No changes to deployed programs.
 
 ## Source baseline (2026-12-28 UTC)
 
@@ -29,13 +29,13 @@ Status: proposed research track, not funded or activated. Independent collaborat
 
 Formula: hours = slots × assumed seconds per slot / 3600. Retain exact slot counts; label wall-clock conversions as estimates and give the date/source of any measurement. Do not change timing constants based on this table.
 
-## Proposed contributor slots (owner approval required)
+## Owner-approved contributor slots
 
-- **PL-12 — Timing documentation and arithmetic receipt.** Produce a documentation-only PR with explicit units, example conversions, source references, and independent arithmetic confirmation. Start with the table above; no changes to protocol constants.
-- **PL-13 — Reproducible evidence manifest.** Define a portable manifest for existing benign build and proof artifacts with exact commits, toolchain versions, artifact sizes and digests. Independently verify a small local synthetic artifact fixture, and document failed/skipped checks. No live program interaction.
-- **PL-14 — Promise catalog and Crust evidence boundary.** Produce a concise cross-reference, with an original fictional bounded integer example in Crust illustrating the difference between implementation, stated property, model check, and compiled-byte evidence. Document unsupported claims. No real protocol state, transaction or vulnerability tests.
+- **[PL-12 (#931)](https://github.com/Solizardking/Crust/issues/931) — Timing documentation and arithmetic receipt.** Produce a documentation-only PR with explicit units, example conversions, source references, and independent arithmetic confirmation. Start with the table above; no changes to protocol constants.
+- **[PL-13 (#932)](https://github.com/Solizardking/Crust/issues/932) — Reproducible evidence manifest.** Define a portable manifest for existing benign build and proof artifacts with exact commits, toolchain versions, artifact sizes and digests. Independently verify a small local synthetic artifact fixture, and document failed/skipped checks. No live program interaction.
+- **[PL-14 (#933)](https://github.com/Solizardking/Crust/issues/933) — Promise catalog and Crust evidence boundary.** Produce a concise cross-reference, with an original fictional bounded integer example in Crust illustrating the difference between implementation, stated property, model check, and compiled-byte evidence. Document unsupported claims. No real protocol state, transaction or vulnerability tests.
 
-Suggested reward: 0.25 SOL per slot (0.75 SOL total), subject to explicit owner confirmation and ledger reconciliation. Deadline to be agreed at activation. No funds committed by this document. Contributors should star and fork Crust before requesting activation; one active funded slot per person. Preserve existing award terms. Submit signed-off PRs with provenance, licensing, AI disclosure, limitations and independently reproducible evidence. No private keys, live target testing, exploit reproduction, signing, broadcasting, deployment or automatic payouts. Claims only through the official portal when opened by the owner.
+Owner approved 0.25 SOL per slot (0.75 SOL total) on December 27 ET; deadline January 6, 2027. Ledger reconciliation pending; no escrow or payment. Contributors should star and fork Crust before requesting activation; one active funded slot per person. Preserve existing award terms. Submit signed-off PRs with provenance, licensing, AI disclosure, limitations and independently reproducible evidence. No private keys, live target testing, exploit reproduction, signing, broadcasting, deployment or automatic payouts. Claims only through the official portal when opened by the owner.
 
 ## Review gates
 
