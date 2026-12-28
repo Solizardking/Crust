@@ -61,10 +61,11 @@ def ready_blockhash(port, deployment_slot, timeout=90):
         time.sleep(0.5)
 
 
-def simulate(port, encoded, min_slot, idx, expected, logname):
+def simulate(port, encoded, min_slot, idx, expected, logname, addresses=None):
+    options = ({"accounts": {"addresses": addresses, "encoding": "base64"}} if addresses else {})
     reply = rpc(port, "simulateTransaction", encoded,
                 {"encoding": "base64", "sigVerify": False,
-                 "commitment": "finalized", "minContextSlot": min_slot})
+                 "commitment": "finalized", "minContextSlot": min_slot, **options})
     slot = reply["context"]["slot"]
     result = reply["value"]
     if slot < min_slot or result["err"] != expected:
@@ -77,8 +78,28 @@ def simulate(port, encoded, min_slot, idx, expected, logname):
     return result
 
 
+def verify_image(port, program, image):
+    from solders.pubkey import Pubkey
+    loader = Pubkey.from_string("BPFLoaderUpgradeab1e11111111111111111111111")
+    programdata, _ = Pubkey.find_program_address([bytes(program)], loader)
+    acc = rpc(port, "getAccountInfo", str(program), {"encoding": "base64"})["value"]
+    if (not acc or not acc["executable"] or acc["owner"] != str(loader)
+            or base64.b64decode(acc["data"][0], validate=True)
+            != struct.pack("<I", 2) + bytes(programdata)):
+        raise RuntimeError("unexpected genesis Program account")
+    payload = rpc(port, "getAccountInfo", str(programdata), {"encoding": "base64"})["value"]
+    if not payload or payload["executable"] or payload["owner"] != str(loader):
+        raise RuntimeError("unexpected genesis ProgramData account")
+    raw = base64.b64decode(payload["data"][0], validate=True)
+    if len(raw) < 45 or raw[:4] != struct.pack("<I", 3) or raw[45:] != image:
+        raise RuntimeError("genesis ProgramData does not contain the exact ELF")
+    deployment_slot = struct.unpack_from("<Q", raw, 4)[0]
+    return deployment_slot
+
+
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--suite", action="store_true")
     p.add_argument("--agave-version", choices=("4.3.2", "4.4.2", "4.5.2"), default="4.3.2")
     p.add_argument("--validator", required=True)
     p.add_argument("--elf", type=Path, required=True)
@@ -116,11 +137,16 @@ def main():
     with tempfile.TemporaryDirectory(prefix="crust-agave-", dir=logs) as tmp:
         root = Path(tmp)
         logname = logs / ("validator-" + root.name + ".log")
+        extra = []
+        if a.suite:
+            from native import agave_suite
+            suite = agave_suite.build()
+            extra = agave_suite.genesis(root, suite[0], suite[1])
         with logname.open("w", encoding="utf-8") as log:
             child = subprocess.Popen([str(validator), "--ledger", str(root / "ledger"),
                 "--bind-address", "127.0.0.1", "--rpc-port", str(port),
                 "--faucet-port", "19900", "--dynamic-port-range", "20000-20100",
-                "--mint", str(payer), "--bpf-program", str(program), str(elf)],
+                "--mint", str(payer), "--bpf-program", str(program), str(elf), *extra],
                 cwd=root, stdout=log, stderr=subprocess.STDOUT)
             try:
                 for _ in range(60):
@@ -138,20 +164,7 @@ def main():
                 if version_rpc.get("solana-core") != a.agave_version:
                     raise RuntimeError("unexpected local RPC version")
                 genesis = rpc(port, "getGenesisHash")
-                loader = Pubkey.from_string("BPFLoaderUpgradeab1e11111111111111111111111")
-                programdata, _ = Pubkey.find_program_address([bytes(program)], loader)
-                acc = rpc(port, "getAccountInfo", str(program), {"encoding": "base64"})["value"]
-                if (not acc or not acc["executable"] or acc["owner"] != str(loader)
-                        or base64.b64decode(acc["data"][0], validate=True)
-                        != struct.pack("<I", 2) + bytes(programdata)):
-                    raise RuntimeError("unexpected genesis Program account")
-                payload = rpc(port, "getAccountInfo", str(programdata), {"encoding": "base64"})["value"]
-                if not payload or payload["executable"] or payload["owner"] != str(loader):
-                    raise RuntimeError("unexpected genesis ProgramData account")
-                raw = base64.b64decode(payload["data"][0], validate=True)
-                if len(raw) < 45 or raw[:4] != struct.pack("<I", 3) or raw[45:] != image:
-                    raise RuntimeError("genesis ProgramData does not contain the exact ELF")
-                deployment_slot = struct.unpack_from("<Q", raw, 4)[0]
+                deployment_slot = verify_image(port, program, image)
                 first_slot, first_hash = ready_blockhash(port, deployment_slot)
                 cases = fixtures()
                 max_units = 0
@@ -164,7 +177,10 @@ def main():
                     result = simulate(port, base64.b64encode(bytes(tx)).decode(),
                                       slot, idx, expected, logname)
                     max_units = max(max_units, result.get("unitsConsumed") or 0)
-                print(json.dumps({"schema": "crust/agave-replay/v1", "agave": version_rpc,
+                extended = {}
+                if a.suite:
+                    extended["programs"] = agave_suite.run(port, payer, suite, logname)
+                print(json.dumps({**extended, "schema": "crust/agave-suite/v1" if a.suite else "crust/agave-replay/v1", "agave": version_rpc,
                     "programdata_slot": deployment_slot, "first_blockhash_slot": first_slot,
                     "genesis": genesis, "elf_sha256": PIN, "cases": len(cases),
                     "matched": len(cases), "max_units_consumed": max_units,

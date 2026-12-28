@@ -12,7 +12,12 @@ cd "$(dirname "$0")/.."
   exit 2
 }
 python3.12 --version
-dir=$(mktemp -d)
+if [[ "${CRUST_SUITE:-0}" == 1 ]]; then
+  mkdir -p "$HOME/Crust-replays"
+  dir=$(mktemp -d "$HOME/Crust-replays/agave-$version.XXXXXXXX")
+else
+  dir=$(mktemp -d)
+fi
 echo "Replay directory: $dir"
 git rev-parse HEAD | tee "$dir/revision.txt"
 if [[ "$version" != 4.3.2 ]]; then
@@ -44,5 +49,11 @@ py="$dir/venv/bin/python"
 "$py" -m pip install --only-binary=:all: -r native/requirements-replay.txt
 "$py" -m crustcli compile native/examples/checked_debit.crust --target sbpf-canary --out "$dir/checked-debit.so"
 shasum -a 256 "$dir/checked-debit.so" | tee "$dir/elf.sha256"
-"$py" -m native.agave_replay --agave-version "$version" --validator "$validator" \
+set --
+if [[ "${CRUST_SUITE:-0}" == 1 ]]; then
+  "$py" scripts/check_program_library.py | tee "$dir/library.json"
+  "$py" -m unittest discover -s tests -p 'test_agave_suite.py'
+  set -- --suite
+fi
+"$py" -m native.agave_replay "$@" --agave-version "$version" --validator "$validator" \
   --elf "$dir/checked-debit.so" --log-dir "$dir/logs" | tee "$dir/replay.txt"
