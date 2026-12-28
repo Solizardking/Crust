@@ -24,3 +24,8 @@ general lifetime inference across functions, returned references, branching,
 loops, reborrowing, generics, heap representation, or native code generation.
 A real language integration needs a separately reviewed ownership semantics,
 control-flow inference, and a soundness argument before enabling it by default.
+
+## Diagnostics
+
+Every rejection carries a 1-based line and column, printed as `file:line:col: error: ...`.
+The position is the name or operation being checked, or the unexpected token for syntax errors.

@@ -32,3 +32,19 @@ class OwnershipPreview(unittest.TestCase):
     def test_repeat_determinism(self):
         text="{ own a; borrow a as b { use b; } }"
         self.assertEqual(check(text),check(text))
+
+    def test_diagnostics_point_at_the_source(self):
+        cases = {
+            "{\n  own a;\n  drop a;\n  use a;\n}": (4, 7),
+            "{\n own a; // note\n borrow mut a as r {\n   borrow a as q { }\n }\n}": (4, 11),
+            "{ own a; move a as\n a; }": (2, 2),
+            "{ fly a; }": (1, 3),
+            "{ own a b; }": (1, 9),
+            "{\n own $; }": (2, 6),
+            "{ own a": (1, 8),
+            "{ own a; } x": (1, 12),
+        }
+        for source, where in cases.items():
+            with self.subTest(source=source), self.assertRaises(CompileError) as caught:
+                check(source)
+            self.assertEqual((caught.exception.line, caught.exception.col), where)
