@@ -2,8 +2,8 @@
 # Apple Silicon only. Use a fresh virtual environment and a temporary local ledger.
 set -euo pipefail
 version=${1-4.3.2}
-if [[ $# -gt 1 || ( "$version" != 4.3.2 && "$version" != 4.5.2 ) ]]; then
-  echo "Usage: bash $0 [4.3.2|4.5.2]" >&2
+if [[ $# -gt 1 || ( "$version" != 4.3.2 && "$version" != 4.4.2 && "$version" != 4.5.2 ) ]]; then
+  echo "Usage: bash $0 [4.3.2|4.4.2|4.5.2]" >&2
   exit 2
 fi
 cd "$(dirname "$0")/.."
@@ -15,16 +15,16 @@ python3.12 --version
 dir=$(mktemp -d)
 echo "Replay directory: $dir"
 git rev-parse HEAD | tee "$dir/revision.txt"
-if [[ "$version" == 4.5.2 ]]; then
-  # Upstream publishes only Linux binaries for this release.
+if [[ "$version" != 4.3.2 ]]; then
+  # For 4.5.2 upstream publishes only Linux binaries for this release.
   validator=${AGAVE_VALIDATOR:-$(command -v solana-test-validator || true)}
   if [[ ! -f "$validator" || ! -x "$validator" ]]; then
-    echo "Set AGAVE_VALIDATOR to a trusted local 4.5.2 solana-test-validator executable." >&2
+    echo "Set AGAVE_VALIDATOR to a trusted local $version solana-test-validator executable." >&2
     exit 2
   fi
   actual=$("$validator" --version)
-  if [[ "$actual" != "solana-test-validator 4.5.2 "* ]]; then
-    echo "Expected solana-test-validator 4.5.2, found $actual" >&2
+  if [[ "$actual" != "solana-test-validator $version "* ]]; then
+    echo "Expected solana-test-validator $version, found $actual" >&2
     exit 2
   fi
 else

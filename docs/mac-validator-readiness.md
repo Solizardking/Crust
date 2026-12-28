@@ -36,7 +36,10 @@ solana --url https://api.devnet.solana.com cluster-version
 These queries identify the remote cluster only. See [Solana clusters](https://solana.com/docs/references/clusters)
 and [Agave operator requirements](https://docs.anza.xyz/operations/requirements).
 
-## Optional 4.5.2 comparison
+## Optional local comparisons
+
+For an installed 4.4.2 validator run `bash scripts/mac_agave_canary.sh 4.4.2`.
+This records a separate result and cannot satisfy the 4.5.2 check.
 
 The [4.5.2 release](https://github.com/anza-xyz/agave/releases/tag/v4.5.2) lists
 Linux binaries only. On Apple Silicon, use a trusted local build of the exact

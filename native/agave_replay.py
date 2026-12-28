@@ -79,7 +79,7 @@ def simulate(port, encoded, min_slot, idx, expected, logname):
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--agave-version", choices=("4.3.2", "4.5.2"), default="4.3.2")
+    p.add_argument("--agave-version", choices=("4.3.2", "4.4.2", "4.5.2"), default="4.3.2")
     p.add_argument("--validator", required=True)
     p.add_argument("--elf", type=Path, required=True)
     p.add_argument("--rpc-port", type=int, default=18899)
