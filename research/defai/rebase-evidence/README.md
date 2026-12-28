@@ -14,8 +14,7 @@ a deposit instruction.
 
 All citations are pinned to `rebasedag/rebase-protocol` commit
 `b64a930710c4918caf6441d06aec89397a7c2de0` (2026-12-28), reviewed
-2026-12-28 UTC (submission date; corrected from an earlier draft that
-said 2026-12-29 UTC, which was the local calendar date at submission). Each cited file's SHA-256 is recorded in
+2026-12-28 UTC. Each cited file's SHA-256 is recorded in
 [`matrix.json`](matrix.json), so a reader can verify they are reading the same
 text. The `rebase.ag/docs` landing page named in the issue was not used as a
 citation because its text could not be extracted during this review; every
