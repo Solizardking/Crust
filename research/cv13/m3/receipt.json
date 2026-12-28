@@ -1,0 +1,12 @@
+{
+  "balance_state_sha256": "b8342b254cd045c6cdd71333bb83f5172821aa152c2610d3e1bc64f998202a35",
+  "generated_source_sha256": "83ac7533b0b17d4e3d70891f425bade7088e64ef31075f61070c28ff14b9d5af",
+  "native_balance_fields_matched": 3,
+  "ordinary_captured_transactions": 1,
+  "persisted_observation_reopen_matches": true,
+  "projection_sha256": "fef30c3e21fb1b7a2b8f1dde178adfa36c404ddfed8d07ee17cb7132888cbbee",
+  "same_interpreter_generated_python_and_native_values": true,
+  "schema": "crust/cv13-m3-native-observation/v0",
+  "scope": "Fixed local test faucet arithmetic projection and indexed observation storage; no account ownership reconstruction, transaction execution, signatures, bank or network consensus.",
+  "slot": 754
+}
