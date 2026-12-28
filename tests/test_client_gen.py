@@ -4,8 +4,9 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from compiler.anchor_idl import load_idl, parse_idl
-from compiler.client_gen import write_clients
+from compiler.anchor_idl import AnchorIdlError, load_idl, parse_idl
+from compiler.client_gen import emit_sdk_ts, write_clients, write_sdk_client
+from compiler.program import idl, parse_program
 from native.anchor_client import encode_instruction
 from native.schedule_b_reference import schedule_b_idl
 
@@ -62,6 +63,36 @@ class ClientGenTests(unittest.TestCase):
                     ["cargo", "test"], cwd=written["rust_manifest"].parent,
                     capture_output=True, text=True)
                 self.assertEqual(tested.returncode, 0, tested.stderr)
+
+
+class SdkClientTests(unittest.TestCase):
+    """``client-gen --sdk``. What the client does is tested in sdk/typescript/test/typed.test.ts."""
+
+    def test_the_example_client_is_up_to_date(self):
+        made = idl(parse_program((ROOT / "examples/programs/pay_once.crust").read_text(encoding="utf-8")))
+        self.assertEqual(emit_sdk_ts(made, "../../src/index.ts"),
+                         (ROOT / "sdk/typescript/examples/clients/pay_once.ts").read_text(encoding="utf-8"))
+
+    def test_every_example_program_gets_a_client(self):
+        from compiler.program import is_program
+        for path in sorted((ROOT / "examples").rglob("*.crust")):
+            source = path.read_text(encoding="utf-8")
+            if is_program(source) and "standalone program" not in source:
+                with self.subTest(path.name):
+                    self.assertIn("TypedApp<", emit_sdk_ts(idl(parse_program(source))))
+
+    def test_what_the_sdk_cannot_do_is_refused(self):
+        made = idl(parse_program((ROOT / "examples/programs/escrow.crust").read_text(encoding="utf-8")))
+        wrong_type = {**made, "types": [{**made["types"][0], "type": {"kind": "struct", "fields": [{"name": "x", "type": "u8"}]}}]}
+        for bad, message in ((parse_idl(made).to_manifest(), "needs the .idl.json"), ([], "needs the .idl.json"),
+                             (wrong_type, "supports u64 and pubkey"),
+                             ({**made, "metadata": {**made["metadata"], "abi": "crust-standalone-raw"}}, "standalone")):
+            with self.subTest(message), self.assertRaisesRegex(AnchorIdlError, message):
+                emit_sdk_ts(bad)
+        with tempfile.TemporaryDirectory() as tmp:
+            write_sdk_client(made, Path(tmp))
+            with self.assertRaisesRegex(AnchorIdlError, "refusing to overwrite"):
+                write_sdk_client(made, Path(tmp))
 
 
 class CliClientGenTests(unittest.TestCase):

@@ -24,6 +24,14 @@ The CPI crate only packs bytes and metas. It does not sign, open RPC,
 or deploy. Variable-length arguments are rejected rather than guessed.
 Existing files are kept unless `--force` is set.
 
+For a program you compile with `crust program`, `--sdk` writes one
+TypeScript file with types for the [Crust SDK](../sdk/README.md#a-typed-client-for-your-program)
+instead. It takes the `.idl.json` file, and the SDK does the encoding:
+
+```sh
+crust client-gen build/my_program.idl.json --sdk --out-dir clients
+```
+
 The Schedule B fixture uses the same path after
 `python3 -m crustcli idl-import fixtures/anchor/schedule_b.idl.json --json`.
 

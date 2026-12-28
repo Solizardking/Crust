@@ -1,0 +1,404 @@
+{
+ "schema": "crust/sdk-vector/v1",
+ "example": "invoices",
+ "source_sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+ "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+ "program_id": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+ "idl": {
+  "address": "",
+  "metadata": {
+   "name": "pay_once",
+   "version": "0.1.0",
+   "spec": "0.1.0"
+  },
+  "instructions": [
+   {
+    "name": "open",
+    "discriminator": [
+     228,
+     220,
+     155,
+     71,
+     199,
+     189,
+     60,
+     45
+    ],
+    "accounts": [
+     {
+      "name": "fund",
+      "writable": true,
+      "signer": true
+     },
+     {
+      "name": "owner",
+      "signer": true
+     }
+    ],
+    "args": []
+   },
+   {
+    "name": "deposit",
+    "discriminator": [
+     242,
+     35,
+     198,
+     137,
+     82,
+     225,
+     242,
+     182
+    ],
+    "accounts": [
+     {
+      "name": "fund",
+      "writable": true
+     },
+     {
+      "name": "from",
+      "writable": true,
+      "signer": true
+     },
+     {
+      "name": "system_program",
+      "address": "11111111111111111111111111111111"
+     }
+    ],
+    "args": [
+     {
+      "name": "amount",
+      "type": "u64"
+     }
+    ]
+   },
+   {
+    "name": "pay",
+    "discriminator": [
+     119,
+     18,
+     216,
+     65,
+     192,
+     117,
+     122,
+     220
+    ],
+    "accounts": [
+     {
+      "name": "fund",
+      "writable": true
+     },
+     {
+      "name": "owner",
+      "writable": true,
+      "signer": true
+     },
+     {
+      "name": "to",
+      "writable": true
+     },
+     {
+      "name": "invoice_mark",
+      "writable": true,
+      "pda": {
+       "seeds": [
+        {
+         "kind": "account",
+         "path": "fund"
+        },
+        {
+         "kind": "const",
+         "value": [
+          119,
+          18,
+          216,
+          65,
+          192,
+          117,
+          122,
+          220
+         ]
+        },
+        {
+         "kind": "arg",
+         "path": "invoice"
+        }
+       ]
+      }
+     },
+     {
+      "name": "system_program",
+      "address": "11111111111111111111111111111111"
+     }
+    ],
+    "args": [
+     {
+      "name": "invoice",
+      "type": "pubkey"
+     },
+     {
+      "name": "amount",
+      "type": "u64"
+     }
+    ]
+   }
+  ],
+  "accounts": [
+   {
+    "name": "Fund",
+    "discriminator": [
+     62,
+     128,
+     183,
+     208,
+     91,
+     31,
+     212,
+     209
+    ]
+   }
+  ],
+  "types": [
+   {
+    "name": "Fund",
+    "type": {
+     "kind": "struct",
+     "fields": [
+      {
+       "name": "owner",
+       "type": "pubkey"
+      },
+      {
+       "name": "paid",
+       "type": "u64"
+      }
+     ]
+    }
+   }
+  ],
+  "errors": [
+   {
+    "code": 5,
+    "name": "AlreadyUsed",
+    "msg": "this ID was used before"
+   },
+   {
+    "code": 6000,
+    "name": "Require6000",
+    "msg": "required: owner == fund.owner"
+   },
+   {
+    "code": 6001,
+    "name": "Require6001",
+    "msg": "required: amount > 0"
+   }
+  ]
+ },
+ "account": {
+  "type": "Fund",
+  "space": 48,
+  "reserve": "1224960",
+  "holder": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+  "authority": "32yASQhjaN92oqm9krddA1DHpSpWtW9iMiVUU8ZCNAhE",
+  "data": "3e80b7d05b1fd4d1cd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653990200000000000000",
+  "fields": {
+   "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+   "paid": "2"
+  }
+ },
+ "stored": [
+  {
+   "after": 1,
+   "owner": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "3e80b7d05b1fd4d1cd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f7653990000000000000000",
+   "fields": {
+    "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+    "paid": "0"
+   }
+  },
+  {
+   "after": 2,
+   "owner": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "3e80b7d05b1fd4d1cd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f76539900ca9a3b00000000",
+   "fields": {
+    "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+    "paid": "1000000000"
+   }
+  },
+  {
+   "after": 4,
+   "owner": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "3e80b7d05b1fd4d1cd5c1b8b90f89fc676ee0f1fc5d98f151ec01e19fb507820e3b911cb1f765399005ed0b200000000",
+   "fields": {
+    "owner": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+    "paid": "3000000000"
+   }
+  }
+ ],
+ "sent": [
+  {
+   "name": "create",
+   "program_id": "11111111111111111111111111111111",
+   "data": "0000000000b112000000000030000000000000003ed100fcab47c1dcb96a028cf7aeaf941f5b04dd840837b6ac7d3cd4f6ac91cb",
+   "accounts": [
+    {
+     "address": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+     "signer": true,
+     "writable": true
+    },
+    {
+     "address": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+     "signer": true,
+     "writable": true
+    }
+   ],
+   "code": null,
+   "error": null
+  },
+  {
+   "name": "open",
+   "program_id": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "e4dc9b47c7bd3c2d",
+   "accounts": [
+    {
+     "address": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+     "signer": true,
+     "writable": true
+    },
+    {
+     "address": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+     "signer": true,
+     "writable": false
+    }
+   ],
+   "code": 0,
+   "error": null
+  },
+  {
+   "name": "deposit",
+   "program_id": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "f223c68952e1f2b600f2052a01000000",
+   "accounts": [
+    {
+     "address": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+     "signer": true,
+     "writable": true
+    },
+    {
+     "address": "11111111111111111111111111111111",
+     "signer": false,
+     "writable": false
+    }
+   ],
+   "code": 0,
+   "error": null
+  },
+  {
+   "name": "pay",
+   "program_id": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "7712d841c0757adcbb43c379a1154eb8d8205e9d4599eba65d3919f94fd28709baf1b7992a20629d00ca9a3b00000000",
+   "accounts": [
+    {
+     "address": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+     "signer": true,
+     "writable": true
+    },
+    {
+     "address": "7hRPSHVPd8PMgDpeweoqQLYhYXuULcf2Kj1pbo74nYNh",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "4w8JyFUTaLjsFJ6tvpB62W4XXVcGexLLW5YNpGQycJo3",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "11111111111111111111111111111111",
+     "signer": false,
+     "writable": false
+    }
+   ],
+   "code": 0,
+   "error": null
+  },
+  {
+   "name": "pay",
+   "program_id": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "7712d841c0757adcbb43c379a1154eb8d8205e9d4599eba65d3919f94fd28709baf1b7992a20629d00ca9a3b00000000",
+   "accounts": [
+    {
+     "address": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+     "signer": true,
+     "writable": true
+    },
+    {
+     "address": "7hRPSHVPd8PMgDpeweoqQLYhYXuULcf2Kj1pbo74nYNh",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "4w8JyFUTaLjsFJ6tvpB62W4XXVcGexLLW5YNpGQycJo3",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "11111111111111111111111111111111",
+     "signer": false,
+     "writable": false
+    }
+   ],
+   "code": 5,
+   "error": "this ID was used before"
+  },
+  {
+   "name": "pay",
+   "program_id": "5ED83A2bph4FjtPKL3BL3SEDAoJNKuio9Np9q7CkYUPU",
+   "data": "7712d841c0757adcb7efe9250bbf93a91c12070cae82a3ff686c83fb50a0db43b28ba79553fec8130094357700000000",
+   "accounts": [
+    {
+     "address": "6zmVkQ1DV1JdjnPSS4ZiHTtowGA9saxQ7MWfFQkWasoA",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "Epe3EQZhY5L3w5LMroupmigt8yWrWmszLaDZEDFanofn",
+     "signer": true,
+     "writable": true
+    },
+    {
+     "address": "7hRPSHVPd8PMgDpeweoqQLYhYXuULcf2Kj1pbo74nYNh",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "AxhY1qFjVbXsPPPhBt9vwzeXJ4L97EqikR7SYsbJaBsE",
+     "signer": false,
+     "writable": true
+    },
+    {
+     "address": "11111111111111111111111111111111",
+     "signer": false,
+     "writable": false
+    }
+   ],
+   "code": 0,
+   "error": null
+  }
+ ]
+}

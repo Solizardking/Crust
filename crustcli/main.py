@@ -579,10 +579,14 @@ def _cmd_idl_export(args) -> int:
 
 
 def _cmd_client_gen(args) -> int:
-    from compiler.abi_manifest import load_manifest
+    from compiler.abi_manifest import load_json, load_manifest
     from compiler.anchor_idl import AnchorIdlError
-    from compiler.client_gen import write_clients
+    from compiler.client_gen import write_clients, write_sdk_client
     try:
+        if args.sdk:
+            written = write_sdk_client(load_json(args.abi), args.out_dir, args.sdk_import, force=args.force)
+            print(f"{args.abi}: wrote {written}")
+            return 0
         manifest = load_manifest(
             args.abi,
             abi_format=getattr(args, "abi_format", None),
@@ -1433,6 +1437,10 @@ def main(argv=None) -> int:
                         "use abi-1.0 for strict Rootbit ABI 1.0 parity)")
     p.add_argument("--out-dir", type=Path, required=True)
     p.add_argument("--force", action="store_true")
+    p.add_argument("--sdk", action="store_true",
+                   help="write one TypeScript file with types for the Crust SDK, from the .idl.json of crust program")
+    p.add_argument("--sdk-import", default="crust-sdk", metavar="PATH",
+                   help="where that file imports the SDK from (default crust-sdk)")
     p.set_defaults(func=_cmd_client_gen)
     p = sub.add_parser(
         "bench",

@@ -13,7 +13,7 @@ const vectors = readdirSync(folder).filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(new URL(f, folder), "utf8")));
 
 test("there is a vector for every example", () => {
-  assert.deepEqual(vectors.map((v) => v.example).sort(), ["agent_policy", "payments", "token_accounting"]);
+  assert.deepEqual(vectors.map((v) => v.example).sort(), ["agent_policy", "invoices", "payments", "token_accounting"]);
 });
 
 for (const v of vectors) {

@@ -85,6 +85,21 @@ class AppTest(unittest.TestCase):
                 app.instruction("release", {**accounts, name: A})
 
     @unittest.skipUnless(HAS_VM, "needs solders")
+    def test_the_mark_of_an_id_is_the_address_solana_derives(self):
+        from solders.pubkey import Pubkey
+        made = sdk.build(ROOT / "examples/programs/pay_once.crust")
+        app, pay = sdk.App(made.idl, A), next(i for i in made.idl["instructions"] if i["name"] == "pay")
+        accounts, args = {"fund": B, "owner": B, "to": B}, {"invoice": A, "amount": 1}
+        real = Pubkey.find_program_address([sdk.address_bytes(B), bytes(pay["discriminator"]), sdk.address_bytes(A)],
+                                           Pubkey(sdk.address_bytes(A)))[0]
+        self.assertEqual(app.instruction("pay", accounts, args).accounts[3].address, str(real))
+        for message, accounts, args in (("invoice_mark must be", {**accounts, "invoice_mark": A}, args),
+                                        ("missing value invoice", accounts, {"amount": 1}),
+                                        ("missing account fund", {"owner": B, "to": B}, args)):
+            with self.subTest(message), self.assertRaisesRegex(ValueError, message):
+                app.instruction("pay", accounts, args)
+
+    @unittest.skipUnless(HAS_VM, "needs solders")
     def test_the_vault_authority_is_the_one_solana_derives(self):
         from solders.pubkey import Pubkey
         for holder in (A, B, sdk.LocalVm.address("deal")):

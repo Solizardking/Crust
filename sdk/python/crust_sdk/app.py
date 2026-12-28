@@ -70,20 +70,27 @@ class App:
         self._fields = {t["name"]: [(f["name"], f["type"]) for f in t["type"]["fields"]] for t in idl["types"]}
 
     def instruction(self, name: str, accounts: dict[str, str], args: dict | None = None) -> Instruction:
-        """Fixed programs and the vault authority are filled in. Everything else must be given, and nothing extra."""
+        """Fixed programs and derived accounts are filled in. Everything else must be given, and nothing extra."""
         ins, args, given = _find(self._instructions, name, "instruction"), args or {}, dict(accounts)
-        metas, own = [], []
+        metas, types = [], {a["name"]: a["type"] for a in ins["args"]}
         for a in ins["accounts"]:
             if "address" in a:
                 key = given.pop(a["name"], a["address"])
                 if key != a["address"]:
                     raise ValueError(f"{name}: {a['name']} is always {a['address']}")
             elif "pda" in a:
-                holder = a["pda"]["seeds"][0]["path"]
-                if holder not in accounts:
-                    raise ValueError(f"{name}: missing account {holder}")
-                own.append(a["name"])
-                key = self.authority(accounts[holder])
+                seeds = []
+                for seed in a["pda"]["seeds"]:
+                    path, source = seed.get("path"), {"account": accounts, "arg": args}.get(seed["kind"])
+                    if seed["kind"] == "const":
+                        seeds.append(bytes(seed["value"]))
+                    elif source is None:
+                        raise ValueError(f"{name}: {a['name']} has an unsupported seed")
+                    elif path not in source:
+                        raise ValueError(f"{name}: missing {'account' if source is accounts else 'value'} {path}")
+                    else:
+                        seeds.append(_encode(path, "pubkey" if source is accounts else types[path], source[path]))
+                key = self.derive(*seeds)
                 if given.pop(a["name"], key) != key:
                     raise ValueError(f"{name}: {a['name']} must be {key}")
             elif a["name"] in given:
@@ -119,10 +126,16 @@ class App:
 
     def authority(self, holder: str) -> str:
         """The address that owns the token vaults of ``holder``. Only the program can approve its transfers."""
+        return self.derive(address_bytes(holder))
+
+    def derive(self, *seeds: bytes) -> str:
+        """The address this program derives from ``seeds``. Nobody has a key for it."""
+        if len(seeds) > 15 or any(len(s) > 32 for s in seeds):
+            raise ValueError("Solana takes at most 15 seeds of 32 bytes here")
         p = 2**255 - 19
         d = -121665 * pow(121666, -1, p) % p
         for bump in range(255, -1, -1):
-            raw = hashlib.sha256(address_bytes(holder) + bytes([bump]) + address_bytes(self.program_id)
+            raw = hashlib.sha256(b"".join(seeds) + bytes([bump]) + address_bytes(self.program_id)
                                  + b"ProgramDerivedAddress").digest()
             y = int.from_bytes(raw, "little") & (1 << 255) - 1
             square = (y * y - 1) * pow(d * y * y + 1, -1, p) % p

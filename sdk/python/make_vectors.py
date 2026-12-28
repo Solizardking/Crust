@@ -15,13 +15,13 @@ from unittest import mock
 HERE = Path(__file__).resolve().parent
 sys.path[0:0] = [str(HERE), str(HERE / "examples")]
 VECTORS = HERE.parent / "vectors"
-EXAMPLES = {"payments": "Deal", "token_accounting": "Deal", "agent_policy": "Budget"}
+EXAMPLES = {"payments": "Deal", "token_accounting": "Deal", "agent_policy": "Budget", "invoices": "Fund"}
 
 
 def vector(example: str) -> dict:
     from crust_sdk import LocalVm, build
     module, account, stored, send = importlib.import_module(example), EXAMPLES[example], [], LocalVm.send
-    address = LocalVm.address({"payments": "deal", "token_accounting": "deal", "agent_policy": "budget"}[example])
+    address = LocalVm.address({"payments": "deal", "token_accounting": "deal", "agent_policy": "budget", "invoices": "fund"}[example])
 
     def watched(vm, *instructions):
         """Send, then keep what the VM now stores in the example's account, if that changed."""
