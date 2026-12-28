@@ -35,3 +35,14 @@ solana --url https://api.devnet.solana.com cluster-version
 
 These queries identify the remote cluster only. See [Solana clusters](https://solana.com/docs/references/clusters)
 and [Agave operator requirements](https://docs.anza.xyz/operations/requirements).
+
+## Optional 4.5.2 comparison
+
+The [4.5.2 release](https://github.com/anza-xyz/agave/releases/tag/v4.5.2) lists
+Linux binaries only. On Apple Silicon, use a trusted local build of the exact
+version. Run `bash scripts/mac_agave_canary.sh 4.5.2` with solana-test-validator
+on PATH or set AGAVE_VALIDATOR to its absolute path. The script records the
+binary digest for comparison. This does not authenticate the local build.
+The harness checks both CLI and loopback RPC versions. A remote cluster
+version does not establish which executable is installed on the Mac.
+Compare replay.txt, elf.sha256 and validator.sha256 from separate runs.
