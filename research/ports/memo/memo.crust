@@ -1,0 +1,19 @@
+// PORT-01 M0: scalar classification preview for ordinary memo text.
+// It does not implement the instruction ABI or runtime logging.
+fn ascii_octet(b: u64) -> bool { b <= 127 }
+fn memo_ascii_2(a: u64, b: u64) -> bool { ascii_octet(a) && ascii_octet(b) }
+fn memo_ascii_4(a: u64, b: u64, c: u64, d: u64) -> bool {
+    memo_ascii_2(a, b) && memo_ascii_2(c, d)
+}
+
+// Ordinary UTF-8 scalar sequences, one Unicode scalar per call.
+fn continuation(b: u64) -> bool { b >= 128 && b <= 191 }
+fn scalar_2(a: u64, b: u64) -> bool {
+    a >= 194 && a <= 223 && continuation(b)
+}
+fn scalar_3(a: u64, b: u64, c: u64) -> bool {
+    continuation(b) && continuation(c) && ((a == 224 && b >= 160) || (a >= 225 && a <= 236) || (a == 237 && b <= 159) || (a >= 238 && a <= 239))
+}
+fn scalar_4(a: u64, b: u64, c: u64, d: u64) -> bool {
+    continuation(b) && continuation(c) && continuation(d) && ((a == 240 && b >= 144) || (a >= 241 && a <= 243) || (a == 244 && b <= 143))
+}
