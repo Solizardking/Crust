@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-28T02:21:55Z",
+  "snapshot": "2026-12-28T02:33:24Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1334,6 +1334,22 @@
           "reward_sol": 0.25,
           "references": [
             "https://github.com/Solizardking/Crust/issues/861#issuecomment-8129722159"
+          ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "NextBai",
+      "bounties": [
+        {
+          "slot_id": "DOCS-ZH-TW-01",
+          "title": "Traditional Chinese (Taiwan) README and getting started translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/924",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/924#issuecomment-8136829154"
           ]
         }
       ],
