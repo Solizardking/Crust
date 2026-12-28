@@ -1,0 +1,88 @@
+{
+  "ai_disclosure": "FIXTURE \u2014 no run took place.",
+  "artifacts": {
+    "generated_python": {
+      "bytes": 1500,
+      "deterministic_repeat": true,
+      "sha256": "be5fd4df82eaedecb3bb16c488ac0cd7d47cd62fcea1f8cfe86398b83b36395a"
+    },
+    "generated_rust": {
+      "bytes": 1200,
+      "deterministic_repeat": true,
+      "sha256": "353cbd8202133c6d920f7fa6e05b2752c4e6a8c3fddfd5dc5b30792635b39f98"
+    },
+    "host_cli_rs": {
+      "bytes": 2000,
+      "sha256": "74b1f87f7737d386d74407596a9c840a6c546bfcd46d03001772535921defb5f"
+    },
+    "journal_module_crust": {
+      "bytes": 1000,
+      "sha256": "71640f01dcf15d8fd70da53e7675c268ffa84ef5a9a358e645da02930b639c22"
+    },
+    "native_rust_cli_O0": {
+      "bytes": 3000000,
+      "deterministic_repeat": true,
+      "sha256": "7d37781c7d80eb88ead9cdd4b4e4f112b150c7e371a04f5ccccc1a5131792ba4",
+      "stripped_bytes": 300000
+    },
+    "native_rust_cli_O3": {
+      "bytes": 2900000,
+      "deterministic_repeat": true,
+      "sha256": "732e3c1a65e0a371bba84cc2ab3b03341f6d862d58c689f9b663bee33f8b5f83",
+      "stripped_bytes": 290000
+    }
+  },
+  "cli_smoke_checks": {
+    "malformed_cases": [
+      "<no-args>",
+      "summary abc 0"
+    ],
+    "malformed_rejected": 2,
+    "valid_single_calls": 3
+  },
+  "crust_base_commit": "0000000000000000000000000000000000000000",
+  "fixture": true,
+  "fixture_note": "FIXTURE \u2014 invented example values in the CV-04 receipt shape, present only to show the filled form. Every digest below is the SHA-256 of a labelled fixture string. Nothing here is a measurement and nothing here is CV-04 evidence.",
+  "integration_parity": {
+    "backends_compared": [
+      "python_reference",
+      "crust_interpreter",
+      "crust_emitted_python",
+      "crust_native_rust_O0",
+      "crust_native_rust_O3"
+    ],
+    "cases": 100,
+    "comparisons": 400,
+    "fixture_sha256": "f7a68e31dc5046fe8f2f53663a99dc3e99426b9009a4fcbc5be2e7fe98537396",
+    "mismatches": 0
+  },
+  "issue": 955,
+  "limitations": [
+    "FIXTURE \u2014 see fixture_note. The limitations of a real receipt in this shape are listed in receipt.template.json."
+  ],
+  "mutation_checks": {
+    "caught": 1,
+    "results": [
+      {
+        "caught": true,
+        "mutation": "fixture_mutation_example"
+      }
+    ],
+    "total": 1
+  },
+  "runs": {
+    "receipts_byte_identical": true,
+    "required_runs": 2,
+    "run_1_receipt_sha256": "282af0219879ff0cd8a3b39b10f7e1e22c840df63f590574836b1b9d2b88a5a8",
+    "run_2_receipt_sha256": "282af0219879ff0cd8a3b39b10f7e1e22c840df63f590574836b1b9d2b88a5a8"
+  },
+  "schema": "crust-client/cv04-native-replay-receipt/v1",
+  "slot": "CV-04",
+  "template": false,
+  "toolchain": {
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "host_target": "x86_64-unknown-linux-gnu",
+    "python": "3.12.16",
+    "rustc": "rustc 1.100.0 (0ef1bc386 2026-11-09)"
+  }
+}
