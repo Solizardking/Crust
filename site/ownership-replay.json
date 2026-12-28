@@ -1,0 +1,90 @@
+{
+  "accepted": 50,
+  "axioms": {
+    "CrustOwnership.consume_preserves": [
+      "propext"
+    ],
+    "CrustOwnership.end_exclusive_preserves": [
+      "propext"
+    ],
+    "CrustOwnership.end_shared_preserves": [
+      "propext"
+    ],
+    "CrustOwnership.exclusive_preserves": [
+      "propext"
+    ],
+    "CrustOwnership.initial_valid": [
+      "propext"
+    ],
+    "CrustOwnership.shared_preserves": [
+      "propext"
+    ],
+    "CrustOwnershipCorrespondence.accepted_step": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.env_run_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.env_step_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.lowering_value": [
+      "propext"
+    ],
+    "CrustOwnershipCorrespondence.run_preserves": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.run_refines": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.scope_empty": [
+      "propext"
+    ],
+    "CrustOwnershipCorrespondence.scope_local": [
+      "propext"
+    ],
+    "CrustOwnershipCorrespondence.scope_restore": [],
+    "CrustOwnershipCorrespondence.step_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.step_preserves": [
+      "propext"
+    ],
+    "CrustOwnershipCorrespondence.trace_complete": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "CrustOwnershipCorrespondence.trace_preserves": [
+      "propext"
+    ],
+    "CrustOwnershipCorrespondence.update_other": [
+      "propext"
+    ]
+  },
+  "baseline": "PASS 95 bounded single-resource Python/Lean transition comparisons",
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "max_length": 5,
+  "mutated_empty_trace_detected": true,
+  "rejected": 3856,
+  "sha256": {
+    "crustcli/ownership_model.py": "874fe3e2b73d1b9af08431aea71a5f1246d353b78d63e97ccc54eed152294db8",
+    "research/ownership-model/Correspondence.lean": "3bc00a5a56724fac7663843a7d4d127aa9c2c2c7176dad2db38408bdd1147fa8",
+    "research/ownership-model/Lexical.lean": "e2b18c11d6ccc75a093bc87dd12753f2bd3d7491370705527d2c7726146b7b71",
+    "research/ownership-model/check_correspondence.py": "6dcdbc2cb57f25f8cbd8789ae2659b81ee87ffe52a1d118155025b35dbecff6e",
+    "scripts/replay_ownership.py": "330e10c9c7703fb811e9f1a045ce8b1201f2b55d15c9d3a56efbb451c558fc63"
+  },
+  "traces": 3906
+}
