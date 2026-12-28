@@ -57,3 +57,6 @@ if [[ "${CRUST_SUITE:-0}" == 1 ]]; then
 fi
 "$py" -m native.agave_replay "$@" --agave-version "$version" --validator "$validator" \
   --elf "$dir/checked-debit.so" --log-dir "$dir/logs" | tee "$dir/replay.txt"
+if [[ "${CRUST_SUITE:-0}" == 1 ]]; then
+  "$py" scripts/summarize_agave.py "$dir/replay.txt" | tee "$dir/summary.json"
+fi
