@@ -17,6 +17,7 @@ from statistics import geometric_mean, median
 
 import run_race  # noqa: F401  (adds the harness to sys.path)
 from build_vs_run import builds, checks, measure
+from scoreboard_inputs import digest
 
 
 def main():
@@ -56,7 +57,7 @@ def main():
                     names = names[1:] + names[:1]
         if options.time:
             programs = {n: c for n, c in programs.items() if n in ("cq", *options.time)}
-        sha = {n: builds.digest(c[0]) for n, c in programs.items()}
+        sha = {n: digest(c[0]) for n, c in programs.items()}
         os.dup2(stdout, 1)
     medians = {k: {n: median(v) for n, v in row.items()} for k, row in times.items()}
     print(json.dumps({
