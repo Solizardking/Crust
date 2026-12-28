@@ -99,6 +99,7 @@ def verify_image(port, program, image):
 
 def main():
     p = argparse.ArgumentParser()
+    p.add_argument("--cv08-db", type=Path)
     p.add_argument("--cv07", action="store_true")
     p.add_argument("--suite", action="store_true")
     p.add_argument("--agave-version", choices=("4.3.2", "4.4.2", "4.5.2"), default="4.3.2")
@@ -107,7 +108,7 @@ def main():
     p.add_argument("--rpc-port", type=int, default=18899)
     p.add_argument("--log-dir", type=Path, required=True)
     a = p.parse_args()
-    if a.cv07:
+    if a.cv07 or a.cv08_db:
         a.suite = True
     if not a.validator.strip():
         p.error("--validator is empty: install the selected official Agave version on a supported host and pass its executable path")
@@ -147,6 +148,11 @@ def main():
             if a.cv07:
                 from native import cv07
                 suite[1][cv07.POOL] = (suite[0]["amm"][0], agave_suite.pack(*cv07.STATE))
+            if a.cv08_db:
+                from native import cv08_agave
+                selected = cv08_agave.samples(a.cv08_db)
+                for _, address, data, *_ in selected:
+                    suite[1][address] = (suite[0]["amm"][0], data)
             extra = agave_suite.genesis(root, suite[0], suite[1])
         with logname.open("w", encoding="utf-8") as log:
             child = subprocess.Popen([str(validator), "--ledger", str(root / "ledger"),
@@ -189,6 +195,9 @@ def main():
                 if a.cv07:
                     extended["cv07"] = cv07.agave(port, payer, suite,
                         extended["programs"]["amm"]["deployment_slot"], logname)
+                if a.cv08_db:
+                    extended["cv08"] = cv08_agave.compare(port, payer, suite,
+                        extended["programs"]["amm"]["deployment_slot"], logname, selected)
                 print(json.dumps({**extended, "schema": "crust/agave-suite/v1" if a.suite else "crust/agave-replay/v1", "agave": version_rpc,
                     "programdata_slot": deployment_slot, "first_blockhash_slot": first_slot,
                     "genesis": genesis, "elf_sha256": PIN, "cases": len(cases),
