@@ -52,5 +52,80 @@ theorem accepted_step (s t : State) (op : Op) (h : next s op = some t) :
   · obtain ⟨⟨⟨hl, hr⟩, hw⟩, rfl⟩ := h
     exact .consume _ hl hr hw
 
+
+theorem step_complete (s t : State) (op : Op) (h : Step s op t) :
+    next s op = some t := by
+  cases h with
+  | shared hl hw => simp [next, hl, hw]
+  | exclusive hl hw hr => simp [next, hl, hw, hr]
+  | endShared hr => simp [next, Nat.ne_of_gt hr]
+  | endExclusive hw => simp [next, hw]
+  | consume hl hr hw => simp [next, hl, hr, hw]
+
+theorem step_preserves (s t : State) (op : Op) (hs : Valid s) (h : Step s op t) :
+    Valid t := by
+  cases h with
+  | shared hl hw => simp [Valid, hl, hw]
+  | exclusive hl _hw hr => simp [Valid, hl, hr]
+  | endShared _hr =>
+      obtain ⟨hw, hl⟩ := hs
+      unfold Valid
+      constructor
+      · intro h; simp [hw h]
+      · intro h; obtain ⟨hr', hw'⟩ := hl h; simp [hr', hw']
+  | endExclusive _hw =>
+      obtain ⟨_, hl⟩ := hs
+      unfold Valid
+      constructor
+      · simp
+      · intro h; exact ⟨(hl h).1, rfl⟩
+  | consume _hl hr hw => simp [Valid, hr, hw]
+
+def run (s : State) : List Op → Option State
+  | [] => some s
+  | op :: rest => (next s op).bind (fun t => run t rest)
+
+inductive Trace : State → List Op → State → Prop where
+  | nil (s : State) : Trace s [] s
+  | cons {s m t : State} {op : Op} {rest : List Op} :
+      Step s op m → Trace m rest t → Trace s (op :: rest) t
+
+theorem run_refines (ops : List Op) (s t : State)
+    (h : run s ops = some t) : Trace s ops t := by
+  induction ops generalizing s with
+  | nil =>
+      simp [run] at h
+      subst t
+      exact Trace.nil s
+  | cons op rest ih =>
+      cases hn : next s op with
+      | none => simp [run, hn] at h
+      | some m =>
+          have hr : run m rest = some t := by simpa [run, hn] using h
+          exact Trace.cons (accepted_step s m op hn) (ih m hr)
+
+theorem trace_preserves (s t : State) (ops : List Op)
+    (h : Trace s ops t) (hs : Valid s) : Valid t := by
+  induction h with
+  | nil => exact hs
+  | cons hstep _ ih => exact ih (step_preserves _ _ _ hs hstep)
+
+theorem run_preserves (ops : List Op) (s t : State)
+    (hs : Valid s) (h : run s ops = some t) : Valid t :=
+  trace_preserves s t ops (run_refines ops s t h) hs
+
+theorem trace_complete (s t : State) (ops : List Op)
+    (h : Trace s ops t) : run s ops = some t := by
+  induction h with
+  | nil => rfl
+  | cons hstep _ ih => simp [run, step_complete _ _ _ hstep, ih]
+
+#print axioms step_complete
+#print axioms step_preserves
+#print axioms run_refines
+#print axioms trace_preserves
+#print axioms run_preserves
+#print axioms trace_complete
+
 #print axioms accepted_step
 end CrustOwnershipCorrespondence

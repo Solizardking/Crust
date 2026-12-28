@@ -28,3 +28,15 @@ the two implementations across 95 bounded single-resource transitions.
 The checker end-to-end regression tests also pass. This is executable
 differential correspondence, not a proof of the Python interpreter or
 parser, nor an unbounded proof that Python equals Lean.
+
+## Unbounded single-resource trace refinement
+
+The executable Lean model now has bidirectional correspondence with the
+declarative transition relation and preserves the invariant on **every finite
+trace**, by induction on the operation list, starting from any valid state.
+There is no bounded enumeration premise in these theorems. The seven checked
+correspondence declarations are accepted_step, step_complete, step_preserves,
+run_refines, trace_preserves, run_preserves, trace_complete, all depending only
+on the standard Lean axioms. This does not lift the bounded Python comparison
+to a proof of the Python parser/interpreter, lexical name environments,
+multi-resource moves, general lifetime inference, or generated native code.
