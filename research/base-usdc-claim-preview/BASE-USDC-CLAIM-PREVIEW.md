@@ -19,3 +19,6 @@ Contributor request: https://github.com/Solizardking/Crust/issues/1128#issuecomm
 
 ## Check the preview
 Open base-usdc-preview.html from this directory. No server required. Review labels, keyboard navigation and disabled Base radio; no network or actual claim submission. The checked-in tests examine the markup and privacy/availability messaging. They are not a security audit or evidence of production readiness.
+
+## Independent review follow-up (gfoptm / NEUROLAB AI)
+Reviewer-reported Chromium/Playwright keyboard and no-network checks plus enlarged-text reflow and disabled cursor findings: https://github.com/Solizardking/Crust/pull/1169#issuecomment-8196666136. The revised preview explicitly ties the disabled state to the Base label in markup checks, adds text wrapping and fieldset shrinkability, and removes the pointer cursor from disabled controls. These are ordinary presentation changes only. Local static checks do not independently reproduce the browser or screen-reader results. Further exact-head review remains requested.
