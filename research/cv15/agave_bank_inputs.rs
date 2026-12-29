@@ -57,6 +57,7 @@ fn hash_inputs(bank: &Bank) -> Value {
         "parent_hash": bank.parent_hash().to_bytes(),
         "signature_count": bank.signature_count(),
         "last_blockhash": bank.last_blockhash().to_bytes(),
+        "accounts_lt_hash_words": acc.0.0.to_vec(),
         "accounts_lt_hash_checksum": acc.0.checksum().0,
         "bank_hash": bank.hash().to_bytes(),
     })
