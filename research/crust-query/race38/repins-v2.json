@@ -1,0 +1,28 @@
+{
+  "schema": "crust/cq-race38-repins/v1",
+  "status": "not_run",
+  "kova": {
+    "repo": "https://github.com/kovalang-org/kova",
+    "tag": "v0.3.0",
+    "commit": "63de13906e5e139070f46ab55ae739548c575c3f",
+    "sources_json_git_blob": "0ed4777831b69ef20b298076a41d373929df5a4c",
+    "builds_py_git_blob": "45b17e464774568f7cfd56086877166ff43a1ee1",
+    "checks_py_git_blob": "9f6b750c14b228053fe0501355a66ea3316b9706"
+  },
+  "kjq": {
+    "repo": "https://github.com/kovalang-org/kjq",
+    "tag": "v0.2.0",
+    "commit": "b1b6c7a372fe1db983377f1563d92520aab245d1"
+  },
+  "jq": {
+    "repo": "https://github.com/jqlang/jq",
+    "tag": "jq-1.8.2",
+    "commit": "34f7186b86743a083a589741b6cea95293524108",
+    "archive": "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz",
+    "archive_sha256": "71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"
+  },
+  "cq": {
+    "commit": "b6840c4b48e4a7d543bb826dfcbcbc66f98d2444"
+  },
+  "scope": "New comparison pins only; no new executable or timing result. Historical receipts remain unchanged."
+}

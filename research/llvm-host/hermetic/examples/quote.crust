@@ -1,0 +1,9 @@
+// Constant-product exact-in quote, rounded down. Wide products trap.
+fn floor_div(n: u64, d: u64) -> u64 { n / d }
+
+fn quote(amount_in: u64, reserve_in: u64, reserve_out: u64) -> u64 {
+    assert(reserve_in > 0 && reserve_out > 0);
+    let out = floor_div(amount_in * reserve_out, reserve_in + amount_in);
+    assert(out < reserve_out);
+    out
+}

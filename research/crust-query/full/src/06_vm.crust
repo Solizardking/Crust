@@ -1,0 +1,1476 @@
+// CQ Full — 06_vm.crust: 100% non-recursive explicit-stack backtracking jq VM + builtins + entry points.
+//
+// Return modes on cs (4 words/frame: [0]=ret_pc, [1]=saved_a, [2]=mode, [3]=aux_info):
+//   0 = normal def/closure return (aux_info = saved_usp + 1 if > 0)
+//   1 = return from UNTIL cond -> aux_info = aux_meta offset [cur, cond_pc, next_pc, saved_fs]
+//   2 = return from UPDATE .field/.[idx] rhs -> aux_info = [ukind, uopk, ukey, old_val_slot]
+//   3 = return from UNTIL next -> aux_info = aux_meta offset [cur, cond_pc, next_pc, saved_fs]
+//   4 = return from GROUP_BY key -> aux_info = aux_meta offset [arr, keys, idx, n, fpc]
+//   5 = return from WITH_ENTRIES -> aux_info = aux_meta offset [src_obj, res_obj, idx, n, fpc, k_key, v_key]
+//   6 = return from ITER_UPDATE (.[] |=) -> aux_info = aux_meta offset [container, idx, n, opk, fpc]
+//   7 = return from SCALAR_UPDATE ((..|scalars) |=) -> aux_info = aux_meta offset [tstk_sp, vout_sp, fpc]
+
+fn cq_slot_get(hdr: words, stk: words, slot: u64) -> u64 {
+    stk[hdr[61] + slot * 2]
+}
+fn cq_slot_get_b(hdr: words, stk: words, slot: u64) -> u64 {
+    stk[hdr[61] + slot * 2 + 1]
+}
+fn cq_slot_set_undo(hdr: mut words, stk: mut words, slot: u64, va: u64, vb: u64) -> u64 {
+    let base = hdr[61];
+    let usp = hdr[62];
+    let uabs = hdr[59] + usp * 3;
+    assert(uabs + 3 <= hdr[60]);
+    stk[uabs] = slot;
+    stk[uabs + 1] = stk[base + slot * 2];
+    stk[uabs + 2] = stk[base + slot * 2 + 1];
+    hdr[62] = usp + 1;
+    stk[base + slot * 2] = va;
+    stk[base + slot * 2 + 1] = vb;
+    0
+}
+fn cq_slot_set_direct(hdr: words, stk: mut words, slot: u64, va: u64, vb: u64) -> u64 {
+    let base = hdr[61];
+    stk[base + slot * 2] = va;
+    stk[base + slot * 2 + 1] = vb;
+    0
+}
+fn cq_undo_to(hdr: mut words, stk: mut words, target_usp: u64) -> u64 {
+    let base = hdr[61];
+    let ubase = hdr[59];
+    let mut usp = hdr[62];
+    while usp > target_usp limit 20000000 {
+        usp = usp - 1;
+        let p = ubase + usp * 3;
+        let slot = stk[p];
+        stk[base + slot * 2] = stk[p + 1];
+        stk[base + slot * 2 + 1] = stk[p + 2];
+    }
+    hdr[62] = usp;
+    0
+}
+
+fn cq_binop_eval(hdr: mut words, heap: mut words, sbuf: mut bytes, stk: mut words, opk: u64, lhs: u64, rhs: u64) -> u64 {
+    if opk >= 30 && opk <= 35 {
+        let c = cq_val_cmp(hdr, heap, sbuf, stk, lhs, rhs);
+        let ok = if opk == 30 { c == 1 }
+                 else if opk == 31 { c != 1 }
+                 else if opk == 32 { c == 0 }
+                 else if opk == 33 { c <= 1 }
+                 else if opk == 34 { c == 2 }
+                 else { c >= 1 };
+        return if ok { cq_vtrue() } else { cq_vfalse() };
+    }
+    if opk == 61 { return if (cq_truthy(lhs) == 1) && (cq_truthy(rhs) == 1) { cq_vtrue() } else { cq_vfalse() }; }
+    if opk == 62 { return if (cq_truthy(lhs) == 1) || (cq_truthy(rhs) == 1) { cq_vtrue() } else { cq_vfalse() }; }
+    let tl = cq_vtag(lhs);
+    let tr = cq_vtag(rhs);
+    if opk == 22 {
+        if tl == 0 { return rhs; }
+        if tr == 0 { return lhs; }
+        if (tl == 3 || tl == 7) && (tr == 3 || tr == 7) {
+            return cq_vint(cq_iadd(cq_val_num_biased(hdr, heap, lhs), cq_val_num_biased(hdr, heap, rhs)));
+        }
+        if tl == 4 && tr == 4 { return cq_str_cat(hdr, heap, sbuf, lhs, rhs); }
+        if tl == 5 && tr == 5 {
+            let a = cq_arr_ensure_unique(hdr, heap, lhs);
+            return cq_arr_concat_inplace(hdr, heap, a, rhs);
+        }
+        if tl == 6 && tr == 6 {
+            let a = cq_obj_ensure_unique(hdr, heap, sbuf, lhs);
+            return cq_obj_merge_inplace(hdr, heap, sbuf, a, rhs);
+        }
+        assert(false);
+    }
+    if opk == 23 {
+        if (tl == 3 || tl == 7) && (tr == 3 || tr == 7) {
+            return cq_vint(cq_isub(cq_val_num_biased(hdr, heap, lhs), cq_val_num_biased(hdr, heap, rhs)));
+        }
+        assert(false);
+    }
+    if opk == 24 {
+        if (tl == 3 || tl == 7) && (tr == 3 || tr == 7) {
+            return cq_vint(cq_imul(cq_val_num_biased(hdr, heap, lhs), cq_val_num_biased(hdr, heap, rhs)));
+        }
+        if tl == 4 && tr == 3 {
+            let n = cq_vpay(rhs);
+            if n < cq_bias() { return cq_vnull(); }
+            return cq_str_repeat(hdr, heap, sbuf, lhs, n - cq_bias());
+        }
+        assert(false);
+    }
+    if opk == 25 {
+        if (tl == 3 || tl == 7) && (tr == 3 || tr == 7) {
+            let bl = cq_val_num_biased(hdr, heap, lhs);
+            let br = cq_val_num_biased(hdr, heap, rhs);
+            let bias = cq_bias();
+            let neg_l = bl < bias;
+            let neg_r = br < bias;
+            let ml = if neg_l { bias - bl } else { bl - bias };
+            let mr = if neg_r { bias - br } else { br - bias };
+            assert(mr > 0);
+            if ml % mr == 0 {
+                let q = ml / mr;
+                return cq_vint(if neg_l == neg_r { bias + q } else { bias - q });
+            }
+            let snum = if neg_l == neg_r { bias + ml } else { bias - ml };
+            return cq_num_new(hdr, heap, 0, snum, mr);
+        }
+        assert(false);
+    }
+    if opk == 26 {
+        if (tl == 3 || tl == 7) && (tr == 3 || tr == 7) {
+            return cq_vint(cq_irem_trunc(cq_val_num_biased(hdr, heap, lhs), cq_val_num_biased(hdr, heap, rhs)));
+        }
+        assert(false);
+    }
+    assert(false);
+    0
+}
+
+fn cq_sort_arr(hdr: mut words, heap: mut words, sbuf: bytes, stk: mut words, arr: u64) -> u64 {
+    let n = cq_arr_len(hdr, heap, arr);
+    let out_arr = cq_arr_new(hdr, heap, if n < 4 { 4 } else { n });
+    if n == 0 { return out_arr; }
+    let src = cq_arr_data(hdr, heap, arr);
+    let dst = cq_arr_data(hdr, heap, out_arr);
+    for i in 0 to n { heap[dst + i] = heap[src + i]; }
+    heap[hdr[33] + cq_vpay(out_arr) * 4 + 1] = n;
+    if n <= 1 { return out_arr; }
+    let tmp = hdr[60] + 500000;
+    let mut width = 1;
+    while width < n limit 32 {
+        let mut left = 0;
+        while left < n limit 2000000 {
+            let mid0 = left + width;
+            let mid = if mid0 < n { mid0 } else { n };
+            let r0 = left + width * 2;
+            let right = if r0 < n { r0 } else { n };
+            let mut i = left;
+            let mut j = mid;
+            let mut k = left;
+            while i < mid && j < right limit 2000000 {
+                let va = heap[dst + i];
+                let vb = heap[dst + j];
+                let leq = if cq_vtag(va) == 3 && cq_vtag(vb) == 3 {
+                    cq_vpay(va) <= cq_vpay(vb)
+                } else {
+                    cq_val_cmp(hdr, heap, sbuf, stk, va, vb) <= 1
+                };
+                if leq { stk[tmp + k] = va; i = i + 1; }
+                else { stk[tmp + k] = vb; j = j + 1; }
+                k = k + 1;
+            }
+            while i < mid limit 2000000 { stk[tmp + k] = heap[dst + i]; i = i + 1; k = k + 1; }
+            while j < right limit 2000000 { stk[tmp + k] = heap[dst + j]; j = j + 1; k = k + 1; }
+            for m in left to right { heap[dst + m] = stk[tmp + m]; }
+            left = right;
+        }
+        width = width * 2;
+    }
+    out_arr
+}
+
+fn cq_sort_by_keys(hdr: words, heap: words, sbuf: bytes, stk: mut words, keys: u64, idxs_base: u64, n: u64, tmp_base: u64) -> u64 {
+    if n <= 1 { return 0; }
+    let kd = cq_arr_data(hdr, heap, keys);
+    let mut width = 1;
+    while width < n limit 32 {
+        let mut left = 0;
+        while left < n limit 2000000 {
+            let mid0 = left + width;
+            let mid = if mid0 < n { mid0 } else { n };
+            let r0 = left + width * 2;
+            let right = if r0 < n { r0 } else { n };
+            let mut i = left;
+            let mut j = mid;
+            let mut k = left;
+            while i < mid && j < right limit 2000000 {
+                let ia = stk[idxs_base + i];
+                let ib = stk[idxs_base + j];
+                let ka = heap[kd + ia];
+                let kb = heap[kd + ib];
+                let leq = if cq_vtag(ka) == 3 && cq_vtag(kb) == 3 {
+                    cq_vpay(ka) <= cq_vpay(kb)
+                } else {
+                    cq_val_cmp(hdr, heap, sbuf, stk, ka, kb) <= 1
+                };
+                if leq { stk[tmp_base + k] = ia; i = i + 1; }
+                else { stk[tmp_base + k] = ib; j = j + 1; }
+                k = k + 1;
+            }
+            while i < mid limit 2000000 { stk[tmp_base + k] = stk[idxs_base + i]; i = i + 1; k = k + 1; }
+            while j < right limit 2000000 { stk[tmp_base + k] = stk[idxs_base + j]; j = j + 1; k = k + 1; }
+            for m in left to right { stk[idxs_base + m] = stk[tmp_base + m]; }
+            left = right;
+        }
+        width = width * 2;
+    }
+    0
+}
+
+fn cq_builtin_length(hdr: words, heap: words, sbuf: bytes, v: u64) -> u64 {
+    let t = cq_vtag(v);
+    if t == 0 { return cq_vint_u64(0); }
+    if t == 3 { return cq_vint_u64(cq_iabs(cq_vpay(v))); }
+    if t == 7 && cq_num_kind(hdr, heap, v) == 2 { return cq_vint_u64(0); }
+    if t == 4 { return cq_vint_u64(cq_str_len(hdr, heap, v)); }
+    if t == 5 { return cq_vint_u64(cq_arr_len(hdr, heap, v)); }
+    if t == 6 { return cq_vint_u64(cq_obj_len(hdr, heap, v)); }
+    assert(false);
+    0
+}
+
+fn cq_builtin_type(hdr: mut words, heap: mut words, sbuf: mut bytes, v: u64) -> u64 {
+    let t = cq_vtag(v);
+    if t == 0 {
+        let o = cq_sbuf_alloc(hdr, sbuf, 4);
+        sbuf[o]=110; sbuf[o+1]=117; sbuf[o+2]=108; sbuf[o+3]=108;
+        return cq_str_alloc_hdr(hdr, heap, o, 4);
+    }
+    if t == 1 || t == 2 {
+        let o = cq_sbuf_alloc(hdr, sbuf, 7);
+        sbuf[o]=98; sbuf[o+1]=111; sbuf[o+2]=111; sbuf[o+3]=108; sbuf[o+4]=101; sbuf[o+5]=97; sbuf[o+6]=110;
+        return cq_str_alloc_hdr(hdr, heap, o, 7);
+    }
+    if t == 3 || t == 7 {
+        let o = cq_sbuf_alloc(hdr, sbuf, 6);
+        sbuf[o]=110; sbuf[o+1]=117; sbuf[o+2]=109; sbuf[o+3]=98; sbuf[o+4]=101; sbuf[o+5]=114;
+        return cq_str_alloc_hdr(hdr, heap, o, 6);
+    }
+    if t == 4 {
+        let o = cq_sbuf_alloc(hdr, sbuf, 6);
+        sbuf[o]=115; sbuf[o+1]=116; sbuf[o+2]=114; sbuf[o+3]=105; sbuf[o+4]=110; sbuf[o+5]=103;
+        return cq_str_alloc_hdr(hdr, heap, o, 6);
+    }
+    if t == 5 {
+        let o = cq_sbuf_alloc(hdr, sbuf, 5);
+        sbuf[o]=97; sbuf[o+1]=114; sbuf[o+2]=114; sbuf[o+3]=97; sbuf[o+4]=121;
+        return cq_str_alloc_hdr(hdr, heap, o, 5);
+    }
+    let o = cq_sbuf_alloc(hdr, sbuf, 6);
+    sbuf[o]=111; sbuf[o+1]=98; sbuf[o+2]=106; sbuf[o+3]=101; sbuf[o+4]=99; sbuf[o+5]=116;
+    cq_str_alloc_hdr(hdr, heap, o, 6)
+}
+
+fn cq_builtin_add(hdr: mut words, heap: mut words, sbuf: mut bytes, arr: u64) -> u64 {
+    let n = cq_arr_len(hdr, heap, arr);
+    if n == 0 { return cq_vnull(); }
+    let d = cq_arr_data(hdr, heap, arr);
+    let mut first = 0;
+    while first < n && heap[d + first] == 0 limit 2000000 { first = first + 1; }
+    if first == n { return cq_vnull(); }
+    let v0 = heap[d + first];
+    let t0 = cq_vtag(v0);
+    if t0 == 3 || t0 == 7 {
+        let mut acc = cq_val_num_biased(hdr, heap, v0);
+        for i in first + 1 to n {
+            let vi = heap[d + i];
+            if vi != 0 { acc = cq_iadd(acc, cq_val_num_biased(hdr, heap, vi)); }
+        }
+        return cq_vint(acc);
+    }
+    if t0 == 4 {
+        let mut total = cq_str_len(hdr, heap, v0);
+        for i in first + 1 to n {
+            let vi = heap[d + i];
+            if vi != 0 { total = total + cq_str_len(hdr, heap, vi); }
+        }
+        let off = cq_sbuf_alloc(hdr, sbuf, total);
+        let mut p = off;
+        for i in first to n {
+            let vi = heap[d + i];
+            if vi != 0 {
+                let vo = cq_str_off(hdr, heap, vi);
+                let vl = cq_str_len(hdr, heap, vi);
+                for j in 0 to vl { sbuf[p + j] = sbuf[vo + j]; }
+                p = p + vl;
+            }
+        }
+        return cq_str_alloc_hdr(hdr, heap, off, total);
+    }
+    if t0 == 5 {
+        let mut total = cq_arr_len(hdr, heap, v0);
+        for i in first + 1 to n {
+            let vi = heap[d + i];
+            if vi != 0 { total = total + cq_arr_len(hdr, heap, vi); }
+        }
+        let res = cq_arr_new(hdr, heap, total);
+        let rd = cq_arr_data(hdr, heap, res);
+        let mut p = 0;
+        for i in first to n {
+            let vi = heap[d + i];
+            if vi != 0 {
+                let vd = cq_arr_data(hdr, heap, vi);
+                let vl = cq_arr_len(hdr, heap, vi);
+                for j in 0 to vl { heap[rd + p + j] = heap[vd + j]; }
+                p = p + vl;
+            }
+        }
+        heap[hdr[33] + cq_vpay(res) * 4 + 1] = total;
+        return res;
+    }
+    if t0 == 6 {
+        let mut est = 0;
+        for i in first to n {
+            let vi = heap[d + i];
+            if vi != 0 { est = est + cq_obj_len(hdr, heap, vi); }
+        }
+        let res = cq_obj_new(hdr, heap, est);
+        for i in first to n {
+            let vi = heap[d + i];
+            if vi != 0 { cq_obj_merge_inplace(hdr, heap, sbuf, res, vi); }
+        }
+        return res;
+    }
+    assert(false);
+    0
+}
+
+fn cq_builtin_reverse(hdr: mut words, heap: mut words, arr: u64) -> u64 {
+    let n = cq_arr_len(hdr, heap, arr);
+    let res = cq_arr_new(hdr, heap, n);
+    let src = cq_arr_data(hdr, heap, arr);
+    let dst = cq_arr_data(hdr, heap, res);
+    for i in 0 to n { heap[dst + i] = heap[src + n - 1 - i]; }
+    heap[hdr[33] + cq_vpay(res) * 4 + 1] = n;
+    res
+}
+
+fn cq_builtin_minmax(hdr: words, heap: words, sbuf: bytes, stk: mut words, arr: u64, want_max: u64) -> u64 {
+    let n = cq_arr_len(hdr, heap, arr);
+    if n == 0 { return cq_vnull(); }
+    let d = cq_arr_data(hdr, heap, arr);
+    let mut best = heap[d];
+    for i in 1 to n {
+        let vi = heap[d + i];
+        let cmp = if cq_vtag(vi) == 3 && cq_vtag(best) == 3 {
+            if cq_vpay(vi) < cq_vpay(best) { 0 } else if cq_vpay(vi) > cq_vpay(best) { 2 } else { 1 }
+        } else {
+            cq_val_cmp(hdr, heap, sbuf, stk, vi, best)
+        };
+        if (want_max == 1 && cmp == 2) || (want_max == 0 && cmp == 0) { best = vi; }
+    }
+    best
+}
+
+fn cq_builtin_explode(hdr: mut words, heap: mut words, sbuf: bytes, s: u64) -> u64 {
+    let off = cq_str_off(hdr, heap, s);
+    let slen = cq_str_len(hdr, heap, s);
+    let res = cq_arr_new(hdr, heap, slen);
+    let dst = cq_arr_data(hdr, heap, res);
+    let mut p = 0;
+    let mut cnt = 0;
+    while p < slen limit 20000000 {
+        let b0 = sbuf[off + p];
+        if b0 < 128 {
+            heap[dst + cnt] = cq_vint_u64(b0);
+            p = p + 1;
+        } else if b0 < 224 {
+            heap[dst + cnt] = cq_vint_u64((b0 - 192) * 64 + (sbuf[off + p + 1] - 128));
+            p = p + 2;
+        } else if b0 < 240 {
+            heap[dst + cnt] = cq_vint_u64((b0 - 224) * 4096 + (sbuf[off + p + 1] - 128) * 64 + (sbuf[off + p + 2] - 128));
+            p = p + 3;
+        } else {
+            heap[dst + cnt] = cq_vint_u64((b0 - 240) * 262144 + (sbuf[off + p + 1] - 128) * 4096 + (sbuf[off + p + 2] - 128) * 64 + (sbuf[off + p + 3] - 128));
+            p = p + 4;
+        }
+        cnt = cnt + 1;
+    }
+    heap[hdr[33] + cq_vpay(res) * 4 + 1] = cnt;
+    res
+}
+
+fn cq_builtin_implode(hdr: mut words, heap: mut words, sbuf: mut bytes, arr: u64) -> u64 {
+    let n = cq_arr_len(hdr, heap, arr);
+    let d = cq_arr_data(hdr, heap, arr);
+    let off0 = hdr[1];
+    let mut p = off0;
+    for i in 0 to n {
+        let cp = cq_vpay(heap[d + i]) - cq_bias();
+        if cp < 128 {
+            assert(p < len(sbuf)); sbuf[p] = cp; p = p + 1;
+        } else if cp < 2048 {
+            assert(p + 2 <= len(sbuf));
+            sbuf[p] = 192 + cp / 64;
+            sbuf[p + 1] = 128 + (cp % 64);
+            p = p + 2;
+        } else if cp < 65536 {
+            assert(p + 3 <= len(sbuf));
+            sbuf[p] = 224 + cp / 4096;
+            sbuf[p + 1] = 128 + ((cp / 64) % 64);
+            sbuf[p + 2] = 128 + (cp % 64);
+            p = p + 3;
+        } else {
+            assert(p + 4 <= len(sbuf));
+            sbuf[p] = 240 + cp / 262144;
+            sbuf[p + 1] = 128 + ((cp / 4096) % 64);
+            sbuf[p + 2] = 128 + ((cp / 64) % 64);
+            sbuf[p + 3] = 128 + (cp % 64);
+            p = p + 4;
+        }
+    }
+    hdr[1] = p;
+    cq_str_alloc_hdr(hdr, heap, off0, p - off0)
+}
+
+fn cq_builtin_flatten(hdr: mut words, heap: mut words, stk: mut words, arr: u64) -> u64 {
+    let res = cq_arr_new(hdr, heap, 16);
+    let sp0 = hdr[60];
+    let mut sp = sp0;
+    stk[sp] = arr; sp = sp + 1;
+    while sp > sp0 limit 20000000 {
+        sp = sp - 1;
+        let v = stk[sp];
+        if cq_vtag(v) == 5 {
+            let n = cq_arr_len(hdr, heap, v);
+            let d = cq_arr_data(hdr, heap, v);
+            for ii in 0 to n {
+                stk[sp] = heap[d + n - 1 - ii];
+                sp = sp + 1;
+            }
+        } else {
+            cq_arr_push_inplace(hdr, heap, res, v);
+        }
+    }
+    res
+}
+
+fn cq_builtin_join(hdr: mut words, heap: mut words, sbuf: mut bytes, stk: mut words, arr: u64, sep: u64) -> u64 {
+    let n = cq_arr_len(hdr, heap, arr);
+    if n == 0 { return cq_str_alloc_hdr(hdr, heap, 0, 0); }
+    let d = cq_arr_data(hdr, heap, arr);
+    let sepo = cq_str_off(hdr, heap, sep);
+    let sepl = cq_str_len(hdr, heap, sep);
+    let off0 = hdr[1];
+    let mut p = off0;
+    for i in 0 to n {
+        if i > 0 {
+            assert(p + sepl <= len(sbuf));
+            for j in 0 to sepl { sbuf[p + j] = sbuf[sepo + j]; }
+            p = p + sepl;
+        }
+        let vi = heap[d + i];
+        let ti = cq_vtag(vi);
+        if ti == 0 {
+            // null -> empty
+        } else if ti == 4 {
+            let vo = cq_str_off(hdr, heap, vi);
+            let vl = cq_str_len(hdr, heap, vi);
+            assert(p + vl <= len(sbuf));
+            for j in 0 to vl { sbuf[p + j] = sbuf[vo + j]; }
+            p = p + vl;
+        } else {
+            hdr[1] = p;
+            let sv = cq_val_to_json_str(hdr, heap, sbuf, stk, vi);
+            let vo = cq_str_off(hdr, heap, sv);
+            let vl = cq_str_len(hdr, heap, sv);
+            p = hdr[1];
+            if vo != p - vl {
+                assert(p + vl <= len(sbuf));
+                for j in 0 to vl { sbuf[p + j] = sbuf[vo + j]; }
+                p = p + vl;
+            }
+        }
+    }
+    hdr[1] = p;
+    cq_str_alloc_hdr(hdr, heap, off0, p - off0)
+}
+
+fn cq_vm_exec(hdr: mut words, heap: mut words, sbuf: mut bytes, prog: words, stk: mut words, out: mut bytes, start_dot: u64) -> u64 {
+    let cbase = hdr[50];
+    let vbase = hdr[56];
+    let csbase = hdr[57];
+    let fsbase = hdr[58];
+    let mut pc = 0;
+    let mut dot = start_dot;
+    let mut vs = 0;
+    let mut cs = 0;
+    let mut fs = 0;
+    let aux_meta = hdr[60] + 3500000;
+    let mut am_sp = 0;
+    let mut coll_sp = 0;
+    let coll_base = hdr[60] + 3000000;
+    let tstk = hdr[60] + 1000000;
+    let vout = hdr[60] + 2000000;
+    let mut bt = false;
+    let mut running = true;
+    hdr[62] = 0;
+
+    while running limit 2000000000 {
+        if bt {
+            bt = false;
+            if fs == 0 {
+                running = false;
+            } else {
+                fs = fs - 1;
+                let fp = fsbase + fs * 8;
+                let fk = stk[fp];
+                let fp_alt = stk[fp + 1];
+                let fp_dot = stk[fp + 2];
+                let fp_vs = stk[fp + 3];
+                let fp_cs = stk[fp + 4];
+                let fp_usp = stk[fp + 5];
+                let fa = stk[fp + 6];
+                let fb = stk[fp + 7];
+                if fk == 7 || fk == 12 {
+                    bt = true;
+                } else if fk == 1 {
+                    cq_undo_to(hdr, stk, fp_usp);
+                    dot = fp_dot; vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                } else if fk == 2 {
+                    let r_end = stk[fb];
+                    let r_step = stk[fb + 1];
+                    let nxt = cq_iadd(fa, r_step);
+                    let more = if (cq_is_neg(r_step) == 1) { nxt > r_end } else { nxt < r_end };
+                    cq_undo_to(hdr, stk, fp_usp);
+                    if more { stk[fp + 6] = nxt; fs = fs + 1; }
+                    dot = cq_vint(fa); vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                } else if fk == 3 {
+                    let alen = cq_arr_len(hdr, heap, fa);
+                    if fb < alen {
+                        cq_undo_to(hdr, stk, fp_usp);
+                        let elem = cq_arr_get(hdr, heap, fa, fb);
+                        stk[fp + 7] = fb + 1;
+                        fs = fs + 1;
+                        dot = elem; vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                    } else { bt = true; }
+                } else if fk == 4 {
+                    let olen = cq_obj_len(hdr, heap, fa);
+                    if fb < olen {
+                        cq_undo_to(hdr, stk, fp_usp);
+                        let elem = cq_obj_val_at(hdr, heap, fa, fb);
+                        stk[fp + 7] = fb + 1;
+                        fs = fs + 1;
+                        dot = elem; vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                    } else { bt = true; }
+                } else if fk == 6 {
+                    cq_undo_to(hdr, stk, fp_usp);
+                    coll_sp = fb;
+                    dot = fa; vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                } else if fk == 8 {
+                    if cq_slot_get(hdr, stk, fa) == 0 {
+                        cq_undo_to(hdr, stk, fp_usp);
+                        dot = cq_slot_get(hdr, stk, fb); vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                    } else { bt = true; }
+                } else if fk == 9 {
+                    cq_undo_to(hdr, stk, fp_usp);
+                    let fpc = cq_slot_get(hdr, stk, fb);
+                    let cp = csbase + cs * 4;
+                    stk[cp] = fp_alt; stk[cp + 1] = 0; stk[cp + 2] = 0; stk[cp + 3] = 0;
+                    cs = cs + 1;
+                    dot = fa; vs = fp_vs; pc = fpc;
+                } else if fk == 10 {
+                    cq_undo_to(hdr, stk, fp_usp);
+                    stk[fp] = 10; fs = fs + 1;
+                    let fpc = cq_slot_get(hdr, stk, fb);
+                    let cp = csbase + cs * 4;
+                    stk[cp] = fp_alt; stk[cp + 1] = 0; stk[cp + 2] = 0; stk[cp + 3] = 0;
+                    cs = cs + 1;
+                    dot = fa; vs = fp_vs; pc = fpc;
+                } else if fk == 11 {
+                    cq_undo_to(hdr, stk, fp_usp);
+                    if cq_slot_get(hdr, stk, fa) != 0 {
+                        dot = cq_slot_get_b(hdr, stk, fa);
+                        vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                    } else { bt = true; }
+                } else if fk == 5 {
+                    let tv = cq_vtag(fa);
+                    if tv == 5 {
+                        let alen = cq_arr_len(hdr, heap, fa);
+                        if fb < alen {
+                            cq_undo_to(hdr, stk, fp_usp);
+                            let child = cq_arr_get(hdr, heap, fa, fb);
+                            stk[fp + 7] = fb + 1;
+                            fs = fs + 1;
+                            dot = child; vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                        } else { bt = true; }
+                    } else if tv == 6 {
+                        let olen = cq_obj_len(hdr, heap, fa);
+                        if fb < olen {
+                            cq_undo_to(hdr, stk, fp_usp);
+                            let child = cq_obj_val_at(hdr, heap, fa, fb);
+                            stk[fp + 7] = fb + 1;
+                            fs = fs + 1;
+                            dot = child; vs = fp_vs; cs = fp_cs; pc = fp_alt;
+                        } else { bt = true; }
+                    } else { bt = true; }
+                } else { bt = true; }
+            }
+        } else {
+            let ip = cbase + pc * 4;
+            let op = prog[ip];
+            let a = prog[ip + 1];
+            let b = prog[ip + 2];
+            let c = prog[ip + 3];
+            pc = pc + 1;
+
+            if op == 1 { // EMIT
+                let mut p = hdr[7];
+                if hdr[17] == 1 && cq_vtag(dot) == 4 {
+                    p = cq_out_slice(out, p, sbuf, cq_str_off(hdr, heap, dot), cq_str_len(hdr, heap, dot));
+                } else {
+                    p = cq_out_value(hdr, heap, sbuf, stk, out, p, dot, hdr[16]);
+                }
+                p = cq_out_byte(out, p, 10);
+                hdr[7] = p;
+                bt = true;
+            } else if op == 2 { // RET
+                if cs == 0 {
+                    running = false;
+                } else {
+                    cs = cs - 1;
+                    let cp = csbase + cs * 4;
+                    let ret_pc = stk[cp];
+                    let ret_a = stk[cp + 1];
+                    let ret_mode = stk[cp + 2];
+                    let ret_aux = stk[cp + 3];
+                    if ret_mode == 0 {
+                        pc = ret_pc;
+                        if ret_aux > 0 { cq_undo_to(hdr, stk, ret_aux - 1); }
+                    } else if ret_mode == 2 { // UPDATE .field / .[idx]
+                        let ukind = stk[ret_aux];
+                        let uopk = stk[ret_aux + 1];
+                        let ukey = stk[ret_aux + 2];
+                        let oldv = stk[ret_aux + 3];
+                        let ures = if uopk == 39 { cq_binop_eval(hdr, heap, sbuf, stk, 22, oldv, dot) }
+                                   else if uopk == 40 { cq_binop_eval(hdr, heap, sbuf, stk, 23, oldv, dot) }
+                                   else { dot };
+                        if ukind == 1 {
+                            let o = cq_obj_ensure_unique(hdr, heap, sbuf, ret_a);
+                            cq_obj_set_inplace(hdr, heap, sbuf, o, ukey, ures);
+                            dot = o;
+                        } else {
+                            if cq_vtag(ret_a) == 5 {
+                                let arr = cq_arr_ensure_unique(hdr, heap, ret_a);
+                                let alen = cq_arr_len(hdr, heap, arr);
+                                let ib = cq_vpay(ukey);
+                                let idx = if ib < cq_bias() { alen - (cq_bias() - ib) } else { ib - cq_bias() };
+                                heap[cq_arr_data(hdr, heap, arr) + idx] = ures;
+                                dot = arr;
+                            } else {
+                                let o = cq_obj_ensure_unique(hdr, heap, sbuf, ret_a);
+                                cq_obj_set_inplace(hdr, heap, sbuf, o, ukey, ures);
+                                dot = o;
+                            }
+                        }
+                        if ret_aux + 4 == aux_meta + am_sp { am_sp = am_sp - 4; }
+                        pc = ret_pc;
+                    } else if ret_mode == 1 { // UNTIL cond returned
+                        let cur = stk[ret_aux];
+                        let cond_pc = stk[ret_aux + 1];
+                        let next_pc = stk[ret_aux + 2];
+                        fs = stk[ret_aux + 3];
+                        cq_undo_to(hdr, stk, stk[ret_aux + 4]);
+                        am_sp = stk[ret_aux + 5];
+                        if (cq_truthy(dot) == 1) {
+                            dot = cur;
+                            pc = ret_pc;
+                        } else {
+                            stk[cp] = ret_pc; stk[cp + 1] = 0; stk[cp + 2] = 3; stk[cp + 3] = ret_aux;
+                            cs = cs + 1;
+                            dot = cur;
+                            pc = next_pc;
+                            let _cc = cond_pc;
+                        }
+                    } else if ret_mode == 3 { // UNTIL next returned
+                        let cur = dot;
+                        let cond_pc = stk[ret_aux + 1];
+                        fs = stk[ret_aux + 3];
+                        cq_undo_to(hdr, stk, stk[ret_aux + 4]);
+                        am_sp = stk[ret_aux + 5];
+                        stk[ret_aux] = cur;
+                        stk[cp] = ret_pc; stk[cp + 1] = 0; stk[cp + 2] = 1; stk[cp + 3] = ret_aux;
+                        cs = cs + 1;
+                        dot = cur;
+                        pc = cond_pc;
+                    } else if ret_mode == 4 { // GROUP_BY key returned
+                        let arr = stk[ret_aux];
+                        let keys = stk[ret_aux + 1];
+                        let idx = stk[ret_aux + 2];
+                        let n = stk[ret_aux + 3];
+                        let fpc = stk[ret_aux + 4];
+                        let idxs_base = stk[ret_aux + 5];
+                        fs = stk[ret_aux + 6];
+                        heap[cq_arr_data(hdr, heap, keys) + idx] = dot;
+                        stk[idxs_base + idx] = idx;
+                        let nidx = idx + 1;
+                        if nidx < n {
+                            stk[ret_aux + 2] = nidx;
+                            stk[cp] = ret_pc; stk[cp + 1] = 0; stk[cp + 2] = 4; stk[cp + 3] = ret_aux;
+                            cs = cs + 1;
+                            dot = cq_arr_get(hdr, heap, arr, nidx);
+                            pc = fpc;
+                        } else {
+                            heap[hdr[33] + cq_vpay(keys) * 4 + 1] = n;
+                            cq_sort_by_keys(hdr, heap, sbuf, stk, keys, idxs_base, n, idxs_base + n);
+                            let d = cq_arr_data(hdr, heap, arr);
+                            let kd = cq_arr_data(hdr, heap, keys);
+                            let groups = cq_arr_new(hdr, heap, 4);
+                            let mut cur_grp = cq_arr_new(hdr, heap, 4);
+                            let mut prev_k = heap[kd + stk[idxs_base]];
+                            cq_arr_push_inplace(hdr, heap, cur_grp, heap[d + stk[idxs_base]]);
+                            for i in 1 to n {
+                                let ii = stk[idxs_base + i];
+                                let ki = heap[kd + ii];
+                                let same = if cq_vtag(ki) == 3 && cq_vtag(prev_k) == 3 {
+                                    cq_vpay(ki) == cq_vpay(prev_k)
+                                } else {
+                                    cq_val_cmp(hdr, heap, sbuf, stk, ki, prev_k) == 1
+                                };
+                                if !same {
+                                    cq_arr_push_inplace(hdr, heap, groups, cur_grp);
+                                    cur_grp = cq_arr_new(hdr, heap, 4);
+                                    prev_k = ki;
+                                }
+                                cq_arr_push_inplace(hdr, heap, cur_grp, heap[d + ii]);
+                            }
+                            cq_arr_push_inplace(hdr, heap, groups, cur_grp);
+                            dot = groups;
+                            pc = ret_pc;
+                        }
+                    } else if ret_mode == 5 { // WITH_ENTRIES returned
+                        let src_o = stk[ret_aux];
+                        let res_o = stk[ret_aux + 1];
+                        let idx = stk[ret_aux + 2];
+                        let n = stk[ret_aux + 3];
+                        let fpc = stk[ret_aux + 4];
+                        let k_key = stk[ret_aux + 5];
+                        let v_key = stk[ret_aux + 6];
+                        fs = stk[ret_aux + 7];
+                        let nk = cq_obj_get(hdr, heap, sbuf, dot, k_key);
+                        let nv = cq_obj_get(hdr, heap, sbuf, dot, v_key);
+                        cq_obj_set_inplace(hdr, heap, sbuf, res_o, nk, nv);
+                        let nidx = idx + 1;
+                        if nidx < n {
+                            stk[ret_aux + 2] = nidx;
+                            let ent = cq_obj_new(hdr, heap, 4);
+                            cq_obj_set_inplace(hdr, heap, sbuf, ent, k_key, cq_obj_key_at(hdr, heap, src_o, nidx));
+                            cq_obj_set_inplace(hdr, heap, sbuf, ent, v_key, cq_obj_val_at(hdr, heap, src_o, nidx));
+                            stk[cp] = ret_pc; stk[cp + 1] = 0; stk[cp + 2] = 5; stk[cp + 3] = ret_aux;
+                            cs = cs + 1;
+                            dot = ent;
+                            pc = fpc;
+                        } else {
+                            dot = res_o;
+                            pc = ret_pc;
+                        }
+                    } else if ret_mode == 6 { // ITER_UPDATE (.[] |=) returned
+                        let cont = stk[ret_aux];
+                        let idx = stk[ret_aux + 1];
+                        let n = stk[ret_aux + 2];
+                        let uopk = stk[ret_aux + 3];
+                        let fpc = stk[ret_aux + 4];
+                        let oldv = stk[ret_aux + 5];
+                        fs = stk[ret_aux + 6];
+                        let ures = if uopk == 39 { cq_binop_eval(hdr, heap, sbuf, stk, 22, oldv, dot) }
+                                   else if uopk == 40 { cq_binop_eval(hdr, heap, sbuf, stk, 23, oldv, dot) }
+                                   else { dot };
+                        let tt = cq_vtag(cont);
+                        if tt == 5 { heap[cq_arr_data(hdr, heap, cont) + idx] = ures; }
+                        else { heap[cq_obj_data(hdr, heap, cont) + idx * 2 + 1] = ures; }
+                        let nidx = idx + 1;
+                        if nidx < n {
+                            let nxtv = if tt == 5 { cq_arr_get(hdr, heap, cont, nidx) } else { cq_obj_val_at(hdr, heap, cont, nidx) };
+                            stk[ret_aux + 1] = nidx;
+                            stk[ret_aux + 5] = nxtv;
+                            stk[cp] = ret_pc; stk[cp + 1] = 0; stk[cp + 2] = 6; stk[cp + 3] = ret_aux;
+                            cs = cs + 1;
+                            dot = nxtv;
+                            pc = fpc;
+                        } else {
+                            dot = cont;
+                            pc = ret_pc;
+                        }
+                    } else if ret_mode == 7 { // SCALAR_UPDATE ((.. | scalars) |=) returned
+                        let mut tsp = stk[ret_aux];
+                        let mut vop = stk[ret_aux + 1];
+                        let fpc = stk[ret_aux + 2];
+                        let uopk = stk[ret_aux + 3];
+                        let oldv = stk[ret_aux + 4];
+                        fs = stk[ret_aux + 5];
+                        let ures = if uopk == 39 { cq_binop_eval(hdr, heap, sbuf, stk, 22, oldv, dot) }
+                                   else if uopk == 40 { cq_binop_eval(hdr, heap, sbuf, stk, 23, oldv, dot) }
+                                   else { dot };
+                        stk[vout + vop] = ures; vop = vop + 1;
+                        let mut jumped = false;
+                        while tsp > 0 && !jumped limit 20000000 {
+                            tsp = tsp - 3;
+                            let st = stk[tstk + tsp];
+                            let sv = stk[tstk + tsp + 1];
+                            if st == 0 {
+                                let tv = cq_vtag(sv);
+                                if tv == 5 {
+                                    let n = cq_arr_len(hdr, heap, sv);
+                                    let d = cq_arr_data(hdr, heap, sv);
+                                    stk[tstk + tsp] = 1; stk[tstk + tsp + 1] = n; stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                                    for ii in 0 to n {
+                                        stk[tstk + tsp] = 0; stk[tstk + tsp + 1] = heap[d + n - 1 - ii]; stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                                    }
+                                } else if tv == 6 {
+                                    let n = cq_obj_len(hdr, heap, sv);
+                                    stk[tstk + tsp] = 2; stk[tstk + tsp + 1] = sv; stk[tstk + tsp + 2] = n; tsp = tsp + 3;
+                                    for ii in 0 to n {
+                                        stk[tstk + tsp] = 0; stk[tstk + tsp + 1] = cq_obj_val_at(hdr, heap, sv, n - 1 - ii); stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                                    }
+                                } else {
+                                    stk[ret_aux] = tsp; stk[ret_aux + 1] = vop; stk[ret_aux + 4] = sv; stk[ret_aux + 5] = fs;
+                                    stk[cp] = ret_pc; stk[cp + 1] = 0; stk[cp + 2] = 7; stk[cp + 3] = ret_aux;
+                                    cs = cs + 1;
+                                    dot = sv;
+                                    pc = fpc;
+                                    jumped = true;
+                                }
+                            } else if st == 1 {
+                                let n = sv;
+                                let na = cq_arr_new(hdr, heap, n);
+                                let nd = cq_arr_data(hdr, heap, na);
+                                for ii in 0 to n { vop = vop - 1; heap[nd + n - 1 - ii] = stk[vout + vop]; }
+                                heap[hdr[33] + cq_vpay(na) * 4 + 1] = n;
+                                stk[vout + vop] = na; vop = vop + 1;
+                            } else {
+                                let orig = sv;
+                                let n = stk[tstk + tsp + 2];
+                                let no = cq_obj_new(hdr, heap, n);
+                                for ii in 0 to n {
+                                    vop = vop - 1;
+                                    let nv = stk[vout + vop];
+                                    cq_obj_set_inplace(hdr, heap, sbuf, no, cq_obj_key_at(hdr, heap, orig, n - 1 - ii), nv);
+                                }
+                                stk[vout + vop] = no; vop = vop + 1;
+                            }
+                        }
+                        if !jumped {
+                            dot = stk[vout];
+                            pc = ret_pc;
+                        }
+                    } else { assert(false); }
+                }
+            } else if op == 3 {
+                bt = true;
+            } else if op == 5 {
+                stk[vbase + vs] = dot; vs = vs + 1;
+            } else if op == 6 {
+                vs = vs - 1; dot = stk[vbase + vs];
+            } else if op == 7 {
+                dot = a;
+            } else if op == 8 {
+                dot = cq_slot_get(hdr, stk, a);
+            } else if op == 9 {
+                cq_slot_set_undo(hdr, stk, a, dot, 0);
+            } else if op == 12 {
+                if cq_vtag(dot) == 3 {
+                    let bv = cq_vpay(dot);
+                    dot = if bv == cq_bias() { cq_num_new(hdr, heap, 2, 0, 0) } else { cq_vint(cq_ineg(bv)) };
+                } else { assert(false); }
+            } else if op == 13 {
+                if cq_vtag(dot) == 0 { dot = cq_vnull(); }
+                else if cq_vtag(dot) == 6 { dot = cq_obj_get(hdr, heap, sbuf, dot, a); }
+                else { assert(false); }
+            } else if op == 14 {
+                vs = vs - 1;
+                let target = stk[vbase + vs];
+                let tt = cq_vtag(target);
+                if tt == 0 { dot = cq_vnull(); }
+                else if tt == 5 {
+                    let alen = cq_arr_len(hdr, heap, target);
+                    let ib = cq_vpay(dot);
+                    let bias = cq_bias();
+                    if ib < bias {
+                        let neg = bias - ib;
+                        dot = if neg > alen { cq_vnull() } else { cq_arr_get(hdr, heap, target, alen - neg) };
+                    } else {
+                        let idx = ib - bias;
+                        dot = if idx >= alen { cq_vnull() } else { cq_arr_get(hdr, heap, target, idx) };
+                    }
+                } else if tt == 6 {
+                    dot = cq_obj_get(hdr, heap, sbuf, target, dot);
+                } else { assert(false); }
+            } else if op == 15 {
+                let has_e = a >= 2;
+                let has_s = (a % 2) == 1;
+                let mut ev = 0;
+                let mut sv = 0;
+                if has_e { vs = vs - 1; ev = stk[vbase + vs]; }
+                if has_s { vs = vs - 1; sv = stk[vbase + vs]; }
+                vs = vs - 1;
+                let target = stk[vbase + vs];
+                let tt = cq_vtag(target);
+                if tt == 4 {
+                    let slen = cq_str_len(hdr, heap, target);
+                    let off = cq_str_off(hdr, heap, target);
+                    let bias = cq_bias();
+                    let mut sidx = 0;
+                    let mut eidx = slen;
+                    if has_s && sv != 0 {
+                        let sb = cq_vpay(sv);
+                        if sb < bias { let m = bias - sb; sidx = if m > slen { 0 } else { slen - m }; }
+                        else { let p = sb - bias; sidx = if p > slen { slen } else { p }; }
+                    }
+                    if has_e && ev != 0 {
+                        let eb = cq_vpay(ev);
+                        if eb < bias { let m = bias - eb; eidx = if m > slen { 0 } else { slen - m }; }
+                        else { let p = eb - bias; eidx = if p > slen { slen } else { p }; }
+                    }
+                    dot = if sidx >= eidx { cq_str_alloc_hdr(hdr, heap, 0, 0) }
+                          else { cq_str_alloc_hdr(hdr, heap, off + sidx, eidx - sidx) };
+                } else if tt == 5 {
+                    let alen = cq_arr_len(hdr, heap, target);
+                    let d = cq_arr_data(hdr, heap, target);
+                    let bias = cq_bias();
+                    let mut sidx = 0;
+                    let mut eidx = alen;
+                    if has_s && sv != 0 {
+                        let sb = cq_vpay(sv);
+                        if sb < bias { let m = bias - sb; sidx = if m > alen { 0 } else { alen - m }; }
+                        else { let p = sb - bias; sidx = if p > alen { alen } else { p }; }
+                    }
+                    if has_e && ev != 0 {
+                        let eb = cq_vpay(ev);
+                        if eb < bias { let m = bias - eb; eidx = if m > alen { 0 } else { alen - m }; }
+                        else { let p = eb - bias; eidx = if p > alen { alen } else { p }; }
+                    }
+                    let nlen = if sidx >= eidx { 0 } else { eidx - sidx };
+                    let res = cq_arr_new(hdr, heap, nlen);
+                    let rd = cq_arr_data(hdr, heap, res);
+                    for i in 0 to nlen { heap[rd + i] = heap[d + sidx + i]; }
+                    heap[hdr[33] + cq_vpay(res) * 4 + 1] = nlen;
+                    dot = res;
+                } else { assert(false); }
+            } else if op == 16 {
+                let tt = cq_vtag(dot);
+                if tt == 5 {
+                    let alen = cq_arr_len(hdr, heap, dot);
+                    if alen == 0 { bt = true; }
+                    else {
+                        if alen > 1 {
+                            let fp = fsbase + fs * 8;
+                            stk[fp] = 3; stk[fp + 1] = pc; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = dot; stk[fp + 7] = 1;
+                            fs = fs + 1;
+                        }
+                        dot = cq_arr_get(hdr, heap, dot, 0);
+                    }
+                } else if tt == 6 {
+                    let olen = cq_obj_len(hdr, heap, dot);
+                    if olen == 0 { bt = true; }
+                    else {
+                        if olen > 1 {
+                            let fp = fsbase + fs * 8;
+                            stk[fp] = 4; stk[fp + 1] = pc; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = dot; stk[fp + 7] = 1;
+                            fs = fs + 1;
+                        }
+                        dot = cq_obj_val_at(hdr, heap, dot, 0);
+                    }
+                } else { assert(false); }
+            } else if op == 17 {
+                let tv = cq_vtag(dot);
+                if tv == 5 || tv == 6 {
+                    let fp = fsbase + fs * 8;
+                    stk[fp] = 5; stk[fp + 1] = pc - 1; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = dot; stk[fp + 7] = 0;
+                    fs = fs + 1;
+                }
+            } else if op == 18 {
+                vs = vs - 1;
+                dot = cq_binop_eval(hdr, heap, sbuf, stk, a, stk[vbase + vs], dot);
+            } else if op == 19 {
+                cq_slot_set_direct(hdr, stk, b, 0, 0);
+                let fp = fsbase + fs * 8;
+                stk[fp] = 8; stk[fp + 1] = a; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = b; stk[fp + 7] = c;
+                fs = fs + 1;
+            } else if op == 20 {
+                if b == 1 {
+                    if (cq_truthy(dot) == 0) { bt = true; }
+                } else {
+                    if (cq_truthy(dot) == 1) { cq_slot_set_direct(hdr, stk, a, 1, 0); }
+                    else { bt = true; }
+                }
+            } else if op == 21 {
+                pc = a;
+            } else if op == 22 {
+                let fp = fsbase + fs * 8;
+                stk[fp] = 1; stk[fp + 1] = a; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = 0; stk[fp + 7] = 0;
+                fs = fs + 1;
+            } else if op == 23 {
+                pc = a;
+            } else if op == 24 {
+                if (cq_truthy(dot) == 0) { pc = a; }
+            } else if op == 25 {
+                let arr = cq_arr_new(hdr, heap, 8);
+                let fp = fsbase + fs * 8;
+                stk[fp] = 6; stk[fp + 1] = a; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = arr; stk[fp + 7] = coll_sp;
+                fs = fs + 1;
+                stk[coll_base + coll_sp] = arr;
+                coll_sp = coll_sp + 1;
+            } else if op == 26 {
+                cq_val_inc_rc(hdr, heap, dot);
+                cq_arr_push_inplace(hdr, heap, stk[coll_base + coll_sp - 1], dot);
+                bt = true;
+            } else if op == 27 {
+                // dot already set by COLL_DONE
+            } else if op == 28 {
+                cq_slot_set_undo(hdr, stk, a, cq_obj_new(hdr, heap, 4), 0);
+            } else if op == 29 {
+                let o = cq_obj_ensure_unique(hdr, heap, sbuf, cq_slot_get(hdr, stk, b));
+                cq_obj_set_inplace(hdr, heap, sbuf, o, a, dot);
+                cq_slot_set_undo(hdr, stk, b, o, 0);
+            } else if op == 30 {
+                let key = cq_slot_get(hdr, stk, a);
+                let o = cq_obj_ensure_unique(hdr, heap, sbuf, cq_slot_get(hdr, stk, b));
+                cq_obj_set_inplace(hdr, heap, sbuf, o, key, dot);
+                cq_slot_set_undo(hdr, stk, b, o, 0);
+            } else if op == 31 {
+                let o = cq_slot_get(hdr, stk, a);
+                if fs > 0 {
+                    // Preserve an independent copy on backtrack branches without mutating emitted objects.
+                    let olen = cq_obj_len(hdr, heap, o);
+                    let cp_o = cq_obj_new(hdr, heap, olen);
+                    for oi in 0 to olen {
+                        cq_obj_set_inplace(hdr, heap, sbuf, cp_o, cq_obj_key_at(hdr, heap, o, oi), cq_obj_val_at(hdr, heap, o, oi));
+                    }
+                    dot = cp_o;
+                } else {
+                    dot = o;
+                }
+            } else if op == 32 {
+                let fp = fsbase + fs * 8;
+                stk[fp] = 7; stk[fp + 1] = a; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = 1; stk[fp + 7] = 0;
+                fs = fs + 1;
+            } else if op == 33 {
+                let mut k = fs;
+                let mut done_t = false;
+                while k > 0 && !done_t limit 1000000 {
+                    k = k - 1;
+                    let fp = fsbase + k * 8;
+                    if stk[fp] == 7 && stk[fp + 6] == 1 {
+                        stk[fp + 6] = 0;
+                        done_t = true;
+                    }
+                }
+            } else if op == 34 {
+                let errv = dot;
+                let mut found_h = false;
+                while fs > 0 && !found_h limit 1000000 {
+                    fs = fs - 1;
+                    let fp = fsbase + fs * 8;
+                    if stk[fp] == 7 && stk[fp + 6] == 1 {
+                        cq_undo_to(hdr, stk, stk[fp + 5]);
+                        vs = stk[fp + 3]; cs = stk[fp + 4];
+                        dot = errv;
+                        pc = stk[fp + 1];
+                        found_h = true;
+                    }
+                }
+                if !found_h { hdr[13] = 1; hdr[14] = errv; running = false; }
+            } else if op == 35 { // CALL_DEF(didx, arg_slots_off, sdot)
+                let dabs = hdr[51] + (a - 1) * 8;
+                let entry_pc = prog[dabs + 3];
+                let pslot_off = prog[dabs + 6];
+                let arity = prog[dabs + 2];
+                let saved_usp = hdr[62];
+                if arity > 0 {
+                    dot = cq_slot_get(hdr, stk, c);
+                    for i in 0 to arity {
+                        let src_slot = prog[b + 1 + i];
+                        let dst_slot = prog[pslot_off + 1 + i];
+                        cq_slot_set_undo(hdr, stk, dst_slot, cq_slot_get(hdr, stk, src_slot), cq_slot_get_b(hdr, stk, src_slot));
+                    }
+                    let cp = csbase + cs * 4;
+                    stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 0; stk[cp + 3] = saved_usp + 1;
+                    cs = cs + 1;
+                    pc = entry_pc;
+                } else {
+                    // Exact tail-call optimization for 0-arg defs: follow up to 8 JMPs; if RET on normal frame, skip pushing cs frame.
+                    let mut tpc = pc;
+                    for _h in 0 to 8 {
+                        if prog[cbase + tpc * 4] == 23 { tpc = prog[cbase + tpc * 4 + 1]; }
+                    }
+                    if prog[cbase + tpc * 4] == 2 && (cs == 0 || stk[csbase + (cs - 1) * 4 + 2] == 0) {
+                        pc = entry_pc;
+                    } else {
+                        let cp = csbase + cs * 4;
+                        stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 0; stk[cp + 3] = saved_usp + 1;
+                        cs = cs + 1;
+                        pc = entry_pc;
+                    }
+                }
+            } else if op == 36 {
+                let cp = csbase + cs * 4;
+                stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 0; stk[cp + 3] = 0;
+                cs = cs + 1;
+                pc = cq_slot_get(hdr, stk, a);
+            } else if op == 37 {
+                cq_slot_set_undo(hdr, stk, a, b, 0);
+            } else if op == 38 {
+                cq_slot_set_undo(hdr, stk, a, dot, 0);
+            } else if op == 39 {
+                let bias = cq_bias();
+                let mut r_start = bias;
+                let mut r_end = bias;
+                let mut r_step = bias + 1;
+                if a == 1 {
+                    vs = vs - 1; r_end = cq_vpay(stk[vbase + vs]);
+                } else if a == 2 {
+                    vs = vs - 1; r_end = cq_vpay(stk[vbase + vs]);
+                    vs = vs - 1; r_start = cq_vpay(stk[vbase + vs]);
+                } else {
+                    vs = vs - 1; r_step = cq_vpay(stk[vbase + vs]);
+                    vs = vs - 1; r_end = cq_vpay(stk[vbase + vs]);
+                    vs = vs - 1; r_start = cq_vpay(stk[vbase + vs]);
+                }
+                if r_step == bias { bt = true; }
+                else {
+                    let neg_s = r_step < bias;
+                    let has_first = if neg_s { r_start > r_end } else { r_start < r_end };
+                    if !has_first { bt = true; }
+                    else {
+                        let nxt = cq_iadd(r_start, r_step);
+                        let has_more = if neg_s { nxt > r_end } else { nxt < r_end };
+                        if has_more {
+                            let m = aux_meta + am_sp; am_sp = am_sp + 2;
+                            stk[m] = r_end; stk[m + 1] = r_step;
+                            let fp = fsbase + fs * 8;
+                            stk[fp] = 2; stk[fp + 1] = pc; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = nxt; stk[fp + 7] = m;
+                            fs = fs + 1;
+                        }
+                        dot = cq_vint(r_start);
+                    }
+                }
+            } else if op == 40 {
+                let fp = fsbase + fs * 8;
+                stk[fp] = 1; stk[fp + 1] = a; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = b; stk[fp + 7] = 0;
+                fs = fs + 1;
+            } else if op == 41 {
+                dot = cq_slot_get(hdr, stk, a);
+                cq_slot_set_direct(hdr, stk, a, 0, 0);
+            } else if op == 42 {
+                cq_slot_set_direct(hdr, stk, a, dot, 0);
+            } else if op == 43 {
+                let nb = cq_vpay(dot);
+                let bias = cq_bias();
+                if nb <= bias { bt = true; }
+                else { cq_slot_set_direct(hdr, stk, a, nb - bias, fs); }
+            } else if op == 44 {
+                let rem = cq_slot_get(hdr, stk, a);
+                let mark_fs = cq_slot_get_b(hdr, stk, a);
+                if rem == 0 { bt = true; }
+                else {
+                    let nrem = rem - 1;
+                    cq_slot_set_direct(hdr, stk, a, nrem, mark_fs);
+                    if nrem == 0 { fs = mark_fs; }
+                }
+            } else if op == 45 {
+                let nb = cq_vpay(dot);
+                let bias = cq_bias();
+                if nb < bias { bt = true; }
+                else { cq_slot_set_direct(hdr, stk, a, nb - bias, fs); }
+            } else if op == 46 {
+                let skip = cq_slot_get(hdr, stk, a);
+                let mark_fs = cq_slot_get_b(hdr, stk, a);
+                if skip > 0 { cq_slot_set_direct(hdr, stk, a, skip - 1, mark_fs); bt = true; }
+                else { fs = mark_fs; }
+            } else if op == 47 {
+                cq_slot_set_direct(hdr, stk, b, 0, 0);
+                let fp = fsbase + fs * 8;
+                stk[fp] = 11; stk[fp + 1] = a; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = b; stk[fp + 7] = 0;
+                fs = fs + 1;
+            } else if op == 48 {
+                cq_val_inc_rc(hdr, heap, dot);
+                cq_slot_set_direct(hdr, stk, a, 1, dot);
+                bt = true;
+            } else if op == 49 {
+                // handled by LAST_DONE
+            } else if op == 50 {
+                cq_val_inc_rc(hdr, heap, dot);
+                let fp = fsbase + fs * 8;
+                stk[fp] = 9; stk[fp + 1] = pc - 1; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = dot; stk[fp + 7] = a;
+                fs = fs + 1;
+            } else if op == 51 { // UNTIL_LOOP via cs mode=1
+                let info = aux_meta + am_sp; am_sp = am_sp + 6;
+                let cond_pc = cq_slot_get(hdr, stk, a);
+                let next_pc = cq_slot_get(hdr, stk, b);
+                stk[info] = dot; stk[info + 1] = cond_pc; stk[info + 2] = next_pc; stk[info + 3] = fs; stk[info + 4] = hdr[62]; stk[info + 5] = am_sp;
+                let cp = csbase + cs * 4;
+                stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 1; stk[cp + 3] = info;
+                cs = cs + 1;
+                pc = cond_pc;
+            } else if op == 52 {
+                cq_val_inc_rc(hdr, heap, dot);
+                let fp = fsbase + fs * 8;
+                stk[fp] = 10; stk[fp + 1] = pc - 1; stk[fp + 2] = dot; stk[fp + 3] = vs; stk[fp + 4] = cs; stk[fp + 5] = hdr[62]; stk[fp + 6] = dot; stk[fp + 7] = a;
+                fs = fs + 1;
+                let cp = csbase + cs * 4;
+                stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 0; stk[cp + 3] = 0;
+                cs = cs + 1;
+                pc = cq_slot_get(hdr, stk, a);
+            } else if op == 53 {
+                if a == 1 { bt = true; }
+                else if a == 2 {
+                    let errv = dot;
+                    let mut found_h = false;
+                    while fs > 0 && !found_h limit 1000000 {
+                        fs = fs - 1;
+                        let fp = fsbase + fs * 8;
+                        if stk[fp] == 7 && stk[fp + 6] == 1 {
+                            cq_undo_to(hdr, stk, stk[fp + 5]);
+                            vs = stk[fp + 3]; cs = stk[fp + 4];
+                            dot = errv;
+                            pc = stk[fp + 1];
+                            found_h = true;
+                        }
+                    }
+                    if !found_h { hdr[13] = 1; hdr[14] = errv; running = false; }
+                }
+                else if a == 3 { dot = if (cq_truthy(dot) == 1) { cq_vfalse() } else { cq_vtrue() }; }
+                else if a == 4 { dot = cq_builtin_type(hdr, heap, sbuf, dot); }
+                else if a == 5 { dot = cq_builtin_length(hdr, heap, sbuf, dot); }
+                else if a == 6 { dot = cq_builtin_reverse(hdr, heap, dot); }
+                else if a == 7 { dot = cq_sort_arr(hdr, heap, sbuf, stk, dot); }
+                else if a == 9 { dot = cq_builtin_minmax(hdr, heap, sbuf, stk, dot, 0); }
+                else if a == 10 { dot = cq_builtin_minmax(hdr, heap, sbuf, stk, dot, 1); }
+                else if a == 11 { dot = cq_builtin_add(hdr, heap, sbuf, dot); }
+                else if a == 12 { if cq_vtag(dot) != 4 { dot = cq_val_to_json_str(hdr, heap, sbuf, stk, dot); } }
+                else if a == 13 { dot = cq_val_to_json_str(hdr, heap, sbuf, stk, dot); }
+                else if a == 14 {
+                    assert(cq_vtag(dot) == 4);
+                    let o = cq_str_off(hdr, heap, dot);
+                    let l = cq_str_len(hdr, heap, dot);
+                    dot = cq_json_parse_val(hdr, heap, sbuf, stk, o, o + l);
+                }
+                else if a == 15 {
+                    vs = vs - 1;
+                    dot = cq_builtin_join(hdr, heap, sbuf, stk, dot, stk[vbase + vs]);
+                }
+                else if a == 16 { dot = cq_builtin_explode(hdr, heap, sbuf, dot); }
+                else if a == 17 { dot = cq_builtin_implode(hdr, heap, sbuf, dot); }
+                else if a == 18 {
+                    let t = cq_vtag(dot);
+                    if t == 3 { }
+                    else if t == 7 && cq_num_kind(hdr, heap, dot) == 0 {
+                        dot = cq_vint(cq_rat_ceil(cq_num_a(hdr, heap, dot), cq_num_b(hdr, heap, dot)));
+                    } else if t == 7 && cq_num_kind(hdr, heap, dot) == 2 {
+                        dot = cq_vint_u64(0);
+                    } else { assert(false); }
+                }
+                else if a == 19 {
+                    let t = cq_vtag(dot);
+                    if t == 5 || t == 6 { bt = true; }
+                }
+                else if a == 20 { // paths
+                    let t = cq_vtag(dot);
+                    if t != 5 && t != 6 { bt = true; }
+                    else {
+                        let mut psp = 0;
+                        let rn = if t == 5 { cq_arr_len(hdr, heap, dot) } else { cq_obj_len(hdr, heap, dot) };
+                        for ii in 0 to rn {
+                            let i = rn - 1 - ii;
+                            let k = if t == 5 { cq_vint_u64(i) } else { cq_obj_key_at(hdr, heap, dot, i) };
+                            let v = if t == 5 { cq_arr_get(hdr, heap, dot, i) } else { cq_obj_val_at(hdr, heap, dot, i) };
+                            let pa = cq_arr_new(hdr, heap, 4);
+                            cq_arr_push_inplace(hdr, heap, pa, k);
+                            stk[tstk + psp] = v; stk[tstk + psp + 1] = pa; psp = psp + 2;
+                        }
+                        let coll = if coll_sp > 0 { stk[coll_base + coll_sp - 1] } else { 0 };
+                        while psp > 0 limit 20000000 {
+                            psp = psp - 2;
+                            let cv = stk[tstk + psp];
+                            let cp = stk[tstk + psp + 1];
+                            if coll != 0 { cq_arr_push_inplace(hdr, heap, coll, cp); }
+                            let ct = cq_vtag(cv);
+                            if ct == 5 || ct == 6 {
+                                let cn = if ct == 5 { cq_arr_len(hdr, heap, cv) } else { cq_obj_len(hdr, heap, cv) };
+                                for ii in 0 to cn {
+                                    let i = cn - 1 - ii;
+                                    let ck = if ct == 5 { cq_vint_u64(i) } else { cq_obj_key_at(hdr, heap, cv, i) };
+                                    let cv2 = if ct == 5 { cq_arr_get(hdr, heap, cv, i) } else { cq_obj_val_at(hdr, heap, cv, i) };
+                                    let np = cq_arr_clone(hdr, heap, cp);
+                                    cq_arr_push_inplace(hdr, heap, np, ck);
+                                    stk[tstk + psp] = cv2; stk[tstk + psp + 1] = np; psp = psp + 2;
+                                }
+                            }
+                        }
+                        bt = true;
+                    }
+                }
+                else if a == 21 { dot = cq_builtin_flatten(hdr, heap, stk, dot); }
+                else if a == 22 {
+                    vs = vs - 1;
+                    dot = if (cq_contains(hdr, heap, sbuf, stk, dot, stk[vbase + vs]) == 1) { cq_vtrue() } else { cq_vfalse() };
+                }
+                else if a == 8 { // group_by(f) via cs mode=4
+                    let arr = dot;
+                    let n = cq_arr_len(hdr, heap, arr);
+                    if n == 0 { dot = cq_arr_new(hdr, heap, 4); }
+                    else {
+                        let fpc = cq_slot_get(hdr, stk, b);
+                        let keys = cq_arr_new(hdr, heap, n);
+                        let idxs_base = hdr[60] + 500000;
+                        let info = aux_meta + am_sp; am_sp = am_sp + 7;
+                        stk[info] = arr; stk[info + 1] = keys; stk[info + 2] = 0; stk[info + 3] = n; stk[info + 4] = fpc; stk[info + 5] = idxs_base; stk[info + 6] = fs;
+                        let cp = csbase + cs * 4;
+                        stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 4; stk[cp + 3] = info;
+                        cs = cs + 1;
+                        dot = cq_arr_get(hdr, heap, arr, 0);
+                        pc = fpc;
+                    }
+                }
+                else if a == 23 { // with_entries(f) via cs mode=5
+                    let obj = dot;
+                    let olen = cq_obj_len(hdr, heap, obj);
+                    let res = cq_obj_new(hdr, heap, olen);
+                    if olen == 0 { dot = res; }
+                    else {
+                        let fpc = cq_slot_get(hdr, stk, b);
+                        let k_key = cq_str_alloc_hdr(hdr, heap, cq_sbuf_alloc(hdr, sbuf, 3), 3);
+                        let kk_o = cq_str_off(hdr, heap, k_key);
+                        sbuf[kk_o]=107; sbuf[kk_o+1]=101; sbuf[kk_o+2]=121;
+                        let v_key = cq_str_alloc_hdr(hdr, heap, cq_sbuf_alloc(hdr, sbuf, 5), 5);
+                        let vk_o = cq_str_off(hdr, heap, v_key);
+                        sbuf[vk_o]=118; sbuf[vk_o+1]=97; sbuf[vk_o+2]=108; sbuf[vk_o+3]=117; sbuf[vk_o+4]=101;
+                        let ent = cq_obj_new(hdr, heap, 4);
+                        cq_obj_set_inplace(hdr, heap, sbuf, ent, k_key, cq_obj_key_at(hdr, heap, obj, 0));
+                        cq_obj_set_inplace(hdr, heap, sbuf, ent, v_key, cq_obj_val_at(hdr, heap, obj, 0));
+                        let info = aux_meta + am_sp; am_sp = am_sp + 8;
+                        stk[info] = obj; stk[info + 1] = res; stk[info + 2] = 0; stk[info + 3] = olen; stk[info + 4] = fpc; stk[info + 5] = k_key; stk[info + 6] = v_key; stk[info + 7] = fs;
+                        let cp = csbase + cs * 4;
+                        stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 5; stk[cp + 3] = info;
+                        cs = cs + 1;
+                        dot = ent;
+                        pc = fpc;
+                    }
+                }
+                else { assert(false); }
+            } else if op == 54 {
+                if b == 1 || b == 2 {
+                    vs = vs - 1;
+                    let target = stk[vbase + vs];
+                    let key = dot;
+                    let mut cur_val = cq_vnull();
+                    if b == 1 {
+                        if cq_vtag(target) == 6 { cur_val = cq_obj_get(hdr, heap, sbuf, target, key); }
+                    } else {
+                        if cq_vtag(target) == 5 {
+                            let alen = cq_arr_len(hdr, heap, target);
+                            let ib = cq_vpay(key);
+                            let idx = if ib < cq_bias() { alen - (cq_bias() - ib) } else { ib - cq_bias() };
+                            if idx < alen { cur_val = cq_arr_get(hdr, heap, target, idx); }
+                        } else if cq_vtag(target) == 6 {
+                            cur_val = cq_obj_get(hdr, heap, sbuf, target, key);
+                        }
+                    }
+                    let info = aux_meta + am_sp; am_sp = am_sp + 4;
+                    stk[info] = b; stk[info + 1] = a; stk[info + 2] = key; stk[info + 3] = cur_val;
+                    let cp = csbase + cs * 4;
+                    stk[cp] = pc; stk[cp + 1] = target; stk[cp + 2] = 2; stk[cp + 3] = info;
+                    cs = cs + 1;
+                    dot = if a == 38 { cur_val } else { target };
+                    pc = c;
+                } else if b == 3 { // .[] |= via cs mode=6
+                    let tt = cq_vtag(dot);
+                    if tt == 5 {
+                        let arr = cq_arr_ensure_unique(hdr, heap, dot);
+                        let n = cq_arr_len(hdr, heap, arr);
+                        if n == 0 { dot = arr; }
+                        else {
+                            let v0 = cq_arr_get(hdr, heap, arr, 0);
+                            let info = aux_meta + am_sp; am_sp = am_sp + 7;
+                            stk[info] = arr; stk[info + 1] = 0; stk[info + 2] = n; stk[info + 3] = a; stk[info + 4] = c; stk[info + 5] = v0; stk[info + 6] = fs;
+                            let cp = csbase + cs * 4;
+                            stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 6; stk[cp + 3] = info;
+                            cs = cs + 1;
+                            dot = v0;
+                            pc = c;
+                        }
+                    } else if tt == 6 {
+                        let o = cq_obj_ensure_unique(hdr, heap, sbuf, dot);
+                        let n = cq_obj_len(hdr, heap, o);
+                        if n == 0 { dot = o; }
+                        else {
+                            let v0 = cq_obj_val_at(hdr, heap, o, 0);
+                            let info = aux_meta + am_sp; am_sp = am_sp + 7;
+                            stk[info] = o; stk[info + 1] = 0; stk[info + 2] = n; stk[info + 3] = a; stk[info + 4] = c; stk[info + 5] = v0; stk[info + 6] = fs;
+                            let cp = csbase + cs * 4;
+                            stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 6; stk[cp + 3] = info;
+                            cs = cs + 1;
+                            dot = v0;
+                            pc = c;
+                        }
+                    } else { assert(false); }
+                } else if b == 4 { // (.. | scalars) |= via cs mode=7
+                    let mut tsp = 0;
+                    stk[tstk + tsp] = 0; stk[tstk + tsp + 1] = dot; stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                    let mut jumped = false;
+                    while tsp > 0 && !jumped limit 20000000 {
+                        tsp = tsp - 3;
+                        let st = stk[tstk + tsp];
+                        let sv = stk[tstk + tsp + 1];
+                        if st == 0 {
+                            let tv = cq_vtag(sv);
+                            if tv == 5 {
+                                let n = cq_arr_len(hdr, heap, sv);
+                                let d = cq_arr_data(hdr, heap, sv);
+                                stk[tstk + tsp] = 1; stk[tstk + tsp + 1] = n; stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                                for ii in 0 to n {
+                                    stk[tstk + tsp] = 0; stk[tstk + tsp + 1] = heap[d + n - 1 - ii]; stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                                }
+                            } else if tv == 6 {
+                                let n = cq_obj_len(hdr, heap, sv);
+                                stk[tstk + tsp] = 2; stk[tstk + tsp + 1] = sv; stk[tstk + tsp + 2] = n; tsp = tsp + 3;
+                                for ii in 0 to n {
+                                    stk[tstk + tsp] = 0; stk[tstk + tsp + 1] = cq_obj_val_at(hdr, heap, sv, n - 1 - ii); stk[tstk + tsp + 2] = 0; tsp = tsp + 3;
+                                }
+                            } else {
+                                let info = aux_meta + am_sp; am_sp = am_sp + 6;
+                                stk[info] = tsp; stk[info + 1] = 0; stk[info + 2] = c; stk[info + 3] = a; stk[info + 4] = sv; stk[info + 5] = fs;
+                                let cp = csbase + cs * 4;
+                                stk[cp] = pc; stk[cp + 1] = 0; stk[cp + 2] = 7; stk[cp + 3] = info;
+                                cs = cs + 1;
+                                dot = sv;
+                                pc = c;
+                                jumped = true;
+                            }
+                        } else { assert(false); }
+                    }
+                } else { assert(false); }
+            } else { assert(false); }
+        }
+    }
+    0
+}
+
+// ------------------------------------------------------------------ public entry points
+fn cq_full_prepare(hdr: mut words, heap: mut words, sbuf: mut bytes, prog: mut words, stk: mut words, filter_off: u64, filter_len: u64) -> u64 {
+    cq_lex(hdr, heap, sbuf, prog, filter_off, filter_off + filter_len);
+    let root = cq_parse(hdr, heap, sbuf, prog, stk);
+    hdr[21] = root;
+    cq_compile(hdr, heap, sbuf, prog, stk, root)
+}
+
+fn cq_full_run(hdr: mut words, heap: mut words, sbuf: mut bytes, prog: words, stk: mut words, out: mut bytes, inp_off: u64, inp_len: u64) -> u64 {
+    if hdr[20] == 1 { // -n null input
+        return cq_vm_exec(hdr, heap, sbuf, prog, stk, out, cq_vnull());
+    }
+    if hdr[18] == 1 { // -R raw text input
+        let sv = cq_str_alloc_hdr(hdr, heap, inp_off, inp_len);
+        return cq_vm_exec(hdr, heap, sbuf, prog, stk, out, sv);
+    }
+    // JSON stream
+    let end = inp_off + inp_len;
+    let mut p = cq_skip_ws(sbuf, inp_off, end);
+    if hdr[19] == 1 { // -s slurp
+        let arr = cq_arr_new(hdr, heap, 8);
+        while p < end limit 20000000 {
+            let v = cq_json_parse_val(hdr, heap, sbuf, stk, p, end);
+            cq_arr_push_inplace(hdr, heap, arr, v);
+            p = cq_skip_ws(sbuf, hdr[15], end);
+        }
+        return cq_vm_exec(hdr, heap, sbuf, prog, stk, out, arr);
+    }
+    while p < end limit 20000000 {
+        let v = cq_json_parse_val(hdr, heap, sbuf, stk, p, end);
+        p = cq_skip_ws(sbuf, hdr[15], end);
+        cq_vm_exec(hdr, heap, sbuf, prog, stk, out, v);
+        if hdr[13] != 0 { return 1; }
+    }
+    0
+}
