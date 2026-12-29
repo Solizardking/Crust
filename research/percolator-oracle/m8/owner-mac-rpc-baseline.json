@@ -1,0 +1,23 @@
+{
+  "schema": "crust/m8-owner-rpc-identity/v1",
+  "date": "2026-12-29",
+  "evidence": "owner-reported terminal output; raw finalized response not independently hashed or replayed",
+  "network": "mainnet-beta",
+  "commitment": "finalized",
+  "context_slot": 487439930,
+  "api_version": "4.5.2",
+  "asset": "USDC",
+  "mint": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+  "account_type": "mint",
+  "token_program": "spl-token",
+  "decimals": 6,
+  "initialized": true,
+  "executable": false,
+  "space": 82,
+  "earlier_cli_capture_sha256": "6cadd2a18096916069323b8293ce561a3f94bda36d7979de9918845a1f13ae13",
+  "earlier_cli_capture_slot": null,
+  "finalized_rpc_response_sha256": null,
+  "identity_reference": "https://solana.com/developers/docs/tokens/basics/create-mint",
+  "oracle_price_verified": false,
+  "market_qualified": false
+}
