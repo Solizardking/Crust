@@ -63,3 +63,6 @@ Owner Mac at `7836c392184ea260b0ef37a4d3406a96cb56b95e`: 80 ordinary signed loca
 
 ### Bounded compiled-program replay from a single starting snapshot
 Owner Mac at `485264b975dafc2318253660c217b85a259a1868`: 80 ordinary signed fictional inventory Crust program calls over 16 synthetic blocks; 17/17 bank hashes and 5,626 represented account comparisons matched Agave 4.5.2. The initial snapshot is supplied, but later reference account state and parent hashes are not used for candidate execution. Together these three fixed initial-snapshot experiments produce 51 matching bank commitments. Scope remains bounded; complete runtime, full independently initialized bank parity, consensus and voting are not qualified.
+
+### Consolidated bounded qualification
+Owner Mac at `390a170a2c16175aea30bd5ada79d994cccc4cda`: all three ordinary initial-reference-snapshot fixtures passed together. 51 bank hashes, 16,776 represented account comparisons and 160 signed ordinary local transactions. Local Agave diagnostic SHA-256 `171e29b4c9efc8e58358efd973c38e01494139ae500471f2fe43e31e3fc6f271`. These counts summarize the repeated suite, not additional independent coverage. Full runtime execution, independent full bank-hash parity, consensus qualification and voting remain false.
