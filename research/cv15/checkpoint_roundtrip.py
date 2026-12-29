@@ -15,6 +15,7 @@ import sys
 import tempfile
 
 from research.cv15.authenticated_bank import AuthenticatedBank
+from research.cv15.durable_checkpoint import publish
 from research.cv15.snapshot_bank_hash import lattice
 
 
@@ -42,7 +43,7 @@ def roundtrip(bank, state, seed, parents, slot, prior_parent, signatures, last_b
                   "signatures": signatures, "last_blockhash": last_blockhash.hex()}
     with tempfile.TemporaryDirectory() as tmp:
         path = Path(tmp) / "checkpoint.json"
-        path.write_text(json.dumps(checkpoint, sort_keys=True), encoding="utf-8")
+        publish(path, checkpoint)
         result = subprocess.run([sys.executable, "-B", "-m", "research.cv15.checkpoint_roundtrip", str(path)],
                                 check=True, capture_output=True, text=True, timeout=120)
         restored = json.loads(result.stdout)
