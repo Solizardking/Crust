@@ -1,0 +1,22 @@
+{
+  "schema": "crust/c-spec/v1",
+  "function": "swap_quote",
+  "description": "0.3% fee constant-product swap quote (3/1000)",
+  "preconditions": [
+    "amount * 3 < 2^64",
+    "reserve_in + (amount - amount * 3 / 1000) != 0"
+  ],
+  "safe_region": [
+    "(amount - amount * 3 / 1000) * reserve_out < 2^64",
+    "reserve_in + (amount - amount * 3 / 1000) < 2^64"
+  ],
+  "result": "((amount - amount * 3 / 1000) * reserve_out) / (reserve_in + (amount - amount * 3 / 1000))",
+  "witnesses": [
+    {
+      "amount": 100,
+      "reserve_in": 1000,
+      "reserve_out": 1000,
+      "note": "below fee rounding threshold for both 3/1000 and 6/1000"
+    }
+  ]
+}
