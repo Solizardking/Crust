@@ -23,3 +23,28 @@ The requested Preview checks retry also failed/cancelled with no recorded steps;
 
 ### Ordinary shift forms on both platforms
 Owner Linux ARM64 and macOS at `fad385b43e8dcbca8f9fbacf8081f81fca3c1b7e`: 36 ordinary execution comparisons, 72 represented account comparisons, six shift forms (immediate/register logical left/right and arithmetic right) matched local Agave 4.5.2 on status, fee, consumed units and data. The tested shift operand is 15; the candidate explicitly limits the modeled count to 0..63. This adds ordinary fixture evidence, not exhaustive shift semantics. Combined with bitwise fixtures: 12 forms and 60 execution/120 named-account comparisons per platform, not complete runtime coverage. No voting.
+
+### Audit and ordinary instructions on Linux x86-64 (Dec 29, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0.
+
+The earlier results, repeated at `c8373e641a1f8db829e27362876f65a717ab92da` on a third platform:
+
+- CV-16: 768 scalar model comparisons, 24 bitwise and 36 shift executions, all matching. The interpreter below gives the same three reference receipts, byte for byte.
+- CV-15: 51 of 51 bank hashes, 16,776 represented account comparisons and 160 signed local transactions. Checkpoint roundtrips were not repeated.
+
+What the audit found:
+
+- The instruction inventory read the frozen CV-14 interpreter, so it left out the bitwise and shift forms. It also had no denominator. It now counts CV-16 against the 113 opcodes that the reference verifier accepts for v3.
+- Every bitwise and shift fixture used 15 as its right operand. Negative immediates and other shift counts were untested.
+- A register shift by 64 or more is ordinary in the reference: the count wraps around. The earlier interpreter refused it.
+- The earlier interpreter did not check code that a program never reaches. The reference refuses such a program when any part of it is invalid.
+- CV-15 needs its own reference program: the CV-14 M4 crate with `src/main.rs` replaced by `research/cv15/agave_bank_inputs.rs`. No document said so. The plain M4 program stops with `KeyError: 'reference_inputs'`.
+
+New comparisons:
+
+- `verifier_reference.py`: 163,718 short programs, accepted or refused exactly as the reference verifier does. What a call reaches is not compared.
+- `ordinary_reference.py`: 96 arithmetic, byte-order and branch instructions on 23,208 operand pairs, then 200 random programs that mix them, 3 runs each. 1,752 transactions and 1,770 accounts agree with Agave's bank on status, fee, compute units and account contents. Shift immediates cover every valid count.
+- All 340 blocks of CV-14 M4 still lead to the hash of Agave's answers with this interpreter in place of the frozen one.
+- 14 altered rules, one at a time, are all noticed.
+
+Not covered: calls, syscalls, stack, heap, read-only data, other file versions, and programs that fail with a division by zero, a memory fault or no units left. Those stop with `Unsupported`. Operands are samples, not all values. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
