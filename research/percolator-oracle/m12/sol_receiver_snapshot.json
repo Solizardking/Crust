@@ -1,0 +1,14 @@
+{
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "commitment": "finalized",
+  "address": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+  "context": {
+    "apiVersion": "4.5.2",
+    "slot": 487451898
+  },
+  "block_time": 1798559638,
+  "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+  "executable": false,
+  "data_sha256": "5f1b1f357cbdc3d931b3c89bc8daa805f489b9904fa57e87d92bdaeb4657e38c",
+  "data_hex": "22f123639d7ef4cd60314704340deddf371fd42472148f248e9d1a6d1a5eb2ac3acd8b7fd5d6b24301ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56dd93a5663010000004771230000000000f8ffffff91d7336b0000000090d7336b00000000eef1c062010000001d2c1d0000000000e9ec0d1d0000000000"
+}
