@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crust Oracle Research | Evidence workspace</title>
+<style>
+:root{color-scheme:dark;--bg:#111319;--panel:#1c2028;--text:#f0f2f6;--muted:#b5becc;--accent:#ffac63;--border:#464c58}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,sans-serif}main{max-width:1100px;margin:auto;padding:28px}h1{font-size:clamp(1.8rem,5vw,3rem);margin:.25em 0}h2{font-size:1.2rem}a{color:var(--accent)}.eyebrow{color:var(--accent);font-weight:700;letter-spacing:.12em}.banner{border:1px solid var(--accent);padding:16px;border-radius:12px;margin:20px 0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}section{background:var(--panel);border:1px solid var(--border);padding:18px;border-radius:12px;margin-bottom:14px}small,p.note{color:var(--muted)}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:12px 8px;border-bottom:1px solid var(--border);vertical-align:top}.scroll{overflow-x:auto}.status{color:var(--accent);font-weight:700}footer{margin-top:24px;color:var(--muted)}
+</style></head>
+<body><main><header><div class="eyebrow">CRUST / RESEARCH</div><h1>Oracle &amp; Validator Evidence</h1><p>Independent research workspace for Percolator-compatible data and Solana execution evidence.</p></header>
+<div class="banner"><strong>Offline prototype — not a trading interface.</strong> No live prices, connected providers, wallets, signing, orders, or deployment. All counts below describe prior research snapshots, not current provider availability.</div>
+<div class="grid">
+<section><h2>Pyth Pro</h2><p class="status">22 reported entitlements · HTTP 403</p><p>14 crypto, 3 FX, 2 metals, 3 equity. Access, instrument identity and display rights still need confirmation.</p><small>Source: M10 owner-reported list.</small></section>
+<section><h2>Birdeye</h2><p class="status">HTTP 401 · Not connected</p><p>Documented perp-market directory covers Hyperliquid; this is not equivalent to Solana oracle data.</p><small>Provider data is not a signed oracle update.</small></section>
+<section><h2>Backpack</h2><p class="status">193 catalog entries</p><p>104 perpetuals and 89 spot entries in the M8 snapshot. Listings do not establish oracle eligibility.</p></section>
+<section><h2>Imperial / Phoenix</h2><p class="status">124 catalog symbols</p><p>Distinct Phoenix symbols observed in Imperial’s read-only directory on Dec 29. Not a signed price or a complete exchange port.</p><a href="https://github.com/Solizardking/Crust/pull/1139">Phoenix portability research</a></section><section><h2>Solana Observer</h2><p class="status">Read-only Devnet</p><p>Separate RPC observation service; trusts provider finality and does not vote.</p><a href="https://observer.crust.trade">Open observer</a></section>
+</div>
+<section><h2>Qualification record</h2><div class="scroll"><table><thead><tr><th>Evidence</th><th>Current state</th><th>Meaning</th></tr></thead><tbody>
+<tr><td>M11 candidate gate</td><td>Offline draft</td><td>Structural data preview only.</td></tr>
+<tr><td>Instrument / source provenance</td><td>Pending review</td><td>Provider-to-instrument mapping and usage rights.</td></tr>
+<tr><td>Signed-update provenance</td><td>Not verified</td><td>No trusted on-chain oracle qualification.</td></tr>
+<tr><td>Percolator compatibility</td><td>Not verified</td><td>No runtime or wrapper qualification.</td></tr>
+<tr><td>Proof Passport</td><td>Proposed evidence envelope</td><td>Artifact digests, theorem scope, replay records and limitations; no authorization.</td></tr>
+<tr><td>Market release</td><td>NO-GO</td><td>Separate human release decision required after independent review.</td></tr>
+</tbody></table></div></section>
+<div class="grid"><section><h2>Validator track</h2><p>CV-15: 51 matching bounded synthetic bank hashes, 160 signed local transactions, 16,776 represented account comparisons, reproduced on macOS and Linux.</p><p>CV-16: 111 of 113 v3 instruction forms reported by author; full runtime and consensus remain unqualified.</p><a href="https://github.com/Solizardking/Crust/pull/1100">CV-16 evidence</a></section>
+<section><h2>Oracle track</h2><p>Inspect the offline M11 proposal, prior M0–M10 evidence, and explicit qualification limits.</p><p><a href="https://github.com/Solizardking/Crust/pull/1137">M11 proposal</a> · <a href="https://github.com/Solizardking/Crust/pull/1101">M0–M10 research</a></p></section></div>
+<footer>Research only. No affiliation or endorsement implied. No financial execution or launch capability.</footer></main></body></html>
