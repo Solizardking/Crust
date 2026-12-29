@@ -23,3 +23,7 @@ Reference: https://github.com/anza-xyz/agave and #1087.
 | Independent bounded runtime arithmetic | `25219c5743acdf3c020441b48bf5a6e7fa5bafb9` | 1 test passed (0.009s); 987 ordinary epoch/rent comparisons |
 
 Times are owner terminal output, not comparative benchmarks. The next qualification must compare independently derived runtime-owned state against the pinned Agave bank on ordinary local blocks. No public networking or voting. Existing evidence and source pins stay intact.
+
+### Agave runtime state observation
+
+Owner Mac at `631077ca9322adda3a57235e6362bac9de2c5586`: actual locally built Agave 4.5.2 runtime, 16 synthetic empty blocks plus genesis, 153 ordinary comparisons matched. Compared Clock slot/epoch, Rent configuration and EpochSchedule against explicit model. No full bank-hash or voting claim. User terminal JSON reported `bank_hash_parity: false` and `voting: false`.
