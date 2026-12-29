@@ -1,0 +1,47 @@
+{
+  "schema": "crust/observer-evidence/v1",
+  "reviewed_on": "2026-12-29",
+  "scope": "Version-pinned research index, not a live proof verifier or a release approval. Evidence labels describe the cited source, not this observer.",
+  "records": [
+    {
+      "id": "cv15-qualification",
+      "group": "validator",
+      "title": "CV-15 · Runtime and state qualification",
+      "status": "bounded",
+      "source": "https://github.com/Solizardking/Crust/blob/f5a06ba4368aa49a00d510089b070dbb221f71d5/research/cv15/QUALIFICATION.md",
+      "revision": "f5a06ba4368aa49a00d510089b070dbb221f71d5",
+      "summary": "Bounded local replay evidence; qualification checklist requires complete runtime-derived state and bank hashes.",
+      "limitations": "Full runtime, independent full bank hash parity and consensus not qualified."
+    },
+    {
+      "id": "cv16-instructions",
+      "group": "validator",
+      "title": "CV-16 · Instruction and call coverage",
+      "status": "author-reported",
+      "source": "https://github.com/Solizardking/Crust/blob/2d711d3c608a7e2e9fbdaf11fc732f8429e663b9/research/cv16/receipt.json",
+      "revision": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+      "summary": "113 reference instruction encodings inventoried, one partial; 1,752 ordinary and 936 call transactions in separate reported comparisons.",
+      "limitations": "Independent review pending; syscalls, CPI, heap and general loader excluded. No voting."
+    },
+    {
+      "id": "lean-count-correspondence",
+      "group": "proof",
+      "title": "Lean client · Count correspondence",
+      "status": "kernel-check reported",
+      "source": "https://github.com/Solizardking/lean-solana-client/blob/5a2970fae579ebc02491534fe52f94a268deda46/research/crust-integration/BATCH-CORRESPONDENCE-RECEIPT.md",
+      "revision": "5a2970fae579ebc02491534fe52f94a268deda46",
+      "summary": "Three count-correspondence theorems; Lean 4.36.0 and leanchecker reported in the pinned receipt.",
+      "limitations": "Scoped mathematical correspondence, not full native executable refinement, runtime or consensus."
+    },
+    {
+      "id": "oracle-m15",
+      "group": "proof",
+      "title": "Percolator Oracle · M15 evidence review",
+      "status": "documentary",
+      "source": "https://github.com/Solizardking/Crust/blob/3f38ea69c18f4d79881314f531d9c4e9ec3edcbf/research/percolator-oracle/m15/README.md",
+      "revision": "3f38ea69c18f4d79881314f531d9c4e9ec3edcbf",
+      "summary": "Separates author-reproduced, reported, missing, failed and not-run claims.",
+      "limitations": "No live market or authenticated production oracle qualification; independent review remains required."
+    }
+  ]
+}

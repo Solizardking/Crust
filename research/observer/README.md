@@ -64,3 +64,18 @@ The transaction parser is Crust's own code. The Ed25519 check itself is done by 
 - The container, with a read-only file system and no capabilities, stopped and continued on live devnet.
 
 `tests/test_observer.py` uses made-up blocks and a local server. It changes every byte of a transaction of each format, breaks each check above, and kills the process with `SIGKILL` twice while it writes.
+
+## Observer 2.0 evidence dashboard
+
+The homepage includes the last 60 persisted block records and their segment boundaries.
+The same bounded window is in the additive `history` field of `/status.json`. This is a
+record count, not network-wide TPS, uptime, or proof of consensus. Startup has an empty
+window; historical records may remain visible during an RPC outage and retain the existing
+freshness warning. The window resumes from SQLite without a new database table.
+
+The static evidence index at `/evidence.json` binds each research card to an exact public
+source revision and distinguishes bounded, author-reported, kernel-check-reported and
+documentary evidence. It is a curated snapshot (not a live proof verifier), does not fetch
+remote sources at runtime, and makes no release decision. Refresh pins only when the
+supporting evidence has been reviewed. Runtime, full bank parity, consensus and voting
+remain unqualified. Nothing changes RPC authorization or validator operations.

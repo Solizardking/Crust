@@ -3,7 +3,7 @@ on:
   pull_request:
     paths:
       - 'research/observer/**'
-      - 'tests/test_observer.py'
+      - 'tests/test_observer*.py'
       - 'site/tokens.css'
       - 'site/fonts/**'
       - 'site/brand/**'
@@ -28,6 +28,6 @@ jobs:
         run: |
           set -euo pipefail
           python -m pip install --only-binary=:all: --require-hashes -r research/observer/requirements.lock
-          python -m unittest tests.test_observer -v
+          python -m unittest discover -s tests -p 'test_observer*.py' -v
       - name: The container builds
         run: docker build -f research/observer/Dockerfile .

@@ -40,7 +40,9 @@ TATUM_DEVNET_RPC = "https://solana-devnet.gateway.tatum.io"
 RATE = 4                # most getBlock requests per second. A refusal lowers the rate for a while
 QUIET = 15              # seconds without a new block before the page says that it waits
 STALE = 120             # seconds without a new block before the status is unhealthy
+HISTORY_LIMIT = 60      # bounded recent persisted block window, not lifetime throughput
 NEAR = 150              # more slots behind than this, and the page says so
+EVIDENCE = json.loads(Path(__file__).with_name("evidence.json").read_text(encoding="utf-8"))
 SITE = Path(__file__).resolve().parents[2] / "site"
 ASSETS = {"/observer.css": (Path(__file__).with_name("observer.css"), "text/css"), "/tokens.css": (SITE / "tokens.css", "text/css"),
           "/fonts/inter.woff2": (SITE / "fonts/inter.woff2", "font/woff2"),
@@ -280,6 +282,20 @@ class Ledger:
             log.warning("block %d: %s", slot, p)
         return problems
 
+    def history(self):
+        """Recent persisted block rows. RPC block time is not observer arrival time."""
+        rows = self.db.execute(
+            "SELECT slot, height, time, segment, transactions FROM blocks "
+            "ORDER BY slot DESC LIMIT ?", (HISTORY_LIMIT,)
+        ).fetchall()
+        blocks = [{"slot": slot, "height": height, "block_time": stamp,
+                   "segment": segment, "transactions": tx}
+                  for slot, height, stamp, segment, tx in reversed(rows)]
+        return {"limit": HISTORY_LIMIT, "blocks": blocks,
+                "transactions": sum(b["transactions"] for b in blocks),
+                "segment_changes": sum(a["segment"] != b["segment"]
+                                       for a, b in zip(blocks, blocks[1:]))}
+
     def summary(self):
         totals = dict(self.db.execute("SELECT name, value FROM totals ORDER BY name"))
         return {"observing_since": self.since, "totals": totals, "gaps": self.last[3] - 1 if self.last else 0,
@@ -347,7 +363,7 @@ class Observer:
         last = self.ledger.last
         return {"schema": "crust/observer-status/v1", "cluster": self.cluster, "server": self.rpc.name,
                 "slot": last and last[0], "height": last and last[1], "blockhash": last and last[2], "block_time": last and last[4],
-                "slots_behind": last and self.tip and max(self.tip - last[0], 0), "last_error": self.error, **self.ledger.summary(),
+                "slots_behind": last and self.tip and max(self.tip - last[0], 0), "last_error": self.error, **self.ledger.summary(), "history": self.ledger.history(),
                 "not_checked": ["which blocks are final", "proof of history", "leader and vote signatures", "what transactions did"],
                 "scope": "Read-only observer. Not a validator: it does not vote, and it trusts one RPC server."}
 
@@ -370,7 +386,7 @@ class StartupStatus:
         return {"schema": "crust/observer-status/v1", "cluster": "unconfirmed", "server": self.rpc.name,
                 "slot": None, "height": None, "blockhash": None, "block_time": None, "slots_behind": None,
                 "last_error": message, "observing_since": None, "totals": {}, "gaps": 0, "problems": 0,
-                "latest_problems": [], "not_checked": ["RPC identity and chain data not yet established"],
+                "latest_problems": [], "history": {"limit": HISTORY_LIMIT, "blocks": [], "transactions": 0, "segment_changes": 0}, "not_checked": ["RPC identity and chain data not yet established"],
                 "scope": "Read-only observer. Not a validator; startup waiting.",
                 "healthy": False, "seconds_since_block": None}
 
@@ -396,6 +412,54 @@ class StartupStatus:
         return None
 
 
+def history_panel(status):
+    history = status.get("history", {})
+    blocks = history.get("blocks", [])
+    if not blocks:
+        return '<section id="history"><h2>Recent observations</h2><p class="fine">No stored blocks yet. No throughput estimate is available.</p></section>'
+    highest = max(1, max(b["transactions"] for b in blocks))
+    bars = []
+    for i, block in enumerate(blocks):
+        height = round(82 * block["transactions"] / highest)
+        bars.append(f'<rect class="bar" x="{i * 10 + 1}" y="{90 - height}" width="8" height="{height}">'
+                    f'<title>Slot {block["slot"]}: {block["transactions"]} transactions</title></rect>')
+    chart = ('<figure><svg class="history-chart" viewBox="0 0 600 96" role="img" '
+             'aria-label="Transactions per stored block, oldest to newest; exact values in table">'
+             + ''.join(bars) + '</svg><figcaption>Observed transaction counts per stored block · oldest to newest</figcaption></figure>')
+    rows = []
+    for i, block in enumerate(blocks):
+        previous = blocks[i - 1] if i else None
+        boundary = previous is not None and previous["segment"] != block["segment"]
+        rows.append(f'<tr><td>{block["slot"]:,}</td><td>{block["height"]:,}</td>'
+                    f'<td>{block["transactions"]:,}</td><td>{block["segment"]:,}</td>'
+                    f'<td>{"New observed segment" if boundary else "Window start" if previous is None else "Same segment"}</td></tr>')
+    return (f'<section id="history"><h2>Recent observations</h2><p class="fine">Last {len(blocks)} stored blocks '
+            f'(up to {HISTORY_LIMIT}); {history["transactions"]:,} transactions; '
+            f'{history["segment_changes"]} segment changes in this window. '
+            'Counts are observed records, not network-wide throughput. Slot skips alone are not observer gaps.</p>'
+            + chart + '<div class="table-wrap" tabindex="0" aria-label="Recent stored blocks"><table>'
+            '<caption>Stored block window, latest first</caption><thead><tr><th scope="col">Slot</th><th scope="col">Height</th>'
+            '<th scope="col">Transactions</th><th scope="col">Segment</th><th scope="col">Continuity</th></tr></thead>'
+            '<tbody>' + ''.join(reversed(rows)) + '</tbody></table></div></section>')
+
+
+def evidence_panel():
+    cards = {"validator": [], "proof": []}
+    for record in EVIDENCE["records"]:
+        title, status, summary, limits, source, rev = (
+            html.escape(record[k], quote=True) for k in
+            ("title", "status", "summary", "limitations", "source", "revision"))
+        cards[record['group']].append(f'<article class="evidence-card"><p class="evidence-label">{status}</p><h3>{title}</h3>'
+                     f'<p>{summary}</p><p class="fine scope">{limits}</p>'
+                     f'<p><a href="{source}">Pinned evidence</a> · <code>{rev[:12]}</code></p></article>')
+    return ('<section id="evidence"><h2>Validator lab &amp; proof explorer</h2>'
+            '<p class="fine">Static research index as of ' + html.escape(EVIDENCE["reviewed_on"]) + '. '
+            'It does not certify a live validator. <a href="/evidence.json" download="crust-observer-evidence.json">Download evidence index (JSON)</a>.</p>'
+            '<p class="gate">Runtime: not qualified · Full bank parity: not qualified · Consensus and voting: disabled</p>'
+            '<h3>Validator lab</h3><div class="evidence-grid">' + ''.join(cards['validator']) + '</div>'
+            '<h3>Proof explorer</h3><div class="evidence-grid">' + ''.join(cards['proof']) + '</div></section>')
+
+
 def page(status):
     totals, behind = status["totals"], status["slots_behind"]
     state = "not following" if not status["healthy"] else "waiting" if status["seconds_since_block"] > QUIET else "behind" if behind is None or behind > NEAR else "following"
@@ -411,15 +475,15 @@ def page(status):
 <meta name="color-scheme" content="dark"><meta name="theme-color" content="#000000"><meta http-equiv="refresh" content="10">
 <title>Crust observer</title><link rel="icon" href="/brand/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/tokens.css"><link rel="stylesheet" href="/observer.css"></head><body>
-<header><a href="https://crust.trade/"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a><a href="/status.json">Status as JSON</a></header>
+<header><a href="https://crust.trade/"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a><nav aria-label="Observer navigation"><a href="#history">History</a><a href="#evidence">Evidence</a><a href="/status.json">Status JSON</a></nav></header>
 <main><div class="top"><p class="pill" data-state="{state}"><i aria-hidden="true"></i>{state}</p>
-<h1>Watching <span>{html.escape(status['cluster'])}</span></h1>
-<p class="lede">Reads Solana blocks and checks what their own data allows. It holds no key, sends nothing and does not vote.</p></div>
+<h1>Crust <span>Observer</span></h1><p class="eyebrow">Watching {html.escape(status['cluster'])} · finalized RPC observations</p>
+<p class="lede">Reads Solana blocks and checks what their own data allows. It holds no key, sends nothing and does not vote. RPC finality is trusted.</p></div>
 <section><h2>Where it is</h2>{cards(("Slot", status["slot"], 0), ("Block height", status["height"], 0), ("Slots behind", behind, 0), ("Seconds since a block", status["seconds_since_block"], 0), ("Gaps", status["gaps"], 0), ("Problems", status["problems"], 1))}
 <p class="hash">Last block {html.escape(status["blockhash"] or "-")}</p>{error}{"<ul class=fine>" + bad + "</ul>" if bad else ""}</section>
 <section><h2>Checked so far</h2>{cards(("Blocks linked", count("blocks", 0), 0), ("Transactions", count("transactions", 0), 0), ("Signatures valid", count("signatures_valid", 0), 0), ("Signatures invalid", count("signatures_invalid", 0), 1), ("Blockhash recent", count("blockhash_recent", 0), 0), ("Blockhash not checked", count("blockhash_not_checked", 0), 0), ("Lamports add up", count("balances_add_up", 0), 0))}
 <p class="fine scope">{html.escape(status["scope"])} Not checked: {html.escape(", ".join(status["not_checked"]))}.</p>
-<p class="fine">Server: {html.escape(status["server"])}</p></section></main>
+<p class="fine">Server: {html.escape(status["server"])}</p></section>{history_panel(status)}{evidence_panel()}</main>
 <footer><p>© 2026 Solana Clawd. This site, Crust and the Crust logo are not licensed for reuse. Crust is independent of the Solana Foundation and Solana Labs.</p></footer></body></html>"""
 
 
@@ -433,6 +497,8 @@ def serve(observer, bind, port):
                 kind, body, code = "text/html; charset=utf-8", page(status), 200
             elif self.path == "/status.json":
                 kind, body, code = "application/json", json.dumps(status, indent=2), 200
+            elif self.path == "/evidence.json":
+                kind, body, code = "application/json", json.dumps(EVIDENCE, indent=2), 200
             elif self.path == "/live":
                 kind, body, code = "text/plain", "ok", 200
             elif self.path == "/health":
