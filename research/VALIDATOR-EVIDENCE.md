@@ -46,7 +46,17 @@ A hash shows that two files are the same. It does not show who made them.
 | Reference checks | LiteSVM, separate Agave 4.5.2 simulations, two transfers | The same ordered blocks in Agave with complete accounts compared |
 | Review | None independent | Review by someone other than the authors |
 
-A read-only devnet observer is a separate, later decision for the owner. It would not close any gap above by itself.
+## Path to a validator
+
+The owner set this order on 29 December 2026. A step starts when the one before it has passed. There are no dates.
+
+1. Qualify and merge the validator research and the read-only devnet observer, with an independent review.
+2. Complete independent bank execution and ledger replay.
+3. Validate consensus, fork choice and vote safety in an isolated local cluster.
+4. Run a non-voting devnet node and show that it stays synchronized.
+5. Rehearse voting on devnet, only after an independent review and with the owner's approval.
+
+Two shortcuts do not count. A block is not final here because an RPC server says so: the node has to work that out itself. And an Agave node that votes for us is not a Crust validator. The [observer](https://github.com/Solizardking/Crust/pull/1083) trusts an RPC server for finality, so it closes none of the gaps above.
 
 ## CV-14 M2 results
 
