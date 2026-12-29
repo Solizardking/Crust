@@ -1,0 +1,48 @@
+{
+  "agave_execution": false,
+  "compiled_byte_check": "proved",
+  "compiler_base": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+  "compiler_tree": "4467c37ea2eedf34245cd89f1fc4f0cf65f2201b",
+  "elf_bytes": 952,
+  "elf_sha256": "ea91abf68bb5b452eeae2598d8caf8be75c5940f06091905a37216836b23fa89",
+  "live_data": false,
+  "market_integration": false,
+  "percolator_parity": false,
+  "rules": [
+    {
+      "rule": "ensure record.label == label",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure record.max_step == max_step",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure record.value == value",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure record.value == sample",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure distance(old(record.value), record.value) <= old(record.max_step)",
+      "status": "proved"
+    },
+    {
+      "rule": "always label == old(label) (record: Reading)",
+      "status": "proved"
+    },
+    {
+      "rule": "always max_step == old(max_step) (record: Reading)",
+      "status": "proved"
+    }
+  ],
+  "schema": "crust/fictional-bounded-sample-record/v1",
+  "scope": "fictional local reading record; label is not authenticated source identity",
+  "source_authentication": false,
+  "source_sha256": "365ef9825f6a65e6cb150650d09d44edccad4bb0687119e26ec0e64bda8ed219",
+  "verify_tree": "31115ff4e04bb1af6029fb68536be0600a21b3b6",
+  "voting": false,
+  "z3_version": "5.5.0"
+}
