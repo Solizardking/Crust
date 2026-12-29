@@ -1,0 +1,119 @@
+{
+  "schema": "crust/solana-demo/v1",
+  "mode": "synthetic-offline",
+  "mainnet_executed": false,
+  "cases_passed": 18,
+  "rows": [
+    {
+      "demo": "asset",
+      "case": "allowlisted transfer",
+      "admitted": true
+    },
+    {
+      "demo": "asset",
+      "case": "unknown recipient",
+      "admitted": false
+    },
+    {
+      "demo": "asset",
+      "case": "paused mint",
+      "admitted": false
+    },
+    {
+      "demo": "api",
+      "case": "no settled payment",
+      "admitted": false,
+      "simulated_http_status": 402
+    },
+    {
+      "demo": "api",
+      "case": "new exact payment",
+      "admitted": true,
+      "simulated_http_status": 200
+    },
+    {
+      "demo": "api",
+      "case": "payment already redeemed",
+      "admitted": false,
+      "simulated_http_status": 402
+    },
+    {
+      "demo": "api",
+      "case": "wrong quote",
+      "admitted": false,
+      "simulated_http_status": 402
+    },
+    {
+      "demo": "api",
+      "case": "expired quote",
+      "admitted": false,
+      "simulated_http_status": 402
+    },
+    {
+      "demo": "checkout",
+      "case": "exact USDC order",
+      "admitted": true
+    },
+    {
+      "demo": "checkout",
+      "case": "wrong mint",
+      "admitted": false
+    },
+    {
+      "demo": "checkout",
+      "case": "wrong merchant",
+      "admitted": false
+    },
+    {
+      "demo": "checkout",
+      "case": "wrong order reference",
+      "admitted": false
+    },
+    {
+      "demo": "checkout",
+      "case": "partial payment",
+      "admitted": false
+    },
+    {
+      "demo": "checkout",
+      "case": "not finalized",
+      "admitted": false
+    },
+    {
+      "demo": "dvp",
+      "case": "both legs",
+      "admitted": true,
+      "model_seller_debits": [
+        0,
+        0
+      ]
+    },
+    {
+      "demo": "dvp",
+      "case": "cash leg fails",
+      "admitted": false,
+      "model_seller_debits": [
+        2,
+        9
+      ]
+    },
+    {
+      "demo": "dvp",
+      "case": "seller didn't authorize",
+      "admitted": false,
+      "model_seller_debits": [
+        2,
+        9
+      ]
+    },
+    {
+      "demo": "dvp",
+      "case": "quote mismatch",
+      "admitted": false,
+      "model_seller_debits": [
+        2,
+        9
+      ]
+    }
+  ]
+}

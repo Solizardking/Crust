@@ -1,0 +1,37 @@
+{
+  "Chain spec": {
+    "prefix": "crust-spec",
+    "description": "Start a Crust model spec for one of four chains",
+    "body": [
+      "spec ${1:example} {",
+      "  chain ${2|solana,bitcoin,ethereum,zcash|};",
+      "  obligation ${3:starter} {",
+      "    statement: \"${4:True}\";",
+      "    proof: \"${5:by trivial}\";",
+      "  }",
+      "}",
+      "$0"
+    ]
+  },
+  "Checked arithmetic helper": {
+    "prefix": "crust-fn",
+    "description": "Start a typed helper function",
+    "body": [
+      "fn ${1:identity}(value: u64) -> u64 {",
+      "  ${2:value}",
+      "}",
+      "$0"
+    ]
+  },
+  "Model obligation": {
+    "prefix": "crust-obligation",
+    "description": "Add a proof goal inside a chain spec",
+    "body": [
+      "obligation ${1:starter} {",
+      "  statement: \"${2:True}\";",
+      "  proof: \"${3:by trivial}\";",
+      "}",
+      "$0"
+    ]
+  }
+}

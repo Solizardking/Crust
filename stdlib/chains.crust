@@ -1,0 +1,53 @@
+// Crust standard library: the shared chain interface (INTEROP.md).
+//
+// One vocabulary across targets; shared types do not imply shared
+// consensus, runtime or finality. Only Solana EdgeNet executes a
+// policy; Bitcoin, Ethereum and Zcash profiles validate fixture shape
+// only. Live mode fails closed everywhere.
+
+// The asset a target's fixture profile admits. Unknown targets trap.
+fn profile_asset(target: str) -> str {
+    match target {
+        "solana.edgenet" => "sol",
+        "bitcoin.fixture" => "btc",
+        "ethereum.fixture" => "eth",
+        "zcash.fixture" => "zec",
+        _ => trap("unknown target"),
+    }
+}
+
+// The evidence kind a target's fixture profile requires.
+fn profile_evidence(target: str) -> str {
+    match target {
+        "solana.edgenet" => "finalized",
+        "bitcoin.fixture" => "depth_fixture",
+        "ethereum.fixture" => "finalized_fixture",
+        "zcash.fixture" => "transparent_depth_fixture",
+        _ => trap("unknown target"),
+    }
+}
+
+// Whether the target executes policies in this slice.
+fn profile_executes(target: str) -> bool {
+    match target {
+        "solana.edgenet" => true,
+        "bitcoin.fixture" => false,
+        "ethereum.fixture" => false,
+        "zcash.fixture" => false,
+        _ => false,
+    }
+}
+
+// Fixture-shape validation, mirroring core.validate_fixture: evidence
+// belongs to the target only if its asset and evidence kind are
+// exactly the profile's.
+fn validate_fixture(target: str, evidence_target: str, asset: str, evidence_kind: str) -> bool {
+    target == evidence_target && asset == profile_asset(target)
+        && evidence_kind == profile_evidence(target)
+}
+
+// The fixture gate every execution passes first: any mode other than
+// "fixture" is refused (core.step raises for live adapters).
+fn require_fixture(mode: str) -> bool {
+    mode == "fixture"
+}

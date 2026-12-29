@@ -1,0 +1,29 @@
+// Cross-chain message admission. Proof verdict and emitter are trusted inputs
+// provided by a future transport adapter. No custody or asset operations.
+spec omni_message {
+  chain omni;
+  fn admit(transportVerified: bool, trustedEmitter: bool, destinationMatches: bool,
+           consumed: bool) -> bool {
+    transportVerified && trustedEmitter && destinationMatches && !consumed
+  }
+  obligation unverified_denied {
+    statement: "∀ (e d c : Bool), admit false e d c = false";
+    proof: "by intros; simp [admit]";
+  }
+  obligation untrusted_emitter_denied {
+    statement: "∀ (v d c : Bool), admit v false d c = false";
+    proof: "by intros; simp [admit]";
+  }
+  obligation wrong_destination_denied {
+    statement: "∀ (v e c : Bool), admit v e false c = false";
+    proof: "by intros; simp [admit]";
+  }
+  obligation replay_denied {
+    statement: "∀ (v e d : Bool), admit v e d true = false";
+    proof: "by intros; simp [admit]";
+  }
+  obligation eligible_accepted {
+    statement: "admit true true true false = true";
+    proof: "by decide";
+  }
+}

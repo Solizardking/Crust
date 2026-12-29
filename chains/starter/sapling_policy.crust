@@ -1,0 +1,23 @@
+// Sapling-inspired spend policy only; proof verification is not implemented.
+spec sapling_policy {
+  chain zcash;
+  fn permitted(proofOk: bool, alreadySpent: bool, noteValue: u64, payment: u64, change: u64, fee: u64) -> bool {
+    proofOk && !alreadySpent && payment <= noteValue && change <= noteValue - payment && fee == noteValue - payment - change
+  }
+  obligation accepts_balanced_spend {
+    statement: "permitted true false 100 60 39 1 = true";
+    proof: "by decide";
+  }
+  obligation rejects_unverified_proof {
+    statement: "permitted false false 100 60 39 1 = false";
+    proof: "by decide";
+  }
+  obligation rejects_existing_nullifier {
+    statement: "permitted true true 100 60 39 1 = false";
+    proof: "by decide";
+  }
+  obligation rejects_fee_mismatch {
+    statement: "permitted true false 100 60 40 1 = false";
+    proof: "by decide";
+  }
+}

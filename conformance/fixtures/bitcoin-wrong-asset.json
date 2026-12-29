@@ -1,0 +1,47 @@
+{
+  "case_id": "bitcoin-wrong-asset",
+  "description": "Bitcoin fixture evidence with the wrong asset.",
+  "expected": {
+    "kind": "receipt",
+    "receipt": {
+      "chain_anchor": "none",
+      "claim": "crust-fixture-transition/v1",
+      "evidence_sha256": "779f9599d79a3e6f05bd4c7cd0bffa0884c0642fde817df1d4509ac381016206",
+      "kernel_proof": "not_attached",
+      "mode": "fixture",
+      "policy_sha256": "1de8abcc439584175041deb395f973fd3f1ce9c05ebfbd0c50840c5e943aa3cb",
+      "post_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "pre_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "quote_sha256": "1b46561037ddf03598fc95babe85e602a808ca38514a8e368ecd47b21e07812d",
+      "schema": "crust/verification-receipt/v1",
+      "target": "bitcoin.fixture",
+      "verdict": "invalid_evidence"
+    }
+  },
+  "inputs": {
+    "evidence": {
+      "amount_atoms": 1000000,
+      "asset": "eth",
+      "evidence_kind": "depth_fixture",
+      "receipt_id": "synthetic:receipt:btc:1",
+      "recipient": "synthetic:recipient:btc:1",
+      "request": "synthetic:request:btc:1",
+      "target": "bitcoin.fixture"
+    },
+    "mode": "fixture",
+    "policy": {
+      "amount_atoms": 1000000,
+      "name": "unlock"
+    },
+    "quote": {
+      "recipient": "synthetic:recipient:btc:1",
+      "request": "synthetic:request:btc:1"
+    },
+    "schema": "crust/conformance-inputs/v1",
+    "state": {
+      "used": []
+    },
+    "target": "bitcoin.fixture"
+  },
+  "schema": "crust/conformance-case/v1"
+}

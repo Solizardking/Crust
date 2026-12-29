@@ -1,0 +1,12 @@
+// Son of Anton accounting transition, deliberately no accounts or custody.
+// All ten ABI operands are little-endian u64. The result checks a proposed
+// accounting transition, not agent authorization, token settlement or finality.
+fn anton_trade(balance: u64, amount: u64, nonce: u64, expected_nonce: u64,
+               volume: u64, count: u64, next_balance: u64, next_volume: u64,
+               next_count: u64, next_nonce: u64) -> bool {
+    amount != 0 && nonce == expected_nonce &&
+    amount <= balance && balance - amount == next_balance &&
+    amount <= next_volume && next_volume - amount == volume &&
+    next_count != 0 && next_count - 1 == count &&
+    next_nonce != 0 && next_nonce - 1 == nonce
+}

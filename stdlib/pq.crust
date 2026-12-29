@@ -1,0 +1,16 @@
+// PQ Crust: detached, synthetic evidence only. Never a payment adapter.
+// These predicates consume verifier results, not untrusted receipt flags.
+fn accepts_detached(mode: str, suite: str, scope_matches: bool, pq_valid: bool, classical_present: bool, classical_valid: bool) -> bool {
+    mode == "fixture" && scope_matches && pq_valid &&
+      ((suite == "ml-dsa-44" && !classical_present && !classical_valid) ||
+       (suite == "ed25519+ml-dsa-44" && classical_present && classical_valid))
+}
+
+// Explicitly keep encryption and settlement outside the detached verifier.
+fn permits_live_payment(mode: str) -> bool {
+    false
+}
+
+fn permits_encryption(suite: str) -> bool {
+    false
+}

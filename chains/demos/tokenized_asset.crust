@@ -1,0 +1,18 @@
+spec tokenized_asset {
+  chain solana;
+  fn admitTransfer(paused: bool, senderListed: bool, recipientListed: bool) -> bool {
+    !paused && senderListed && recipientListed
+  }
+  obligation paused_denies {
+    statement: "∀ (sender recipient : Bool), admitTransfer true sender recipient = false";
+    proof: "by intros; simp [admitTransfer]";
+  }
+  obligation recipient_required {
+    statement: "∀ (paused sender : Bool), admitTransfer paused sender false = false";
+    proof: "by intros; simp [admitTransfer]";
+  }
+  obligation listed_parties_allowed {
+    statement: "admitTransfer false true true = true";
+    proof: "by decide";
+  }
+}

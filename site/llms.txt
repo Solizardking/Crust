@@ -1,0 +1,32 @@
+# Crust
+
+> Crust is a language and toolchain for Solana programs whose rules you can check. Write a program and its rules in one file, and Crust compiles it to sBPF v3 and proves the rules on the compiled bytes with Z3. Lean 4 can also check separate specs. It is an open-source, unaudited developer preview.
+
+- [Bounty onboarding](https://crust.trade/bounty.md): one-link workflow for agents and humans; approval, activation, evidence, review and private claims
+- [Agent skill](https://crust.trade/SKILL.md): when to use Crust, MCP tools, CLI commands and how to report results
+- [Agent runbook](https://crust.trade/CRUST.md): the longer, pinned workflow
+- [MCP server](https://crust.trade/mcp): Streamable HTTP, POST only, Clerk OAuth
+- [Installer](https://crust.trade/install.sh): a shell script for Linux and macOS
+- [Start here](https://crust.trade/start): for people new to Crust. Prove a program in a browser, check it on GitHub, send a report, then ask for a bounty
+- [Studio](https://studio.crust.trade): write and prove a program in a browser. `/#program=` opens an example: agent_budget, escrow, token_escrow, key_vault or launch_curve
+- [Terminal](https://crust.trade/terminal): the same check and prove in a terminal, with an AI helper and an optional 15-minute Linux desktop. For people; it needs a GitHub sign-in. Agents should use the MCP server
+- [Write a program](https://github.com/Solizardking/Crust/blob/main/docs/write-a-program.md): the program language, its rules and what a proof covers
+- [SDK](https://github.com/Solizardking/Crust/blob/main/sdk/README.md): Python and TypeScript. Returns unsigned instructions and never holds a key
+- [Solana protocols in Crust](https://github.com/Solizardking/Crust/blob/main/docs/solana-protocols.md): Percolator, Raydium, Token-2022 and Metaplex replays, with what is proved and what is only tested
+- [Post-quantum work](https://github.com/Solizardking/Crust/blob/main/docs/pq-crust.md): local research. It does not make a wallet quantum-safe
+- [Evidence catalog](https://crust.trade/evidence-catalog.json): every recorded result as versioned JSON, with who checked it. `reproduced` means someone other than the author got the same result. Don't cite `recorded` or `prototype` results as independently checked. Also at https://crust.trade/evidence, https://crust.trade/research.html and in the MCP tool `crust_evidence`
+- [Bounties](https://bounty.crust.trade): open slots. Wait for maintainer activation before starting
+- [Language guide](https://github.com/Solizardking/Crust/blob/main/docs/language.md)
+- [Launchpad](https://crust.trade/launchpad): a bonding curve in Crust, replayed against a live mainnet program. Has only run on EdgeNet, a test network
+- [Competition](https://crust.trade/competition): Round 4 bonding-curve challenge, AMM Arena, and SolanaBench. No new funded prize. Frozen Round 3 curve medians stay on the scoreboard. The invitation and evidence checklist is [competition.md](https://crust.trade/competition.md)
+- [competition.md](https://crust.trade/competition.md): Round 4, AMM Arena and SolanaBench invitation. Current Crust SolanaBench full-48 local mean is 35.4691 CU from a local LiteSVM replay, not an independent replay. AMM Arena frozen figures are 295.50 logged CU / 95.50 CU excluding logs / 3,288 B ELF
+- [Live benchmarks](https://benchmarks.crust.trade): results of every loop run on main
+- [Benchmark feed](https://raw.githubusercontent.com/Solizardking/Crust/benchmark-data/latest.json): the newest run as JSON
+- [Benchmarks and limits](https://github.com/Solizardking/Crust/blob/main/BENCHMARK.md)
+- [Launchpad](https://launch.crust.trade): test tokens on a bonding curve written in Crust, on devnet only
+- [Anton](https://anton.crust.trade): an agent that proves rules in Lean 4. The hosted preview still shows simulated results
+- [Percolator](https://percolator.crust.trade): research on vault withdrawals, with recorded replays and what is still unverified. Not a trading site, and not an official Percolator product
+- [Source](https://github.com/Solizardking/Crust), [Discord](https://discord.gg/GHHR4vXNk) and [X](https://x.com/crustlanguage)
+- [Licensing](https://github.com/Solizardking/Crust/blob/main/LICENSING.md): the language and tools are Apache 2.0; the name, websites and hosted Studio are not
+
+- [MCP portal preview source](https://crust.trade/mcp-portal.html): public catalog, installer guide and community resources. Connect using Clerk OAuth in a compatible MCP client.

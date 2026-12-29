@@ -1,0 +1,46 @@
+// Light-inspired token accounting. No proofs, accounts, or RPC from Light
+// are created here: the external verifier result is a model input.
+spec compressed_token_accounting {
+  chain solana;
+  fn moveAllowed(proofOk: bool, authorityOk: bool, sameMint: bool,
+                 source: u64, dest: u64, amount: u64) -> bool {
+    proofOk && authorityOk && sameMint && amount > 0 &&
+      amount <= source && amount <= U64_MAX - dest
+  }
+  obligation balanced_compress {
+    statement: "moveAllowed true true true 100 0 30 = true";
+    proof: "by decide";
+  }
+  obligation balanced_decompress {
+    statement: "moveAllowed true true true 30 70 30 = true";
+    proof: "by decide";
+  }
+  obligation proof_required {
+    statement: "∀ (authority sameMint : Bool) (source dest amount : Nat), moveAllowed false authority sameMint source dest amount = false";
+    proof: "by intros; simp [moveAllowed]";
+  }
+  obligation source_authority_required {
+    statement: "moveAllowed true false true 100 0 30 = false";
+    proof: "by decide";
+  }
+  obligation cross_mint_rejected {
+    statement: "moveAllowed true true false 100 0 30 = false";
+    proof: "by decide";
+  }
+  obligation no_overdraw {
+    statement: "moveAllowed true true true 20 0 30 = false";
+    proof: "by decide";
+  }
+  obligation no_destination_overflow {
+    statement: "moveAllowed true true true 20 18446744073709551615 1 = false";
+    proof: "by decide";
+  }
+  obligation no_zero_move {
+    statement: "moveAllowed true true true 20 0 0 = false";
+    proof: "by decide";
+  }
+  obligation accepted_move_conserves_total {
+    statement: "∀ (source dest amount : Nat), moveAllowed true true true source dest amount = true → source - amount + (dest + amount) = source + dest";
+    proof: "by intro source dest amount h; simp [moveAllowed] at h; omega";
+  }
+}

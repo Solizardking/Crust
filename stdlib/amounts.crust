@@ -1,0 +1,46 @@
+// Crust standard library: checked u64 arithmetic.
+//
+// Crust arithmetic is checked by definition: + - * / % trap on
+// overflow, underflow and division by zero rather than wrapping. The
+// helpers here make that explicit at call sites and add the range
+// predicates financial code reaches for.
+
+fn checked_add(a: u64, b: u64) -> u64 {
+    a + b
+}
+
+fn checked_sub(a: u64, b: u64) -> u64 {
+    a - b
+}
+
+fn checked_mul(a: u64, b: u64) -> u64 {
+    a * b
+}
+
+// True iff a + b would not overflow u64.
+fn add_within(a: u64, b: u64) -> bool {
+    a <= U64_MAX - b
+}
+
+// True iff lo <= x <= hi (a chained comparison: both halves must hold).
+fn in_range(x: u64, lo: u64, hi: u64) -> bool {
+    lo <= x <= hi
+}
+
+// Saturating add: returns U64_MAX instead of trapping.
+fn saturating_add(a: u64, b: u64) -> u64 {
+    if add_within(a, b) { a + b } else { U64_MAX }
+}
+
+// Saturating sub: returns 0 instead of trapping.
+fn saturating_sub(a: u64, b: u64) -> u64 {
+    if a >= b { a - b } else { 0 }
+}
+
+fn min_u64(a: u64, b: u64) -> u64 {
+    if a < b { a } else { b }
+}
+
+fn max_u64(a: u64, b: u64) -> u64 {
+    if a > b { a } else { b }
+}

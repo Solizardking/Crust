@@ -1,0 +1,17 @@
+// Crust Token supply v1: checked mint and burn arithmetic for CTC1 cells.
+// Account identity, signatures and atomic commit are enforced by the native image.
+fn mint_allowed(cap: u64, supply: u64, balance: u64, amount: u64, nonce: u64) -> bool {
+    amount > 0 && supply <= cap && amount <= cap - supply && balance <= cap && amount <= cap - balance && nonce < U64_MAX
+}
+
+fn burn_allowed(supply: u64, balance: u64, amount: u64, nonce: u64) -> bool {
+    amount > 0 && amount <= balance && amount <= supply && nonce < U64_MAX
+}
+
+fn minted(value: u64, amount: u64) -> u64 {
+    value + amount
+}
+
+fn burned(value: u64, amount: u64) -> u64 {
+    value - amount
+}

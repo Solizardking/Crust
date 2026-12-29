@@ -1,0 +1,22 @@
+spec delivery_vs_payment {
+  chain solana;
+  fn bothLegs(assetAuthorized: bool, cashAuthorized: bool, assetAvailable: bool,
+              cashAvailable: bool, quoteMatches: bool) -> bool {
+    assetAuthorized && cashAuthorized && assetAvailable && cashAvailable && quoteMatches
+  }
+  fn debitForSettlement(commit: bool, balance: u64, amount: u64) -> u64 {
+    if commit && amount <= balance { balance - amount } else { balance }
+  }
+  obligation missing_cash_rejects {
+    statement: "∀ (a c b q : Bool), bothLegs a c b false q = false";
+    proof: "by intros; simp [bothLegs]";
+  }
+  obligation reject_preserves_balances {
+    statement: "∀ (asset cash units price : Nat), (debitForSettlement false asset units, debitForSettlement false cash price) = (asset, cash)";
+    proof: "by intros; rfl";
+  }
+  obligation approved_fixture {
+    statement: "bothLegs true true true true true = true";
+    proof: "by decide";
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "name": "crust-language",
+  "displayName": "Crust Language",
+  "description": "Syntax highlighting, snippets, and local compiler diagnostics for Crust.",
+  "version": "0.1.1",
+  "publisher": "solizardking",
+  "license": "SEE LICENSE IN LICENSE.md",
+  "repository": {"type": "git", "url": "https://github.com/Solizardking/Crust.git"},
+  "engines": {"vscode": "^1.85.0"},
+  "categories": ["Programming Languages"],
+  "main": "./extension.js",
+  "activationEvents": ["onLanguage:crust"],
+  "capabilities": {
+    "untrustedWorkspaces": {"supported": "limited", "description": "Highlighting and snippets only; local execution is disabled."},
+    "virtualWorkspaces": false
+  },
+  "contributes": {
+    "languages": [{"id": "crust", "aliases": ["Crust"], "extensions": [".crust"], "configuration": "./language-configuration.json"}],
+    "grammars": [{"language": "crust", "scopeName": "source.crust", "path": "./syntaxes/crust.tmLanguage.json"}],
+    "snippets": [{"language": "crust", "path": "./snippets/crust.json"}],
+    "configuration": {
+      "title": "Crust",
+      "properties": {
+        "crust.executable": {"type": "string", "default": "", "scope": "application", "description": "Absolute path to your installed Crust binary. Empty disables diagnostics."}
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+spec api_call {
+  chain solana;
+  fn servePayment(finalized: bool, exactQuote: bool, fresh: bool, redeemed: bool) -> bool {
+    finalized && exactQuote && fresh && !redeemed
+  }
+  obligation finalized_required {
+    statement: "∀ (quoted fresh redeemed : Bool), servePayment false quoted fresh redeemed = false";
+    proof: "by intros; simp [servePayment]";
+  }
+  obligation replay_rejected {
+    statement: "∀ (settled quoted fresh : Bool), servePayment settled quoted fresh true = false";
+    proof: "by intros; simp [servePayment]";
+  }
+  obligation valid_payment_unblocks {
+    statement: "servePayment true true true false = true";
+    proof: "by decide";
+  }
+}

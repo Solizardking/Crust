@@ -1,0 +1,47 @@
+{
+  "case_id": "edge-wrong-amount",
+  "description": "Evidence amount differs from the policy/quote amount.",
+  "expected": {
+    "kind": "receipt",
+    "receipt": {
+      "chain_anchor": "none",
+      "claim": "crust-fixture-transition/v1",
+      "evidence_sha256": "831367f19c0bded4ec7f54c9a9c5ad6dfab71a37d910b1a278105678b8b580cf",
+      "kernel_proof": "not_attached",
+      "mode": "fixture",
+      "policy_sha256": "1de8abcc439584175041deb395f973fd3f1ce9c05ebfbd0c50840c5e943aa3cb",
+      "post_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "pre_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "quote_sha256": "0c7df57b8618a007d60c8a21c481723972a9c96838cea0e5fc03535eb658f0e3",
+      "schema": "crust/verification-receipt/v1",
+      "target": "solana.edgenet",
+      "verdict": "quote_mismatch"
+    }
+  },
+  "inputs": {
+    "evidence": {
+      "amount_atoms": 999999,
+      "asset": "sol",
+      "evidence_kind": "finalized",
+      "receipt_id": "synthetic:receipt:edge:1",
+      "recipient": "synthetic:recipient:edge:1",
+      "request": "synthetic:request:edge:1",
+      "target": "solana.edgenet"
+    },
+    "mode": "fixture",
+    "policy": {
+      "amount_atoms": 1000000,
+      "name": "unlock"
+    },
+    "quote": {
+      "recipient": "synthetic:recipient:edge:1",
+      "request": "synthetic:request:edge:1"
+    },
+    "schema": "crust/conformance-inputs/v1",
+    "state": {
+      "used": []
+    },
+    "target": "solana.edgenet"
+  },
+  "schema": "crust/conformance-case/v1"
+}

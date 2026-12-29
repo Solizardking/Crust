@@ -1,0 +1,16 @@
+// Offline transaction template with one spent UTXO, payment and change.
+spec bitcoin_payment {
+  chain bitcoin;
+  obligation pay_and_return_change {
+    statement: "spend [⟨1, 70000⟩] [1] [⟨2, 50000⟩, ⟨3, 19000⟩] 1000 true = some [⟨2, 50000⟩, ⟨3, 19000⟩]";
+    proof: "by decide";
+  }
+  obligation rejects_fee_mismatch {
+    statement: "spend [⟨1, 70000⟩] [1] [⟨2, 50000⟩, ⟨3, 19001⟩] 1000 true = none";
+    proof: "by decide";
+  }
+  obligation rejects_bad_script_verdict {
+    statement: "spend [⟨1, 70000⟩] [1] [⟨2, 50000⟩, ⟨3, 19000⟩] 1000 false = none";
+    proof: "by decide";
+  }
+}

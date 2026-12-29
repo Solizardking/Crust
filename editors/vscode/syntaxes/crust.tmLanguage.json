@@ -1,0 +1,45 @@
+{
+  "name": "Crust",
+  "scopeName": "source.crust",
+  "patterns": [
+    {
+      "match": "//.*$",
+      "name": "comment.line.double-slash.crust"
+    },
+    {
+      "begin": "\"",
+      "end": "\"|$",
+      "name": "string.quoted.double.crust",
+      "patterns": [
+        {
+          "match": "\\\\.",
+          "name": "constant.character.escape.crust"
+        }
+      ]
+    },
+    {
+      "match": "\\b(?:spec|obligation|policy|fn|if|else|match|let|return)\\b",
+      "name": "keyword.control.crust"
+    },
+    {
+      "match": "\\b(?:u64|bool|str)\\b",
+      "name": "storage.type.crust"
+    },
+    {
+      "match": "\\b(?:true|false|solana|bitcoin|ethereum|zcash)\\b",
+      "name": "constant.language.crust"
+    },
+    {
+      "match": "\\b(?:chain|statement|proof|fidelity|asset|amount|recipient|finality|bind|pq_signature|encryption|boundary)\\b",
+      "name": "keyword.other.crust"
+    },
+    {
+      "match": "\\b[0-9]+\\b",
+      "name": "constant.numeric.crust"
+    },
+    {
+      "match": "->|=>|==|!=|<=|>=|&&|\\|\\||[+*/%<>=!-]",
+      "name": "keyword.operator.crust"
+    }
+  ]
+}

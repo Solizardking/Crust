@@ -1,0 +1,4 @@
+// No accounts or state writes. Inputs are three little-endian u64 values.
+fn checked_debit(balance: u64, amount: u64, expected: u64) -> bool {
+    if balance < amount { false } else { balance - amount == expected }
+}

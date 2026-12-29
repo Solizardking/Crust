@@ -1,0 +1,27 @@
+// SPL-style transfer policy, not the SPL Token program or its ABI.
+spec spl_transfer {
+  chain solana;
+  fn permitted(signed: bool, sameMint: bool, debit: u64, credit: u64, amount: u64) -> bool {
+    signed && sameMint && amount <= debit && amount <= U64_MAX - credit
+  }
+  obligation accepts_authorized_transfer {
+    statement: "permitted true true 100 50 30 = true";
+    proof: "by decide";
+  }
+  obligation rejects_wrong_mint {
+    statement: "permitted true false 100 50 30 = false";
+    proof: "by decide";
+  }
+  obligation rejects_unsigned {
+    statement: "permitted false true 100 50 30 = false";
+    proof: "by decide";
+  }
+  obligation rejects_credit_overflow {
+    statement: "permitted true true 100 18446744073709551615 1 = false";
+    proof: "by decide";
+  }
+  obligation accepted_amount_conserves {
+    statement: "∀ (b c a : Nat), a ≤ b → (b - a) + (c + a) = b + c";
+    proof: "by intro b c a h; omega";
+  }
+}

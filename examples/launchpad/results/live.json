@@ -1,0 +1,304 @@
+{
+ "schema": "crust/launchpad-live/v1",
+ "network": "solana-edgenet",
+ "genesis": "AE5oKD8UMTERYvmqBFaUepp6YFXUHzaeZfsxm4swKqFC",
+ "runtime": "Solana EdgeNet 5.0.0-alpha.2",
+ "slots": [
+  197786,
+  200119
+ ],
+ "source_sha256": "edd82f5b993eba0db76d963f372dd768ef54acb3ce06edd172ecab4414cff1ba",
+ "programs": {
+  "launchpad": {
+   "address": "FY1WvCaHgM9ZJTcJkh2C2s5x1h1WWnU9Tk2y2QtbaQMa",
+   "elf_sha256": "c5c6a3e455c54a101cb4cbb7e401b58498ef64f2d86811d524a80baf4efa7cc9",
+   "deployed_slot": 197413
+  },
+  "verifier": {
+   "address": "J39TqsyUvqPXnT717c9D2hxh1mezXqk6v1DStcUTsct3",
+   "elf_sha256": "4de4383e8e58c055a7d31944d3e21b5b89ab8fde7e3c799c069e2a1f6f4e26cf",
+   "deployed_slot": 53884
+  }
+ },
+ "transactions": 127,
+ "passed": 18,
+ "refused": 28,
+ "steps": [
+  {
+   "step": "refused: launch while the creator can still mint more",
+   "result": 1,
+   "compute_units": 238,
+   "signature": "5APhGNF6BvMu2okC3PHk21qaMJzGqJKV1bvqUwLtf72hKp6ciwjKyJCxja3aEVGwkGVTb63rgVjEqeeb3S6DpCEE"
+  },
+  {
+   "step": "refused: launch with less than the full supply",
+   "result": 6000,
+   "compute_units": 1904,
+   "signature": "tbKikWmgC4nwzTffypT5oXCraXUV9wCiSg72ivph8d3ABQdNBm2u7hfrDMmF2BbQk3e73ZwuHSm28X5613eKu4j"
+  },
+  {
+   "step": "launch",
+   "result": 0,
+   "compute_units": 9153,
+   "signature": "29j7pmKxwe7ey6YkbTwriMhcxsyTbkePMox7uYRKkqYVixvQ48dvKcMsmNN5ixroahmSMqD9GfD3iu9ThEWYjPqv"
+  },
+  {
+   "step": "open a position",
+   "result": 0,
+   "compute_units": 229,
+   "signature": "FZ38y4SRnu3biKwUHJWQsmrJ2vJnTKpEeZHq1chEDh2ohBgxHnLxqPbbk1zoLren3TfuyvPaPqkTYqLvmQUivMD"
+  },
+  {
+   "step": "open a position",
+   "result": 0,
+   "compute_units": 229,
+   "signature": "HEVxHyGzdYSfuPFaVTAa1vtPGVZinkxQNyDfq6jWb6sfsqvRbD7nA2ryosSdkt9pcmtkJEMJFNKajjgjQZ9YWDd"
+  },
+  {
+   "step": "refused: buy with a minimum one token unit too high",
+   "result": 6008,
+   "compute_units": 380,
+   "signature": "3tCvmQnubnmrXuuTDYWWRP57PRTLq8hrKTK5ivQjUS7xNtbx82KPh6ibCzkDv5G5GL6TSNuGdzDtvpn97JTzXEo3"
+  },
+  {
+   "step": "buy for 1 SOL",
+   "result": 0,
+   "compute_units": 446,
+   "signature": "idexQhHS3aHpwSiEhvFjMMurmDrwWjXjAv3RJWGHW2Csipod6iqbMdRwkxZaaTwDJ7XPnwmE6qSUqwdmbrg9QJe"
+  },
+  {
+   "step": "refused: buy without paying",
+   "result": 6009,
+   "compute_units": 250,
+   "signature": "5DSPkNkuCn3vndWTJTRfSGLePo1fn48KcxyBw3TUQMYv5zNyZvL9Rvhpsarz4Wq9Pevj9eTsayxmZQ1i3EGK3TUs"
+  },
+  {
+   "step": "refused: sell someone else's position",
+   "result": 6013,
+   "compute_units": 107,
+   "signature": "5HTpW1KZn8LXPjJjiG5JVrZ6EhKweaRm2BwUPpxLwRMTYxtzZyt1wt7nKiCvz64vESW5AEJknjnB6w3Ucp3aQ2bF"
+  },
+  {
+   "step": "refused: sell tokens the position does not hold",
+   "result": 2,
+   "compute_units": 264,
+   "signature": "3rMzwEzK775DcpWHxxwkAvScrJhreat4gdEu1cNLiLbgtkuAMfUFDKTT7hMx6a5Dm9BxoBUF2zbuSgSaRfxeGTkK"
+  },
+  {
+   "step": "sell a tenth",
+   "result": 0,
+   "compute_units": 317,
+   "signature": "2g7dmtNmuq8Hk14BkxmrDd2UXDFt7mf1bDX7MS29wc8gZMBAMVcmzbXTmsu9dkaLBYYcP7VaqQD9Aj83Qua3fJLn"
+  },
+  {
+   "step": "give an agent 2 SOL to spend",
+   "result": 0,
+   "compute_units": 434,
+   "signature": "3JRRHWo755kf2dAdfBhvJ3yB3c9n98spNWmdnnpnjLy85oR8A5mhLJbCQiX4m7rR9YosANh3eCnFxZyqhhLhB445"
+  },
+  {
+   "step": "the agent buys for its owner",
+   "result": 0,
+   "compute_units": 416,
+   "signature": "35v6pwteddu4ZgHih7zrHiENgTqkEnurEwPAni71xUjXqFGNJHE9qgT1LWyvMUkAJTpNhTk1PiTDF8SKC1Dr54q9"
+  },
+  {
+   "step": "refused: the agent spends past its limit",
+   "result": 4,
+   "compute_units": 339,
+   "signature": "2nAmxadM7mE6yfmo96XeJn2qeYkb4pFsnxxaS3zXrMJiZr93T5o5hvShwGjff28tLFRLRv2sdqRcbaNSBzXcGWwn"
+  },
+  {
+   "step": "refused: the agent buys for someone else",
+   "result": 6044,
+   "compute_units": 169,
+   "signature": "4HxvgHPD6sDCVgWtXMe2ugUEPT94nVSH2SCj9tAHHWDyy7vvKjJa1d7hdHfsa3oEvPqcaA5x9Ezkd7hekwkPySxF"
+  },
+  {
+   "step": "refused: another key uses the allowance",
+   "result": 6041,
+   "compute_units": 133,
+   "signature": "5awHqUcyBvCFs93m6fHarfBCAs2M23U3Ce5QbpLPRS5zAFrWZb6Mbn1xKqE7x42Zdx4e3xAq1cRvEEep9HPwmjYS"
+  },
+  {
+   "step": "refused: the agent takes the rest",
+   "result": 6048,
+   "compute_units": 89,
+   "signature": "5EXUghMd8e1xbsKRUjDiLRfPZ8ZmDz3E7Bgzgh621hVj3jpvZUk1sLnARGFUKrXG6HbvA2CC6FiPRHYqGUBnYHoz"
+  },
+  {
+   "step": "the owner takes the rest back",
+   "result": 0,
+   "compute_units": 119,
+   "signature": "4idNKzYKanS4rPLNS53wxZSAajBa9faEBQDPHFiD6pPQ9iap1ZbaphMwBxvT9rk3N1LsLsPT7Rr8qqsnvw3tQ9bk"
+  },
+  {
+   "step": "refused: claim the fees to another wallet",
+   "result": 6017,
+   "compute_units": 69,
+   "signature": "4Sa1ENmJxiAdySFDrDR1FMXMaQuVLu81aqd3hbu3svkdX78mK5FS2it5mt5NgN7GWsgZ5uimAc96WBoLuR3CzYNN"
+  },
+  {
+   "step": "claim the fees",
+   "result": 0,
+   "compute_units": 129,
+   "signature": "4iwY8nxQ427aw3xR4C9kT9N94ZyGsZKZnpLnUJL7UCLG1t9gG2cQv2DXhr5fXTLGtc6vaeo3oS3NpHaHSPPfDbUZ"
+  },
+  {
+   "step": "lock the fee wallet to a post-quantum key",
+   "result": 0,
+   "compute_units": 101,
+   "signature": "5vjgLNprMK24Lzbf3S3Thb4ydFRPB36UenV3HMpu1q4GSssHe7iNuoTeMawpx2key5u1bM5SndhG4PruPUdJjQuh"
+  },
+  {
+   "step": "refused: redirect the fees with the creator's Ed25519 key alone",
+   "result": 6023,
+   "compute_units": 76,
+   "signature": "2aJd5tCVcRg9pkhbCf6cUUpcJB8KPvu23y4uPFgHh4pLRoqRucJcU9d1GjFwcWxUENEaxTFvbjEEKaeBbmsiRraM"
+  },
+  {
+   "step": "refused: replace the key with the Ed25519 key alone",
+   "result": 6026,
+   "compute_units": 91,
+   "signature": "3PqhJrmkk6WibcPyi7VgNoVBsnNGAmptHppPNqGCQ8ZjG4YpbKokZ8MEt5TLFJGqWG3kB1YqxLwmEB7RZcVGqsrv"
+  },
+  {
+   "step": "verify an ML-DSA-44 signature on chain",
+   "result": 0,
+   "compute_units": 1350000,
+   "signature": "2GZx79wZGYbX3mkG3ssHAHoarp3WuwFbQ3VHozGk5ThnaX3aTSXz4gmnydaFP81AGUX3QvHDcYoJsnLYv9YCjXjs"
+  },
+  {
+   "step": "refused: a signature moved to another wallet",
+   "result": 6204,
+   "compute_units": null,
+   "signature": "2qZCMequkn7EdyNdF5oZ4PiGs6BQB4appxUBQwrMeSM4iWwGf5E1MZnB2WPix4SZYyELHbFfyCdibUTiRdKf7AAk"
+  },
+  {
+   "step": "refused: a signature made for another cluster",
+   "result": 6204,
+   "compute_units": null,
+   "signature": "3e23stwyfBTDXkkQX6aNhxmP8MvkLsCQ5fbHaFWtDafuR9e3RHAwfUX9TVVB3D6M7ZNnZbYLYL4xSscuRr4scgkJ"
+  },
+  {
+   "step": "refused: a thief with the Ed25519 key and their own post-quantum key",
+   "result": 6029,
+   "compute_units": 116,
+   "signature": "3ypQhjDKg6XqF7KkzqJDjZjmLm7fNGGmaFTjUTXrgirXEUncwD5DJgk6ZnezVFS3ADzTiK3psz3H1TUCSix4EQir"
+  },
+  {
+   "step": "refused: the post-quantum signature without the creator",
+   "result": 6027,
+   "compute_units": 102,
+   "signature": "467rDVwwbE4KPhcZaPRJTCKsc8te5XXiz9qJChmJAHRkvPDE9w6jN2rmGZhLhwAPQUuuvx5zTDK89zomGNNP8bSz"
+  },
+  {
+   "step": "refused: a fee-wallet signature used to replace the key",
+   "result": 6038,
+   "compute_units": 158,
+   "signature": "3uzMx97scnhvvycHR6mjumourxTRg7vNCg6KzxF6tgujWGcre2BvufA3Zg6BavcZLatBncKQEJQLnpJ3Ry6psQuj"
+  },
+  {
+   "step": "refused: a signature for another curve",
+   "result": 6030,
+   "compute_units": 128,
+   "signature": "38ruy1xFurEG6aYQsu8mk9ys1NV6vzPT3wRfWBfJggh2uKGiXTwChbDQsFziAo3XQianPfNnNkWS2fpaRENHNkQT"
+  },
+  {
+   "step": "move the fee wallet with both signatures",
+   "result": 0,
+   "compute_units": 161,
+   "signature": "3Qor6ErrKQ3a6tnZ4gGBnB21h5a7cWNBUf9t5Sr7uDPRqpdHHynj7ZGbPmP9ir4XfryAWH6p6ebu95VnBLcZ9V25"
+  },
+  {
+   "step": "refused: the same signature again",
+   "result": 6033,
+   "compute_units": 148,
+   "signature": "2fkNAD8ZLw6NW7wSnww846mnKjuQVFnqXvYzvgCwK6tTBc4NzHZrGwPEF5nr8JvC4fAvCb2Fh8JUrxmsNTkg7YZf"
+  },
+  {
+   "step": "replace the post-quantum key",
+   "result": 0,
+   "compute_units": 177,
+   "signature": "Xd9K7Ldyku42ZaegvhSKGbReWvZFhkvR93TWbt87hzoQgxHv7MfKWdYzxGxM3ydVspRf2hSHhJuiGGy6i5p5F2B"
+  },
+  {
+   "step": "refused: the old post-quantum key after it was replaced",
+   "result": 6029,
+   "compute_units": 116,
+   "signature": "619HWHWjiUHnUu49qskVsMVvZNMA1SjgCE8Go61cspGNYbYmezuJaGKAusbSE8ofsPiWzskUDNdbHYhEFP12QD68"
+  },
+  {
+   "step": "refused: graduate too early",
+   "result": 6049,
+   "compute_units": 10966,
+   "signature": "tDhPd3vmp7B1Y5wW2NvKMNTj2YZyEFG8pxRMnhXH5GEvosAddJVzrNKfAdWLLKgSwq6wBb3goKJiSGxQiZviWeL"
+  },
+  {
+   "step": "refused: redeem before graduation",
+   "result": 6054,
+   "compute_units": 7768,
+   "signature": "5uH94kVRKTavmdC9RNXrP2BmKExaSipwkezASr9x7xx1FEwf9UPg6GRp68YaC2SZyvKP6E6LLpfMjcHWF3e24kyi"
+  },
+  {
+   "step": "fill the curve",
+   "result": 0,
+   "compute_units": 593,
+   "signature": "AmHsBVcFcXaXgn8LhR82E4tDTRiFizDpkbs8g5S64eoazjXcAJ29JNYJ5gWQx3xtM4kzw1KCdwrNoUf43ywnEyN"
+  },
+  {
+   "step": "refused: buy from a full curve",
+   "result": 6005,
+   "compute_units": 213,
+   "signature": "2fATodUsFDwXpkBYATzzta1VpMVhpR9uU5SaijN32iNDjhk1dgseZLt5sa9UvZvhPCXR7BmDqRAFBd8nkXBShKeB"
+  },
+  {
+   "step": "graduate",
+   "result": 0,
+   "compute_units": 12386,
+   "signature": "44udcCyn9bQ8VJp18FAEJH6E92V6b4f5A6KJiP3GX1GD9W7jGTizgBNagLxJMJyeEK5WSYNcuT2ysEpV1iKQdiy7"
+  },
+  {
+   "step": "refused: graduate twice",
+   "result": 6049,
+   "compute_units": 10966,
+   "signature": "5fRSrqgQ1KGh4S4bavToaGJAAam1sasAGnFE8XNkfmusMkajzXWstKkca8UBJ8wmehtiSYeaPSEEAMpGuSX4q7oP"
+  },
+  {
+   "step": "refused: redeem more than the position holds",
+   "result": 2,
+   "compute_units": 7809,
+   "signature": "2DHcrwipyvv3fXXhBbJSzp1AdEVTCiYLaZGEYsdqQT2uqqs4eJMQUmtu398gE2uaaih4TmfvBTP4EZFkSdp5wz7H"
+  },
+  {
+   "step": "refused: redeem someone else's position",
+   "result": 6056,
+   "compute_units": 7783,
+   "signature": "3iQsjfuKySJkRkdR2XuPCeqbZ1nFkQWm3KtVgTGzJpJfrL2GnTbELnkbxmrPCH4oGuvDQGnmMHPZbLFCgHTtSsd6"
+  },
+  {
+   "step": "redeem everything",
+   "result": 0,
+   "compute_units": 8971,
+   "signature": "2BDDUhx6oUEHsVG49spMKT3EHc3dH2yKxNKKuA1fpaHLtiT4CoVYWnraenZwjbjxnoFWGe6AZJmwTxLe7ew5H7eL"
+  },
+  {
+   "step": "buy from the pool",
+   "result": 0,
+   "compute_units": 4706,
+   "signature": "4QrZKXW4SSEhT95ootyzPbnhzoF87UPSPM8kFb4N2n6ouNd3fRarab9wKfKr2UCu32QDdx5kGKhZuYfB57JYEqrS"
+  },
+  {
+   "step": "refused: buy from the pool without paying",
+   "result": 6060,
+   "compute_units": 3395,
+   "signature": "4Qu8VeMLQaaLUXqP6biGzc3JenrT4DmaCXEEBu7Ft1TyV5aZfzKyz69tXEqvRBkN5H3icG3qyt36zbx8JF333uY3"
+  },
+  {
+   "step": "sell to the pool",
+   "result": 0,
+   "compute_units": 4500,
+   "signature": "3a8ikxhXVhntFTaLWC5GCAbiJrF3d1jAB2qvGS7485qFvYTtfbchFtJCr3a2EtGesSBAFTfQx3wvtWWwGSumXNLW"
+  }
+ ]
+}

@@ -1,0 +1,33 @@
+// Crust chain spec: a Zcash shielded-pool spend, model-level.
+//
+// The obligations are statements about the Lean execution model in
+// chains/zcash.py (Crust.Zcash): pool conservation, nullifier
+// recording, and double-spend rejection.
+spec zcash_spend {
+  chain zcash;
+
+  obligation spend_conserves_pool {
+    statement: "spend [⟨1, 100⟩, ⟨2, 50⟩] [] [1] [⟨3, 60⟩, ⟨4, 40⟩] = some ([⟨2, 50⟩, ⟨3, 60⟩, ⟨4, 40⟩], [1])";
+    proof: "by decide";
+  }
+
+  obligation nullifiers_recorded {
+    statement: "(spend [⟨1, 100⟩, ⟨2, 50⟩] [] [1, 2] [⟨3, 150⟩]).map Prod.snd = some [1, 2]";
+    proof: "by decide";
+  }
+
+  obligation double_spend_rejected {
+    statement: "spend [⟨1, 100⟩] [1] [1] [⟨3, 100⟩] = none";
+    proof: "by decide";
+  }
+
+  obligation non_conserving_spend_rejected {
+    statement: "spend [⟨1, 100⟩] [] [1] [⟨3, 90⟩] = none";
+    proof: "by decide";
+  }
+
+  obligation already_nullified_rejected_general {
+    statement: "∀ (notes : List Note) (nullified : List Nat) (inputs : List Nat) (outputs : List Note), inputs.all (fun id => present notes id && !(nullified.contains id)) = false → spend notes nullified inputs outputs = none";
+    proof: "by intro notes nullified inputs outputs h; exact spend_none_of_already_nullified notes nullified inputs outputs h";
+  }
+}

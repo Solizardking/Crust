@@ -1,0 +1,32 @@
+// Crust chain spec: a Solana program-owned transfer, model-level.
+//
+// The obligations are statements about the Lean execution model in
+// chains/solana.py (Crust.Solana), not about any deployed program.
+spec solana_transfer {
+  chain solana;
+
+  obligation transfer_moves_lamports {
+    statement: "step [⟨100, 7⟩, ⟨50, 7⟩] ⟨0, 1, 30, true⟩ = some [⟨70, 7⟩, ⟨80, 7⟩]";
+    proof: "by decide";
+  }
+
+  obligation transfer_conserves_total {
+    statement: "(step [⟨100, 7⟩, ⟨50, 7⟩] ⟨0, 1, 30, true⟩).map total = some 150";
+    proof: "by decide";
+  }
+
+  obligation unsigned_transfer_rejected {
+    statement: "step [⟨100, 7⟩, ⟨50, 7⟩] ⟨0, 1, 30, false⟩ = none";
+    proof: "by decide";
+  }
+
+  obligation unowned_source_rejected {
+    statement: "∀ (accts : List Account) (ix : Transfer), (getAcct accts ix.srcIx).owner ≠ PROGRAM → step accts ix = none";
+    proof: "by intro accts ix h; exact step_none_of_unowned accts ix h";
+  }
+
+  obligation insufficient_source_rejected {
+    statement: "∀ (accts : List Account) (ix : Transfer), ix.amount > (getAcct accts ix.srcIx).lamports → step accts ix = none";
+    proof: "by intro accts ix h; exact step_none_of_insufficient accts ix h";
+  }
+}

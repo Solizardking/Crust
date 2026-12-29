@@ -1,0 +1,47 @@
+{
+  "case_id": "zcash-positive",
+  "description": "Synthetic zec fixture with matching quote/evidence; expected verdict interface_only.",
+  "expected": {
+    "kind": "receipt",
+    "receipt": {
+      "chain_anchor": "none",
+      "claim": "crust-fixture-transition/v1",
+      "evidence_sha256": "cd10885b69a42a0d0e7b52d224d07681a968203c6d587dc5f230d5b817eadc2a",
+      "kernel_proof": "not_attached",
+      "mode": "fixture",
+      "policy_sha256": "1de8abcc439584175041deb395f973fd3f1ce9c05ebfbd0c50840c5e943aa3cb",
+      "post_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "pre_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "quote_sha256": "17bc39f0418d2a93ca7ef2e70bbe5fa6ac0cde6c5a761d269665bcdc2819b4fe",
+      "schema": "crust/verification-receipt/v1",
+      "target": "zcash.fixture",
+      "verdict": "interface_only"
+    }
+  },
+  "inputs": {
+    "evidence": {
+      "amount_atoms": 1000000,
+      "asset": "zec",
+      "evidence_kind": "transparent_depth_fixture",
+      "receipt_id": "synthetic:receipt:zec:1",
+      "recipient": "synthetic:recipient:zec:1",
+      "request": "synthetic:request:zec:1",
+      "target": "zcash.fixture"
+    },
+    "mode": "fixture",
+    "policy": {
+      "amount_atoms": 1000000,
+      "name": "unlock"
+    },
+    "quote": {
+      "recipient": "synthetic:recipient:zec:1",
+      "request": "synthetic:request:zec:1"
+    },
+    "schema": "crust/conformance-inputs/v1",
+    "state": {
+      "used": []
+    },
+    "target": "zcash.fixture"
+  },
+  "schema": "crust/conformance-case/v1"
+}

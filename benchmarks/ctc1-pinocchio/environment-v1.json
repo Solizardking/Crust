@@ -1,0 +1,40 @@
+{
+  "id": "crust/ctc1-environment/v1",
+  "reference_platform": "Linux x86-64",
+  "runtime": {
+    "solders": "0.29.0",
+    "engine": "LiteSVM",
+    "sbpf": "v3",
+    "stock_agave": "not-run"
+  },
+  "comparator": {
+    "crate": "pinocchio",
+    "version": "0.10.2",
+    "profiles": [
+      "opt-level=3",
+      "opt-level=z"
+    ],
+    "release_flags": "lto=fat, codegen-units=1, panic=abort",
+    "strip": "llvm-objcopy --strip-all"
+  },
+  "platform_tools": {
+    "version": "v1.54",
+    "rustc": "1.89.0-dev",
+    "target": "sbpfv3-solana-solana",
+    "archive": "platform-tools-linux-x86_64.tar.bz2",
+    "archive_sha256": "fcc41631c7f77561bf5412218bf297501dccf0305ea280f338f0ace2aab9f31e"
+  },
+  "python": ">=3.10 (G0 run: 3.13)",
+  "lean": "not used by this workload",
+  "network_during_build": "crates.io fetch for the locked pinocchio dependency only; replay is offline",
+  "input_digests": {
+    "stdlib/token.crust": "46721bdd932db6a4650bfb8b6818a59cb1f18da4a832abda62fcf2b9e4d830aa",
+    "compiler/sbpf_token.py": "b9c16b4e407e180bec0275f7940c69d1d0e2a882ea684d65846a92e013da0af3",
+    "native/token_replay.py": "251f060049530d47daa78a052543292402b76a6048b012c9bb3e9b9b88451b80",
+    "crust_token.py": "6228fdf8f659d4a39de5b6c3409385fde00c089419e3a2474229dde0c2e2e9b4",
+    "benchmarks/ctc1-pinocchio/src/lib.rs": "f0696684ff57c6d7f8ebd28badb8b320b409f4fd52ebeb307e037b737d0f15a3",
+    "benchmarks/ctc1-pinocchio/Cargo.toml": "6e4bef885f44d4a20a095ce6bfd7f5773d159e9eae9a663096f12e5bc39e8073",
+    "benchmarks/ctc1-pinocchio/Cargo.lock": "6a5edb44232c383c0967d81adafaf71b38f8c125d2d869d835bf40db91a623f0",
+    "benchmarks/ctc1-pinocchio/reproduce.sh": "21938e2b24f980ad8f8ab6a0aa66d0332062d38487dd452d9232c911098c9b2a"
+  }
+}

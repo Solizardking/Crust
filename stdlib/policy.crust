@@ -1,0 +1,44 @@
+// Crust standard library: portable policy constructs (P0/P1).
+//
+// These functions express, as Crust code, the selection rules that
+// adapters.negotiate() enforces in Python: exactly one combination is
+// selectable, and every protection is stated explicitly. NONE is an
+// explicit choice, never a fallback or a downgrade.
+
+// The one selectable combination (INTEROP.md): Solana EdgeNet, fixture
+// mode, no PQ signature requested, no encryption requested, public
+// fixture boundary.
+fn selectable(target: str, mode: str, pq_signature: str, encryption: str, boundary: str) -> bool {
+    target == "solana.edgenet" && mode == "fixture" && pq_signature == "none"
+        && encryption == "none" && boundary == "public_fixture"
+}
+
+// The finality kind a target requires; mismatched finality is invalid
+// by construction (adapters.FinalityRequirement). Unknown targets trap.
+fn finality_for(target: str) -> str {
+    match target {
+        "solana.edgenet" => "solana_finalized",
+        "bitcoin.utxo" => "bitcoin_depth",
+        "ethereum.evm" => "ethereum_finalized",
+        "zcash.sapling" => "zcash_depth",
+        _ => trap("unknown target"),
+    }
+}
+
+// A policy permits an execution only when the evidence amount is
+// exactly the policy amount (the P0 Lean model: permits policy 41 5
+// evidence holds, the same evidence under amount 42 does not).
+fn permits(policy_amount: u64, evidence_amount: u64) -> bool {
+    policy_amount == evidence_amount
+}
+
+// Live mode is never permitted in this slice: adapters are fixture-only
+// and every live request fails closed. (The mode argument is accepted
+// so call sites state the mode they are asking about.)
+fn live_permitted(mode: str) -> bool {
+    false
+}
+
+fn fixture_mode(mode: str) -> bool {
+    mode == "fixture"
+}

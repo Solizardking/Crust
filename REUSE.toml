@@ -1,0 +1,139 @@
+version = 1
+
+# Machine-readable copyright and license for every file (REUSE specification).
+# The files themselves are not edited, so source and receipt hashes are unchanged.
+
+# Anything not listed below stays proprietary, so a new folder is never opened by accident.
+[[annotations]]
+path = "**"
+precedence = "aggregate"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "LicenseRef-Crust-Proprietary"
+
+# The open part: the language, compiler, prover, command line, examples and docs.
+[[annotations]]
+path = [
+    "compiler/**", "crustcli/**", "crust_c/**", "verify/**", "prover/**", "ml/**",
+    "stdlib/**", "native/**", "chains/**", "examples/**", "fixtures/**", "conformance/**", "benchmarks/**",
+    "sdk/**", "e2b_runtime/**", "editors/**", "docs/**", "scripts/**", "lean/**", "evidence/**", "tools/**", "tests/**", ".github/**",
+    "*.lean", "lean-toolchain", "crust", "crust.py", "crust_prover.py", "crust_token.py",
+    "core.py", "adapters.py", "pq_registry.py", "pq_shield.py", "preview_targets.py", "shield_edgenet.py",
+    "unlock.crust", "action.yml", "install.sh", "requirements-pq.txt", "*.md",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Exceptions inside those folders that stay proprietary.
+[[annotations]]
+path = [
+    "benchmarks/graphics/**", "tests/test_alpha.py", "tests/test_studio*.py", "tests/test_crust_studio_live.py",
+    "tests/test_crust_trade.py", ".github/workflows/alpha-check.yml", "docs/ip-protection.md", "BRAND.md", "EVALUATION-LICENSE.md",
+    "examples/launchpad/mainnet/**",
+]
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "LicenseRef-Crust-Proprietary"
+
+[[annotations]]
+path = "benchmarks/rootbit-vault-coverage/ROOTBIT-LICENSE.txt"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Rootbit contributors"
+SPDX-License-Identifier = "MIT"
+
+[[annotations]]
+path = ["site/fonts/inter.woff2", "site/fonts/Inter-OFL.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2016 The Inter Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
+[[annotations]]
+path = ["site/fonts/jetbrains-mono.woff2", "site/fonts/JetBrainsMono-OFL.txt"]
+precedence = "override"
+SPDX-FileCopyrightText = "2020 The JetBrains Mono Project Authors"
+SPDX-License-Identifier = "OFL-1.1"
+
+# The CLAWD PQ key registry's devnet program, built from github.com/Solizardking/pqai sources.
+[[annotations]]
+path = "examples/pq-registry-gate/registry/devnet-registry.so.gz"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solizardking"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Published test vectors, unchanged. Their publishers' terms apply (see NOTICE).
+[[annotations]]
+path = "conformance/pq/vectors/subset/**"
+precedence = "override"
+SPDX-FileCopyrightText = "NIST and the Falcon project"
+SPDX-License-Identifier = "LicenseRef-Third-Party-Vectors"
+
+# The imported Crust-SVM snapshot (Solizardking/crust-svm@227bdf9), under its own Apache-2.0 terms.
+[[annotations]]
+path = "crust-svm/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Crust-SVM contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# The imported crypto-notes snapshot (Solizardking/crypto-notes@0a48c5b), dual-licensed by its authors.
+# Third-party material inside a note, such as published test vectors, keeps its own license.
+[[annotations]]
+path = "crypto-notes/**"
+precedence = "override"
+SPDX-FileCopyrightText = "crypto-notes contributors"
+SPDX-License-Identifier = "MIT OR CC0-1.0"
+
+# The imported percolator-crust snapshot (Solizardking/percolator-crust@f77efb2, branch crust).
+[[annotations]]
+path = "percolator-crust/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 percolator-crust contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Original independent Crust SVM Notes contributions.
+[[annotations]]
+path = "svm-notes/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Crust SVM Notes contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# CA-01 original tooling, tests, proofs and records; preserve contributor license.
+[[annotations]]
+path = "research/crust-anything/ca-01/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 CA-01 contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
+# CA-01 derived files retain TheAlgorithms/Rust upstream MIT terms.
+[[annotations]]
+path = ["research/crust-anything/ca-01/out/**", "research/crust-anything/ca-01/inventory/LICENSE-TheAlgorithms"]
+precedence = "override"
+SPDX-FileCopyrightText = "2019 The Algorithms"
+SPDX-License-Identifier = "MIT"
+
+# Crust Net P0 local HTTP/1.1 and TLS 1.3 research adapter.
+[[annotations]]
+path = "research/crust-net/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Imperial x Crust independent interface research showcase (fictional fixtures).
+[[annotations]]
+path = "research/imperial-crust/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "Apache-2.0"
+
+# Offline fictional Crust Perps research foundation.
+[[annotations]]
+path = "research/crust-perps/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "Apache-2.0"
+
+# DEFAI-05 offline Devnet Studio workflow contribution.
+[[annotations]]
+path = "evidence/defai05-offline-devnet-studio/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 wondxpt"
+SPDX-License-Identifier = "Apache-2.0"

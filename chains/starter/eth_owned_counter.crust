@@ -1,0 +1,22 @@
+// Owner-gated storage update, expressed as a model, not EVM bytecode.
+spec eth_owned_counter {
+  chain ethereum;
+  fn permitted(caller: u64, owner: u64, current: u64) -> bool {
+    caller == owner && current < U64_MAX
+  }
+  fn nextCounter(caller: u64, owner: u64, current: u64) -> u64 {
+    if permitted(caller, owner, current) { current + 1 } else { current }
+  }
+  obligation owner_increments {
+    statement: "nextCounter 7 7 41 = 42";
+    proof: "by decide";
+  }
+  obligation strangers_cannot_change_state {
+    statement: "∀ (caller owner current : Nat), caller ≠ owner → nextCounter caller owner current = current";
+    proof: "by intro caller owner current h; simp [nextCounter, permitted, h]";
+  }
+  obligation overflow_rejected {
+    statement: "nextCounter 7 7 18446744073709551615 = 18446744073709551615";
+    proof: "by decide";
+  }
+}

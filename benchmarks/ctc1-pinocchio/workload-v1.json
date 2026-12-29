@@ -1,0 +1,84 @@
+{
+  "id": "crust/ctc1-workload/v1",
+  "description": "Classical CTC1 transfer: two distinct writable program-owned 96-byte cells, 24-byte instruction (amount, expected nonce, expected epoch; u64 LE), self-authorized signer, same mint, checked arithmetic, Custom(1) on every rejection, exact post-state check on every case.",
+  "evidence_level": "E1 (fixture/exact replay) only. Crust image is fixed-lowering.",
+  "fixtures": {
+    "generator": "native/token_replay.py",
+    "fixed_cases": 19,
+    "seeded_cases": 128,
+    "seed": "0x43544331",
+    "total": 147,
+    "accepted": 65,
+    "rejected": 82
+  },
+  "verdict_sha256": "563a7aa61d6448ec1d15d4d6be450b024ba9f62b7654ee86f7ef6c33eb63711a",
+  "artifacts": {
+    "crust": {
+      "elf_bytes": 880,
+      "elf_sha256": "3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793",
+      "outcome_sha256": "e4d418de0d271c64bc87148e99989e3f49dd70c1e6bdc73793ad0445b1e1d188",
+      "verdict_sha256": "563a7aa61d6448ec1d15d4d6be450b024ba9f62b7654ee86f7ef6c33eb63711a",
+      "cases": 147,
+      "accepted": 65,
+      "rejected": 82,
+      "accept_cu": [
+        95,
+        95,
+        95
+      ],
+      "reject_cu": [
+        4,
+        90,
+        90
+      ]
+    },
+    "pinocchio-3": {
+      "elf_bytes": 1688,
+      "elf_sha256": "a5811734f8508941d3e0b2de92e68ae76c7f30f05224e96d70b4142665228b3f",
+      "outcome_sha256": "f9d1cc59bc5027e6529e45aac4e428a24deef871da19625dc70c0646b5126085",
+      "verdict_sha256": "563a7aa61d6448ec1d15d4d6be450b024ba9f62b7654ee86f7ef6c33eb63711a",
+      "cases": 147,
+      "accepted": 65,
+      "rejected": 82,
+      "accept_cu": [
+        127,
+        127,
+        127
+      ],
+      "reject_cu": [
+        4,
+        120,
+        120
+      ]
+    },
+    "pinocchio-z": {
+      "elf_bytes": 2056,
+      "elf_sha256": "90ab80b5a39d57b395d89a3ec367abffe40f8f0ef4b39e23d6bf066f17b01906",
+      "outcome_sha256": "ed471ace6df1f8314485a7e8b200fc74bf84218d3c70132b494b516729b5af39",
+      "verdict_sha256": "563a7aa61d6448ec1d15d4d6be450b024ba9f62b7654ee86f7ef6c33eb63711a",
+      "cases": 147,
+      "accepted": 65,
+      "rejected": 82,
+      "accept_cu": [
+        259,
+        259,
+        259
+      ],
+      "reject_cu": [
+        5,
+        228,
+        228
+      ]
+    }
+  },
+  "claims_not_made": [
+    "general compiler",
+    "executable refinement (E3)",
+    "stock Agave parity",
+    "SPL or Token-2022 compatibility",
+    "CPI",
+    "native PQ",
+    "live fees",
+    "deployment safety"
+  ]
+}

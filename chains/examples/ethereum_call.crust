@@ -1,0 +1,28 @@
+// Crust chain spec: an Ethereum message call, model-level.
+//
+// The obligations are statements about the Lean execution model in
+// chains/ethereum.py (Crust.Ethereum): value transfer, the
+// destination storage-slot write, and balance conservation.
+spec ethereum_call {
+  chain ethereum;
+
+  obligation call_moves_value_and_writes_slot {
+    statement: "step [⟨100, 0⟩, ⟨10, 0⟩] ⟨0, 1, 40, 99⟩ = some [⟨60, 0⟩, ⟨50, 99⟩]";
+    proof: "by decide";
+  }
+
+  obligation call_conserves_total {
+    statement: "(step [⟨100, 0⟩, ⟨10, 0⟩] ⟨0, 1, 40, 99⟩).map total = some 110";
+    proof: "by decide";
+  }
+
+  obligation insufficient_balance_rejected {
+    statement: "step [⟨100, 0⟩, ⟨10, 0⟩] ⟨0, 1, 400, 99⟩ = none";
+    proof: "by decide";
+  }
+
+  obligation insufficient_balance_rejected_general {
+    statement: "∀ (accts : List Account) (c : Call), c.value > (getAcct accts c.srcIx).balance → step accts c = none";
+    proof: "by intro accts c h; exact step_none_of_insufficient accts c h";
+  }
+}

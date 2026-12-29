@@ -1,0 +1,40 @@
+// Checked transfer transition. authorityOk is a trusted adapter verdict;
+// this model does not verify signatures or authorize live settlement.
+spec compact_token {
+  chain solana;
+  fn permits(authorityOk: bool, sameMint: bool, distinct: bool,
+             source: u64, dest: u64, amount: u64) -> bool {
+    authorityOk && sameMint && distinct && amount > 0 &&
+      amount <= source && amount <= U64_MAX - dest
+  }
+  fn sourceAfter(approved: bool, source: u64, amount: u64) -> u64 {
+    if approved && amount <= source { source - amount } else { source }
+  }
+  fn destAfter(approved: bool, dest: u64, amount: u64) -> u64 {
+    if approved && dest <= U64_MAX && amount <= U64_MAX - dest { dest + amount } else { dest }
+  }
+  obligation unauthorized_refused {
+    statement: "∀ (m d : Bool) (s t a : Nat), permits false m d s t a = false";
+    proof: "by intros; simp [permits]";
+  }
+  obligation other_mint_refused {
+    statement: "∀ (v d : Bool) (s t a : Nat), permits v false d s t a = false";
+    proof: "by intros; simp [permits]";
+  }
+  obligation alias_refused {
+    statement: "∀ (v m : Bool) (s t a : Nat), permits v m false s t a = false";
+    proof: "by intros; simp [permits]";
+  }
+  obligation no_credit_overflow {
+    statement: "permits true true true 3 18446744073709551615 1 = false";
+    proof: "by decide";
+  }
+  obligation reject_preserves_both {
+    statement: "∀ (s t a : Nat), (sourceAfter false s a, destAfter false t a) = (s, t)";
+    proof: "by intros; rfl";
+  }
+  obligation transfer_conserves {
+    statement: "∀ (s t a : Nat), permits true true true s t a = true → sourceAfter true s a + destAfter true t a = s + t";
+    proof: "by\n  intro s t a h\n  simp [permits] at h\n  have hs := h.1.2\n  have ht := h.2\n  have ha := h.1.1\n  have hd : t ≤ 2 ^ 64 - 1 := by omega\n  simp [sourceAfter, destAfter, hs, ht, hd] <;> omega";
+  }
+}

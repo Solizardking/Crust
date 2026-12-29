@@ -1,0 +1,47 @@
+{
+  "case_id": "ethereum-positive",
+  "description": "Synthetic eth fixture with matching quote/evidence; expected verdict interface_only.",
+  "expected": {
+    "kind": "receipt",
+    "receipt": {
+      "chain_anchor": "none",
+      "claim": "crust-fixture-transition/v1",
+      "evidence_sha256": "001682d6ed8a9d2a27f785d06c6652ce634716656cf1ff786a0b2e87a3fa5fd3",
+      "kernel_proof": "not_attached",
+      "mode": "fixture",
+      "policy_sha256": "1de8abcc439584175041deb395f973fd3f1ce9c05ebfbd0c50840c5e943aa3cb",
+      "post_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "pre_state_sha256": "47ab183f426685f723c7868030f002bef4fe1fed175a69fe4e8f9a3b422e69a7",
+      "quote_sha256": "70857a64a44096e7668dbf4bf858553a9af62176f04c2b0aba94b8516b281830",
+      "schema": "crust/verification-receipt/v1",
+      "target": "ethereum.fixture",
+      "verdict": "interface_only"
+    }
+  },
+  "inputs": {
+    "evidence": {
+      "amount_atoms": 1000000,
+      "asset": "eth",
+      "evidence_kind": "finalized_fixture",
+      "receipt_id": "synthetic:receipt:eth:1",
+      "recipient": "synthetic:recipient:eth:1",
+      "request": "synthetic:request:eth:1",
+      "target": "ethereum.fixture"
+    },
+    "mode": "fixture",
+    "policy": {
+      "amount_atoms": 1000000,
+      "name": "unlock"
+    },
+    "quote": {
+      "recipient": "synthetic:recipient:eth:1",
+      "request": "synthetic:request:eth:1"
+    },
+    "schema": "crust/conformance-inputs/v1",
+    "state": {
+      "used": []
+    },
+    "target": "ethereum.fixture"
+  },
+  "schema": "crust/conformance-case/v1"
+}

@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "crust/ctc1-report/v1",
+  "title": "CTC1 matched-benchmark report",
+  "description": "Output of check_lock.py. Statuses stay distinct: not-run is not failed, and a test pass is not a proof check.",
+  "type": "object",
+  "required": ["schema", "workload", "environment", "status", "artifacts", "problems", "claims_not_made"],
+  "properties": {
+    "schema": {"const": "crust/ctc1-report/v1"},
+    "workload": {"const": "crust/ctc1-workload/v1"},
+    "environment": {"const": "crust/ctc1-environment/v1"},
+    "status": {"enum": ["pass", "failed"]},
+    "problems": {"type": "array", "items": {"type": "string"}},
+    "claims_not_made": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "artifacts": {
+      "type": "object",
+      "required": ["crust", "pinocchio-3", "pinocchio-z"],
+      "additionalProperties": {
+        "type": "object",
+        "required": ["status"],
+        "properties": {
+          "status": {"enum": ["pass", "failed", "not-run", "unavailable", "unsupported"]},
+          "elf_bytes": {"type": "integer", "minimum": 1},
+          "elf_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "outcome_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "verdict_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+          "cases": {"type": "integer"},
+          "accepted": {"type": "integer"},
+          "rejected": {"type": "integer"},
+          "accept_cu": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3},
+          "reject_cu": {"type": "array", "items": {"type": "integer"}, "minItems": 3, "maxItems": 3}
+        }
+      }
+    }
+  }
+}

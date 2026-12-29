@@ -1,0 +1,92 @@
+name: Crust Action smoke
+on:
+  pull_request:
+    paths:
+      - action.yml
+      - scripts/action_check.py
+      - scripts/build_receipt.py
+      - verify/abi.py
+      - verify/artifact.py
+      - verify/profiles.py
+      - verify/sbpf.py
+      - .github/workflows/action-smoke.yml
+
+permissions:
+  contents: read
+
+jobs:
+  action:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: '3.12'
+      - uses: ./
+        with:
+          spec: chains/examples/solana_transfer.crust
+      - uses: ./
+        id: compile
+        with:
+          mode: compile
+          spec: chains/examples/solana_transfer.crust
+          chain: solana
+      - name: Check result categories and compiler artifacts
+        shell: bash
+        env:
+          FIDELITY: ${{ steps.compile.outputs.fidelity }}
+          PACKAGE: ${{ steps.compile.outputs.package-dir }}
+        run: |
+          test "$FIDELITY" = model-package-not-proved
+          test -s "$PACKAGE/solana_transfer.lean"
+          test -s "$PACKAGE/solana_transfer.obligations.json"
+          test -s "$PACKAGE/solana_transfer.compact.crust"
+      - name: Build a counter ELF for opt-in artifact verification
+        run: python crust compile native/examples/counter.crust --target sbpf-counter --out counter.so
+      - uses: ./
+        id: artifact
+        with:
+          mode: verify-artifact
+          artifact: counter.so
+          abi: counter
+      - name: Check artifact receipt category
+        shell: bash
+        env:
+          FIDELITY: ${{ steps.artifact.outputs.fidelity }}
+          RECEIPT: ${{ steps.artifact.outputs.receipt }}
+        run: |
+          test -s "$RECEIPT"
+          case "$FIDELITY" in
+            artifact-proved-model|artifact-replay-only|artifact-unknown) ;;
+            *) echo "unexpected fidelity $FIDELITY"; exit 1 ;;
+          esac
+          python -c "import json,sys; r=json.load(open(sys.argv[1])); assert r['schema']=='crust/verify-artifact/v1'; assert r['on_chain_verified'] is False" "$RECEIPT"
+      - uses: ./
+        id: build
+        with:
+          mode: receipt
+          programs: counter.so
+          checks: python crust check native/examples/counter.crust
+      - name: Put the program where Solana tools build it
+        run: mkdir -p target/deploy && cp counter.so target/deploy/
+      - uses: ./
+        id: found
+        with:
+          mode: receipt
+      - name: Check that the default finds built programs
+        env:
+          RECEIPT: ${{ steps.found.outputs.receipt }}
+        run: python -c "import json,sys; assert [p['path'] for p in json.load(open(sys.argv[1]))['programs']]==['target/deploy/counter.so']" "$RECEIPT"
+      - name: Verify the build receipt and reject a changed program
+        shell: bash
+        env:
+          FIDELITY: ${{ steps.build.outputs.fidelity }}
+          RECEIPT: ${{ steps.build.outputs.receipt }}
+          DIGEST: ${{ steps.build.outputs.digest }}
+        run: |
+          test "$FIDELITY" = build-record-only
+          python scripts/build_receipt.py verify "$RECEIPT" --digest "$DIGEST" --dump counter.so
+          printf x >> counter.so
+          if python scripts/build_receipt.py verify "$RECEIPT"; then exit 1; fi

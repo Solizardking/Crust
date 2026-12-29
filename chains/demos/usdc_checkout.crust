@@ -1,0 +1,19 @@
+spec usdc_checkout {
+  chain solana;
+  fn fulfill(finalized: bool, mintOk: bool, merchantOk: bool, referenceOk: bool,
+             paid: u64, due: u64) -> bool {
+    finalized && mintOk && merchantOk && referenceOk && due > 0 && paid == due
+  }
+  obligation wrong_mint_denied {
+    statement: "∀ (f m r : Bool) (paid due : Nat), fulfill f false m r paid due = false";
+    proof: "by intros; simp [fulfill]";
+  }
+  obligation quote_match {
+    statement: "∀ (paid due : Nat), fulfill true true true true paid due = true → paid = due";
+    proof: "by intro paid due h; simp [fulfill] at h; exact h.2";
+  }
+  obligation one_usdc_fixture {
+    statement: "fulfill true true true true 1000000 1000000 = true";
+    proof: "by decide";
+  }
+}

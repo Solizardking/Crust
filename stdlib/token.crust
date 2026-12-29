@@ -1,0 +1,17 @@
+// Crust Token v1: pure checked arithmetic shared by fixture backends.
+// Account identity, signature verification and atomic commit are outside this module.
+fn transfer_allowed(balance: u64, recipient: u64, amount: u64, nonce: u64) -> bool {
+    amount > 0 && amount <= balance && amount <= U64_MAX - recipient && nonce < U64_MAX
+}
+
+fn debit(balance: u64, amount: u64) -> u64 {
+    balance - amount
+}
+
+fn credit(balance: u64, amount: u64) -> u64 {
+    balance + amount
+}
+
+fn next_nonce(nonce: u64) -> u64 {
+    nonce + 1
+}

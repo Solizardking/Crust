@@ -1,0 +1,329 @@
+{
+  "entries": [
+    {
+      "artifact": "elf",
+      "id": "program:agent_budget",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/agent_budget.crust",
+      "targets": {
+        "both": {
+          "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+          "size": 1744
+        },
+        "devnet": {
+          "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+          "size": 1744
+        },
+        "mainnet": {
+          "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+          "size": 1744
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:escrow",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/escrow.crust",
+      "targets": {
+        "both": {
+          "sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
+          "size": 4656
+        },
+        "devnet": {
+          "sha256": "7565b95cdfa57099273d6ae01ac71113496bae670dbcc0019e705f101922bd12",
+          "size": 3248
+        },
+        "mainnet": {
+          "sha256": "3d0519f85ed1821e2f7e76570cf014943623855447382e33016079ffbc946dc0",
+          "size": 3248
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:key_vault",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/key_vault.crust",
+      "targets": {
+        "both": {
+          "sha256": "b1216e9930681659a47f0e6e5c4f80c908af3d84cf701ceb592bc49baa773142",
+          "size": 1256
+        },
+        "devnet": {
+          "sha256": "b1216e9930681659a47f0e6e5c4f80c908af3d84cf701ceb592bc49baa773142",
+          "size": 1256
+        },
+        "mainnet": {
+          "sha256": "b1216e9930681659a47f0e6e5c4f80c908af3d84cf701ceb592bc49baa773142",
+          "size": 1256
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:launch_curve",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/launch_curve.crust",
+      "targets": {
+        "both": {
+          "sha256": "1ed8c0f72946df2f5ccd2a260b47e4f81ead73adb482b070ac0dca237398ab05",
+          "size": 17048
+        },
+        "devnet": {
+          "sha256": "94d29c65109274120ffc4b507047dbaeb2e715e8ed30093831d4b925ae978099",
+          "size": 12872
+        },
+        "mainnet": {
+          "sha256": "5ff0ff3287038f4b997b3ec3f9c02dd51316fa7fee134f99469b18bf8179141b",
+          "size": 12872
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:pay_once",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/pay_once.crust",
+      "targets": {
+        "both": {
+          "sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+          "size": 8584
+        },
+        "devnet": {
+          "sha256": "239e8c9425c65745b7112680e59f4c15037e456109ac14dd9f33bad20951a78b",
+          "size": 4624
+        },
+        "mainnet": {
+          "sha256": "012fad813d357c2b02a2c7018d5f4a6c2b62ac975ae52acc9d289e9b5f2e792a",
+          "size": 4624
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:piggy_bank",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/piggy_bank.crust",
+      "targets": {
+        "both": {
+          "sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705",
+          "size": 840
+        },
+        "devnet": {
+          "sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705",
+          "size": 840
+        },
+        "mainnet": {
+          "sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705",
+          "size": 840
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:rescue_refund",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/rescue_refund.crust",
+      "targets": {
+        "both": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        },
+        "devnet": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        },
+        "mainnet": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:shrincs_signer",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/shrincs_signer.crust",
+      "targets": {
+        "both": {
+          "sha256": "342a5220d4970e0c19e9d792062d551cd8988e0d9bb6d576e0eac07216bc5ae4",
+          "size": 6008
+        },
+        "devnet": {
+          "sha256": "342a5220d4970e0c19e9d792062d551cd8988e0d9bb6d576e0eac07216bc5ae4",
+          "size": 6008
+        },
+        "mainnet": {
+          "sha256": "342a5220d4970e0c19e9d792062d551cd8988e0d9bb6d576e0eac07216bc5ae4",
+          "size": 6008
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:swap_pool",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/swap_pool.crust",
+      "targets": {
+        "both": {
+          "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+          "size": 2568
+        },
+        "devnet": {
+          "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+          "size": 2568
+        },
+        "mainnet": {
+          "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+          "size": 2568
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:task_status",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/task_status.crust",
+      "targets": {
+        "both": {
+          "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+          "size": 4440
+        },
+        "devnet": {
+          "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+          "size": 4440
+        },
+        "mainnet": {
+          "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+          "size": 4440
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:ticket_reservation",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/ticket_reservation.crust",
+      "targets": {
+        "both": {
+          "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+          "size": 2688
+        },
+        "devnet": {
+          "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+          "size": 2688
+        },
+        "mainnet": {
+          "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+          "size": 2688
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:token_escrow",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/token_escrow.crust",
+      "targets": {
+        "both": {
+          "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
+          "size": 9880
+        },
+        "devnet": {
+          "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
+          "size": 9880
+        },
+        "mainnet": {
+          "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
+          "size": 9880
+        }
+      }
+    },
+    {
+      "artifact": "lean",
+      "chain": "bitcoin",
+      "id": "spec:bitcoin_spend",
+      "kind": "spec",
+      "network_scoped": false,
+      "source": "chains/examples/bitcoin_spend.crust",
+      "targets": {
+        "default": {
+          "sha256": "651f6b05ae56736e330f6b8e1b9e135f037048cbc5cfbd6a76bf34cbb3c58419",
+          "size": 2618
+        }
+      }
+    },
+    {
+      "artifact": "lean",
+      "chain": "cardano",
+      "id": "spec:cardano_spend",
+      "kind": "spec",
+      "network_scoped": false,
+      "source": "chains/examples/cardano_spend.crust",
+      "targets": {
+        "default": {
+          "sha256": "07cdeac8c78c798066026430347c2f57caa290a0ff86f4a8eed6a7572eb46de3",
+          "size": 4122
+        }
+      }
+    },
+    {
+      "artifact": "lean",
+      "chain": "ethereum",
+      "id": "spec:ethereum_call",
+      "kind": "spec",
+      "network_scoped": false,
+      "source": "chains/examples/ethereum_call.crust",
+      "targets": {
+        "default": {
+          "sha256": "c96b1b39463e85b220cb76d7dd03baa616ba97225a7c201caeb4249b656344d2",
+          "size": 2406
+        }
+      }
+    },
+    {
+      "artifact": "lean",
+      "chain": "solana",
+      "id": "spec:solana_transfer",
+      "kind": "spec",
+      "network_scoped": false,
+      "source": "chains/examples/solana_transfer.crust",
+      "targets": {
+        "default": {
+          "sha256": "721ff528caba8918a8821227a3c6f1d0590283b82c7d00026dbc172df2f0f23f",
+          "size": 3182
+        }
+      }
+    },
+    {
+      "artifact": "lean",
+      "chain": "zcash",
+      "id": "spec:zcash_spend",
+      "kind": "spec",
+      "network_scoped": false,
+      "source": "chains/examples/zcash_spend.crust",
+      "targets": {
+        "default": {
+          "sha256": "5c8530f15fda924c5d3388745d4986666a6e67e3c4a4b293dce92f3db30fba23",
+          "size": 2832
+        }
+      }
+    }
+  ],
+  "fidelity": "model-level",
+  "note": "Emitted-size baseline for the example programs and chain specs, measured with the in-process compiler (the bytes `crust compile` emits). Regenerate with: python3 tools/size_gate.py --write. The gate fails on any size increase and on any drift of a default output's sha256; see docs/size-gate.md.",
+  "schema": "crust/size-baseline/v1"
+}

@@ -1,0 +1,52 @@
+{
+  "case_id": "edge-replay",
+  "description": "Same EdgeNet receipt presented against a state that already consumed it; expected verdict already_consumed.",
+  "expected": {
+    "kind": "receipt",
+    "receipt": {
+      "chain_anchor": "none",
+      "claim": "crust-fixture-transition/v1",
+      "evidence_sha256": "37c71c4607c6a0418898fcdd0ca742fb566559f1c28820e723f8df6918eda514",
+      "kernel_proof": "not_attached",
+      "mode": "fixture",
+      "policy_sha256": "1de8abcc439584175041deb395f973fd3f1ce9c05ebfbd0c50840c5e943aa3cb",
+      "post_state_sha256": "18173983740a9c7f562be9ee8af0af08dc3e6428f612dfb937f1abeacc5fd1a5",
+      "pre_state_sha256": "18173983740a9c7f562be9ee8af0af08dc3e6428f612dfb937f1abeacc5fd1a5",
+      "quote_sha256": "0c7df57b8618a007d60c8a21c481723972a9c96838cea0e5fc03535eb658f0e3",
+      "schema": "crust/verification-receipt/v1",
+      "target": "solana.edgenet",
+      "verdict": "already_consumed"
+    }
+  },
+  "inputs": {
+    "evidence": {
+      "amount_atoms": 1000000,
+      "asset": "sol",
+      "evidence_kind": "finalized",
+      "receipt_id": "synthetic:receipt:edge:1",
+      "recipient": "synthetic:recipient:edge:1",
+      "request": "synthetic:request:edge:1",
+      "target": "solana.edgenet"
+    },
+    "mode": "fixture",
+    "policy": {
+      "amount_atoms": 1000000,
+      "name": "unlock"
+    },
+    "quote": {
+      "recipient": "synthetic:recipient:edge:1",
+      "request": "synthetic:request:edge:1"
+    },
+    "schema": "crust/conformance-inputs/v1",
+    "state": {
+      "used": [
+        [
+          "solana.edgenet",
+          "synthetic:receipt:edge:1"
+        ]
+      ]
+    },
+    "target": "solana.edgenet"
+  },
+  "schema": "crust/conformance-case/v1"
+}

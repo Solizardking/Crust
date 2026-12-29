@@ -1,0 +1,47 @@
+// Crust standard library: verification-receipt v1 helpers.
+//
+// Construction helpers for the constant fields of the receipt schema
+// (core.py: crust/verification-receipt/v1) plus verdict predicates.
+// Digest fields are produced by core.evaluate / the compiled policy
+// runtime; a receipt is evidence only when the WHOLE receipt rechecks
+// against the transition — a verdict string alone proves nothing.
+
+fn receipt_schema() -> str {
+    "crust/verification-receipt/v1"
+}
+
+fn receipt_claim() -> str {
+    "crust-fixture-transition/v1"
+}
+
+fn receipt_mode() -> str {
+    "fixture"
+}
+
+// The kernel-proof and chain-anchor slots of a fixture receipt: a
+// fixture transition attaches neither. Anything else in those slots
+// means the receipt did not come from the fixture transition.
+fn kernel_proof_attached(kernel_proof: str) -> bool {
+    kernel_proof != "not_attached"
+}
+
+fn chain_anchor_attached(chain_anchor: str) -> bool {
+    chain_anchor != "none"
+}
+
+fn verdict_accepted(verdict: str) -> bool {
+    verdict == "accepted"
+}
+
+// Classify a verdict: 0 accepted, 1 replay, 2 quote mismatch,
+// 3 invalid evidence, 4 interface-only target, 5 anything else.
+fn verdict_class(verdict: str) -> u64 {
+    match verdict {
+        "accepted" => 0,
+        "already_consumed" => 1,
+        "quote_mismatch" => 2,
+        "invalid_evidence" => 3,
+        "interface_only" => 4,
+        _ => 5,
+    }
+}
