@@ -4,6 +4,7 @@ fn cq_is_ws(c: u64) -> u64 { if c == 32 || c == 9 || c == 10 || c == 13 { 1 } el
 fn cq_is_digit(c: u64) -> u64 { if c >= 48 && c <= 57 { 1 } else { 0 } }
 
 fn cq_skip_ws(sbuf: bytes, at: u64, end: u64) -> u64 {
+    if at < end && sbuf[at] > 32 { return at; }
     let mut p = at;
     while p < end && (cq_is_ws(sbuf[p]) == 1) limit 100000000 { p = p + 1; }
     p

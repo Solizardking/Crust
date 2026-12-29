@@ -1467,9 +1467,23 @@ fn cq_full_run(hdr: mut words, heap: mut words, sbuf: mut bytes, prog: words, st
         return cq_vm_exec(hdr, heap, sbuf, prog, stk, out, arr);
     }
     while p < end limit 20000000 {
+        let w0 = hdr[0];
+        let w1 = hdr[1];
+        let w2 = hdr[2];
+        let w3 = hdr[3];
+        let w4 = hdr[4];
+        let w5 = hdr[5];
+        let w6 = hdr[6];
         let v = cq_json_parse_val(hdr, heap, sbuf, stk, p, end);
         p = cq_skip_ws(sbuf, hdr[15], end);
         cq_vm_exec(hdr, heap, sbuf, prog, stk, out, v);
+        hdr[0] = w0;
+        hdr[1] = w1;
+        hdr[2] = w2;
+        hdr[3] = w3;
+        hdr[4] = w4;
+        hdr[5] = w5;
+        hdr[6] = w6;
         if hdr[13] != 0 { return 1; }
     }
     0
