@@ -1,0 +1,18 @@
+{
+  "backend_comparisons": 12288,
+  "compiled_sbpf_proved": false,
+  "compiler_base": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+  "compiler_tree": "4467c37ea2eedf34245cd89f1fc4f0cf65f2201b",
+  "fixture_counts": {
+    "display_spread": 1024,
+    "median_three": 4096,
+    "observation_fresh": 1024
+  },
+  "live_data": false,
+  "ordinary_fictional_cases": 6144,
+  "result_sha256": "c225580b4ad67dd46765dbcc7c7bd3889caed5afe335ae9e3084830c41c4c789",
+  "schema": "crust/percolator-oracle-observation/v1",
+  "scope": "offline fictional observation summaries; not a price oracle or Percolator execution",
+  "source_sha256": "4fe7f8fb31d7d3a2fd54c38fb634449f4473738fc0053feb2529eb7993f3f422",
+  "voting": false
+}
