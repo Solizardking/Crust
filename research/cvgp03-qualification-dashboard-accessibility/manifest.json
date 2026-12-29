@@ -1,0 +1,40 @@
+{
+  "activation_pr": "https://github.com/Solizardking/Crust/pull/1167",
+  "files": [
+    {
+      "path": "README.md",
+      "sha256": "5b75f97a1e525565193e68c9092833821e81fe7cd7a80bb27515562b7898b3b9",
+      "size_bytes": 4834
+    },
+    {
+      "path": "check_dashboard.py",
+      "sha256": "b9d7eb2f7bcbd0e3d0c4ae5b85f4a1edcf3f6631ddadeff1ca58ac431a1b0be4",
+      "size_bytes": 4925
+    },
+    {
+      "path": "dashboard.html",
+      "sha256": "b22983243681813652bd91cfdf8b821a889207fca5bd18be087d827721a76a1f",
+      "size_bytes": 9453
+    },
+    {
+      "path": "receipt.json",
+      "sha256": "11e19f5db8c12baed6a9ced11dedfd353cd02bf033fe2c555e9eb41ab8485d72",
+      "size_bytes": 952
+    },
+    {
+      "path": "test_dashboard.py",
+      "sha256": "6d147ab845c974aa550124d7a285f01604aa40974f2f5362653d535bb7b91473",
+      "size_bytes": 2034
+    }
+  ],
+  "issue": 1123,
+  "pinned_commit": "5b42a35af148e99447217f97f99bf9239982e484",
+  "schema": "crust-cvgp03-dashboard/1",
+  "selection_comment": "https://github.com/Solizardking/Crust/issues/1123#issuecomment-8196214804",
+  "slot": "CV-GP-03",
+  "source_repo": "Solizardking/Crust",
+  "totals": {
+    "bytes": 22198,
+    "files": 5
+  }
+}

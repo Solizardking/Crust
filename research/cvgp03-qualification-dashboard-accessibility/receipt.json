@@ -1,0 +1,29 @@
+{
+  "activation_merged_at": "2026-12-29T18:52:16Z",
+  "activation_pr": 1167,
+  "ai_disclosure": "Prepared with AI assistance under the account holder's direction.",
+  "commands": [
+    {
+      "cmd": "python3 -m unittest test_dashboard -v",
+      "result": "9 tests, OK"
+    },
+    {
+      "cmd": "python3 check_dashboard.py",
+      "result": "OK dashboard.html: landmarks, skip link, focus, labels, 8 fictional records, pass/fail/unknown/not-run text states, offline (no external refs)"
+    },
+    {
+      "cmd": "sha256sum -c SHA256SUMS",
+      "result": "all OK"
+    }
+  ],
+  "issue": 1123,
+  "not_run": [
+    "real assistive-technology / disabled-user testing",
+    "browser screenshot",
+    "repo-wide test suite",
+    "network/runtime/signing/deployment"
+  ],
+  "pinned_commit": "5b42a35af148e99447217f97f99bf9239982e484",
+  "selection_comment": "https://github.com/Solizardking/Crust/issues/1123#issuecomment-8196214804",
+  "slot": "CV-GP-03"
+}
