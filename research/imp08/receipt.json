@@ -1,0 +1,288 @@
+{
+  "base_commit": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+  "cards": [
+    {
+      "checksum": 1025270,
+      "decimals": 6,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 25,
+      "fee_ppm": 2500,
+      "fee_tier": 2,
+      "label": "ALPHA/BETA",
+      "lesson": "Constant-product pools price from reserves; this card shows labels only, not a quote.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 0,
+      "venue": "fictional-cpmm",
+      "venue_code": 1
+    },
+    {
+      "checksum": 2005484,
+      "decimals": 9,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 5,
+      "fee_ppm": 500,
+      "fee_tier": 1,
+      "label": "ALPHA/GAMMA",
+      "lesson": "Concentrated liquidity uses tick spacing; spacing is a grid step, not a price.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 10,
+      "venue": "fictional-clmm",
+      "venue_code": 2
+    },
+    {
+      "checksum": 3032689,
+      "decimals": 6,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 30,
+      "fee_ppm": 3000,
+      "fee_tier": 2,
+      "label": "BETA/GAMMA",
+      "lesson": "Whirlpool-style pools group liquidity into tick arrays.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 64,
+      "venue": "fictional-whirlpool",
+      "venue_code": 3
+    },
+    {
+      "checksum": 4011090,
+      "decimals": 9,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 10,
+      "fee_ppm": 1000,
+      "fee_tier": 2,
+      "label": "DELTA/ALPHA",
+      "lesson": "DLMM-style pools use price bins; bin step is measured in basis points.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 25,
+      "venue": "fictional-dlmm",
+      "venue_code": 4
+    },
+    {
+      "checksum": 1100945,
+      "decimals": 6,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 100,
+      "fee_ppm": 10000,
+      "fee_tier": 3,
+      "label": "DELTA/BETA",
+      "lesson": "Fee basis points: 100 bps equals 1 percent, shown for display only.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 0,
+      "venue": "fictional-cpmm",
+      "venue_code": 1
+    },
+    {
+      "checksum": 2001115,
+      "decimals": 9,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 1,
+      "fee_ppm": 100,
+      "fee_tier": 1,
+      "label": "EPSILON/ALPHA",
+      "lesson": "Small tick spacing means a finer price grid.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 1,
+      "venue": "fictional-clmm",
+      "venue_code": 2
+    },
+    {
+      "checksum": 4054204,
+      "decimals": 6,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 50,
+      "fee_ppm": 5000,
+      "fee_tier": 3,
+      "label": "EPSILON/GAMMA",
+      "lesson": "Larger bin steps mean wider price bins.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 100,
+      "venue": "fictional-dlmm",
+      "venue_code": 4
+    },
+    {
+      "checksum": 3015503,
+      "decimals": 9,
+      "disclaimer": "Fictional educational card. Not a live market, quote, or recommendation.",
+      "fee_bps": 15,
+      "fee_ppm": 1500,
+      "fee_tier": 2,
+      "label": "ZETA/BETA",
+      "lesson": "Decimals describe display scaling of token amounts, not value.",
+      "provenance": [
+        {
+          "label": "LIB-03 metadata catalog (merged)",
+          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+        },
+        {
+          "label": "Raydium IDL docs",
+          "url": "https://docs.raydium.io/reference/idl"
+        },
+        {
+          "label": "Orca IDL docs",
+          "url": "https://docs.orca.so/developers/resources/idl"
+        },
+        {
+          "label": "Meteora DLMM docs",
+          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+        }
+      ],
+      "spacing": 8,
+      "venue": "fictional-whirlpool",
+      "venue_code": 3
+    }
+  ],
+  "crust_source_bytes": 796,
+  "crust_source_sha256_lf": "45a72f5581e547ad4191901595b33b46fb0fe1a75d3adbab3708afd4d6e3981d",
+  "generated_python_bytes": 2383,
+  "issue": 1018,
+  "pair_count": 8,
+  "pairs_sha256_canonical": "abdea4f7fbb71e3464034c4aff25b387b5b4a3296c429411d12a7e1fa2633860",
+  "read_only": "no execution, recommendation, trading signal, wallet, credential, network, or live data",
+  "searches": {
+    "": [
+      "ALPHA/BETA",
+      "ALPHA/GAMMA",
+      "BETA/GAMMA",
+      "DELTA/ALPHA",
+      "DELTA/BETA",
+      "EPSILON/ALPHA",
+      "EPSILON/GAMMA",
+      "ZETA/BETA"
+    ],
+    "alpha": [
+      "ALPHA/BETA",
+      "ALPHA/GAMMA",
+      "DELTA/ALPHA",
+      "EPSILON/ALPHA"
+    ],
+    "dlmm": [
+      "DELTA/ALPHA",
+      "EPSILON/GAMMA"
+    ],
+    "no-such-pair": [],
+    "zeta": [
+      "ZETA/BETA"
+    ]
+  },
+  "slot": "IMP-08",
+  "unknown_pair_refused": true
+}
