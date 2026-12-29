@@ -1,0 +1,50 @@
+{
+  "schema": "crust/cv15/frozen-baseline/v1",
+  "status": "bounded-research-review",
+  "stack_base": "8bc55642890678b0e7038a4e8664a797564813d4",
+  "fixtures": {
+    "qualification": {
+      "macos": {
+        "commit": "390a170a2c16175aea30bd5ada79d994cccc4cda",
+        "reference_sha256": "171e29b4c9efc8e58358efd973c38e01494139ae500471f2fe43e31e3fc6f271"
+      },
+      "linux_arm64": {
+        "commit": "fb7cbcb56e6ded7d1a40d40e03022f06bff4dd35",
+        "reference_sha256": "a41fd06d20ea314d6f07ecb22aeef058f7b675edca6ac11d304c2b5bd384b789"
+      },
+      "bank_hash_matches_per_platform": 51,
+      "represented_account_comparisons_per_platform": 16776,
+      "signed_local_transactions_per_platform": 160
+    },
+    "checkpoint_continuation": {
+      "commit": "bca8e4ba3b0d89dcfbede3fc31cff66bdb54ab6f",
+      "platforms": [
+        "macos-arm64",
+        "linux-arm64"
+      ],
+      "roundtrips_per_platform": 6,
+      "hash_matches_per_platform": 34,
+      "account_comparisons_per_platform": 11235
+    },
+    "atomic_publication": {
+      "commit": "7016e2330f9a55cb85ca39fb845c4db209dec144",
+      "platforms_verified": [
+        "linux-arm64"
+      ],
+      "macos": "pending"
+    }
+  },
+  "reference": "Agave 4.5.2 locked local diagnostic",
+  "rust_toolchain": "1.99.1",
+  "scope": {
+    "initial_reference_snapshot": true,
+    "later_reference_state_used_for_execution": false,
+    "later_reference_parent_hashes_used_for_execution": false,
+    "full_runtime_execution": false,
+    "independent_full_bank_hash_parity": false,
+    "abrupt_crash_recovery": false,
+    "consensus_qualified": false,
+    "voting": false
+  },
+  "review": "Owner-reported terminal results; independent external review and DCO pending. Counts match across platforms; disposable identities prevent claiming byte-identical bank transcripts. No public deployment."
+}
