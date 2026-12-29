@@ -2,9 +2,9 @@
 
 It shares no code with the prover's model in ``verify/sbpf.py``, with LiteSVM or with Agave. It knows
 SBPF v3 files with one code segment and the instructions in ``instructions.py``. The whole program is
-checked before it runs. Everything else raises Unsupported: a syscall, a call, a division by zero, a
-register that was never set, or memory that is not listed in ``program_input``. So an unknown program
-stops the run and is never taken as a success.
+checked before it runs. Everything else raises Unsupported: a syscall, a division by zero, a register
+that was never set, too many nested calls, or memory outside the stack and ``program_input``. So an unknown
+program stops the run and is never taken as a success.
 """
 import struct
 
@@ -13,7 +13,8 @@ from research.cv14.m1.bank import Unsupported
 from research.cv16 import instructions as isa
 
 U64 = (1 << 64) - 1
-CODE, INPUT = 1 << 32, 4 << 32
+CODE, STACK, INPUT = 1 << 32, 2 << 32, 4 << 32
+FRAME, DEPTH = 4096, 64          # bytes of stack for each function, and how many functions can be open at once
 MAX_UNITS = 200_000             # Agave's default for one instruction
 SPARE = 10_240                  # bytes after an account's data that a program could grow into
 SIZES = {0x71: 1, 0x69: 2, 0x61: 4, 0x79: 8}                    # loads
@@ -66,7 +67,8 @@ def run(elf: bytes, regions):
     if why:
         raise Unsupported(f"this program: {why}")
     reg = [None] * 11
-    reg[1], units = INPUT, 0
+    reg[1], reg[10], units, frames = INPUT, STACK + FRAME, 0, []
+    memories = [*regions, [STACK, bytearray(FRAME * DEPTH), "stack"]]           # new and zero for each run
 
     def get(n):
         if n > 10 or reg[n] is None:
@@ -79,7 +81,7 @@ def run(elf: bytes, regions):
         reg[n] = value & U64
 
     def find(at, size, store=False):
-        for start, memory, owner in regions:
+        for start, memory, owner in memories:
             if start <= at and at + size <= start + len(memory):
                 if store and owner is None:
                     raise Unsupported(f"a write to {at:#x}")
@@ -122,7 +124,16 @@ def run(elf: bytes, regions):
         elif op in isa.BRANCH:
             if isa.holds(*isa.BRANCH[op], get(dst), get(src) if op & 8 else imm):
                 pc += off
-        elif op == 0x95:
-            return get(0), units
+        elif op in (isa.CALL, isa.CALL_REGISTER):
+            if len(frames) == DEPTH - 1:
+                raise Unsupported("calls nested too deep")
+            target = pc + imm if op == isa.CALL else ((get(dst) - CODE) & U64) // 8
+            frames.append((pc, reg[6:]))
+            reg[10] += FRAME
+            pc = target                 # the loop checks that it is in the code
+        elif op == isa.EXIT:
+            if not frames:
+                return get(0), units
+            pc, reg[6:] = frames.pop()
         else:
             raise Unsupported(f"instruction {op:#04x}")

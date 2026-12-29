@@ -11,19 +11,19 @@ FAMILIES = {
     "alu32": {op for op, (_, bits) in isa.ALU.items() if bits == 32}, "alu64": {op for op, (_, bits) in isa.ALU.items() if bits == 64},
     "byte_order": {isa.LITTLE, isa.BIG}, "branches32": {op for op, (_, bits) in isa.BRANCH.items() if bits == 32},
     "branches64": {op for op, (_, bits) in isa.BRANCH.items() if bits == 64}, "jump": {isa.JUMP}, "exit": {isa.EXIT},
-    "calls": set(isa.UNSUPPORTED),
+    "calls": {isa.CALL, isa.CALL_REGISTER},
 }
 FROZEN = {*frozen.SIZES, *frozen.STORE_IMM, *frozen.STORE_REG, *frozen.ALU, *(op | kind for op in frozen.JUMP for kind in (5, 13)), 0x18, 0x05, 0x95}
 
 
 def report():
-    return {"schema": "crust/cv16/instruction-inventory/v2", "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
-            "accepted_by_reference": len(isa.FORMS), "run_by_cv14": len(FROZEN), "run_by_cv16": len(isa.FORMS - isa.UNSUPPORTED),
-            "families": {name: {"accepted": len(ops), "run_by_cv14": len(ops & FROZEN), "run_by_cv16": len(ops - isa.UNSUPPORTED)}
+    return {"schema": "crust/cv16/instruction-inventory/v3", "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
+            "accepted_by_reference": len(isa.FORMS), "run_by_cv14": len(FROZEN), "run_by_cv16": len(isa.FORMS),
+            "families": {name: {"accepted": len(ops), "run_by_cv14": len(ops & FROZEN), "run_by_cv16": len(ops)}
                          for name, ops in FAMILIES.items()},
-            "unsupported_instructions": ["call to a syscall or function (0x85)", "call through a register (0x8d)"],
-            "unsupported_outcomes": ["division by zero", "memory faults", "using all compute units"],
-            "unsupported_runtime": ["syscalls", "calls between programs", "stack", "heap", "read-only data", "files other than one-segment v3"],
+            "run_in_part": ["0x85: calls to functions of the same program, not syscalls"],
+            "unsupported_outcomes": ["division by zero", "memory faults", "calls nested deeper than 63", "calls to outside the code", "using all compute units"],
+            "unsupported_runtime": ["syscalls", "calls between programs", "heap", "read-only data", "files other than one-segment v3"],
             "full_runtime_execution": False, "voting": False}
 
 

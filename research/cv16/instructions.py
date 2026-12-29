@@ -18,7 +18,7 @@ ALU = {high << 4 | reg | kind: (name, bits) for high, name in OPS.items() for re
 ALU |= {0x84: ("neg", 32), 0x87: ("neg", 64)}
 BRANCH = {high << 4 | reg | kind: (name, bits) for high, name in CONDITIONS.items() for reg in (0, 8) for kind, bits in ((6, 32), (5, 64))}
 FORMS = {CONSTANT, JUMP, CALL, CALL_REGISTER, EXIT, LITTLE, BIG, *LOADS, *STORES, *ALU, *BRANCH}
-UNSUPPORTED = {CALL, CALL_REGISTER}
+FUNCTION = 1            # the source field of 0x85 when it calls a function of the same program. Otherwise it is a syscall
 
 
 def signed(value, bits):
@@ -61,10 +61,11 @@ def holds(name, bits, left, right):
     return {"eq": a == b, "ne": a != b, "gt": a > b, "ge": a >= b, "lt": a < b, "le": a <= b}[name]
 
 
-def refusal(code: bytes, calls=False):
-    """Why this v3 code cannot run, or None. The reference verifier refuses the same code, except for calls.
+def refusal(code: bytes, syscalls=False):
+    """Why this v3 code cannot run, or None. The reference verifier refuses the same code, except for syscalls.
 
-    ``calls`` lets calls through, without checking what they reach. The interpreter never sets it.
+    ``syscalls`` lets those through. The interpreter never sets it. As in the reference, where a call goes is not
+    checked here. It is checked when the call runs.
     """
     if not code or len(code) % 8:
         return "length"
@@ -76,8 +77,8 @@ def refusal(code: bytes, calls=False):
         name, bits = ALU.get(op, (None, 0))
         if op not in FORMS:
             return f"instruction {op:#04x}"
-        if op in UNSUPPORTED and not calls:
-            return "a call"
+        if op == CALL and src != FUNCTION and not syscalls:
+            return "a syscall"
         if op == CONSTANT:
             if n + 1 >= count or code[8 * n + 8]:
                 return "half a constant"

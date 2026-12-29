@@ -135,8 +135,9 @@ def digest(outcomes, states):
     return total.hexdigest()
 
 
-def run(runner):
-    asked, titles, outcomes, states = own()
+def compare(runner, listed=None):
+    """Runs the same transactions in Agave. Returns the titles, outcomes and states, or stops at the first difference."""
+    asked, titles, outcomes, states = own(listed)
     rows = m4.agave(runner, asked)
     if len(rows) != len(asked["blocks"]) + 2:
         raise AssertionError("another number of blocks")
@@ -148,6 +149,11 @@ def run(runner):
         for key, account in state.items():
             if m4.account(row["accounts"][key]) != account:
                 raise AssertionError(f"another account {key} after block {row['slot']}")
+    return titles, outcomes, states
+
+
+def run(runner):
+    titles, outcomes, states = compare(runner)
     forms = {*isa.ALU, *isa.BRANCH, isa.LITTLE, isa.BIG}
     return {"schema": "crust/cv16/ordinary-reference/v1", "reference": "Agave 4.5.2", "instructions": len(forms),
             "operand_pairs": sum(len(rights(op)) for op in forms) * len(LEFT), "random_programs": RANDOM_PROGRAMS,

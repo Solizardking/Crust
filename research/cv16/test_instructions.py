@@ -78,8 +78,8 @@ class Instructions(unittest.TestCase):
         for title, parts in {
                 "64-bit division by zero": [*load, (0x3F, 2, 3, 0, 0)], "32-bit remainder by zero": [*load, (0x9C, 2, 3, 0, 0)],
                 "an immediate zero": [*load, (0x37, 2, 0, 0, 0)], "a shift by 64": [*load, (0x67, 2, 0, 0, 64)],
-                "a syscall": [(0x85, 0, 0, 0, 1)], "a call": [(0x85, 0, 1, 0, 0)], "a call by register": [*load, (0x8D, 2, 0, 0, 0)],
-                "another instruction": [(0x86, 2, 0, 0, 3)], "the stack": [(0x7B, 10, 1, -8, 0)], "an unset register": [(0x0F, 2, 3, 0, 0)],
+                "a syscall": [(0x85, 0, 0, 0, 1)],
+                "another instruction": [(0x86, 2, 0, 0, 3)], "an unset register": [(0x0F, 2, 3, 0, 0)],
                 "byte order of 8 bits": [*load, (0xDC, 2, 0, 0, 8)]}.items():
             with self.subTest(title), self.assertRaises(Unsupported):
                 start([*parts, *END])

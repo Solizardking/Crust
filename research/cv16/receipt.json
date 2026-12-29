@@ -1,11 +1,11 @@
 {
   "schema": "crust/cv16/receipt/v1",
   "inventory": {
-    "schema": "crust/cv16/instruction-inventory/v2",
+    "schema": "crust/cv16/instruction-inventory/v3",
     "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
     "accepted_by_reference": 113,
     "run_by_cv14": 32,
-    "run_by_cv16": 111,
+    "run_by_cv16": 113,
     "families": {
       "loads": {
         "accepted": 4,
@@ -60,22 +60,22 @@
       "calls": {
         "accepted": 2,
         "run_by_cv14": 0,
-        "run_by_cv16": 0
+        "run_by_cv16": 2
       }
     },
-    "unsupported_instructions": [
-      "call to a syscall or function (0x85)",
-      "call through a register (0x8d)"
+    "run_in_part": [
+      "0x85: calls to functions of the same program, not syscalls"
     ],
     "unsupported_outcomes": [
       "division by zero",
       "memory faults",
+      "calls nested deeper than 63",
+      "calls to outside the code",
       "using all compute units"
     ],
     "unsupported_runtime": [
       "syscalls",
       "calls between programs",
-      "stack",
       "heap",
       "read-only data",
       "files other than one-segment v3"
@@ -112,6 +112,25 @@
       "account data, lamports, owner and executable"
     ],
     "result_sha256": "6b2c0313bec78f66bc59fe00addbd05aaf723f3680b36c0f2a4a1ded673cd809",
+    "signatures_checked": false,
+    "full_runtime_execution": false,
+    "voting": false
+  },
+  "calls": {
+    "schema": "crust/cv16/calls-reference/v1",
+    "reference": "Agave 4.5.2",
+    "rules": 18,
+    "random_programs": 300,
+    "transactions": 936,
+    "accounts_compared": 946,
+    "differences": 0,
+    "compared": [
+      "status",
+      "fee",
+      "compute units",
+      "account data, lamports, owner and executable"
+    ],
+    "result_sha256": "14e8c0d999b2a4269cb233e8be858e849ad09973796d42663efcf791c5b6050c",
     "signatures_checked": false,
     "full_runtime_execution": false,
     "voting": false
