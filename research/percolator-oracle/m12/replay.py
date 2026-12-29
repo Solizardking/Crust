@@ -32,8 +32,8 @@ def check(condition, detail):
         raise RuntimeError(detail)
 
 
-def simulate(vm, instructions):
-    message = Message.new_with_blockhash(instructions, PAYER, vm.latest_blockhash())
+def simulate(vm, instructions, payer=PAYER):
+    message = Message.new_with_blockhash(instructions, payer, vm.latest_blockhash())
     return vm.simulate_transaction(Transaction.new_unsigned(message))
 
 
