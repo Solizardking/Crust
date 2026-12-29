@@ -14,6 +14,7 @@ from research.cv14.m1.bank import Account, Transaction
 from research.cv14.m1.replay import transfer, SOL
 from research.cv14.m4.bank import Chain, message
 from research.cv14.m4.replay import CONFIG
+from research.cv15.signature_gate import execute_authenticated
 
 BLOCKS, STEPS, WALLETS = 20, 10, 4
 
@@ -47,7 +48,7 @@ def replay():
             if message(chain.bank, tx, bytes(h)) != bytes(signed.message):
                 raise AssertionError("ordinary legacy message mismatch")
             vm.send_transaction(signed)
-            if chain.execute(tx, bytes(h)).status != "processed" or live.execute(tx, bytes(h)).status != "processed":
+            if execute_authenticated(chain, tx, bytes(h), signed).status != "processed" or execute_authenticated(live, tx, bytes(h), signed).status != "processed":
                 raise AssertionError("ordinary transfer failed")
             for idx, address in enumerate(addresses):
                 if chain.bank.get(address).lamports != vm.get_balance(identities[idx].pubkey()):
@@ -65,7 +66,7 @@ def replay():
         chain = restored
         counts["checkpoint_matches"] += 1
     return {"schema": "crust/cv15-local-sequence/v1", "synthetic_blocks": BLOCKS,
-            **counts, "bank_signature_verification": False,
+            **counts, "opt_in_signature_gate": True, "bank_signature_verification": False,
             "reference_bank_hash_parity": False, "public_network": False, "voting": False}
 
 if __name__ == "__main__":
