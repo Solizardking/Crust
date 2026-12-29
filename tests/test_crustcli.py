@@ -7,6 +7,7 @@ import json
 import sys
 import tempfile
 import unittest
+from importlib.util import find_spec
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
@@ -220,6 +221,28 @@ class CliCuReportTests(unittest.TestCase):
             code, _, err = run_cli(["cu-report", str(bad)])
             self.assertEqual(code, 2)
             self.assertIn("ELF", err)
+
+
+class PiggyBankTemplateTests(unittest.TestCase):
+    def test_templates_lists_piggy_bank(self):
+        code, out, err = run_cli(["templates"])
+        self.assertEqual(code, 0, err)
+        self.assertIn("solana-piggy-bank", out)
+
+    def test_new_then_program_piggy_bank(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp) / "piggy.crust"
+            code, _, err = run_cli(
+                ["new", "solana-piggy-bank", "--out", str(src)])
+            self.assertEqual(code, 0, err)
+            self.assertIn("program piggy_bank;", src.read_text())
+            build = Path(tmp) / "build"
+            argv = ["program", str(src), "--out-dir", str(build)]
+            if not find_spec("z3"):
+                argv.append("--no-proof")
+            code, _, err = run_cli(argv)
+            self.assertEqual(code, 0, err)
+            self.assertTrue((build / "piggy_bank.so").is_file())
 
 
 if __name__ == "__main__":

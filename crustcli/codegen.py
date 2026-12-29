@@ -19,6 +19,17 @@ TEMPLATES: dict[str, dict] = {
         "source_path": "examples/programs/agent_budget.crust",
         "params": [],
     },
+    "solana-piggy-bank": {
+        "id": "solana-piggy-bank",
+        "title": "Solana Piggy Bank Example",
+        "chain": "solana",
+        "kind": "sbpf",
+        "target": "sbpf-program",
+        "filename": "piggy_bank.crust",
+        "description": "The simplest example program: add coins, never past the cap. Compile and prove with `crust program`.",
+        "source_path": "examples/programs/piggy_bank.crust",
+        "params": [],
+    },
     "solana-token": {
         "id": "solana-token",
         "title": "Solana Native CTC1 Token Transfer",
