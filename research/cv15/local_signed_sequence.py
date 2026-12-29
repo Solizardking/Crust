@@ -13,8 +13,8 @@ from solders.litesvm import LiteSVM
 from research.cv14.m1.bank import Account, Transaction
 from research.cv14.m1.replay import transfer, SOL
 from research.cv14.m4.bank import Chain, message
+from research.cv15.authenticated_bank import AuthenticatedBank
 from research.cv14.m4.replay import CONFIG
-from research.cv15.signature_gate import execute_authenticated
 
 BLOCKS, STEPS, WALLETS = 20, 10, 4
 
@@ -30,8 +30,8 @@ def replay():
     h = vm.latest_blockhash()
     accounts = {key: Account(10 * SOL) for key in addresses}
     accounts[l] = Account(SOL)
-    chain = Chain(accounts, CONFIG, {}, l, bytes(h))
-    live = Chain(accounts, CONFIG, {}, l, bytes(h))
+    chain = AuthenticatedBank(accounts, CONFIG, {}, l, bytes(h))
+    live = AuthenticatedBank(accounts, CONFIG, {}, l, bytes(h))
     counts = {"message_matches": 0, "signed_reference_transactions": 0,
               "balance_matches": 0, "checkpoint_matches": 0}
     for block in range(BLOCKS):
@@ -45,13 +45,13 @@ def replay():
             signed = Signed.new_signed_with_payer([ix], identities[a].pubkey(), [identities[a]], h)
             if signed.verify_with_results() != [True]:
                 raise AssertionError("reference signature verification failed")
-            if message(chain.bank, tx, bytes(h)) != bytes(signed.message):
+            if message(chain._chain.bank, tx, bytes(h)) != bytes(signed.message):
                 raise AssertionError("ordinary legacy message mismatch")
             vm.send_transaction(signed)
-            if execute_authenticated(chain, tx, bytes(h), signed).status != "processed" or execute_authenticated(live, tx, bytes(h), signed).status != "processed":
+            if chain.submit(tx, bytes(h), signed).status != "processed" or live.submit(tx, bytes(h), signed).status != "processed":
                 raise AssertionError("ordinary transfer failed")
             for idx, address in enumerate(addresses):
-                if chain.bank.get(address).lamports != vm.get_balance(identities[idx].pubkey()):
+                if chain.account(address).lamports != vm.get_balance(identities[idx].pubkey()):
                     raise AssertionError("balance mismatch")
                 counts["balance_matches"] += 1
             counts["signed_reference_transactions"] += 1
@@ -60,13 +60,13 @@ def replay():
         h = vm.latest_blockhash()
         chain.end_block(bytes(h))
         live.end_block(bytes(h))
-        restored = Chain.restore(json.loads(json.dumps(chain.snapshot())))
+        restored = AuthenticatedBank.restore(json.loads(json.dumps(chain.snapshot())))
         if restored.digest() != chain.digest() or restored.digest() != live.digest():
             raise AssertionError("checkpoint mismatch")
         chain = restored
         counts["checkpoint_matches"] += 1
     return {"schema": "crust/cv15-local-sequence/v1", "synthetic_blocks": BLOCKS,
-            **counts, "opt_in_signature_gate": True, "bank_signature_verification": False,
+            **counts, "authenticated_research_interface": True, "bank_signature_verification": False,
             "reference_bank_hash_parity": False, "public_network": False, "voting": False}
 
 if __name__ == "__main__":
