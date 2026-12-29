@@ -1,0 +1,115 @@
+// A made-up price record that checks who writes it, which feed it is for, its scale, its age and its uncertainty.
+// Every value is fictional. The program reads no real feed, and nothing here is fit for a market.
+//
+// Crust programs cannot read Solana's clock. Time is a Clock account that one named keeper moves forward.
+// That the keeper's time is true, and that the publisher's price is true, are assumptions. No rule shows them.
+program gated_observation;
+
+account Clock {
+    keeper: key,
+    now: u64,
+
+    always now >= old(now);
+    always keeper == old(keeper);
+}
+
+// The settings are chosen once. Afterwards only an observation can change, and only through `observe`.
+account Feed {
+    publisher: key,
+    clock: key,
+    feed_id: key,
+    decimals: u64,
+    max_age: u64,
+    max_step: u64,
+    max_confidence_bps: u64,
+    price: u64,
+    confidence: u64,
+    published: u64,
+
+    always publisher == old(publisher) && clock == old(clock) && feed_id == old(feed_id) && decimals == old(decimals)
+        && max_age == old(max_age) && max_step == old(max_step) && max_confidence_bps == old(max_confidence_bps);
+    always published >= old(published);
+    always price > 0;
+    always confidence * 10000 <= price * max_confidence_bps;
+}
+
+fn distance(a: u64, b: u64) -> u64 {
+    if a <= b { b - a } else { a - b }
+}
+
+instruction open_clock(clock: new Clock, keeper: signer, start: u64) {
+    clock.keeper = keeper;
+    clock.now = start;
+    ensure clock.now == start;
+}
+
+instruction tick(clock: mut Clock, keeper: signer, now: u64) {
+    require keeper == clock.keeper;
+    require now >= clock.now;
+    clock.now = now;
+    ensure keeper == old(clock.keeper);
+    ensure clock.now == now;
+}
+
+// The publisher signs, so nobody can open a feed in another publisher's name.
+instruction open_feed(feed: new Feed, clock: Clock, publisher: signer, feed_id: key, decimals: u64, max_age: u64,
+                      max_step: u64, max_confidence_bps: u64, price: u64, confidence: u64, published: u64) {
+    require decimals <= 18;
+    require max_confidence_bps <= 10000;
+    require price > 0;
+    require confidence * 10000 <= price * max_confidence_bps;
+    require published <= clock.now;
+    require clock.now - published <= max_age;
+    feed.publisher = publisher;
+    feed.clock = clock.address;
+    feed.feed_id = feed_id;
+    feed.decimals = decimals;
+    feed.max_age = max_age;
+    feed.max_step = max_step;
+    feed.max_confidence_bps = max_confidence_bps;
+    feed.price = price;
+    feed.confidence = confidence;
+    feed.published = published;
+    ensure feed.publisher == publisher;
+    ensure feed.clock == clock.address;
+    ensure clock.now - feed.published <= feed.max_age;
+}
+
+instruction observe(feed: mut Feed, clock: Clock, publisher: signer, feed_id: key, decimals: u64, price: u64,
+                    confidence: u64, published: u64) {
+    require publisher == feed.publisher;
+    require clock.address == feed.clock;
+    require feed_id == feed.feed_id;
+    require decimals == feed.decimals;
+    require published > feed.published;
+    require published <= clock.now;
+    require clock.now - published <= feed.max_age;
+    require price > 0;
+    require confidence * 10000 <= price * feed.max_confidence_bps;
+    require distance(feed.price, price) <= feed.max_step;
+    feed.price = price;
+    feed.confidence = confidence;
+    feed.published = published;
+    ensure publisher == old(feed.publisher);
+    ensure clock.address == old(feed.clock);
+    ensure feed_id == old(feed.feed_id);
+    ensure decimals == old(feed.decimals);
+    ensure feed.price == price && feed.confidence == confidence && feed.published == published;
+    ensure feed.published > old(feed.published);
+    ensure feed.published <= clock.now;
+    ensure clock.now - feed.published <= feed.max_age;
+    ensure distance(old(feed.price), feed.price) <= feed.max_step;
+}
+
+// Succeeds only while the record is fresh. A reader puts this in the same transaction as its own work.
+instruction check_fresh(feed: Feed, clock: Clock, feed_id: key, decimals: u64) {
+    require clock.address == feed.clock;
+    require feed_id == feed.feed_id;
+    require decimals == feed.decimals;
+    require feed.published <= clock.now;
+    require clock.now - feed.published <= feed.max_age;
+    ensure clock.address == feed.clock;
+    ensure feed_id == feed.feed_id && decimals == feed.decimals;
+    ensure feed.published <= clock.now;
+    ensure clock.now - feed.published <= feed.max_age;
+}

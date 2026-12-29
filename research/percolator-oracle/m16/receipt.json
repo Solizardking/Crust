@@ -1,0 +1,120 @@
+{
+  "schema": "crust/percolator-oracle-m16/v1",
+  "platform": "linux-x86_64",
+  "evidence": "author, not independently reviewed",
+  "proof": {
+    "schema": "crust/fictional-gated-observation/v1",
+    "source_sha256": "1fc1b3c433abc29551f7da522aee7edc3b168cefbbd965468b59923ffb5d5c2c",
+    "elf_sha256": "d0b5b18d30d4b23bee9f6ea5f0ba6ae9eece01d2908b181b2ba1fcc9d6217bd9",
+    "elf_bytes": 4528,
+    "z3_version": "5.5.0",
+    "compiled_byte_check": "proved",
+    "rules_proved": 27,
+    "removed_checks": [
+      {
+        "without": "publisher == feed.publisher",
+        "still_proved": false
+      },
+      {
+        "without": "clock.address == feed.clock",
+        "still_proved": false
+      },
+      {
+        "without": "feed_id == feed.feed_id",
+        "still_proved": false
+      },
+      {
+        "without": "decimals == feed.decimals",
+        "still_proved": false
+      },
+      {
+        "without": "published > feed.published",
+        "still_proved": false
+      },
+      {
+        "without": "published <= clock.now",
+        "still_proved": true
+      },
+      {
+        "without": "clock.now - published <= feed.max_age",
+        "still_proved": false
+      },
+      {
+        "without": "price > 0",
+        "still_proved": false
+      },
+      {
+        "without": "confidence * 10000 <= price * feed.max_confidence_bps",
+        "still_proved": false
+      },
+      {
+        "without": "distance(feed.price, price) <= feed.max_step",
+        "still_proved": false
+      },
+      {
+        "without": "clock.address == feed.clock",
+        "still_proved": false
+      },
+      {
+        "without": "feed_id == feed.feed_id",
+        "still_proved": false
+      },
+      {
+        "without": "decimals == feed.decimals",
+        "still_proved": false
+      },
+      {
+        "without": "feed.published <= clock.now",
+        "still_proved": true
+      },
+      {
+        "without": "clock.now - feed.published <= feed.max_age",
+        "still_proved": false
+      }
+    ],
+    "price_truth_established": false,
+    "clock_truth_established": false,
+    "provider_authenticated": false,
+    "live_data": false,
+    "market_integration": false,
+    "percolator_parity": false
+  },
+  "replay": {
+    "schema": "crust/fictional-gated-observation-runtime/v1",
+    "runtime": "Solders LiteSVM 0.29.0",
+    "elf_sha256": "d0b5b18d30d4b23bee9f6ea5f0ba6ae9eece01d2908b181b2ba1fcc9d6217bd9",
+    "steps": 600,
+    "accepted": {
+      "check_fresh: accepted": 53,
+      "observe: accepted": 38,
+      "tick: accepted": 134
+    },
+    "refused": {
+      "check_fresh: clock": 18,
+      "check_fresh: decimals": 38,
+      "check_fresh: feed": 26,
+      "check_fresh: old": 65,
+      "observe: clock": 16,
+      "observe: decimals": 13,
+      "observe: feed": 12,
+      "observe: future": 14,
+      "observe: not newer": 16,
+      "observe: old": 7,
+      "observe: overflow": 29,
+      "observe: publisher": 17,
+      "observe: step": 9,
+      "observe: uncertain": 18,
+      "observe: zero price": 11,
+      "tick: backwards": 22,
+      "tick: keeper": 44
+    },
+    "record_comparisons": 600,
+    "differences": 0,
+    "result_sha256": "49337cdc3bc4e5d3bb112e9ece56ab4998b44890aec88c12d3b7c07a2d4c555e",
+    "provider_authenticated": false,
+    "live_data": false,
+    "market_integration": false,
+    "percolator_parity": false,
+    "agave_execution": false
+  }
+}
