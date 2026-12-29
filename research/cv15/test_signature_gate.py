@@ -8,6 +8,7 @@ from research.cv14.m1.replay import transfer, SOL
 from research.cv14.m4.bank import Chain
 from research.cv14.m4.replay import CONFIG
 from research.cv15.signature_gate import execute_authenticated, SignatureGateError
+from research.cv15.authenticated_bank import AuthenticatedBank
 
 class SignatureGateTest(unittest.TestCase):
     def test_ordinary_signed_transfers(self):
@@ -30,10 +31,10 @@ class SignatureGateTest(unittest.TestCase):
         payer, recipient, leader = Keypair(), Keypair(), Keypair()
         p,r,l = (str(k.pubkey()) for k in (payer, recipient, leader))
         h=bytes(LiteSVM().latest_blockhash())
-        chain=Chain({p:Account(2*SOL),r:Account(SOL),l:Account(SOL)},CONFIG,{},l,h)
+        chain=AuthenticatedBank({p:Account(2*SOL),r:Account(SOL),l:Account(SOL)},CONFIG,{},l,h)
         state=chain.digest()
         with self.assertRaises(SignatureGateError):
-            execute_authenticated(chain,Transaction(p,(transfer(p,r,1_000_000),)),h,None)
+            chain.submit(Transaction(p,(transfer(p,r,1_000_000),)),h,None)
         self.assertEqual(chain.digest(),state)
 
 if __name__ == "__main__":
