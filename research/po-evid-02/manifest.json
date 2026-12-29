@@ -1,0 +1,221 @@
+{
+  "archives": {
+    "solana-release-aarch64-apple-darwin.tar.bz2": {
+      "bytes": 77047814,
+      "members": {
+        "bin/agave-ledger-tool": {
+          "bytes": 48256272,
+          "sha256": "819d039ed67a729768970b4f6f973e9899e01086ee11b436f66704ed62fd094f"
+        },
+        "bin/solana-test-validator": {
+          "bytes": 65034384,
+          "sha256": "286009e2d04d7a5d21ba335628204e4747bd2e8a973e4bb6421bd0476dc8a69d"
+        },
+        "version.yml": {
+          "bytes": 94,
+          "channel": "v4.3.2",
+          "commit": "a203300045b405f86c9c84308b2eae76af69ac3b",
+          "sha256": "a1c6ab045d71f92a137c6ee79f4abb8d38afbb68997f7776301b572ac0c2aa63",
+          "target": "aarch64-apple-darwin"
+        }
+      },
+      "sha256": "5439bd2a42c9e8b39923377361a14c9267f6ce699308f9255fb71c3017af76fd"
+    },
+    "solana-release-x86_64-unknown-linux-gnu.tar.bz2": {
+      "bytes": 77165726,
+      "members": {
+        "bin/agave-ledger-tool": {
+          "bytes": 56033760,
+          "sha256": "a5475e6e5ead2431930ce8b2fdcea5e80f6ea9c98fbc79c60006801ce7ab6a5d"
+        },
+        "bin/solana-test-validator": {
+          "bytes": 77648632,
+          "sha256": "8ef7eb196a533a950a3f8b12accf107418392e7e19f90c47d3a3ab0190633cad"
+        },
+        "version.yml": {
+          "bytes": 98,
+          "channel": "v4.5.2",
+          "commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+          "sha256": "5b054d7eb042fc1ad70fe6d016b0701d31384e1051934d1e82957ff2f73bafed",
+          "target": "x86_64-unknown-linux-gnu"
+        }
+      },
+      "sha256": "57705a1dc97306cdf5c43026c0b4baaa99c3b4601fc07c40dd42abc0f38a3933"
+    }
+  },
+  "comparison": {
+    "common": {
+      "corroborated": [
+        "capture data digests and profiles",
+        "wrapper identity agreement across M12/M13/M14"
+      ],
+      "missing": [
+        "wrapper ELF bytes",
+        "M14 raw ledger and post-accounts",
+        "same-version cross-platform replay"
+      ],
+      "reported_only": [
+        "M13 simulation outcomes and CU",
+        "wrapper build and length"
+      ]
+    },
+    "linux": {
+      "corroborated": [
+        "Agave 4.5.2 archive and x86-64 ELF members",
+        "mint data hash",
+        "fixed addresses and configured profile agreement"
+      ],
+      "failed": [
+        "validator startup (io_uring, reported)"
+      ],
+      "missing": [
+        "RPC health and version",
+        "RPC account checks",
+        "M14 crank result and persistence check"
+      ],
+      "reported_only": [
+        "ledger verification",
+        "ProgramData ELF match",
+        "genesis hash",
+        "four seeded account matches"
+      ]
+    },
+    "mac": {
+      "corroborated": [
+        "Agave 4.3.2 archive and ARM64 Mach-O members (separate canary lane)"
+      ],
+      "failed": [
+        "canary Actions job before execution (reported by GitHub)"
+      ],
+      "job": "https://github.com/Solizardking/Crust/actions/runs/52563737434/job/162637434160",
+      "missing": [
+        "M14 runtime receipt",
+        "4.5.2 Mac validator identity",
+        "M14 genesis and RPC observations"
+      ]
+    }
+  },
+  "pin": "28456e01fe3a3532253e2c4de7ed8dba7476768a",
+  "receipts": {
+    "captures": [
+      {
+        "data_sha256": "5f1b1f357cbdc3d931b3c89bc8daa805f489b9904fa57e87d92bdaeb4657e38c",
+        "profile": {
+          "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "last_good_slot": 1,
+          "leg_count": 1,
+          "mode": 1,
+          "price_e6": 59615628,
+          "publish_time": 1798559633,
+          "target_e6": 59615628,
+          "target_publish_time": 1798559633
+        },
+        "slot": 487451898
+      },
+      {
+        "data_sha256": "5ec090a691bde42ad08b5ed4fd0d8bdfd67daba8b5a4132181b16adb05934192",
+        "profile": {
+          "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+          "last_good_slot": 2,
+          "leg_count": 1,
+          "mode": 1,
+          "price_e6": 59493092,
+          "publish_time": 1798560258,
+          "target_e6": 59493092,
+          "target_publish_time": 1798560258
+        },
+        "slot": 487454792
+      }
+    ],
+    "m13_reported": {
+      "cu": {
+        "configure": 6336,
+        "init_market": 5202,
+        "init_portfolio": 27820,
+        "permissionless_crank": 50827
+      },
+      "duplicate_update": {
+        "advanced_oracle_watermark": false,
+        "cu": 34762
+      },
+      "mode": "unsigned local simulation with fixture bank advancement",
+      "negative_controls": {
+        "stale update": {
+          "cu": 12695,
+          "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(27))))"
+        },
+        "wrong receiver owner": {
+          "cu": 12612,
+          "error": "TransactionErrorInstructionError((2, Fieldless(IllegalOwner)))"
+        }
+      }
+    },
+    "m14_record": {
+      "asset_index": 0,
+      "cluster": "localnet",
+      "genesis_account_files": [
+        "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu.json",
+        "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK.json",
+        "5w5aSyzkAmgYBcG3qop5EuLgpbMhAe7rnneuFkGjYKYc.json"
+      ],
+      "genesis_data_sha256": {
+        "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+        "5w5aSyzkAmgYBcG3qop5EuLgpbMhAe7rnneuFkGjYKYc": "bd45f26dcfc613dd4633b64e44e6b38d538ed966d28389f541a1f8e5eed57a62",
+        "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e",
+        "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE": "c6e67c4d96b612a4f6e3959b1eedfb597a7b5647e3c34754ce9ed0dc7936e8de"
+      },
+      "genesis_hash": "6RXq32uCupnpPhrqgQYHZrcnYXDk3XCtLu4mMGrs98db",
+      "genesis_market_profile": {
+        "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+        "last_good_slot": 1,
+        "leg_count": 1,
+        "mode": 1,
+        "price_e6": 59615628,
+        "publish_time": 1798559633,
+        "target_e6": 59615628,
+        "target_publish_time": 1798559633
+      },
+      "market_generation": 1,
+      "market_group_address": "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu",
+      "percolator_program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+      "portfolio_address": "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK",
+      "programdata_address": "HRe7vBu6cyaLfvp7J6LsP5M8DeALcjdXJWQWWTjjuVsf",
+      "rpc_blocker": "Linux host rejected io_uring; validator exited during startup",
+      "rpc_url": "http://127.0.0.1:18999",
+      "rpc_verified": false,
+      "sol_usd_fixture_address": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+      "status": "agave_genesis_verified",
+      "validator_version": "4.5.2",
+      "wrapper_elf_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+    },
+    "mint_verified": "5w5aSyzkAmgYBcG3qop5EuLgpbMhAe7rnneuFkGjYKYc",
+    "runtime_reported": "Solders LiteSVM 0.29.0",
+    "wrapper_reported": {
+      "bytes": 1456680,
+      "sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+    }
+  },
+  "scope": "PO-EVID-02 #1146 / PR #1144 / static receipt review",
+  "sources": {
+    ".github/workflows/agave-canary.yml": "c3a72aa09a417ed346f503187747d33d6d9783f1b8669f4bbfa0e5f8c15d5440",
+    ".github/workflows/agave-lifecycle.yml": "872ea6c3e3e699d0628c8f2d4e01a225e81fec9e365452b86f6e09048c45ab9c",
+    "native/AGAVE-4.5.2.md": "8e75e66ade5b2ddb47741da97de6de7914d1e6c6707ba3237182718721e32396",
+    "native/AGAVE.md": "aaf7236d234a59829bc5f4b9f4f22fd379210a91f4a9235e638a659c1df6cc56",
+    "native/agave_replay.py": "89106b626af99529c3c457cfc354dd7c6648d4548846446d69ffc7c57a5baef1",
+    "native/requirements-replay.txt": "5662e2cc75609ec896467d4e93309530c879d37b13b48b579fefeb5fb0c16615",
+    "research/percolator-oracle/m12/README.md": "44953ca0c49527b734c4bdde332de93ec3eadfa4f9d429468fd33544fe163c0e",
+    "research/percolator-oracle/m12/pyth_protocol_vector.hex": "2f7c3e29728137c751501a8a448e6397a739c42b90f4beea345f239fc977ed42",
+    "research/percolator-oracle/m12/qualification.py": "f78e79dab5e3789b5f9ea43f8c915dd3f58ef93f9692de3bbd4fd3d6e7fa8b59",
+    "research/percolator-oracle/m12/receipt.json": "55abf1f333d842375227830cc7486eb594c145605b9870c3ad6cbd0e7fcac975",
+    "research/percolator-oracle/m12/replay_wrapper.py": "96614bd422a77015d6a4edc3b7e6f3540e4d1a92fce2393a5aeba797ef475bb8",
+    "research/percolator-oracle/m12/sol_receiver_snapshot.json": "f8ebea49a06f484af6c0b4ddc595b47f6eee5357b0df359db1ff250a56bad992",
+    "research/percolator-oracle/m12/wrapper_receipt.json": "269db306b76b5e670033ae1b2069f831cfca32432f4809b9b3882586a6c82bf4",
+    "research/percolator-oracle/m13/README.md": "1ef304325d2d8f587d9b3a7eef5f289f98f665e8ca610a49b1213aaab1dd86c8",
+    "research/percolator-oracle/m13/receipt.json": "06a227489e58f32ae7db82d2c138cdf774d4e2ee638ae534376497c584d8cb95",
+    "research/percolator-oracle/m13/replay_market.py": "f88a260230b874c93bb378efc3d21ac776dbb454ced34bd4279036ccedfa1b21",
+    "research/percolator-oracle/m13/sol_receiver_update.json": "57a7e43e0ad371ab6ac8d3208a7c692e75242103f9713169e273152e36bb7f3d",
+    "research/percolator-oracle/m14/README.md": "cef93e112d64ec24e4a5670ebf82d78b62a98141762069cc0dd38c5dae435ca9",
+    "research/percolator-oracle/m14/local_market.py": "b5de6b1ec23436d671df867e5f832b6831fadd06a0a587ab12ccd7c3db81f42b",
+    "research/percolator-oracle/m14/market.json": "4b305c5e33eff4e6d23a7dcf4d3119bd38d2f1d5d7aea7aa299e2697102274ae"
+  }
+}
