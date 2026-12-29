@@ -13,8 +13,8 @@
     },
     {
       "path": "dashboard.html",
-      "sha256": "b22983243681813652bd91cfdf8b821a889207fca5bd18be087d827721a76a1f",
-      "size_bytes": 9453
+      "sha256": "009cb350d1023ff89964957bbb971cadfb6c35f61966195cc5f1a375504ebdea",
+      "size_bytes": 9477
     },
     {
       "path": "receipt.json",
@@ -34,7 +34,7 @@
   "slot": "CV-GP-03",
   "source_repo": "Solizardking/Crust",
   "totals": {
-    "bytes": 22198,
+    "bytes": 22222,
     "files": 5
   }
 }
