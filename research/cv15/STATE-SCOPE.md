@@ -33,3 +33,6 @@ Owner Mac at `7a35aa8021d569c2080f934f677aaa68a069405a`: diagnostic executable b
 
 ### Snapshot-derived bank hash parity
 Owner Mac at `cdd0f467989eb434d00804da3e8fd4cc85e86730`: Agave 4.5.2 diagnostic build succeeded in 2.53s. Python 3.12 with blake3 1.0.8, solders 0.29.0 and z3-solver 5.5.0 produced 17/17 hash matches across 5,541 synthetic account observations. The reference supplied the complete account snapshots and outer metadata; the candidate independently derived the lattice and hash. No independent runtime execution, full validator bank-hash parity, or voting. This is snapshot-derived recomputation evidence only.
+
+### Independent local named-account execution
+Owner Mac at `fa748162d20ca0769c8fc025f46975dedf826524`: 100 ordinary signed local fixture transfers, 20 synthetic blocks, 100 complete named-account comparisons matched the pinned Agave 4.5.2 bank. Candidate executes from initial application state and does not copy later reference application state. Agave harness is a test-only execution reference. Still not full runtime, independent full bank hash, or voting.
