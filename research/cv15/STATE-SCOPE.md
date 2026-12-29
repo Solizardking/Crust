@@ -72,3 +72,6 @@ Owner's isolated Ubuntu ARM64 VM at `fb7cbcb56e6ded7d1a40d40e03022f06bff4dd35`: 
 
 ### Cross-platform clean-process checkpoint continuation
 Owner Linux ARM64 and macOS at `bca8e4ba3b0d89dcfbede3fc31cff66bdb54ab6f`: both transaction-bearing ordinary initial-snapshot fixtures passed after checkpoint restore roundtrips in a fresh Python subprocess at slots 4, 8 and 12. Per platform: six successful roundtrips, 34 bank-hash comparisons, 11,235 represented account comparisons, 80 transfers and 80 compiled inventory calls. The parent continues from restored state. This is clean-process checkpoint roundtrip and continuation, not abrupt process death, durable database crash recovery, full runtime, independent full bank-hash qualification or voting. The scope flags remain false.
+
+### Atomic checkpoint publication
+Owner Linux ARM64 at `7016e2330f9a55cb85ca39fb845c4db209dec144`: ordinary successive-publication test passed (0.001s); both transaction-bearing fixtures retained 6 clean-process restore roundtrips, 34 bank hashes and 11,235 represented account comparisons after atomic file replacement and filesystem synchronization. macOS replay of this change remains pending. No abrupt-crash or power-loss recovery claim, full runtime qualification, independent full bank-hash parity or voting.
