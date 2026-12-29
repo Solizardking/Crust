@@ -51,9 +51,26 @@ fn finish(bank: &Bank, blockhash: &Value) {
     bank.freeze();
 }
 
+fn snapshot_accounts(bank: &Bank) -> Vec<Value> {
+    let mut rows = Vec::new();
+    bank.scan_all_accounts(|item| {
+        if let Some((key, account, _slot)) = item {
+            rows.push(json!({
+                "key": key.to_bytes(),
+                "lamports": account.lamports(),
+                "data": BASE64_STANDARD.encode(account.data()),
+                "owner": account.owner().to_bytes(),
+                "executable": account.executable(),
+            }));
+        }
+    }).unwrap();
+    rows
+}
+
 fn hash_inputs(bank: &Bank) -> Value {
     let acc = bank.calculate_accounts_lt_hash_for_tests();
     json!({
+        "snapshot_accounts": snapshot_accounts(bank),
         "parent_hash": bank.parent_hash().to_bytes(),
         "signature_count": bank.signature_count(),
         "last_blockhash": bank.last_blockhash().to_bytes(),
