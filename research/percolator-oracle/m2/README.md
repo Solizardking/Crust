@@ -1,0 +1,7 @@
+# Abstract observation policy (M2)
+
+This mathematical specification expresses a fixed fictional source identifier, fixed adjustment bound, and a distance requirement for already-validated observations. Lean 4.36.0 and leanchecker accepted five theorems, including preservation across any accepted finite history. The source and bound invariants are deliberately premises of the allowed transition, not evidence that the Solana program enforces them. No source authentication, update implementation, price generation, actual feed identity, market funding, on-chain execution, signature bypass, or executable refinement is modeled. This does not establish a working oracle or market safety.
+
+Reproduce: `lean -DwarningAsError=true -o ObservationPolicy.olean ObservationPolicy.lean` followed by `LEAN_PATH=. leanchecker ObservationPolicy`. Four declarations have no axioms; no_change_allowed uses propext. Source SHA-256: d8022962097b425d8eb580a9f2348d6c14322b83dddecb430af2afdf7b4e49b8.
+
+Permissionless refresh design: a submitter need not be the price publisher, but accepted evidence must be independently authenticated and validated by the eventual reviewed adapter. Normal Solana transactions still require a fee-payer signature. A bounded step does not establish a truthful price. Funding, collateral, risk management, and oracle feasibility are separate engineering and review tracks. No market operation or deployment is authorized by this specification.
