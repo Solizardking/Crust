@@ -16,13 +16,17 @@ from solders.pubkey import Pubkey
 CLOCK = "SysvarC1ock11111111111111111111111111111111"
 HISTORY = "SysvarS1otHistory11111111111111111111111111"
 HISTORY_BITS = 1_048_576
+# Pinned solana-clock 4.0.0 SDK genesis default, not live cluster timing.
+SLOT_DURATION_NS = 300_000_000
 
 
 def clock_bytes(slot):
     if not 0 <= slot <= SLOTS:
         raise ValueError("outside bounded fixture")
-    # No epoch transition, zero genesis timestamp and empty ordinary blocks.
-    return struct.pack("<QqQQq", slot, 0, 0, 1, 0)
+    # Fixed fixture: initial timestamp at slot zero and no later vote updates.
+    # Agave's ordinary timestamp estimate includes elapsed whole seconds.
+    timestamp = slot * SLOT_DURATION_NS // 1_000_000_000
+    return struct.pack("<QqQQq", slot, 0, 0, 1, timestamp)
 
 
 def history_bytes(slot):
