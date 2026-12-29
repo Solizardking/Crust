@@ -58,7 +58,7 @@ For clients that take JSON:
 | Tool | What it does |
 | --- | --- |
 | `crust_targets` | Lists the native targets and the one program shape each accepts |
-| `crust_example` | Returns the example source for a target |
+| `crust_example` | Returns source for a native target or a Studio starter program |
 | `crust_check` | Parses and type-checks source. Errors carry a line and column |
 | `crust_compile` | Returns the ELF as base64, with its size and SHA-256 |
 | `crust_devnet_programs` | Lists the six Crust programs on Solana devnet |
@@ -74,9 +74,9 @@ Source is limited to 16,384 characters, and check, compile and compare share a l
 
 ### Usual order
 
-1. `crust_targets`, then `crust_example` for the closest target.
-2. Edit the source, then `crust_check`.
-3. `crust_compile`, and report the size and SHA-256.
+1. For a native target, call `crust_targets`, then `crust_example` with `target`. For a Studio starter, call `crust_example` with `program` (for example, `agent_budget`).
+2. Edit the source, then `crust_check` (parse and type-check only; not a proof).
+3. Use `crust_compile` for native target examples. Use the local `crust program` CLI to prove a `program <name>;` starter.
 
 If a compile is refused, the program is outside the shape that target accepts. Say so. Do not claim Crust compiles arbitrary programs.
 

@@ -867,7 +867,8 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
             "capabilities": {"tools": {"listChanged": False}},
             "serverInfo": dict(MCP_SERVER_INFO),
             "instructions": ("Crust is a language for Solana programs whose rules you can check. "
-                             "Use crust_targets and crust_example, then crust_check and crust_compile. "
+                             "Use crust_example with a target from crust_targets or a Studio starter program ID. "
+                             "crust_check only parses and type-checks; crust_compile builds native target examples. "
                              "crust_devnet_compare checks a live devnet program against a fresh build. "
                              "The crust_hub tools hold a bot directory and self-reported receipts. "
                              "Nothing here signs or deploys. A matching hash is not a proof. "

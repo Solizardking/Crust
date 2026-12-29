@@ -7,7 +7,7 @@
   | Tool | What it does |
   | --- | --- |
   | `crust_targets` | Lists the native targets and the one program shape each accepts |
-  | `crust_example` | Returns the example source for a target |
+  | `crust_example` | Returns source for a native target or a Studio starter program |
   | `crust_check` | Parses and type-checks source. Errors carry a line and column |
   | `crust_compile` | Returns the ELF as base64, with its size and SHA-256 |
   | `crust_devnet_programs` | Lists the six Crust programs on Solana devnet |
