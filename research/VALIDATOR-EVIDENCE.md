@@ -4,7 +4,7 @@
 
 ## Milestones
 
-"Linux" is a rerun on the integrated branch on 28 December 2026: x86-64, Python packages solders 0.29.0 and z3 5.5.0, rustc 1.97.0. "Owner Mac" is what the owner reported. Lean was not available for the Linux rerun. Agave 4.5.2 was used there for CV-14 M2 and M3 only.
+"Linux" is a rerun on the integrated branch on 28 December 2026: x86-64, Python packages solders 0.29.0 and z3 5.5.0, rustc 1.97.0. "Owner Mac" is what the owner reported. Lean was not available for the Linux rerun. Agave 4.5.2 was used there for CV-14 M2 to M4 only.
 
 | Milestone | PR and head | Kind of evidence | Receipt SHA-256 | Linux | Owner Mac |
 | --- | --- | --- | --- | --- | --- |
@@ -17,7 +17,8 @@
 | [CV-14 M0](cv14/README.md) account continuity | [#1077](https://github.com/Solizardking/Crust/pull/1077) `84a7ce52` | Two observed transfers, not consecutive | `fdd5a990` | Same receipt | Same receipt |
 | [CV-14 M1](cv14/m1/README.md) local bank interface | This branch | Independent calculation of complete accounts, compared with LiteSVM | `b22dd22c` | New | Not run yet |
 | [CV-14 M2](cv14/m2/README.md) blocks and recovery | This branch | Storage, forced exit and recovery. Comparison with Agave 4.5.2 | `bee4ecd8`, Agave `703e2663` | New | Not run yet |
-| [CV-14 M3](cv14/m3/README.md) programs in the bank | This branch | Independent execution of one Crust program. Comparison with LiteSVM and Agave 4.5.2 | `a749af2b`, Agave `74a3e8d9` | New | Not run yet |
+| [CV-14 M3](cv14/m3/README.md) programs in the bank | This branch | Independent execution of one Crust program. Comparison with LiteSVM and Agave 4.5.2 | `a749af2b`, Agave `74a3e8d9` | New | Same LiteSVM receipt. Agave receipt equal except for the validator file's hash |
+| [CV-14 M4](cv14/m4/README.md) consecutive blocks | This branch | Independent replay of 340 blocks. Comparison with the bank of Agave 4.5.2 | `7eb0ab97` | New | Not run yet |
 
 The branch merges #1077 at its exact head. That head contains every commit of the other six, so each keeps its author and hash. No earlier receipt was changed.
 
@@ -29,8 +30,8 @@ A hash shows that two files are the same. It does not show who made them.
 | --- | --- | --- | --- |
 | Balances of transfers | CV-09, CV-13, CV-14 | CV-14 M1 comparison | Captures at slots 754 and 1857 |
 | Complete accounts, fees, rollback, rent | CV-14 M1 and M2, System Program only | LiteSVM for M1, Agave 4.5.2 for M2 | Not in the captures |
-| Program execution | CV-14 M3, one Crust program and random test programs | CV-08, CV-11, and CV-14 M3 for comparison | |
-| Blocks | Synthetic groups in CV-08, CV-10 to CV-12, and CV-14 M2 | None | Envelopes in CV-13 |
+| Program execution | CV-14 M3 and M4, one Crust program and random test programs | CV-08, CV-11, and CV-14 M3 and M4 for comparison | |
+| Blocks | Synthetic groups in CV-08, CV-10 to CV-12, and CV-14 M2. Consecutive blocks in CV-14 M4 | Agave 4.5.2 for CV-14 M4 | Envelopes in CV-13 |
 | Consensus | None | None | None |
 
 ## Gaps before a devnet decision
@@ -39,17 +40,17 @@ A hash shows that two files are the same. It does not show who made them.
 | --- | --- | --- |
 | State model | Complete accounts, except `rent_epoch` | Sysvars, builtin accounts, epochs, a real bank hash |
 | Transactions | Legacy, two System instructions | All System instructions, versioned messages, compute budget, nonces, precompiles |
-| Signatures and replay | Not checked | Verification, blockhash age, duplicate detection |
+| Signatures and replay | Blockhash age and duplicates in CV-14 M4. Signatures not checked | Signature verification |
 | Programs | An own interpreter for a small part of sBPF, without syscalls | All of sBPF, syscalls, cross-program calls, the program loaders |
 | Storage and recovery | SQLite for test data, CV-14 M2 blocks after SIGKILL | Ledger and account storage tested against interruption |
-| Fees and accounting | Fee charged | Fee distribution, rewards, inflation, stake |
+| Fees and accounting | Fee charged, half to the leader in CV-14 M4 | Priority fees, rewards, inflation, stake |
 | Network and consensus | None | Gossip, Turbine, repair, Tower or its successor, fork choice |
-| Reference checks | LiteSVM, separate Agave 4.5.2 simulations, two transfers | The same ordered blocks in Agave with complete accounts compared |
+| Reference checks | The same ordered blocks in Agave 4.5.2 with complete accounts, within the scope of CV-14 M4 | The same for the full runtime, and real blocks |
 | Review | None independent | Review by someone other than the authors |
 
 ## Path to a validator
 
-The owner set this order on 29 December 2026. A step starts when the one before it has passed. There are no dates.
+The owner set this order on 29 December 2026. A step starts when the one before it has passed. There are no dates. [#1087](https://github.com/Solizardking/Crust/issues/1087) lists the gates, CV-14 M4 to CV-19.
 
 1. Qualify and merge the validator research and the read-only devnet observer, with an independent review.
 2. Complete independent bank execution and ledger replay.
@@ -57,7 +58,7 @@ The owner set this order on 29 December 2026. A step starts when the one before 
 4. Run a non-voting devnet node and show that it stays synchronized.
 5. Rehearse voting on devnet, only after an independent review and with the owner's approval.
 
-Two shortcuts do not count. A block is not final here because an RPC server says so: the node has to work that out itself. And an Agave node that votes for us is not a Crust validator. The [observer](https://github.com/Solizardking/Crust/pull/1083) trusts an RPC server for finality, so it closes none of the gaps above.
+Two shortcuts do not count. A block is not final here because an RPC server says so: the node has to work that out itself. And an Agave node that votes for us is not a Crust validator. The [observer](https://github.com/Solizardking/Crust/pull/1083), which is merged, trusts an RPC server for finality, so it closes none of the gaps above.
 
 ## CV-14 M2 results
 
@@ -80,13 +81,17 @@ Agave ran in a Linux container from the official 4.5.2 release, not on the owner
 
 "Independent" means that the interpreter shares no code with the reference. Nobody but its author has reviewed it.
 
-## Next milestone: CV-14 M4
+## CV-14 M4 results
 
-Ledger replay with checked transactions. Done when all of these hold:
+| Criterion from [#1087](https://github.com/Solizardking/Crust/issues/1087) | Result |
+| --- | --- |
+| Local replay of consecutive blocks agrees with pinned Agave | Met for 340 blocks and 930 transactions, with complete accounts after every block |
+| The state is deterministic | Met. Repeated, restarted and killed replays reach the same state |
+| Unsupported functions and discrepancies are recorded | Met, in the [README](cv14/m4/README.md) |
+| Independent reproduction | Open. Nobody but the author has run it |
 
-1. The bank verifies every signature, the age of the blockhash and duplicates, and refuses what Agave refuses.
-2. A local Agave 4.5.2 chain executes consecutive blocks of test transactions, signed with throwaway keys made for that run.
-3. The bank replays those blocks in order from the same genesis, and every outcome and complete account matches after each block.
-4. Stopping and continuing the replay ends in the same state.
+An earlier version of this page also asked for signature checks in M4. #1087 does not, and they are **not done**. They need test transactions signed with throwaway keys, which the owner has to approve first.
 
-Signing test transactions on a local chain needs the owner's approval first.
+## Next milestone: CV-15
+
+Complete runtime, account storage, bank-state commitments and recovery. The first gaps to close are signature verification and Agave's real bank hash.
