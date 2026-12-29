@@ -1,0 +1,208 @@
+{
+  "issue": 1133,
+  "note": "Synthetic wallet UI strings (en/id pairs) for localization reference. Not extracted from a shipped product UI. Placeholders in {braces} must match between en and id.",
+  "schema": "crust.i18n.ui-strings/1",
+  "slot": "IMP-GP-03",
+  "strings": {
+    "activity": {
+      "confirmed": {
+        "en": "Confirmed",
+        "id": "Terkonfirmasi"
+      },
+      "empty": {
+        "en": "No transactions yet",
+        "id": "Belum ada transaksi"
+      },
+      "failed": {
+        "en": "Failed",
+        "id": "Gagal"
+      },
+      "pending": {
+        "en": "Pending",
+        "id": "Menunggu"
+      },
+      "received_from": {
+        "en": "Received from {address}",
+        "id": "Diterima dari {address}"
+      },
+      "sent_to": {
+        "en": "Sent to {address}",
+        "id": "Dikirim ke {address}"
+      },
+      "title": {
+        "en": "Activity",
+        "id": "Aktivitas"
+      },
+      "view_on_explorer": {
+        "en": "View on explorer",
+        "id": "Lihat di explorer"
+      }
+    },
+    "errors": {
+      "generic": {
+        "en": "Something went wrong. Please try again.",
+        "id": "Terjadi kesalahan. Silakan coba lagi."
+      },
+      "network_unavailable": {
+        "en": "Network unavailable. Check your connection and try again.",
+        "id": "Jaringan tidak tersedia. Periksa koneksimu lalu coba lagi."
+      },
+      "session_expired": {
+        "en": "Your session expired. Please sign in again.",
+        "id": "Sesimu berakhir. Silakan masuk lagi."
+      },
+      "transaction_failed": {
+        "en": "Transaction failed. No funds were sent.",
+        "id": "Transaksi gagal. Tidak ada dana yang terkirim."
+      },
+      "unsupported_network": {
+        "en": "This network is not supported yet.",
+        "id": "Jaringan ini belum didukung."
+      }
+    },
+    "home": {
+      "activity": {
+        "en": "Activity",
+        "id": "Aktivitas"
+      },
+      "address_copied": {
+        "en": "Address copied",
+        "id": "Alamat tersalin"
+      },
+      "available": {
+        "en": "Available: {amount} {symbol}",
+        "id": "Tersedia: {amount} {symbol}"
+      },
+      "copy_address": {
+        "en": "Copy address",
+        "id": "Salin alamat"
+      },
+      "no_assets": {
+        "en": "No assets yet. Receive your first {symbol} to get started.",
+        "id": "Belum ada aset. Terima {symbol} pertamamu untuk memulai."
+      },
+      "receive": {
+        "en": "Receive",
+        "id": "Terima"
+      },
+      "send": {
+        "en": "Send",
+        "id": "Kirim"
+      },
+      "settings": {
+        "en": "Settings",
+        "id": "Pengaturan"
+      },
+      "title": {
+        "en": "Home",
+        "id": "Beranda"
+      },
+      "total_balance": {
+        "en": "Total balance",
+        "id": "Total saldo"
+      }
+    },
+    "receive": {
+      "only_send_warning": {
+        "en": "Only send {symbol} on {network} to this address. Other assets may be lost.",
+        "id": "Hanya kirim {symbol} di jaringan {network} ke alamat ini. Aset lain bisa hilang."
+      },
+      "scan_to_pay": {
+        "en": "Scan to send {symbol} to this wallet",
+        "id": "Pindai untuk mengirim {symbol} ke dompet ini"
+      },
+      "share": {
+        "en": "Share address",
+        "id": "Bagikan alamat"
+      },
+      "title": {
+        "en": "Receive",
+        "id": "Terima"
+      },
+      "your_address": {
+        "en": "Your {network} address",
+        "id": "Alamat {network} kamu"
+      }
+    },
+    "send": {
+      "amount": {
+        "en": "Amount",
+        "id": "Jumlah"
+      },
+      "confirm": {
+        "en": "Confirm and sign",
+        "id": "Konfirmasi dan tanda tangani"
+      },
+      "insufficient_balance": {
+        "en": "Insufficient balance. You need {amount} {symbol} plus the network fee.",
+        "id": "Saldo tidak cukup. Kamu butuh {amount} {symbol} ditambah biaya jaringan."
+      },
+      "invalid_address": {
+        "en": "This does not look like a valid {network} address.",
+        "id": "Alamat ini sepertinya bukan alamat {network} yang valid."
+      },
+      "max": {
+        "en": "Max",
+        "id": "Maks"
+      },
+      "network_fee": {
+        "en": "Network fee: {fee} {symbol}",
+        "id": "Biaya jaringan: {fee} {symbol}"
+      },
+      "recipient": {
+        "en": "Recipient address",
+        "id": "Alamat penerima"
+      },
+      "review": {
+        "en": "Review transaction",
+        "id": "Tinjau transaksi"
+      },
+      "sending": {
+        "en": "Sending\u2026",
+        "id": "Mengirim\u2026"
+      },
+      "sent": {
+        "en": "Sent {amount} {symbol}",
+        "id": "{amount} {symbol} terkirim"
+      },
+      "title": {
+        "en": "Send",
+        "id": "Kirim"
+      }
+    },
+    "settings": {
+      "about": {
+        "en": "About",
+        "id": "Tentang"
+      },
+      "backup_wallet": {
+        "en": "Back up wallet",
+        "id": "Cadangkan dompet"
+      },
+      "language": {
+        "en": "Language",
+        "id": "Bahasa"
+      },
+      "network": {
+        "en": "Network",
+        "id": "Jaringan"
+      },
+      "recovery_phrase_warning": {
+        "en": "Never share your recovery phrase. Anyone with it can take your funds.",
+        "id": "Jangan pernah bagikan frasa pemulihanmu. Siapa pun yang memilikinya bisa mengambil danamu."
+      },
+      "security": {
+        "en": "Security",
+        "id": "Keamanan"
+      },
+      "title": {
+        "en": "Settings",
+        "id": "Pengaturan"
+      },
+      "version": {
+        "en": "Version {version}",
+        "id": "Versi {version}"
+      }
+    }
+  }
+}
