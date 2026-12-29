@@ -47,6 +47,56 @@ def fixtures():
             for b, a, z in values] + [(bytes(n), False) for n in (0, 8, 23, 25, 32)]
 
 
+def ready_blockhash(port, deployment_slot, timeout=90):
+    """A healthy RPC can still serve the genesis bank before program visibility."""
+    deadline = time.monotonic() + timeout
+    while True:
+        reply = rpc(port, "getLatestBlockhash", {"commitment": "finalized"})
+        slot = reply["context"]["slot"]
+        if slot > deployment_slot:
+            return slot, reply["value"]["blockhash"]
+        if time.monotonic() >= deadline:
+            raise RuntimeError(f"finalized slot {slot} did not advance past "
+                               f"ProgramData slot {deployment_slot}")
+        time.sleep(0.5)
+
+
+def simulate(port, encoded, min_slot, idx, expected, logname, addresses=None):
+    options = ({"accounts": {"addresses": addresses, "encoding": "base64"}} if addresses else {})
+    reply = rpc(port, "simulateTransaction", encoded,
+                {"encoding": "base64", "sigVerify": False,
+                 "commitment": "finalized", "minContextSlot": min_slot, **options})
+    slot = reply["context"]["slot"]
+    result = reply["value"]
+    if slot < min_slot or result["err"] != expected:
+        details = {"case": idx, "expected": expected, "error": result["err"],
+                   "min_slot": min_slot, "simulation_slot": slot,
+                   "logs": result.get("logs"), "units": result.get("unitsConsumed")}
+        path = logname.with_suffix(".failure.json")
+        path.write_text(json.dumps(details, indent=2) + "\n", encoding="utf-8")
+        raise RuntimeError(f"simulation mismatch: {details}; see {path} and {logname}")
+    return result
+
+
+def verify_image(port, program, image):
+    from solders.pubkey import Pubkey
+    loader = Pubkey.from_string("BPFLoaderUpgradeab1e11111111111111111111111")
+    programdata, _ = Pubkey.find_program_address([bytes(program)], loader)
+    acc = rpc(port, "getAccountInfo", str(program), {"encoding": "base64"})["value"]
+    if (not acc or not acc["executable"] or acc["owner"] != str(loader)
+            or base64.b64decode(acc["data"][0], validate=True)
+            != struct.pack("<I", 2) + bytes(programdata)):
+        raise RuntimeError("unexpected genesis Program account")
+    payload = rpc(port, "getAccountInfo", str(programdata), {"encoding": "base64"})["value"]
+    if not payload or payload["executable"] or payload["owner"] != str(loader):
+        raise RuntimeError("unexpected genesis ProgramData account")
+    raw = base64.b64decode(payload["data"][0], validate=True)
+    if len(raw) < 45 or raw[:4] != struct.pack("<I", 3) or raw[45:] != image:
+        raise RuntimeError("genesis ProgramData does not contain the exact ELF")
+    deployment_slot = struct.unpack_from("<Q", raw, 4)[0]
+    return deployment_slot
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--agave-version", choices=("4.3.2", "4.5.2"), default="4.3.2")

@@ -54,13 +54,10 @@ def profile(probe, account, price, published, slot):
     return state
 
 
-def run(elf_path, probe):
+def setup_market(elf_path, probe):
     abi = json.loads((M12 / "wrapper_abi.json").read_text())
     new_abi = json.loads(subprocess.check_output([probe, "abi"]))
     first, first_data, first_price, first_publish = load_snapshot(M12 / "sol_receiver_snapshot.json")
-    newer, newer_data, newer_price, newer_publish = load_snapshot(ROOT / "sol_receiver_update.json")
-    check(first["context"]["slot"] < newer["context"]["slot"] and first_publish < newer_publish
-          and first_price != newer_price, "second observation must advance the source and price")
     image = elf_path.read_bytes()
     pinned = json.loads((M12 / "wrapper_receipt.json").read_text())["elf_sha256"]
     check(sha256(image).hexdigest() == pinned, "ELF differs from the M12 receipt")
@@ -102,11 +99,28 @@ def run(elf_path, probe):
     init_portfolio = advance(run_ix(new_abi["init_portfolio"], [admin, market, portfolio]),
                              [MARKET, PORTFOLIO])
 
+    return {
+        "vm": vm, "elf": image, "elf_sha256": pinned, "abi": new_abi,
+        "source": first, "profile": configured,
+        "cu": {"init_market": init, "configure": configure, "init_portfolio": init_portfolio},
+    }
+
+
+def run(elf_path, probe):
+    setup = setup_market(elf_path, probe)
+    vm, first = setup["vm"], setup["source"]
+    newer, newer_data, newer_price, newer_publish = load_snapshot(ROOT / "sol_receiver_update.json")
+    check(first["context"]["slot"] < newer["context"]["slot"] and setup["profile"]["publish_time"] < newer_publish
+          and setup["profile"]["price_e6"] != newer_price, "second observation must advance the source and price")
+    budget = [request_heap_frame(128 * 1024), set_compute_unit_limit(1_400_000)]
+
     def crank(owner, data, unix_time, slot=2):
-        clock(slot, unix_time)
+        vm.set_clock(Clock(slot, unix_time, 0, 0, unix_time))
         vm.set_account(FEED_ACCOUNT, Account(10**7, data, owner, False, 0))
-        return run_ix(new_abi["crank"], [AccountMeta(CRANKER, True, True), market, portfolio, feed],
-                      payer=CRANKER)
+        metas = [AccountMeta(CRANKER, True, True), AccountMeta(MARKET, False, True),
+                 AccountMeta(PORTFOLIO, False, True), AccountMeta(FEED_ACCOUNT, False, False)]
+        ix = Instruction(WRAPPER, bytes.fromhex(setup["abi"]["crank"]), metas)
+        return simulate(vm, [*budget, ix], payer=CRANKER)
 
     starting = (vm.get_account(MARKET), vm.get_account(PORTFOLIO))
     refusals = {}
@@ -126,7 +140,9 @@ def run(elf_path, probe):
     after = dict(result.post_accounts())
     check(after[MARKET].owner == WRAPPER, "wrong post-market owner")
     updated = profile(probe, after[MARKET], newer_price, newer_publish, 2)
-    advance(result, [MARKET, PORTFOLIO])
+    for key in (MARKET, PORTFOLIO):
+        check(after[key].owner == WRAPPER, f"unexpected owner for {key}")
+        vm.set_account(key, after[key])
     repeated = crank(RECEIVER, newer_data, newer["block_time"] + 1, slot=3)
     check(isinstance(repeated, SimulatedTransactionInfo), str(repeated))
     repeated_market = dict(repeated.post_accounts())[MARKET]
@@ -135,12 +151,11 @@ def run(elf_path, probe):
         "schema": "crust/percolator-oracle-market/v1",
         "runtime": f"Solders LiteSVM {solders.__version__}",
         "mode": "unsigned local simulation with fixture bank advancement",
-        "wrapper_elf_sha256": pinned,
+        "wrapper_elf_sha256": setup["elf_sha256"],
         "source_slots": [first["context"]["slot"], newer["context"]["slot"]],
         "source_data_sha256": [first["data_sha256"], newer["data_sha256"]],
-        "cu": {"init_market": init, "configure": configure,
-               "init_portfolio": init_portfolio, "permissionless_crank": result.meta().compute_units_consumed()},
-        "configured_profile": configured,
+        "cu": {**setup["cu"], "permissionless_crank": result.meta().compute_units_consumed()},
+        "configured_profile": setup["profile"],
         "updated_profile": updated,
         "duplicate_update": {"advanced_oracle_watermark": False,
                              "cu": repeated.meta().compute_units_consumed()},
