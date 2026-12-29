@@ -39,3 +39,6 @@ Owner Mac at `fa748162d20ca0769c8fc025f46975dedf826524`: 100 ordinary signed loc
 
 ### Combined evidence on one ledger
 Owner Mac at `ea55109b00199c244b70f708c323273eae06f11e`: 100 signed local transfers in 20 synthetic blocks, 100 independent named-account comparisons, 6,929 reference-supplied account observations and 21/21 snapshot-derived hashes matched. The candidate's named state is executed directly; the full snapshot is still obtained from Agave. Full independent runtime execution, full bank-hash parity and voting are explicitly false.
+
+### Authenticated ordinary account lifecycle
+Owner Mac at `a9c45c6a5fcd8a0ff3cd531ebf1e84a4ddb226cf`: 12 accounts created, 24 signed ordinary transfers/creations, 102 complete named-account comparisons across 12 synthetic blocks, matched pinned Agave 4.5.2. Extends ordinary positive conformance for the existing supported System instruction subset, not new full runtime coverage. No voting.
