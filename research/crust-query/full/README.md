@@ -5,6 +5,8 @@ Local, non-recursive host-Crust jq bytecode VM built on top of PR #510
 `research/crust-query/stream/`, `research/crust-query/native/`, or
 `research/llvm-host/hermetic/host.py`.
 
+**CQ gives wrong answers to many filters outside the 38 race cases. See [QUALIFICATION.md](../QUALIFICATION.md).**
+
 ## Scope & Honest Caveats
 
 - **Experimental / unaudited / no real funds.** Finite testing only; no Lean
@@ -63,6 +65,9 @@ Local, non-recursive host-Crust jq bytecode VM built on top of PR #510
 ## Reproduce
 
 ```bash
+git clone https://github.com/01mf02/jaq /tmp/jaq && git -C /tmp/jaq checkout 6ff4cef8c8ed6ad4bcf6684771e5776786896cfc
+git clone https://github.com/Enriquefft/zq /tmp/zq && git -C /tmp/zq checkout 794f544380df7be5ffae9ac192dbfffd5392580c
+python3 research/crust-query/full/make_spec.py --jaq /tmp/jaq --zq /tmp/zq --out /tmp/cq-race38-spec.json
 python3 research/crust-query/full/build.py --out /tmp/cq-full
 python3 research/crust-query/full/race38_local.py --cq /tmp/cq-full --jq /usr/bin/jq --repeats 3 --out /tmp/cq-full-race38.json
 ```
