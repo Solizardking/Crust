@@ -10,3 +10,8 @@ These are narrow, ordinary positive fixtures only. The diagnostic is not a
 production signature-ingress path. The extended interpreter is not wired into
 the frozen bank and does not establish complete ISA, runtime, consensus or
 voting qualification. Mac reproduction and external review remain pending.
+
+### Integrated ordinary bank preview
+Owner Linux ARM64 at `9287962777ae851e0ad3a09139774af5bc919ada`: six ordinary bitwise forms, 24 local execution comparisons, 48 represented named-account comparisons matched Agave 4.5.2; status, fee, units and data matched. The extended interpreter is used by a separate CV-16 research bank. No complete runtime or signature-ingress claim, and no voting.
+
+Hosted CI: Preview checks run 52451870680 showed a failed Python 3.10 job and cancelled 3.12 job without accessible logs; retry requested. This is not a hosted CI pass, and the failure cause is unverified.
