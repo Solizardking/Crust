@@ -9,6 +9,10 @@ from research.cv14.m3.bank import Bank as FrozenBank
 from research.cv16 import sbpf
 
 
+# Solana program-error ABI encodes Custom(0) separately from success (0).
+CUSTOM_ZERO = 1 << 32
+
+
 class Bank(FrozenBank):
     schema = "crust/local-bank/cv16-preview"
 
@@ -35,6 +39,8 @@ class Bank(FrozenBank):
                                        a.address in signers, a.address in writable)
                                       for a in ins.accounts], ins.data, ins.program_id)
         result, units = sbpf.run(self.files[ins.program_id], regions)
+        if result == CUSTOM_ZERO:
+            return units, "Custom(0)"
         if result >> 32:
             raise Unsupported("unsupported research return value")
         if result:

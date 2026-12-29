@@ -91,6 +91,22 @@ python -m unittest research.cv16.test_instructions research.cv16.test_calls rese
 
 [receipt.json](receipt.json) holds the results.
 
+## Returned program errors and transaction rollback
+
+CV-16 maps the Solana ABI's sentinel for `Custom(0)` to a failed instruction. A raw return value
+of zero still means success. Other high-word return values and VM faults remain unsupported.
+
+The local fixture includes one successful write and five failures. It checks custom error codes,
+the failing instruction index, the payer fee, compute units, rollback of earlier writes, and
+skipping instructions after a failure. The same fixtures run against the locked Agave Bank.
+
+```bash
+python -m unittest research.cv16.test_return_failures
+python -m research.cv16.failure_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+```
+
+See [the bounded failure receipt](failure-receipt.json).
+
 ## Operational boundary
 
 This is a separate offline research branch. Public voting, network validator

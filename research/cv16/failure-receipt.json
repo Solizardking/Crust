@@ -1,0 +1,53 @@
+{
+  "schema": "crust/cv16-return-failure-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "481af8d528e622ea204c5fd153a5b3e62e2d66a530a23090f25fea8fd7832759",
+  "transactions": 6,
+  "account_comparisons": 20,
+  "differences": 0,
+  "facts_sha256": "8930fadc9141c970d39a9cc6475f089351fea56862d6adfa0d819695bfcb4ea8",
+  "cases": [
+    {
+      "case": "success",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3
+    },
+    {
+      "case": "custom zero",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 5000,
+      "units": 3
+    },
+    {
+      "case": "custom seven",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(7))",
+      "fee": 5000,
+      "units": 3
+    },
+    {
+      "case": "maximum custom",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(4294967295))",
+      "fee": 5000,
+      "units": 3
+    },
+    {
+      "case": "earlier successful write rolled back",
+      "status": "failed",
+      "error": "InstructionError(1, Custom(0))",
+      "fee": 5000,
+      "units": 6
+    },
+    {
+      "case": "later instruction skipped",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(7))",
+      "fee": 5000,
+      "units": 3
+    }
+  ]
+}
