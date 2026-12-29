@@ -27,3 +27,6 @@ Times are owner terminal output, not comparative benchmarks. The next qualificat
 ### Agave runtime state observation
 
 Owner Mac at `631077ca9322adda3a57235e6362bac9de2c5586`: actual locally built Agave 4.5.2 runtime, 16 synthetic empty blocks plus genesis, 153 ordinary comparisons matched. Compared Clock slot/epoch, Rent configuration and EpochSchedule against explicit model. No full bank-hash or voting claim. User terminal JSON reported `bank_hash_parity: false` and `voting: false`.
+
+### Reference-input outer bank hash
+Owner Mac at `7a35aa8021d569c2080f934f677aaa68a069405a`: diagnostic executable built from pinned Agave 4.5.2 crates (Rust 1.99.1, locked offline cached build, 2.85s). All 17 outer hash calculations matched the reference-supplied inputs on genesis and 16 synthetic empty blocks. Account lattice is supplied by the reference; independent full bank-hash parity remains false. No voting.
