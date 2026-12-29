@@ -12,6 +12,23 @@ This workstream follows #891. It is offline educational research; no new bounty,
 
 4. Blood-hosted compiler: `scalar_extension.crust` is an additional positive, bounded scalar expression; on 200 matched inputs / 400 local VM executions both builds matched each other and exact integer reference results. 1,544 B byte-identical ELF and 36 CU. This extends the **evaluated** shared subset, not the language backend itself. Receipt in `scalar-receipt.json`. Subsequent compiler port should start with well-scoped typed local functions and source/IDL support, independently validate any changed compiler and report unsupported constructs. No private source or compiler binary published.
 
+## Evidence contract wiring (#896)
+
+`evidence_contract.py` is the executable form of the qualification / evidence contract proposed in #896 (`docs/dx-grand-prix.md`, branch `grand-prix/benchmark-contract`). It defines the canonical workload identities (the contract table's positive cases and negative controls for escrow, AMM and fictional lending, plus the remaining #891 starter template), the required evidence fields per workload and implementation, and a fail-closed validator: a missing field, a tampered CU summary, or a workload identity that does not match the canonical case set rejects the record, with every reason named.
+
+Wired in:
+
+- `../runtime_replay.py` runs the full canonical case set for each workload on a fresh local VM (including the negative controls; rejections must leave modeled state unchanged), emits the evidence record automatically — source revision, compiler / runtime versions, build and replay commands, fixture hash, ELF SHA-256 and byte length, raw per-case CU with expected / actual outputs, logs, pre/post state, CU summary, DX timing, SDK gates, Blood parity, proof scope, independent-replay status — and validates it before writing any receipt. A rejected record means no receipt is written and the run exits non-zero.
+- `sdk_examples.py` emits the SDK gate block in contract shape (PDA measured against solders; CPI / SPL / offline-Pyth marked `not_run` with reasons) and validates it before writing `sdk-receipt.json`.
+
+Honesty markers, per the contract: human DX timing fields are `not_run` (never invented from CI duration; only the machine-measured wrapper build time is recorded, as `setup_seconds`). Blood has no sBPF program target, so Blood parity for these account-program workloads is `not_applicable` with a reason — no Blood CU figure is ever attached to a program workload; the Blood scalar-subset comparison keeps its own receipt in `../blood-common.py`. A workload with any not-applicable case (AMM: the pinned template has no y-to-x swap; fictional lending: the book has no price input) is marked non-comparable rather than ranked. Independent replay is `not_run` until a reviewer distinct from the author reruns the exact head.
+
+Validate any emitted record with:
+
+```sh
+python3 research/solana-dx/grand-prix/evidence_contract.py validate <evidence.json>
+```
+
 ## Next release gates
 
 - Anchor: build locally under an exact pinned toolchain with identical account state, outputs, message shape and log policy. Record full code, ABI, ELF hashes, matching outcomes and CU; take measurements of time to first successful compile, first proof and test separately.

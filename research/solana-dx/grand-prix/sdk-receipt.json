@@ -11,5 +11,26 @@
   "fixed_program_metas": [
     "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
   ],
-  "scope": "local unsigned client metadata, not new general CPI or PDA codegen"
+  "scope": "local unsigned client metadata, not new general CPI or PDA codegen",
+  "grand_prix_evidence": {
+    "contract": "docs/dx-grand-prix.md (#896)",
+    "sdk_gates": {
+      "pda": {
+        "status": "pass",
+        "evidence": "local vault authority from the generated client matches solders Pubkey.find_program_address for the fixture holder seed (canonical derivation; see fixture_address and bump in this receipt)"
+      },
+      "cpi": {
+        "status": "not_run",
+        "reason": "sdk_examples.py checks unsigned client metadata only; no CPI invocation is performed"
+      },
+      "spl": {
+        "status": "not_run",
+        "reason": "fixed program metas are listed from the IDL, but no SPL token transfer semantics or rejection fixtures are executed here"
+      },
+      "offline_pyth": {
+        "status": "not_run",
+        "reason": "the Pyth-shaped fictional fixture adapter is price_fixture.py in this directory; sdk_examples.py does not run it"
+      }
+    }
+  }
 }
