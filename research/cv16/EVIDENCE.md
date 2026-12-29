@@ -20,3 +20,6 @@ Hosted CI: Preview checks run 52451870680 showed a failed Python 3.10 job and ca
 Owner Mac at `9287962777ae851e0ad3a09139774af5bc919ada`: same integrated ordinary bank receipt as Linux ARM64: 24 execution comparisons, 48 represented account comparisons, six forms, status/fee/units/data matched. Both platforms retain `reference_signature_enforcement: false`, `full_runtime_execution: false`, and `voting: false`.
 
 The requested Preview checks retry also failed/cancelled with no recorded steps; hosted CI remains unqualified.
+
+### Ordinary shift forms on both platforms
+Owner Linux ARM64 and macOS at `fad385b43e8dcbca8f9fbacf8081f81fca3c1b7e`: 36 ordinary execution comparisons, 72 represented account comparisons, six shift forms (immediate/register logical left/right and arithmetic right) matched local Agave 4.5.2 on status, fee, consumed units and data. The tested shift operand is 15; the candidate explicitly limits the modeled count to 0..63. This adds ordinary fixture evidence, not exhaustive shift semantics. Combined with bitwise fixtures: 12 forms and 60 execution/120 named-account comparisons per platform, not complete runtime coverage. No voting.
