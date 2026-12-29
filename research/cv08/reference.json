@@ -1,0 +1,14 @@
+{
+  "blocks": 1000,
+  "chain": "acc91f48078f21b234d5c64b472d322fe1783a33dab6bb466ba727ac96a1aeea",
+  "crash_after": 50050,
+  "elf_sha256": "c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c",
+  "lean_blocks_matched": 1000,
+  "pools": 16,
+  "recovered_height": 500,
+  "rejected": 20000,
+  "rows_per_block": 100,
+  "schema": "crust/cv08-ledger/v1",
+  "state": "2278932350ddb1d8d6cc7ebaabcf6e8ae9682701953c26adf116d40e4fa91ee3",
+  "transactions": 100000
+}

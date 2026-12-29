@@ -1,0 +1,22 @@
+{
+  "token": {
+    "account_bytes": 165,
+    "ata_account_sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d",
+    "ata_creations": 2,
+    "idempotent_repeats": 2,
+    "overdraft_unchanged": true,
+    "program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+    "program_account_sha256": "5b31219b7bc4060b1638b933be5f50df3400109acfef12408a196d57ad119748",
+    "transfer_checked": true
+  },
+  "token_2022": {
+    "account_bytes": 170,
+    "ata_account_sha256": "6804554e69fd3a58caa191dc4a58f4c67223d30ca28ab8987f39fc18d2f7374d",
+    "ata_creations": 2,
+    "idempotent_repeats": 2,
+    "overdraft_unchanged": true,
+    "program": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+    "program_account_sha256": "bae3e5d63e30c0c3e6fe788b9e027bf003ca5e5bb46d3a9627e034bb3002ea5c",
+    "transfer_checked": true
+  }
+}

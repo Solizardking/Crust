@@ -1,0 +1,52 @@
+{
+  "rejection_controls": [
+    "counter/overflow",
+    "counter/missing signer",
+    "counter/readonly",
+    "amm/reset; swap_x(1000, min=996)",
+    "amm/reset; swap_x(0, 0)",
+    "amm/swap_y(1, 0)",
+    "amm/init(500_000, 500_000) on live pool",
+    "token/overdraft",
+    "vault/overdraft",
+    "vault/post-CPI failure"
+  ],
+  "restored_counter_matches": true,
+  "result": {
+    "accepted_rejected": {
+      "amm": [
+        1000,
+        1000
+      ],
+      "counter": [
+        1000,
+        1000
+      ],
+      "debit": [
+        1000,
+        1000
+      ],
+      "token": [
+        1000,
+        1000
+      ],
+      "vault": [
+        1000,
+        1000
+      ]
+    },
+    "counter": "80969800000000000800000000000000e8030000000000002a000000000000003131313537743373714d563732354e56524c72565162417539384a6a666b3175434b65684a6e58585173000000000000000000",
+    "digest": "d56431008bb1a9a52578566a7f1d42b46ca67e95df8420ffa7a41c1003ad0ba1",
+    "elf_sha256": {
+      "amm": "c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c",
+      "counter": "959e16ff326b1839d9f472c0848b04f34a4b0fc4d88ba6a03fd5f5bc1d38678a",
+      "debit": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+      "token": "3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793",
+      "vault": "3e3352bd8fe2bd38b67aab90d47aa06e4544fb725cee808c8f4d9bce1f671472"
+    },
+    "rounds": 2000
+  },
+  "runtime": "solders 0.29.0",
+  "scheduled_cases": 10000,
+  "schema": "crust/cv06-offline/v1"
+}

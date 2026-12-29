@@ -1,0 +1,21 @@
+{
+  "source": "Owner terminal transcript, transcribed 2026-12-28",
+  "revision": "0ab530cd92210c65977359f9bd39a599c666c138",
+  "validator_sha256": null,
+  "elf_bytes": 232,
+  "receipt": {
+    "schema": "crust/agave-replay/v1",
+    "agave": {
+      "feature-set": 3383571666,
+      "solana-core": "4.3.2"
+    },
+    "programdata_slot": 0,
+    "first_blockhash_slot": 1,
+    "genesis": "72D7R14xJrBRm16Ff5eNJLLvMqKy1hppT5tBVcP7N73S",
+    "elf_sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "cases": 141,
+    "matched": 141,
+    "max_units_consumed": 12,
+    "mode": "unsigned-loopback-simulation"
+  }
+}
