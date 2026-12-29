@@ -15,3 +15,8 @@ voting qualification. Mac reproduction and external review remain pending.
 Owner Linux ARM64 at `9287962777ae851e0ad3a09139774af5bc919ada`: six ordinary bitwise forms, 24 local execution comparisons, 48 represented named-account comparisons matched Agave 4.5.2; status, fee, units and data matched. The extended interpreter is used by a separate CV-16 research bank. No complete runtime or signature-ingress claim, and no voting.
 
 Hosted CI: Preview checks run 52451870680 showed a failed Python 3.10 job and cancelled 3.12 job without accessible logs; retry requested. This is not a hosted CI pass, and the failure cause is unverified.
+
+### macOS ARM64 reproduction
+Owner Mac at `9287962777ae851e0ad3a09139774af5bc919ada`: same integrated ordinary bank receipt as Linux ARM64: 24 execution comparisons, 48 represented account comparisons, six forms, status/fee/units/data matched. Both platforms retain `reference_signature_enforcement: false`, `full_runtime_execution: false`, and `voting: false`.
+
+The requested Preview checks retry also failed/cancelled with no recorded steps; hosted CI remains unqualified.
