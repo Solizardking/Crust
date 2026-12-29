@@ -37,7 +37,7 @@ def run(program):
     if len(reference) != len(cases):
         raise AssertionError("the verifier did not answer every program")
     for code, accepted in zip(cases, reference, strict=True):
-        if (isa.refusal(code, calls=True) is None) != accepted:
+        if (isa.refusal(code, syscalls=True) is None) != accepted:
             raise AssertionError(f"differs on {code.hex()}: the reference {'accepts' if accepted else 'refuses'} it")
     seen = {code[8] for code, accepted in zip(cases, reference) if accepted and len(code) >= 24}
     if seen - {isa.EXIT} != isa.FORMS - {isa.EXIT}:

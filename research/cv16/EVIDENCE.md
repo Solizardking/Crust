@@ -48,3 +48,15 @@ New comparisons:
 - 14 altered rules, one at a time, are all noticed.
 
 Not covered: calls, syscalls, stack, heap, read-only data, other file versions, and programs that fail with a division by zero, a memory fault or no units left. Those stop with `Unsupported`. Operands are samples, not all values. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
+
+### Function calls and the stack on Linux x86-64 (Dec 29, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0.
+
+- `calls_reference.py`: 18 programs that each show one rule, 2 runs each, then 300 random programs of five functions, 3 runs each. 936 transactions and 946 accounts agree with Agave's bank on status, fee, compute units and account contents.
+- The rules: every load and store width on the stack, saved registers, frame pointers, 1 to 63 nested calls, calls through a register, a pointer into the caller's frame, and a stack that is zero at the start of each run.
+- 12 altered rules, one at a time, are all noticed.
+- The earlier results have not changed: the ordinary and verifier receipts are the same, and so is the hash of the 340 blocks of CV-14 M4.
+
+The 64th nested call and a call to outside the code fail in Agave with `ProgramFailedToComplete`. Here they stop with `Unsupported`.
+
+Not covered: syscalls, calls between programs, heap, read-only data, other file versions, and programs that fail as above. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.

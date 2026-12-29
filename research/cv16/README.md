@@ -8,8 +8,8 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 | Capability | Current local research support | Qualification required |
 |---|---|---|
 | sBPF file handling | Single-code-segment v3 layout | Supported loader formats and platform/version matrix |
-| Scalar execution | 111 of the 113 instructions the reference accepts in SBPF v3; not the two calls | Independent review, and the outcomes that are not modelled: division by zero, memory faults, running out of units |
-| Memory | Represented input account data | Reviewed full VM memory behavior and ordinary program-call support |
+| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions, not syscalls | Independent review, and the outcomes that are not modelled: division by zero, memory faults, calls nested too deep, running out of units |
+| Memory | Represented input account data and the stack; not the heap or read-only data | Reviewed full VM memory behavior and ordinary program-call support |
 | Runtime integration | Narrow local System and compiled inventory execution | Reviewed built-in and cross-program compatibility |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
 | Bank state | Initial-reference-snapshot fixtures, no later state import | Independently initialized, complete runtime state and commitments |
@@ -46,12 +46,16 @@ version locked with Agave 4.5.2. Other file versions have other sets and are not
 | 32-bit branches | 22 | 0 | 22 |
 | 64-bit branches | 22 | 12 | 22 |
 | Jump and exit | 2 | 2 | 2 |
-| Calls | 2 | 0 | 0 |
-| **Total** | **113** | **32** | **111** |
+| Calls | 2 | 0 | 2, functions only |
+| **Total** | **113** | **32** | **113** |
 
-This counts instructions, not programs. Most real programs use calls, the stack and syscalls, so they
-still do not run here. The interpreter checks a whole program first and refuses it if the reference
-verifier would, or if it contains a call.
+This counts instructions, not programs. Instruction 0x85 calls a function of the same program or a syscall,
+and only functions work here. Most real programs use syscalls and read-only data, so they still do not run.
+The interpreter checks a whole program first and refuses it if the reference verifier would, or if it
+contains a syscall.
+
+Each function gets 4,096 bytes of stack. A call saves r6 to r9, the frame pointer r10 and where to return.
+Up to 63 calls can be open inside each other. The stack is zero when a program starts.
 
 Run from the repository root, with the Python packages from `sdk/python`:
 
@@ -60,8 +64,9 @@ cargo +1.99.1 build --release --locked --manifest-path research/cv14/m4/agave/Ca
 cargo +1.99.1 build --release --locked --manifest-path research/cv16/verifier/Cargo.toml
 export PYTHONPATH=.:sdk/python
 python -m research.cv16.ordinary_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+python -m research.cv16.calls_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
 python -m research.cv16.verifier_reference --verifier research/cv16/verifier/target/release/crust-cv16-verifier
-python -m unittest research.cv16.test_instructions      # needs neither program
+python -m unittest research.cv16.test_instructions research.cv16.test_calls     # needs neither program
 ```
 
 [receipt.json](receipt.json) holds the results.
