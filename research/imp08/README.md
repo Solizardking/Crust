@@ -24,9 +24,17 @@ links. Independent research; no Imperial affiliation.
   command that trades, signs, connects a wallet, or touches the
   network; unknown commands are refused.
 
-Provenance and evidence links are recorded in `pairs.json`: the merged
-LIB-03 metadata catalog and the official Raydium, Orca, and Meteora
-documentation pages it pinned. Venue codes follow the LIB-03 catalog.
+Provenance and evidence links are recorded in `pairs.json`, pinned to
+exact source revisions with license evidence, not mutable documentation
+URLs alone: the merged LIB-03 catalog at Crust
+`51cc5d198bd567d684ab4f23488f94421ef79a0d` (Apache-2.0 open-source part
+per LICENSING.md; GitHub API reports NOASSERTION repo-wide),
+`raydium-io/raydium-docs-v1` at
+`8d93a0cff56e46b079729c023c9a9ce201c03e15` (MIT), `orca-so/whirlpools`
+at `044d08286c12eff1948b78f8cb692bb9e05ebdcd` (GitHub API NOASSERTION;
+link-only, no license claim), and `MeteoraAg/docs` at
+`469a2e84fc119912402f4ca872389cbe0faadad4` (no license detected;
+link-only, no license claim). Venue codes follow the LIB-03 catalog.
 
 ## Reproduce offline
 

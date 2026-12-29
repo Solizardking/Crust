@@ -12,20 +12,28 @@
       "lesson": "Constant-product pools price from reserves; this card shows labels only, not a quote.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 0,
@@ -43,20 +51,28 @@
       "lesson": "Concentrated liquidity uses tick spacing; spacing is a grid step, not a price.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 10,
@@ -74,20 +90,28 @@
       "lesson": "Whirlpool-style pools group liquidity into tick arrays.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 64,
@@ -105,20 +129,28 @@
       "lesson": "DLMM-style pools use price bins; bin step is measured in basis points.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 25,
@@ -136,20 +168,28 @@
       "lesson": "Fee basis points: 100 bps equals 1 percent, shown for display only.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 0,
@@ -167,20 +207,28 @@
       "lesson": "Small tick spacing means a finer price grid.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 1,
@@ -198,20 +246,28 @@
       "lesson": "Larger bin steps mean wider price bins.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 100,
@@ -229,20 +285,28 @@
       "lesson": "Decimals describe display scaling of token amounts, not value.",
       "provenance": [
         {
-          "label": "LIB-03 metadata catalog (merged)",
-          "url": "https://github.com/Solizardking/Crust/tree/main/research/lib03"
+          "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+          "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole",
+          "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+          "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03"
         },
         {
-          "label": "Raydium IDL docs",
-          "url": "https://docs.raydium.io/reference/idl"
+          "label": "Raydium IDL docs (pinned docs repo)",
+          "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)",
+          "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+          "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15"
         },
         {
-          "label": "Orca IDL docs",
-          "url": "https://docs.orca.so/developers/resources/idl"
+          "label": "Orca Whirlpools repo and IDL docs (pinned)",
+          "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance",
+          "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+          "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl"
         },
         {
-          "label": "Meteora DLMM docs",
-          "url": "https://docs.meteora.ag/developer-guides/dlmm"
+          "label": "Meteora docs repo (pinned)",
+          "license": "No license detected by GitHub API; no license claim made here, link-only provenance",
+          "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+          "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4"
         }
       ],
       "spacing": 8,
@@ -255,7 +319,7 @@
   "generated_python_bytes": 2383,
   "issue": 1018,
   "pair_count": 8,
-  "pairs_sha256_canonical": "abdea4f7fbb71e3464034c4aff25b387b5b4a3296c429411d12a7e1fa2633860",
+  "pairs_sha256_canonical": "5f217971e7ceaa8a2f68b553d099e7a8d99b01c54a51f28c504892cfa69695f3",
   "read_only": "no execution, recommendation, trading signal, wallet, credential, network, or live data",
   "searches": {
     "": [
