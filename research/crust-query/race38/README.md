@@ -112,3 +112,54 @@ its scratch build; record that as part of the build provenance. The v2
 establish a 38-case ranking. For a full race report, run the pinned upstream
 38-case harness and independently establish output parity, retaining all
 unsupported, miscompare and timeout outcomes. The initial pin manifest remains a historical not-run record; a later 37-paired-case jq 1.8.2 replay (five repeats, 370 timing samples, 37/37 wins, 8.59552x geometric mean) is documented in [HARNESS-V2-COMPATIBILITY.md](HARNESS-V2-COMPATIBILITY.md) and [the separate receipt](patched-harness-replay-20261227.json). It is not a new full race or a fresh independent CQ source rebuild.
+
+## Matched v2 replay of CQ, kjq and jq — 2026-12-29
+
+[matched-v2-replay-20261229.json](matched-v2-replay-20261229.json) is the separate CQ-03
+receipt for the same three v2 pins. It leaves `baseline.json`, `patched-harness-replay-20261227.json`
+and the other legacy receipts unchanged. [`matched_v2.py`](matched_v2.py) reuses `run_race.py`'s
+pin checks, builds jq 1.8.2, kjq 0.2.0 with the pinned Kova 0.3.0 compiler and CQ at
+`b6840c4b48e4a7d543bb826dfcbcbc66f98d2444` on one machine with the harness's release
+build modes, checks all 38 cases against pinned jq before any timer starts, and then runs
+three repeats with the contenders taking turns first. A wrong or refused answer (jq on
+`defs`) gets no speed number of its own: like the harness, it is charged the slowest
+correct median for its case.
+
+Machine: 2 vCPU gVisor sandbox, 4 GB RAM, cc/gcc 13.3.0, GNU Make 4.3, Python 3.12.3,
+Kova 0.3.0 compiler (SHA-256 `7e6e88ddb852c2538b9fcb2c1525f989399632e8b132e44294b2e6436e7013d1`).
+On this host `wait4` CPU time comes in 0.01 s steps and some short runs read 0; per-case
+values keep the raw readings, and geometric means replace a zero CPU reading with one
+0.01 s tick. Wall time is fine-grained. CQ was built with `-std=c11 -D_POSIX_C_SOURCE=200809L -O3`
+by gcc 13.3.0; the `backend` string printed by `full/build.py` still hard-codes 14.2.0.
+Read these as one machine's local measurement, not a cross-machine ranking.
+
+| Program | Correct | Median build wall (s) | Penalised CPU geo. mean (s) | Penalised wall geo. mean (s) |
+|---|---:|---:|---:|---:|
+| CQ (`b6840c4`) | 38 / 38 | 10.28 | 0.13057 | 0.13953 |
+| kjq 0.2.0 | 38 / 38 | 0.81 | 0.17770 | 0.19355 |
+| jq 1.8.2 | 37 / 38 (`defs` exits 3) | 52.78 | 0.95818 | 1.01253 |
+
+Across all 38 cases with the harness's wrong-answer penalty, CQ is 1.36× faster than kjq
+and 7.34× faster than jq on CPU time (1.39× and 7.26× on wall time). On the 37 paired
+cases where jq gives an answer, raw CPU medians give 1.39× against kjq and 7.74× against jq.
+
+**Where CQ loses.** CQ loses 10 cases to kjq, on both CPU and wall time: `empty`, `bf-fib`,
+`defs`, `upto`, `reduce-update`, `last`, `tree-flatten`, `to-fromjson`, `ack`, `zq-tiny`.
+CQ loses no case to jq. CQ wins 26 cases against kjq on CPU; `kv` and `range-prop` tie on
+CPU and win on wall time (28 wall-time wins). Per-case penalised costs, loss flags and every
+repeat sample (each timed run's scaled `[cpu_s, wall_s]`, as in the `enter.py` receipts; no
+run reached the 120 s cap) are in the receipt under `cases`, `samples` and `build_samples`.
+
+Reproduce on x86-64 Linux:
+
+```sh
+git clone https://github.com/kovalang-org/kova && git -C kova checkout 63de13906e5e139070f46ab55ae739548c575c3f
+git clone https://github.com/Solizardking/Crust && git -C Crust checkout b6840c4b48e4a7d543bb826dfcbcbc66f98d2444
+# Kova 0.3.0 release compiler: https://github.com/kovalang-org/kova/releases/tag/v0.3.0
+KOVA_REPO=$PWD/kova python3 matched_v2.py matched-v2-replay.json \
+  --kova-bin /path/to/kova-0.3.0/kova-linux-x86_64/kova --cq-repo $PWD/Crust --repeats 3
+```
+
+Limits: jq's own 879 unit tests were not run; the matched corpus is the 38 race cases.
+The sandbox's coarse CPU clock can move a short case by one 0.01 s tick, so read cases
+near a tick (such as `last`, `tree-flatten` and `reduce-update`) together with wall time.
