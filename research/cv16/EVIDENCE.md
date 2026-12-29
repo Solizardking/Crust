@@ -60,3 +60,18 @@ Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 
 The 64th nested call and a call to outside the code fail in Agave with `ProgramFailedToComplete`. Here they stop with `Unsupported`.
 
 Not covered: syscalls, calls between programs, heap, read-only data, other file versions, and programs that fail as above. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
+
+### Syscalls and read-only data on Linux x86-64 (Dec 29, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0, solana-syscalls 4.5.2.
+
+- `syscalls_reference.py`: 49 programs that each show one rule and the Hello program that `compiler/sbpf_hello.py` compiles, 2 runs each, then 300 random programs of 24 steps, 3 runs each. 1,000 transactions and 1,010 accounts agree with Agave's bank on status, fee, compute units and account contents.
+- The rules: 12 syscalls with their units on both sides of each limit, ranges that overlap, empty ranges, the registers after a syscall, syscalls inside nested functions, read-only data at every load width, and a program that uses exactly 200,000 units.
+- 29 more programs fail in Agave, and all of them stop here with `Unsupported`. They cover bad addresses, alignment, text that is not UTF-8, unknown syscalls, one unit too many, and files with a wrong segment.
+- 23 altered rules, one at a time, are all noticed.
+- The earlier results have not changed: the ordinary, calls and verifier receipts are the same, and so is the hash of the 340 blocks of CV-14 M4.
+
+One earlier gap is closed: this loader ignored a segment's physical address. Agave refuses a file where it differs from the virtual address, and now this loader does too. The frozen CV-14 loader still ignores it.
+
+The CV-16 bank loads its own files, because the frozen bank refuses a file with read-only data.
+
+Not covered: the other 32 syscalls, calls between programs, heap, the text of log messages, other file versions, and the error and units of a program that fails. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.

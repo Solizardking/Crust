@@ -7,9 +7,9 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 
 | Capability | Current local research support | Qualification required |
 |---|---|---|
-| sBPF file handling | Single-code-segment v3 layout | Supported loader formats and platform/version matrix |
-| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions, not syscalls | Independent review, and the outcomes that are not modelled: division by zero, memory faults, calls nested too deep, running out of units |
-| Memory | Represented input account data and the stack; not the heap or read-only data | Reviewed full VM memory behavior and ordinary program-call support |
+| sBPF file handling | v3 files with one code segment, with or without read-only data | Supported loader formats and platform/version matrix |
+| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 12 of 44 syscalls | Independent review, and the outcomes that are not modelled: division by zero, memory faults, calls nested too deep, running out of units |
+| Memory | Represented input account data, the stack and read-only data; not the heap | Reviewed full VM memory behavior and ordinary program-call support |
 | Runtime integration | Narrow local System and compiled inventory execution | Reviewed built-in and cross-program compatibility |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
 | Bank state | Initial-reference-snapshot fixtures, no later state import | Independently initialized, complete runtime state and commitments |
@@ -46,16 +46,35 @@ version locked with Agave 4.5.2. Other file versions have other sets and are not
 | 32-bit branches | 22 | 0 | 22 |
 | 64-bit branches | 22 | 12 | 22 |
 | Jump and exit | 2 | 2 | 2 |
-| Calls | 2 | 0 | 2, functions only |
+| Calls | 2 | 0 | 2, with the syscalls below |
 | **Total** | **113** | **32** | **113** |
 
-This counts instructions, not programs. Instruction 0x85 calls a function of the same program or a syscall,
-and only functions work here. Most real programs use syscalls and read-only data, so they still do not run.
+This counts instructions, not programs. Instruction 0x85 calls a function of the same program or a syscall.
 The interpreter checks a whole program first and refuses it if the reference verifier would, or if it
-contains a syscall.
+contains a syscall that is not in the next table.
 
 Each function gets 4,096 bytes of stack. A call saves r6 to r9, the frame pointer r10 and where to return.
 Up to 63 calls can be open inside each other. The stack is zero when a program starts.
+
+## Syscalls and read-only data
+
+solana-syscalls 4.5.2 can register 44 syscalls. 12 of them run here:
+
+| Syscalls | Units |
+|---|---|
+| `sol_memcpy_`, `sol_memmove_`, `sol_memset_`, `sol_memcmp_` | 1 for each 250 bytes, at least 10 |
+| `sol_log_` | 1 for each byte, at least 100 |
+| `sol_log_64_`, `sol_log_pubkey`, `sol_log_compute_units_` | 100 |
+| `sol_log_data` | 100, 100 for each piece, and 1 for each byte |
+| `sol_sha256` | 85, and for each piece 1 for 2 bytes, at least 10 |
+| `sol_get_stack_height`, `sol_remaining_compute_units` | 100 |
+
+The other 32 are refused before the program starts. They include calls between programs, program addresses,
+sysvars, return data and the other hash functions, so many real programs still do not run. Log messages are
+checked and paid for, but not kept or compared. A syscall that fails in Agave stops the run here.
+
+A v3 file can hold a segment of read-only data before its code. Programs see it at address 0. This is the
+layout of the Hello program that Crust compiles, which now runs. Files with more segments are refused.
 
 Run from the repository root, with the Python packages from `sdk/python`:
 
@@ -65,8 +84,9 @@ cargo +1.99.1 build --release --locked --manifest-path research/cv16/verifier/Ca
 export PYTHONPATH=.:sdk/python
 python -m research.cv16.ordinary_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
 python -m research.cv16.calls_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+python -m research.cv16.syscalls_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
 python -m research.cv16.verifier_reference --verifier research/cv16/verifier/target/release/crust-cv16-verifier
-python -m unittest research.cv16.test_instructions research.cv16.test_calls     # needs neither program
+python -m unittest research.cv16.test_instructions research.cv16.test_calls research.cv16.test_syscalls     # needs neither program
 ```
 
 [receipt.json](receipt.json) holds the results.
