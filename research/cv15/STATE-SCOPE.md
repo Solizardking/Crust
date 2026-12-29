@@ -30,3 +30,6 @@ Owner Mac at `631077ca9322adda3a57235e6362bac9de2c5586`: actual locally built Ag
 
 ### Reference-input outer bank hash
 Owner Mac at `7a35aa8021d569c2080f934f677aaa68a069405a`: diagnostic executable built from pinned Agave 4.5.2 crates (Rust 1.99.1, locked offline cached build, 2.85s). All 17 outer hash calculations matched the reference-supplied inputs on genesis and 16 synthetic empty blocks. Account lattice is supplied by the reference; independent full bank-hash parity remains false. No voting.
+
+### Snapshot-derived bank hash parity
+Owner Mac at `cdd0f467989eb434d00804da3e8fd4cc85e86730`: Agave 4.5.2 diagnostic build succeeded in 2.53s. Python 3.12 with blake3 1.0.8, solders 0.29.0 and z3-solver 5.5.0 produced 17/17 hash matches across 5,541 synthetic account observations. The reference supplied the complete account snapshots and outer metadata; the candidate independently derived the lattice and hash. No independent runtime execution, full validator bank-hash parity, or voting. This is snapshot-derived recomputation evidence only.
