@@ -9,7 +9,7 @@ import struct
 
 from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
-from research.cv16.scalar import scalar
+from research.cv16.scalar import scalar, ordinary_shift
 
 U64 = (1 << 64) - 1
 CODE, INPUT = 1 << 32, 4 << 32
@@ -20,6 +20,7 @@ STORE_IMM = {0x72: 1, 0x6A: 2, 0x62: 4, 0x7A: 8}
 STORE_REG = {0x73: 1, 0x6B: 2, 0x63: 4, 0x7B: 8}
 ALU = {0x07: "add", 0x0F: "add", 0x1F: "sub", 0xB7: "mov", 0xBF: "mov"}     # 0x17 has other operands in v2
 BITWISE = {0x47: "or", 0x4F: "or", 0x57: "and", 0x5F: "and", 0xA7: "xor", 0xAF: "xor"}
+SHIFTS = {0x67: "left", 0x6F: "left", 0x77: "right", 0x7F: "right", 0xC7: "signed_right", 0xCF: "signed_right"}
 JUMP = {0x10: lambda a, b: a == b, 0x50: lambda a, b: a != b, 0x20: lambda a, b: a > b,
         0x30: lambda a, b: a >= b, 0xA0: lambda a, b: a < b, 0xB0: lambda a, b: a <= b}    # unsigned
 
@@ -113,6 +114,11 @@ def run(elf: bytes, regions):
             put(dst, value if ALU[op] == "mov" else get(dst) + value if ALU[op] == "add" else get(dst) - value)
         elif op in BITWISE:
             put(dst, scalar(BITWISE[op], get(dst), get(src) if op & 8 else imm))
+        elif op in SHIFTS:
+            count = get(src) if op & 8 else imm
+            if not 0 <= count < 64:
+                raise Unsupported("outside ordinary shift scope")
+            put(dst, ordinary_shift(SHIFTS[op], get(dst), count))
         elif op == 0x05:
             pc += off
         elif op & 7 == 5 and op & 0xF0 in JUMP:
