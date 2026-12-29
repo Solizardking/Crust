@@ -1,0 +1,9 @@
+// SPDX-License-Identifier: Apache-2.0
+// CL-03: compare against the remaining room before any checked addition.
+fn fits(saved: u64, amount: u64, cap: u64) -> bool {
+    saved <= cap && amount <= cap - saved
+}
+
+fn advance(saved: u64, amount: u64, cap: u64) -> u64 {
+    if fits(saved, amount, cap) { saved + amount } else { saved }
+}
