@@ -83,8 +83,10 @@ class _Failed(Exception):
 
 
 class Bank:
-    schema = SCHEMA                     # these two, _before and _rent_ok differ in cv14/m2/bank.py
+    # Later milestones change these three, _run, _before and _rent_ok.
+    schema = SCHEMA
     no_payer = "AccountNotFound"
+    programs = frozenset({SYSTEM_PROGRAM})
 
     def __init__(self, accounts: dict[str, Account], config: Config):
         for key, account in accounts.items():
@@ -143,10 +145,9 @@ class Bank:
         base = {**self.accounts, tx.payer: charged}
         work, units, error = dict(base), 0, None
         for index, ins in enumerate(tx.instructions):
-            units += SYSTEM_UNITS
-            try:
-                self._system(work, ins, signers, writable)
-            except _Failed as failed:
+            used, failed = self._run(work, ins, signers, writable)
+            units += used
+            if failed:
                 error = f"InstructionError({index}, {failed})"
                 break
         if error is None:
@@ -166,16 +167,16 @@ class Bank:
             raise Unsupported("a transaction without instructions")
         flags = {tx.payer: [True, True]}
         for ins in tx.instructions:
-            if ins.program_id != SYSTEM_PROGRAM:
+            if ins.program_id not in self.programs:
                 raise Unsupported(f"program {ins.program_id}")
             for a in ins.accounts:
                 address_bytes(a.address)
                 seen = flags.setdefault(a.address, [False, False])
                 seen[0] |= a.signer
                 seen[1] |= a.writable
-        if SYSTEM_PROGRAM in flags:
-            raise Unsupported("the System Program as an instruction account")
-        size = 1 + 64 * sum(f[0] for f in flags.values()) + 3 + 1 + 32 * (len(flags) + 1) + 32 + 1 + sum(
+        if self.programs & flags.keys():
+            raise Unsupported("a program as an instruction account")
+        size = 1 + 64 * sum(f[0] for f in flags.values()) + 3 + 1 + 32 * (len(flags) + len({i.program_id for i in tx.instructions})) + 32 + 1 + sum(
             3 + len(i.accounts) + len(i.data) for i in tx.instructions)
         if size > PACKET:
             raise Unsupported(f"a transaction of more than {PACKET} bytes")
@@ -184,6 +185,14 @@ class Bank:
                 raise Unsupported(f"executable account {key}")
         order = sorted((k for k in flags if k != tx.payer), key=lambda k: (not flags[k][0], not flags[k][1], address_bytes(k)))
         return ({k for k, f in flags.items() if f[0]}, {k for k, f in flags.items() if f[1]}, [tx.payer, *order])
+
+    def _run(self, work, ins, signers, writable) -> tuple[int, str | None]:
+        """One instruction, changing ``work``. Its units, and its error if it fails."""
+        try:
+            self._system(work, ins, signers, writable)
+        except _Failed as failed:
+            return SYSTEM_UNITS, str(failed)
+        return SYSTEM_UNITS, None
 
     def _before(self, key, charged):
         """What the rent rule compares with. The payer counts with its balance from before the fee."""

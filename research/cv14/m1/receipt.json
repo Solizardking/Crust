@@ -284,7 +284,7 @@
     "transactions": 400
   },
   "source_sha256": {
-    "bank.py": "3e512a7f03a0589a80c3c56d12a0a36bb61c901b6f942e167539d87b595b237d",
+    "bank.py": "6c9e48ecd17d708bb737079d7744cef597693e94a63496c8559a3c51ce3088fa",
     "reference.py": "43e2883856074e596b5ee66fb89f4a8b603a0795e52a5ba35bc30258a3575afd",
     "replay.py": "a7d4c1cca3a60db0313709b3c333189e89b43c8f2027fee1f888e45ed8f8e19f",
     "rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94"

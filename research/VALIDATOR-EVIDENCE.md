@@ -4,7 +4,7 @@
 
 ## Milestones
 
-"Linux" is a rerun on the integrated branch on 28 December 2026: x86-64, Python packages solders 0.29.0 and z3 5.5.0, rustc 1.97.0. "Owner Mac" is what the owner reported. Lean was not available for the Linux rerun. Agave 4.5.2 was used there for CV-14 M2 only.
+"Linux" is a rerun on the integrated branch on 28 December 2026: x86-64, Python packages solders 0.29.0 and z3 5.5.0, rustc 1.97.0. "Owner Mac" is what the owner reported. Lean was not available for the Linux rerun. Agave 4.5.2 was used there for CV-14 M2 and M3 only.
 
 | Milestone | PR and head | Kind of evidence | Receipt SHA-256 | Linux | Owner Mac |
 | --- | --- | --- | --- | --- | --- |
@@ -15,8 +15,9 @@
 | [CV-12](cv12/README.md) native arithmetic | [#1067](https://github.com/Solizardking/Crust/pull/1067) `8951bac9` | Native arithmetic, forced exit and recovery | `9ffeca17` | Same receipt | Same receipt |
 | [CV-13](cv13/README.md) local Agave captures | [#1073](https://github.com/Solizardking/Crust/pull/1073) `6d7bbb89` | Observed blocks and balances | `bea9657c`, [M2](cv13/m2/README.md) `5ee8f769`, [M3](cv13/m3/README.md) `2665ffa7` | Same receipts | Same receipts |
 | [CV-14 M0](cv14/README.md) account continuity | [#1077](https://github.com/Solizardking/Crust/pull/1077) `84a7ce52` | Two observed transfers, not consecutive | `fdd5a990` | Same receipt | Same receipt |
-| [CV-14 M1](cv14/m1/README.md) local bank interface | This branch | Independent calculation of complete accounts, compared with LiteSVM | `86fe08ca` | New | Not run yet |
-| [CV-14 M2](cv14/m2/README.md) blocks and recovery | This branch | Storage, forced exit and recovery. Comparison with Agave 4.5.2 | `649dffdf`, Agave `4e6870bd` | New | Not run yet |
+| [CV-14 M1](cv14/m1/README.md) local bank interface | This branch | Independent calculation of complete accounts, compared with LiteSVM | `b22dd22c` | New | Not run yet |
+| [CV-14 M2](cv14/m2/README.md) blocks and recovery | This branch | Storage, forced exit and recovery. Comparison with Agave 4.5.2 | `bee4ecd8`, Agave `703e2663` | New | Not run yet |
+| [CV-14 M3](cv14/m3/README.md) programs in the bank | This branch | Independent execution of one Crust program. Comparison with LiteSVM and Agave 4.5.2 | `a749af2b`, Agave `74a3e8d9` | New | Not run yet |
 
 The branch merges #1077 at its exact head. That head contains every commit of the other six, so each keeps its author and hash. No earlier receipt was changed.
 
@@ -28,7 +29,7 @@ A hash shows that two files are the same. It does not show who made them.
 | --- | --- | --- | --- |
 | Balances of transfers | CV-09, CV-13, CV-14 | CV-14 M1 comparison | Captures at slots 754 and 1857 |
 | Complete accounts, fees, rollback, rent | CV-14 M1 and M2, System Program only | LiteSVM for M1, Agave 4.5.2 for M2 | Not in the captures |
-| Program execution | None | CV-08, CV-11 | |
+| Program execution | CV-14 M3, one Crust program and random test programs | CV-08, CV-11, and CV-14 M3 for comparison | |
 | Blocks | Synthetic groups in CV-08, CV-10 to CV-12, and CV-14 M2 | None | Envelopes in CV-13 |
 | Consensus | None | None | None |
 
@@ -39,7 +40,7 @@ A hash shows that two files are the same. It does not show who made them.
 | State model | Complete accounts, except `rent_epoch` | Sysvars, builtin accounts, epochs, a real bank hash |
 | Transactions | Legacy, two System instructions | All System instructions, versioned messages, compute budget, nonces, precompiles |
 | Signatures and replay | Not checked | Verification, blockhash age, duplicate detection |
-| Programs | LiteSVM runs them | An independent sBPF interpreter with syscalls and cross-program calls |
+| Programs | An own interpreter for a small part of sBPF, without syscalls | All of sBPF, syscalls, cross-program calls, the program loaders |
 | Storage and recovery | SQLite for test data, CV-14 M2 blocks after SIGKILL | Ledger and account storage tested against interruption |
 | Fees and accounting | Fee charged | Fee distribution, rewards, inflation, stake |
 | Network and consensus | None | Gossip, Turbine, repair, Tower or its successor, fork choice |
@@ -69,10 +70,23 @@ Two shortcuts do not count. A block is not final here because an RPC server says
 
 Agave ran in a Linux container from the official 4.5.2 release, not on the owner's Mac. The comparison showed that M1 and LiteSVM follow an older rent rule than Agave 4.5.2.
 
-## Next milestone: CV-14 M3
+## CV-14 M3 results
 
-Done when all of these hold:
+| Criterion | Result |
+| --- | --- |
+| One `.crust` program runs in an independent interpreter inside the bank, with its compute units | Met |
+| Its outcomes and complete accounts match Agave 4.5.2 | Met for 462 transactions. After a failed transaction Agave returns balances only; LiteSVM covers the complete accounts there |
+| An unknown syscall or instruction stops the run | Met |
 
-1. One `.crust` program runs in an independent sBPF interpreter, inside the bank, with its compute units.
-2. Its outcomes and complete accounts match Agave 4.5.2.
-3. A syscall or instruction that the interpreter does not know stops the run.
+"Independent" means that the interpreter shares no code with the reference. Nobody but its author has reviewed it.
+
+## Next milestone: CV-14 M4
+
+Ledger replay with checked transactions. Done when all of these hold:
+
+1. The bank verifies every signature, the age of the blockhash and duplicates, and refuses what Agave refuses.
+2. A local Agave 4.5.2 chain executes consecutive blocks of test transactions, signed with throwaway keys made for that run.
+3. The bank replays those blocks in order from the same genesis, and every outcome and complete account matches after each block.
+4. Stopping and continuing the replay ends in the same state.
+
+Signing test transactions on a local chain needs the owner's approval first.

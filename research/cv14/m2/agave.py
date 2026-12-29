@@ -23,7 +23,7 @@ from solders.instruction import AccountMeta, Instruction as RawInstruction
 from solders.message import Message
 from solders.transaction import Transaction as RawTransaction
 
-from crust_sdk.app import SYSTEM_PROGRAM, AccountMeta as Meta, Instruction, address, address_bytes
+from crust_sdk.app import AccountMeta as Meta, Instruction, address, address_bytes
 from research.cv14.m1.bank import ABSENT, Account, Config, Outcome, Transaction, describe
 from research.cv14.m1.reference import key
 from research.cv14.m1.replay import scenarios, sequence, touched
@@ -102,21 +102,23 @@ def simulate(tx):
     """The outcome, the balances of every account, and the complete accounts if the transaction succeeded."""
     blockhash = rpc("getLatestBlockhash", {"commitment": "processed"})["value"]["blockhash"]
     keys, encoded = wire(tx, blockhash)
-    keys.remove(SYSTEM_PROGRAM)     # a builtin, always last in these messages
+    programs = {i.program_id for i in tx.instructions}
+    at = [n for n, k in enumerate(keys) if k not in programs]
+    keys = [keys[n] for n in at]
     got = rpc("simulateTransaction", encoded, {"encoding": "base64", "sigVerify": False, "commitment": "processed",
               "accounts": {"addresses": keys, "encoding": "base64"}})["value"]
     err, fee = error(got["err"]), got["fee"]
     status = "processed" if err is None else "rejected" if fee is None else "failed"
     complete = None if err else dict(zip(keys, map(account, got["accounts"]), strict=True))
-    return Outcome(status, err, fee or 0, got["unitsConsumed"]), dict(zip(keys, got["postBalances"])), complete
+    return Outcome(status, err, fee or 0, got["unitsConsumed"]), {k: got["postBalances"][n] for k, n in zip(keys, at)}, complete
 
 
-def check(todo):
+def check(todo, make_bank):
     if rpc("getMinimumBalanceForRentExemption", 0) != 128 * CONFIG.rent_per_byte:
         raise AssertionError("Agave has another rent setting")
     named, outcomes, complete, balances = {}, Counter(), 0, 0
     for title, accounts, tx in todo:
-        bank, keys = Bank(accounts, CONFIG), touched(tx)
+        bank, keys = make_bank(accounts), touched(tx)
         if (genesis := read(keys)) != {k: bank.get(k) for k in keys}:
             raise AssertionError(f"{title}: Agave did not start from these accounts: {genesis}")
         ours = bank.execute(tx)
@@ -136,7 +138,7 @@ def check(todo):
         if not title.startswith("step "):
             named[title] = describe(theirs)
     return {
-        "schema": "crust/cv14-m2-agave-comparison/v1", "interface": Bank.schema, "agave_version": VERSION, "config": vars(CONFIG),
+        "interface": bank.schema, "agave_version": VERSION, "config": vars(CONFIG),
         "transactions": len(todo), "outcomes": dict(sorted(outcomes.items())), "named_cases": named,
         "compared": {"always": ["status", "error", "fee", "units", "lamports of every account"], "accounts": balances,
                      "after success": ["lamports", "data", "owner", "executable"], "complete_accounts": complete},
@@ -145,19 +147,24 @@ def check(todo):
     }
 
 
-def start(validator, folder, accounts):
+def start(validator, folder, accounts, programs):
     genesis = folder / "genesis"
     genesis.mkdir()
     for k, a in accounts.items():
         (genesis / f"{k}.json").write_text(json.dumps({"pubkey": k, "account": {
             "lamports": a.lamports, "data": [base64.b64encode(a.data).decode(), "base64"], "owner": a.owner,
             "executable": a.executable, "rentEpoch": 0, "space": len(a.data)}}), encoding="utf-8")
+    extra = []
+    for k, elf in programs.items():
+        (folder / f"{k}.so").write_bytes(elf)
+        extra += ["--bpf-program", k, str(folder / f"{k}.so")]
     mint = address(hashlib.sha256(b"crust cv14 m2 mint").digest())      # nobody has a key for it
     return [validator, "--ledger", str(folder / "ledger"), "--bind-address", "127.0.0.1", "--rpc-port", str(PORT),
-            "--faucet-port", "19901", "--dynamic-port-range", "20200-20300", "--mint", mint, "--account-dir", str(genesis)]
+            "--faucet-port", "19901", "--dynamic-port-range", "20200-20300", "--mint", mint, "--account-dir", str(genesis), *extra]
 
 
-def run(validator, output):
+def run(validator, output, todo, make_bank, programs={}):
+    """``programs`` are on the chain from the start. The result says how ``todo`` compared."""
     validator = str(Path(validator).expanduser().resolve(strict=True))
     if not re.match(rf"solana-test-validator {re.escape(VERSION)}\s", subprocess.check_output([validator, "--version"], text=True)):
         raise RuntimeError(f"expected a local Agave {VERSION}")
@@ -165,10 +172,10 @@ def run(validator, output):
         sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)      # still refuses a port in use
         sock.bind(("127.0.0.1", PORT))
     output.mkdir(parents=True, exist_ok=False)
-    todo = list(cases())
+    todo = list(todo)
     everything = {k: a for _, accounts, _ in todo for k, a in accounts.items()}
     with tempfile.TemporaryDirectory(prefix="fixture-", dir=output) as tmp, (output / "validator.log").open("w") as log:
-        child = subprocess.Popen(start(validator, Path(tmp), everything), cwd=tmp, stdout=log, stderr=subprocess.STDOUT)
+        child = subprocess.Popen(start(validator, Path(tmp), everything, programs), cwd=tmp, stdout=log, stderr=subprocess.STDOUT)
         try:
             for _ in range(60):
                 if child.poll() is not None:
@@ -183,7 +190,10 @@ def run(validator, output):
                 raise RuntimeError("the validator did not become healthy")
             if rpc("getVersion")["solana-core"] != VERSION:
                 raise RuntimeError("the running validator has another version")
-            return check(todo)
+            # A program is usable from the block after the one it is in.
+            while rpc("getLatestBlockhash", {"commitment": "processed"})["context"]["slot"] < 2:
+                time.sleep(0.2)
+            return check(todo, make_bank)
         finally:
             child.terminate()
             try:
@@ -198,7 +208,8 @@ if __name__ == "__main__":
     parser.add_argument("--validator", required=True)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    result = run(args.validator, args.output.resolve())
+    result = run(args.validator, args.output.resolve(), cases(), lambda accounts: Bank(accounts, CONFIG))
+    result["schema"] = "crust/cv14-m2-agave-comparison/v1"
     result["validator_sha256"] = hashlib.sha256(Path(args.validator).expanduser().read_bytes()).hexdigest()
     result["source_sha256"] = {f: hashlib.sha256((HERE / f).read_bytes()).hexdigest()
                                for f in ("agave.py", "bank.py", "cases.py", "../m1/bank.py", "../m1/rules.crust")}
