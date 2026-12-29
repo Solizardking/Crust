@@ -1,15 +1,16 @@
 """A small sBPF interpreter for programs that Crust compiles. Python only.
 
 It shares no code with the prover's model in ``verify/sbpf.py``, with LiteSVM or with Agave. It knows
-SBPF v3 files with one code segment and the instructions below. Everything else raises Unsupported: a
-syscall, a call, another instruction, a register that was never set, or memory that is not listed in
-``program_input``. So an unknown program stops the run and is never taken as a success.
+SBPF v3 files with one code segment and the instructions in ``instructions.py``. The whole program is
+checked before it runs. Everything else raises Unsupported: a syscall, a call, a division by zero, a
+register that was never set, or memory that is not listed in ``program_input``. So an unknown program
+stops the run and is never taken as a success.
 """
 import struct
 
 from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
-from research.cv16.scalar import scalar, ordinary_shift
+from research.cv16 import instructions as isa
 
 U64 = (1 << 64) - 1
 CODE, INPUT = 1 << 32, 4 << 32
@@ -18,11 +19,6 @@ SPARE = 10_240                  # bytes after an account's data that a program c
 SIZES = {0x71: 1, 0x69: 2, 0x61: 4, 0x79: 8}                    # loads
 STORE_IMM = {0x72: 1, 0x6A: 2, 0x62: 4, 0x7A: 8}
 STORE_REG = {0x73: 1, 0x6B: 2, 0x63: 4, 0x7B: 8}
-ALU = {0x07: "add", 0x0F: "add", 0x1F: "sub", 0xB7: "mov", 0xBF: "mov"}     # 0x17 has other operands in v2
-BITWISE = {0x47: "or", 0x4F: "or", 0x57: "and", 0x5F: "and", 0xA7: "xor", 0xAF: "xor"}
-SHIFTS = {0x67: "left", 0x6F: "left", 0x77: "right", 0x7F: "right", 0xC7: "signed_right", 0xCF: "signed_right"}
-JUMP = {0x10: lambda a, b: a == b, 0x50: lambda a, b: a != b, 0x20: lambda a, b: a > b,
-        0x30: lambda a, b: a >= b, 0xA0: lambda a, b: a < b, 0xB0: lambda a, b: a <= b}    # unsigned
 
 
 def load(elf: bytes):
@@ -66,6 +62,9 @@ def program_input(accounts, data: bytes, program_id: str):
 def run(elf: bytes, regions):
     """Run a program on its input. Returns what it returned and its units, and changes ``regions``."""
     code, pc = load(elf)
+    why = isa.refusal(code)
+    if why:
+        raise Unsupported(f"this program: {why}")
     reg = [None] * 11
     reg[1], units = INPUT, 0
 
@@ -109,20 +108,19 @@ def run(elf: bytes, regions):
             value = imm if op in STORE_IMM else get(src)
             memory, at = find(get(dst) + off & U64, size, store=True)
             memory[at:at + size] = (value & (1 << 8 * size) - 1).to_bytes(size, "little")
-        elif op in ALU:
-            value = get(src) if op & 8 else imm
-            put(dst, value if ALU[op] == "mov" else get(dst) + value if ALU[op] == "add" else get(dst) - value)
-        elif op in BITWISE:
-            put(dst, scalar(BITWISE[op], get(dst), get(src) if op & 8 else imm))
-        elif op in SHIFTS:
-            count = get(src) if op & 8 else imm
-            if not 0 <= count < 64:
-                raise Unsupported("outside ordinary shift scope")
-            put(dst, ordinary_shift(SHIFTS[op], get(dst), count))
-        elif op == 0x05:
+        elif op in isa.ALU:
+            name, bits = isa.ALU[op]
+            left = 0 if name == "mov" else get(dst)
+            right = get(src) if op & 8 else imm
+            if name in ("div", "mod") and not right & (1 << bits) - 1:
+                raise Unsupported("a division by zero")
+            put(dst, isa.compute(name, bits, left, right))
+        elif op in (isa.LITTLE, isa.BIG):
+            put(dst, isa.swap(op, imm, get(dst)))
+        elif op == isa.JUMP:
             pc += off
-        elif op & 7 == 5 and op & 0xF0 in JUMP:
-            if JUMP[op & 0xF0](get(dst), get(src) if op & 8 else imm & U64):
+        elif op in isa.BRANCH:
+            if isa.holds(*isa.BRANCH[op], get(dst), get(src) if op & 8 else imm):
                 pc += off
         elif op == 0x95:
             return get(0), units

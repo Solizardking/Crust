@@ -8,7 +8,7 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 | Capability | Current local research support | Qualification required |
 |---|---|---|
 | sBPF file handling | Single-code-segment v3 layout | Supported loader formats and platform/version matrix |
-| Scalar execution | Selected 64-bit arithmetic, moves, constants, comparisons and branches | Document supported instruction families and positive conformance for implemented semantics |
+| Scalar execution | 111 of the 113 instructions the reference accepts in SBPF v3; not the two calls | Independent review, and the outcomes that are not modelled: division by zero, memory faults, running out of units |
 | Memory | Represented input account data | Reviewed full VM memory behavior and ordinary program-call support |
 | Runtime integration | Narrow local System and compiled inventory execution | Reviewed built-in and cross-program compatibility |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
@@ -30,6 +30,41 @@ runtime as an undisclosed substitute for independent Crust execution.
   receipts as a regression gate.
 - Compare identical local fictional inputs, represented state and outcomes.
   Require independent review before extending the release claim.
+
+## Instructions
+
+The denominator is every opcode that the verifier in solana-sbpf 0.27.0 accepts in a v3 file. That is the
+version locked with Agave 4.5.2. Other file versions have other sets and are not covered.
+
+| Family | Accepted | CV-14 | CV-16 |
+|---|---:|---:|---:|
+| Loads and stores | 12 | 12 | 12 |
+| 64-bit constant | 1 | 1 | 1 |
+| 32-bit arithmetic | 25 | 0 | 25 |
+| 64-bit arithmetic | 25 | 5 | 25 |
+| Byte order | 2 | 0 | 2 |
+| 32-bit branches | 22 | 0 | 22 |
+| 64-bit branches | 22 | 12 | 22 |
+| Jump and exit | 2 | 2 | 2 |
+| Calls | 2 | 0 | 0 |
+| **Total** | **113** | **32** | **111** |
+
+This counts instructions, not programs. Most real programs use calls, the stack and syscalls, so they
+still do not run here. The interpreter checks a whole program first and refuses it if the reference
+verifier would, or if it contains a call.
+
+Run from the repository root, with the Python packages from `sdk/python`:
+
+```bash
+cargo +1.99.1 build --release --locked --manifest-path research/cv14/m4/agave/Cargo.toml
+cargo +1.99.1 build --release --locked --manifest-path research/cv16/verifier/Cargo.toml
+export PYTHONPATH=.:sdk/python
+python -m research.cv16.ordinary_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+python -m research.cv16.verifier_reference --verifier research/cv16/verifier/target/release/crust-cv16-verifier
+python -m unittest research.cv16.test_instructions      # needs neither program
+```
+
+[receipt.json](receipt.json) holds the results.
 
 ## Operational boundary
 
