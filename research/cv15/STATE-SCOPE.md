@@ -36,3 +36,6 @@ Owner Mac at `cdd0f467989eb434d00804da3e8fd4cc85e86730`: Agave 4.5.2 diagnostic 
 
 ### Independent local named-account execution
 Owner Mac at `fa748162d20ca0769c8fc025f46975dedf826524`: 100 ordinary signed local fixture transfers, 20 synthetic blocks, 100 complete named-account comparisons matched the pinned Agave 4.5.2 bank. Candidate executes from initial application state and does not copy later reference application state. Agave harness is a test-only execution reference. Still not full runtime, independent full bank hash, or voting.
+
+### Combined evidence on one ledger
+Owner Mac at `ea55109b00199c244b70f708c323273eae06f11e`: 100 signed local transfers in 20 synthetic blocks, 100 independent named-account comparisons, 6,929 reference-supplied account observations and 21/21 snapshot-derived hashes matched. The candidate's named state is executed directly; the full snapshot is still obtained from Agave. Full independent runtime execution, full bank-hash parity and voting are explicitly false.
