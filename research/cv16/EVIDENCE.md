@@ -1,0 +1,12 @@
+# CV-16 owner local replay evidence
+
+## Linux ARM64 (Dec 28, 2026)
+
+- `3465d46b1e2abced9830fb2fb3b4e661ccf9a14b`: existing bounded dispatch inventory emitted successfully. The reference ISA denominator remains unverified.
+- `bce48e0850ac1830905fdb8c992d863ade3d15ec`: 768 ordinary scalar model comparisons with independent per-bit truth tables, covering AND, OR, XOR.
+- `feade657e045d0771740ce8b2142af1a90185523`: 24 ordinary execution comparisons of six bitwise forms (immediate/register AND, OR, XOR) agreed with local Agave 4.5.2 on output account data, status, fee and consumed units. The candidate uses the separate CV-16 interpreter. Reference diagnostic SHA-256 `a41fd06d20ea314d6f07ecb22aeef058f7b675edca6ac11d304c2b5bd384b789` from the prior build.
+
+These are narrow, ordinary positive fixtures only. The diagnostic is not a
+production signature-ingress path. The extended interpreter is not wired into
+the frozen bank and does not establish complete ISA, runtime, consensus or
+voting qualification. Mac reproduction and external review remain pending.
