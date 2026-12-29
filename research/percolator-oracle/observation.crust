@@ -1,0 +1,16 @@
+// Original fictional observation model; no network or protocol integration.
+fn observation_fresh(observed: u64, current: u64, max_age: u64) -> bool {
+    if observed <= current { current - observed <= max_age } else { false }
+}
+
+fn median_three(a: u64, b: u64, c: u64) -> u64 {
+    if a <= b {
+        if b <= c { b } else { if a <= c { c } else { a } }
+    } else {
+        if a <= c { a } else { if b <= c { c } else { b } }
+    }
+}
+
+fn display_spread(a: u64, b: u64) -> u64 {
+    if a <= b { b - a } else { a - b }
+}
