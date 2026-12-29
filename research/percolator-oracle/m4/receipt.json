@@ -1,0 +1,13 @@
+{
+  "account_state_matches": 80,
+  "actual_market_data": false,
+  "elf_sha256": "ea91abf68bb5b452eeae2598d8caf8be75c5940f06091905a37216836b23fa89",
+  "initialization_matches": 1,
+  "ordinary_signed_local_updates": 80,
+  "percolator_parity": false,
+  "result_sha256": "6150ed9897317feb26c57aadc5c0d09f243c3e21ad4bfacb82f8ddb35600632c",
+  "runtime": "Solders LiteSVM 0.29.0",
+  "schema": "crust/fictional-sample-runtime/v1",
+  "scope": "ordinary signed local fictional reading-record lifecycle; preallocated test account, no external feed or assets",
+  "source_authentication": false
+}
