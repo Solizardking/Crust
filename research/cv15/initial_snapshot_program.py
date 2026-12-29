@@ -24,11 +24,12 @@ from research.cv15.bounded_sysvar_bytes import CLOCK, HISTORY, clock_bytes, hist
 from research.cv15.bounded_hash_sysvars import RECENT, SLOT_HASHES, recent_bytes, slot_hash_bytes
 from research.cv15.initial_snapshot_replay import account_map, address_bytes, with_data
 from research.cv15.snapshot_bank_hash import lattice
+from research.cv15.checkpoint_roundtrip import roundtrip
 
 PER_BLOCK = 5
 
 
-def run(program):
+def run(program, checkpoints=()):
     app, elf = stock()
     payer = Keypair()
     p = str(payer.pubkey())
@@ -72,7 +73,7 @@ def run(program):
         raise ValueError("unexpected initial fixture")
     seed = [raw[8+i*40:48+i*40] for i in range(count)]
     parent, parents = bytes(32), []
-    matching_hashes = compared_accounts = 0
+    matching_hashes = compared_accounts = restored_count = 0
     for slot, row in enumerate(reference):
         if row["slot"] != slot:
             raise AssertionError("slot ordering")
@@ -109,11 +110,17 @@ def run(program):
             raise AssertionError(f"slot {slot}: bounded commitment differs")
         if slot and (len(row["results"]) != PER_BLOCK or any(r[0] is not None for r in row["results"])):
             raise AssertionError("reference ordinary inventory call failed")
+        prior_parent = parent
         parent = digest
         parents.append(digest)
+        if slot in checkpoints:
+            candidate, state, seed, parents = roundtrip(candidate, state, seed, parents, slot,
+                                                          prior_parent, signatures, ledger.blockhash(slot))
+            parent = parents[-1]
+            restored_count += 1
         matching_hashes += 1
         compared_accounts += len(state)
-    return {"schema": "crust/cv15/initial-snapshot-program-replay/v1",
+    return {"checkpoint_roundtrips": restored_count, "schema": "crust/cv15/initial-snapshot-program-replay/v1",
             "ordinary_signed_program_calls": SLOTS*PER_BLOCK, "synthetic_blocks": SLOTS,
             "bank_hash_matches": matching_hashes, "represented_account_comparisons": compared_accounts,
             "initial_reference_snapshot": True, "later_reference_state_used_for_execution": False,
