@@ -41,6 +41,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Rootbit contributors"
 SPDX-License-Identifier = "MIT"
 
+# BIP-0039 English wordlist used to recognise seed phrases. MIT, as stated by the BIP.
+[[annotations]]
+path = ["studio/bip39_english.txt", "studio/bip39_english.LICENSE"]
+precedence = "override"
+SPDX-FileCopyrightText = "2013 Marek Palatinus, Pavol Rusnak, Aaron Voisine, Sean Bowe"
+SPDX-License-Identifier = "MIT"
+
 [[annotations]]
 path = ["site/fonts/inter.woff2", "site/fonts/Inter-OFL.txt"]
 precedence = "override"

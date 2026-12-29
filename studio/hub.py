@@ -50,6 +50,24 @@ RECEIPT_ID_RE = re.compile(r"^rcpt-[0-9]{6,12}$")
 SECRET_MARKERS = ("ghp_", "github_pat_", "gho_", "ghu_", "ghs_", "ghr_", "sk-", "bearer ",
                   "-----begin", "xoxb-", "xoxp-")
 PATH_MARKERS = ("/users/", "/home/", "/tmp/", "/private/", "/var/folders/", "c:\\", "file://")
+# Token-shaped secrets: prefix markers need a left boundary and this many
+# following token characters. Harmless substrings such as the "sk-" inside
+# "task-runner" or "risk-free" stay accepted. Studio POST scans and hub
+# metadata share this rule.
+LEAK_TOKEN_MIN_CHARS = 16
+_LEAK_PREFIXES = tuple(
+    marker for marker in SECRET_MARKERS if marker not in {"bearer ", "-----begin"}
+)
+_LEAK_PREFIX_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    + "|".join(re.escape(marker) for marker in sorted(_LEAK_PREFIXES, key=len, reverse=True))
+    + r")[A-Za-z0-9_-]{" + str(LEAK_TOKEN_MIN_CHARS) + r",}",
+    re.IGNORECASE,
+)
+_BEARER_LEAK_RE = re.compile(
+    r"(?<![A-Za-z0-9])bearer\s+[A-Za-z0-9._~+/=-]{" + str(LEAK_TOKEN_MIN_CHARS) + r",}",
+    re.IGNORECASE,
+)
 
 GET_ROUTES = ("/api/hub/bots", "/api/hub/receipts", "/api/hub/github")
 POST_ROUTES = ("/api/hub/bots", "/api/hub/register", "/api/hub/receipts",
@@ -89,11 +107,17 @@ class HubRateLimitError(HubError):
 
 # ---------------------------------------------------------------- sanitization
 
+def looks_like_leaked_secret(text: str) -> bool:
+    """True for token-shaped leaks. Harmless substrings such as sk- inside words stay accepted."""
+    if "-----begin" in text.lower():
+        return True
+    return bool(_LEAK_PREFIX_RE.search(text) or _BEARER_LEAK_RE.search(text))
+
+
 def _reject_leaks(value: str, field: str) -> None:
+    if looks_like_leaked_secret(value):
+        raise HubError(f"{field} looks like it contains a secret or token.")
     lowered = value.lower()
-    for marker in SECRET_MARKERS:
-        if marker in lowered:
-            raise HubError(f"{field} looks like it contains a secret or token.")
     for marker in PATH_MARKERS:
         if marker in lowered:
             raise HubError(f"{field} looks like it contains an absolute local path.")

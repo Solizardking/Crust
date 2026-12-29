@@ -11,6 +11,9 @@ This notice does not revoke prior permissions or claim ownership of
 third-party work. See BRAND.md for project-identity guidance.
 
 Third-party material in this repository
+- studio/bip39_english.txt: the BIP-0039 English wordlist, MIT License,
+  Copyright (c) 2013 Marek Palatinus, Pavol Rusnak, Aaron Voisine, Sean Bowe.
+  The license text is in studio/bip39_english.LICENSE.
 - benchmarks/rootbit-vault-coverage/ROOTBIT-LICENSE.txt: MIT License,
   Copyright (c) 2026 Rootbit contributors, covering the Rootbit references
   described in benchmarks/rootbit-vault-coverage/LICENSE-NOTICE.md.
