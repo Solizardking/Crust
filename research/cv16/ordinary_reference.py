@@ -11,13 +11,13 @@ import hashlib
 import json
 import random
 import struct
+from types import SimpleNamespace
 
 from crust_sdk.app import AccountMeta, Instruction
 from research.cv14.m1.bank import Account, Transaction, describe
 from research.cv14.m1.replay import SOL, name
 from research.cv14.m3 import cases as m3
 from research.cv14.m4 import ledger, replay as m4
-from research.cv14.m4.bank import Chain
 from research.cv16 import instructions as isa
 from research.cv16.bank import Bank
 
@@ -110,7 +110,6 @@ def own(listed=None):
     payer, listed = name("cv16 ordinary payer"), list(cases()) if listed is None else listed
     genesis = {payer: Account(100 * SOL), ledger.LEADER: Account(ledger.LEADER_LAMPORTS), **{key: account for _, _, _, key, account in listed}}
     programs = {pid: elf for _, pid, elf, _, _ in listed}
-    wire = Chain(genesis, m4.CONFIG, programs, ledger.LEADER, ledger.blockhash(0))
     bank, blocks, outcomes, states = Bank(genesis, m4.CONFIG, programs), [[]], [], []
     for at in range(0, len(listed), PER_BLOCK):
         block, before = [], ledger.blockhash(len(blocks) - 1)
@@ -123,7 +122,7 @@ def own(listed=None):
             outcomes.append(describe(outcome))
         states.append({key: bank.get(key) for key in (payer, *(row[3] for row in listed[at:at + PER_BLOCK]))})
         blocks.append(block)
-    return m4.request(genesis, programs, blocks, wire), [row[0] for row in listed], outcomes, states
+    return m4.request(genesis, programs, blocks, SimpleNamespace(bank=bank)), [row[0] for row in listed], outcomes, states
 
 
 def digest(outcomes, states):

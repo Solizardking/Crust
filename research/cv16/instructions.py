@@ -3,6 +3,8 @@
 ``FORMS`` is the denominator: every opcode the reference verifier accepts in a v3 file. ``verifier_reference.py``
 compares it, and ``refusal``, with that verifier. This file copies no code from the reference.
 """
+from research.cv16 import syscalls as known
+
 U32, U64 = (1 << 32) - 1, (1 << 64) - 1
 OPS = {0x0: "add", 0x1: "sub", 0x2: "mul", 0x3: "div", 0x4: "or", 0x5: "and", 0x6: "lsh", 0x7: "rsh",
        0x9: "mod", 0xA: "xor", 0xB: "mov", 0xC: "arsh"}
@@ -64,8 +66,8 @@ def holds(name, bits, left, right):
 def refusal(code: bytes, syscalls=False):
     """Why this v3 code cannot run, or None. The reference verifier refuses the same code, except for syscalls.
 
-    ``syscalls`` lets those through. The interpreter never sets it. As in the reference, where a call goes is not
-    checked here. It is checked when the call runs.
+    ``syscalls`` lets all of those through. The interpreter never sets it, so it refuses a program with a syscall that
+    is not in ``syscalls.RUN``. As in the reference, where a function call goes is checked only when the call runs.
     """
     if not code or len(code) % 8:
         return "length"
@@ -77,7 +79,7 @@ def refusal(code: bytes, syscalls=False):
         name, bits = ALU.get(op, (None, 0))
         if op not in FORMS:
             return f"instruction {op:#04x}"
-        if op == CALL and src != FUNCTION and not syscalls:
+        if op == CALL and src != FUNCTION and not syscalls and (src or imm & U32 not in known.RUN):
             return "a syscall"
         if op == CONSTANT:
             if n + 1 >= count or code[8 * n + 8]:

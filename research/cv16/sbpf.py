@@ -1,19 +1,20 @@
 """A small sBPF interpreter for programs that Crust compiles. Python only.
 
 It shares no code with the prover's model in ``verify/sbpf.py``, with LiteSVM or with Agave. It knows
-SBPF v3 files with one code segment and the instructions in ``instructions.py``. The whole program is
-checked before it runs. Everything else raises Unsupported: a syscall, a division by zero, a register
-that was never set, too many nested calls, or memory outside the stack and ``program_input``. So an unknown
-program stops the run and is never taken as a success.
+SBPF v3 files with one code segment, with or without a segment of read-only data before it, the instructions
+in ``instructions.py`` and the syscalls in ``syscalls.py``. The whole program is checked before it runs.
+Everything else raises Unsupported: another syscall, a division by zero, a register that was never set, too many
+nested calls, or memory outside the read-only data, the stack and ``program_input``. So an unknown program stops
+the run and is never taken as a success.
 """
 import struct
 
 from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
-from research.cv16 import instructions as isa
+from research.cv16 import instructions as isa, syscalls
 
 U64 = (1 << 64) - 1
-CODE, STACK, INPUT = 1 << 32, 2 << 32, 4 << 32
+CONSTANTS, CODE, STACK, INPUT = 0, 1 << 32, 2 << 32, 4 << 32
 FRAME, DEPTH = 4096, 64          # bytes of stack for each function, and how many functions can be open at once
 MAX_UNITS = 200_000             # Agave's default for one instruction
 SPARE = 10_240                  # bytes after an account's data that a program could grow into
@@ -23,17 +24,26 @@ STORE_REG = {0x73: 1, 0x6B: 2, 0x63: 4, 0x7B: 8}
 
 
 def load(elf: bytes):
-    """The code and the first instruction of an SBPF v3 file, with the header checked."""
+    """The code, the first instruction and the read-only data of an SBPF v3 file, with the headers checked."""
     if len(elf) < 128:
         raise Unsupported("not a program file")
-    ident, file_type, machine, version, entry, ph, _, flags, eh, ph_size, ph_count = struct.unpack_from("<16sHHIQQQIHHH", elf)
-    kind, access, offset, start, _, size, memory = struct.unpack_from("<IIQQQQQ", elf, 64)
+    ident, file_type, machine, version, entry, ph, _, flags, eh, ph_size, count = struct.unpack_from("<16sHHIQQQIHHH", elf)
+    expected = [(1, 1, CODE)] if count == 1 else [(1, 4, CONSTANTS), (1, 1, CODE)]        # kind, access and address
     if (ident != b"\x7fELF\x02\x01\x01" + bytes(9) or (file_type, machine, version, flags) != (3, 247, 1, 3)
-            or (ph, eh, ph_size, ph_count) != (64, 64, 56, 1) or (kind, access, offset, start) != (1, 1, 120, CODE)
-            or size != memory or not size or size % 8 or offset + size > len(elf)
-            or entry % 8 or not CODE <= entry < CODE + size):
+            or (ph, eh, ph_size) != (64, 64, 56) or count not in (1, 2) or len(elf) < 64 + 56 * count):
         raise Unsupported("a program file of another layout")
-    return elf[offset:offset + size], (entry - CODE) // 8
+    parts, at = [], 64 + 56 * count
+    for n, want in enumerate(expected):
+        kind, access, offset, start, physical, size, memory = struct.unpack_from("<IIQQQQQ", elf, 64 + 56 * n)
+        if ((kind, access, start) != want or physical != start or offset != at or offset >= len(elf)
+                or size != memory or size % 8 or offset + size > len(elf)):
+            raise Unsupported("a program file of another layout")
+        parts.append(elf[offset:offset + size])
+        at += size
+    code = parts[-1]
+    if entry % 8 or not CODE <= entry < CODE + len(code):
+        raise Unsupported("a program file of another layout")
+    return code, (entry - CODE) // 8, b"" if count == 1 else parts[0]
 
 
 def program_input(accounts, data: bytes, program_id: str):
@@ -62,13 +72,14 @@ def program_input(accounts, data: bytes, program_id: str):
 
 def run(elf: bytes, regions):
     """Run a program on its input. Returns what it returned and its units, and changes ``regions``."""
-    code, pc = load(elf)
+    code, pc, constants = load(elf)
     why = isa.refusal(code)
     if why:
         raise Unsupported(f"this program: {why}")
     reg = [None] * 11
     reg[1], reg[10], units, frames = INPUT, STACK + FRAME, 0, []
-    memories = [*regions, [STACK, bytearray(FRAME * DEPTH), "stack"]]           # new and zero for each run
+    memories = [*regions, [STACK, bytearray(FRAME * DEPTH), "stack"],           # new and zero for each run
+                [CONSTANTS, constants, None]]
 
     def get(n):
         if n > 10 or reg[n] is None:
@@ -124,6 +135,10 @@ def run(elf: bytes, regions):
         elif op in isa.BRANCH:
             if isa.holds(*isa.BRANCH[op], get(dst), get(src) if op & 8 else imm):
                 pc += off
+        elif op == isa.CALL and not src:
+            machine = syscalls.Machine(get, find, MAX_UNITS - units)
+            put(0, syscalls.RUN[imm & isa.U32](machine) or 0)
+            units = MAX_UNITS - machine.left
         elif op in (isa.CALL, isa.CALL_REGISTER):
             if len(frames) == DEPTH - 1:
                 raise Unsupported("calls nested too deep")

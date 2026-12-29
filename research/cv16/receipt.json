@@ -1,7 +1,7 @@
 {
   "schema": "crust/cv16/receipt/v1",
   "inventory": {
-    "schema": "crust/cv16/instruction-inventory/v3",
+    "schema": "crust/cv16/instruction-inventory/v4",
     "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
     "accepted_by_reference": 113,
     "run_by_cv14": 32,
@@ -64,21 +64,75 @@
       }
     },
     "run_in_part": [
-      "0x85: calls to functions of the same program, not syscalls"
+      "0x85: calls to functions of the same program, and the syscalls below"
     ],
+    "syscalls": {
+      "reference": "every name that solana-syscalls 4.5.2 can register",
+      "names": 44,
+      "run_by_cv16": 12,
+      "run": [
+        "sol_log_",
+        "sol_log_64_",
+        "sol_log_pubkey",
+        "sol_log_compute_units_",
+        "sol_log_data",
+        "sol_sha256",
+        "sol_memcpy_",
+        "sol_memmove_",
+        "sol_memset_",
+        "sol_memcmp_",
+        "sol_get_stack_height",
+        "sol_remaining_compute_units"
+      ],
+      "refused": [
+        "abort",
+        "sol_panic_",
+        "sol_create_program_address",
+        "sol_try_find_program_address",
+        "sol_keccak256",
+        "sol_blake3",
+        "sol_sha512",
+        "sol_poseidon",
+        "sol_secp256k1_recover",
+        "sol_curve_validate_point",
+        "sol_curve_group_op",
+        "sol_curve_multiscalar_mul",
+        "sol_curve_decompress",
+        "sol_curve_pairing_map",
+        "sol_alt_bn128_group_op",
+        "sol_alt_bn128_compression",
+        "sol_big_mod_exp",
+        "sol_get_clock_sysvar",
+        "sol_get_epoch_schedule_sysvar",
+        "sol_get_fees_sysvar",
+        "sol_get_rent_sysvar",
+        "sol_get_last_restart_slot",
+        "sol_get_epoch_rewards_sysvar",
+        "sol_get_sysvar",
+        "sol_get_epoch_stake",
+        "sol_get_processed_sibling_instruction",
+        "sol_set_return_data",
+        "sol_get_return_data",
+        "sol_invoke_signed_c",
+        "sol_invoke_signed_rust",
+        "sol_invoke_signed_v2",
+        "sol_alloc_free_"
+      ]
+    },
     "unsupported_outcomes": [
       "division by zero",
       "memory faults",
+      "syscalls that fail",
       "calls nested deeper than 63",
       "calls to outside the code",
-      "using all compute units"
+      "using more than all compute units"
     ],
     "unsupported_runtime": [
-      "syscalls",
+      "the other syscalls",
       "calls between programs",
       "heap",
-      "read-only data",
-      "files other than one-segment v3"
+      "log messages",
+      "files other than v3 with one code segment and at most one of read-only data"
     ],
     "full_runtime_execution": false,
     "voting": false
@@ -131,6 +185,31 @@
       "account data, lamports, owner and executable"
     ],
     "result_sha256": "14e8c0d999b2a4269cb233e8be858e849ad09973796d42663efcf791c5b6050c",
+    "signatures_checked": false,
+    "full_runtime_execution": false,
+    "voting": false
+  },
+  "syscalls": {
+    "schema": "crust/cv16/syscalls-reference/v1",
+    "reference": "Agave 4.5.2",
+    "syscalls": 12,
+    "rules": 49,
+    "compiled_by_crust": 1,
+    "random_programs": 300,
+    "transactions": 1000,
+    "accounts_compared": 1010,
+    "differences": 0,
+    "compared": [
+      "status",
+      "fee",
+      "compute units",
+      "account data, lamports, owner and executable"
+    ],
+    "not_compared": [
+      "log messages"
+    ],
+    "result_sha256": "1b31e2bc08692b26e85d3d7a8c3ed62055cb66a90c51715355c340611e4ac921",
+    "fail_in_agave_and_stop_here": 29,
     "signatures_checked": false,
     "full_runtime_execution": false,
     "voting": false
