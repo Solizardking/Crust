@@ -45,3 +45,6 @@ Owner Mac at `a9c45c6a5fcd8a0ff3cd531ebf1e84a4ddb226cf`: 12 accounts created, 24
 
 ### Authenticated compiled program execution
 Owner Mac at `0128a6a4c5bfc310b89f02a87f748efc1591b9c4`: 100 signed ordinary compiled fictional inventory program calls across 20 synthetic blocks; 80 named-account comparisons matched pinned local Agave 4.5.2. This is bounded program execution, not complete runtime parity, network consensus or voting.
+
+### Runtime-owned state inventory
+Owner Mac at `1addf4048100e454467b1d4dcbe540607aeaac50`: ordinary snapshot inventory test passed. Pinned local Agave produced 17 snapshots (genesis and 16 synthetic empty blocks), 5,541 account observations across 326 unique accounts, four unique changed accounts, one addition, no removals and 63 updates. Counts describe this reference-supplied fixture only; they do not establish independent runtime execution, full bank-hash parity or voting. Next: identify the changing runtime records and qualify independent transitions from the fixed initial state before comparing full commitments.
