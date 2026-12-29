@@ -42,3 +42,6 @@ Owner Mac at `ea55109b00199c244b70f708c323273eae06f11e`: 100 signed local transf
 
 ### Authenticated ordinary account lifecycle
 Owner Mac at `a9c45c6a5fcd8a0ff3cd531ebf1e84a4ddb226cf`: 12 accounts created, 24 signed ordinary transfers/creations, 102 complete named-account comparisons across 12 synthetic blocks, matched pinned Agave 4.5.2. Extends ordinary positive conformance for the existing supported System instruction subset, not new full runtime coverage. No voting.
+
+### Authenticated compiled program execution
+Owner Mac at `0128a6a4c5bfc310b89f02a87f748efc1591b9c4`: 100 signed ordinary compiled fictional inventory program calls across 20 synthetic blocks; 80 named-account comparisons matched pinned local Agave 4.5.2. This is bounded program execution, not complete runtime parity, network consensus or voting.
