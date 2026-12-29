@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Verification dashboard · Crust</title>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="verification.css">
+<script defer src="verification.js"></script>
+<header><a href="/">CRUST</a><a href="evidence.html">Evidence guide ↗</a></header>
+<main>
+<small id="stamp">CRUST / RESEARCH</small>
+<h1>Verification dashboard</h1>
+<p>Explore individual claims at their recorded revisions. A replay may come from a maintainer. No entry certifies the whole compiler or its current build.</p>
+<div id="metrics"></div>
+<details id="agave-suite">
+<summary><span>AGAVE 4.5.2 / OWNER REPLAY</span><b>156 of 156 outcomes matched across five programs</b>Unsigned local simulation on Apple Silicon</summary>
+<div>
+<p>Checked debit repeated the same 141 cases shown in the cross-version run. Peak usage was 12 CU. The 15 additional cases covered Counter (4, peak 19 CU), AMM (7, 72 CU), Token (2, 95 CU) and Vault (2, 1,210 CU).</p>
+<p class="limit">Six successes matched account data and owners. Nine rejections matched error codes only. Rollback remains unchecked. LIB-05 outputs matched with a different compiler digest.</p>
+<a href="https://github.com/Solizardking/Crust/blob/601b6dbcf4f492505efa5462e53cb26c8c00874f/evidence/agave-suite-dec28/4.5.2.json">Five-program receipt and hashes ↗</a>
+</div></details>
+<details id="agave">
+<summary><span>APPLE SILICON / OWNER REPLAY</span><b>Checked debit · 423 matches across three Agave versions</b>141 fixtures repeated on 4.3.2, 4.4.2 and 4.5.2</summary>
+<div>
+<p>The same 232-byte ELF matched all 141 expected outcomes on each version. The highest observed cost was 12 CU on each. These unsigned local simulations cover one program.</p>
+<p class="limit">The owner supplied these receipts. They are separate from catalog reproductions and public devnet evidence.</p>
+<a href="https://github.com/Solizardking/Crust/tree/0825d815cbb6480c53eabb3935ba430056e04198/evidence/agave-mac-dec28">Three run receipts ↗</a> ·
+<a href="https://github.com/Solizardking/Crust/blob/0825d815cbb6480c53eabb3935ba430056e04198/site/spl-index.json">SPL source index ↗</a>
+</div></details>
+<details id="ownership">
+<summary><span>OWNERSHIP / LEAN 4.36.0</span><b>20 declarations checked · 3,906 traces matched</b>Separate replay · third-party review pending</summary>
+<div>
+<p>At <a href="https://github.com/Solizardking/Crust/tree/06ecbc76a315c1c45dee950e452594600ba4b461/research/ownership-model">06ecbc76</a>, Lean checked six lexical invariants and fourteen correspondence, environment and abstract lowering declarations.</p>
+<p>All 95 single-step comparisons passed. Starting from one fresh owner, Python and Lean agreed on all sequences of up to five operations. Both accepted 50 and rejected 3,856. Changing the empty trace result triggered the mismatch check.</p>
+<p class="limit">The proofs cover abstract models. The finite comparisons leave Python implementation refinement, native execution and emitted bytes unproved. This run is outside the catalog totals.</p>
+<a href="https://github.com/Solizardking/Crust/blob/3adc28a489040c51d18d8343a2a17b3d95d50a33/site/ownership-replay.json">Receipt and input hashes ↗</a> ·
+<a href="https://github.com/Solizardking/Crust/pull/1044">Replay instructions ↗</a>
+</div></details>
+<details id="compiler"><summary>Compiler feature index</summary>
+<p>Selected claims by topic. A missing link means the mapping is open. Tests and proofs apply only to the linked cases. Select an ID to see its scope.</p>
+<div id="features"></div></details>
+<form hidden role="search">
+<label>Search<input type="search" placeholder="Feature, author, ID…" id="query"></label>
+<label>Evidence<select id="kind"><option value="">All evidence</option></select></label>
+<label>Review<select id="level"><option value="">All levels</option></select></label>
+<label>Track<select id="track"><option value="">All tracks</option></select></label>
+<button type="reset">Reset</button></form>
+<p role="status" id="status">Loading evidence…</p>
+<noscript>Enable JavaScript or open the evidence guide above.</noscript>
+<section aria-label="Evidence records" id="rows"></section>
+<footer><a href="evidence-catalog.json">Source catalog ↗</a> · Counts reflect catalog classifications. Proof counts exclude prototypes. Expand a result for limits and checks.</footer>
+</main></html>
