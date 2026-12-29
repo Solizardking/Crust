@@ -11,3 +11,15 @@
 The fresh CV-14 M4 Agave 4.5.2 receipt matched on the owner's Mac (platform field excluded), but the Agave hash only agrees between its own reference runs. No independent Crust bank hash is computed. No votes, deployment or network activity.
 
 Reference: https://github.com/anza-xyz/agave and #1087.
+
+## Independent owner Mac reproductions (Dec 28, 2026)
+
+| Slice | Exact tested head | Result |
+|---|---|---|
+| CV-14 M4 reference | `8bc55642890678b0e7038a4e8664a797564813d4` (included in CV-15 checkout) | Rust 1.99.1, fresh locked Agave runtime 4.5.2 reference build; recorded receipt matched excluding platform |
+| Authenticated local bank | `e1f9e83d67b52666de11a4b95961d1addc3c380f` | 4 focused tests passed (0.114s) |
+| Named-account state | `a4e2456aa89f4ee887d08b22291d091a4a0fc812` | 1 test passed (0.115s); 7,200 field comparisons |
+| Sysvar observation | `5390cc10ee44a561f4f01eb3b69493896ad3be82` | 1 test passed (0.001s); 13 typed fields |
+| Independent bounded runtime arithmetic | `25219c5743acdf3c020441b48bf5a6e7fa5bafb9` | 1 test passed (0.009s); 987 ordinary epoch/rent comparisons |
+
+Times are owner terminal output, not comparative benchmarks. The next qualification must compare independently derived runtime-owned state against the pinned Agave bank on ordinary local blocks. No public networking or voting. Existing evidence and source pins stay intact.
