@@ -12,3 +12,18 @@ OPERATIONS = {
 
 def scalar(operation, left, right):
     return OPERATIONS[operation](left & MASK, right & MASK) & MASK
+
+
+def ordinary_shift(operation, left, right):
+    """Scope: ordinary shifts with a count from 0 through 63."""
+    if not 0 <= right < 64:
+        raise ValueError("outside ordinary shift fixture")
+    left &= MASK
+    if operation == "left":
+        return (left << right) & MASK
+    if operation == "right":
+        return left >> right
+    if operation == "signed_right":
+        signed = left if left < 1 << 63 else left - (1 << 64)
+        return (signed >> right) & MASK
+    raise ValueError("unknown shift")
