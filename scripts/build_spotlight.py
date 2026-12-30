@@ -309,6 +309,43 @@ def dumps(data):
     return json.dumps(data, indent=1, ensure_ascii=False, sort_keys=False) + "\n"
 
 
+def cached_evidence(ledger, *, refresh=False, max_age_hours=6.0):
+    """Read the committed cache; optionally attempt one bounded public refresh.
+
+    The sync/check path can regenerate ledger evidence entirely offline.
+    A failed refresh is recorded as incomplete, never promoted to fresh or complete
+    from old data. The public client withholds merge rankings for stale/partial
+    caches. Refreshing only after max_age_hours bounds API calls across sync runs.
+    """
+    cache = load_json(CACHE_PATH) if CACHE_PATH.exists() else None
+    if not refresh:
+        return cache
+    fresh = False
+    if cache and cache.get("fetched_at"):
+        try:
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(cache["fetched_at"].replace("Z", "+00:00"))
+            fresh = 0 <= age.total_seconds() < max_age_hours * 3600
+        except (ValueError, TypeError):
+            pass
+    if fresh:
+        return cache
+    repos = set()
+    for s in ledger.get("slots", []):
+        pr = public_pr(s.get("pr_url"))
+        if pr:
+            repos.add(PR_RE.match(pr).group(2))
+    f = Fetcher()
+    new = refresh_cache(repos, f)
+    # Partial responses are honestly incomplete. Don't keep stale old states
+    # under a freshly timestamped successful cache or retry on every event.
+    content = dumps(new)
+    if not CACHE_PATH.exists() or CACHE_PATH.read_text(encoding="utf-8") != content:
+        CACHE_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CACHE_PATH.write_text(content, encoding="utf-8", newline="\n")
+    print("github: %d requests, complete=%s, errors=%s" % (f.requests, new["complete"], new["errors"]))
+    return new
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser()
     ap.add_argument("--offline", action="store_true")
@@ -317,27 +354,7 @@ def main(argv=None):
     args = ap.parse_args(argv)
     ledger = load_json(ROOT / "bounties/ledger.json")
     directory = load_json(ROOT / "site/contributors.json")
-    cache = load_json(CACHE_PATH) if CACHE_PATH.exists() else None
-
-    if not args.offline and not args.check:
-        fresh = False
-        if cache and cache.get("fetched_at"):
-            age = datetime.now(timezone.utc) - datetime.fromisoformat(cache["fetched_at"].replace("Z", "+00:00"))
-            fresh = age.total_seconds() < args.max_age_hours * 3600
-        if not fresh:
-            repos = set()
-            for s in ledger.get("slots", []):
-                pr = public_pr(s.get("pr_url"))
-                if pr:
-                    repos.add(PR_RE.match(pr).group(2))
-            f = Fetcher()
-            new = refresh_cache(repos, f)
-            if new["pulls"] or not cache:
-                cache = new
-                CACHE_PATH.write_text(dumps(cache), encoding="utf-8", newline="\n")
-            print("github: %d requests, complete=%s, errors=%s" % (f.requests, new["complete"], new["errors"]))
-        else:
-            print("github: cache fresh (%s), no requests" % cache["fetched_at"])
+    cache = cached_evidence(ledger, refresh=not (args.offline or args.check), max_age_hours=args.max_age_hours)
 
     data = build(ledger, directory, cache)
     text = dumps(data)
