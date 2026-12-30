@@ -4,7 +4,7 @@ Counts them only. It runs no program. The ``*_reference.py`` files compare what 
 """
 import json
 from research.cv14.m3 import sbpf as frozen
-from research.cv16 import instructions as isa, syscalls
+from research.cv16 import instructions as isa, sbpf as _, syscalls       # sbpf adds the syscalls of invoke.py
 
 FAMILIES = {
     "loads": set(isa.LOADS), "stores": set(isa.STORES), "constant": {isa.CONSTANT},
@@ -17,7 +17,7 @@ FROZEN = {*frozen.SIZES, *frozen.STORE_IMM, *frozen.STORE_REG, *frozen.ALU, *(op
 
 
 def report():
-    return {"schema": "crust/cv16/instruction-inventory/v7", "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
+    return {"schema": "crust/cv16/instruction-inventory/v8", "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
             "accepted_by_reference": len(isa.FORMS), "run_by_cv14": len(FROZEN), "run_by_cv16": len(isa.FORMS),
             "families": {name: {"accepted": len(ops), "run_by_cv14": len(ops & FROZEN), "run_by_cv16": len(ops)}
                          for name, ops in FAMILIES.items()},
@@ -26,7 +26,7 @@ def report():
                          "run": [n for n in syscalls.NAMES if syscalls.identifier(n) in syscalls.RUN],
                          "refused": [n for n in syscalls.NAMES if syscalls.identifier(n) not in syscalls.RUN]},
             "unsupported_outcomes": [],
-            "unsupported_runtime": ["the other syscalls", "calls between programs", "log messages", "files other than v3 with one code segment and at most one of read-only data"],
+            "unsupported_runtime": ["the other syscalls", "log messages", "files other than v3 with one code segment and at most one of read-only data"],
             "full_runtime_execution": False, "voting": False}
 
 

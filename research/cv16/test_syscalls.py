@@ -51,13 +51,13 @@ class Syscalls(unittest.TestCase):
                 ("abs(to - start) < size", "abs(to - start) <= size"), ("if not size:", "if False:"),
                 ("bytes([value & 255])", "bytes([value >> 8 & 255])"), ("next((x - y for", "next((y - x for"),
                 ("next((x - y for", "next(((x > y) - (x < y) for"), ('struct.pack("<i"', 'struct.pack("<q"'),
-                ("return 1  ", "return 0  "), ("    m.pay(BASE)\n    return m.left", "    left = m.left\n    m.pay(BASE)\n    return left"),
+                ("m.frame.height if", "m.frame.height - 1 if"), ("    m.pay(BASE)\n    return m.left", "    left = m.left\n    m.pay(BASE)\n    return left"),
                 ("total.update(data)", "total = hashlib.sha256(data)")):
             self.assertEqual(SOURCE.count(old), 1, old)
             space = {"__name__": "altered"}
             exec(SOURCE.replace(old, new), space)
             with self.subTest(new):
-                self.notice(mock.patch.multiple(syscalls, RUN=space["RUN"], Machine=space["Machine"]))
+                self.notice(mock.patch.multiple(syscalls, RUN={**syscalls.RUN, **space["RUN"]}, Machine=space["Machine"]))
         for old, new in (("CONSTANTS, CODE, STACK, HEAP, INPUT = 0,", "CONSTANTS, CODE, STACK, HEAP, INPUT = 8,"), ("parts[0]\n", "parts[0][:-8]\n"),
                          ("put(0, syscalls.RUN[imm & isa.U32](machine) or 0)", "syscalls.RUN[imm & isa.U32](machine)"),
                          ("\n            units = limit - machine.left\n", "\n            units = limit - machine.left + 1\n")):
@@ -76,7 +76,7 @@ class Syscalls(unittest.TestCase):
     def test_other_syscalls_are_refused_before_the_program_starts(self):
         end = [(0xB7, 0, 0, 0, 0), (0x95, 0, 0, 0, 0)]
         refused = [n for n in syscalls.NAMES if syscalls.identifier(n) not in syscalls.RUN]
-        self.assertEqual(len(refused), len(syscalls.NAMES) - 12)
+        self.assertEqual(len(refused), len(syscalls.NAMES) - 16)
         for what in refused:
             with self.subTest(what), self.assertRaisesRegex(Unsupported, "this program: a syscall"):
                 start(ordinary.assemble([*end, (isa.CALL, 0, 0, 0, syscalls.identifier(what))]))

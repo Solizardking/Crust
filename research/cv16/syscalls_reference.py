@@ -220,7 +220,7 @@ def cases():
 
 def run(runner):
     titles, outcomes, states = ordinary.compare(runner, list(cases()))
-    return {"schema": "crust/cv16/syscalls-reference/v1", "reference": "Agave 4.5.2", "syscalls": len(syscalls.RUN), "rules": sum(1 for _ in fixed()),
+    return {"schema": "crust/cv16/syscalls-reference/v1", "reference": "Agave 4.5.2", "syscalls": sum(f.__module__ == syscalls.__name__ for f in syscalls.RUN.values()), "rules": sum(1 for _ in fixed()),
             "compiled_by_crust": 1, "random_programs": RANDOM_PROGRAMS, "transactions": len(titles), "accounts_compared": sum(map(len, states)), "differences": 0,
             "compared": ["status", "fee", "compute units", "account data, lamports, owner and executable"], "not_compared": ["log messages"],
             "result_sha256": ordinary.digest(outcomes, states), "fail_in_agave_and_stop_here": refused(runner),

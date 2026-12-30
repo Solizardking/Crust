@@ -9,9 +9,9 @@ set. So an unknown program stops the run and is never taken as a success.
 """
 import struct
 
-from crust_sdk.app import address, address_bytes
+from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
-from research.cv16 import instructions as isa, syscalls
+from research.cv16 import instructions as isa, invoke, syscalls       # invoke adds syscalls
 from research.cv16.syscalls import FAILED, Fault
 
 U64 = (1 << 64) - 1
@@ -84,21 +84,19 @@ def program_input(accounts, data: bytes, program_id: str):
     return regions
 
 
-def changes(regions):
-    """What a program left in its input, for each account once: owner, lamports, length, and its data in memory.
-
-    A program can write anything there. The bank decides what it may keep. The rest of the input is ignored.
-    """
-    for (_, head, _), (_, data, _) in zip(regions[::2], regions[1::2]):
-        yield address(head[-48:-16]), *struct.unpack("<QQ", head[-16:]), data
+class Growth:
+    """How many bytes all accounts of a transaction together are longer than before it."""
+    grown = 0
 
 
-def run(elf: bytes, regions, limit=MAX_UNITS, room=GROWTH):
+def run(elf: bytes, regions, limit=MAX_UNITS, growth=None, frame=None):
     """Run a program on its input. Returns what it returned and its units, and changes ``regions``.
 
-    ``limit`` is what the transaction has left. It can be more than one instruction adds. ``changes`` reads the result.
-    ``room`` is how many bytes all accounts of the transaction together can still grow.
+    ``limit`` is what the transaction has left. It can be more than one instruction adds. The bank reads the result.
+    ``growth`` counts how much longer all accounts of the transaction together are. A program that writes past the end of
+    an account adds to it. ``frame`` is who runs, for a program that calls another one.
     """
+    growth = growth or Growth()
     code, pc, constants = load(elf)
     why = isa.refusal(code)
     if why:
@@ -120,16 +118,15 @@ def run(elf: bytes, regions, limit=MAX_UNITS, room=GROWTH):
         reg[n] = value & U64
 
     def find(at, size, store=False):
-        nonlocal room
         for start, memory, owner in memories:
             around = at >= INPUT and not isinstance(memory, AccountData)        # the input between the data of the accounts
             if start <= at and at + size <= start + len(memory) and (owner or around or not store):
                 return memory, at - start
         for (start, memory, owner), length in zip(regions, lengths):
             if isinstance(memory, AccountData) and start <= at < start + length + SPARE and at + size <= start + length + SPARE:
-                longest = min(length + SPARE, LONGEST, len(memory) + max(room, 0))
+                longest = min(length + SPARE, LONGEST, len(memory) + max(GROWTH - growth.grown, 0))
                 if store and owner and at + size <= start + longest:
-                    room -= longest - len(memory)
+                    growth.grown += longest - len(memory)
                     memory.extend(bytes(longest - len(memory)))
                     return memory, at - start
                 raise Fault("InvalidRealloc" if not memory.error else memory.error if store else "AccountDataTooSmall", f"memory at {at:#x}")
@@ -172,7 +169,7 @@ def run(elf: bytes, regions, limit=MAX_UNITS, room=GROWTH):
             if isa.holds(*isa.BRANCH[op], get(dst), get(src) if op & 8 else imm):
                 pc += off
         elif op == isa.CALL and not src:
-            machine = syscalls.Machine(get, find, limit - units)
+            machine = syscalls.Machine(get, find, limit - units, frame)
             try:
                 put(0, syscalls.RUN[imm & isa.U32](machine) or 0)
             except Fault as fault:

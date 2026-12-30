@@ -46,13 +46,13 @@ class Faults(unittest.TestCase):
         for old, new in (("self.left if fault.units is None", "0 if fault.units is None"),
                          ("self.left if fault.units is None", "min(self.left, sbpf.MAX_UNITS) if fault.units is None"),
                          ("self.left -= units", "pass"), ("BUILTIN_UNITS, TRANSACTION_UNITS = 3_000,", "BUILTIN_UNITS, TRANSACTION_UNITS = 200_000,"),
-                         ("3_000, 1_400_000", "3_000, 1_600_000"), ("if units > self.left:", "if units >= self.left:"),
-                         ("if units > self.left:", "if False:"), ("regions, self.left, ", "regions, sbpf.MAX_UNITS, ")):
+                         ("3_000, 1_400_000", "3_000, 1_600_000"), ("if units > left:", "if units >= left:"),
+                         ("if units > left:", "if False:"), ("regions, left, ", "regions, sbpf.MAX_UNITS, ")):
             self.notice(new, mock.patch.object(faults, "Bank", altered(bank, old, new)["Bank"]))
         for old, new in (("if units == limit:", "if units == limit - 1:"), ("if units == limit:", "if units == limit + 1:"),
                          ('Fault(FAILED, "a program that', 'Fault("ComputationalBudgetExceeded", "a program that'),
                          ('Fault(FAILED, "a division', 'Fault("ComputationalBudgetExceeded", "a division'),
-                         ("find, limit - units)", "find, MAX_UNITS - units)")):
+                         ("find, limit - units, ", "find, MAX_UNITS - units, ")):
             self.notice(new, mock.patch.object(sbpf, "run", altered(sbpf, old, new)["run"]))
         self.notice("another error for a syscall", mock.patch.object(syscalls.Machine, "pay", lambda machine, units: self.cheap(machine, units)))
 
