@@ -1,0 +1,11 @@
+{
+  "accounts": 3,
+  "fixture_sha256": "d106b61c8342b76a030b9444598e356dc4756c0455298074b42abd8d91b8126d",
+  "observed_fee": 5000,
+  "reopen_matches": true,
+  "schema": "crust/cv09-doc-projection/v0",
+  "scope": "Anonymized documentation-example projection only; not raw RPC, full state, execution, consensus or protocol verification.",
+  "source": "https://solana.com/developers/docs/rpc/json-structures#confirmed-blocks",
+  "state_sha256": "7591c19ea4ff036e57d98ef2e0e84b25aa8a69cff23ad3370709850a33420068",
+  "transactions": 1
+}

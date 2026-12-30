@@ -1,0 +1,298 @@
+{
+ "schema": "crust/cv17-devnet-shadow/v1",
+ "cluster": "devnet",
+ "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+ "server_version": "4.5.2",
+ "votes": false,
+ "signs": false,
+ "rent_per_byte": 2575,
+ "blocks": [
+  {
+   "slot": 538820733,
+   "blockhash": "BFM96novQeD25mYqc9UhUKWca3qdWjp7NEbe2k5iRS6J",
+   "transactions": 13
+  },
+  {
+   "slot": 538820533,
+   "blockhash": "Ea452hDCdZAdCSMDMXmBuQPuSVrGejmdZX2EjWNibC7F",
+   "transactions": 7
+  },
+  {
+   "slot": 538820333,
+   "blockhash": "EvibCAnVkmSrQoCVpHMrduTdzZo5anC8A7Z7PYc1V1q1",
+   "transactions": 10
+  },
+  {
+   "slot": 538820133,
+   "blockhash": "LZKtZMYqZcrChEwwNxnBQgpvr1V3HeN54APQ71vB9sr",
+   "transactions": 15
+  },
+  {
+   "slot": 538819933,
+   "blockhash": "FefQASAXR7cni9wkkBB3Hsjjx8rG9nbHTB1g1qkVpCcM",
+   "transactions": 20
+  },
+  {
+   "slot": 538819733,
+   "blockhash": "7SJAWVcJqtFfWz6DYuzjAN3BRZYRzxTmhhTVqt7QEvUh",
+   "transactions": 15
+  },
+  {
+   "slot": 538819533,
+   "blockhash": "AFwu3sPNyVTV7wauVXHHyph94dgUWBLogzjcK4qEcsRN",
+   "transactions": 15
+  },
+  {
+   "slot": 538819333,
+   "blockhash": "71Ee2GvBQrGbxMJAaBAWiTmYnPqjW1wRADfPGxzF2SxD",
+   "transactions": 9
+  },
+  {
+   "slot": 538819133,
+   "blockhash": "Dq4XzHcKWd9eYw9efCdG7z4HfuRbQ3aC2yRR1vC7EbtG",
+   "transactions": 6
+  },
+  {
+   "slot": 538818933,
+   "blockhash": "ArxahnGPuGhjoUdEDtaXdAZtD9v785iiq343s2SkgceB",
+   "transactions": 7
+  },
+  {
+   "slot": 538818733,
+   "blockhash": "5RYmMpvYgT4EHdCtZYzgY8eq1uVp4feME6p22skUY9u1",
+   "transactions": 14
+  },
+  {
+   "slot": 538818533,
+   "blockhash": "4Q2tJjpStJg8afGdM7aq9mr44sGfCRj2RdSnedmB7MPr",
+   "transactions": 12
+  },
+  {
+   "slot": 538818333,
+   "blockhash": "CShLqq433PyLPjSNPBkPVscshufXaVbjyVdAKES7s8y4",
+   "transactions": 18
+  },
+  {
+   "slot": 538818133,
+   "blockhash": "481yGpPeJftHqBEvK98mpTjRm2hNx7buydxfhpUSP5YU",
+   "transactions": 15
+  },
+  {
+   "slot": 538817933,
+   "blockhash": "4MtdBZo2rzfZDsYCCwHoKSUPiC8qWFaDpN8RQfWu1sdz",
+   "transactions": 13
+  },
+  {
+   "slot": 538817736,
+   "blockhash": "5wdCsc25h6D32WVh6W4z3UMgHuHYK2Mo2Ud8ybtqLuzr",
+   "transactions": 9
+  },
+  {
+   "slot": 538817533,
+   "blockhash": "7mfNCdFNBLbX4xJEJUb4FBdCzz8yP97n9UrCDfYHCtzU",
+   "transactions": 13
+  },
+  {
+   "slot": 538817333,
+   "blockhash": "EGmFcdFcaMiYe8dGQTW3DStFdksQYcRWg7VNgDTTQJBA",
+   "transactions": 14
+  },
+  {
+   "slot": 538817133,
+   "blockhash": "AijszDBbcMHc42CLmFeTCnszGZKuCvhewNpK2Y94H3ik",
+   "transactions": 13
+  },
+  {
+   "slot": 538816933,
+   "blockhash": "A98DLcP3MXNNJ9qxhipSpe2RkXmxpTh4hdZd5CrvJ6vG",
+   "transactions": 12
+  },
+  {
+   "slot": 538816733,
+   "blockhash": "9UMjx7xnq5su2xcsm4wNafuoiCh6XpWvQMuTzT8EXEWD",
+   "transactions": 30
+  },
+  {
+   "slot": 538816533,
+   "blockhash": "F3SjpBWMcLVpfxGKguUiDqC8pFnJuFWRG5LLNnKtQCPg",
+   "transactions": 13
+  },
+  {
+   "slot": 538816333,
+   "blockhash": "DvCh6U4qpbS5kUMLerS8g8PEv7GVS2muySZmRxFeFvCR",
+   "transactions": 10
+  },
+  {
+   "slot": 538816133,
+   "blockhash": "6zTJV9K8TkG4mGVdrr5HSTriyWpRTDV1JUgoUJytE48D",
+   "transactions": 14
+  },
+  {
+   "slot": 538815936,
+   "blockhash": "2uy58mcRCuPstQaSvXLcAVWj3xe38HNLYBBmvzG6m5E4",
+   "transactions": 8
+  },
+  {
+   "slot": 538815733,
+   "blockhash": "6AsgxRYPsgpehxBbtfWHaeG6ihgdU8BxczADcBFPK2EB",
+   "transactions": 37
+  },
+  {
+   "slot": 538815533,
+   "blockhash": "AopRCMQ9ztcsT7fMtxHVN3CGhd1HFg2tqyK1H2jh4kPs",
+   "transactions": 8
+  },
+  {
+   "slot": 538815333,
+   "blockhash": "FnbZj96yEjr2uU5PcYMAjhGc8xcAwwCY88yKsP8b8s2F",
+   "transactions": 15
+  },
+  {
+   "slot": 538815133,
+   "blockhash": "8pT9rYnNGrVCEr4ttJgJgnCjKZfxL4W1bxoiREFM4KL8",
+   "transactions": 9
+  },
+  {
+   "slot": 538814933,
+   "blockhash": "67VfH5edDwvVGYDi8yhDE8VwjJnyGaPRwSQRBUUhnRQy",
+   "transactions": 13
+  },
+  {
+   "slot": 538814733,
+   "blockhash": "3sLNLBhARDt7kfEQYgSBGs9UuukjdFM8vWT36ipqkX1g",
+   "transactions": 13
+  },
+  {
+   "slot": 538814533,
+   "blockhash": "289muyvmSZWjMnMbrKbXg8YxHg5Ar7KJobvScr9nmG5U",
+   "transactions": 11
+  },
+  {
+   "slot": 538814333,
+   "blockhash": "FXroAMLMGiu1BoRdbHBFWJ9STCBeqym6S5Uf6UotNhfV",
+   "transactions": 7
+  },
+  {
+   "slot": 538814133,
+   "blockhash": "8HDB8mzi4LwFHim29X7x5JbXRQXuysmjenxUZQVhZiDC",
+   "transactions": 14
+  },
+  {
+   "slot": 538813933,
+   "blockhash": "D7JnyhQyytsYTzjyjeqMW8FfNnmRW8njZWjyHnp712si",
+   "transactions": 17
+  },
+  {
+   "slot": 538813733,
+   "blockhash": "4X7thgyzaWAADUR9wizDt1yTKCmC36mkLhZsXYowpzAs",
+   "transactions": 10
+  },
+  {
+   "slot": 538813533,
+   "blockhash": "8nrJa6aHVHC4nC1t9CYL3E2LLT1gBKFgU9bPJs4d1Xa7",
+   "transactions": 12
+  },
+  {
+   "slot": 538813333,
+   "blockhash": "CTCmRbZh8obCYnujbnRb3QaTWbh4F1fTrCFT1nXX7BuT",
+   "transactions": 9
+  },
+  {
+   "slot": 538813133,
+   "blockhash": "AEbhwzz8WcbNZnNV1qG7gEiGrQ4BQJdFVhQXKre9i3U1",
+   "transactions": 13
+  },
+  {
+   "slot": 538812933,
+   "blockhash": "EbD6FjJTJuYUcC36uPJ5fpbpg4h76tdzVTs4o7skikwc",
+   "transactions": 8
+  }
+ ],
+ "transactions": 521,
+ "crust_bank": {
+  "same": 1,
+  "different": 0,
+  "unsupported": 520
+ },
+ "fees": {
+  "same": 521,
+  "different": 0,
+  "not read": 0
+ },
+ "differences": [],
+ "missing_for": {
+  "programs: v3, with system calls that are not there yet": 284,
+  "Compute Budget instructions": 233,
+  "version 1 messages": 149,
+  "programs: file version v0": 139,
+  "programs: their accounts' data is not in a block": 111,
+  "version 0 messages": 50,
+  "signature check programs": 25,
+  "lookup tables": 14,
+  "other built-in programs": 6
+ },
+ "the_only_thing_missing_for": {
+  "programs: their accounts' data is not in a block": 52,
+  "programs: file version v0": 37,
+  "programs: v3, with system calls that are not there yet": 14,
+  "Compute Budget instructions": 2,
+  "version 0 messages": 2
+ },
+ "programs": {
+  "count": 99,
+  "file_versions": {
+   "v3": 63,
+   "v0": 36
+  },
+  "programs_that_name_a_system_call": {
+   "sol_memcpy_": 87,
+   "sol_try_find_program_address": 86,
+   "sol_memset_": 86,
+   "sol_log_": 83,
+   "abort": 82,
+   "sol_invoke_signed_rust": 72,
+   "sol_get_rent_sysvar": 69,
+   "sol_get_clock_sysvar": 66,
+   "sol_log_pubkey": 66,
+   "sol_memcmp_": 66,
+   "sol_sha256": 65,
+   "sol_create_program_address": 52,
+   "sol_memmove_": 45,
+   "sol_panic_": 44,
+   "sol_log_data": 44,
+   "sol_invoke_signed_c": 21,
+   "sol_get_sysvar": 17,
+   "sol_set_return_data": 15,
+   "sol_get_stack_height": 14,
+   "sol_keccak256": 11,
+   "sol_curve_validate_point": 11,
+   "sol_get_return_data": 10,
+   "sol_curve_group_op": 8,
+   "sol_log_64_": 7,
+   "sol_secp256k1_recover": 6,
+   "sol_curve_decompress": 6,
+   "sol_curve_pairing_map": 6,
+   "sol_get_last_restart_slot": 4,
+   "sol_curve_multiscalar_mul": 4,
+   "sol_alt_bn128_compression": 1,
+   "sol_alt_bn128_group_op": 1,
+   "sol_poseidon": 1
+  },
+  "system_calls_not_there_yet": {
+   "sol_get_sysvar": 17,
+   "sol_set_return_data": 15,
+   "sol_keccak256": 11,
+   "sol_curve_validate_point": 11,
+   "sol_get_return_data": 10,
+   "sol_curve_group_op": 8,
+   "sol_secp256k1_recover": 6,
+   "sol_curve_decompress": 6,
+   "sol_curve_pairing_map": 6,
+   "sol_get_last_restart_slot": 4,
+   "sol_curve_multiscalar_mul": 4,
+   "sol_alt_bn128_compression": 1,
+   "sol_alt_bn128_group_op": 1,
+   "sol_poseidon": 1
+  }
+ }
+}

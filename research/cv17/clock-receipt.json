@@ -1,0 +1,849 @@
+{
+  "schema": "crust/cv17-clock-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "1426813449bf47c1a4097b4b754dc60a189c00cbd831bf72c4217b3ee3ddfa5e",
+  "system_calls": [
+    "abort",
+    "sol_panic_",
+    "sol_get_clock_sysvar",
+    "sol_get_rent_sysvar"
+  ],
+  "blocks_with_their_own_clock": 17,
+  "random_programs": 300,
+  "account_comparisons": 877,
+  "differences": 0,
+  "transactions": 718,
+  "failed": 256,
+  "facts_sha256": "b6ec986b8d6d625316af3defc4fb84c40728c2598140e9e579f09b8bbb35146a",
+  "cases": [
+    {
+      "case": "clock to the stack/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the heap/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the first bytes of the stack/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the end of the heap/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the last bytes of the heap/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 146
+    },
+    {
+      "case": "clock to one word too late in the heap/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to the account/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to the first byte of the input/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to far outside/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to just before the input/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to nowhere/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to read-only data/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to the program's own code/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to just before the heap/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 1 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 2 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 4 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 7 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock with the last unit/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock with one unit too few/0",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock to a bad address with one unit too few/0",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock twice/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 345
+    },
+    {
+      "case": "rent to the stack/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the heap/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the first bytes of the stack/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the end of the heap/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the last bytes of the heap/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 130
+    },
+    {
+      "case": "rent to one word too late in the heap/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to the account/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to the first byte of the input/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to far outside/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to just before the input/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to nowhere/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to read-only data/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to the program's own code/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to just before the heap/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 1 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 2 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 4 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 7 too high/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent with the last unit/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "rent with one unit too few/0",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "rent to a bad address with one unit too few/0",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "rent twice/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 313
+    },
+    {
+      "case": "rent over a clock/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 299
+    },
+    {
+      "case": "registers after both/0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 281
+    },
+    {
+      "case": "abort/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 3
+    },
+    {
+      "case": "abort with numbers/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "a panic with a message/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 39
+    },
+    {
+      "case": "a panic with no message/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "a panic with no message at no address/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "a panic with bytes that are not text/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 15
+    },
+    {
+      "case": "a panic with a message that is not there/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "a panic with a message in the stack/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 507
+    },
+    {
+      "case": "a panic that uses every unit/0",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a panic that costs one unit too much/0",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock to the stack/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the heap/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the first bytes of the stack/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the end of the heap/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 174
+    },
+    {
+      "case": "clock to the last bytes of the heap/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 146
+    },
+    {
+      "case": "clock to one word too late in the heap/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to the account/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to the first byte of the input/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to far outside/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to just before the input/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to nowhere/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to read-only data/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to the program's own code/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to just before the heap/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 1 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 2 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 4 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock to an address that is 7 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 144
+    },
+    {
+      "case": "clock with the last unit/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock with one unit too few/1",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock to a bad address with one unit too few/1",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "clock twice/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 345
+    },
+    {
+      "case": "rent to the stack/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the heap/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the first bytes of the stack/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the end of the heap/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 158
+    },
+    {
+      "case": "rent to the last bytes of the heap/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 130
+    },
+    {
+      "case": "rent to one word too late in the heap/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to the account/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to the first byte of the input/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to far outside/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to just before the input/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to nowhere/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to read-only data/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to the program's own code/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to just before the heap/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 1 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 2 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 4 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent to an address that is 7 too high/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 128
+    },
+    {
+      "case": "rent with the last unit/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "rent with one unit too few/1",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "rent to a bad address with one unit too few/1",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "rent twice/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 313
+    },
+    {
+      "case": "rent over a clock/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 299
+    },
+    {
+      "case": "registers after both/1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 281
+    },
+    {
+      "case": "abort/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 3
+    },
+    {
+      "case": "abort with numbers/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "a panic with a message/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 39
+    },
+    {
+      "case": "a panic with no message/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "a panic with no message at no address/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "a panic with bytes that are not text/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 15
+    },
+    {
+      "case": "a panic with a message that is not there/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "a panic with a message in the stack/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 507
+    },
+    {
+      "case": "a panic that uses every unit/1",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a panic that costs one unit too much/1",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "cv17 the callee asks for both/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1315
+    },
+    {
+      "case": "cv17 the callee aborts/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 984
+    },
+    {
+      "case": "cv17 the callee panics/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 993
+    },
+    {
+      "case": "cv17 the callee asks for both/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1320
+    },
+    {
+      "case": "cv17 the callee aborts/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 989
+    },
+    {
+      "case": "cv17 the callee panics/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 998
+    }
+  ],
+  "signatures_checked": false,
+  "full_runtime_execution": false,
+  "voting": false
+}

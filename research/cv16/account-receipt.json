@@ -1,0 +1,416 @@
+{
+  "schema": "crust/cv16-account-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
+  "random_transactions": 600,
+  "transactions_of_a_proved_crust_program": 9,
+  "account_comparisons": 5295,
+  "differences": 0,
+  "transactions": 666,
+  "failed": 301,
+  "facts_sha256": "444d0faad7ae563617736fb279b0be1377edce07ad4f9cb1a79098e84f9e30e7",
+  "cases": [
+    {
+      "case": "lamports to an account of the same program",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports to an account of another program",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports to the payer",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports from another program's account",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountLamportSpend)",
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports from the payer",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountLamportSpend)",
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports from a read-only account",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyLamportChange)",
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports to a read-only account",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyLamportChange)",
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports from a read-only account of another program",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountLamportSpend)",
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "lamports from nothing",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "lamports lost",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "the most lamports",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "a program that returns an error first",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(7))",
+      "fee": 5000,
+      "units": 7
+    },
+    {
+      "case": "a closed account",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "too little for the rent",
+      "status": "failed",
+      "error": "InsufficientFundsForRent(3)",
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "just enough for the rent",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 12
+    },
+    {
+      "case": "8 bytes longer",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "10,240 bytes longer",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "10,241 bytes longer",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "no data left",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "a read-only account longer",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "another program's account longer",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "another program's account shorter",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "another program's read-only account much longer",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "a write past the end that is kept",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "a write past the end that is not kept",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "too little for the longer data",
+      "status": "failed",
+      "error": "InsufficientFundsForRent(3)",
+      "fee": 5000,
+      "units": 5
+    },
+    {
+      "case": "an account without data given away",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 14
+    },
+    {
+      "case": "an account of zeros given away",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 14
+    },
+    {
+      "case": "an account with data given away",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 14
+    },
+    {
+      "case": "an account emptied and given away",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 17
+    },
+    {
+      "case": "another program's account taken",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 14
+    },
+    {
+      "case": "a read-only account given away",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 14
+    },
+    {
+      "case": "lamports are checked before the length",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 15
+    },
+    {
+      "case": "the length is checked before the owner",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 17
+    },
+    {
+      "case": "the balance of an account is checked before its length",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyLamportChange)",
+      "fee": 5000,
+      "units": 10
+    },
+    {
+      "case": "the first account decides",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 19
+    },
+    {
+      "case": "an account error comes before the total",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 10
+    },
+    {
+      "case": "the rest of the input changes nothing",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 17
+    },
+    {
+      "case": "given to the next program",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 29
+    },
+    {
+      "case": "a write after giving it away",
+      "status": "failed",
+      "error": "InstructionError(1, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "lamports back in the next instruction",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 29
+    },
+    {
+      "case": "the total is checked after each instruction",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 9
+    },
+    {
+      "case": "longer twice",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 15
+    },
+    {
+      "case": "created again with its old data",
+      "status": "failed",
+      "error": "InstructionError(1, Custom(0))",
+      "fee": 10000,
+      "units": 162
+    },
+    {
+      "case": "created again after it was given back",
+      "status": "processed",
+      "error": null,
+      "fee": 10000,
+      "units": 177
+    },
+    {
+      "case": "lamports sent to a closed account",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 162
+    },
+    {
+      "case": "20 MiB: the last 80 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 15000,
+      "units": 382
+    },
+    {
+      "case": "20 MiB: one byte more than 80",
+      "status": "failed",
+      "error": "InstructionError(3, MaxAccountsDataAllocationsExceeded)",
+      "fee": 15000,
+      "units": 382
+    },
+    {
+      "case": "20 MiB: one byte more in a read-only account",
+      "status": "failed",
+      "error": "InstructionError(3, MaxAccountsDataAllocationsExceeded)",
+      "fee": 15000,
+      "units": 382
+    },
+    {
+      "case": "20 MiB: a read-only account within the 80 bytes",
+      "status": "failed",
+      "error": "InstructionError(3, ReadonlyDataModified)",
+      "fee": 15000,
+      "units": 382
+    },
+    {
+      "case": "20 MiB: a write to the last 8 of the 80 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 15000,
+      "units": 385
+    },
+    {
+      "case": "20 MiB: a write after the 80 bytes",
+      "status": "failed",
+      "error": "InstructionError(3, InvalidRealloc)",
+      "fee": 15000,
+      "units": 406000
+    },
+    {
+      "case": "20 MiB: a write that takes the 80 bytes from an earlier account",
+      "status": "processed",
+      "error": null,
+      "fee": 15000,
+      "units": 388
+    },
+    {
+      "case": "20 MiB: a write that takes the 80 bytes from a later account",
+      "status": "failed",
+      "error": "InstructionError(3, MaxAccountsDataAllocationsExceeded)",
+      "fee": 15000,
+      "units": 388
+    },
+    {
+      "case": "20 MiB: shorter first makes room",
+      "status": "processed",
+      "error": null,
+      "fee": 15000,
+      "units": 385
+    },
+    {
+      "case": "20 MiB: shorter later makes no room",
+      "status": "failed",
+      "error": "InstructionError(3, MaxAccountsDataAllocationsExceeded)",
+      "fee": 15000,
+      "units": 385
+    },
+    {
+      "case": "20 MiB: a third account of 10 MiB",
+      "status": "failed",
+      "error": "InstructionError(3, MaxAccountsDataAllocationsExceeded)",
+      "fee": 20000,
+      "units": 527
+    }
+  ],
+  "signatures_checked": false,
+  "full_runtime_execution": false,
+  "voting": false
+}

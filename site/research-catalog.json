@@ -949,12 +949,14 @@
       "contributor": "truckmanacompany-stack",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1118",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1256",
+        "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8234973470",
         "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8226588286"
       ],
       "reward_sol": 0.25,
       "slot_id": "COMP-EVID-01",
-      "stage": "active_in_progress",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Independent compiler-pin and receipt provenance review"
     },
     {
@@ -1292,11 +1294,14 @@
     {
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1247",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1259",
+        "https://github.com/Solizardking/Crust/issues/1247#issuecomment-8235104092"
+      ],
       "reward_sol": 0.25,
       "slot_id": "CV-STATE-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "CV-17 snapshot ingestion and persistent bank recovery"
     },
     {
@@ -2129,12 +2134,14 @@
       "contributor": "creasylol",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1200",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1212",
+        "https://github.com/Solizardking/Crust/issues/1200#issuecomment-8235176912",
         "https://github.com/Solizardking/Crust/issues/1200#issuecomment-8206318896"
       ],
       "reward_sol": 0.25,
       "slot_id": "PO-AUTH-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Authenticated receiver provenance review"
     },
     {
@@ -2617,12 +2624,14 @@
       "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/crust-svm/issues/25",
       "references": [
+        "https://github.com/Solizardking/crust-svm/pull/26",
+        "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8235348622",
         "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
       ],
       "reward_sol": 0.25,
       "slot_id": "SVM-EVIDENCE-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-SVM: independent receipt identity and proof evidence review"
     },
     {
@@ -3082,5 +3091,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T18:32:49Z"
+  "snapshot": "2026-12-30T21:33:56Z"
 }

@@ -1,0 +1,11 @@
+# Receiver provenance: governance artifact identity
+
+The official [OP-PIP-55 proposal](https://forum.pyth.network/t/passed-op-pip-55-upgrade-pyth-receiver-program-on-solana-mainnet-to-enable-twap-prices/2032) identifies v0.2.1 as the historical receiver upgrade and supplies its expected executable hash. Its tag resolves to [a9e0dcd052bf801477ad1f4c00d840caa2077230](https://github.com/pyth-network/pyth-crosschain/tree/a9e0dcd052bf801477ad1f4c00d840caa2077230). We observed the current ProgramData via finalized RPC at slot 487619271. The loader recorded deployment slot 327047637, with a public block-time response of March 16, 2025, 02:45:56 UTC.
+
+We independently recomputed SHA-256 over the first 481,504 bytes of the ProgramData payload (after the loader metadata) and obtained exactly the governance published digest. All 874,416 remaining payload bytes were zero. This establishes artifact identity under the public RPC and official governance-document assumptions; it does not independently rebuild the source or validate signatures. The underlying ProgramData is retained privately; the raw padded payload hash is separate from the governance artifact hash.
+
+The public OtterSec status endpoint responded HTTP 200 with is_verified=false and its status-all endpoint returned an empty list. This is a registry observation, not evidence of insecurity. The governance identity check uses its own published digest, not a registry certification.
+
+## Next qualification
+
+The tagged [build script](https://github.com/pyth-network/pyth-crosschain/blob/a9e0dcd052bf801477ad1f4c00d840caa2077230/target_chains/solana/scripts/build_verifiable_program.sh) uses a linux/x86_64 Docker build; its [Dockerfile](https://github.com/pyth-network/pyth-crosschain/blob/a9e0dcd052bf801477ad1f4c00d840caa2077230/target_chains/solana/Dockerfile) pins backpackapp/build:v0.29.0 by SHA-256. Rebuild on a separately qualified compatible host with the exact tag and compare artifact length and digest. Then independently review and replay the supported receiver verification path using authorized public test vectors, with no mainnet activity or real funds. Review the bridge/guardian migration separately; the receiver image alone cannot establish the trust state of upstream verification. Never treat a reference-only venue mark as settlement evidence.

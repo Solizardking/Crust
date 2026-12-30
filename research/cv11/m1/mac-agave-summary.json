@@ -1,0 +1,10 @@
+{
+  "account_data_sha256": "e9968123e4442525573b7cda97d42c1eb85c4f54f7b266173853cfca6c394e15",
+  "agave_version": "4.5.2",
+  "elf_sha256": "0d7008c51e2c403fd3777250408660329f4a41f1fa7db6471df917f91985f464",
+  "matched_snapshots": 100,
+  "max_cu": 68,
+  "min_cu": 68,
+  "schema": "crust/cv11-m1-agave/v1",
+  "scope": "Ordinary isolated unsigned loopback simulation; not continuous Agave block execution, rollback, consensus or public deployment."
+}

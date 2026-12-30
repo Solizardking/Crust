@@ -1,0 +1,15 @@
+// Fictional warehouse inventory; not a financial program.
+program cv11_stock_bin;
+account Bin { amount: u64, }
+instruction initialize(bin: new Bin, amount: u64) {
+    bin.amount = amount;
+    ensure bin.amount == amount;
+}
+instruction relocate(src: mut Bin, dst: mut Bin, count: u64) {
+    require count > 0;
+    require src.amount >= count;
+    src.amount = src.amount - count;
+    dst.amount = dst.amount + count;
+    ensure src.amount == old(src.amount) - count;
+    ensure dst.amount == old(dst.amount) + count;
+}

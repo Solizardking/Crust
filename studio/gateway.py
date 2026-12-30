@@ -93,16 +93,21 @@ def client_key(headers, peer: str) -> str:
     return value[:64] or peer
 
 
+HALL_OF_FAME_PAGES = frozenset({"/index.html", "/contributors.html"})
+
+
 def _csp(path: str) -> str:
     script = "'self' 'unsafe-inline'" if path in INLINE_SCRIPT_PAGES else "'self'"
     connect = "'self'"
     if path in GITHUB_DATA_PAGES:
         connect += " https://api.github.com https://raw.githubusercontent.com"
+    if path in HALL_OF_FAME_PAGES:
+        connect += " https://bounty.crust.trade"
+    img = "'self' data: https://avatars.githubusercontent.com" if path in HALL_OF_FAME_PAGES else "'self' data:"
     frame = "frame-src https://*.e2b.app https://*.e2b.dev; " if path == "/terminal.html" else ""
     return (f"default-src 'none'; {frame}script-src {script}; style-src 'self' 'unsafe-inline'; "
-            f"connect-src {connect}; img-src 'self' data:; media-src 'self'; font-src 'self'; "
+            f"img-src {img}; font-src 'self'; media-src 'self'; connect-src {connect}; "
             "base-uri 'none'; frame-ancestors 'none'; form-action 'none'")
-
 
 def _byte_range(header: str, size: int):
     """Parse one Range request. None means send the whole file; False means 416."""

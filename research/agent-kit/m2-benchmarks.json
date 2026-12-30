@@ -1,0 +1,38 @@
+{
+  "artifact_bytes": {
+    "agent_manifest_bytes": 3405,
+    "constitution_elf_bytes": 1552,
+    "receipt_v2_bytes_max": 1828,
+    "receipt_v2_bytes_mean": 1827.5,
+    "receipt_v2_bytes_min": 1826
+  },
+  "cli_startup_ms": {
+    "max": 85.58,
+    "median": 58.02,
+    "min": 53.45
+  },
+  "host": {
+    "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "machine": "x86_64",
+    "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+    "python": "3.13.5"
+  },
+  "peak_rss_mb": 83.29,
+  "proof_check_ms": {
+    "lean_m0_direct": 1397.9,
+    "lean_m1_direct": 565.5
+  },
+  "schema": "crust.agent-kit.m2-benchmarks/v1",
+  "scope": "local offline fixture benchmark only; not deployed or mainnet",
+  "stdio_mcp_latency_ms": {
+    "cold_spawn_init_plus_first_call": 2399.23,
+    "samples": 30,
+    "warm_mean": 8.46,
+    "warm_p50": 8.12,
+    "warm_p95": 11.57
+  },
+  "time_to_first_action_ms": {
+    "cold_init_plus_first_action": 1566.17,
+    "warm_inprocess_action": 8.53
+  }
+}

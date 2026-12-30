@@ -1,0 +1,22 @@
+{
+  "adapter_sha256": "3ce2b90e7e5d85c104b68a66ae8a0b3600a337ae5396e51b3d88c8da9d9faf8f",
+  "corpus_sha256": "e1620a4d2073a7872d0d71c67f3f1e6f618b27d7c242f72a45216e5e9d0f7cc2",
+  "crust_commitment": "6eb223a864ff98feb5bfd090d7c5d555fba2bd06ac0f211c74b9ec24ca1a6175",
+  "elf_sha256": "c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c",
+  "first_difference": [
+    10000,
+    500000,
+    750000,
+    0,
+    1001,
+    0
+  ],
+  "lean_commitment": "90efd0f4d00349f8df9a011d26f3d94380acdca3552f137be9d72896a3145149",
+  "lean_source_sha256": "f8f5536eefaa9049270470d62343a93093b1fd6f31eeb3740bd4e97accbf831a",
+  "rounding_differences": 831,
+  "rounding_probes": 1000,
+  "schema": "crust/cv07-amm/v1",
+  "shared_cases": 10000,
+  "shared_commitment": "7dbb423360f5750e82b2f1be57b3e4539b97e6507a0e968fed8dc6557fe344dc",
+  "shared_rejections": 5000
+}

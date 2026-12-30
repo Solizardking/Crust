@@ -1,0 +1,21 @@
+// Read-only fictional policy. Runtime adapter derives identity and time.
+spec runtime_gate {
+  chain solana;
+  fn priceError(sourceMatches: bool, feedMatches: bool, now: u64, observed: u64,
+                price: u64, confidence: u64) -> u64 {
+    if !sourceMatches { 6000 }
+    else if !feedMatches { 6001 }
+    else if observed == 0 { 6002 }
+    else if observed > now { 6003 }
+    else if now - observed > 30 { 6004 }
+    else if price < 100 { 6005 }
+    else if price > 1000000000000 { 6006 }
+    else if confidence > 1000000000000 { 6007 }
+    else if confidence * 10000 > price * 50 { 6008 }
+    else { 0 }
+  }
+  obligation source_required {
+    statement: "∀ (f : Bool) (n o p c : Nat), priceError false f n o p c = 6000";
+    proof: "by intros; simp [priceError]";
+  }
+}

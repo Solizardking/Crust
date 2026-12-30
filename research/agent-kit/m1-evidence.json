@@ -1,0 +1,416 @@
+{
+  "anton_local_bundle": {
+    "content_hash": "f4c6ae0fc784702599b599e35db46dd7815f2572b026e70c45765ed1f2bfbf3c",
+    "network_submission": false,
+    "owner_approval_required": true,
+    "paid_proving": false,
+    "statement_identity_verified": true,
+    "summary": {
+      "not_run": 0,
+      "proved": 20,
+      "refuted": 0,
+      "total": 20,
+      "unresolved": 0
+    }
+  },
+  "evidence_layers": {
+    "1_lean_source_model": {
+      "kernel_ran": true,
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "m0_model": {
+        "all_standard_axioms_only": true,
+        "axiom_audit_ms": 874.3,
+        "direct_check_ms": 1138.5,
+        "file": "Constitution.lean",
+        "namespace": "CrustAgent",
+        "sha256": "fe059c96d8dbe206d295b94446a82a0f49e5a2b0c95347ba9eac07c216066f60",
+        "theorem_count": 6,
+        "theorems": {
+          "CrustAgent.admitted_budget": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "df4a98bbfd264c8fb28a7a08169c5e794b30324bd41c24f0fa58213b2e9be05e"
+          },
+          "CrustAgent.admitted_nonce": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "5c93f2e00ff4b0c67f3004c2f823b0786c45b3fc814668c0d6d54ba52682fea5"
+          },
+          "CrustAgent.all_steps_budget": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "62c6bc5a1f48c5e253019e332f40d902a68ce2ef35533885e85df6de39a11890"
+          },
+          "CrustAgent.identity_immutable": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "5c4a025ee258674568da9bb026c6579321c0fd151acf682b969d3bffa3faa051"
+          },
+          "CrustAgent.refused_unchanged": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "b572cd9c72cb8ac8ada3be834244c8cb29f723d487d0edb12257fcc4c69ac67c"
+          },
+          "CrustAgent.replay_refused": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "98f69b7b79159e4bd4d056d61ad54471845f14b288645c4eafa039368a50acf2"
+          }
+        }
+      },
+      "m1_model": {
+        "all_standard_axioms_only": true,
+        "axiom_audit_ms": 489.0,
+        "direct_check_ms": 486.2,
+        "file": "ConstitutionM1.lean",
+        "namespace": "CrustAgentM1",
+        "sha256": "52519e3cb417484fca20fb08381afd40215a64a8ed020ad69aa19d0773b41e5d",
+        "theorem_count": 14,
+        "theorems": {
+          "CrustAgentM1.admitted_nonce_strict": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "810788b7c3528eda7c1c547f861e0f276143a999cd3aa5c89411ec7145dc9eac"
+          },
+          "CrustAgentM1.commit_preserves_valid": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "42167c96b9670f32031b39c87bb06e069e11fabd92d46989ef0e3c168f60f287"
+          },
+          "CrustAgentM1.expired_refused": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "3a0e93b4ad3713bb8d450bebbf56ffb2c735a94fb4610e972c68682d49a0be02"
+          },
+          "CrustAgentM1.identity_and_manifest_immutable": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "985c2f4ea7a6f29c426d000fba685617734107ff0840c938b729d0ba3856f99e"
+          },
+          "CrustAgentM1.inadmissible_tool_refused": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "3c7aa46450d78013dd65c1de98aa30c16dd85e34f52497ae712beaaeda9b6891"
+          },
+          "CrustAgentM1.intent_bound_on_admit": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "8a9953c5d111b9418a261be344ccfdc79bdaee17bf89b0b109044b54166561a2"
+          },
+          "CrustAgentM1.no_replay_after_restart": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "760140ee4bfa22a79861ec5d00f96bcd444b70bf897ca9db42fdad6bde4381a8"
+          },
+          "CrustAgentM1.nonce_monotone": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "1f076c095ba27e767aef7b755c9f655a82fb651810c1c8fe2c8aeef158efd47e"
+          },
+          "CrustAgentM1.refused_unchanged": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "1fc645f9b66f91cdd8ae01020399b468cd0f9342da1f063be57fdc2936f47903"
+          },
+          "CrustAgentM1.release_preserves_valid": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "9639ca023d8be49d29e27c55dfcae578a1da78b5d30017ef71ee00170c8140c7"
+          },
+          "CrustAgentM1.reserve_preserves_valid": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "de13b6eafd892c5d996ec6a5a52fca4db84a888f086414c7b1ec0753eb0879e7"
+          },
+          "CrustAgentM1.trace_cap_and_u64_bound": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "48380ad763cd6d3021d1d009d5046b2bd7da13aede391bd0a016dd3078ed5d70"
+          },
+          "CrustAgentM1.trace_preserves_valid": {
+            "axioms": [
+              "propext",
+              "Quot.sound"
+            ],
+            "statement_sha256": "e07e1e19abec806a42f26b030e083a6c17308cdf4b305e1328c1c3bb3f2896e8"
+          },
+          "CrustAgentM1.wrong_signer_refused": {
+            "axioms": [
+              "propext"
+            ],
+            "statement_sha256": "212045182058d21edbf1375eb768358c70860b19e627697e9b9a9569f177533f"
+          }
+        }
+      },
+      "mutation_negative_controls": [
+        {
+          "control": "m0_remove_budget_guard",
+          "exit_code": 1,
+          "file": "Constitution.lean",
+          "first_error": "/tmp/tmp5ittlwqq.lean:45:4: error: omega could not prove the goal:",
+          "rejected_as_expected": true
+        },
+        {
+          "control": "m1_remove_budget_guard",
+          "exit_code": 1,
+          "file": "ConstitutionM1.lean",
+          "first_error": "/tmp/tmpjaq6aj4z.lean:215:61: error: Type mismatch",
+          "rejected_as_expected": true
+        }
+      ],
+      "standard_axioms_allowed": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "theorems": {
+        "CrustAgent.admitted_budget": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "df4a98bbfd264c8fb28a7a08169c5e794b30324bd41c24f0fa58213b2e9be05e"
+        },
+        "CrustAgent.admitted_nonce": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "5c93f2e00ff4b0c67f3004c2f823b0786c45b3fc814668c0d6d54ba52682fea5"
+        },
+        "CrustAgent.all_steps_budget": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "62c6bc5a1f48c5e253019e332f40d902a68ce2ef35533885e85df6de39a11890"
+        },
+        "CrustAgent.identity_immutable": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "5c4a025ee258674568da9bb026c6579321c0fd151acf682b969d3bffa3faa051"
+        },
+        "CrustAgent.refused_unchanged": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "b572cd9c72cb8ac8ada3be834244c8cb29f723d487d0edb12257fcc4c69ac67c"
+        },
+        "CrustAgent.replay_refused": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "98f69b7b79159e4bd4d056d61ad54471845f14b288645c4eafa039368a50acf2"
+        },
+        "CrustAgentM1.admitted_nonce_strict": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "810788b7c3528eda7c1c547f861e0f276143a999cd3aa5c89411ec7145dc9eac"
+        },
+        "CrustAgentM1.commit_preserves_valid": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "42167c96b9670f32031b39c87bb06e069e11fabd92d46989ef0e3c168f60f287"
+        },
+        "CrustAgentM1.expired_refused": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "3a0e93b4ad3713bb8d450bebbf56ffb2c735a94fb4610e972c68682d49a0be02"
+        },
+        "CrustAgentM1.identity_and_manifest_immutable": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "985c2f4ea7a6f29c426d000fba685617734107ff0840c938b729d0ba3856f99e"
+        },
+        "CrustAgentM1.inadmissible_tool_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "3c7aa46450d78013dd65c1de98aa30c16dd85e34f52497ae712beaaeda9b6891"
+        },
+        "CrustAgentM1.intent_bound_on_admit": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "8a9953c5d111b9418a261be344ccfdc79bdaee17bf89b0b109044b54166561a2"
+        },
+        "CrustAgentM1.no_replay_after_restart": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "760140ee4bfa22a79861ec5d00f96bcd444b70bf897ca9db42fdad6bde4381a8"
+        },
+        "CrustAgentM1.nonce_monotone": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "1f076c095ba27e767aef7b755c9f655a82fb651810c1c8fe2c8aeef158efd47e"
+        },
+        "CrustAgentM1.refused_unchanged": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "1fc645f9b66f91cdd8ae01020399b468cd0f9342da1f063be57fdc2936f47903"
+        },
+        "CrustAgentM1.release_preserves_valid": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "9639ca023d8be49d29e27c55dfcae578a1da78b5d30017ef71ee00170c8140c7"
+        },
+        "CrustAgentM1.reserve_preserves_valid": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "de13b6eafd892c5d996ec6a5a52fca4db84a888f086414c7b1ec0753eb0879e7"
+        },
+        "CrustAgentM1.trace_cap_and_u64_bound": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "48380ad763cd6d3021d1d009d5046b2bd7da13aede391bd0a016dd3078ed5d70"
+        },
+        "CrustAgentM1.trace_preserves_valid": {
+          "axioms": [
+            "propext",
+            "Quot.sound"
+          ],
+          "statement_sha256": "e07e1e19abec806a42f26b030e083a6c17308cdf4b305e1328c1c3bb3f2896e8"
+        },
+        "CrustAgentM1.wrong_signer_refused": {
+          "axioms": [
+            "propext"
+          ],
+          "statement_sha256": "212045182058d21edbf1375eb768358c70860b19e627697e9b9a9569f177533f"
+        }
+      }
+    },
+    "2_crust_source_and_elf_proof": {
+      "elf_bytes": 1552,
+      "elf_sha256": "4bda7d2b697fb07f06a3880399104ea721bf09e3fd995a45d1a8345c8a979cb8",
+      "limits": [
+        "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+        "A rule you did not write is not checked.",
+        "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+        "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+        "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+        "An automated check, not an audit."
+      ],
+      "negative_controls": [
+        {
+          "broken_rules": [
+            "always spent <= limit (gate: Constitution)"
+          ],
+          "caught_by": "verify/program.py",
+          "control": "remove_budget_guard",
+          "passed_negative_control": true
+        },
+        {
+          "broken_rules": [
+            "ensure gate.next_nonce == old(gate.next_nonce) + 1"
+          ],
+          "caught_by": "verify/program.py",
+          "control": "alter_nonce_update",
+          "passed_negative_control": true
+        },
+        {
+          "broken_rules": [
+            "always owner == old(owner) (gate: Constitution)"
+          ],
+          "caught_by": "verify/program.py",
+          "control": "alter_owner_immutability",
+          "passed_negative_control": true
+        },
+        {
+          "caught_by": "interface_correspondence",
+          "control": "widened_tool_allowlist_without_rule",
+          "correspondence_issues": [
+            "tool allowlist mismatch: constitution.crust allows [1, 2, 3], manifest allows [1, 2]"
+          ],
+          "documented_verify_program_limit": "A rule you did not write is not checked (LIMITS_PROGRAM)",
+          "passed_negative_control": true,
+          "verify_program_status": "proved"
+        }
+      ],
+      "prove_ms": 1859.8,
+      "rules_proved": 10,
+      "rules_total": 10,
+      "source_sha256": "7e9fb37216648f521d50bd03b2caf5b0e83b3a253b05f096718cb0af8496bbfc",
+      "status": "proved"
+    },
+    "3_interface_correspondence": {
+      "crust_tool_ids": [
+        1,
+        2
+      ],
+      "issues": [],
+      "manifest_tool_ids": [
+        1,
+        2
+      ],
+      "passed": true,
+      "schema": "crust.agent-kit.interface-correspondence/v1",
+      "scope": "IDL + account layout + signer + tool allowlist structural check; NOT mechanized sBPF refinement"
+    },
+    "4_local_vm_execution": {
+      "bound_intent_sha256": "9475539d4649f90c23514809c274f6456909e6a49fd77a32915e98647778c335",
+      "compute_units": 94,
+      "forged_caller_digest_rejected": true,
+      "funds_moved": false,
+      "network_used": false,
+      "next_nonce_after": 1,
+      "scope": "LocalVm synthetic-signer replay (NOT real chain signature verification)",
+      "spent_after": 25,
+      "stored_intent_matches_bound": true
+    },
+    "5_deployment_evidence": {
+      "deployed": false,
+      "owner_approval_required": true,
+      "production_or_mainnet_go": false,
+      "real_chain_signature_verification": false,
+      "real_funds_used": false
+    }
+  },
+  "schema": "crust.agent-kit.m1-evidence/v1",
+  "tool_manifest_sha256": "a106488f2763660b6797f76332133765b0115047616cd6c7ed9ef6c2c17035f9"
+}

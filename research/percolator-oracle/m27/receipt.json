@@ -1,0 +1,4710 @@
+{
+ "schema": "crust/percolator-oracle-m27-model/v1",
+ "elf": {
+  "schema": "crust/percolator-oracle-m27-build/v1",
+  "upstream": "https://github.com/aeyakovenko/percolator-prog",
+  "commit": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+  "patched_source_sha256": "954698a3ae005c0dd7f6d83ed3f2c85f8b6391f907ac934cd2e3b094d7c9ac0c",
+  "cargo_lock_sha256": "bb321765510bfc99ba793f7de118baa23d628f41747348509a615e28c629371f",
+  "v3": {
+   "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+   "bytes": 1361688,
+   "sbpf": 3,
+   "tools": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3 -- --locked"
+  },
+  "v0": {
+   "sha256": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f",
+   "bytes": 1458760,
+   "sbpf": 0,
+   "tools": "cargo-build-sbf 4.6.0, platform tools v1.52, --arch v0 -- --locked"
+  },
+  "upstream v3": {
+   "sha256": "ac0907b074dc992508bb04e1efafd10f2ef2c84891cddbb385e1908539b7627a",
+   "bytes": 1354568,
+   "sbpf": 3,
+   "tools": "M26"
+  }
+ },
+ "runtime": "Solders LiteSVM 0.29.0",
+ "seed": 27,
+ "random_cranks": {
+  "runs": 600,
+  "cranks": 36000,
+  "results": {
+   "15": 30,
+   "26": 10460,
+   "27": 10963,
+   "28": 2840,
+   "29": 1332,
+   "IllegalOwner": 1495,
+   "InvalidAccountData": 1006,
+   "None": 7874
+  },
+  "accepted": {
+   "new price": 5926,
+   "same price again": 1948
+  },
+  "beside_the_m22_gate": {
+   "both take the price": 3314,
+   "neither takes a new price": 30074,
+   "only the wrapper takes the price (gate: 1)": 611,
+   "only the wrapper takes the price (gate: 6006)": 2001
+  }
+ },
+ "traders": {
+  "catch_up_from_slot": 1,
+  "catch_up_to_slot": 421,
+  "catch_up_cranks": 105,
+  "short_side_paid": 967278795,
+  "steps": [
+   {
+    "name": "mint",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "units": 351,
+    "v0_units": 351
+   },
+   {
+    "name": "market account",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "8eee63f4ef68bbea3f9d8d040f88eab258aa397943d7526f9c693d9402a2f850",
+    "units": 150,
+    "v0_units": 150
+   },
+   {
+    "name": "init market",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "3915c115a5deb22423ac5c298e184baf3cd73fd267054aaa5116c06a19bff3e9",
+    "units": 4956,
+    "v0_units": 5208
+   },
+   {
+    "name": "feed with M24's window of 60 slots",
+    "slot": 1,
+    "seconds": 0,
+    "error": 9,
+    "accounts_sha256": "3915c115a5deb22423ac5c298e184baf3cd73fd267054aaa5116c06a19bff3e9",
+    "units": 1606,
+    "v0_units": 1738
+   },
+   {
+    "name": "feed without a confidence limit",
+    "slot": 1,
+    "seconds": 0,
+    "error": 9,
+    "accounts_sha256": "3915c115a5deb22423ac5c298e184baf3cd73fd267054aaa5116c06a19bff3e9",
+    "units": 1605,
+    "v0_units": 1737
+   },
+   {
+    "name": "feed with a confidence limit of 0.51%",
+    "slot": 1,
+    "seconds": 0,
+    "error": 9,
+    "accounts_sha256": "3915c115a5deb22423ac5c298e184baf3cd73fd267054aaa5116c06a19bff3e9",
+    "units": 1605,
+    "v0_units": 1737
+   },
+   {
+    "name": "feed",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "be167076b54a1027e9a5b64c3cdebd7a2b5486b42b93b963e6638ca218747111",
+    "units": 5889,
+    "v0_units": 6340
+   },
+   {
+    "name": "vault",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "be167076b54a1027e9a5b64c3cdebd7a2b5486b42b93b963e6638ca218747111",
+    "units": 13487,
+    "v0_units": 13487
+   },
+   {
+    "name": "long side: test tokens",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "01a77719a2453ede07730e4f5623352b13dc0bf0458d222ad9c59f27bdbba8fd",
+    "units": 504,
+    "v0_units": 504
+   },
+   {
+    "name": "long side: portfolio account",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "80f3b13b85b42aafb9b5ba4262da7caad0de832faa1b265de3609d713a37bf20",
+    "units": 150,
+    "v0_units": 150
+   },
+   {
+    "name": "long side: portfolio",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "f9134d90ed777d17fe03a8d1b74e5e6104cf2344f96a62934aefb09101d31b81",
+    "units": 28120,
+    "v0_units": 27820
+   },
+   {
+    "name": "long side: deposit",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "694e1c3cef94559e346dd80c60efae02ef1f26a02c67def045d9d3e8444f2c2a",
+    "units": 37639,
+    "v0_units": 37898
+   },
+   {
+    "name": "short side: test tokens",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "95df75a84f8e9503540916beae01cc8d6e16e5a5730932be76cc90788891e2c6",
+    "units": 504,
+    "v0_units": 504
+   },
+   {
+    "name": "short side: portfolio account",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "15c78ae98d298e7cd54237419bcf72b9b5275859813ac74a124f43ff84cce953",
+    "units": 150,
+    "v0_units": 150
+   },
+   {
+    "name": "short side: portfolio",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "0513be44af9b8d073c073536e9703e85cfc362ad5b37b6cfdcd4655b6433af26",
+    "units": 28118,
+    "v0_units": 27818
+   },
+   {
+    "name": "short side: deposit",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "9804b962e72f1641906536b5639f4ef4e187f6896b6c9f4c147fa8d632a78703",
+    "units": 37639,
+    "v0_units": 37898
+   },
+   {
+    "name": "keeper: portfolio account",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "cae97266a58d2500ad0f4e7227759daee62003aac20cc46ec35b8c801230a284",
+    "units": 150,
+    "v0_units": 150
+   },
+   {
+    "name": "keeper: empty portfolio",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "f6153f578195c3aec0101aeac2523edd60be0d9b7a353ca20ae3b198ac981d05",
+    "units": 28118,
+    "v0_units": 27818
+   },
+   {
+    "name": "trade before an exit is configured",
+    "slot": 1,
+    "seconds": 0,
+    "error": 27,
+    "accounts_sha256": "f6153f578195c3aec0101aeac2523edd60be0d9b7a353ca20ae3b198ac981d05",
+    "units": 11879,
+    "v0_units": 12062
+   },
+   {
+    "name": "configure the exit",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "2ea9b2b283b4bf808db64c26c4b051d690d0e014e1058732600a98f3ed3cd89e",
+    "units": 1984,
+    "v0_units": 2109
+   },
+   {
+    "name": "open 10 units",
+    "slot": 1,
+    "seconds": 0,
+    "error": null,
+    "accounts_sha256": "cd19050770c4d9138a2e4883086d0e7d8ee9c1a240a90fe336b2cbfcc33c9d0e",
+    "units": 132920,
+    "v0_units": 135788
+   },
+   {
+    "name": "price 30 seconds old: buy more",
+    "slot": 70,
+    "seconds": 30,
+    "error": null,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 168453,
+    "v0_units": 173809
+   },
+   {
+    "name": "price 31 seconds old: buy more",
+    "slot": 72,
+    "seconds": 31,
+    "error": 27,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "price 31 seconds old: sell some",
+    "slot": 72,
+    "seconds": 31,
+    "error": 27,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "price 31 seconds old: reduce alone",
+    "slot": 72,
+    "seconds": 31,
+    "error": 21,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "price 31 seconds old: crank with the old price",
+    "slot": 72,
+    "seconds": 31,
+    "error": 27,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 18211,
+    "v0_units": 19068
+   },
+   {
+    "name": "price 170 seconds old: buy more",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "price 170 seconds old: sell some",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "price 170 seconds old: reduce alone",
+    "slot": 400,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "price 170 seconds old: crank with the old price",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "17a5be40ac27a5e82630b1ed02223b91311afc4d005554b47a0d5f2d87240206",
+    "units": 18211,
+    "v0_units": 19068
+   },
+   {
+    "name": "catch-up, crank 1",
+    "slot": 400,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "8f6e6b77d78ddc85bec176ea32d669e4bcbf5cc654d0a1d83954662b359b88ae",
+    "units": 24603,
+    "v0_units": 26473
+   },
+   {
+    "name": "after crank 1 of the catch-up: buy more",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "8f6e6b77d78ddc85bec176ea32d669e4bcbf5cc654d0a1d83954662b359b88ae",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 1 of the catch-up: sell some",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "8f6e6b77d78ddc85bec176ea32d669e4bcbf5cc654d0a1d83954662b359b88ae",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 1 of the catch-up: reduce alone",
+    "slot": 400,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "8f6e6b77d78ddc85bec176ea32d669e4bcbf5cc654d0a1d83954662b359b88ae",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 2",
+    "slot": 400,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "3b9cbf24a410cea188d3e91649056c01678243722a58cd9c85f24e675b94f711",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 2 of the catch-up: buy more",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "3b9cbf24a410cea188d3e91649056c01678243722a58cd9c85f24e675b94f711",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 2 of the catch-up: sell some",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "3b9cbf24a410cea188d3e91649056c01678243722a58cd9c85f24e675b94f711",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 2 of the catch-up: reduce alone",
+    "slot": 400,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "3b9cbf24a410cea188d3e91649056c01678243722a58cd9c85f24e675b94f711",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 3",
+    "slot": 400,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "909eb64f9d4a9ea3fa66950a897c866eba5828b21b7f4c7a9751b38735ef66ff",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 3 of the catch-up: buy more",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "909eb64f9d4a9ea3fa66950a897c866eba5828b21b7f4c7a9751b38735ef66ff",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 3 of the catch-up: sell some",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "909eb64f9d4a9ea3fa66950a897c866eba5828b21b7f4c7a9751b38735ef66ff",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 3 of the catch-up: reduce alone",
+    "slot": 400,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "909eb64f9d4a9ea3fa66950a897c866eba5828b21b7f4c7a9751b38735ef66ff",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 4",
+    "slot": 400,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "27a3d06e006f2e67cc38800309735fa865789f12ab384f1cdd060fb68ebc4938",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 4 of the catch-up: buy more",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "27a3d06e006f2e67cc38800309735fa865789f12ab384f1cdd060fb68ebc4938",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 4 of the catch-up: sell some",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "27a3d06e006f2e67cc38800309735fa865789f12ab384f1cdd060fb68ebc4938",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 4 of the catch-up: reduce alone",
+    "slot": 400,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "27a3d06e006f2e67cc38800309735fa865789f12ab384f1cdd060fb68ebc4938",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 5",
+    "slot": 400,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "060c5719f3f7caa378fa9f2bdcc6f58f5ed2e7382d3fdd8cd182b74bea6f464b",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 5 of the catch-up: buy more",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "060c5719f3f7caa378fa9f2bdcc6f58f5ed2e7382d3fdd8cd182b74bea6f464b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 5 of the catch-up: sell some",
+    "slot": 400,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "060c5719f3f7caa378fa9f2bdcc6f58f5ed2e7382d3fdd8cd182b74bea6f464b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 5 of the catch-up: reduce alone",
+    "slot": 400,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "060c5719f3f7caa378fa9f2bdcc6f58f5ed2e7382d3fdd8cd182b74bea6f464b",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 6",
+    "slot": 401,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "879fdf1fbeae80b1b008ec644a8773e4f724fe5cd19760a69ea879c2ba2c1375",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 6 of the catch-up: buy more",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "879fdf1fbeae80b1b008ec644a8773e4f724fe5cd19760a69ea879c2ba2c1375",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 6 of the catch-up: sell some",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "879fdf1fbeae80b1b008ec644a8773e4f724fe5cd19760a69ea879c2ba2c1375",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 6 of the catch-up: reduce alone",
+    "slot": 401,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "879fdf1fbeae80b1b008ec644a8773e4f724fe5cd19760a69ea879c2ba2c1375",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 7",
+    "slot": 401,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "a134483c13a7b53dce4502c1c6870507440b6becf29773744b675a342f984288",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 7 of the catch-up: buy more",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "a134483c13a7b53dce4502c1c6870507440b6becf29773744b675a342f984288",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 7 of the catch-up: sell some",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "a134483c13a7b53dce4502c1c6870507440b6becf29773744b675a342f984288",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 7 of the catch-up: reduce alone",
+    "slot": 401,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "a134483c13a7b53dce4502c1c6870507440b6becf29773744b675a342f984288",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 8",
+    "slot": 401,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "24d75f1f8f4c435956831cb78e279b2f07ece9bc19bca88615d9d401322b0266",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 8 of the catch-up: buy more",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "24d75f1f8f4c435956831cb78e279b2f07ece9bc19bca88615d9d401322b0266",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 8 of the catch-up: sell some",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "24d75f1f8f4c435956831cb78e279b2f07ece9bc19bca88615d9d401322b0266",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 8 of the catch-up: reduce alone",
+    "slot": 401,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "24d75f1f8f4c435956831cb78e279b2f07ece9bc19bca88615d9d401322b0266",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 9",
+    "slot": 401,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "3fc7d9052f47c337cf94354deb2fb89f55854273f6be7f5f24c386ab123a743b",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 9 of the catch-up: buy more",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "3fc7d9052f47c337cf94354deb2fb89f55854273f6be7f5f24c386ab123a743b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 9 of the catch-up: sell some",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "3fc7d9052f47c337cf94354deb2fb89f55854273f6be7f5f24c386ab123a743b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 9 of the catch-up: reduce alone",
+    "slot": 401,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "3fc7d9052f47c337cf94354deb2fb89f55854273f6be7f5f24c386ab123a743b",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 10",
+    "slot": 401,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "ad780574fb084a333b4dc25e67c4fea23b2645d82a87a678743bf156badfbfc5",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 10 of the catch-up: buy more",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "ad780574fb084a333b4dc25e67c4fea23b2645d82a87a678743bf156badfbfc5",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 10 of the catch-up: sell some",
+    "slot": 401,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "ad780574fb084a333b4dc25e67c4fea23b2645d82a87a678743bf156badfbfc5",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 10 of the catch-up: reduce alone",
+    "slot": 401,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "ad780574fb084a333b4dc25e67c4fea23b2645d82a87a678743bf156badfbfc5",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 11",
+    "slot": 402,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "2f8991d155d319ca76eca4550d8932fa0688c6560446d5ae32f39639963175f2",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 11 of the catch-up: buy more",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "2f8991d155d319ca76eca4550d8932fa0688c6560446d5ae32f39639963175f2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 11 of the catch-up: sell some",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "2f8991d155d319ca76eca4550d8932fa0688c6560446d5ae32f39639963175f2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 11 of the catch-up: reduce alone",
+    "slot": 402,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "2f8991d155d319ca76eca4550d8932fa0688c6560446d5ae32f39639963175f2",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 12",
+    "slot": 402,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "d570d1861c7d4b4a065f8fcdd5f382c2ef47819b320e525f9071e26a0b0935af",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 12 of the catch-up: buy more",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "d570d1861c7d4b4a065f8fcdd5f382c2ef47819b320e525f9071e26a0b0935af",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 12 of the catch-up: sell some",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "d570d1861c7d4b4a065f8fcdd5f382c2ef47819b320e525f9071e26a0b0935af",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 12 of the catch-up: reduce alone",
+    "slot": 402,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "d570d1861c7d4b4a065f8fcdd5f382c2ef47819b320e525f9071e26a0b0935af",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 13",
+    "slot": 402,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "44e7873316bca27bb8e60559954afafefb73fc3aae28b1f3f65a1e86e4e06eb8",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 13 of the catch-up: buy more",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "44e7873316bca27bb8e60559954afafefb73fc3aae28b1f3f65a1e86e4e06eb8",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 13 of the catch-up: sell some",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "44e7873316bca27bb8e60559954afafefb73fc3aae28b1f3f65a1e86e4e06eb8",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 13 of the catch-up: reduce alone",
+    "slot": 402,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "44e7873316bca27bb8e60559954afafefb73fc3aae28b1f3f65a1e86e4e06eb8",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 14",
+    "slot": 402,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "45f0bff894fe6406b4a1303021acc211152f903c8b6f646618661066ed2a27e7",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 14 of the catch-up: buy more",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "45f0bff894fe6406b4a1303021acc211152f903c8b6f646618661066ed2a27e7",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 14 of the catch-up: sell some",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "45f0bff894fe6406b4a1303021acc211152f903c8b6f646618661066ed2a27e7",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 14 of the catch-up: reduce alone",
+    "slot": 402,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "45f0bff894fe6406b4a1303021acc211152f903c8b6f646618661066ed2a27e7",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 15",
+    "slot": 402,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "4057780bdb5bc5abb1402d6af5fff17545d8ae8aa5ffb214597f146867b9839f",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 15 of the catch-up: buy more",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "4057780bdb5bc5abb1402d6af5fff17545d8ae8aa5ffb214597f146867b9839f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 15 of the catch-up: sell some",
+    "slot": 402,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "4057780bdb5bc5abb1402d6af5fff17545d8ae8aa5ffb214597f146867b9839f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 15 of the catch-up: reduce alone",
+    "slot": 402,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "4057780bdb5bc5abb1402d6af5fff17545d8ae8aa5ffb214597f146867b9839f",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 16",
+    "slot": 403,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "563ce4e42abc6f8824409368f772c9c0bcbf0d03f0ad8502c6b890351b4171e6",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 16 of the catch-up: buy more",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "563ce4e42abc6f8824409368f772c9c0bcbf0d03f0ad8502c6b890351b4171e6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 16 of the catch-up: sell some",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "563ce4e42abc6f8824409368f772c9c0bcbf0d03f0ad8502c6b890351b4171e6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 16 of the catch-up: reduce alone",
+    "slot": 403,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "563ce4e42abc6f8824409368f772c9c0bcbf0d03f0ad8502c6b890351b4171e6",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 17",
+    "slot": 403,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "8fb685da5016d68910238d3d967a3a1d1b293cea5c1026f21fdc3f1176581b7f",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 17 of the catch-up: buy more",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "8fb685da5016d68910238d3d967a3a1d1b293cea5c1026f21fdc3f1176581b7f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 17 of the catch-up: sell some",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "8fb685da5016d68910238d3d967a3a1d1b293cea5c1026f21fdc3f1176581b7f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 17 of the catch-up: reduce alone",
+    "slot": 403,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "8fb685da5016d68910238d3d967a3a1d1b293cea5c1026f21fdc3f1176581b7f",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 18",
+    "slot": 403,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "ea8e794693d1e0e475864b23735fc485eb7a9351ac1b28f06424284f30d164d8",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 18 of the catch-up: buy more",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "ea8e794693d1e0e475864b23735fc485eb7a9351ac1b28f06424284f30d164d8",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 18 of the catch-up: sell some",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "ea8e794693d1e0e475864b23735fc485eb7a9351ac1b28f06424284f30d164d8",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 18 of the catch-up: reduce alone",
+    "slot": 403,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "ea8e794693d1e0e475864b23735fc485eb7a9351ac1b28f06424284f30d164d8",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 19",
+    "slot": 403,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "636125310590aca4aa9bdd37b967f5169696146f3f1c04bebd46acbfff65e897",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 19 of the catch-up: buy more",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "636125310590aca4aa9bdd37b967f5169696146f3f1c04bebd46acbfff65e897",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 19 of the catch-up: sell some",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "636125310590aca4aa9bdd37b967f5169696146f3f1c04bebd46acbfff65e897",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 19 of the catch-up: reduce alone",
+    "slot": 403,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "636125310590aca4aa9bdd37b967f5169696146f3f1c04bebd46acbfff65e897",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 20",
+    "slot": 403,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "679390c01b88b874ce23f09b724bf4efa30821008000a46e775422c9302c2b52",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 20 of the catch-up: buy more",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "679390c01b88b874ce23f09b724bf4efa30821008000a46e775422c9302c2b52",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 20 of the catch-up: sell some",
+    "slot": 403,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "679390c01b88b874ce23f09b724bf4efa30821008000a46e775422c9302c2b52",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 20 of the catch-up: reduce alone",
+    "slot": 403,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "679390c01b88b874ce23f09b724bf4efa30821008000a46e775422c9302c2b52",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 21",
+    "slot": 404,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "19b4cb6ac0c3eb286eff32cb580d793824c1813da77cd9437759b572c870a130",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 21 of the catch-up: buy more",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "19b4cb6ac0c3eb286eff32cb580d793824c1813da77cd9437759b572c870a130",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 21 of the catch-up: sell some",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "19b4cb6ac0c3eb286eff32cb580d793824c1813da77cd9437759b572c870a130",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 21 of the catch-up: reduce alone",
+    "slot": 404,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "19b4cb6ac0c3eb286eff32cb580d793824c1813da77cd9437759b572c870a130",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 22",
+    "slot": 404,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "e203ac615eeef1796ab878cfe14fa291f1dfd9851bd05be5ad68c89c95356867",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 22 of the catch-up: buy more",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "e203ac615eeef1796ab878cfe14fa291f1dfd9851bd05be5ad68c89c95356867",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 22 of the catch-up: sell some",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "e203ac615eeef1796ab878cfe14fa291f1dfd9851bd05be5ad68c89c95356867",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 22 of the catch-up: reduce alone",
+    "slot": 404,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "e203ac615eeef1796ab878cfe14fa291f1dfd9851bd05be5ad68c89c95356867",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 23",
+    "slot": 404,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "36641e7b6975e6a57897dd5a7fb262f7701e1efa3b4faa43ab5264e5cd33b08f",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 23 of the catch-up: buy more",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "36641e7b6975e6a57897dd5a7fb262f7701e1efa3b4faa43ab5264e5cd33b08f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 23 of the catch-up: sell some",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "36641e7b6975e6a57897dd5a7fb262f7701e1efa3b4faa43ab5264e5cd33b08f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 23 of the catch-up: reduce alone",
+    "slot": 404,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "36641e7b6975e6a57897dd5a7fb262f7701e1efa3b4faa43ab5264e5cd33b08f",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 24",
+    "slot": 404,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "fd84a1101ff87e21b8000562fd784a75d7e5f50bd465cedb635c4b7220ae8afd",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 24 of the catch-up: buy more",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "fd84a1101ff87e21b8000562fd784a75d7e5f50bd465cedb635c4b7220ae8afd",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 24 of the catch-up: sell some",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "fd84a1101ff87e21b8000562fd784a75d7e5f50bd465cedb635c4b7220ae8afd",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 24 of the catch-up: reduce alone",
+    "slot": 404,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "fd84a1101ff87e21b8000562fd784a75d7e5f50bd465cedb635c4b7220ae8afd",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 25",
+    "slot": 404,
+    "seconds": 170,
+    "error": null,
+    "accounts_sha256": "f1c72c7dec7285004ce24abd049b32845d45b70d86e237c7d0c9f89235f22592",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 25 of the catch-up: buy more",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "f1c72c7dec7285004ce24abd049b32845d45b70d86e237c7d0c9f89235f22592",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 25 of the catch-up: sell some",
+    "slot": 404,
+    "seconds": 170,
+    "error": 27,
+    "accounts_sha256": "f1c72c7dec7285004ce24abd049b32845d45b70d86e237c7d0c9f89235f22592",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 25 of the catch-up: reduce alone",
+    "slot": 404,
+    "seconds": 170,
+    "error": 21,
+    "accounts_sha256": "f1c72c7dec7285004ce24abd049b32845d45b70d86e237c7d0c9f89235f22592",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 26",
+    "slot": 405,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "f250a6c078da2ecea85e2d31f01ed2190a3c0596223153e056415280bc1373b0",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 26 of the catch-up: buy more",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "f250a6c078da2ecea85e2d31f01ed2190a3c0596223153e056415280bc1373b0",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 26 of the catch-up: sell some",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "f250a6c078da2ecea85e2d31f01ed2190a3c0596223153e056415280bc1373b0",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 26 of the catch-up: reduce alone",
+    "slot": 405,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "f250a6c078da2ecea85e2d31f01ed2190a3c0596223153e056415280bc1373b0",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 27",
+    "slot": 405,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "76cbc59025258dc1c45b5911442d291520e7d46719bcb88ffece9523cd18c394",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 27 of the catch-up: buy more",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "76cbc59025258dc1c45b5911442d291520e7d46719bcb88ffece9523cd18c394",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 27 of the catch-up: sell some",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "76cbc59025258dc1c45b5911442d291520e7d46719bcb88ffece9523cd18c394",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 27 of the catch-up: reduce alone",
+    "slot": 405,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "76cbc59025258dc1c45b5911442d291520e7d46719bcb88ffece9523cd18c394",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 28",
+    "slot": 405,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "0cd0fde614f6d8ace3231819bbebdc59e2cd36dbeb62a520c060541b2d7dfaad",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 28 of the catch-up: buy more",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "0cd0fde614f6d8ace3231819bbebdc59e2cd36dbeb62a520c060541b2d7dfaad",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 28 of the catch-up: sell some",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "0cd0fde614f6d8ace3231819bbebdc59e2cd36dbeb62a520c060541b2d7dfaad",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 28 of the catch-up: reduce alone",
+    "slot": 405,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "0cd0fde614f6d8ace3231819bbebdc59e2cd36dbeb62a520c060541b2d7dfaad",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 29",
+    "slot": 405,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "ca000cfec00111fa2d83466a95e04d062e3b236156d91bc7433875c1532e4587",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 29 of the catch-up: buy more",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "ca000cfec00111fa2d83466a95e04d062e3b236156d91bc7433875c1532e4587",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 29 of the catch-up: sell some",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "ca000cfec00111fa2d83466a95e04d062e3b236156d91bc7433875c1532e4587",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 29 of the catch-up: reduce alone",
+    "slot": 405,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "ca000cfec00111fa2d83466a95e04d062e3b236156d91bc7433875c1532e4587",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 30",
+    "slot": 405,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "6c2c0442aff90286c4f4ab39d0b6ae91389d9edbacb8bb391b662b8995b6fc1e",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 30 of the catch-up: buy more",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "6c2c0442aff90286c4f4ab39d0b6ae91389d9edbacb8bb391b662b8995b6fc1e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 30 of the catch-up: sell some",
+    "slot": 405,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "6c2c0442aff90286c4f4ab39d0b6ae91389d9edbacb8bb391b662b8995b6fc1e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 30 of the catch-up: reduce alone",
+    "slot": 405,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "6c2c0442aff90286c4f4ab39d0b6ae91389d9edbacb8bb391b662b8995b6fc1e",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 31",
+    "slot": 406,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "bfeeccde893876798a915adac2d5bf50c94da6719dff74bbaa0500f8ea81b804",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 31 of the catch-up: buy more",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "bfeeccde893876798a915adac2d5bf50c94da6719dff74bbaa0500f8ea81b804",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 31 of the catch-up: sell some",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "bfeeccde893876798a915adac2d5bf50c94da6719dff74bbaa0500f8ea81b804",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 31 of the catch-up: reduce alone",
+    "slot": 406,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "bfeeccde893876798a915adac2d5bf50c94da6719dff74bbaa0500f8ea81b804",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 32",
+    "slot": 406,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "aa688cbca19f1d6a3544b7beb7493e5e29bfa864dec9e8d51fde47740c774e38",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 32 of the catch-up: buy more",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "aa688cbca19f1d6a3544b7beb7493e5e29bfa864dec9e8d51fde47740c774e38",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 32 of the catch-up: sell some",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "aa688cbca19f1d6a3544b7beb7493e5e29bfa864dec9e8d51fde47740c774e38",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 32 of the catch-up: reduce alone",
+    "slot": 406,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "aa688cbca19f1d6a3544b7beb7493e5e29bfa864dec9e8d51fde47740c774e38",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 33",
+    "slot": 406,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "c6b84fc999d0917e3d4fd6ef3208a58a760c855cf84850028b3854c44b1a2762",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 33 of the catch-up: buy more",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c6b84fc999d0917e3d4fd6ef3208a58a760c855cf84850028b3854c44b1a2762",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 33 of the catch-up: sell some",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c6b84fc999d0917e3d4fd6ef3208a58a760c855cf84850028b3854c44b1a2762",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 33 of the catch-up: reduce alone",
+    "slot": 406,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "c6b84fc999d0917e3d4fd6ef3208a58a760c855cf84850028b3854c44b1a2762",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 34",
+    "slot": 406,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "8aa4c74b5b59e6849e93fac63ecd55ea5ad56472d1818ef48115ad60aceb057f",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 34 of the catch-up: buy more",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "8aa4c74b5b59e6849e93fac63ecd55ea5ad56472d1818ef48115ad60aceb057f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 34 of the catch-up: sell some",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "8aa4c74b5b59e6849e93fac63ecd55ea5ad56472d1818ef48115ad60aceb057f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 34 of the catch-up: reduce alone",
+    "slot": 406,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "8aa4c74b5b59e6849e93fac63ecd55ea5ad56472d1818ef48115ad60aceb057f",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 35",
+    "slot": 406,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "4ec6833a2f3e7fec7f942c2763b8d1b0736aec8beb2240f0d37a0c70fb0d6289",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 35 of the catch-up: buy more",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "4ec6833a2f3e7fec7f942c2763b8d1b0736aec8beb2240f0d37a0c70fb0d6289",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 35 of the catch-up: sell some",
+    "slot": 406,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "4ec6833a2f3e7fec7f942c2763b8d1b0736aec8beb2240f0d37a0c70fb0d6289",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 35 of the catch-up: reduce alone",
+    "slot": 406,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "4ec6833a2f3e7fec7f942c2763b8d1b0736aec8beb2240f0d37a0c70fb0d6289",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 36",
+    "slot": 407,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "d79fc2435712e59122939e6fbacdbe627c6dfd346c1e4f470cd8aaaab904f334",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 36 of the catch-up: buy more",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "d79fc2435712e59122939e6fbacdbe627c6dfd346c1e4f470cd8aaaab904f334",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 36 of the catch-up: sell some",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "d79fc2435712e59122939e6fbacdbe627c6dfd346c1e4f470cd8aaaab904f334",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 36 of the catch-up: reduce alone",
+    "slot": 407,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "d79fc2435712e59122939e6fbacdbe627c6dfd346c1e4f470cd8aaaab904f334",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 37",
+    "slot": 407,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "1647b4aacc684a363200d5fb051bd17f3b003a21bd541c3448f3807023c9f8c9",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 37 of the catch-up: buy more",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "1647b4aacc684a363200d5fb051bd17f3b003a21bd541c3448f3807023c9f8c9",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 37 of the catch-up: sell some",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "1647b4aacc684a363200d5fb051bd17f3b003a21bd541c3448f3807023c9f8c9",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 37 of the catch-up: reduce alone",
+    "slot": 407,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "1647b4aacc684a363200d5fb051bd17f3b003a21bd541c3448f3807023c9f8c9",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 38",
+    "slot": 407,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "c8381c7672b5d5cd167cc6189430a2608a68f3874fa260aa353a2ef9e9a57d58",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 38 of the catch-up: buy more",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c8381c7672b5d5cd167cc6189430a2608a68f3874fa260aa353a2ef9e9a57d58",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 38 of the catch-up: sell some",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c8381c7672b5d5cd167cc6189430a2608a68f3874fa260aa353a2ef9e9a57d58",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 38 of the catch-up: reduce alone",
+    "slot": 407,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "c8381c7672b5d5cd167cc6189430a2608a68f3874fa260aa353a2ef9e9a57d58",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 39",
+    "slot": 407,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "8f7bc8830217f0de8f751e8f7bea055e402254b428476a42ba096f1d2d9d5523",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 39 of the catch-up: buy more",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "8f7bc8830217f0de8f751e8f7bea055e402254b428476a42ba096f1d2d9d5523",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 39 of the catch-up: sell some",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "8f7bc8830217f0de8f751e8f7bea055e402254b428476a42ba096f1d2d9d5523",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 39 of the catch-up: reduce alone",
+    "slot": 407,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "8f7bc8830217f0de8f751e8f7bea055e402254b428476a42ba096f1d2d9d5523",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 40",
+    "slot": 407,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "17c8907272db68cc038c5ed694a591bd6d9cc2391ec8c5f6a6e30a308a7cfe9f",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 40 of the catch-up: buy more",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "17c8907272db68cc038c5ed694a591bd6d9cc2391ec8c5f6a6e30a308a7cfe9f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 40 of the catch-up: sell some",
+    "slot": 407,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "17c8907272db68cc038c5ed694a591bd6d9cc2391ec8c5f6a6e30a308a7cfe9f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 40 of the catch-up: reduce alone",
+    "slot": 407,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "17c8907272db68cc038c5ed694a591bd6d9cc2391ec8c5f6a6e30a308a7cfe9f",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 41",
+    "slot": 408,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "432098c6cf8f65a198084867ddf60bf66ad9d383bfc69fb5ca4d1a7ff0545ca9",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 41 of the catch-up: buy more",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "432098c6cf8f65a198084867ddf60bf66ad9d383bfc69fb5ca4d1a7ff0545ca9",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 41 of the catch-up: sell some",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "432098c6cf8f65a198084867ddf60bf66ad9d383bfc69fb5ca4d1a7ff0545ca9",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 41 of the catch-up: reduce alone",
+    "slot": 408,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "432098c6cf8f65a198084867ddf60bf66ad9d383bfc69fb5ca4d1a7ff0545ca9",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 42",
+    "slot": 408,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "c05b04588b154897cb13b71df851ae7069786637930fbae41e64109b75ece163",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 42 of the catch-up: buy more",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c05b04588b154897cb13b71df851ae7069786637930fbae41e64109b75ece163",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 42 of the catch-up: sell some",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c05b04588b154897cb13b71df851ae7069786637930fbae41e64109b75ece163",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 42 of the catch-up: reduce alone",
+    "slot": 408,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "c05b04588b154897cb13b71df851ae7069786637930fbae41e64109b75ece163",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 43",
+    "slot": 408,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "d369d67a986718fd1c229eb368c55fa7aff19893c9ce9e0143da7e24ad55a71c",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 43 of the catch-up: buy more",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "d369d67a986718fd1c229eb368c55fa7aff19893c9ce9e0143da7e24ad55a71c",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 43 of the catch-up: sell some",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "d369d67a986718fd1c229eb368c55fa7aff19893c9ce9e0143da7e24ad55a71c",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 43 of the catch-up: reduce alone",
+    "slot": 408,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "d369d67a986718fd1c229eb368c55fa7aff19893c9ce9e0143da7e24ad55a71c",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 44",
+    "slot": 408,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "a6901d539a930524e75ac74d5313d4cf243c03a44c883ea0abb7d2e3a7b3aa9a",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 44 of the catch-up: buy more",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "a6901d539a930524e75ac74d5313d4cf243c03a44c883ea0abb7d2e3a7b3aa9a",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 44 of the catch-up: sell some",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "a6901d539a930524e75ac74d5313d4cf243c03a44c883ea0abb7d2e3a7b3aa9a",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 44 of the catch-up: reduce alone",
+    "slot": 408,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "a6901d539a930524e75ac74d5313d4cf243c03a44c883ea0abb7d2e3a7b3aa9a",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 45",
+    "slot": 408,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "21cd9cad9802809a7fc123cf1b09383e80cd75a59e5061bf78affc023310ae00",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 45 of the catch-up: buy more",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "21cd9cad9802809a7fc123cf1b09383e80cd75a59e5061bf78affc023310ae00",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 45 of the catch-up: sell some",
+    "slot": 408,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "21cd9cad9802809a7fc123cf1b09383e80cd75a59e5061bf78affc023310ae00",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 45 of the catch-up: reduce alone",
+    "slot": 408,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "21cd9cad9802809a7fc123cf1b09383e80cd75a59e5061bf78affc023310ae00",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 46",
+    "slot": 409,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "7881d8da7013a7e0ff8c240cb5bf39b8962fc4e91b16b6b7ff9e326c883513ec",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 46 of the catch-up: buy more",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "7881d8da7013a7e0ff8c240cb5bf39b8962fc4e91b16b6b7ff9e326c883513ec",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 46 of the catch-up: sell some",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "7881d8da7013a7e0ff8c240cb5bf39b8962fc4e91b16b6b7ff9e326c883513ec",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 46 of the catch-up: reduce alone",
+    "slot": 409,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "7881d8da7013a7e0ff8c240cb5bf39b8962fc4e91b16b6b7ff9e326c883513ec",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 47",
+    "slot": 409,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "42662c1e072e86802d6cd586238d38986f1199fb9bbc0a532260b844adccdba2",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 47 of the catch-up: buy more",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "42662c1e072e86802d6cd586238d38986f1199fb9bbc0a532260b844adccdba2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 47 of the catch-up: sell some",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "42662c1e072e86802d6cd586238d38986f1199fb9bbc0a532260b844adccdba2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 47 of the catch-up: reduce alone",
+    "slot": 409,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "42662c1e072e86802d6cd586238d38986f1199fb9bbc0a532260b844adccdba2",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 48",
+    "slot": 409,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "c02602125857e8d2969866f81453a9891f5020c27b0163fc0b31949a26184b4e",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 48 of the catch-up: buy more",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c02602125857e8d2969866f81453a9891f5020c27b0163fc0b31949a26184b4e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 48 of the catch-up: sell some",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c02602125857e8d2969866f81453a9891f5020c27b0163fc0b31949a26184b4e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 48 of the catch-up: reduce alone",
+    "slot": 409,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "c02602125857e8d2969866f81453a9891f5020c27b0163fc0b31949a26184b4e",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 49",
+    "slot": 409,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "08e991adab2bd67b8d2ba2f6d6ef8bc8dde77005dae2bcadd85bda6fd034259e",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 49 of the catch-up: buy more",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "08e991adab2bd67b8d2ba2f6d6ef8bc8dde77005dae2bcadd85bda6fd034259e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 49 of the catch-up: sell some",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "08e991adab2bd67b8d2ba2f6d6ef8bc8dde77005dae2bcadd85bda6fd034259e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 49 of the catch-up: reduce alone",
+    "slot": 409,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "08e991adab2bd67b8d2ba2f6d6ef8bc8dde77005dae2bcadd85bda6fd034259e",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 50",
+    "slot": 409,
+    "seconds": 171,
+    "error": null,
+    "accounts_sha256": "c81c29ff75b2dbec861c54e172b10e94d8980dc3e078fe9ade89e0e5b34a6bad",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 50 of the catch-up: buy more",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c81c29ff75b2dbec861c54e172b10e94d8980dc3e078fe9ade89e0e5b34a6bad",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 50 of the catch-up: sell some",
+    "slot": 409,
+    "seconds": 171,
+    "error": 27,
+    "accounts_sha256": "c81c29ff75b2dbec861c54e172b10e94d8980dc3e078fe9ade89e0e5b34a6bad",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 50 of the catch-up: reduce alone",
+    "slot": 409,
+    "seconds": 171,
+    "error": 21,
+    "accounts_sha256": "c81c29ff75b2dbec861c54e172b10e94d8980dc3e078fe9ade89e0e5b34a6bad",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 51",
+    "slot": 410,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "f66fbb61fb9aad22a4d030e95cf403fead4417def71243dad1765b0587a74961",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 51 of the catch-up: buy more",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "f66fbb61fb9aad22a4d030e95cf403fead4417def71243dad1765b0587a74961",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 51 of the catch-up: sell some",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "f66fbb61fb9aad22a4d030e95cf403fead4417def71243dad1765b0587a74961",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 51 of the catch-up: reduce alone",
+    "slot": 410,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "f66fbb61fb9aad22a4d030e95cf403fead4417def71243dad1765b0587a74961",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 52",
+    "slot": 410,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "c04b1ab1c3bdd015bbb30d4795c7bb0e3af641c09375c8e0376dd2db506fa2bb",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 52 of the catch-up: buy more",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "c04b1ab1c3bdd015bbb30d4795c7bb0e3af641c09375c8e0376dd2db506fa2bb",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 52 of the catch-up: sell some",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "c04b1ab1c3bdd015bbb30d4795c7bb0e3af641c09375c8e0376dd2db506fa2bb",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 52 of the catch-up: reduce alone",
+    "slot": 410,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "c04b1ab1c3bdd015bbb30d4795c7bb0e3af641c09375c8e0376dd2db506fa2bb",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 53",
+    "slot": 410,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "013a7e3fd2426fd2aee9486cbbd0fe802f7b0340b0d407f3cdc996c74528ced9",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 53 of the catch-up: buy more",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "013a7e3fd2426fd2aee9486cbbd0fe802f7b0340b0d407f3cdc996c74528ced9",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 53 of the catch-up: sell some",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "013a7e3fd2426fd2aee9486cbbd0fe802f7b0340b0d407f3cdc996c74528ced9",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 53 of the catch-up: reduce alone",
+    "slot": 410,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "013a7e3fd2426fd2aee9486cbbd0fe802f7b0340b0d407f3cdc996c74528ced9",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 54",
+    "slot": 410,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "a9fac4546966a2c09523d6eca475359c843cf7c751af0e762d14d6b4783e0e0d",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 54 of the catch-up: buy more",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a9fac4546966a2c09523d6eca475359c843cf7c751af0e762d14d6b4783e0e0d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 54 of the catch-up: sell some",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a9fac4546966a2c09523d6eca475359c843cf7c751af0e762d14d6b4783e0e0d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 54 of the catch-up: reduce alone",
+    "slot": 410,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "a9fac4546966a2c09523d6eca475359c843cf7c751af0e762d14d6b4783e0e0d",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 55",
+    "slot": 410,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "5f609d450fb3b7b403a93cd7795d771e058cbd5ebbf4c512c44b452f0bbaab5e",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 55 of the catch-up: buy more",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "5f609d450fb3b7b403a93cd7795d771e058cbd5ebbf4c512c44b452f0bbaab5e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 55 of the catch-up: sell some",
+    "slot": 410,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "5f609d450fb3b7b403a93cd7795d771e058cbd5ebbf4c512c44b452f0bbaab5e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 55 of the catch-up: reduce alone",
+    "slot": 410,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "5f609d450fb3b7b403a93cd7795d771e058cbd5ebbf4c512c44b452f0bbaab5e",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 56",
+    "slot": 411,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "a4ee0705963721104f4835754adb376a0a42198519a224652d12928f8716e649",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 56 of the catch-up: buy more",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a4ee0705963721104f4835754adb376a0a42198519a224652d12928f8716e649",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 56 of the catch-up: sell some",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a4ee0705963721104f4835754adb376a0a42198519a224652d12928f8716e649",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 56 of the catch-up: reduce alone",
+    "slot": 411,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "a4ee0705963721104f4835754adb376a0a42198519a224652d12928f8716e649",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 57",
+    "slot": 411,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "a38c46150b331d9617cc47970d6888b986d2f2da8a2af938f7820b83f56aaa02",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 57 of the catch-up: buy more",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a38c46150b331d9617cc47970d6888b986d2f2da8a2af938f7820b83f56aaa02",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 57 of the catch-up: sell some",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a38c46150b331d9617cc47970d6888b986d2f2da8a2af938f7820b83f56aaa02",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 57 of the catch-up: reduce alone",
+    "slot": 411,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "a38c46150b331d9617cc47970d6888b986d2f2da8a2af938f7820b83f56aaa02",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 58",
+    "slot": 411,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "e1dbbfc4600a228cb46ae615cd8c27ef2f24ead418cec6a613587f2e16cf07c1",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 58 of the catch-up: buy more",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "e1dbbfc4600a228cb46ae615cd8c27ef2f24ead418cec6a613587f2e16cf07c1",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 58 of the catch-up: sell some",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "e1dbbfc4600a228cb46ae615cd8c27ef2f24ead418cec6a613587f2e16cf07c1",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 58 of the catch-up: reduce alone",
+    "slot": 411,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "e1dbbfc4600a228cb46ae615cd8c27ef2f24ead418cec6a613587f2e16cf07c1",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 59",
+    "slot": 411,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "80743623cf3b22161b731137345c528a0decd5c5d98f3bd98227222ec63b7d66",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 59 of the catch-up: buy more",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "80743623cf3b22161b731137345c528a0decd5c5d98f3bd98227222ec63b7d66",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 59 of the catch-up: sell some",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "80743623cf3b22161b731137345c528a0decd5c5d98f3bd98227222ec63b7d66",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 59 of the catch-up: reduce alone",
+    "slot": 411,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "80743623cf3b22161b731137345c528a0decd5c5d98f3bd98227222ec63b7d66",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 60",
+    "slot": 411,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "52ffdae41d5e949efa8cee00bfc804f73c8f819e588c54e66a5836a3ed884e83",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 60 of the catch-up: buy more",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "52ffdae41d5e949efa8cee00bfc804f73c8f819e588c54e66a5836a3ed884e83",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 60 of the catch-up: sell some",
+    "slot": 411,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "52ffdae41d5e949efa8cee00bfc804f73c8f819e588c54e66a5836a3ed884e83",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 60 of the catch-up: reduce alone",
+    "slot": 411,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "52ffdae41d5e949efa8cee00bfc804f73c8f819e588c54e66a5836a3ed884e83",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 61",
+    "slot": 412,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "a19f8852fc5b9c0bcffbb1215e052ca70f617d3ea3ee1082e5be75306331974b",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 61 of the catch-up: buy more",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a19f8852fc5b9c0bcffbb1215e052ca70f617d3ea3ee1082e5be75306331974b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 61 of the catch-up: sell some",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "a19f8852fc5b9c0bcffbb1215e052ca70f617d3ea3ee1082e5be75306331974b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 61 of the catch-up: reduce alone",
+    "slot": 412,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "a19f8852fc5b9c0bcffbb1215e052ca70f617d3ea3ee1082e5be75306331974b",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 62",
+    "slot": 412,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "deec97b3506a2137a0ed56014014dc468d558a0b3e5cb40fa19444f9f60a064e",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 62 of the catch-up: buy more",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "deec97b3506a2137a0ed56014014dc468d558a0b3e5cb40fa19444f9f60a064e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 62 of the catch-up: sell some",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "deec97b3506a2137a0ed56014014dc468d558a0b3e5cb40fa19444f9f60a064e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 62 of the catch-up: reduce alone",
+    "slot": 412,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "deec97b3506a2137a0ed56014014dc468d558a0b3e5cb40fa19444f9f60a064e",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 63",
+    "slot": 412,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "be84bb3eda0586ca11361836d13a17c7d23f304ddb5efd9e1870c7ec4a37cf39",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 63 of the catch-up: buy more",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "be84bb3eda0586ca11361836d13a17c7d23f304ddb5efd9e1870c7ec4a37cf39",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 63 of the catch-up: sell some",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "be84bb3eda0586ca11361836d13a17c7d23f304ddb5efd9e1870c7ec4a37cf39",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 63 of the catch-up: reduce alone",
+    "slot": 412,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "be84bb3eda0586ca11361836d13a17c7d23f304ddb5efd9e1870c7ec4a37cf39",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 64",
+    "slot": 412,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "ea4ca86a8682b7918b30151129de561885c46513faea2496c951f0e18f61328d",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 64 of the catch-up: buy more",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "ea4ca86a8682b7918b30151129de561885c46513faea2496c951f0e18f61328d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 64 of the catch-up: sell some",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "ea4ca86a8682b7918b30151129de561885c46513faea2496c951f0e18f61328d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 64 of the catch-up: reduce alone",
+    "slot": 412,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "ea4ca86a8682b7918b30151129de561885c46513faea2496c951f0e18f61328d",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 65",
+    "slot": 412,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "0b8a4c6f46576373bc33b5a80960ff1862b0b8262f6588121f5bdfa9d7343362",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 65 of the catch-up: buy more",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "0b8a4c6f46576373bc33b5a80960ff1862b0b8262f6588121f5bdfa9d7343362",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 65 of the catch-up: sell some",
+    "slot": 412,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "0b8a4c6f46576373bc33b5a80960ff1862b0b8262f6588121f5bdfa9d7343362",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 65 of the catch-up: reduce alone",
+    "slot": 412,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "0b8a4c6f46576373bc33b5a80960ff1862b0b8262f6588121f5bdfa9d7343362",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 66",
+    "slot": 413,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "bf5d1ba68390073dd034f5c32509fffd32d8f990e2fefb5d5d132a3e2794b6f2",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 66 of the catch-up: buy more",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "bf5d1ba68390073dd034f5c32509fffd32d8f990e2fefb5d5d132a3e2794b6f2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 66 of the catch-up: sell some",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "bf5d1ba68390073dd034f5c32509fffd32d8f990e2fefb5d5d132a3e2794b6f2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 66 of the catch-up: reduce alone",
+    "slot": 413,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "bf5d1ba68390073dd034f5c32509fffd32d8f990e2fefb5d5d132a3e2794b6f2",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 67",
+    "slot": 413,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "2eb61072101a16432f31f9c2a3b3c630e5b35001142f670b744f227b1cb3e069",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 67 of the catch-up: buy more",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "2eb61072101a16432f31f9c2a3b3c630e5b35001142f670b744f227b1cb3e069",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 67 of the catch-up: sell some",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "2eb61072101a16432f31f9c2a3b3c630e5b35001142f670b744f227b1cb3e069",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 67 of the catch-up: reduce alone",
+    "slot": 413,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "2eb61072101a16432f31f9c2a3b3c630e5b35001142f670b744f227b1cb3e069",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 68",
+    "slot": 413,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "dd5ebe293f89c59d3f6befa5864db14db3c52b6235861158be1ce63524b26968",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 68 of the catch-up: buy more",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "dd5ebe293f89c59d3f6befa5864db14db3c52b6235861158be1ce63524b26968",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 68 of the catch-up: sell some",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "dd5ebe293f89c59d3f6befa5864db14db3c52b6235861158be1ce63524b26968",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 68 of the catch-up: reduce alone",
+    "slot": 413,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "dd5ebe293f89c59d3f6befa5864db14db3c52b6235861158be1ce63524b26968",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 69",
+    "slot": 413,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "b106d78138d51bf63b54e204a4a40d21e6638788989953944823a7e18e0ab127",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 69 of the catch-up: buy more",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "b106d78138d51bf63b54e204a4a40d21e6638788989953944823a7e18e0ab127",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 69 of the catch-up: sell some",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "b106d78138d51bf63b54e204a4a40d21e6638788989953944823a7e18e0ab127",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 69 of the catch-up: reduce alone",
+    "slot": 413,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "b106d78138d51bf63b54e204a4a40d21e6638788989953944823a7e18e0ab127",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 70",
+    "slot": 413,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "ee93c60361fde41e43c4412ec196fe303e5d4d78509c04d0935684e48a00d90d",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 70 of the catch-up: buy more",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "ee93c60361fde41e43c4412ec196fe303e5d4d78509c04d0935684e48a00d90d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 70 of the catch-up: sell some",
+    "slot": 413,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "ee93c60361fde41e43c4412ec196fe303e5d4d78509c04d0935684e48a00d90d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 70 of the catch-up: reduce alone",
+    "slot": 413,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "ee93c60361fde41e43c4412ec196fe303e5d4d78509c04d0935684e48a00d90d",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 71",
+    "slot": 414,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "e7e20cc74d0f4748d6ad3883c029fe50a843b80f6e0b01b5093f3fae07591fdf",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 71 of the catch-up: buy more",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "e7e20cc74d0f4748d6ad3883c029fe50a843b80f6e0b01b5093f3fae07591fdf",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 71 of the catch-up: sell some",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "e7e20cc74d0f4748d6ad3883c029fe50a843b80f6e0b01b5093f3fae07591fdf",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 71 of the catch-up: reduce alone",
+    "slot": 414,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "e7e20cc74d0f4748d6ad3883c029fe50a843b80f6e0b01b5093f3fae07591fdf",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 72",
+    "slot": 414,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "c1302ab871c31dba13f335522aa7f03e5bfb71ecf04220f37c2fa7c2528f1eb7",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 72 of the catch-up: buy more",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "c1302ab871c31dba13f335522aa7f03e5bfb71ecf04220f37c2fa7c2528f1eb7",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 72 of the catch-up: sell some",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "c1302ab871c31dba13f335522aa7f03e5bfb71ecf04220f37c2fa7c2528f1eb7",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 72 of the catch-up: reduce alone",
+    "slot": 414,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "c1302ab871c31dba13f335522aa7f03e5bfb71ecf04220f37c2fa7c2528f1eb7",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 73",
+    "slot": 414,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "dd147dec0533a0707128812277bba60743edab18ad1c2ae89df9a1c97abddfcf",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 73 of the catch-up: buy more",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "dd147dec0533a0707128812277bba60743edab18ad1c2ae89df9a1c97abddfcf",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 73 of the catch-up: sell some",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "dd147dec0533a0707128812277bba60743edab18ad1c2ae89df9a1c97abddfcf",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 73 of the catch-up: reduce alone",
+    "slot": 414,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "dd147dec0533a0707128812277bba60743edab18ad1c2ae89df9a1c97abddfcf",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 74",
+    "slot": 414,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "1fc9b0c89ee5a17fb9b738af3b5c8b9a75a9927c18b0341c6b1a9092ffcac5f2",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 74 of the catch-up: buy more",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "1fc9b0c89ee5a17fb9b738af3b5c8b9a75a9927c18b0341c6b1a9092ffcac5f2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 74 of the catch-up: sell some",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "1fc9b0c89ee5a17fb9b738af3b5c8b9a75a9927c18b0341c6b1a9092ffcac5f2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 74 of the catch-up: reduce alone",
+    "slot": 414,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "1fc9b0c89ee5a17fb9b738af3b5c8b9a75a9927c18b0341c6b1a9092ffcac5f2",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 75",
+    "slot": 414,
+    "seconds": 172,
+    "error": null,
+    "accounts_sha256": "2d9733d4e5cafbc5ccd0513381dbb0e4a77b3b15fdbede45e9e387af1bd636d4",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 75 of the catch-up: buy more",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "2d9733d4e5cafbc5ccd0513381dbb0e4a77b3b15fdbede45e9e387af1bd636d4",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 75 of the catch-up: sell some",
+    "slot": 414,
+    "seconds": 172,
+    "error": 27,
+    "accounts_sha256": "2d9733d4e5cafbc5ccd0513381dbb0e4a77b3b15fdbede45e9e387af1bd636d4",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 75 of the catch-up: reduce alone",
+    "slot": 414,
+    "seconds": 172,
+    "error": 21,
+    "accounts_sha256": "2d9733d4e5cafbc5ccd0513381dbb0e4a77b3b15fdbede45e9e387af1bd636d4",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 76",
+    "slot": 415,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "3bbab6805c093e7ac1bac36f1a3cb84b708d7099b47ed51215ef83398b621e12",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 76 of the catch-up: buy more",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "3bbab6805c093e7ac1bac36f1a3cb84b708d7099b47ed51215ef83398b621e12",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 76 of the catch-up: sell some",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "3bbab6805c093e7ac1bac36f1a3cb84b708d7099b47ed51215ef83398b621e12",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 76 of the catch-up: reduce alone",
+    "slot": 415,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "3bbab6805c093e7ac1bac36f1a3cb84b708d7099b47ed51215ef83398b621e12",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 77",
+    "slot": 415,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "9d3fd682ea5f4e23c00edfdabbe953fa6a196d13989a9ec521e435bc9ad48da2",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 77 of the catch-up: buy more",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "9d3fd682ea5f4e23c00edfdabbe953fa6a196d13989a9ec521e435bc9ad48da2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 77 of the catch-up: sell some",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "9d3fd682ea5f4e23c00edfdabbe953fa6a196d13989a9ec521e435bc9ad48da2",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 77 of the catch-up: reduce alone",
+    "slot": 415,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "9d3fd682ea5f4e23c00edfdabbe953fa6a196d13989a9ec521e435bc9ad48da2",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 78",
+    "slot": 415,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "a1544555c61b74dad6aec020de4c817fd09b12bdc73e59ce74cacf1d8d210e49",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 78 of the catch-up: buy more",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "a1544555c61b74dad6aec020de4c817fd09b12bdc73e59ce74cacf1d8d210e49",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 78 of the catch-up: sell some",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "a1544555c61b74dad6aec020de4c817fd09b12bdc73e59ce74cacf1d8d210e49",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 78 of the catch-up: reduce alone",
+    "slot": 415,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "a1544555c61b74dad6aec020de4c817fd09b12bdc73e59ce74cacf1d8d210e49",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 79",
+    "slot": 415,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "e47d9ace62b8477d832aba151fc4eae585beaa4321459c935284a938b1710ed5",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 79 of the catch-up: buy more",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "e47d9ace62b8477d832aba151fc4eae585beaa4321459c935284a938b1710ed5",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 79 of the catch-up: sell some",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "e47d9ace62b8477d832aba151fc4eae585beaa4321459c935284a938b1710ed5",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 79 of the catch-up: reduce alone",
+    "slot": 415,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "e47d9ace62b8477d832aba151fc4eae585beaa4321459c935284a938b1710ed5",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 80",
+    "slot": 415,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "a62b6059405eda040715380a042332b75b4c541cb8b3cbda4af582cf7053307b",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 80 of the catch-up: buy more",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "a62b6059405eda040715380a042332b75b4c541cb8b3cbda4af582cf7053307b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 80 of the catch-up: sell some",
+    "slot": 415,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "a62b6059405eda040715380a042332b75b4c541cb8b3cbda4af582cf7053307b",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 80 of the catch-up: reduce alone",
+    "slot": 415,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "a62b6059405eda040715380a042332b75b4c541cb8b3cbda4af582cf7053307b",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 81",
+    "slot": 416,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "777332fc1e38e4dfa75b35c97419d4f70a36b4e9e0e565448c8c0eedc4d7bf1c",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 81 of the catch-up: buy more",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "777332fc1e38e4dfa75b35c97419d4f70a36b4e9e0e565448c8c0eedc4d7bf1c",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 81 of the catch-up: sell some",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "777332fc1e38e4dfa75b35c97419d4f70a36b4e9e0e565448c8c0eedc4d7bf1c",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 81 of the catch-up: reduce alone",
+    "slot": 416,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "777332fc1e38e4dfa75b35c97419d4f70a36b4e9e0e565448c8c0eedc4d7bf1c",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 82",
+    "slot": 416,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "1d59659c63a3c8c224983023f4d0ac2256f7e22f1e3b93b348b2c68dd698bd9a",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 82 of the catch-up: buy more",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "1d59659c63a3c8c224983023f4d0ac2256f7e22f1e3b93b348b2c68dd698bd9a",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 82 of the catch-up: sell some",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "1d59659c63a3c8c224983023f4d0ac2256f7e22f1e3b93b348b2c68dd698bd9a",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 82 of the catch-up: reduce alone",
+    "slot": 416,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "1d59659c63a3c8c224983023f4d0ac2256f7e22f1e3b93b348b2c68dd698bd9a",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 83",
+    "slot": 416,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "5b3a05499bae4103ea3fb6a5bae39db9a6fc56893672309447062a58b0a4c2d6",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 83 of the catch-up: buy more",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "5b3a05499bae4103ea3fb6a5bae39db9a6fc56893672309447062a58b0a4c2d6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 83 of the catch-up: sell some",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "5b3a05499bae4103ea3fb6a5bae39db9a6fc56893672309447062a58b0a4c2d6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 83 of the catch-up: reduce alone",
+    "slot": 416,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "5b3a05499bae4103ea3fb6a5bae39db9a6fc56893672309447062a58b0a4c2d6",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 84",
+    "slot": 416,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "76866ad347be8d299d05f0d2747cf8f5f48ca520a6328d7743667b5a93de6695",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 84 of the catch-up: buy more",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "76866ad347be8d299d05f0d2747cf8f5f48ca520a6328d7743667b5a93de6695",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 84 of the catch-up: sell some",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "76866ad347be8d299d05f0d2747cf8f5f48ca520a6328d7743667b5a93de6695",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 84 of the catch-up: reduce alone",
+    "slot": 416,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "76866ad347be8d299d05f0d2747cf8f5f48ca520a6328d7743667b5a93de6695",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 85",
+    "slot": 416,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "ce6d44650ab05c9f911a3c4492b76d1bfa3681bea77a1c9503698da446f15c81",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 85 of the catch-up: buy more",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "ce6d44650ab05c9f911a3c4492b76d1bfa3681bea77a1c9503698da446f15c81",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 85 of the catch-up: sell some",
+    "slot": 416,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "ce6d44650ab05c9f911a3c4492b76d1bfa3681bea77a1c9503698da446f15c81",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 85 of the catch-up: reduce alone",
+    "slot": 416,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "ce6d44650ab05c9f911a3c4492b76d1bfa3681bea77a1c9503698da446f15c81",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 86",
+    "slot": 417,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "dd0777ad7f2b99d2e61d684b777afe70d14e2671cf68392b8469aa960615760d",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 86 of the catch-up: buy more",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "dd0777ad7f2b99d2e61d684b777afe70d14e2671cf68392b8469aa960615760d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 86 of the catch-up: sell some",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "dd0777ad7f2b99d2e61d684b777afe70d14e2671cf68392b8469aa960615760d",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 86 of the catch-up: reduce alone",
+    "slot": 417,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "dd0777ad7f2b99d2e61d684b777afe70d14e2671cf68392b8469aa960615760d",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 87",
+    "slot": 417,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "94ba0761fd36d1a5e2f8e6d6341ee56a79a22af52f373e6b4f0059c2603a3e24",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 87 of the catch-up: buy more",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "94ba0761fd36d1a5e2f8e6d6341ee56a79a22af52f373e6b4f0059c2603a3e24",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 87 of the catch-up: sell some",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "94ba0761fd36d1a5e2f8e6d6341ee56a79a22af52f373e6b4f0059c2603a3e24",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 87 of the catch-up: reduce alone",
+    "slot": 417,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "94ba0761fd36d1a5e2f8e6d6341ee56a79a22af52f373e6b4f0059c2603a3e24",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 88",
+    "slot": 417,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "1fae851630082c1dbb97e0a4470bf98749dd7689478401b61c9ce3a22b2922be",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 88 of the catch-up: buy more",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "1fae851630082c1dbb97e0a4470bf98749dd7689478401b61c9ce3a22b2922be",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 88 of the catch-up: sell some",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "1fae851630082c1dbb97e0a4470bf98749dd7689478401b61c9ce3a22b2922be",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 88 of the catch-up: reduce alone",
+    "slot": 417,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "1fae851630082c1dbb97e0a4470bf98749dd7689478401b61c9ce3a22b2922be",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 89",
+    "slot": 417,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "11cafb579fbc3332e06d5201ed55b67eda5b5a0cbb8cc93d3ef931ace2c0b546",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 89 of the catch-up: buy more",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "11cafb579fbc3332e06d5201ed55b67eda5b5a0cbb8cc93d3ef931ace2c0b546",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 89 of the catch-up: sell some",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "11cafb579fbc3332e06d5201ed55b67eda5b5a0cbb8cc93d3ef931ace2c0b546",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 89 of the catch-up: reduce alone",
+    "slot": 417,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "11cafb579fbc3332e06d5201ed55b67eda5b5a0cbb8cc93d3ef931ace2c0b546",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 90",
+    "slot": 417,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "46aaa2cb72555440bcfa821cb49bf1fc8218bc72b249fd91277f86b952e01e75",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 90 of the catch-up: buy more",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "46aaa2cb72555440bcfa821cb49bf1fc8218bc72b249fd91277f86b952e01e75",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 90 of the catch-up: sell some",
+    "slot": 417,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "46aaa2cb72555440bcfa821cb49bf1fc8218bc72b249fd91277f86b952e01e75",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 90 of the catch-up: reduce alone",
+    "slot": 417,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "46aaa2cb72555440bcfa821cb49bf1fc8218bc72b249fd91277f86b952e01e75",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 91",
+    "slot": 418,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "8f85968c48cb30f8192c6754b74e30f9ba839a8425da1e23bfffb1a6f0717164",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 91 of the catch-up: buy more",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "8f85968c48cb30f8192c6754b74e30f9ba839a8425da1e23bfffb1a6f0717164",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 91 of the catch-up: sell some",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "8f85968c48cb30f8192c6754b74e30f9ba839a8425da1e23bfffb1a6f0717164",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 91 of the catch-up: reduce alone",
+    "slot": 418,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "8f85968c48cb30f8192c6754b74e30f9ba839a8425da1e23bfffb1a6f0717164",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 92",
+    "slot": 418,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "a8c331b434a4105480a9a5ec4baeb7fc8c39bd71a63938d160c75659eef3b0ce",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 92 of the catch-up: buy more",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "a8c331b434a4105480a9a5ec4baeb7fc8c39bd71a63938d160c75659eef3b0ce",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 92 of the catch-up: sell some",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "a8c331b434a4105480a9a5ec4baeb7fc8c39bd71a63938d160c75659eef3b0ce",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 92 of the catch-up: reduce alone",
+    "slot": 418,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "a8c331b434a4105480a9a5ec4baeb7fc8c39bd71a63938d160c75659eef3b0ce",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 93",
+    "slot": 418,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "45441f6d2db172a9280ba4c73308d88ca6126bdaeff4b1032ddef0e1667051b6",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 93 of the catch-up: buy more",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "45441f6d2db172a9280ba4c73308d88ca6126bdaeff4b1032ddef0e1667051b6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 93 of the catch-up: sell some",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "45441f6d2db172a9280ba4c73308d88ca6126bdaeff4b1032ddef0e1667051b6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 93 of the catch-up: reduce alone",
+    "slot": 418,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "45441f6d2db172a9280ba4c73308d88ca6126bdaeff4b1032ddef0e1667051b6",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 94",
+    "slot": 418,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "996bdabc71c185191baf56f4e441b491a8ad49e244f277574bbe0aaaf8bee68a",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 94 of the catch-up: buy more",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "996bdabc71c185191baf56f4e441b491a8ad49e244f277574bbe0aaaf8bee68a",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 94 of the catch-up: sell some",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "996bdabc71c185191baf56f4e441b491a8ad49e244f277574bbe0aaaf8bee68a",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 94 of the catch-up: reduce alone",
+    "slot": 418,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "996bdabc71c185191baf56f4e441b491a8ad49e244f277574bbe0aaaf8bee68a",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 95",
+    "slot": 418,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "b3efe48f939a1692c2d6d514275b1c2cf7af93b1a124f0d4cee54c1e5e2205ee",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 95 of the catch-up: buy more",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "b3efe48f939a1692c2d6d514275b1c2cf7af93b1a124f0d4cee54c1e5e2205ee",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 95 of the catch-up: sell some",
+    "slot": 418,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "b3efe48f939a1692c2d6d514275b1c2cf7af93b1a124f0d4cee54c1e5e2205ee",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 95 of the catch-up: reduce alone",
+    "slot": 418,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "b3efe48f939a1692c2d6d514275b1c2cf7af93b1a124f0d4cee54c1e5e2205ee",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 96",
+    "slot": 419,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "82ac78442f943f14279b5bf4dbd511b91093a900a67fbb4b7c6a341afa46f5b6",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 96 of the catch-up: buy more",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "82ac78442f943f14279b5bf4dbd511b91093a900a67fbb4b7c6a341afa46f5b6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 96 of the catch-up: sell some",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "82ac78442f943f14279b5bf4dbd511b91093a900a67fbb4b7c6a341afa46f5b6",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 96 of the catch-up: reduce alone",
+    "slot": 419,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "82ac78442f943f14279b5bf4dbd511b91093a900a67fbb4b7c6a341afa46f5b6",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 97",
+    "slot": 419,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "b36f161bcd82fe0c6992529409703038b5b23609baca81d03e974a1045c7e8d7",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 97 of the catch-up: buy more",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "b36f161bcd82fe0c6992529409703038b5b23609baca81d03e974a1045c7e8d7",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 97 of the catch-up: sell some",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "b36f161bcd82fe0c6992529409703038b5b23609baca81d03e974a1045c7e8d7",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 97 of the catch-up: reduce alone",
+    "slot": 419,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "b36f161bcd82fe0c6992529409703038b5b23609baca81d03e974a1045c7e8d7",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 98",
+    "slot": 419,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "e061cbceea7fba831157f54718c375c6d666be9f4218379db2a824af0c9a9fb3",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 98 of the catch-up: buy more",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "e061cbceea7fba831157f54718c375c6d666be9f4218379db2a824af0c9a9fb3",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 98 of the catch-up: sell some",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "e061cbceea7fba831157f54718c375c6d666be9f4218379db2a824af0c9a9fb3",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 98 of the catch-up: reduce alone",
+    "slot": 419,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "e061cbceea7fba831157f54718c375c6d666be9f4218379db2a824af0c9a9fb3",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 99",
+    "slot": 419,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "ce5ec16367098978f620e419e2c6b00d2ba576dbdbbf2d8290abdde22c72b504",
+    "units": 24725,
+    "v0_units": 26610
+   },
+   {
+    "name": "after crank 99 of the catch-up: buy more",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "ce5ec16367098978f620e419e2c6b00d2ba576dbdbbf2d8290abdde22c72b504",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 99 of the catch-up: sell some",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "ce5ec16367098978f620e419e2c6b00d2ba576dbdbbf2d8290abdde22c72b504",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 99 of the catch-up: reduce alone",
+    "slot": 419,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "ce5ec16367098978f620e419e2c6b00d2ba576dbdbbf2d8290abdde22c72b504",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 100",
+    "slot": 419,
+    "seconds": 173,
+    "error": null,
+    "accounts_sha256": "11787ecf1cebe316bd8307aaa053764b24e5d3496310be923c745c69d6d6a17e",
+    "units": 24729,
+    "v0_units": 26614
+   },
+   {
+    "name": "after crank 100 of the catch-up: buy more",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "11787ecf1cebe316bd8307aaa053764b24e5d3496310be923c745c69d6d6a17e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 100 of the catch-up: sell some",
+    "slot": 419,
+    "seconds": 173,
+    "error": 27,
+    "accounts_sha256": "11787ecf1cebe316bd8307aaa053764b24e5d3496310be923c745c69d6d6a17e",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 100 of the catch-up: reduce alone",
+    "slot": 419,
+    "seconds": 173,
+    "error": 21,
+    "accounts_sha256": "11787ecf1cebe316bd8307aaa053764b24e5d3496310be923c745c69d6d6a17e",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 101",
+    "slot": 420,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "5988b238127e31eb4c25caf5b77e68026655d7f8d3aafd1d010e51e625965e65",
+    "units": 24733,
+    "v0_units": 26618
+   },
+   {
+    "name": "after crank 101 of the catch-up: buy more",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "5988b238127e31eb4c25caf5b77e68026655d7f8d3aafd1d010e51e625965e65",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 101 of the catch-up: sell some",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "5988b238127e31eb4c25caf5b77e68026655d7f8d3aafd1d010e51e625965e65",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 101 of the catch-up: reduce alone",
+    "slot": 420,
+    "seconds": 174,
+    "error": 21,
+    "accounts_sha256": "5988b238127e31eb4c25caf5b77e68026655d7f8d3aafd1d010e51e625965e65",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 102",
+    "slot": 420,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "24f5b8e89b2be2b58aad0b6050c228fb79464d4343431a281a9b96bc2ebeff4f",
+    "units": 24733,
+    "v0_units": 26618
+   },
+   {
+    "name": "after crank 102 of the catch-up: buy more",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "24f5b8e89b2be2b58aad0b6050c228fb79464d4343431a281a9b96bc2ebeff4f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 102 of the catch-up: sell some",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "24f5b8e89b2be2b58aad0b6050c228fb79464d4343431a281a9b96bc2ebeff4f",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 102 of the catch-up: reduce alone",
+    "slot": 420,
+    "seconds": 174,
+    "error": 21,
+    "accounts_sha256": "24f5b8e89b2be2b58aad0b6050c228fb79464d4343431a281a9b96bc2ebeff4f",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 103",
+    "slot": 420,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "a887c06dee85cd2c5d2d142607d766fba851bf29b8b39c8e844bfa38714a0473",
+    "units": 24733,
+    "v0_units": 26618
+   },
+   {
+    "name": "after crank 103 of the catch-up: buy more",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "a887c06dee85cd2c5d2d142607d766fba851bf29b8b39c8e844bfa38714a0473",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 103 of the catch-up: sell some",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "a887c06dee85cd2c5d2d142607d766fba851bf29b8b39c8e844bfa38714a0473",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 103 of the catch-up: reduce alone",
+    "slot": 420,
+    "seconds": 174,
+    "error": 21,
+    "accounts_sha256": "a887c06dee85cd2c5d2d142607d766fba851bf29b8b39c8e844bfa38714a0473",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "catch-up, crank 104",
+    "slot": 420,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "72b4720916781a5336f0624420ce00cb5eb93aa23d2a6d979efd7b9c68857f00",
+    "units": 24733,
+    "v0_units": 26618
+   },
+   {
+    "name": "after crank 104 of the catch-up: buy more",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "72b4720916781a5336f0624420ce00cb5eb93aa23d2a6d979efd7b9c68857f00",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 104 of the catch-up: sell some",
+    "slot": 420,
+    "seconds": 174,
+    "error": 27,
+    "accounts_sha256": "72b4720916781a5336f0624420ce00cb5eb93aa23d2a6d979efd7b9c68857f00",
+    "units": 11925,
+    "v0_units": 12110
+   },
+   {
+    "name": "after crank 104 of the catch-up: reduce alone",
+    "slot": 420,
+    "seconds": 174,
+    "error": 21,
+    "accounts_sha256": "72b4720916781a5336f0624420ce00cb5eb93aa23d2a6d979efd7b9c68857f00",
+    "units": 8879,
+    "v0_units": 9081
+   },
+   {
+    "name": "the last piece through an account with a position",
+    "slot": 420,
+    "seconds": 174,
+    "error": 22,
+    "accounts_sha256": "72b4720916781a5336f0624420ce00cb5eb93aa23d2a6d979efd7b9c68857f00",
+    "units": 43743,
+    "v0_units": 46211
+   },
+   {
+    "name": "catch-up, crank 105",
+    "slot": 420,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "522e645c39dcbb7e8ca625bfa30ac1b1fda3bac1a7bac529f1e239a1f3f70a59",
+    "units": 52013,
+    "v0_units": 55204
+   },
+   {
+    "name": "last crank of the keeper",
+    "slot": 421,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "b78f7fc90bd38be087ce8005a2644b150f97d6374ff740b411b87ab1e0aa2524",
+    "units": 32679,
+    "v0_units": 34801
+   },
+   {
+    "name": "new price in force: sell some",
+    "slot": 421,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "0e9ee5c2ff47bc89394e4dbd309c7d5bcc768a55992321896db6199a951a3666",
+    "units": 225711,
+    "v0_units": 241110
+   },
+   {
+    "name": "new price in force: reduce alone",
+    "slot": 421,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "e5f6b02282a4bccdce3dd698eca5a011ebbbdad54bc58954c6f7e7a0d202885b",
+    "units": 129396,
+    "v0_units": 137938
+   },
+   {
+    "name": "withdraw with an open position",
+    "slot": 421,
+    "seconds": 174,
+    "error": 19,
+    "accounts_sha256": "e5f6b02282a4bccdce3dd698eca5a011ebbbdad54bc58954c6f7e7a0d202885b",
+    "units": 29260,
+    "v0_units": 29344
+   },
+   {
+    "name": "close the rest",
+    "slot": 421,
+    "seconds": 174,
+    "error": null,
+    "accounts_sha256": "174aa07d33e8445c82f20206564a3ad864466b9fec0452d193d2d74c69e6065a",
+    "units": 144251,
+    "v0_units": 150055
+   },
+   {
+    "name": "price 3,830 seconds old: the flat short side leaves",
+    "slot": 9000,
+    "seconds": 4000,
+    "error": null,
+    "accounts_sha256": "141e881198ed9f2c15149808a5055d3b5fff87ac2681e5047abacca44aa9f340",
+    "units": 39043,
+    "v0_units": 39215
+   }
+  ]
+ },
+ "upstream_control": [
+  {
+   "name": "mint",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "units": 351
+  },
+  {
+   "name": "market account",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "8eee63f4ef68bbea3f9d8d040f88eab258aa397943d7526f9c693d9402a2f850",
+   "units": 150
+  },
+  {
+   "name": "init market",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "3915c115a5deb22423ac5c298e184baf3cd73fd267054aaa5116c06a19bff3e9",
+   "units": 4956
+  },
+  {
+   "name": "feed",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "17962b2afa0291f9ceabe258383a5751e5612410ac8ef66652b105571a5a3b2b",
+   "units": 5887
+  },
+  {
+   "name": "vault",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "17962b2afa0291f9ceabe258383a5751e5612410ac8ef66652b105571a5a3b2b",
+   "units": 13487
+  },
+  {
+   "name": "long side: test tokens",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "83e00b51d216a262e3129bdee74a9524174e702bce8a5723d88375352d4f15c8",
+   "units": 504
+  },
+  {
+   "name": "long side: portfolio account",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "fccf4b4f396aa2f6b18c99ccb3ec585702f0732af8521f6ef120fd400c6bce2b",
+   "units": 150
+  },
+  {
+   "name": "long side: portfolio",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "46f92a6e933fc7f341a43a46197fefac9d1e3c1b7899e3a98be6a2da5a880ad7",
+   "units": 28120
+  },
+  {
+   "name": "long side: deposit",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "2b87e48222275c414cd392e527606c8318ca8efa6749e336ef373461d22bde72",
+   "units": 37639
+  },
+  {
+   "name": "short side: test tokens",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "0ec5506cceee704d982d52cb1f61017ffce252010f3728eb596b05123ef6a0b9",
+   "units": 504
+  },
+  {
+   "name": "short side: portfolio account",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "66a7d9b3ccc5ec574c10e3e989b964f1b2942d4c15b26d74a4224b07919f5fef",
+   "units": 150
+  },
+  {
+   "name": "short side: portfolio",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "7e412b1aafea1733995766ca4b28b0b3676a9d93a64aa7b39f449386db610d11",
+   "units": 28118
+  },
+  {
+   "name": "short side: deposit",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "8910013270d1494d4cf990d24df2ee94b8946744bfbab2001f654b3b739659dd",
+   "units": 37639
+  },
+  {
+   "name": "keeper: portfolio account",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "16bdf7b3169380cf50d2997d0fac1d800031fb26d4177ad6d530cbfc2dc36051",
+   "units": 150
+  },
+  {
+   "name": "keeper: empty portfolio",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "8832fe93ec18a34cc0b3d65877901c43de8f342e1dde70de870b8d19cccb3b3e",
+   "units": 28118
+  },
+  {
+   "name": "configure the exit",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "78f16585939d812d90ef42db4e6490396dcf1f94a8cbe3226d8b0903342c7eff",
+   "units": 1984
+  },
+  {
+   "name": "open 10 units",
+   "slot": 1,
+   "seconds": 0,
+   "error": null,
+   "accounts_sha256": "74f68fab2eba1e4f2dfdfe34b31e7c1bceb2a1e84dccb9970d7edeb6d98a6600",
+   "units": 127800
+  },
+  {
+   "name": "price 30 seconds old: buy more",
+   "slot": 70,
+   "seconds": 30,
+   "error": null,
+   "accounts_sha256": "94f17a6652786e8026a6476101355ff3f18686c2d64e92114e0bc3c342a24ade",
+   "units": 161928
+  },
+  {
+   "name": "control: crank 1 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "dc89af6c10399fe540d82e35ce498b4a6a342caba8aec050f5229aed2af58254",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 2 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "55ad8bb485594b1c9cf616be081f878dcfbd2accd9bbc15de5400dfc5830bf44",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 3 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "1b336d606bdb74ddd8cf76e6265bf14242e77ba504774e0d35cb204320b51dd9",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 4 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "6552c983c976a8dc41fd338b64f9accace6e5e1082db6dd43e8b6e25389cdad6",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 5 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "49479015a5b3471140af9386c524713dc3dbfd3063bd4706f320d1c9f63bd2bf",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 6 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "915b03921b1529a70aeef782180eb8f5e12f822283f27544f96c979f25ef2ad8",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 7 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "a54afa7067d534a7568160e8a5e56a20cd916eb700256ec3740a35093b0b2caf",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 8 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "cb87813efa205cd0246239a240b02e2485eef29a07dac91fa005a7bc192efd68",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 9 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "ece05bb2591a6951a9c0fe0dd4e8ef7dcce206a9e0c24f38e1b58273b8cc80d6",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 10 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "7e24d39df6e2c499134ee5fcb94cf21dbc755445a9ffe27f6079cf707ef8acb9",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 11 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "0626181332dcfa5eb7f2994a77515bb0b3c2767a6f56c50056a5478ce74a4367",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 12 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "2b417139503c483aca3b4d109cfcf7957314e0425d32d41f788dbe5e15c7944e",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 13 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "cc65ddb9a06528e2cbd765cb1c1e71653c749813aeaef27ea3f8495166dbb888",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 14 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "4617697633978cb165dbf331c936fe8e1cb859f6d29c9b4f2cd152910fcd5648",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 15 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "8ff87552c4be894f8d7b7444614710b2078176db387ba921d78565419616643e",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 16 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "442d7b5a10c3c36398e7733b8a84a5c15e5df842e7d8c41bb3df845045f1d976",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 17 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "cfac3b0485f968f1d02a30882944a36449bf247f681a70289d1c15f4ce15de0b",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 18 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "33fd41caf6e072cc704707243dd4798f1ecadc8bb0261238365652b79dc675ad",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 19 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "4ec07df73333c5ddccb9be82e71542b8035eebce1db97ac3e7e5581357e853b6",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 20 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "ec511b73e302d93cb820ad1501180b05e0042eed5cda79b2b03ec83e02d36e81",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 21 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "1ee50cf682d7d195205bebf2a9d932bc7e9f0fedf0e10a6dead92a162ad49e2b",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 22 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "4f2a7c1bc443b1fffcc6f65fffa08aec31153cc7bd3a0ba3b40c49a935e27ecf",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 23 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "e9fd4ef1eb9c126e3efeedc24a233c2a1704f0ae9a24eaa783dd9576b7648060",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 24 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "d1240c3580a50f1b31d7a1e55d00e9e05179c6eed5f59fe912b82b8f1b997e9c",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 25 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "9fe8d5fa7fca2bbda2f3ae3a311493680025712264fd7e0a1bc624c40daf44a9",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 26 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "a171df66a6f7215bd9c002fd113d7d5b8bf62402f7ae6ff43a5bec6548b25bba",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 27 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "171d2d98b837a4eb8d073b97288ed220dc6bb20148d5c1348390138d604add56",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 28 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "3c77a50eb28bc7b8b85ac0b0cdfadbe9a041ef1227876b05236614928aae54d3",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 29 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "ee11cbc9bd5c2f17ecaf5a7d34a777c2007692cc66c4f09255c7af2c60d4c538",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 30 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "d7a566b64991c57238f095e9ff3e948b4b52f6175f8cc74f256a391aebfec04c",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 31 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "2e6a5a5e55f6c83dccac7b5643d15862c95eb637d3e8177f4179c7824ef03902",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 32 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "5d313b65a06ceeed81bead6d9b3af929629454226aad4cf6d3d423a4c0776825",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 33 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "e070213c8a4258e25ababe68df955c9e5d1cefb323386c60a1ce508046aa1ac2",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 34 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "425f28c8e3264c86ee63cfba9541673060019f13236218907d7547a7d6f28566",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 35 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "a27d2d3fb45a1de242a8f876ea2ff3573acaed1c03195bfe5f8dd042a3ef61e5",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 36 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "69452e21235f5f7a8bb354d42238e8e3484e2ca5104eb879ac5deb6e51001c4f",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 37 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "d914f3dffd9b233ba26f1e36886a92c7b258942d91503774aff1b3bfdb2d91fa",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 38 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "303c6d2cd9732f4f34c184f915368edd6526c9a77a98928fe5b598ce92f63deb",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 39 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "240d2faec273feec423d57d31cfa2b91b536b5943d4b91327015ceed77131cdb",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 40 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "94462ae3ce6687386b6ec828a1f4636011eb9966a63d40b641edff2bc3f1bc76",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 41 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "6fd948300d0096cd9e23fa4c6eada005e622b3d83cbb9b72bafb804ebeae33e4",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 42 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "a889976751ccc6593362e50bc15b7ecb3c4d2f34a995fcffdea1ab8e39946e6c",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 43 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "44f3662ed0a602759ea7411546897d992da2e111431e8c69934c9bcea0ca9527",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 44 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "fc7b0ea595985a3ed7c0b192aa98560f7e0f4e7bc24acedfbd7b471dc1ea8f8f",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 45 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "4710eed5722fcec0d36044108fac6cd53de999126ab5bccae3a813c1d6a0695f",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 46 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "ee93466de14a9e5db16a6348903041af1d34278f53da5439575d07d281af24f3",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 47 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "50a6d5c89372ce3063248a4bbcdab9b31aef8eab5843869344c63623f9ec502c",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 48 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "9428cea82eddf8eeb7926c362960f650bfdaaef57d36d7ba4a4303f63fe57877",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 49 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "de33d40f69d7c77c8ca8837f268e5b8f4cb976fcd6d39ec1837cc102a258432b",
+   "units": 29775
+  },
+  {
+   "name": "control: crank 50 with a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "7df7c86c360f3edfb6d59d2c08ebc61321ed78c44dfb268b770ede8e6f8e1012",
+   "units": 52563
+  },
+  {
+   "name": "control: buy more on a price 5,000 seconds old",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "e50c59a8426b64f62e54299b6e4d9ff09b377171f5854cdf983f9c09569409ad",
+   "units": 161152
+  },
+  {
+   "name": "control: reduce on it",
+   "slot": 200,
+   "seconds": 5000,
+   "error": null,
+   "accounts_sha256": "a8f4d20caa25d6b161ca8d20e9d2246a09c6a698a3ac14a1765c6495ce737441",
+   "units": 108624
+  }
+ ]
+}

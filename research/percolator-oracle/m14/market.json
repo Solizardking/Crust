@@ -1,0 +1,38 @@
+{
+  "cluster": "localnet",
+  "rpc_url": "http://127.0.0.1:18999",
+  "percolator_program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "market_group_address": "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu",
+  "asset_index": 0,
+  "market_generation": 1,
+  "portfolio_address": "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK",
+  "sol_usd_fixture_address": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+  "wrapper_elf_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d",
+  "genesis_market_profile": {
+    "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+    "last_good_slot": 1,
+    "leg_count": 1,
+    "mode": 1,
+    "price_e6": 59615628,
+    "publish_time": 1798559633,
+    "target_e6": 59615628,
+    "target_publish_time": 1798559633
+  },
+  "status": "agave_genesis_verified",
+  "genesis_account_files": [
+    "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu.json",
+    "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK.json",
+    "5w5aSyzkAmgYBcG3qop5EuLgpbMhAe7rnneuFkGjYKYc.json"
+  ],
+  "genesis_hash": "6RXq32uCupnpPhrqgQYHZrcnYXDk3XCtLu4mMGrs98db",
+  "programdata_address": "HRe7vBu6cyaLfvp7J6LsP5M8DeALcjdXJWQWWTjjuVsf",
+  "validator_version": "4.5.2",
+  "genesis_data_sha256": {
+    "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+    "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e",
+    "5w5aSyzkAmgYBcG3qop5EuLgpbMhAe7rnneuFkGjYKYc": "bd45f26dcfc613dd4633b64e44e6b38d538ed966d28389f541a1f8e5eed57a62",
+    "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE": "c6e67c4d96b612a4f6e3959b1eedfb597a7b5647e3c34754ce9ed0dc7936e8de"
+  },
+  "rpc_verified": false,
+  "rpc_blocker": "Linux host rejected io_uring; validator exited during startup"
+}

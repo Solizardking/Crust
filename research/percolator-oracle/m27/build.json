@@ -1,0 +1,25 @@
+{
+ "schema": "crust/percolator-oracle-m27-build/v1",
+ "upstream": "https://github.com/aeyakovenko/percolator-prog",
+ "commit": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+ "patched_source_sha256": "954698a3ae005c0dd7f6d83ed3f2c85f8b6391f907ac934cd2e3b094d7c9ac0c",
+ "cargo_lock_sha256": "bb321765510bfc99ba793f7de118baa23d628f41747348509a615e28c629371f",
+ "v3": {
+  "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "bytes": 1361688,
+  "sbpf": 3,
+  "tools": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3 -- --locked"
+ },
+ "v0": {
+  "sha256": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f",
+  "bytes": 1458760,
+  "sbpf": 0,
+  "tools": "cargo-build-sbf 4.6.0, platform tools v1.52, --arch v0 -- --locked"
+ },
+ "upstream v3": {
+  "sha256": "ac0907b074dc992508bb04e1efafd10f2ef2c84891cddbb385e1908539b7627a",
+  "bytes": 1354568,
+  "sbpf": 3,
+  "tools": "M26"
+ }
+}

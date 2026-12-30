@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T18:32:49Z",
+  "snapshot": "2026-12-30T21:33:56Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -527,9 +527,11 @@
           "slot_id": "SVM-EVIDENCE-01",
           "title": "Crust-SVM: independent receipt identity and proof evidence review",
           "issue": "https://github.com/Solizardking/crust-svm/issues/25",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/crust-svm/pull/26",
+            "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8235348622",
             "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
           ]
         }
@@ -744,9 +746,11 @@
           "slot_id": "PO-AUTH-01",
           "title": "Authenticated receiver provenance review",
           "issue": "https://github.com/Solizardking/Crust/issues/1200",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1212",
+            "https://github.com/Solizardking/Crust/issues/1200#issuecomment-8235176912",
             "https://github.com/Solizardking/Crust/issues/1200#issuecomment-8206318896"
           ]
         }
@@ -2494,9 +2498,11 @@
           "slot_id": "COMP-EVID-01",
           "title": "Independent compiler-pin and receipt provenance review",
           "issue": "https://github.com/Solizardking/Crust/issues/1118",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1256",
+            "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8234973470",
             "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8226588286"
           ]
         }
@@ -2625,9 +2631,12 @@
           "slot_id": "CV-STATE-01",
           "title": "CV-17 snapshot ingestion and persistent bank recovery",
           "issue": "https://github.com/Solizardking/Crust/issues/1247",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
-          "references": []
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1259",
+            "https://github.com/Solizardking/Crust/issues/1247#issuecomment-8235104092"
+          ]
         }
       ],
       "community_entries": []

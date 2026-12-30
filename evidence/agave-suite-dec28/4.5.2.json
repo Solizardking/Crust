@@ -1,0 +1,294 @@
+{
+  "source": "Owner terminal transcript, transcribed 2026-12-28",
+  "revision": "0825d815cbb6480c53eabb3935ba430056e04198",
+  "validator_sha256": "60688cf22b70fcade3c43fd19a7484c7cd5599425d9e00ef18d72fbda1fef26b",
+  "elf_bytes": 232,
+  "receipt": {
+    "schema": "crust/agave-suite/v1",
+    "agave": {
+      "feature-set": 3542326233,
+      "solana-core": "4.5.2"
+    },
+    "programdata_slot": 0,
+    "first_blockhash_slot": 1,
+    "genesis": "EwzMLFLrHooBwYbwYpR366uVM6SdpicYxrxNq8D8Py58",
+    "elf_sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+    "cases": 141,
+    "matched": 141,
+    "max_units_consumed": 12,
+    "mode": "unsigned-loopback-simulation",
+    "programs": {
+      "counter": {
+        "bytes": 272,
+        "sha256": "959e16ff326b1839d9f472c0848b04f34a4b0fc4d88ba6a03fd5f5bc1d38678a",
+        "deployment_slot": 0,
+        "cases": [
+          {
+            "label": "increment",
+            "expected": null,
+            "actual": null,
+            "units": 19,
+            "state_checked": true
+          },
+          {
+            "label": "overflow",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "units": 17,
+            "state_checked": false
+          },
+          {
+            "label": "missing signer",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "units": 8,
+            "state_checked": false
+          },
+          {
+            "label": "readonly",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "units": 10,
+            "state_checked": false
+          }
+        ]
+      },
+      "amm": {
+        "bytes": 4744,
+        "sha256": "c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c",
+        "deployment_slot": 0,
+        "cases": [
+          {
+            "label": "swap_x(1000, min=995)",
+            "expected": null,
+            "actual": null,
+            "units": 72,
+            "state_checked": true
+          },
+          {
+            "label": "reset; swap_x(1000, min=996)",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 6000
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 6000
+                }
+              ]
+            },
+            "units": 63,
+            "state_checked": false
+          },
+          {
+            "label": "swap_x(1000, min=994)",
+            "expected": null,
+            "actual": null,
+            "units": 72,
+            "state_checked": true
+          },
+          {
+            "label": "reset; swap_x(0, 0)",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 6001
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 6001
+                }
+              ]
+            },
+            "units": 33,
+            "state_checked": false
+          },
+          {
+            "label": "swap_y(1, 0)",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 6002
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 6002
+                }
+              ]
+            },
+            "units": 61,
+            "state_checked": false
+          },
+          {
+            "label": "init(500_000, 500_000) on live pool",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 2013
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 2013
+                }
+              ]
+            },
+            "units": 28,
+            "state_checked": false
+          },
+          {
+            "label": "reset to zero; init(500_000, 500_000)",
+            "expected": null,
+            "actual": null,
+            "units": 37,
+            "state_checked": true
+          }
+        ]
+      },
+      "token": {
+        "bytes": 880,
+        "sha256": "3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793",
+        "deployment_slot": 0,
+        "cases": [
+          {
+            "label": "transfer",
+            "expected": null,
+            "actual": null,
+            "units": 95,
+            "state_checked": true
+          },
+          {
+            "label": "overdraft",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "units": 87,
+            "state_checked": false
+          }
+        ]
+      },
+      "vault": {
+        "bytes": 1600,
+        "sha256": "3e3352bd8fe2bd38b67aab90d47aa06e4544fb725cee808c8f4d9bce1f671472",
+        "deployment_slot": 0,
+        "cases": [
+          {
+            "label": "transfer",
+            "expected": null,
+            "actual": null,
+            "units": 1210,
+            "state_checked": true
+          },
+          {
+            "label": "overdraft",
+            "expected": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "actual": {
+              "InstructionError": [
+                0,
+                {
+                  "Custom": 1
+                }
+              ]
+            },
+            "units": 1197,
+            "state_checked": false
+          }
+        ]
+      }
+    }
+  },
+  "library": {
+    "scope": "offline inventory and fixtures only",
+    "confirmed": 17,
+    "unconfirmed": 33,
+    "public_identities": 23,
+    "spl_manifests": 37,
+    "organization_repos": 44,
+    "lib05_outputs_match": true,
+    "lib05_original_compiler": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "lib05_local_compiler": "eb34a541a7113f25128f72615a283c5d66a96ab66986598a4da3b27612f87401",
+    "lib05_exact_receipt": false
+  }
+}

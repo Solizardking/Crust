@@ -1,0 +1,279 @@
+{
+ "schema": "crust/percolator-oracle-m26-rehearsal/v1",
+ "scope": "private loopback cluster with Devnet's features and Pyth programs; live signed prices; no public transaction",
+ "validator": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)",
+ "elf": {
+  "sha256": "ac0907b074dc992508bb04e1efafd10f2ef2c84891cddbb385e1908539b7627a",
+  "bytes": 1354568,
+  "sbpf": 3
+ },
+ "refused_elf": {
+  "sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+  "bytes": 1456680,
+  "sbpf": 0
+ },
+ "deploy_fee_lamports": 6800000,
+ "accounts_bytes": {
+  "program data": 1354613,
+  "program": 36,
+  "market": 3082,
+  "portfolio": 9563,
+  "mint": 82
+ },
+ "signed_prices": {
+  "first": {
+   "transaction": "5uitZirtECDyMKXowDdTDmHzRa8jFdUBfek8S6yYSFyJUFjmYJtMBywcsZUgFCENi1nszfERTwN5yh23KGBMWeJx",
+   "slot": 487878727,
+   "publish_time": 1798651975,
+   "write_encoded_vaa": "c7d06eb1964c762a00000000240100000100000001030036901e901175f012db7a6c275a9161be35d0d8f3323291e15539143e6bacc59c209cde6f62c9e2b9e5ba5d2aecd48d44adb046ffd4cb138862d1f287bf35e0f90101b3e375a258d5005a91874a22588fda4b09e8c2b7db083754a813ab16831bb3bb7a77387ec5649e93cd9faeba42f3c1963496786938c252d6fbf14e00fba381de01022b2167fdd917ba92d0646f3e428d17f3a1624475071efb4b68e2c6438e680b5b49dac932d996b04e1826d973badc30fbccd4e2fe07b05e57454cad70129816d7016b35404700000000001a507974686e6574507974686e6574507974686e6574507974686e657450797468000000086029058c004155575600000000086029058c000000003dd899296eb405313a65c5e227195d5ca19ada94",
+   "post_update": "855fcfaf0b4f762c5500000000ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d0000000162075fc800000000000edd9efffffff8000000006b354047000000006b354046000000016344738e00000000001d93aa0c000000a5b12e4cf27ddb3e8f83e3ab15ce13ec58b26a1b4c6ce6d32bbda1e11c37e4a1d1a299405e7d9d33232e737c91c251d930dd4beebfde56ae79e4c50aa9c002d65d327ec077bc55e1da099d4b9d2ef05d9e69ba2c8edaba39e54feb2f97b297362ea27a61fa681ccf4d987ccf17c8530bcb404c5ad6a3d26feb4fc4afbd5969ec5712ce404e83273762d92b73eb03a397df3b574525c77af4d14d21f8405a182dd3229a272a1e1b0abf0ff3ea07c53b6eb0b8c09d60d69c907daf67dd2a399839c944894ed3f9856ea16ce08dc86b150ac2eec3ea0f06000243910c2ff8b8be4a7927e0dca598d78c2644ee25962fc40100"
+  },
+  "second": {
+   "transaction": "5a3173ysScxjpArszbtBQyLwhWWiiu2fHNHeyu9qPVtV5qsMbwZfeey4myEKjHmHHMom3whTiyc7eqFGzbFXAo7o",
+   "slot": 487878972,
+   "publish_time": 1798652027,
+   "write_encoded_vaa": "c7d06eb1964c762a0000000024010000010000000103006c7544bd3686eb8f9c46bb3a09778ecd814d27caa2026131d043c617264bde447ca020e531db4607c32945f30e5e21abefc89fe7321abe1fe717a929502bad1f0001ec9f1a062c3e5ebfdb8cdfbe070a359f772cffd429f9e75e985ce6ac447b02910a2839f47f298ba22d4722e570983336a01b5c3b3a9c95ebdd77768854bf50020002daf556ae5dc7e4ed7a1ff981b46e48c541c955cbcd434ec2a996cab8c0639cd659f92ad0e3e9e1fc44d742d1e6fde9ab5fd3724892fd51ed87064a4b021b34cf016b35407b00000000001a507974686e6574507974686e6574507974686e6574507974686e657450797468000000086029099c004155575600000000086029099c00000000d5b65ad43be9ab3e047ff4a79c9c8e24da8339e5",
+   "post_update": "855fcfaf0b4f762c5500000000ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d0000000161b17a1c000000000021d6d6fffffff8000000006b35407b000000006b35407a00000001633f584000000000001d94570c00000025e32c425bc4d6462a06d99486da00ea850526b5fd4a59c24ec6413f489fe970034438517cb824e284f1c5ddfdf0908730d2bf44f440168b96c5cdb1971363a782966ddb3786ed55af0534d4743a362ee68c0f4e3b834506d86a10cbddab624122b7a0eeab98c033b966b71304aaf338371c539fc2bc2a99805efc622e9e1832bb3a956cf0b76ad75fd59531c8edfbf8e874c914256dfbeda61ffc63edaa4c6ab99837e9d6a1407dd0b701ac132430efe44857643213546ad219def7324346b3e9a6d6fa8e55d0f670188ab33be9ea847b3bda3dd29302e95fd84c11e7c31eeecddb3dbe70e69c44d6a7ffe0bba9711800"
+  }
+ },
+ "transactions": [
+  {
+   "name": "sBPF v0 file of M24: buffer",
+   "slot": 3,
+   "unix_time": 1798651905,
+   "error": null,
+   "units": 2520,
+   "fee": 10000
+  },
+  {
+   "name": "sBPF v0 file of M24: deploy",
+   "slot": 65,
+   "unix_time": 1798651925,
+   "error": "InvalidAccountData",
+   "units": 2670,
+   "fee": 10000
+  },
+  {
+   "name": "collateral mint",
+   "slot": 96,
+   "unix_time": 1798651933,
+   "error": null,
+   "units": 352,
+   "fee": 10000
+  },
+  {
+   "name": "market account",
+   "slot": 97,
+   "unix_time": 1798651934,
+   "error": null,
+   "units": 150,
+   "fee": 10000
+  },
+  {
+   "name": "portfolio account",
+   "slot": 98,
+   "unix_time": 1798651934,
+   "error": null,
+   "units": 150,
+   "fee": 10000
+  },
+  {
+   "name": "init market",
+   "slot": 99,
+   "unix_time": 1798651934,
+   "error": null,
+   "units": 4956,
+   "fee": 5000
+  },
+  {
+   "name": "set the feed, with Devnet's own old price",
+   "slot": 100,
+   "unix_time": 1798651935,
+   "error": 27,
+   "units": 3206,
+   "fee": 5000,
+   "price_age": 922
+  },
+  {
+   "name": "the message stored in M23: message",
+   "slot": 101,
+   "unix_time": 1798651935,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "the message stored in M23: signatures",
+   "slot": 102,
+   "unix_time": 1798651935,
+   "error": null,
+   "units": 81876,
+   "fee": 5000
+  },
+  {
+   "name": "the message stored in M23: price account",
+   "slot": 103,
+   "unix_time": 1798651935,
+   "error": null,
+   "units": 15301,
+   "fee": 5000
+  },
+  {
+   "name": "the message stored in M23: rent back",
+   "slot": 104,
+   "unix_time": 1798651936,
+   "error": null,
+   "units": 1194,
+   "fee": 5000
+  },
+  {
+   "name": "first live price: message",
+   "slot": 291,
+   "unix_time": 1798651990,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "first live price: signatures",
+   "slot": 292,
+   "unix_time": 1798651990,
+   "error": null,
+   "units": 81876,
+   "fee": 5000
+  },
+  {
+   "name": "first live price: price account",
+   "slot": 293,
+   "unix_time": 1798651990,
+   "error": null,
+   "units": 51007,
+   "fee": 5000
+  },
+  {
+   "name": "first live price: rent back",
+   "slot": 294,
+   "unix_time": 1798651990,
+   "error": null,
+   "units": 1194,
+   "fee": 5000
+  },
+  {
+   "name": "set the feed, with the live price",
+   "slot": 295,
+   "unix_time": 1798651991,
+   "error": null,
+   "units": 5886,
+   "fee": 5000
+  },
+  {
+   "name": "open an empty portfolio",
+   "slot": 296,
+   "unix_time": 1798651991,
+   "error": null,
+   "units": 28120,
+   "fee": 5000
+  },
+  {
+   "name": "crank with the live price",
+   "slot": 297,
+   "unix_time": 1798651991,
+   "error": null,
+   "units": 50006,
+   "fee": 5000,
+   "model": "every byte equal",
+   "publish_time": 1798651975,
+   "price_e6": 59396177,
+   "seconds_from_publishing": 17
+  },
+  {
+   "name": "a changed message: message",
+   "slot": 298,
+   "unix_time": 1798651992,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "a changed message: signatures",
+   "slot": 299,
+   "unix_time": 1798651992,
+   "error": 7800,
+   "units": 32764,
+   "fee": 5000
+  },
+  {
+   "name": "crank with a price that is too old, inside 60 slots",
+   "slot": 351,
+   "unix_time": 1798652007,
+   "error": 27,
+   "units": 12303,
+   "fee": 5000,
+   "model": "every byte equal",
+   "publish_time": 1798651975,
+   "price_e6": 59396177
+  },
+  {
+   "name": "crank with a price that is too old, after 60 slots",
+   "slot": 363,
+   "unix_time": 1798652010,
+   "error": null,
+   "units": 23898,
+   "fee": 5000,
+   "model": "every byte equal",
+   "publish_time": 1798651975,
+   "price_e6": 59396177
+  },
+  {
+   "name": "second live price: message",
+   "slot": 472,
+   "unix_time": 1798652042,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "second live price: signatures",
+   "slot": 473,
+   "unix_time": 1798652042,
+   "error": null,
+   "units": 81876,
+   "fee": 5000
+  },
+  {
+   "name": "second live price: price account",
+   "slot": 474,
+   "unix_time": 1798652042,
+   "error": null,
+   "units": 50517,
+   "fee": 5000
+  },
+  {
+   "name": "second live price: rent back",
+   "slot": 475,
+   "unix_time": 1798652042,
+   "error": null,
+   "units": 1194,
+   "fee": 5000
+  },
+  {
+   "name": "crank with the second price",
+   "slot": 476,
+   "unix_time": 1798652043,
+   "error": null,
+   "units": 24744,
+   "fee": 5000,
+   "model": "every byte equal",
+   "publish_time": 1798652027,
+   "price_e6": 59339883
+  },
+  {
+   "name": "crank after the program was closed",
+   "slot": 482,
+   "unix_time": 1798652044,
+   "error": "UnsupportedProgramId",
+   "units": 300,
+   "fee": 5000
+  }
+ ]
+}

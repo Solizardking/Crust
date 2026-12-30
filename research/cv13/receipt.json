@@ -1,0 +1,14 @@
+{
+  "block_height": 32,
+  "block_time": 1798499422,
+  "blockhash": "HpUDxnyZzi4E86e4D8fN1e1WHH5NaZWac8js71EDDpfe",
+  "capture_sha256": "c656e6cb826426d027ebe016a791eca1a24b0007e93a76e3244883f1fe4a8546",
+  "clean_reopen_matches": true,
+  "empty_envelopes_observed": 1,
+  "parent_slot": 31,
+  "previous_blockhash": "A9mjWxdJGydFzPDuh6ooPLVJN6o98hBxgAT5s1FwSF1b",
+  "schema": "crust/cv13-local-empty-envelope/v0",
+  "scope": "Owner-exported local Agave empty RPC envelope; observed fields only. Not authenticated consensus, block execution, account reconstruction, bank hash or validator.",
+  "slot": 32,
+  "transactions_executed": 0
+}

@@ -1,0 +1,237 @@
+{
+ "schema": "crust/percolator-oracle-m28-replay/v1",
+ "elf": {
+  "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "bytes": 1361688,
+  "sbpf": 3,
+  "tools": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3 -- --locked"
+ },
+ "runtime": "Solders LiteSVM 0.29.0",
+ "refusals": [
+  {
+   "name": "another owner",
+   "answer": "IllegalOwner"
+  },
+  {
+   "name": "a copy at another address",
+   "answer": 29
+  },
+  {
+   "name": "another kind of account",
+   "answer": 26
+  },
+  {
+   "name": "too short",
+   "answer": "InvalidAccountData"
+  },
+  {
+   "name": "a price of zero",
+   "answer": 26
+  },
+  {
+   "name": "a negative price",
+   "answer": 26
+  },
+  {
+   "name": "one second in the future",
+   "answer": 27
+  },
+  {
+   "name": "an older report than the last one",
+   "answer": 27
+  },
+  {
+   "name": "another price with the same time",
+   "answer": 26
+  },
+  {
+   "name": "the report when it is 31 seconds old",
+   "answer": 27
+  },
+  {
+   "name": "the report when it is 30 seconds old",
+   "answer": null
+  },
+  {
+   "name": "trade when the price in force is 31 seconds old",
+   "answer": 27
+  },
+  {
+   "name": "reduce alone then",
+   "answer": 21
+  },
+  {
+   "name": "trade when it is 30 seconds old",
+   "answer": null
+  }
+ ],
+ "sources": {
+  "chainlink-devnet": {
+   "record_sha256": "29a35b85ce3eb1669c93352ed7370e5867c5db7ac7be2b7b503e1764a3625852",
+   "runs": [
+    {
+     "operator_every_seconds": 2,
+     "reads": 300,
+     "seconds": 599,
+     "slots": 2507,
+     "answers": {
+      "open": 300
+     },
+     "open_percent": 100.0,
+     "cranks": 686,
+     "crank_transactions": 331,
+     "refused_crank_transactions": {},
+     "most_units_in_a_transaction": 126155,
+     "age_seconds": {
+      "least": 0,
+      "most": 3
+     }
+    },
+    {
+     "operator_every_seconds": 8,
+     "reads": 300,
+     "seconds": 599,
+     "slots": 2507,
+     "answers": {
+      "open": 300
+     },
+     "open_percent": 100.0,
+     "cranks": 654,
+     "crank_transactions": 131,
+     "refused_crank_transactions": {},
+     "most_units_in_a_transaction": 271709,
+     "age_seconds": {
+      "least": 0,
+      "most": 3
+     }
+    },
+    {
+     "operator_every_seconds": 20,
+     "reads": 300,
+     "seconds": 599,
+     "slots": 2507,
+     "answers": {
+      "open": 300
+     },
+     "open_percent": 100.0,
+     "cranks": 631,
+     "crank_transactions": 70,
+     "refused_crank_transactions": {},
+     "most_units_in_a_transaction": 485358,
+     "age_seconds": {
+      "least": 0,
+      "most": 3
+     }
+    },
+    {
+     "operator_every_seconds": 40,
+     "reads": 300,
+     "seconds": 599,
+     "slots": 2507,
+     "answers": {
+      "27": 79,
+      "open": 221
+     },
+     "open_percent": 73.7,
+     "cranks": 602,
+     "crank_transactions": 52,
+     "refused_crank_transactions": {},
+     "most_units_in_a_transaction": 485480,
+     "age_seconds": {
+      "least": 0,
+      "most": 3
+     }
+    }
+   ]
+  },
+  "pyth-mainnet": {
+   "record_sha256": "cd85d9fc23669257444531167aedf3d747c8a5a1563ee97532d5bf6603793190",
+   "runs": [
+    {
+     "operator_every_seconds": 2,
+     "reads": 92,
+     "seconds": 576,
+     "slots": 2650,
+     "answers": {
+      "27": 37,
+      "open": 55
+     },
+     "open_percent": 59.8,
+     "cranks": 672,
+     "crank_transactions": 108,
+     "refused_crank_transactions": {
+      "27": 37
+     },
+     "most_units_in_a_transaction": 492100,
+     "age_seconds": {
+      "least": 1,
+      "most": 56
+     }
+    },
+    {
+     "operator_every_seconds": 8,
+     "reads": 92,
+     "seconds": 576,
+     "slots": 2650,
+     "answers": {
+      "27": 44,
+      "open": 48
+     },
+     "open_percent": 52.2,
+     "cranks": 660,
+     "crank_transactions": 64,
+     "refused_crank_transactions": {
+      "27": 21
+     },
+     "most_units_in_a_transaction": 492100,
+     "age_seconds": {
+      "least": 1,
+      "most": 56
+     }
+    },
+    {
+     "operator_every_seconds": 20,
+     "reads": 92,
+     "seconds": 576,
+     "slots": 2650,
+     "answers": {
+      "27": 52,
+      "open": 40
+     },
+     "open_percent": 43.5,
+     "cranks": 652,
+     "crank_transactions": 45,
+     "refused_crank_transactions": {
+      "27": 10
+     },
+     "most_units_in_a_transaction": 492100,
+     "age_seconds": {
+      "least": 1,
+      "most": 56
+     }
+    },
+    {
+     "operator_every_seconds": 40,
+     "reads": 92,
+     "seconds": 576,
+     "slots": 2650,
+     "answers": {
+      "27": 65,
+      "open": 27
+     },
+     "open_percent": 29.3,
+     "cranks": 651,
+     "crank_transactions": 41,
+     "refused_crank_transactions": {
+      "27": 5
+     },
+     "most_units_in_a_transaction": 492100,
+     "age_seconds": {
+      "least": 1,
+      "most": 56
+     }
+    }
+   ]
+  }
+ }
+}

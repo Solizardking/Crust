@@ -1,0 +1,32 @@
+{
+  "schema": "crust/read-only-venue-discovery/v1",
+  "observed_date": "2026-12-29",
+  "scope": "public market metadata counts only; not executable markets, source authentication or eligibility",
+  "backpack": {
+    "endpoint": "https://api.backpack.exchange/api/v1/markets",
+    "response_sha256": "b88dc1410570c335020bead1effe08535c3991d764e3be3107775acddf8e898e",
+    "rows": 193,
+    "distinct_symbols": 193,
+    "market_types": {
+      "PERP": 104,
+      "SPOT": 89
+    },
+    "rwa_market_types": {
+      "unclassified": 170,
+      "STOCK": 20,
+      "INDEX": 3
+    },
+    "visible": 190,
+    "hidden": 3
+  },
+  "raydium": {
+    "status": "HTTP 403",
+    "coverage": "not established"
+  },
+  "sunrise": {
+    "status": "documentation retrieval unavailable",
+    "coverage": "not established"
+  },
+  "price_source_qualified": false,
+  "market_activation": false
+}

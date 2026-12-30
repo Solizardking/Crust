@@ -245,7 +245,7 @@ function sendJson(req, res, code, body, extra = {}) {
 async function sendPublicJson(req, res, body) {
   const text = JSON.stringify(body) + "\n";
   const etag = 'W/"' + createHash("sha1").update(text).digest("hex") + '"';
-  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", ETag: etag, Vary: "Accept-Encoding" };
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", "Access-Control-Allow-Origin": "*", ETag: etag, Vary: "Accept-Encoding" };
   const known = String(req.headers["if-none-match"] || "").split(",").map((tag) => tag.trim());
   if (known.includes(etag)) {
     res.writeHead(304, headers);
@@ -430,7 +430,7 @@ export function createServer(opts = {}) {
       if (p === "/api/contributors" && (req.method === "GET" || req.method === "HEAD")) {
         await board.ensure();
         const contributors = listContributors(board.state.ledger);
-        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors });
+        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
       }
 
       // The README embeds this. GitHub's image proxy keeps a copy unless it is told not to.

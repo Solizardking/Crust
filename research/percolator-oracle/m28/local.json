@@ -1,0 +1,172 @@
+{
+ "schema": "crust/percolator-oracle-m28-local/v1",
+ "scope": "private loopback cluster; live Chainlink bytes copied from Devnet by a stand-in program; test tokens; no public transaction",
+ "validator": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)",
+ "price_copies": 71,
+ "genesis": "EREcsWjCNvyLjgzVry5JLxYpwn2gNxVk3cXn1iW2ZF2Y",
+ "payer": "6dUzDDFzSWskNRTs7jPb2oPj2tHjk2LsbSr1gQYeXCSY",
+ "start_lamports": 499999989999995000,
+ "steps": [
+  {
+   "name": "mint",
+   "slot": 35,
+   "signature": "42PFgwuk8E53xww7AXgxwTqnrWncttbgQdozpU4gXV9qHa7QUMEdzpdU9aUz6uGfDyFGnu3hbrfh4tP2ba38pS6V"
+  },
+  {
+   "name": "market account",
+   "slot": 38,
+   "signature": "3SyLG6ZRjYAuSFFakqPbYVrfv9eWmpP9inbD59qCrQ16sP3bkLeSf73a9hu7wtxbbeLGrfK19yp2jZiL25UXjfyv"
+  },
+  {
+   "name": "init market",
+   "slot": 40,
+   "signature": "3jGaegh29Y4VvijC41nBXgQz2egFEFPCEuYjZzX47FFM2jBZeWXB3xcjezkK87RMwfonhA2GAbfbZMM8oc8jZf9b"
+  },
+  {
+   "name": "set the feed",
+   "slot": 43,
+   "signature": "2q5HeaWEoBwc4hU5tuRowGiyaxTkPfYdVoMwmFdQ4dFrYun9i2H1Gegv5WBbpx9ZBNk412YdJv1iYDKzQYMgApfr"
+  },
+  {
+   "name": "vault",
+   "slot": 46,
+   "signature": "4vRdb2yxzZVrfaiWY43z8dvQj9eaMgUubMsbnKoAA19k1iSRvfY6dTniRd5U4vktG6a1tN3cFBGkXSBHdsrNH9m6"
+  },
+  {
+   "name": "long side: test tokens",
+   "slot": 49,
+   "signature": "2Qw7JrAa5RsziVoQmJxZA1X2LE9TB87CynaBq8fF7Mp6JfRCUetDJbdqSG2GnY9C1Ni7iDbS9ATe9KWBPhq49F87"
+  },
+  {
+   "name": "long side: portfolio account",
+   "slot": 52,
+   "signature": "2v5p6H3Ky2oXJWkXq4W4S4v5STudC1VdWFLXEiFEha1ycTPsZ6m5LpKjTFb14f6fhMfAWJ1o4nsb6MjGVJtfLZY4"
+  },
+  {
+   "name": "long side: portfolio",
+   "slot": 54,
+   "signature": "2Lnzzc22sgXNudA2SXeucC6jy46FWvaoY8reNGY7MCRWuDzAJ8qxWkVE1L8zggU8MRrSmQ31MA2y4bGt9FEeaWyr"
+  },
+  {
+   "name": "long side: deposit",
+   "slot": 57,
+   "signature": "5ExnUCS9pzm9VcepqAdMhyP9mGBGbqBzLiRCs9fTFThiehPyJXoKbYc1KLRMQFXRnEBjrQa1eRa5URUmG51yB4mT"
+  },
+  {
+   "name": "short side: test tokens",
+   "slot": 60,
+   "signature": "3VHs2yQNR5DC3JsdeYMLGZv1n2eC1f4h7BnuqtMGCkkCKJfkNXq6k7iJip96GZ7mah2k8v91yJ4MdLNPM47mEFWt"
+  },
+  {
+   "name": "short side: portfolio account",
+   "slot": 63,
+   "signature": "3aqHNmzRALGbgzkWVfJrY8YAiaVTeK9XtfRjmdRyQriiri8z3FcVjQEDcS4oDPxanf9PU9e48UQnjmfWtnQboVxp"
+  },
+  {
+   "name": "short side: portfolio",
+   "slot": 66,
+   "signature": "2op5J4X39LJfM1vCabPL67s29jHuptP7nGmUYEGFf8gBxH4ff2oyMBAqWwKZaKAKy5fqozfagpnWH9AC96pXHFgs"
+  },
+  {
+   "name": "short side: deposit",
+   "slot": 68,
+   "signature": "46q1yG5ozoiR3kR5h6ZTmcy2kqxbu5TnEvQUz8NHH2VDQTAdtx32gmYBZd4mD2aYuwbcwPgm9ZF9f5GqFV3neG5i"
+  },
+  {
+   "name": "keeper: portfolio account",
+   "slot": 71,
+   "signature": "3NEUKTbHGPJ9w9BLXyp2xyhyfw4yx7BwyLbTFfG1ixwdS8Vn5Tgc8vh263G3KzAxfT5WgH8NjqebKU5usEfEen5o"
+  },
+  {
+   "name": "keeper: empty portfolio",
+   "slot": 74,
+   "signature": "5kCfPwovrqPHAwqWLAtTEhwKq4RLY32YGEzEXAbQGHbJS27jy7HMpBUXFKxvTQUVSNuNDzRkjYZKksYZGUaknt6X"
+  },
+  {
+   "name": "configure the exit",
+   "slot": 77,
+   "signature": "65H5CgRyhf378KMHpYJygeJMbQ6mnWeKn2eoHuGH3qmAnMSQnvSsKRUFFdJSXrjLq471163HeEHDhU9eGW4DkymU"
+  },
+  {
+   "name": "open 10 units",
+   "slot": 86,
+   "signature": "64BPJe28zKHeZi1BbQ358qM8RctMJ7SykNbBsxSJj9SQndMwx6dzaDr3fUjcddLvCsbqFPbSu6r9bZwpuvqav8o9"
+  }
+ ],
+ "deploy_signature": "49PBPAwTNtCmwroGjA6MjzBgDoY3knT7umgrZEV4Hed7TFp7rfXsEGa6A56sDwt9moFp8zeNbKLs7QiV9wfeivW6",
+ "program": "9DNbFCWvQ6HSnwnGrKkxnqgkEYwH2nnvRFcgb8Xv5z6L",
+ "program_data": "GfTTFvQy3iuenTQkgT1mkHf4TJ561yErmAZZ9xPjFN5B",
+ "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+ "deployed_slot": 32,
+ "accounts": {
+  "market": "CAr63CDTpoKKMrvv3zca4n2zTvhFwvxkjyk7TasZ82ND",
+  "mint": "7zy4p5XLRXWLiMV95p3PFXzJdC5yH3oiryjZpex8dBPR",
+  "vault": "BLrUWiciahTWsPmTVQQMC5M4kD7KS2SvxHmavzqy4as8",
+  "feed": "99B2bTijsU6f1GCT73HmdR7HCFFjGMBcPZY6jZ96ynrR"
+ },
+ "would_a_trade_pass": {
+  "fresh price": null,
+  "no crank for 35 seconds": 27,
+  "after cranks": null
+ },
+ "watch": [
+  {
+   "operator_every_seconds": 5.0,
+   "seconds": 60,
+   "asked": 119,
+   "answers": {
+    "21": 4,
+    "open": 115
+   },
+   "open_percent": 96.6,
+   "cranks": 69,
+   "crank_transactions": 36,
+   "failed_crank_transactions": 0,
+   "seconds_of_each_round": [
+    0.0,
+    1.8,
+    0.0,
+    1.8,
+    0.0,
+    1.8,
+    0.0,
+    1.8,
+    0.0,
+    1.8,
+    0.0,
+    1.8
+   ],
+   "lamports": 180000,
+   "price_age_seconds": {
+    "least": 2,
+    "most": 7
+   },
+   "price_e6": 59370000
+  },
+  {
+   "operator_every_seconds": 15.0,
+   "seconds": 60,
+   "asked": 119,
+   "answers": {
+    "21": 1,
+    "open": 118
+   },
+   "open_percent": 99.2,
+   "cranks": 53,
+   "crank_transactions": 18,
+   "failed_crank_transactions": 0,
+   "seconds_of_each_round": [
+    0.0,
+    1.8,
+    1.8,
+    1.8
+   ],
+   "lamports": 90000,
+   "price_age_seconds": {
+    "least": 2,
+    "most": 8
+   },
+   "price_e6": 59370000
+  }
+ ]
+}

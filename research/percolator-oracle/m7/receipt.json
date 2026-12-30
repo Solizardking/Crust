@@ -1,0 +1,14 @@
+{
+  "compiled_source_authentication": false,
+  "cryptography_version": "50.0.0",
+  "elf_sha256": "ea91abf68bb5b452eeae2598d8caf8be75c5940f06091905a37216836b23fa89",
+  "market_integration": false,
+  "offchain_fixture_signature_verified": true,
+  "ordinary_fixture_correspondences": 32,
+  "provider_authenticated": false,
+  "real_price_data": false,
+  "result_sha256": "f276590f892623a49c4210d38cd2360ae07c8aec88afee8ced2c8add0bf9fb39",
+  "runtime": "Solders LiteSVM 0.29.0",
+  "schema": "crust/fictional-provenance-runtime-correspondence/v1",
+  "scope": "same fictional nonfinancial lab readings in two local observations; not on-chain provenance enforcement"
+}
