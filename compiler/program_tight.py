@@ -61,37 +61,103 @@ class Known:
     def but(self, fact):
         return Known(self.atoms, [f for f in self.facts if f != fact], self.shifted)
 
-    def low(self, p):
-        """A number that p cannot be below, from the limits alone."""
+    def _low_rat(self, p):
+        """Exact rational lower bound (num, den) with den > 0 using pure integer arithmetic."""
         key = frozenset(p.items())
-        if key not in self.seen:
-            self.seen[key] = self.find_low(p)
-        return self.seen[key]
-
-    def find_low(self, p):
-        made = [a for a in p if a and self.atoms.what[a][0] != "load"]
-        if not made:
-            return sum(c * (1 if not a else self.least.get(a, 0) if c > 0 else self.most.get(a, U64)) for a, c in p.items())
-        top = max(made)  # what it is made from has lower numbers
-        c, rest = p[top], {a: v for a, v in p.items() if a != top}
-        options = [plus(rest, whole(c * (self.least.get(top, 0) if c > 0 else self.most.get(top, U64))))]
+        hit = self.seen.get(key)
+        if hit is not None:
+            return hit
+        is_made = self.atoms.is_made
+        top = 0
+        for a in p:
+            if a > top and is_made[a]:
+                top = a
+        least_get = self.least.get
+        most_get = self.most.get
+        if not top:
+            total = 0
+            for a, c in p.items():
+                if not a:
+                    total += c
+                elif c > 0:
+                    total += c * least_get(a, 0)
+                else:
+                    total += c * most_get(a, U64)
+            res = (total, 1)
+            self.seen[key] = res
+            return res
+        c = p[top]
+        rest = {a: v for a, v in p.items() if a != top}
+        # Option 1: bound top directly using its atom limit
+        opt1 = dict(rest)
+        delta = c * (least_get(top, 0) if c > 0 else most_get(top, U64))
+        if delta:
+            nv = opt1.get(0, 0) + delta
+            if nv:
+                opt1[0] = nv
+            else:
+                opt1.pop(0, None)
+        best_n, best_d = self._low_rat(opt1)
         kind, *of = self.atoms.what[top]
         if kind == "div":
-            share = {a: Fraction(v, of[1]) for a, v in of[0]}
-            options.append(plus(rest, share if c < 0 else plus(share, {0: Fraction(1 - of[1], of[1])}), c))
+            d_top = of[1]
+            # Scale by d_top > 0 to stay in exact integer arithmetic (positively homogeneous).
+            scaled = {a: v * d_top for a, v in rest.items()}
+            for a, v in of[0]:
+                nv = scaled.get(a, 0) + c * v
+                if nv:
+                    scaled[a] = nv
+                else:
+                    scaled.pop(a, None)
+            if c > 0:
+                nv = scaled.get(0, 0) + c * (1 - d_top)
+                if nv:
+                    scaled[0] = nv
+                else:
+                    scaled.pop(0, None)
+            n2, d2 = self._low_rat(scaled)
+            d2 *= d_top
+            if n2 * best_d > best_n * d2:
+                best_n, best_d = n2, d2
         elif c < 0:  # a * b / c is at most the operand that is not known to be within c
-            options.append(plus(rest, dict(of[0] if of[3] else of[1]), c))
-        return max(map(self.low, options))
+            opt3 = dict(rest)
+            for a, v in (of[0] if of[3] else of[1]):
+                nv = opt3.get(a, 0) + c * v
+                if nv:
+                    opt3[a] = nv
+                else:
+                    opt3.pop(a, None)
+            n3, d3 = self._low_rat(opt3)
+            if n3 * best_d > best_n * d3:
+                best_n, best_d = n3, d3
+        res = (best_n, best_d)
+        self.seen[key] = res
+        return res
+
+    def low(self, p):
+        """A number that p cannot be below, from the limits alone."""
+        n, d = self._low_rat(p)
+        return n if d == 1 else Fraction(n, d)
 
     def lower(self, p):
-        return ceil(max([self.low(p)] + [self.low(plus(p, f, -1)) for f in self.sums]))
+        best_n, best_d = self._low_rat(p)
+        for f in self.sums:
+            n, d = self._low_rat(plus(p, f, -1))
+            if n * best_d > best_n * d:
+                best_n, best_d = n, d
+        return -((-best_n) // best_d)
 
     def upper(self, p):
         return -self.lower(plus({}, p, -1))
 
     def sure(self, p):
         """p >= 0"""
-        return self.low(p) >= 0 or any(self.low(plus(p, f, -1)) >= 0 for f in self.sums)
+        if self._low_rat(p)[0] >= 0:
+            return True
+        for f in self.sums:
+            if self._low_rat(plus(p, f, -1))[0] >= 0:
+                return True
+        return False
 
 
 def most(p, limit):

@@ -51,12 +51,13 @@ class Atoms:
     """("load", offset), ("div", sum, constant) or ("quotient", a, b, c, wide), numbered so that parts come first."""
 
     def __init__(self):
-        self.what, self.number, self.lows = [None], {}, {}
+        self.what, self.number, self.lows, self.is_made = [None], {}, {}, [False]
 
     def get(self, *key):
         if key not in self.number:
             self.number[key] = len(self.what)
             self.what.append(key)
+            self.is_made.append(key[0] != "load")
         return {self.number[key]: 1}
 
     def sums(self, a):
@@ -317,35 +318,116 @@ class Order:
         for i, s in enumerate(self.todo):
             for v in self.inputs(s):
                 self.users[v] = self.users.get(v, 0) | 1 << i
-        held = frozenset(v for v in self.held if v in self.users)
+        g = self.graph
+        num_nodes = len(g.nodes)
+        users_arr = [0] * num_nodes
+        for v, mask in self.users.items():
+            users_arr[v] = mask
+        leaf_mask = 0
+        for v in range(num_nodes):
+            if g.leaf(v):
+                leaf_mask |= 1 << v
+        held_mask = 0
+        for v in self.held:
+            if isinstance(v, int):
+                held_mask |= 1 << v
+        in_masks = []
+        in_tuples = []
+        is_make = []
+        make_node = []
+        make_comm = []
+        make_spoiled = []
+        base_room = []
+        for s in self.todo:
+            m = 0
+            pts = []
+            for v in self.inputs(s):
+                bit = 1 << v
+                if not (m & bit):
+                    m |= bit
+                    pts.append(v)
+            in_masks.append(m)
+            in_tuples.append(tuple(pts))
+            if s[0] == "make":
+                v = s[1]
+                is_make.append(True)
+                make_node.append(v)
+                kind, *rest = g.nodes[v]
+                make_comm.append((rest[0], rest[1]) if kind in ("add", "or", "mul") else None)
+                make_spoiled.append(g.spoiled(v))
+                base_room.append(1 if kind in ("small", "again") else 0)
+            else:
+                is_make.append(False)
+                make_node.append(-1)
+                make_comm.append(None)
+                make_spoiled.append(())
+                base_room.append(1 if s[0] == "test" and s[1].near else 0)
+        self._users_arr = users_arr
+        self._leaf_mask = leaf_mask
+        self._held_mask = held_mask
+        self._in_masks = in_masks
+        self._in_tuples = in_tuples
+        self._is_make = is_make
+        self._make_node = make_node
+        self._make_comm = make_comm
+        self._make_spoiled = make_spoiled
+        self._base_room = base_room
+        self._full_steps = (1 << n) - 1
+        self._live_cache = {0: 0}
+        held = 0
+        for v in self.held:
+            if v in self.users:
+                held |= 1 << v
         self.order = self.dive(held) or self.sweep(held)
         return self.assign() if self.order else None
+
+    def _used_in(self, mask):
+        """Bitmask of nodes used by any step in mask."""
+        hit = self._live_cache.get(mask)
+        if hit is not None:
+            return hit
+        in_masks = self._in_masks
+        acc = 0
+        m = mask
+        while m:
+            lsb = m & -m
+            acc |= in_masks[lsb.bit_length() - 1]
+            m ^= lsb
+        self._live_cache[mask] = acc
+        return acc
 
     def moves(self, done, inside):
         """[(moves and repeated reads, registers gained, reads, step, registers in use after it)], best first. A check or
         a store that costs nothing now is never worse now, so then it is the only one."""
         out = []
-        for i, s in enumerate(self.todo):
-            if done >> i & 1 or self.before[i] & ~done:
+        not_done = ~done
+        before = self.before
+        is_make = self._is_make
+        in_count = inside.bit_count()
+        repeated_mask = self._used_in(done) | self._held_mask
+        for i in range(len(self.todo)):
+            if done >> i & 1 or before[i] & not_done:
                 continue
-            got = self.perform(i, done, inside)
+            got = self.perform(i, done, inside, repeated_mask)
             if got:
                 after, cost, loads = got
-                if s[0] != "make" and not cost and not loads:
+                if not is_make[i] and not cost and not loads:
                     return [(0, 0, 0, i, after)]
-                out.append((cost, len(after) - len(inside), loads, i, after))
-        return sorted(out, key=lambda m: m[:4])
+                out.append((cost, after.bit_count() - in_count, loads, i, after))
+        out.sort(key=lambda m: m[:4])
+        return out
 
     def dive(self, held):
         """The first order found that wastes nothing, going back a little where that fails."""
-        full, seen = (1 << len(self.todo)) - 1, set()
+        full, seen = self._full_steps, set()
 
         def search(done, inside, order):
             if done == full:
                 return order
-            if (done, inside) in seen or len(seen) > EFFORT:
+            key = (done, inside)
+            if key in seen or len(seen) > EFFORT:
                 return None
-            seen.add((done, inside))
+            seen.add(key)
             for cost, _, _, i, after in self.moves(done, inside):
                 found = None if cost else search(done | 1 << i, after, (*order, i))
                 if found:
@@ -361,36 +443,52 @@ class Order:
             for (done, inside), (extra, order) in states.items():
                 for cost, _, _, i, after in self.moves(done, inside):
                     key, new = (done | 1 << i, after), (extra + cost, (*order, i))
-                    if key not in grown or new < grown[key]:
+                    prev = grown.get(key)
+                    if prev is None or new < prev:
                         grown[key] = new
-            states = dict(sorted(grown.items(), key=lambda g: (g[1][0], len(g[0][1]), g[1][1]))[:BREADTH])
+            states = dict(sorted(grown.items(), key=lambda g: (g[1][0], g[0][1].bit_count(), g[1][1]))[:BREADTH])
         return min(states.values())[1] if states else None
 
-    def perform(self, i, done, inside):
+    def perform(self, i, done, inside, repeated_mask=None):
         """(registers in use after step i, moves and repeated reads it costs, reads) or None if it does not fit."""
-        g, s, later = self.graph, self.todo[i], ~(done | 1 << i)
-        inputs = set(self.inputs(s))
-        loads = [v for v in inputs if v not in inside]
-        now, cost = inputs.union(inside), sum(1 for v in loads if self.users[v] & done or v in self.held)
-        room = s[0] == "test" and bool(s[1].near)
-        if s[0] == "make":
-            for v in self.target(s[1], later):
-                if self.users.get(v, 0) & later:
+        done_after = done | (1 << i)
+        rem_steps = self._full_steps ^ done_after
+        live_later = self._used_in(rem_steps)
+        in_mask = self._in_masks[i]
+        loads_mask = in_mask & ~inside
+        now = in_mask | inside
+        if repeated_mask is None:
+            repeated_mask = self._used_in(done) | self._held_mask
+        cost = (loads_mask & repeated_mask).bit_count()
+        room = self._base_room[i]
+        leaf_mask = self._leaf_mask
+        if self._is_make[i]:
+            comm = self._make_comm[i]
+            if comm is not None and (live_later >> comm[0] & 1) and not (live_later >> comm[1] & 1):
+                targets = (comm[1],)
+            else:
+                targets = self._make_spoiled[i]
+            for v in targets:
+                bit = 1 << v
+                if live_later & bit:
                     room += 1
-                    if g.leaf(v):
-                        now.discard(v)  # read it again later
+                    if leaf_mask & bit:
+                        now &= ~bit  # read it again later
                     else:
                         cost += 1
-            room += g.nodes[s[1]][0] in ("small", "again")
-        while len(now) + room > len(REGISTERS):
-            out = next((v for v in sorted(now) if g.leaf(v) and v not in inputs), None)
-            if out is None:
-                return None
-            now.discard(out)
-        after = {v for v in now if self.users.get(v, 0) & later}
-        if s[0] == "make" and self.users.get(s[1], 0) & later:
-            after.add(s[1])
-        return frozenset(after), cost, len(loads)
+        excess = now.bit_count() + room - 8  # len(REGISTERS) == 8
+        if excess > 0:
+            spillable = now & leaf_mask & ~in_mask
+            while excess > 0:
+                if not spillable:
+                    return None
+                lsb = spillable & -spillable
+                now ^= lsb
+                spillable ^= lsb
+                excess -= 1
+        if self._is_make[i]:
+            now |= 1 << self._make_node[i]
+        return now & live_later, cost, loads_mask.bit_count()
 
     def target(self, v, later):
         """The inputs that step v overwrites; for a sum, whichever is not needed again."""
