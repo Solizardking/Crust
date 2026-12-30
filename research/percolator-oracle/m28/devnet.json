@@ -1,0 +1,303 @@
+{
+ "schema": "crust/percolator-oracle-m28-devnet/v1",
+ "date": "2026-12-30",
+ "scope": "public Devnet, test tokens, one operator from one place; both traders are ours; deployed on the owner's instruction",
+ "first_try": {
+  "when": "before the operator was changed",
+  "would_a_trade_pass": {
+   "fresh price": 27,
+   "no crank for 35 seconds": 27,
+   "after cranks": 27
+  }
+ },
+ "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+ "payer": "C5LMFZWbXATSxznjYEHj4q3xqq6kyuTAczAzoF4T8PKK",
+ "start_lamports": 5000000000,
+ "steps": [
+  {
+   "name": "mint",
+   "slot": 538885511,
+   "signature": "3SqBC6HAjdSDbf1QSqyzsEW2bXypJAfpnXtRaD5TmTRJvNC2dSuVuPfQSinp6ABCYRzebwGhN7KU8afJtwKdc29Y"
+  },
+  {
+   "name": "market account",
+   "slot": 538885516,
+   "signature": "2UPRGSzApCdFYhX4ZAz3Ytt7b35cg4LPFrEqPkuTNKxouhCJXvzb6pjPzpSTgARQCN5fQJBxfX6PbkczcfptLJEk"
+  },
+  {
+   "name": "init market",
+   "slot": 538885522,
+   "signature": "5ouJ65SyE6YFQKNjcrPTDiokd5KwxJuLRFbK5ryndUP7kNW5GbUoHQFaXJBG4J5A9TLaPPPsPzXaa7A63MARfq4"
+  },
+  {
+   "name": "set the feed",
+   "slot": 538885532,
+   "signature": "5hUutDW2weKQKN4wF6hApvQE5HVtCEM7wn9Y41upzipV4p4WmfuB3hhRHWueL4GCGsCxkzJfKVx6ZcYLZdueVgBT"
+  },
+  {
+   "name": "vault",
+   "slot": 538885537,
+   "signature": "2poY13SccSRVnb64x3fkRBGCacwXFQSA85xpLLqXjE66QcTsWoNUbE4iGcMjJ1pZutUXAZw33mjVfnvjB1SvWj8B"
+  },
+  {
+   "name": "long side: test tokens",
+   "slot": 538885543,
+   "signature": "HPAmhU4Ck5VaHDFanB2GTNpvYGzfh6xgfhjbTo6KrKyFk79GTm5kBnCkU2XCiRukhSmmeH6uiqWBhdMW37yWi3C"
+  },
+  {
+   "name": "long side: portfolio account",
+   "slot": 538885549,
+   "signature": "3qcyzb5q6oPUdQVz4y476Gw7Vtun9rKA8e7jezxX7ehZqWmgm7ofjqrABMubTewNz3kg97cnQh7AJtpmEo52Jb9u"
+  },
+  {
+   "name": "long side: portfolio",
+   "slot": 538885554,
+   "signature": "2cKtuwTJwtqAQxnPagWiYVCm5FVDGnR3thBgSVft4VC1qpSpGgtjS5ugnzZXjw1gA3WLHwKQiWqzHSBZJwMHpm9j"
+  },
+  {
+   "name": "long side: deposit",
+   "slot": 538885560,
+   "signature": "4tbqtpBgNnohr97s3AENVPkwjdXhisiD6XFDnxiEkhbX3NFw4aL9z4fehNqM6wEPJTTxvE1pFq8CKgQpksPcGhzx"
+  },
+  {
+   "name": "short side: test tokens",
+   "slot": 538885566,
+   "signature": "3VRbkmmQtnaUQmVfikVA8trUWVx6MLXuwnWT1Gtc3fPQrDTKdVC1fznCYxv1sPnJ2qaw75RdpunSHNWoDv193FXv"
+  },
+  {
+   "name": "short side: portfolio account",
+   "slot": 538885572,
+   "signature": "4t9jULJMdBKGk3eZix3Gkt9HYYLrtUjuTTahEkTUZVyBksqRzgrLAePbxEALC5LBbZmX3xSDLvuWnSEhEc9TJko2"
+  },
+  {
+   "name": "short side: portfolio",
+   "slot": 538885578,
+   "signature": "3GW9pUwCiobqunqkw62jVnwRpWavKAW94FwwUnQTV2dSfztcZZSd4c7zNBUdWHchx6ECMYDgLkfFjhSJPi1G1mxk"
+  },
+  {
+   "name": "short side: deposit",
+   "slot": 538885588,
+   "signature": "DD2B9odiA89KoGw8vpFmqaTw1x4DvP4BRNgX4MtoWjp7iHFr8bLsnka69u2ay1TqULpwLbwQnBCbxnzadpfKfMW"
+  },
+  {
+   "name": "keeper: portfolio account",
+   "slot": 538885595,
+   "signature": "3aKuikrq3YYDkppwikR7LfT77kQJz4JDWGkDsbHzmpZjL5jCvv1SNstZYAExU7JtaUhfmiZXmD892uDy8Ryt2mmG"
+  },
+  {
+   "name": "keeper: empty portfolio",
+   "slot": 538885600,
+   "signature": "4fMRkdtggCazMQxZGoVnpam4NsnuAvW9FeWk6pKyjsEYoH4sGhqZHCzmpv94qmxcxQRQFFYXzQw1hWSqa8FqVYnV"
+  },
+  {
+   "name": "configure the exit",
+   "slot": 538885605,
+   "signature": "4z9fCnKqUDnEtrFzXrHMDa8bEic6YF6w6VEG9WtwTjkvAPo6cauVW9Zw71oVWHdT4LSxJ2FDoGnHe6duu55JNgSF"
+  },
+  {
+   "name": "18 cranks",
+   "slot": 538885612,
+   "signature": "2LhcbGqtKdJE7kwQreaCswCKxgFWaX342zuj9ocsXpXNrzmkU27C3ES83f6i2dYprhzBoMd29ayCkzjy3NShprwv"
+  },
+  {
+   "name": "open 10 units",
+   "slot": 538885622,
+   "signature": "4ouqjqGEQ7khmWhHGNYGKLjVnPB9yfmoDeq32bcJrkXqBjpfzVu3yrFmtz189as3E37bM6pgouL4pTYQxFPW4uMa"
+  },
+  {
+   "name": "5 cranks",
+   "slot": 538885632,
+   "signature": "49SN9umv6ZvEFe81uA8oRcz8DArS7BfN14QWxY2QT49eKNzfaSVzWrjNqGqyJVH4dW8waGChX3VZk4DBAS8dXvxF"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885640,
+   "signature": "2RWM624P7QkDRn3Jz8egQjZaHRngGm8oXdEEYNScjnwDTRUZmaaUzmAbz6qCofzLSwQGdB368w1wqann4Ue8qzjq"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885648,
+   "signature": "5TonKjtv7SBAQYvmgRTHPAMfsCsY3WBtQ8BzMhf5tyKP8Eibq1tnH3mrD2ZN99CpMdvduxJo9nE45qVQBQSdaT8A"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885657,
+   "signature": "5LFRvtVY71MQEBRTpn2eb1M8rDhgZXE5NhDPPgzmN6RFdqpEY7GLtNLfkovnRLQNbSLDNnDg5EFrCGccvb7UBAHi"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885665,
+   "signature": "5tkp3UCDkZfRwP4X69cDxdwL4GVYGfGxmB6nEbhv99DcQB1os4y9LPWtPZmnWfs1uH526KiyiZ8PS2hTcYZiyQ1z"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885673,
+   "signature": "2ZrfDxmURNMDsRkjtJ9dMWZKMrTmV1jKS2VEQEvqVg8MmCkWZkx4UurDni1md659p6YkeJzCSR5BxLJV45uHMkbk"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885682,
+   "signature": "3UxAy2yCRTew7L9R9bGr6PrCbCV4UWrhFFxgm9eSgzAvJ77TZHfvgZ7e8rhJ9xLg1L61ebxgCj2vtsuXkgPuVxCs"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885690,
+   "signature": "61xds9CHvdpj7DTc8mnPyk7REsGLXGFn7PEdo34YXZv9M5HdeQC3PkCrfxQaFxWwjFcSmfjZagTKvjb2FfDptrFK"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885698,
+   "signature": "3GvbrRPQjoSBY2Me8LxzjA9tHJwZ3sawK7PbyMDFiy8NeP3S7RwRLBbHgpSsyhBeGEtyQc9ik6A6DvnN47E8dzSp"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885707,
+   "signature": "5rUK5dwSwXa8fJriXbV7XfRbVGeDaftS9zepB68RVzPbK9t64LFdRCvRrr9D4aHMecAcm2WbuMtLM6F6beKgc8Rm"
+  },
+  {
+   "name": "3 cranks",
+   "slot": 538885716,
+   "signature": "51knuYgFCmWPTPvSvxyiJHqZ5yYvtPRmH3tz3BYeBqNgsuExhExMasVxX3CrStXppuavnh8Q5mEhs51WakVqN9uQ"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885725,
+   "signature": "43acvtXEiDxG9vPg1AALPTWfin12bC37qCd7DR35smJ2w4YL3KbMzqLp2djCth1A2uWxsP9j7fckmz23HNf4EGb8"
+  },
+  {
+   "name": "20 cranks",
+   "slot": 538885885,
+   "signature": "3XCinqT6UWVUMu3VkrTJe7Uo82scPNjpUDRW5DdmKRr5LpozGvdn5zqV1YP9uYRVdLdBZPh62RssTca2fijXes9D"
+  },
+  {
+   "name": "20 cranks",
+   "slot": 538885904,
+   "signature": "kVHA5ZKfNiVBQfBANEvXzixCJDtW6zVQwGKunNcKRGv2np3RfdF81zhrRobPMroHkSSVGyEcebCfvk6MgXjZr5T"
+  },
+  {
+   "name": "7 cranks",
+   "slot": 538885911,
+   "signature": "284J2XFrZ9x77MxQjYpAnSNKcmNofHTmKDw9Ue7bK63WuSgFjwwdiSMGtWwSfReLTKexV4J65PbsUH9HuJx22Gh1"
+  },
+  {
+   "name": "1 cranks",
+   "slot": 538885919,
+   "signature": "Nwq9M2MykhsMgGhkGhZfgX6eRoHyzopZiUX24npJ9JV8GZSH7Sqz9HSTaC4wmoR1uTncZssX1hSxN6v4KRY8ira"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885927,
+   "signature": "5ABSzf4ByVXXzi4zasy6LUuRA6EwFARSKa3CJWaxtEDLiAK4XVzDu8e2Ni1DjiUZg5sSLWy89AtpELcwdaYnwUVB"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885936,
+   "signature": "5gzZQ4p8FXbMrjE1s4zBDKPfBZKNNyxH5C3VQCJwG9987RKqm9hnq8cVaTWmqe2jWRMrEf9E7fUx586tyu3MCrbt"
+  },
+  {
+   "name": "4 cranks",
+   "slot": 538885946,
+   "signature": "2ndCDVofzCmNMaMq1ZDiHxaJUc1xX4A3QdZVJTJjfcn58uQVeyueTpeYSoibKVou1cSHhkdscV2ZJd7NSE7wMH4K"
+  },
+  {
+   "name": "1 cranks",
+   "slot": 538885955,
+   "signature": "29wdxcecXv2pfhzn35iH262T3aMBXiLkqdAtfx99VFBEFkLFusETqSiL3a551nLetQmJ9eS1Wi5iqHL6Bq2wrddn"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885964,
+   "signature": "5cUEceQKsbkKgn5Rx3C2yUcVQtq7Sm5pLaqGTPVYkEsjskE9KT7dwixVGPR1eKCKaVtJMxCKeQB6rR71UGHstSd9"
+  },
+  {
+   "name": "4 cranks",
+   "slot": 538885974,
+   "signature": "4wzZD4Y6sCD8xLtBWmVUjKppoR4b2p5XMXVL9C5L6UfoTyvGWCEHRM6yCahtXAdWrMhJvE2Z5nRvzv2usQq92MDW"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885987,
+   "signature": "4cDCzATbBYj7qa381vq4UvRhv6vUeGKxYdjPp7ipKZmTXPZXebAPVaUWW9mLQiqyyvSX17hoovsse7MRbrA647CD"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538885995,
+   "signature": "4B4kzxYT1JrSyBUAFyit5KDqXg8Pndb8VxBTZgPeQRghmqS72P9tEdrpFyp2LLCZnTC3U9QrxTNCXRy6M76pvxeH"
+  },
+  {
+   "name": "18 cranks",
+   "slot": 538886063,
+   "signature": "4CmVbL2CCGyUZVDTAey4umWwNjnrg1QawoUPMb5VzpWee9MAQESa4ySzckhfdHp3XSNskXUjGMML9EgsFQPNUpFr"
+  },
+  {
+   "name": "2 cranks",
+   "slot": 538886074,
+   "signature": "Y4w12qzV3i2bSePPH8Bv9n8Mj3NzoD3iR68vd7tEekZRVCP2CU2EJWN7AhBXMrUXbUL2Vme7oumecuHjFhsgZbN"
+  },
+  {
+   "name": "4 cranks",
+   "slot": 538886088,
+   "signature": "3ts4g6gBZvU52tgSYmtyDPC87URjUyhRerwoKhQAyp2EV7PCjQ9R4PwpiUVNJVwzaWkiNqH5QsVZHUepkB9JQnPN"
+  }
+ ],
+ "deploy_signature": "wG4JVPk4319ww3XEa9a2JxU1Kyod2VxLhXBfaP97SNxPRt9t4te2cV6uSGzXYq1mRKs5ZURk3MDyTKZmGfyAytt",
+ "program": "65Rem2L4QbPGGZQMw1BYeBYZ4JS9t2P9btsnQq7zwXHC",
+ "program_data": "BSS3nPj7kaG5n9eMAN3e5F5un53ueKbPhcLSNWmrci3E",
+ "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+ "deployed_slot": 538884985,
+ "accounts": {
+  "market": "2TrkqjTDqkVNbaCiBrh1AfAqYq5mKG3VuonJnVofBuAj",
+  "mint": "85TQxujeGmmsjSWNsufxiexSP8pXrKgoFJB2dUNHjhka",
+  "vault": "8EHxATvtC9JWj236h993VbJ15Bt3vmj5MMtFcnWaqyTY",
+  "feed": "99B2bTijsU6f1GCT73HmdR7HCFFjGMBcPZY6jZ96ynrR"
+ },
+ "catch_up_gave_up": 4,
+ "would_a_trade_pass": {
+  "fresh price": null,
+  "no crank for 35 seconds": 27,
+  "after cranks": null
+ },
+ "watch": [
+  {
+   "operator_every_seconds": 15.0,
+   "seconds": 300,
+   "asked": 138,
+   "answers": {
+    "21": 25,
+    "open": 113
+   },
+   "open_percent": 81.9,
+   "cranks": 313,
+   "crank_transactions": 128,
+   "failed_crank_transactions": 1,
+   "seconds_of_each_round": [
+    0.8,
+    4.4,
+    4.4,
+    4.3,
+    4.7,
+    4.8,
+    5.1,
+    4.4,
+    4.4,
+    4.3,
+    4.6,
+    4.4,
+    13.3,
+    0.8,
+    4.3,
+    4.5,
+    8.1,
+    8.8,
+    5.0,
+    4.3
+   ],
+   "lamports": 645000,
+   "price_age_seconds": {
+    "least": 1,
+    "most": 4
+   },
+   "price_e6": 59300000
+  }
+ ]
+}

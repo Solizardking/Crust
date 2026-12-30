@@ -4,14 +4,17 @@ import io
 import json
 import os
 from pathlib import Path
+import shutil
 import struct
 import sys
+import tempfile
 import unittest
 from unittest import mock
 import urllib.error
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent / "m23"), str(HERE.parents[2] / "sdk" / "python"), str(HERE.parents[2])]
+import devnet                                                                                                       # noqa: E402
 import evidence                                                                                                     # noqa: E402
 import sources                                                                                                   # noqa: E402
 import hermes                                                                                                       # noqa: E402
@@ -73,6 +76,51 @@ class Sources(unittest.TestCase):
         passed = {"the report when it is 30 seconds old", "trade when it is 30 seconds old"}
         self.assertEqual({name for name, answer in answers.items() if answer is None}, passed)
         self.assertEqual(len(answers), 14)
+
+
+class Devnet(unittest.TestCase):
+    """The script that signs. No network here."""
+
+    def link(self, genesis, url=devnet.DEVNET, mode=0o700):
+        folder = Path(tempfile.mkdtemp())
+        self.addCleanup(shutil.rmtree, folder)
+        folder.chmod(mode)
+        (folder / "payer.json").write_text(json.dumps(list(bytes(devnet.Keypair()))))
+        with mock.patch.object(devnet.Link, "rpc", lambda _, method, *rest: genesis if method == "getGenesisHash" else {"value": 5 * 10**9}):
+            return devnet.Link(url, folder)
+
+    def test_only_devnet_or_this_computer(self):
+        self.assertEqual(self.link(devnet.DEVNET_GENESIS).limit, 4 * 10**9)
+        self.link("private", "http://127.0.0.1:19299")
+        for genesis, url in ((devnet.MAINNET_GENESIS, devnet.DEVNET), ("private", devnet.DEVNET), (devnet.MAINNET_GENESIS, "http://127.0.0.1:1"), (devnet.DEVNET_GENESIS, "http://127.0.0.1:1"),
+                             (devnet.MAINNET_GENESIS, "https://api.mainnet-beta.solana.com")):
+            with self.assertRaises(SystemExit):
+                self.link(genesis, url)
+        with self.assertRaises(SystemExit):
+            self.link(devnet.DEVNET_GENESIS, mode=0o755)
+
+    def test_nothing_is_sent_after_the_limit(self):
+        link = self.link(devnet.DEVNET_GENESIS)
+        called = []
+
+        def rpc(method, *rest):
+            called.append(method)
+            return {"value": 10**9}
+        link.rpc = rpc
+        with self.assertRaises(SystemExit):
+            link.send("too much", [])
+        self.assertEqual(called, ["getBalance"])
+
+    def test_receipts(self):
+        for name in ("devnet.json", "local.json"):
+            found = json.loads((HERE / name).read_text())
+            self.assertEqual(found["elf_sha256"], REPLAY["elf"]["sha256"])
+            self.assertEqual(found["would_a_trade_pass"], {"fresh price": None, "no crank for 35 seconds": 27, "after cranks": None})
+            for run in found["watch"]:
+                self.assertEqual(sum(run["answers"].values()), run["asked"])
+                self.assertEqual(run["open_percent"], round(100 * run["answers"]["open"] / run["asked"], 1))
+            names = [step["name"] for step in found["steps"] if not step["name"].endswith(" cranks")]
+            self.assertEqual((len(names), len(set(names))), (17, 17))
 
 
 class M28(unittest.TestCase):

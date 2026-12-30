@@ -2,14 +2,30 @@
 
 M27 stops the market when its price is older than 30 seconds. With the price we had, that was much of the time. M28 looks for a faster one that needs **no new program**: the file is M27's, byte for byte.
 
-| Source | Key needed | A new price | Market open, operator cranks every 8 seconds |
+**On Devnet since Dec 30, 2026, for tests only.** The owner gave the go-ahead before an outside review. No operator runs all the time, so the market is paused except during a test.
+
+| Devnet | Address |
+|---|---|
+| Program | `65Rem2L4QbPGGZQMw1BYeBYZ4JS9t2P9btsnQq7zwXHC` |
+| Market | `2TrkqjTDqkVNbaCiBrh1AfAqYq5mKG3VuonJnVofBuAj` |
+| Test token | `85TQxujeGmmsjSWNsufxiexSP8pXrKgoFJB2dUNHjhka` |
+| Price | `99B2bTijsU6f1GCT73HmdR7HCFFjGMBcPZY6jZ96ynrR` (Chainlink SOL/USD) |
+
+- The file read back from Devnet has the hash of M27's file.
+- **A trade would have passed in 81.9% of 138 checks** over 5 minutes, with an operator round every 15 seconds. The other checks fell into a round, while a new price came into force.
+- After 35 seconds without an operator the program refused trades (error 27), and after new cranks it took them again.
+- The setup transactions and the measurement are in [`devnet.json`](devnet.json).
+
+## Which price
+
+| Source | Key needed | A new price | Upper limit for the open time, cranks every 8 seconds |
 |---|---|---|---:|
 | **Chainlink on Devnet** | no | about every 3 seconds | **100%** (300 of 300 checks) |
 | Pyth's public report on mainnet, which M26 copies | no | about every 52 seconds | **52.2%** (48 of 92 checks) |
 | Chainlink on mainnet | no | half the gaps are 30 seconds or more, up to 3 minutes | NOT RUN, too slow |
 | Pyth's own server | yes | not measured | NOT RUN, no key. [`hermes.py`](hermes.py) is tested offline only |
 
-The two numbers come from the same test: ten minutes of real public accounts, replayed through the program in LiteSVM.
+The two numbers come from the same test: ten minutes of real public accounts, replayed through the program in LiteSVM. **They are upper limits.** In the replay cranks take no time and the price stands still meanwhile, so Chainlink's 100% there became 81.9% on Devnet.
 
 **Use Chainlink for the Devnet test. It does not solve mainnet.** Mainnet needs Pyth's server with a key, another fast source, or a longer limit, and that is the owner's decision.
 
@@ -24,7 +40,7 @@ The two numbers come from the same test: ten minutes of real public accounts, re
 | 20 seconds | 100% | 43.5% |
 | 40 seconds | 73.7% | 29.3% |
 
-- With Chainlink an operator must crank **at least every 20 seconds**. At 40 the pause of M27 closes the market, as it should.
+- With Chainlink the replay stays open up to a round every 20 seconds. On Devnet a round itself mostly takes 4 to 13 seconds, so 15 is safer. At 40 the pause of M27 closes the market, as it should.
 - Mainnet was read every 6 seconds, so every 2 seconds means every 6 there. The first three reads are left out, because no market can be set up with an old price.
 - Pyth's column is the best case, because the price counts from the moment it is on mainnet. Copying it takes time. In a live run on a private Agave 4.5.2 cluster the market was open in **12.1%** of 347 checks over 6 minutes ([`soak-mainnet.json`](soak-mainnet.json)).
 - **Do not quote the 12.1% alone.** The public server refused some of the requests in that run, partly because of our own other test, and some prices were missed. Two more runs were stopped by the server and gave no result. `soak.py` now waits and asks again, but that change has not run on a cluster.
@@ -38,8 +54,19 @@ The program refused another owner, a copy at another address, another kind of ac
 ### What is weaker than with Pyth
 
 - **No confidence interval.** Chainlink does not say how sure it is, so the limit of 0.50% from M22 and M27 checks nothing here. Before real money, that needs a replacement or the owner's decision.
-- **Other trust.** With Pyth, everybody can check the signatures. Here the program trusts Chainlink's store program and whoever may write to this account. We have not looked at who that is.
+- **Other trust.** With Pyth, everybody can check the signatures. Here the program trusts Chainlink's store program and the one writer that the account names (`5B2HHCWG82R6qCbTVdL9hfLmHbZ752qoNimqUQSbHtEd`). On Devnet one address (`7jfjtmYBmqJZ5SuJjz4TkbjiV5Hz75BuSzKTpacGf44e`) owns the account and may also replace that program.
 - We know of no promise that this Devnet account stays fast. Ten good minutes are not a month.
+
+## The operator on Devnet
+
+[`devnet.py`](devnet.py) deploys, sets up the market and runs the operator. It refuses mainnet and stops when 4 test SOL are spent. The local and Devnet tries showed two things that no replay had shown:
+
+1. **A new price comes into force in steps, and trades wait for it.** Being up to date in slots is not enough.
+2. **The program takes a new price only in a crank at most 4 slots behind.** Transactions reach Devnet 6 to 10 slots after they are planned, so counted cranks always fell short and the market stayed closed (error 27). It failed closed, as it should.
+
+Now one transaction covers the known lag, and five single cranks follow it closely. In the 5 minutes that cost 0.000645 test SOL, about 0.19 a day.
+
+[`local.py`](local.py) runs the same script on a private cluster first. [`standin/lib.rs`](standin/lib.rs) takes the place of Chainlink's program there and copies its live bytes. It checks no signer and must never go to a public network.
 
 ## Pyth's server
 
@@ -57,10 +84,11 @@ python -m unittest research/percolator-oracle/m28/test_m28.py
 python research/percolator-oracle/m28/sources.py --elf PATCHED-V3.so
 ```
 
-The second command prints exactly `sources.json`. `capture.py` makes new recordings and `soak.py` runs a live market on a private cluster.
+The second command prints exactly `sources.json`. `capture.py` makes new recordings, `soak.py` runs M27's market with Pyth on a private cluster, and `devnet.py watch` runs the operator and needs the key folder.
 
 ## What M28 does not do
 
-- Nothing was sent to Devnet or mainnet. Chainlink's prices ran in LiteSVM only, because a private cluster has nobody who writes them.
+- Nothing was sent to mainnet. On Devnet both traders are ours, one operator ran for minutes, and nobody else has tried it.
 - The public server is trusted for the recorded bytes. A second server was not asked.
-- No ARM64, no funding or liquidation, no independent review. Devnet still waits for the review of M27, and mainnet stays NO-GO.
+- No ARM64, no funding or liquidation, no independent review. The review of M27 is still missing, and mainnet stays NO-GO.
+- The upgrade key is a single key of the agent's session. It has to go to the owner's own Devnet address.
