@@ -47,7 +47,7 @@
         "url": {
           "type": "string",
           "format": "uri",
-          "pattern": "^https://github\\.com/[^/]+/[^/]+/(blob|tree)/[0-9a-f]{40}/[^?#]+$"
+          "pattern": "^https://github\\.com/[^/?#\\s]+/[^/?#\\s]+/(blob|tree)/[0-9a-f]{40}/[^/?#\\s]+(?:/[^/?#\\s]+)*$"
         },
         "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
         "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},

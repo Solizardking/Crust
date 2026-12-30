@@ -30,6 +30,18 @@ The exporter sorts records by `label_id`, citations by `source_id`, and JSON obj
 
 Every citation includes a full 40-character lowercase Git commit, a GitHub `/blob/<commit>/...` or `/tree/<commit>/...` URL containing that same revision, a SHA-256 digest for the referenced source file bytes, and a narrow line or section locator. The manifest repeats those pins in stable order. The exporter does **not** fetch URLs or independently retrieve source files: source-file digests are supplied citation metadata and must be checked against the cited revision by a reviewer. The payload checksum, by contrast, is computed and verified locally by the tool.
 
+### Semantic validation beyond JSON Schema
+
+JSON Schema validates the shape and individual constraints of each field. It cannot, by itself, portably enforce all cross-field and array-wide rules used by this format. The offline CLI therefore additionally enforces these semantic invariants:
+
+- The 40-character commit in each citation's `revision` field must exactly equal the commit segment in that citation's GitHub `/blob/<revision>/...` or `/tree/<revision>/...` URL.
+- `label_id` values must be unique across all records, and `source_id` values must be unique across all citations in one export.
+- A line-range locator such as `lines 12-18` must be ordered; its ending line cannot be less than its starting line.
+- GitHub source paths cannot contain empty path segments, including doubled or trailing slashes; raw query/fragment delimiters and whitespace in path segments are rejected.
+- The manifest's payload digest and byte count, record/source counts, and repeated source-pin entries must exactly match values recomputed from the canonical payload during `verify`. JSON Schema cannot compare those values across two separate files.
+
+The locator maximum is **140 characters total** in both the CLI and payload/manifest schemas. The CLI applies the same limit to both `lines ...` and `section ...` locators. These semantic checks run locally and do not alter the source-authentication boundary: no URL is fetched, and no source-file digest is treated as authenticated merely because it is present in the export.
+
 ## Deliberate limits
 
 - Input is synthetic catalog metadata; fixtures must not contain customer, account, wallet, transaction, or other live records.

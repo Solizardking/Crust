@@ -12,25 +12,29 @@
 - [x] Exact public Git commit links, source file SHA-256 metadata, and line locators for all three sample citations.
 - [x] Offline manifest containing the payload filename, exact byte count, payload SHA-256, record/source counts, and pinned source references.
 - [x] CLI verification checks canonical bytes, payload checksum, source-pin manifest equality, and tamper detection.
+- [x] CLI rejects reversed line ranges and empty GitHub path segments; locator length is capped at 140 characters consistently with both schemas.
+- [x] Cross-field revision equality and export-wide identifier uniqueness are documented and covered by semantic regression tests.
 - [x] Synthetic fixtures only; no live records, network access, market signals, financial calculations, API integration, signing, deployment, or trading code.
 - [x] Limitations documented in `README.md`; AI assistance disclosed in `AI-DISCLOSURE.md`.
-- [ ] Independent human review — pending; see `INDEPENDENT-REVIEW.md`.
+- [x] Initial independent maintainer replay recorded, including the four follow-up findings; final review of the corrected follow-up and scoped acceptance remain pending. See `INDEPENDENT-REVIEW.md`.
 - [x] Contributor DCO sign-off — recorded in the contribution commit using `git commit -s`; the commit trailer identifies the contributor as Abbas Shiri.
 
 ## Commands and results
 
 | Command | Result |
 | --- | --- |
-| `python -m unittest tests.test_catalog_evidence_export -v` | 8 tests passed, including byte-for-byte comparison with both committed golden files. |
+| `python -m unittest tests.test_catalog_evidence_export -v` | 14 tests passed, including CLI-level refusal of all reviewed invalid cases without writing output, explicit socket blocking during export/verify, singular/plural reversed-range rejection, malformed GitHub path rejection, 140-character line/section locator boundaries, URL/revision mismatch, unique IDs, and byte-for-byte comparison with both committed golden files. |
 | `python scripts/catalog_evidence_export.py export --input evidence/catalog-export/fixtures/input.json --out-dir evidence/catalog-export/expected` | Exported 2 records and 3 sources. |
 | `python scripts/catalog_evidence_export.py verify --payload evidence/catalog-export/expected/catalog-evidence.json --manifest evidence/catalog-export/expected/manifest.json` | Verified 2 records and 3 sources. |
-| `python -m json.tool evidence/catalog-export/catalog-evidence-v1.schema.json` | Valid JSON. |
-| `python -m json.tool evidence/catalog-export/catalog-evidence-manifest-v1.schema.json` | Valid JSON. |
+| `python -m json.tool evidence/catalog-export/catalog-evidence-v1.schema.json` and `...catalog-evidence-manifest-v1.schema.json` | Both schemas parse as valid JSON; the focused tests compile both matching URL patterns, check identical locator limits, and verify malformed paths do not match. |
+| Node.js ECMAScript regex smoke test | Both schema URL patterns accepted valid `/blob/` and `/tree/` links and rejected seven malformed variants (empty segments, query, fragment, whitespace, and trailing slash); locator pattern and 140-character limit checks passed. |
+| Full JSON Schema Draft 2020-12 engine validation | Not rerun in this local follow-up: neither Python `jsonschema` nor Node `ajv` is installed in this environment. JSON parsing and targeted schema-pattern/limit checks passed. |
 | `git diff --check` | No whitespace errors. |
 | `python -m unittest tests.test_evidence_set tests.test_evidence_catalog -v` | 12 tests passed; 3 dependency-gated tests skipped because Lean and `z3-solver` are not installed in this environment. |
 | `python -m compileall -q scripts/catalog_evidence_export.py tests/test_catalog_evidence_export.py` | Passed. |
+| Hosted GitHub Actions | Existing remote PR head `241010450720be763642465ba43efdc704eb6bb0`: 9 checks failed, 1 was cancelled and 1 skipped. Job logs were not retrievable in this environment; the maintainer also marked hosted CI unresolved. These checks predate this unpushed local follow-up, so no hosted result exists yet for the corrected working tree. |
 
-The golden payload is **2,195 bytes** with SHA-256 `8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864`. The committed `expected/manifest.json` records the same digest and byte count. The focused and related regression suites were run after the final code and golden-output test changes. The contribution commit carries the DCO sign-off trailer; no full repository test-suite pass is claimed.
+The golden payload remains **2,195 bytes** with SHA-256 `8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864`; the committed `expected/manifest.json` records the same digest and byte count. The focused and related regression suites were run after the follow-up code and test changes. The related suite ran 15 tests: 12 passed and 3 dependency-gated tests were skipped because Lean and `z3-solver` are not installed. The contribution commit carries the DCO sign-off trailer; no full repository test-suite pass is claimed.
 
 ## Source pin checks
 

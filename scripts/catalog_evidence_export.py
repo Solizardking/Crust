@@ -25,7 +25,8 @@ MANIFEST_FILENAME = "manifest.json"
 HEX_40 = re.compile(r"^[0-9a-f]{40}$")
 HEX_64 = re.compile(r"^[0-9a-f]{64}$")
 IDENTIFIER = re.compile(r"^[A-Z][A-Z0-9-]{2,63}$")
-LOCATOR = re.compile(r"^lines? [1-9][0-9]*(?:-[1-9][0-9]*)?$|^section .{1,120}$")
+LOCATOR_MAX_LENGTH = 140
+LOCATOR = re.compile(r"^(?:lines? [1-9][0-9]*(?:-[1-9][0-9]*)?|section \S.{0,131})$")
 CATEGORIES = {"documentation", "specification", "tooling", "research"}
 
 
@@ -118,23 +119,43 @@ def _validate_citation(citation: Any, path: str) -> dict[str, str]:
         or parts.netloc != "github.com"
         or parts.username is not None
         or parts.password is not None
+        or "?" in citation["url"]
+        or "#" in citation["url"]
         or parts.query
         or parts.fragment
     ):
         raise ValueError(f"{path}.url: expected an HTTPS GitHub source URL without credentials, query or fragment")
-    path_segments = [segment for segment in parts.path.split("/") if segment]
-    if len(path_segments) < 5 or path_segments[2] not in {"blob", "tree"} or path_segments[3] != citation["revision"]:
+    raw_path_segments = parts.path.split("/")
+    if (
+        len(raw_path_segments) < 6
+        or raw_path_segments[0] != ""
+        or any(not segment for segment in raw_path_segments[1:])
+    ):
+        raise ValueError(f"{path}.url: empty GitHub path segments are not allowed")
+    path_segments = raw_path_segments[1:]
+    if path_segments[2] not in {"blob", "tree"} or path_segments[3] != citation["revision"]:
         raise ValueError(f"{path}.url: URL must pin the exact revision in its /blob/<revision>/ or /tree/<revision>/ path")
     _text(citation["sha256"], f"{path}.sha256", 64)
     if not HEX_64.fullmatch(citation["sha256"]):
         raise ValueError(f"{path}.sha256: expected a full lowercase SHA-256 digest")
-    _text(citation["locator"], f"{path}.locator", 140)
-    if not LOCATOR.fullmatch(citation["locator"]):
+    locator = citation["locator"]
+    _text(locator, f"{path}.locator", LOCATOR_MAX_LENGTH)
+    if not LOCATOR.fullmatch(locator):
         raise ValueError(f"{path}.locator: use a precise 'line(s) N[-M]' or 'section ...' locator")
+    line_range = re.fullmatch(r"lines? ([1-9][0-9]*)(?:-([1-9][0-9]*))?", locator)
+    if line_range and line_range.group(2) and int(line_range.group(2)) < int(line_range.group(1)):
+        raise ValueError(f"{path}.locator: line-range end must not precede its start")
     return citation
 
 
 def validate_document(document: Any) -> None:
+    """Validate structure plus cross-field and array-wide semantic invariants.
+
+    JSON Schema describes the individual fields, but cannot portably assert that
+    a citation URL embeds the same revision as its sibling ``revision`` field,
+    or that label/source identifiers are unique across their containing arrays.
+    Those invariants are enforced here for every export.
+    """
     if not isinstance(document, dict):
         raise ValueError("document: expected an object")
     _exact_keys(document, {"format", "records"}, "document")

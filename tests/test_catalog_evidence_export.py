@@ -6,11 +6,13 @@ import copy
 import hashlib
 import json
 import re
+import socket
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
@@ -67,6 +69,22 @@ class CatalogEvidenceExportTest(unittest.TestCase):
             re.compile(pattern)
         record_schema = payload_schema["properties"]["records"]["items"]["properties"]
         citation_schema = payload_schema["$defs"]["citation"]["properties"]
+        manifest_source_schema = manifest_schema["properties"]["sources"]["items"]["properties"]
+        self.assertEqual(citation_schema["locator"]["maxLength"], export.LOCATOR_MAX_LENGTH)
+        self.assertEqual(manifest_source_schema["locator"]["maxLength"], export.LOCATOR_MAX_LENGTH)
+        payload_locator_pattern = citation_schema["locator"]["pattern"]
+        manifest_locator_pattern = manifest_source_schema["locator"]["pattern"]
+        self.assertEqual(payload_locator_pattern, manifest_locator_pattern)
+        for locator in ("line 42", "lines 42-43", "section Export format"):
+            self.assertRegex(locator, payload_locator_pattern)
+            self.assertRegex(locator, export.LOCATOR)
+        self.assertRegex("lines 42-34", payload_locator_pattern)  # ordering is a semantic CLI check
+        self.assertNotRegex("section  padded title", payload_locator_pattern)
+        self.assertNotRegex("section  padded title", export.LOCATOR)
+        self.assertLessEqual(len("section " + "x" * 132), citation_schema["locator"]["maxLength"])
+        self.assertGreater(len("section " + "x" * 133), citation_schema["locator"]["maxLength"])
+        self.assertLessEqual(len("section " + "x" * 132), manifest_source_schema["locator"]["maxLength"])
+        self.assertGreater(len("section " + "x" * 133), manifest_source_schema["locator"]["maxLength"])
         for record in self.input["records"]:
             self.assertRegex(record["label_id"], record_schema["label_id"]["pattern"])
             self.assertRegex(record["label"], record_schema["label"]["pattern"])
@@ -103,6 +121,7 @@ class CatalogEvidenceExportTest(unittest.TestCase):
             export.validate_document(bad)
 
     def test_unpinned_or_invalid_citations_are_rejected(self) -> None:
+        revision = self.input["records"][0]["citations"][0]["revision"]
         mutations = (
             ("revision", "main"),
             ("url", "https://github.com/Solizardking/Crust/blob/main/CONTRIBUTING.md"),
@@ -110,8 +129,19 @@ class CatalogEvidenceExportTest(unittest.TestCase):
             ("url", "https://user:password@github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/CONTRIBUTING.md"),
             ("url", "https://github.com:8443/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/CONTRIBUTING.md"),
             ("url", "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/my source.md"),
+            ("url", "https://github.com/Solizardking?redirect=1/Crust/blob/" + revision + "/CONTRIBUTING.md"),
+            ("url", "https://github.com/Solizardking#fragment/Crust/blob/" + revision + "/CONTRIBUTING.md"),
+            ("url", "https://github.com/Solizardking/Crust/blob/" + revision + "/CONTRIBUTING.md?"),
+            ("url", "https://github.com/Solizardking/Crust/blob/" + revision + "/CONTRIBUTING.md#"),
+            ("url", "https://github.com/Solizardking/Crust/blob/" + revision + "/bad path.md"),
+            ("url", "https://github.com//Solizardking/Crust/blob/" + revision + "/CONTRIBUTING.md"),
+            ("url", "https://github.com/Solizardking//Crust/blob/" + revision + "/CONTRIBUTING.md"),
+            ("url", "https://github.com/Solizardking/Crust//blob/" + revision + "/CONTRIBUTING.md"),
+            ("url", "https://github.com/Solizardking/Crust/blob/" + revision + "//CONTRIBUTING.md"),
+            ("url", "https://github.com/Solizardking/Crust/blob/" + revision + "/CONTRIBUTING.md/"),
             ("sha256", "1234"),
             ("locator", "somewhere in the file"),
+            ("locator", "lines 42-34"),
         )
         for key, value in mutations:
             with self.subTest(key=key, value=value):
@@ -119,6 +149,138 @@ class CatalogEvidenceExportTest(unittest.TestCase):
                 bad["records"][0]["citations"][0][key] = value
                 with self.assertRaises(ValueError):
                     export.validate_document(bad)
+
+    def test_semantic_revision_equality_and_unique_identifiers(self) -> None:
+        bad = copy.deepcopy(self.input)
+        citation = bad["records"][0]["citations"][0]
+        citation["revision"] = "a" * 40
+        with self.assertRaisesRegex(ValueError, "URL must pin the exact revision"):
+            export.validate_document(bad)
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][1]["label_id"] = bad["records"][0]["label_id"]
+        with self.assertRaisesRegex(ValueError, "duplicate label identifier"):
+            export.validate_document(bad)
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][1]["citations"][0]["source_id"] = bad["records"][0]["citations"][0]["source_id"]
+        with self.assertRaisesRegex(ValueError, "source identifiers must be unique"):
+            export.validate_document(bad)
+
+    def test_locator_length_limit_matches_schema_at_140_characters(self) -> None:
+        bad = copy.deepcopy(self.input)
+        citation = bad["records"][0]["citations"][0]
+        citation["locator"] = "section " + "x" * 132
+        self.assertEqual(len(citation["locator"]), export.LOCATOR_MAX_LENGTH)
+        export.validate_document(bad)
+
+        start = "1" + "0" * 65
+        end = "1" + "0" * 66
+        citation["locator"] = "lines " + start + "-" + end
+        self.assertEqual(len(citation["locator"]), export.LOCATOR_MAX_LENGTH)
+        export.validate_document(bad)
+
+        citation["locator"] = "section " + "x" * 133
+        with self.assertRaisesRegex(ValueError, "at most 140 characters"):
+            export.validate_document(bad)
+
+    def test_payload_and_manifest_schema_patterns_reject_empty_github_path_segments(self) -> None:
+        payload_schema = json.loads((ROOT / "evidence/catalog-export/catalog-evidence-v1.schema.json").read_text(encoding="utf-8"))
+        manifest_schema = json.loads((ROOT / "evidence/catalog-export/catalog-evidence-manifest-v1.schema.json").read_text(encoding="utf-8"))
+        payload_pattern = payload_schema["$defs"]["citation"]["properties"]["url"]["pattern"]
+        manifest_pattern = manifest_schema["properties"]["sources"]["items"]["properties"]["url"]["pattern"]
+        valid_url = self.input["records"][0]["citations"][0]["url"]
+        valid_tree_url = valid_url.replace("/blob/", "/tree/").rsplit("/", 1)[0]
+        malformed_urls = (
+            valid_url.replace("github.com/", "github.com//", 1),
+            valid_url.replace("/Solizardking/", "/Solizardking?redirect=1/", 1),
+            valid_url.replace("/Solizardking/", "/Solizardking#fragment/", 1),
+            valid_url.replace("/Solizardking/", "/Solizardking with-space/", 1),
+            valid_url + "?",
+            valid_url + "#",
+            valid_url.replace("/Crust/blob/", "/Crust//blob/", 1),
+            valid_url.rsplit("/", 1)[0] + "//" + valid_url.rsplit("/", 1)[1],
+            valid_url + "/",
+        )
+        for pattern in (payload_pattern, manifest_pattern):
+            self.assertEqual(payload_pattern, manifest_pattern)
+            self.assertRegex(valid_url, pattern)
+            self.assertRegex(valid_tree_url, pattern)
+            for malformed_url in malformed_urls:
+                with self.subTest(pattern=pattern, url=malformed_url):
+                    self.assertNotRegex(malformed_url, pattern)
+
+    def test_line_range_order_is_checked_for_singular_and_plural_locators(self) -> None:
+        for locator in ("line 42-34", "lines 42-34", "line 9-1", "lines 100-99"):
+            with self.subTest(locator=locator):
+                bad = copy.deepcopy(self.input)
+                bad["records"][0]["citations"][0]["locator"] = locator
+                with self.assertRaisesRegex(ValueError, "line-range end must not precede its start"):
+                    export.validate_document(bad)
+
+        for locator in ("line 42", "lines 42", "line 42-42", "lines 42-43", "section Export format"):
+            with self.subTest(locator=locator):
+                good = copy.deepcopy(self.input)
+                good["records"][0]["citations"][0]["locator"] = locator
+                export.validate_document(good)
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][0]["citations"][0]["locator"] = "section  padded title"
+        with self.assertRaisesRegex(ValueError, "precise"):
+            export.validate_document(bad)
+
+    def test_cli_refuses_each_reviewed_invalid_case_without_writing_an_export(self) -> None:
+        cases = []
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][0]["citations"][0]["locator"] = "lines 42-34"
+        cases.append(("reversed-line-range", bad))
+
+        bad = copy.deepcopy(self.input)
+        citation = bad["records"][0]["citations"][0]
+        citation["url"] = citation["url"].replace("/Crust/blob/", "/Crust//blob/", 1)
+        cases.append(("empty-github-path-segment", bad))
+
+        for suffix, name in (("?", "query"), ("#", "fragment")):
+            bad = copy.deepcopy(self.input)
+            bad["records"][0]["citations"][0]["url"] += suffix
+            cases.append((f"empty-url-delimiter-{name}", bad))
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][0]["citations"][0]["locator"] = "section  padded title"
+        cases.append(("section-locator-leading-whitespace", bad))
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][0]["citations"][0]["locator"] = "section " + "x" * 133
+        cases.append(("locator-over-140-characters", bad))
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][0]["citations"][0]["revision"] = "a" * 40
+        cases.append(("revision-url-mismatch", bad))
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][1]["label_id"] = bad["records"][0]["label_id"]
+        cases.append(("duplicate-label-id", bad))
+
+        bad = copy.deepcopy(self.input)
+        bad["records"][1]["citations"][0]["source_id"] = bad["records"][0]["citations"][0]["source_id"]
+        cases.append(("duplicate-source-id", bad))
+
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name, document in cases:
+                with self.subTest(case=name):
+                    input_path = root / f"{name}.json"
+                    output_path = root / f"{name}-output"
+                    input_path.write_bytes(export.canonical_json_bytes(document))
+                    result = subprocess.run(
+                        [sys.executable, str(ROOT / "scripts/catalog_evidence_export.py"), "export",
+                         "--input", str(input_path), "--out-dir", str(output_path)],
+                        cwd=ROOT, capture_output=True, text=True, check=False,
+                    )
+                    self.assertEqual(result.returncode, 2, result.stdout + result.stderr)
+                    self.assertIn("error:", result.stderr)
+                    self.assertFalse(output_path.exists())
 
     def test_duplicate_json_keys_bom_and_non_utf8_are_rejected(self) -> None:
         for raw in (b'{"format":"a","format":"b"}', b"\xef\xbb\xbf{}", b"\xff"):
@@ -156,6 +318,16 @@ class CatalogEvidenceExportTest(unittest.TestCase):
             )
             self.assertEqual(verify_run.returncode, 0, verify_run.stderr)
             self.assertIn("verified 2 records and 3 sources", verify_run.stdout)
+
+    def test_export_and_verify_succeed_with_network_sockets_blocked(self) -> None:
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary)
+            with patch.object(socket, "socket", side_effect=AssertionError("network socket use is forbidden")):
+                payload, _ = export.export_document(self.input, out)
+                result = export.verify_export(out / export.PAYLOAD_FILENAME, out / export.MANIFEST_FILENAME)
+            self.assertEqual(result["payload_bytes"], len(payload))
+            self.assertEqual(result["record_count"], 2)
+            self.assertEqual(result["source_count"], 3)
 
 
 if __name__ == "__main__":
