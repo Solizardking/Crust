@@ -1,0 +1,242 @@
+{
+ "schema": "crust/stack-components/v1",
+ "reviewed_on": "2026-12-30",
+ "components": [
+  {
+   "id": "oracle",
+   "name": "Percolator market",
+   "gate": "Devnet test",
+   "evidence": "live_devnet",
+   "evidence_text": "Read from Devnet now",
+   "summary": "A SOL/USD market with test tokens. It stops by itself when its price is older than 30 seconds.",
+   "shown": [
+    {
+     "label": "Program",
+     "value": "read back from Devnet, compared with the tested file"
+    },
+    {
+     "label": "Price",
+     "value": "Chainlink's Devnet account"
+    },
+    {
+     "label": "Older upstream tests",
+     "value": "84 of 148 pass with the price stop"
+    }
+   ],
+   "missing": [
+    "The 64 upstream tests that fail need a review one by one",
+    "Funding, liquidation and emergency exit over a full life",
+    "A price source that mainnet can use",
+    "Weeks of steady running and an outside review"
+   ],
+   "commit": "ea4a32387ac4e5687d21f821647fb0efb0d6676e",
+   "links": [
+    {
+     "text": "Devnet test, #1275",
+     "url": "https://github.com/Solizardking/Crust/pull/1275"
+    },
+    {
+     "text": "Price stop, #1255",
+     "url": "https://github.com/Solizardking/Crust/pull/1255"
+    }
+   ],
+   "independent_review": false,
+   "mainnet_ready": false
+  },
+  {
+   "id": "validator",
+   "name": "Crust validator",
+   "gate": "Local only",
+   "evidence": "two_machines",
+   "evidence_text": "Run by the project on two machines",
+   "summary": "Runs recorded blocks from a private Agave 4.5.2 cluster in Crust's own bank and compares every result.",
+   "shown": [
+    {
+     "label": "Blocks",
+     "value": "68, slots 5 to 72"
+    },
+    {
+     "label": "Transactions",
+     "value": "168 of 168 the same"
+    },
+    {
+     "label": "Accounts",
+     "value": "30 of 30 modeled ones the same"
+    },
+    {
+     "label": "Recent blockhashes",
+     "value": "73 of 73 the same"
+    }
+   ],
+   "missing": [
+    "Seven accounts of the runtime itself are not modeled, so there is no bank hash",
+    "Voting, fork choice and consensus do not exist yet",
+    "It does not follow Devnet by itself"
+   ],
+   "commit": "7da8d17d10f5c1cf988d089fe8a116b8585b628e",
+   "links": [
+    {
+     "text": "Replay, #1286",
+     "url": "https://github.com/Solizardking/Crust/pull/1286"
+    },
+    {
+     "text": "Second machine, #1290",
+     "url": "https://github.com/Solizardking/Crust/pull/1290"
+    }
+   ],
+   "independent_review": false,
+   "mainnet_ready": false
+  },
+  {
+   "id": "amm",
+   "name": "Crust AMM",
+   "gate": "Local only",
+   "evidence": "author",
+   "evidence_text": "Run by its author only",
+   "summary": "The same swap in fewer compute units, with a Lean theorem for most paths of the compiled file.",
+   "shown": [
+    {
+     "label": "Swap without logs",
+     "value": "67.5 compute units, was 95.5"
+    },
+    {
+     "label": "Swap with logs",
+     "value": "267.5 compute units, was 295.5"
+    },
+    {
+     "label": "Paths with a theorem",
+     "value": "79 of 96"
+    },
+    {
+     "label": "Size",
+     "value": "4,080 bytes, was 3,288"
+    }
+   ],
+   "missing": [
+    "17 paths are tested and have no theorem",
+    "Very large pools gain little, and some refused calls cost more",
+    "Deposits and withdrawals over a full life",
+    "No pool is deployed"
+   ],
+   "commit": "4212cf3fc7e748c8502b67a126bdadfdae776685",
+   "links": [
+    {
+     "text": "Faster swap, #1258",
+     "url": "https://github.com/Solizardking/Crust/pull/1258"
+    },
+    {
+     "text": "Linked receipt, #1260",
+     "url": "https://github.com/Solizardking/Crust/pull/1260"
+    },
+    {
+     "text": "Sandbox page, #1269",
+     "url": "https://github.com/Solizardking/Crust/pull/1269"
+    }
+   ],
+   "independent_review": false,
+   "mainnet_ready": false
+  },
+  {
+   "id": "lean-client",
+   "name": "Lean Solana client",
+   "gate": "Local only",
+   "evidence": "author",
+   "evidence_text": "Run by its author only",
+   "summary": "Checks small state changes with Lean, apart from the code that made them.",
+   "shown": [
+    {
+     "label": "Lean and native runs",
+     "value": "7,650 the same"
+    },
+    {
+     "label": "Broken inputs",
+     "value": "7 of 7 refused"
+    },
+    {
+     "label": "Theorems over all 64-bit inputs",
+     "value": "3"
+    }
+   ],
+   "missing": [
+    "It covers a few functions, not Solana's state",
+    "Snapshots, shreds and signatures"
+   ],
+   "commit": "5a2970fae579ebc02491534fe52f94a268deda46",
+   "links": [
+    {
+     "text": "lean-solana-client #45",
+     "url": "https://github.com/Solizardking/lean-solana-client/pull/45"
+    }
+   ],
+   "independent_review": false,
+   "mainnet_ready": false
+  },
+  {
+   "id": "agent-kit",
+   "name": "Agent Kit",
+   "gate": "Local only",
+   "evidence": "author",
+   "evidence_text": "Run by its author only",
+   "summary": "Fixed rules an agent has to pass before it may act, with a journal of every step.",
+   "shown": [
+    {
+     "label": "Lean checks",
+     "value": "6 and 14 pass"
+    },
+    {
+     "label": "Tools for other agents",
+     "value": "local only"
+    }
+   ],
+   "missing": [
+    "The proofs cover the rules, not what an agent decides",
+    "It cannot sign or send, on purpose",
+    "A security review before any public server"
+   ],
+   "commit": "8d1262f7ea37b4c1b054ba0c40e8f0bce330a567",
+   "links": [
+    {
+     "text": "Lifecycle, #1288",
+     "url": "https://github.com/Solizardking/Crust/pull/1288"
+    },
+    {
+     "text": "Lean audit, #1287",
+     "url": "https://github.com/Solizardking/Crust/pull/1287"
+    }
+   ],
+   "independent_review": false,
+   "mainnet_ready": false
+  },
+  {
+   "id": "launchpad",
+   "name": "Launchpad",
+   "gate": "Devnet test",
+   "evidence": "author",
+   "evidence_text": "Run by its author only",
+   "summary": "Launch and trade test tokens on a bonding curve. It has its own site and server.",
+   "shown": [
+    {
+     "label": "Network",
+     "value": "Devnet and test tokens"
+    },
+    {
+     "label": "Mainnet",
+     "value": "refused"
+    }
+   ],
+   "missing": [
+    "No outside audit",
+    "This page does not measure it"
+   ],
+   "commit": null,
+   "links": [
+    {
+     "text": "launch.crust.trade",
+     "url": "https://launch.crust.trade"
+    }
+   ],
+   "independent_review": false,
+   "mainnet_ready": false
+  }
+ ]
+}

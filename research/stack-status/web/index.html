@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Crust stack status</title>
+<meta name="description" content="The Percolator test market on Solana Devnet, measured from outside every 15 seconds, and what each part of the Crust stack has shown so far.">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/stack.css">
+<script src="/stack.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the market</a>
+<header class="frame top">
+  <a href="https://crust.trade" aria-label="Crust home"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a>
+  <nav aria-label="Main"><a href="#uptime">Uptime</a><a href="#deployment">Deployment</a><a href="#venue">Real perps</a><a href="#stack">The stack</a><a href="https://launch.crust.trade">Launchpad</a></nav>
+</header>
+<main id="main" class="frame">
+  <noscript><p class="notice">This page needs JavaScript. The same data is at <a href="/api/stack/status">/api/stack/status</a>.</p></noscript>
+  <section class="hero" aria-labelledby="title">
+    <p class="label">Percolator, SOL/USD, Solana Devnet</p>
+    <h1 id="title"><span id="state" class="state" data-state="loading">Loading</span></h1>
+    <p id="why" class="lead" role="status">Reading the market…</p>
+    <dl class="facts">
+      <div><dt>Price in force</dt><dd id="price">–</dd></div>
+      <div><dt>Age of the price</dt><dd id="age">–</dd><dd class="sub" id="age-limit"></dd></div>
+      <div><dt>Last reading</dt><dd id="read">–</dd><dd class="sub" id="slot"></dd></div>
+    </dl>
+    <p class="notice"><b>Test market.</b> Test tokens on Devnet, no real money. Nobody outside the project has reviewed it, and mainnet is a no-go.</p>
+    <ul id="alerts" class="alerts" aria-label="Needs attention" hidden></ul>
+  </section>
+
+  <section id="uptime" aria-labelledby="uptime-title">
+    <h2 id="uptime-title">Would a trade pass?</h2>
+    <p>Every 15 seconds this service asks a Devnet node what a small trade would get, without sending it. It has no key and doesn't use the operator's own log.</p>
+    <figure>
+      <figcaption>Last hour <span id="hover" class="hover"></span></figcaption>
+      <div id="strip" class="strip" tabindex="0" role="img" aria-label="Loading"></div>
+      <div class="axis" aria-hidden="true"><span id="axis-from">60 min ago</span><span>now</span></div>
+      <ul class="legend"><li data-state="open">Open</li><li data-state="stale">Price too old</li><li data-state="refused">Refused</li><li data-state="unknown">Could not tell</li><li data-state="missing">No reading</li></ul>
+    </figure>
+    <div class="scroll" tabindex="0" role="region" aria-labelledby="uptime-title">
+      <table>
+        <thead><tr><th scope="col">Window</th><th scope="col">Open</th><th scope="col">Price too old</th><th scope="col">Refused</th><th scope="col">Could not tell</th><th scope="col">Coverage</th><th scope="col">Longest not open</th><th scope="col">Price age, 95%</th><th scope="col">Receipt</th></tr></thead>
+        <tbody id="windows"></tbody>
+      </table>
+    </div>
+    <p class="small">“Open” is the share of readings that gave an answer. Coverage is how many of the planned readings did. “Refused” is mostly the moment when a new price takes effect.</p>
+  </section>
+
+  <section id="deployment" aria-labelledby="deployment-title">
+    <h2 id="deployment-title">Is it the program that was tested?</h2>
+    <p id="match">Checking…</p>
+    <dl id="identity" class="rows"></dl>
+    <h3>Who may do what</h3>
+    <dl id="roles" class="rows"></dl>
+  </section>
+
+  <section id="venue" aria-labelledby="venue-title">
+    <h2 id="venue-title">What a real SOL perp costs now</h2>
+    <p>Imperial is a separate exchange on Solana mainnet, for real money. We show its public order book to compare with. Our test market never uses it as a price.</p>
+    <p id="venue-state" class="lead">Reading…</p>
+    <div id="venue-live" hidden>
+      <dl class="facts four">
+        <div><dt>Middle price</dt><dd id="venue-mid">–</dd><dd class="sub" id="venue-far"></dd></div>
+        <div><dt>Spread</dt><dd id="venue-spread">–</dd></div>
+        <div><dt>Funding per hour</dt><dd id="venue-funding">–</dd><dd class="sub" id="venue-pays"></dd></div>
+        <div><dt>Volume, 24 hours</dt><dd id="venue-volume">–</dd></div>
+      </dl>
+      <div class="scroll narrow" tabindex="0" role="region" aria-labelledby="venue-title">
+        <table>
+          <thead><tr><th scope="col">Size</th><th scope="col">Average price, long</th><th scope="col">Cost to open, long</th><th scope="col">Average price, short</th><th scope="col">Cost to open, short</th></tr></thead>
+          <tbody id="venue-costs"></tbody>
+        </table>
+      </div>
+      <p class="small">The cost is our own sum over the public book plus Imperial's documented fee of 0.01%. It is not a quote or an offer. Closing costs again, and funding runs all the time. Perps can lose the whole deposit.</p>
+    </div>
+  </section>
+
+  <section id="stack" aria-labelledby="stack-title">
+    <h2 id="stack-title">The rest of the stack</h2>
+    <p>What each part has shown, who ran it, and what is missing. Only the market above is measured live. No part is ready for mainnet.</p>
+    <div id="components" class="cards"></div>
+  </section>
+
+  <section aria-labelledby="limits-title">
+    <h2 id="limits-title">What this page cannot tell you</h2>
+    <ul id="limits"></ul>
+  </section>
+</main>
+<footer class="frame"><p>Crust is independent. It is not affiliated with Solana, Percolator, Chainlink or Imperial. <a href="/api/stack/status">Raw data</a> · <a href="https://github.com/Solizardking/Crust">Source</a> <span id="commit"></span></p></footer>
+</body>
+</html>
