@@ -1,0 +1,48 @@
+{
+ "schema": "crust/comp-evid-01/source-pins/v1",
+ "review_date": "2026-12-30",
+ "issue": 1118,
+ "issue_url": "https://github.com/Solizardking/Crust/issues/1118",
+ "activation_comment": "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8226588286",
+ "activation_ledger_pr": 1235,
+ "repository": "https://github.com/Solizardking/Crust",
+ "reviewed_stack": [
+  {
+   "pr": 1095,
+   "title": "CV-15: authenticated bank interface and bounded state commitment parity",
+   "base_ref": "claude/validator-integration",
+   "base_commit": "8bc55642890678b0e7038a4e8664a797564813d4",
+   "head_commit": "f5a06ba4368aa49a00d510089b070dbb221f71d5"
+  },
+  {
+   "pr": 1098,
+   "title": "CV-16: explicit runtime coverage inventory and qualification",
+   "base_ref": "research/cv15-local-signature-canary-dec28",
+   "base_commit": "f5a06ba4368aa49a00d510089b070dbb221f71d5",
+   "head_commit": "c8373e641a1f8db829e27362876f65a717ab92da"
+  },
+  {
+   "pr": 1100,
+   "title": "CV-16: run 111 of 113 v3 instructions and match Agave",
+   "base_ref": "research/cv16-runtime-coverage-dec28",
+   "base_commit": "c8373e641a1f8db829e27362876f65a717ab92da",
+   "head_commit": "27bd773fd7e5c0a59acfe9a7e8160765686114cd"
+  }
+ ],
+ "reviewed_head": "27bd773fd7e5c0a59acfe9a7e8160765686114cd",
+ "reviewed_tree": "bdf6169e0b9ece9a44beeff5a0d02252ad3cfe23",
+ "reviewed_paths": [
+  "research/cv14/",
+  "research/cv15/",
+  "research/cv16/"
+ ],
+ "manifest": "MANIFEST.json",
+ "scope": "Documentation-only offline review of the compiler/verifier revision provenance of the published CV-15/CV-16 ordinary reference receipts: toolchain and crate pins, cited commit objects, source and artifact digests, and claim classification. No runtime or network execution, no mutation, no vulnerability reproduction, no deployment, signing or funds.",
+ "not_assessed": [
+  "instruction coverage and denominator (CV-EVID-03)",
+  "checkpoint and recovery receipts (CV-EVID-02)",
+  "cross-platform receipt reproducibility (CV-EVID-04)",
+  "runtime correctness, consensus, voting, deployment readiness"
+ ],
+ "ai_disclosure": "Drafted by the Koro agent (AI) under @truckmanacompany-stack; reviewed and signed off by the contributor."
+}
