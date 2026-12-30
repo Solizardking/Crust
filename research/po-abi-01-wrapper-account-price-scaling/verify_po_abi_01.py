@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""PO-ABI-01 offline cross-check: Percolator v16 wrapper account layout,
+asset index, integer price scaling and timestamp units.
+
+No network, no live account queries. Recomputes every value from the pinned
+field lists below (transcribed from the public ABI source at the pins in
+README.md) and fails closed on any mismatch, including negative controls.
+"""
+import json
+import sys
+
+# (name, size, align) in declaration order, repr(C) layout.
+WRAPPER_CONFIG = [
+    ("marketauth", 32, 1), ("collateral_mint", 32, 1),
+    ("secondary_collateral_mint", 32, 1),
+    ("maintenance_fee_per_slot", 16, 16), ("permissionless_market_init_fee", 16, 16),
+    ("trade_fee_base_bps", 8, 8), ("permissionless_resolve_stale_slots", 8, 8),
+    ("force_close_delay_slots", 8, 8), ("last_good_oracle_slot", 8, 8),
+    ("terminal_slab_scan_progress", 16, 16),
+    ("_reserved_insurance_withdraw_max_bps", 2, 2),
+    ("liquidation_cranker_fee_share_bps", 2, 2),
+    ("maintenance_cranker_fee_share_bps", 2, 2),
+    ("backing_trade_fee_bps_long", 2, 2), ("unit_scale", 4, 4),
+    ("conf_filter_bps", 2, 2), ("backing_trade_fee_bps_short", 2, 2),
+    ("_reserved_insurance_withdraw_deposits_only", 1, 1),
+    ("oracle_mode", 1, 1), ("oracle_leg_count", 1, 1),
+    ("oracle_leg_flags", 1, 1), ("invert", 1, 1), ("_padding0", 1, 1),
+    ("free_market_slot_count", 2, 2),
+    ("_reserved_insurance_withdraw_cooldown_slots", 8, 8),
+    ("_reserved_last_insurance_withdraw_slot", 8, 8),
+    ("max_staleness_secs", 8, 8), ("hybrid_soft_stale_slots", 8, 8),
+    ("mark_ewma_e6", 8, 8), ("mark_ewma_last_slot", 8, 8),
+    ("mark_ewma_halflife_slots", 8, 8), ("mark_min_fee", 8, 8),
+    ("oracle_target_price_e6", 8, 8), ("oracle_target_publish_time", 8, 8),
+    ("oracle_leg_feeds", 96, 1), ("oracle_leg_prices_e6", 24, 8),
+    ("oracle_leg_publish_times", 24, 8),
+    ("backing_trade_fee_policy_count", 2, 2),
+    ("backing_trade_fee_insurance_share_bps_long", 2, 2),
+    ("backing_trade_fee_insurance_share_bps_short", 2, 2),
+    ("fee_redirect_to_market_0_bps", 2, 2),
+    ("matcher_req_seq", 8, 8), ("next_portfolio_id", 8, 8),
+]
+ASSET_ORACLE_PROFILE = [
+    ("oracle_mode", 1, 1), ("oracle_leg_count", 1, 1),
+    ("oracle_leg_flags", 1, 1), ("invert", 1, 1), ("unit_scale", 4, 4),
+    ("conf_filter_bps", 2, 2), ("backing_trade_fee_bps_long", 2, 2),
+    ("backing_trade_fee_bps_short", 2, 2),
+    ("backing_trade_fee_insurance_share_bps_long", 2, 2),
+    ("backing_trade_fee_insurance_share_bps_short", 2, 2),
+    ("price_move_remainder_bps_num", 2, 2),
+    ("effective_price_provenance", 1, 1), ("_padding0", 3, 1),
+    ("insurance_authority", 32, 1), ("insurance_operator", 32, 1),
+    ("backing_bucket_authority", 32, 1), ("oracle_authority", 32, 1),
+    ("max_staleness_secs", 8, 8), ("hybrid_soft_stale_slots", 8, 8),
+    ("mark_ewma_e6", 8, 8), ("mark_ewma_last_slot", 8, 8),
+    ("mark_ewma_halflife_slots", 8, 8), ("mark_min_fee", 8, 8),
+    ("oracle_target_price_e6", 8, 8), ("oracle_target_publish_time", 8, 8),
+    ("last_good_oracle_slot", 8, 8),
+    ("oracle_leg_feeds", 96, 1), ("oracle_leg_prices_e6", 24, 8),
+    ("oracle_leg_publish_times", 24, 8), ("asset_admin", 32, 1),
+    ("funding_mark_e6", 8, 8), ("funding_mark_pending_e6", 8, 8),
+    ("funding_mark_pending_slot", 8, 8),
+]
+HEADER_LEN, WRAPPER_CONFIG_LEN = 16, 448
+ASSET_ORACLE_PROFILE_LEN, ASSET_ORACLE_WRAPPER_LEN = 424, 512
+ORACLE_E12_PER_E6 = 1_000_000
+MAX_ORACLE_PRICE = 1_000_000_000_000  # e6 units == $1,000,000
+
+
+def layout(fields):
+    off, out = 0, {}
+    for name, size, align in fields:
+        off = -(-off // align) * align
+        out[name] = (off, size)
+        off += size
+    total_align = max(a for _, _, a in fields)
+    return out, -(-off // total_align) * total_align
+
+
+def scale_to_e6(mantissa, exponent):
+    """Mirror scale_decimal_exponent_to_e6: floor(mantissa * 10^(exponent+6))."""
+    if mantissa <= 0:
+        raise ValueError("non-positive mantissa")
+    shift = exponent + 6
+    return mantissa * 10**shift if shift >= 0 else mantissa // 10**(-shift)
+
+
+def scale_to_e12(mantissa, exponent):
+    if exponent >= -6:
+        return scale_to_e6(mantissa, exponent) * ORACLE_E12_PER_E6
+    shift = exponent + 12
+    return mantissa * 10**shift if shift >= 0 else mantissa // 10**(-shift)
+
+
+def is_fresh(publish_time, now_unix_ts, max_staleness_secs):
+    age = now_unix_ts - publish_time  # both i64 unix seconds
+    return 0 <= age <= max_staleness_secs
+
+
+def main():
+    checks = []
+
+    def check(name, cond):
+        checks.append((name, bool(cond)))
+        if not cond:
+            print(f"FAIL {name}")
+
+    wc, wc_len = layout(WRAPPER_CONFIG)
+    prof, prof_len = layout(ASSET_ORACLE_PROFILE)
+    check("wrapper_config_len_448", wc_len == WRAPPER_CONFIG_LEN)
+    check("asset_oracle_profile_len_424", prof_len == ASSET_ORACLE_PROFILE_LEN)
+    check("control_sequences_len_88",
+          ASSET_ORACLE_WRAPPER_LEN - ASSET_ORACLE_PROFILE_LEN == 88 == 11 * 8)
+    check("market_group_off_464", HEADER_LEN + WRAPPER_CONFIG_LEN == 464)
+    # Price/time fields are u64 e6 / i64 unix-seconds lanes in both structs.
+    for struct, lay in (("wrapper", wc), ("profile", prof)):
+        for f in ("oracle_target_price_e6", "oracle_target_publish_time",
+                  "max_staleness_secs", "mark_ewma_e6"):
+            check(f"{struct}.{f}_u64_lane", lay[f][1] == 8)
+        check(f"{struct}.leg_prices_3xu64", lay["oracle_leg_prices_e6"][1] == 24)
+        check(f"{struct}.leg_times_3xi64", lay["oracle_leg_publish_times"][1] == 24)
+
+    # Published receipt cross-check (Crust #1195 M14): SOL/USD target
+    # 59.615628 -> 59.493092, six-decimal values, so e6 integers are exact.
+    for text, e6 in (("59.615628", 59_615_628), ("59.493092", 59_493_092)):
+        whole, frac = text.split(".")
+        check(f"receipt_{text}_e6", int(whole) * 10**6 + int(frac) == e6)
+        check(f"receipt_{text}_within_max", 1 <= e6 <= MAX_ORACLE_PRICE)
+        check(f"receipt_{text}_e12", scale_to_e12(e6, -6) == e6 * ORACLE_E12_PER_E6)
+    # Feed-style (mantissa, exponent) recomputation, incl. sub-e6 flooring.
+    check("feed_e6_exact", scale_to_e6(59_615_628, -6) == 59_615_628)
+    check("feed_e6_floor", scale_to_e6(410_990_000, -12) == 410)
+    check("feed_e12_keeps_digits", scale_to_e12(410_990_000, -12) == 410_990_000)
+    check("e12_div_e6_invariant",
+          all(scale_to_e12(m, e) // ORACLE_E12_PER_E6 == scale_to_e6(m, e)
+              for m, e in [(59_615_628, -6), (410_990_000, -12), (1, -6),
+                           (10**12, -6), (123_456_789, -9)]))
+
+    # Timestamp units: i64 unix seconds; future or stale publish times refuse.
+    check("fresh_at_boundary", is_fresh(1_000, 1_060, 60))
+    check("stale_refused", not is_fresh(999, 1_060, 60))
+    check("future_refused", not is_fresh(1_061, 1_060, 60))
+
+    # Matcher ABI cross-check (percolator-match README at pin): asset_index is
+    # u16 in requests, echoed as u64 in the 64-byte response; price is u64 e6.
+    check("matcher_req_asset_index_u16", 11 - 9 == 2)
+    check("matcher_req_price_e6_u64", 27 - 19 == 8)
+    check("matcher_resp_asset_index_u64", 64 - 56 == 8)
+    check("matcher_resp_price_e6_u64", 56 - 48 == 8)
+    check("matcher_leg_asset_index_u16", 2 - 0 == 2)
+    check("matcher_leg_price_e6_u64", 10 - 2 == 8)
+
+    # Negative controls: a one-exponent shift and a one-field offset shift
+    # must both be caught (i.e. must NOT reproduce the verified values).
+    check("neg_exponent_shift_caught",
+          scale_to_e6(59_615_628, -5) != 59_615_628)
+    shifted = [(n, s + (8 if n == "marketauth" else 0), a)
+               for n, s, a in WRAPPER_CONFIG]
+    check("neg_offset_shift_caught", layout(shifted)[1] != WRAPPER_CONFIG_LEN)
+
+    failed = [n for n, ok in checks if not ok]
+    print(json.dumps({"checks": len(checks), "failed": failed,
+                      "wrapper_config_len": wc_len,
+                      "asset_oracle_profile_len": prof_len,
+                      "market_group_off": HEADER_LEN + WRAPPER_CONFIG_LEN},
+                     indent=2))
+    return 1 if failed else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

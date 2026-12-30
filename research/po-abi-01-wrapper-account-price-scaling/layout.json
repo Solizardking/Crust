@@ -1,0 +1,327 @@
+{
+  "slot": "PO-ABI-01",
+  "issue": 1201,
+  "pins": {
+    "Solizardking/Crust": "8a46e63",
+    "aeyakovenko/percolator-prog": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+    "aeyakovenko/percolator-match": "2b47512e961ee6c4eefae0f5d6f26431e21ca1e8"
+  },
+  "header_len": 16,
+  "wrapper_config_len": 448,
+  "market_group_off": 464,
+  "asset_oracle_profile_len": 424,
+  "asset_oracle_wrapper_len": 512,
+  "asset_control_sequences_len": 88,
+  "price_scale_e6": 1000000,
+  "price_scale_e12": 1000000000000,
+  "max_oracle_price_e6": 1000000000000,
+  "timestamp_unit": "i64 unix seconds",
+  "wrapper_config_fields": {
+    "marketauth": {
+      "offset": 0,
+      "size": 32
+    },
+    "collateral_mint": {
+      "offset": 32,
+      "size": 32
+    },
+    "secondary_collateral_mint": {
+      "offset": 64,
+      "size": 32
+    },
+    "maintenance_fee_per_slot": {
+      "offset": 96,
+      "size": 16
+    },
+    "permissionless_market_init_fee": {
+      "offset": 112,
+      "size": 16
+    },
+    "trade_fee_base_bps": {
+      "offset": 128,
+      "size": 8
+    },
+    "permissionless_resolve_stale_slots": {
+      "offset": 136,
+      "size": 8
+    },
+    "force_close_delay_slots": {
+      "offset": 144,
+      "size": 8
+    },
+    "last_good_oracle_slot": {
+      "offset": 152,
+      "size": 8
+    },
+    "terminal_slab_scan_progress": {
+      "offset": 160,
+      "size": 16
+    },
+    "_reserved_insurance_withdraw_max_bps": {
+      "offset": 176,
+      "size": 2
+    },
+    "liquidation_cranker_fee_share_bps": {
+      "offset": 178,
+      "size": 2
+    },
+    "maintenance_cranker_fee_share_bps": {
+      "offset": 180,
+      "size": 2
+    },
+    "backing_trade_fee_bps_long": {
+      "offset": 182,
+      "size": 2
+    },
+    "unit_scale": {
+      "offset": 184,
+      "size": 4
+    },
+    "conf_filter_bps": {
+      "offset": 188,
+      "size": 2
+    },
+    "backing_trade_fee_bps_short": {
+      "offset": 190,
+      "size": 2
+    },
+    "_reserved_insurance_withdraw_deposits_only": {
+      "offset": 192,
+      "size": 1
+    },
+    "oracle_mode": {
+      "offset": 193,
+      "size": 1
+    },
+    "oracle_leg_count": {
+      "offset": 194,
+      "size": 1
+    },
+    "oracle_leg_flags": {
+      "offset": 195,
+      "size": 1
+    },
+    "invert": {
+      "offset": 196,
+      "size": 1
+    },
+    "_padding0": {
+      "offset": 197,
+      "size": 1
+    },
+    "free_market_slot_count": {
+      "offset": 198,
+      "size": 2
+    },
+    "_reserved_insurance_withdraw_cooldown_slots": {
+      "offset": 200,
+      "size": 8
+    },
+    "_reserved_last_insurance_withdraw_slot": {
+      "offset": 208,
+      "size": 8
+    },
+    "max_staleness_secs": {
+      "offset": 216,
+      "size": 8
+    },
+    "hybrid_soft_stale_slots": {
+      "offset": 224,
+      "size": 8
+    },
+    "mark_ewma_e6": {
+      "offset": 232,
+      "size": 8
+    },
+    "mark_ewma_last_slot": {
+      "offset": 240,
+      "size": 8
+    },
+    "mark_ewma_halflife_slots": {
+      "offset": 248,
+      "size": 8
+    },
+    "mark_min_fee": {
+      "offset": 256,
+      "size": 8
+    },
+    "oracle_target_price_e6": {
+      "offset": 264,
+      "size": 8
+    },
+    "oracle_target_publish_time": {
+      "offset": 272,
+      "size": 8
+    },
+    "oracle_leg_feeds": {
+      "offset": 280,
+      "size": 96
+    },
+    "oracle_leg_prices_e6": {
+      "offset": 376,
+      "size": 24
+    },
+    "oracle_leg_publish_times": {
+      "offset": 400,
+      "size": 24
+    },
+    "backing_trade_fee_policy_count": {
+      "offset": 424,
+      "size": 2
+    },
+    "backing_trade_fee_insurance_share_bps_long": {
+      "offset": 426,
+      "size": 2
+    },
+    "backing_trade_fee_insurance_share_bps_short": {
+      "offset": 428,
+      "size": 2
+    },
+    "fee_redirect_to_market_0_bps": {
+      "offset": 430,
+      "size": 2
+    },
+    "matcher_req_seq": {
+      "offset": 432,
+      "size": 8
+    },
+    "next_portfolio_id": {
+      "offset": 440,
+      "size": 8
+    }
+  },
+  "asset_oracle_profile_fields": {
+    "oracle_mode": {
+      "offset": 0,
+      "size": 1
+    },
+    "oracle_leg_count": {
+      "offset": 1,
+      "size": 1
+    },
+    "oracle_leg_flags": {
+      "offset": 2,
+      "size": 1
+    },
+    "invert": {
+      "offset": 3,
+      "size": 1
+    },
+    "unit_scale": {
+      "offset": 4,
+      "size": 4
+    },
+    "conf_filter_bps": {
+      "offset": 8,
+      "size": 2
+    },
+    "backing_trade_fee_bps_long": {
+      "offset": 10,
+      "size": 2
+    },
+    "backing_trade_fee_bps_short": {
+      "offset": 12,
+      "size": 2
+    },
+    "backing_trade_fee_insurance_share_bps_long": {
+      "offset": 14,
+      "size": 2
+    },
+    "backing_trade_fee_insurance_share_bps_short": {
+      "offset": 16,
+      "size": 2
+    },
+    "price_move_remainder_bps_num": {
+      "offset": 18,
+      "size": 2
+    },
+    "effective_price_provenance": {
+      "offset": 20,
+      "size": 1
+    },
+    "_padding0": {
+      "offset": 21,
+      "size": 3
+    },
+    "insurance_authority": {
+      "offset": 24,
+      "size": 32
+    },
+    "insurance_operator": {
+      "offset": 56,
+      "size": 32
+    },
+    "backing_bucket_authority": {
+      "offset": 88,
+      "size": 32
+    },
+    "oracle_authority": {
+      "offset": 120,
+      "size": 32
+    },
+    "max_staleness_secs": {
+      "offset": 152,
+      "size": 8
+    },
+    "hybrid_soft_stale_slots": {
+      "offset": 160,
+      "size": 8
+    },
+    "mark_ewma_e6": {
+      "offset": 168,
+      "size": 8
+    },
+    "mark_ewma_last_slot": {
+      "offset": 176,
+      "size": 8
+    },
+    "mark_ewma_halflife_slots": {
+      "offset": 184,
+      "size": 8
+    },
+    "mark_min_fee": {
+      "offset": 192,
+      "size": 8
+    },
+    "oracle_target_price_e6": {
+      "offset": 200,
+      "size": 8
+    },
+    "oracle_target_publish_time": {
+      "offset": 208,
+      "size": 8
+    },
+    "last_good_oracle_slot": {
+      "offset": 216,
+      "size": 8
+    },
+    "oracle_leg_feeds": {
+      "offset": 224,
+      "size": 96
+    },
+    "oracle_leg_prices_e6": {
+      "offset": 320,
+      "size": 24
+    },
+    "oracle_leg_publish_times": {
+      "offset": 344,
+      "size": 24
+    },
+    "asset_admin": {
+      "offset": 368,
+      "size": 32
+    },
+    "funding_mark_e6": {
+      "offset": 400,
+      "size": 8
+    },
+    "funding_mark_pending_e6": {
+      "offset": 408,
+      "size": 8
+    },
+    "funding_mark_pending_slot": {
+      "offset": 416,
+      "size": 8
+    }
+  }
+}
