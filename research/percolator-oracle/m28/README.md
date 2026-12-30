@@ -61,6 +61,8 @@ The program refused another owner, a copy at another address, another kind of ac
 
 [`keeper/`](keeper) is a small service that cranks the price all the time. It makes a Devnet wallet of its own at its first start. Anybody may crank, so that wallet holds fees and no other right: it cannot change the market or the program, and it cannot trade. It refuses every network but Devnet, spends at most 0.4 test SOL a day, and waits when its wallet is empty. After a pause of 4,000 slots it had the market open again in one round.
 
+It has run on Railway since Dec 30, 2026, 22:23 UTC, as  in the project , from commit , with no public address. Its wallet is . Measured from another machine after it had caught up, a trade would have passed in 41 of 41 checks over 100 seconds. That is a first look, not a long run. It used about 0.19 test SOL a day, so its 1.25 test SOL last about a week.
+
 ## The operator on Devnet
 
 [`devnet.py`](devnet.py) deploys, sets up the market and runs the operator. It refuses mainnet and stops when 4 test SOL are spent. The local and Devnet tries showed two things that no replay had shown:
@@ -92,7 +94,7 @@ The second command prints exactly `sources.json`. `capture.py` makes new recordi
 
 ## What M28 does not do
 
-- Nothing was sent to mainnet. On Devnet both traders are ours, one operator ran for minutes, and nobody else has tried it.
+- Nothing was sent to mainnet. On Devnet both traders are ours, the nonstop operator has only just started, and nobody else has tried it.
 - The public server is trusted for the recorded bytes. A second server was not asked.
 - No ARM64, no funding or liquidation, no independent review. The review of M27 is still missing, and mainnet stays NO-GO.
 - The owner's own wallet has held the right to replace or close the program since Dec 30, 2026. The market's admin key, which also pays the operator, is still in the agent's session.
