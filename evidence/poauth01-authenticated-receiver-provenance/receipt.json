@@ -1,0 +1,21 @@
+{
+  "checker_result": "OK: synthetic fixture valid (133 bytes, Full, discriminator 22f123639d7ef4cd); 8 negative controls fail closed (wrong discriminator, wrong feed, Partial-vs-Full, stale, future, truncated, prev>=publish, conf too wide)",
+  "clean_copy_result": "checker OK, 15 tests OK, sha256sum -c all 6 OK in clean copy",
+  "commands": [
+    "python3 check_receiver_provenance.py",
+    "python3 -m unittest -v",
+    "sha256sum -c SHA256SUMS"
+  ],
+  "date": "2026-12-30",
+  "network_used_for": "reading official public documentation only",
+  "not_done": [
+    "no live Hermes/Pro call",
+    "no signing",
+    "no on-chain read",
+    "no deployment",
+    "no spending"
+  ],
+  "placement": "Placed on branch poauth01-authenticated-receiver-provenance from Solizardking/Crust main 8a46e639b47013f04bb643b5f34cc97c2192a7d6 (PR #1206 activation merge) after contributor approval 2026-12-30; reproduction re-run in clone and clean copy, all pass.",
+  "slot": "PO-AUTH-01",
+  "tests_result": "15 tests ran, OK"
+}

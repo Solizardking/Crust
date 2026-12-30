@@ -1,0 +1,78 @@
+{
+  "accessed": "2026-12-30",
+  "base": "Solizardking/Crust main 8a46e639b47013f04bb643b5f34cc97c2192a7d6 (merge of activation PR #1206)",
+  "constraints_honoured": [
+    "no provider credentials",
+    "no live Hermes/Pro calls",
+    "no signing",
+    "no deployment",
+    "no spending",
+    "offline stdlib-only checker",
+    "synthetic fixture only"
+  ],
+  "files": [
+    "README.md",
+    "check_receiver_provenance.py",
+    "test_check_receiver_provenance.py",
+    "provenance.json",
+    "manifest.json",
+    "receipt.json",
+    "SHA256SUMS"
+  ],
+  "slot": "PO-AUTH-01",
+  "sources": [
+    {
+      "pin": "official Solana/SVM guide, accessed 2026-12-30; Pro program/storage/treasury IDs, pro-compatible feature, crate 1.2.0/2.0.0 Anchor pairing, PriceUpdateV2 ownership + get_price_no_older_than example",
+      "url": "https://docs.pyth.network/pro/use-prices-on-blockchain/solana"
+    },
+    {
+      "pin": "official Core vs Pro comparison; Core upgraded 2026-08-26 to Pro backend; Pro verifies in-tx, Core stores on-chain",
+      "url": "https://docs.pyth.network/pro/use-prices-on-blockchain"
+    },
+    {
+      "pin": "upgrade 2026-08-26 16:00 UTC; Hermes API key required; Core vs Core Compatible",
+      "url": "https://docs.pyth.network/pro/pyth-core-upgrade"
+    },
+    {
+      "pin": "publishers/relayer/routers; 5 routers, 3/5 quorum, ECDSA, Merkle root; legacy 13/19 guardians",
+      "url": "https://docs.pyth.network/pro/how-lazer-works"
+    },
+    {
+      "pin": "Solana sponsored SOL/USD 1-minute heartbeat / 0.5% deviation, shard 0; delay disclaimer",
+      "url": "https://docs.pyth.network/pro/sponsored-feeds"
+    },
+    {
+      "pin": "Core/Core Compatible program existence; signing-key rotation 2027-01-07; table values did not render in text fetch",
+      "url": "https://docs.pyth.network/pro/contract-addresses"
+    },
+    {
+      "pin": "Core/Hermes 32-byte hex IDs vs Pro numeric IDs; shard derivation",
+      "url": "https://docs.pyth.network/pro/price-feed-ids"
+    },
+    {
+      "pin": "Pro payload fields: feedUpdateTimestamp us, exponent i16, price/confidence/ema",
+      "url": "https://docs.pyth.network/pro/payload-reference"
+    },
+    {
+      "pin": "Pro numeric SOL/USD = 5; solana format = Ed25519; Hermes key since 2026-08-26",
+      "url": "https://docs.pyth.network/llms-price-feeds-pro.txt"
+    },
+    {
+      "pin": "official SDK README; SOL/USD Core hex feed id example; owner + verification_level warnings",
+      "url": "https://github.com/pyth-network/pyth-crosschain/tree/main/target_chains/solana/pyth_solana_receiver_sdk"
+    },
+    {
+      "pin": "PriceUpdateV2 fields/order; verification_level guardian-signature wording (legacy)",
+      "url": "https://docs.rs/pyth-solana-receiver-sdk/1.1.0/pyth_solana_receiver_sdk/price_update/struct.PriceUpdateV2.html"
+    },
+    {
+      "pin": "PriceFeedMessage exact fields/types; prev_publish_time uniqueness semantics",
+      "url": "https://docs.rs/crate/pythnet-sdk/2.3.1/source/src/messages.rs"
+    },
+    {
+      "pin": "corroboration only: legacy receiver program id; Full at byte 40, message at byte 41",
+      "url": "https://solana.com/developers/docs/defi/settle-trade/browser"
+    }
+  ],
+  "title": "Authenticated SOL/USD receiver provenance (Pyth Core/Pro)"
+}
