@@ -38,6 +38,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 import build_contributors
+import build_spotlight
 
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(ROOT / "svm-notes" / "scripts"))
@@ -481,9 +482,15 @@ def write_if_changed(path: Path, content: str) -> bool:
     return True
 
 
-def site_pages() -> dict:
-    """Public pages built from the ledger. Call after the ledger is written."""
-    return {**build_contributors.outputs()[0], "research.html": build_portal.build(), "research-catalog.json": build_catalog.encoded(),
+def site_pages(*, refresh_spotlight: bool = False) -> dict:
+    """Public pages built from the same ledger. Call after the ledger is written."""
+    directory = build_contributors.build()
+    ledger = load_ledger()
+    cache = build_spotlight.cached_evidence(ledger, refresh=refresh_spotlight)
+    return {"contributors.json": json.dumps(directory, indent=2, ensure_ascii=False) + "\n",
+            "contributors.html": build_contributors.render(directory),
+            "spotlight.json": build_spotlight.dumps(build_spotlight.build(ledger, directory, cache)),
+            "research.html": build_portal.build(), "research-catalog.json": build_catalog.encoded(),
             "evidence-catalog.json": evidence_catalog.encoded(), "c.html": evidence_catalog.crust_c_page(),
             "evidence.html": evidence_catalog.evidence_page()}
 
@@ -544,7 +551,7 @@ def main(argv=None) -> int:
         changed.append("BOUNTIES.md")
     if write_if_changed(SITE_COPY, ledger_text):
         changed.append("bounty-site/data/ledger.json")
-    for name, text in site_pages().items():
+    for name, text in site_pages(refresh_spotlight=not args.offline).items():
         if write_if_changed(ROOT / "site" / name, text):
             changed.append(f"site/{name}")
 
