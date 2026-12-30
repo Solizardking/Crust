@@ -18,6 +18,7 @@ import time
 
 import collector
 from collector import EVERY, EXPECTED, HERE, MAX_AGE, WINDOWS
+from imperial import Imperial
 
 SITE = HERE.parents[1] / "site"
 FILES = {"/": (HERE / "web/index.html", "text/html; charset=utf-8"), "/stack.js": (HERE / "web/stack.js", "text/javascript; charset=utf-8"), "/stack.css": (HERE / "web/stack.css", "text/css; charset=utf-8"),
@@ -25,6 +26,7 @@ FILES = {"/": (HERE / "web/index.html", "text/html; charset=utf-8"), "/stack.js"
          "/fonts/jetbrains-mono.woff2": (SITE / "fonts/jetbrains-mono.woff2", "font/woff2"), "/brand/crust-logo.svg": (SITE / "brand/crust-logo.svg", "image/svg+xml"), "/brand/favicon.svg": (SITE / "brand/favicon.svg", "image/svg+xml")}
 HEADERS = {"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
            "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()", "Strict-Transport-Security": "max-age=31536000"}
+READERS = frozenset({"https://crust.trade", "https://www.crust.trade"})      # pages of ours that may show these answers
 AT_ONCE, STALE_AFTER, SPREAD = 64, 60, 12
 LIMITS = ["Devnet, with test tokens. Nothing here has value.", "One observer in one place. A reading every 15 seconds does not see what happens in between.",
           "A trade is tried without keeping it. No outside trader has used the market.", "Not reviewed by anybody outside the project. Mainnet is a no-go."]
@@ -35,8 +37,9 @@ def canonical(value):
 
 
 class Stack:
-    def __init__(self, nodes, names, book, components, commit=None, clock=time.time, spread=lambda: random.uniform(0, SPREAD)):
+    def __init__(self, nodes, names, book, components, commit=None, clock=time.time, spread=lambda: random.uniform(0, SPREAD), imperial=None):
         self.nodes, self.names, self.book, self.components, self.commit, self.clock, self.spread = nodes, names, book, components, commit, clock, spread
+        self.imperial = imperial or Imperial()
         self.started, self.answers, self.tick = int(clock()), {}, 0
         self.deployed = self.operator = None
         self.checked = {"deployment": 0, "operator": 0}
@@ -77,6 +80,7 @@ class Stack:
                                   "expected": EXPECTED, "nodes": nodes, "alerts": collector.alerts(tick, rows, best, self.deployed, agreement, windows["1h"]),
                                   "components": [{name: part[name] for name in ("id", "name", "gate", "evidence", "summary")} for part in self.components["components"]], "limits": LIMITS},
             "/api/stack/markets/sol-usd": {**base, "market": market, "recent": {"every_seconds": EVERY, "last_tick": tick, "columns": ["tick", "state", "error_code", "price_age_seconds"], "rows": [row[:4] for row in rows if row[0] > tick - 3_600]}},
+            "/api/stack/venues/imperial": {**base, "venue": self.imperial.answer(best.get("price"))},
             "/api/stack/components": {**base, "reviewed_on": self.components["reviewed_on"], "components": self.components["components"]}}
         answers |= {f"/api/stack/components/{part['id']}": {**base, "reviewed_on": self.components["reviewed_on"], "component": part} for part in self.components["components"]}
         for name, one in windows.items():
@@ -105,11 +109,17 @@ def handler(stack):
 
         def answer(self, code, kind, body, keep="no-store"):
             self.send_response(code)
-            for name, value in {"Content-Type": kind, "Content-Length": str(len(body)), "Cache-Control": keep, **HEADERS}.items():
+            for name, value in {"Content-Type": kind, "Content-Length": str(len(body)), "Cache-Control": keep, **HEADERS, **self.shared()}.items():
                 self.send_header(name, value)
             self.end_headers()
             if self.command != "HEAD":
                 self.wfile.write(body)
+
+        def shared(self):
+            if not self.path.startswith("/api/"):
+                return {}
+            origin = self.headers.get("Origin")
+            return {"Vary": "Origin", **({"Access-Control-Allow-Origin": origin} if origin in READERS else {})}
 
         def do_GET(self):
             path = self.path.split("?", 1)[0]
@@ -161,6 +171,7 @@ def main():
     stack = Stack(collector.nodes_from(os.environ), collector.recorded(), collector.Book(args.data / "stack.db"), json.loads((HERE / "components.json").read_text()), os.environ.get("RAILWAY_GIT_COMMIT_SHA"))
     server, stop = Server(("", int(os.environ.get("PORT", "8080"))), handler(stack)), threading.Event()
     threading.Thread(target=server.serve_forever, daemon=True).start()
+    threading.Thread(target=stack.imperial.run, args=(stop,), daemon=True).start()
     for number in (signal.SIGTERM, signal.SIGINT):
         signal.signal(number, lambda *rest: stop.set())
     print(json.dumps({"listening": server.server_port, "nodes": [node.name for node in stack.nodes]}), flush=True)

@@ -15,7 +15,7 @@
 <a class="skip" href="#main">Skip to the market</a>
 <header class="frame top">
   <a href="https://crust.trade" aria-label="Crust home"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a>
-  <nav aria-label="Main"><a href="#uptime">Uptime</a><a href="#deployment">Deployment</a><a href="#stack">The stack</a><a href="https://launch.crust.trade">Launchpad</a></nav>
+  <nav aria-label="Main"><a href="#uptime">Uptime</a><a href="#deployment">Deployment</a><a href="#venue">Real perps</a><a href="#stack">The stack</a><a href="https://launch.crust.trade">Launchpad</a></nav>
 </header>
 <main id="main" class="frame">
   <noscript><p class="notice">This page needs JavaScript. The same data is at <a href="/api/stack/status">/api/stack/status</a>.</p></noscript>
@@ -58,6 +58,27 @@
     <dl id="roles" class="rows"></dl>
   </section>
 
+  <section id="venue" aria-labelledby="venue-title">
+    <h2 id="venue-title">What a real SOL perp costs now</h2>
+    <p>Imperial is a separate exchange on Solana mainnet, for real money. We show its public order book to compare with. Our test market never uses it as a price.</p>
+    <p id="venue-state" class="lead">Reading…</p>
+    <div id="venue-live" hidden>
+      <dl class="facts four">
+        <div><dt>Middle price</dt><dd id="venue-mid">–</dd><dd class="sub" id="venue-far"></dd></div>
+        <div><dt>Spread</dt><dd id="venue-spread">–</dd></div>
+        <div><dt>Funding per hour</dt><dd id="venue-funding">–</dd><dd class="sub" id="venue-pays"></dd></div>
+        <div><dt>Volume, 24 hours</dt><dd id="venue-volume">–</dd></div>
+      </dl>
+      <div class="scroll narrow" tabindex="0" role="region" aria-labelledby="venue-title">
+        <table>
+          <thead><tr><th scope="col">Size</th><th scope="col">Average price, long</th><th scope="col">Cost to open, long</th><th scope="col">Average price, short</th><th scope="col">Cost to open, short</th></tr></thead>
+          <tbody id="venue-costs"></tbody>
+        </table>
+      </div>
+      <p class="small">The cost is our own sum over the public book plus Imperial's documented fee of 0.01%. It is not a quote or an offer. Closing costs again, and funding runs all the time. Perps can lose the whole deposit.</p>
+    </div>
+  </section>
+
   <section id="stack" aria-labelledby="stack-title">
     <h2 id="stack-title">The rest of the stack</h2>
     <p>What each part has shown, who ran it, and what is missing. Only the market above is measured live. No part is ready for mainnet.</p>
@@ -69,6 +90,6 @@
     <ul id="limits"></ul>
   </section>
 </main>
-<footer class="frame"><p>Crust is independent. It is not affiliated with Solana, Percolator or Chainlink. <a href="/api/stack/status">Raw data</a> · <a href="https://github.com/Solizardking/Crust">Source</a> <span id="commit"></span></p></footer>
+<footer class="frame"><p>Crust is independent. It is not affiliated with Solana, Percolator, Chainlink or Imperial. <a href="/api/stack/status">Raw data</a> · <a href="https://github.com/Solizardking/Crust">Source</a> <span id="commit"></span></p></footer>
 </body>
 </html>

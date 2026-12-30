@@ -4,7 +4,7 @@ const $ = id => document.getElementById(id);
 const EXPLORER = "https://explorer.solana.com/", NONE = "–";
 const TITLE = {open: "Open", stale: "Paused", refused: "Refused", unknown: "Unknown", loading: "Loading"};
 const NAME = {open: "Open", stale: "Price too old", refused: "Refused", unknown: "Could not tell", missing: "No reading"};
-let status = null, recent = null, away = null, drawn = null;
+let status = null, recent = null, venue = null, away = null, drawn = null;
 
 function make(tag, text, given = {}) {
   const node = document.createElement(tag);
@@ -147,12 +147,32 @@ async function get(path) {
   if (value.schema !== "crust/stack-status/v1" || !Number.isInteger(value.as_of)) throw new Error("another form");
   return value;
 }
+function perps() {
+  const one = venue.venue, live = one.status === "live";
+  $("venue-live").hidden = !live;
+  $("venue-state").hidden = live && !one.market.halted;
+  $("venue-state").textContent = live ? "Trading is halted at Imperial." : `Not available now: ${one.why}.`;
+  if (!live) return;
+  const market = one.market, rate = Number(market.funding_percent_per_hour), far = Number(one.our_price_differs_bps), dollars = value => value === null || value === undefined ? NONE : `$${value}`;
+  $("venue-mid").textContent = dollars(market.mid);
+  $("venue-far").textContent = one.our_price_differs_bps === null ? "" : `Our test price is ${Math.abs(far / 100).toFixed(2)}% ${far < 0 ? "lower" : "higher"}`;
+  $("venue-spread").textContent = `${(Number(market.spread_bps) / 100).toFixed(4)}%`;
+  $("venue-funding").textContent = `${Math.abs(rate).toFixed(4)}%`;
+  $("venue-pays").textContent = rate === 0 ? "Nobody pays" : rate > 0 ? "Longs pay shorts" : "Shorts pay longs";
+  $("venue-volume").textContent = one.totals ? `$${(Number(one.totals.volume_24h_usd) / 1e6).toFixed(1)}M` : NONE;
+  $("venue-costs").replaceChildren(...market.open.map(size => {
+    const line = make("tr"), cell = side => side ? [dollars(side.average_price), dollars(side.total_usd)] : [NONE, "More than the shown book"];
+    line.append(make("th", `$${count(size.usd)}`, {scope: "row"}), ...[...cell(size.long), ...cell(size.short)].map(text => make("td", text)));
+    return line;
+  }));
+}
+
 let listed = false;
 async function load() {
   try {
-    const [one, two] = await Promise.all([get("/api/stack/status"), get("/api/stack/markets/sol-usd")]);
-    status = one; recent = two; away = null;
-    for (const draw of [head, windows, strip, deployment, alerts]) draw();
+    const [one, two, three] = await Promise.all([get("/api/stack/status"), get("/api/stack/markets/sol-usd"), get("/api/stack/venues/imperial")]);
+    status = one; recent = two; venue = three; away = null;
+    for (const draw of [head, windows, strip, deployment, alerts, perps]) draw();
     $("limits").replaceChildren(...status.limits.map(text => make("li", text)));
     if (status.service.commit) $("commit").textContent = `· ${status.service.commit.slice(0, 10)}`;
     if (!listed) { components(await get("/api/stack/components")); listed = true; }

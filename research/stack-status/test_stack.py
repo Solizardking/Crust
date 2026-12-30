@@ -1,5 +1,6 @@
 """python -m unittest research/stack-status/test_stack.py  (no network)"""
 import base64
+from decimal import Decimal as D
 import http.client
 import json
 from pathlib import Path
@@ -14,6 +15,7 @@ import unittest
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import collector                                                                                                    # noqa: E402
 import make_components                                                                                              # noqa: E402
+import imperial                                                                                                      # noqa: E402
 import server                                                                                                       # noqa: E402
 from collector import EXPECTED, OPEN, REFUSED, STALE, UNKNOWN                                                       # noqa: E402
 from solders.pubkey import Pubkey                                                                                   # noqa: E402
@@ -130,6 +132,47 @@ class Count(unittest.TestCase):
         self.assertIn("60 seconds", says([ROW(3_600)], 3_600, 10**9, limit=60))
 
 
+
+
+def book(**changes):
+    level = lambda price, size: {"price": D(price), "size": D(size)}
+    return {"market": "SOL", "asks": [level("60.1", "10"), level("60.2", "20000")], "bids": [level("59.9", "10"), level("59.8", "100")], "snapshotAtMs": D(NOW * 1000), "bookAgeMs": D(50), "halt": {"halted": False},
+            "stats": {"markPrice": D("60"), "indexPrice": D("60"), "imperialFundingRate1hPct": D("-0.001")}} | changes
+
+
+class Venue(unittest.TestCase):
+    def test_the_cost_is_a_sum_over_the_book(self):
+        found = imperial.market(book(), NOW)
+        self.assertEqual((found["mid"], found["spread_bps"], found["funding_percent_per_hour"]), ("60.0000", "33.33", "-0.001000"))
+        # 1,000 dollars: 601 at 60.1 and 399 at 60.2, so 10 + 6.6279 SOL. In the middle they are worth 997.67.
+        self.assertEqual(found["open"][0]["long"], {"average_price": "60.1399", "slippage_usd": "2.33", "fee_usd": "0.10", "total_usd": "2.43"})
+        self.assertIsNone(found["open"][1]["short"])
+
+    def test_a_spoiled_answer_is_unavailable(self):
+        good = book()
+        for change in ({"market": "BTC"}, {"asks": []}, {"asks": good["asks"][::-1]}, {"bids": good["asks"]}, {"snapshotAtMs": D((NOW - 100) * 1000)}, {"snapshotAtMs": D((NOW + 100) * 1000)}, {"halt": {}}, {"halt": {"halted": "no"}},
+                       {"stats": {}}, {"stats": good["stats"] | {"markPrice": D("NaN")}}, {"asks": [{"price": "60", "size": D(1)}]}, {"asks": None}):
+            one = imperial.Imperial(lambda path: good | change if "book" in path else [], lambda: NOW)
+            one.read()
+            answer = one.answer(59_830_000)
+            self.assertEqual((answer["status"], answer["market"], answer["our_price_differs_bps"]), ("unavailable", None, None), change)
+
+    def test_an_old_answer_goes_away(self):
+        now = [NOW]
+        one = imperial.Imperial(lambda path: book() if "book" in path else [{"symbol": "SOL", "volume24hUsd": D(5), "maxLeverage": D(100)}], lambda: now[0])
+        one.read()
+        self.assertEqual((one.answer(59_830_000)["status"], one.answer(59_830_000)["our_price_differs_bps"], one.answer(1)["totals"]["markets"]), ("live", "-28.3", 1))
+        now[0] += 61
+        self.assertEqual(one.answer(59_830_000)["status"], "unavailable")
+
+    def test_errors_from_the_network(self):
+        for error in (OSError("x"), ValueError("x"), imperial.urllib.error.HTTPError("u", 429, "", {}, None)):
+            def opened(*rest, **more):
+                raise error
+            with self.assertRaises(collector.Unseen):
+                imperial.fetch("/x", opened)
+
+
 class Serve(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -137,11 +180,30 @@ class Serve(unittest.TestCase):
         self.now = [float(NOW)]
         self.book = collector.Book(Path(folder.name) / "stack.db")
         self.addCleanup(self.book.db.close)
-        self.stack = server.Stack([Node()], NAMES, self.book, {"reviewed_on": "2026-12-30", "components": make_components.PARTS}, "a" * 40, lambda: self.now[0])
+        self.stack = server.Stack([Node()], NAMES, self.book, {"reviewed_on": "2026-12-30", "components": make_components.PARTS}, "a" * 40, lambda: self.now[0], imperial=imperial.Imperial(self.away, lambda: self.now[0]))
         self.site = server.Server(("127.0.0.1", 0), server.handler(self.stack))
         threading.Thread(target=self.site.serve_forever, daemon=True).start()
         self.addCleanup(self.site.server_close)
         self.addCleanup(self.site.shutdown)
+
+    def away(self, path):
+        raise collector.Unseen("away")
+
+    def test_without_imperial_the_market_is_as_before(self):
+        self.stack.imperial.read()
+        self.stack.read(NOW)
+        self.assertEqual(json.loads(self.ask("/api/stack/venues/imperial")[1])["venue"]["status"], "unavailable")
+        self.assertEqual(json.loads(self.ask("/api/stack/status")[1])["market"]["state"], OPEN)
+
+    def test_only_our_own_pages_may_read_the_answers(self):
+        self.stack.read(NOW)
+        for origin, allowed in (("https://crust.trade", True), ("https://crust.trade.example.com", False), ("null", False)):
+            link = http.client.HTTPConnection("127.0.0.1", self.site.server_port, timeout=5)
+            link.request("GET", "/api/stack/status", headers={"Origin": origin})
+            answer = link.getresponse()
+            self.assertEqual(answer.getheader("Access-Control-Allow-Origin"), origin if allowed else None)
+            answer.read()
+            link.close()
 
     def ask(self, path, method="GET"):
         link = http.client.HTTPConnection("127.0.0.1", self.site.server_port, timeout=5)

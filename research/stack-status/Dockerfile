@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/requ
 
 # The code belongs to root, so the service cannot change it. It writes only its readings, to /data.
 WORKDIR /app
-COPY research/stack-status/collector.py research/stack-status/server.py research/stack-status/components.json /app/research/stack-status/
+COPY research/stack-status/collector.py research/stack-status/server.py research/stack-status/imperial.py research/stack-status/components.json /app/research/stack-status/
 COPY research/stack-status/web /app/research/stack-status/web
 COPY research/percolator-oracle/m27/positions.py /app/research/percolator-oracle/m27/
 COPY research/percolator-oracle/m28/keeper/market.json /app/research/percolator-oracle/m28/keeper/

@@ -1,6 +1,6 @@
 # Stack status
 
-A page that shows the Percolator test market on Devnet as an outsider sees it, and what each part of the Crust stack has shown so far. **Read only: no wallet, no key, no button that sends anything.** It is not deployed yet.
+A page that shows the Percolator test market on Devnet as an outsider sees it, and what each part of the Crust stack has shown so far. **Read only: no wallet, no key, no button that sends anything.** It is online at [crust-stack-status-production.up.railway.app](https://crust-stack-status-production.up.railway.app).
 
 ```sh
 python -m pip install --require-hashes --only-binary=:all: -r research/stack-status/requirements.lock   # Python 3.12
@@ -28,6 +28,14 @@ Every 15 seconds [`collector.py`](collector.py) reads the market, Chainlink's ac
 
 A second node is optional: `STACK_RPC_2` (https, may hold a key, never shown) and `STACK_RPC_2_NAME`. Without it the page says that no comparison was run.
 
+## Imperial
+
+[`imperial.py`](imperial.py) reads the public SOL order book of [Imperial](https://imperial.trade), a separate exchange for real money, every 15 seconds. We are not affiliated with it.
+
+- **It never enters our market.** Not its price, not its state. If Imperial is away, only its section says so.
+- **It places no order and gives no quote.** Imperial quotes only to a wallet. The cost is our own sum over the public book plus its documented fee of 0.01% ([docs](https://docs.imperial.trade/imperial/fees.md)).
+- A book that is older than 60 seconds, crossed, out of order or in another form counts as unavailable.
+
 ## Answers
 
 GET only. An answer is made once per reading and kept in memory, so a visitor never causes a request to a node.
@@ -38,9 +46,10 @@ GET only. An answer is made once per reading and kept in memory, so a visitor ne
 | `/api/stack/markets/sol-usd` | The market and the readings of the last hour |
 | `/api/stack/components`, `/api/stack/components/{id}` | What each part has shown, who ran it, what is missing |
 | `/api/stack/receipts/{1h,24h,72h,7d}` | One window with its SHA-256 |
+| `/api/stack/venues/imperial` | Imperial's SOL market |
 | `/health` | 503 after 60 seconds without a reading |
 
-Large whole numbers are strings. `mainnet_ready` is false everywhere, and no code can set it. [`make_components.py`](make_components.py) writes `components.json`; its numbers come from the linked pull requests and were not measured again here.
+Pages of `crust.trade` may read these answers from a browser; other websites may not. Large whole numbers and Imperial's decimals are strings. `mainnet_ready` is false everywhere, and no code can set it. [`make_components.py`](make_components.py) writes `components.json`; its numbers come from the linked pull requests and were not measured again here.
 
 ## Who controls the test market
 
