@@ -1,0 +1,253 @@
+{
+ "schema": "crust/cv-state-01/receipt/v1",
+ "crust_base_commit": "dcdb1c382921d87602edc61656fb51dcd7950a99",
+ "packages": {
+  "blake3": "1.0.8",
+  "solders": "0.29.0",
+  "z3-solver": "5.5.0.0",
+  "zstandard": "0.26.0"
+ },
+ "reference": "Agave 4.5.2 (cc3309b573fc46ea7e5beece3bcfb2b455cf3599)",
+ "input": {
+  "manifest_sha256": "0482071c530f4509694fa4bb5ccc4fae876725e6b11f881e00cab225770eeb51",
+  "blocks": 68,
+  "events": 236
+ },
+ "snapshot": {
+  "checks": [
+   "all accounts add up to the lattice that the bank stores",
+   "the lattice gives the accounts hash in the file name",
+   "parent hash, signature count, last blockhash and lattice give the bank hash",
+   "all lamports add up to the capitalization"
+  ],
+  "hashes": [
+   {
+    "slot": 4,
+    "bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+    "accounts_hash": "Byfxr1fdDFbv8HwN4Ew5aBNG71F3fFR5EmsxZpdz2AK2",
+    "same_in_the_log_of_the_node": true
+   },
+   {
+    "slot": 72,
+    "bank_hash": "8hzfpe4j5HjJnkwJbVwp7ZgEvWWVbx1rF7GuLk89hzt7",
+    "accounts_hash": "6FAtqmA2rZGyLowpT3BsnVkkDkpbtNRuMu458RJ8WZUe",
+    "same_in_the_log_of_the_node": true
+   }
+  ],
+  "context": {
+   "blockhash_max_age": 300,
+   "bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+   "parent_bank_hash": "DfTytdChLwN1dAdewCHBc2Ea4cBGiMHdJUL88u9UiAPE",
+   "parent_slot": 3,
+   "hard_forks": [],
+   "transaction_count": 0,
+   "tick_height": 320,
+   "signature_count": 0,
+   "capitalization": 503000630518891570,
+   "max_tick_height": 320,
+   "hashes_per_tick": null,
+   "ticks_per_slot": 64,
+   "ns_per_slot": 300000000,
+   "genesis_creation_time": 1798657147,
+   "slots_per_year": 105189753.312,
+   "accounts_data_len": 1615153,
+   "slot": 4,
+   "epoch": 0,
+   "block_height": 4,
+   "leader": "6QEyU3Zhu4wiQownbiPJY7GaPj7ZMcBWqBURBxC1U4u2"
+  }
+ },
+ "imported": {
+  "accounts": 24,
+  "addresses_shown_to_be_empty": 6,
+  "programs": 5,
+  "of_accounts_in_the_snapshot": 382,
+  "fee_for_each_signature": 5000,
+  "rent_for_each_byte": 6960
+ },
+ "execution": {
+  "transactions": 168,
+  "same": 162,
+  "different": 0,
+  "unsupported": 5,
+  "blocked": 1,
+  "same_or_different_by_status": {
+   "failed": 46,
+   "processed": 110,
+   "rejected": 6
+  },
+  "errors_compared": {
+   "AlreadyProcessed": 1,
+   "BlockhashNotFound": 1,
+   "Custom(0)": 1,
+   "Custom(1)": 10,
+   "Custom(2)": 1,
+   "Custom(3)": 2,
+   "Custom(4)": 8,
+   "Custom(6000)": 10,
+   "Custom(6001)": 9,
+   "InsufficientFundsForRent": 5,
+   "InvalidAccountForFee": 2,
+   "MissingRequiredSignature": 2
+  },
+  "compared_values": {
+   "status": 162,
+   "error": 162,
+   "fee": 162,
+   "units": 162,
+   "lamports in the block": 578,
+   "lamports": 344,
+   "owner": 344,
+   "data": 344,
+   "executable": 344
+  },
+  "differences": [],
+  "not_run_by_crust": [
+   {
+    "title": "not supported: a Compute Budget request",
+    "status": "unsupported",
+    "why": "program ComputeBudget111111111111111111111111111111"
+   },
+   {
+    "title": "not supported: a memo, a v0 program",
+    "status": "unsupported",
+    "why": "program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+   },
+   {
+    "title": "not supported: System allocate",
+    "status": "unsupported",
+    "why": "this System Program instruction"
+   },
+   {
+    "title": "not supported: the clock as an account",
+    "status": "unsupported",
+    "why": "an account that was not imported: SysvarC1ock11111111111111111111111111111111"
+   },
+   {
+    "title": "not supported: a version 0 message",
+    "status": "unsupported",
+    "why": "a version 0 message"
+   },
+   {
+    "title": "depends on one that is not supported",
+    "status": "blocked",
+    "why": "needs an account that an unsupported transaction could change: 6rrnRxPHbNzKdq4JsJUHJuo3suUwMhJ2bVakK8YJ3Acu, FiRvRNqmvn8sGe5jQUfkHktKkECZrQWHTBJCxoepEm4j"
+   }
+  ]
+ },
+ "output_sha256": "392f6b7de23e11dc568d2b805f88b0e2ce8a381f6cb6086a583ebd1b2e850a35",
+ "same_output_without_the_comparison": true,
+ "last_state_sha256": "781b768b049bb05507c423e51206d9c9c16726175ee7675c91a8820ef24489e3",
+ "after_the_last_block": {
+  "slots": [
+   4,
+   72
+  ],
+  "accounts_before": 382,
+  "accounts_after": 385,
+  "accounts": {
+   "in scope, not known to Crust after an unsupported transaction": 7,
+   "in scope, same": 23,
+   "outside the scope, changed by the runtime": 7,
+   "outside the scope, did not change": 351
+  },
+  "different": [],
+  "changed_outside_the_scope": {
+   "6QEyU3Zhu4wiQownbiPJY7GaPj7ZMcBWqBURBxC1U4u2": "owner 11111111111111111111111111111111",
+   "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm": "owner Vote111111111111111111111111111111111111111",
+   "GaGQ2vyb3xuUwjKiq9tQQWoqhzWYh7LbiLXvqG2sUzzG": "owner 11111111111111111111111111111111",
+   "SysvarC1ock11111111111111111111111111111111": "owner Sysvar1111111111111111111111111111111111111",
+   "SysvarRecentB1ockHashes11111111111111111111": "owner Sysvar1111111111111111111111111111111111111",
+   "SysvarS1otHashes111111111111111111111111111": "owner Sysvar1111111111111111111111111111111111111",
+   "SysvarS1otHistory11111111111111111111111111": "owner Sysvar1111111111111111111111111111111111111"
+  },
+  "recent_blockhashes_same": true,
+  "recent_blockhashes": 73
+ },
+ "restart": {
+  "whole_checkpoints": {
+   "processes": 12,
+   "stops": [
+    19,
+    39,
+    59,
+    78,
+    98,
+    118,
+    137,
+    157,
+    177,
+    196,
+    216,
+    236
+   ],
+   "same_digest_at_each_stop": true,
+   "same_lines_as_without_a_stop": true
+  },
+  "killed_processes": {
+   "kills": [
+    {
+     "killed": "before the checkpoint is written",
+     "at_event": 33,
+     "continued_from": 0
+    },
+    {
+     "killed": "before it takes the place of the old one",
+     "at_event": 67,
+     "continued_from": 0
+    },
+    {
+     "killed": "after it took the place",
+     "at_event": 101,
+     "continued_from": 101
+    },
+    {
+     "killed": "before the checkpoint is written",
+     "at_event": 134,
+     "continued_from": 101
+    },
+    {
+     "killed": "before it takes the place of the old one",
+     "at_event": 168,
+     "continued_from": 101
+    },
+    {
+     "killed": "after it took the place",
+     "at_event": 202,
+     "continued_from": 202
+    }
+   ],
+   "last_process_from": 202,
+   "same_lines_as_without_a_stop": true
+  }
+ },
+ "source_sha256": {
+  "research/cv14/m1/bank.py": "6c9e48ecd17d708bb737079d7744cef597693e94a63496c8559a3c51ce3088fa",
+  "research/cv14/m1/rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94",
+  "research/cv14/m2/agave.py": "354bae9d0d631a4a9e3351c49e2dbab73330ed6c6a6984c6460f5a376c58244e",
+  "research/cv14/m2/bank.py": "a31763bdb473258b8922b641f912d480cdde1026024f4c7d854abeaa3e4b5e23",
+  "research/cv14/m3/bank.py": "5f17b6392b83460f9f30658d6262cdd0799f21e1b7a86df12e4aec3049f11aaa",
+  "research/cv14/m4/bank.py": "3bfc9179893a6be967d5eb1d1fb7acd321fd3e0a99e5bcd90e6d25d48f8c4927",
+  "research/cv15/durable_checkpoint.py": "518ca5c487ee976399681ef77e65b3833bd628e81cbd83319991ba76a65b106e",
+  "research/cv16/bank.py": "0bdcc80fae481249b766b06078b9580762fd6a33a335ec9e1e388c78aa0978d9",
+  "research/cv16/instructions.py": "7f67a5426a64fa3d7055abf38307be191190f11aeb96d7ac66b7f0ea1734cd4a",
+  "research/cv16/invoke.py": "726adff3872e8ba0d551445baf3d9a1bfbd93329e6235fb091fc7bd1409d114f",
+  "research/cv16/sbpf.py": "4b9d830da906e7c39214c34d509f43a1c96ceb912a549301891f64f273f9e39e",
+  "research/cv16/syscalls.py": "fd68609f2144c19d109eb90f7a611fde7b6915c5bd04fdbf00c178745dd8d14d",
+  "research/cv17/message.py": "f7b5c055cf4a446b06e057a483de34f5b04fd9402ad66ecdf38ccff56fed5b2e",
+  "research/cv_state_01/capture.py": "d0d9ca8c91df109dbaa2bac86b6c414672fbc54202019231d8c2fafdc489e5cc",
+  "research/cv_state_01/corpus.py": "5da1fce6e07ea6e2b76757706c46ec52ce64e5aeb75058db5d5826775c2cf85b",
+  "research/cv_state_01/pilot.py": "054c600b2d828fdd673465ed09fd8b3d69628d75a49df63f0cdeb37ef642abf5",
+  "research/cv_state_01/snapshot.py": "4aae8390ed1e1495ead0a43d45cb3da6f8bbd1ada38740cea7d0948865c6bfe1",
+  "research/cv_state_01/state.py": "5bb9d9b8b3de64f4f4fd9e613a07f4de2c33b99d79487276b18b55f4148435ac",
+  "research/cv11/bin.crust": "7bb6f1c83020c4bb86ed1167a603ba0762a16da6821a0ebeda51bcc3c8904540",
+  "research/cv16/box.crust": "faa47e82541888c84d76d28955d7cde60e8a3bda273d535c0cf4308e26258992"
+ },
+ "claims": {
+  "reference_used_as_crust_result": false,
+  "snapshot_authenticated_by_votes": false,
+  "independent_bank_hash_of_the_last_block": false,
+  "public_network": false,
+  "voting": false
+ }
+}
