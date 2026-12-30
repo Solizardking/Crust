@@ -1141,6 +1141,15 @@ def _cmd_eval(args) -> int:
 
 
 def main(argv=None) -> int:
+    argv = sys.argv[1:] if argv is None else list(argv)
+    if not argv:
+        print(START)
+        return 2                                # no command was run, as before
+    if argv == ["--version"]:
+        print(_version())
+        return 0
+    if argv[:1] == ["python"] and argv[1:2] not in (["-h"], ["--help"]):
+        return _cmd_python(argv[1:])            # before argparse, which would read the script's own options
     parser = argparse.ArgumentParser(
         prog="crust",
         description="Crust toolchain client: generate, check, compile, prove, "
@@ -1157,9 +1166,6 @@ def main(argv=None) -> int:
     p.add_argument("--port", type=int, default=8040)
     p.add_argument("--no-open", action="store_true", help="print the address instead of opening a browser")
     p.set_defaults(func=_cmd_studio)
-    argv = sys.argv[1:] if argv is None else list(argv)
-    if argv[:1] == ["python"] and argv[1:2] not in (["-h"], ["--help"]):
-        return _cmd_python(argv[1:])            # before argparse, which would read the script's own options
     p = sub.add_parser("check", help="parse and type-check a .crust file")
     p.add_argument("source", type=Path)
     p.set_defaults(func=_cmd_check)
@@ -1519,31 +1525,32 @@ def main(argv=None) -> int:
     a.add_argument("--confirm-mainnet", action="store_true")
     a.set_defaults(func=_cmd_solana)
 
-    from .e2b_ops import cmd_e2b
-    from e2b_runtime.runtime import OPS as E2B_OPS, REV as E2B_REV
     p = sub.add_parser("e2b", help="build and run isolated E2B Crust sandboxes and Crust Computer desktops")
-    e2b_sub = p.add_subparsers(dest="e2b_command", required=True)
-    a = e2b_sub.add_parser("status", help="check E2B runtime configuration")
-    a.set_defaults(func=cmd_e2b)
-    a = e2b_sub.add_parser("build-template", help="build a private E2B Crust template")
-    a.add_argument("--alias", required=True)
-    a.add_argument("--rev", default=E2B_REV)
-    a.add_argument("--with-solana-cli", action="store_true")
-    a.add_argument("--confirm-build", action="store_true")
-    a.set_defaults(func=cmd_e2b)
-    a = e2b_sub.add_parser("run", help="run an isolated Crust job in an E2B sandbox")
-    a.add_argument("operation", choices=E2B_OPS)
-    a.add_argument("--template", required=True)
-    a.add_argument("--out", type=Path, required=True)
-    a.add_argument("--source", type=Path, default=None)
-    a.add_argument("--target", default=None)
-    a.add_argument("--confirm-run", action="store_true")
-    a.set_defaults(func=cmd_e2b)
-    a = e2b_sub.add_parser("computer", help="launch a live E2B Crust Computer desktop with VNC browser stream")
-    a.add_argument("--resolution", default="1280x720")
-    a.add_argument("--timeout", type=int, default=600)
-    a.add_argument("--url", default=None)
-    a.set_defaults(func=cmd_e2b)
+    if argv[:1] == ["e2b"]:
+        from .e2b_ops import cmd_e2b
+        from e2b_runtime.runtime import OPS as E2B_OPS, REV as E2B_REV
+        e2b_sub = p.add_subparsers(dest="e2b_command", required=True)
+        a = e2b_sub.add_parser("status", help="check E2B runtime configuration")
+        a.set_defaults(func=cmd_e2b)
+        a = e2b_sub.add_parser("build-template", help="build a private E2B Crust template")
+        a.add_argument("--alias", required=True)
+        a.add_argument("--rev", default=E2B_REV)
+        a.add_argument("--with-solana-cli", action="store_true")
+        a.add_argument("--confirm-build", action="store_true")
+        a.set_defaults(func=cmd_e2b)
+        a = e2b_sub.add_parser("run", help="run an isolated Crust job in an E2B sandbox")
+        a.add_argument("operation", choices=E2B_OPS)
+        a.add_argument("--template", required=True)
+        a.add_argument("--out", type=Path, required=True)
+        a.add_argument("--source", type=Path, default=None)
+        a.add_argument("--target", default=None)
+        a.add_argument("--confirm-run", action="store_true")
+        a.set_defaults(func=cmd_e2b)
+        a = e2b_sub.add_parser("computer", help="launch a live E2B Crust Computer desktop with VNC browser stream")
+        a.add_argument("--resolution", default="1280x720")
+        a.add_argument("--timeout", type=int, default=600)
+        a.add_argument("--url", default=None)
+        a.set_defaults(func=cmd_e2b)
 
     p = sub.add_parser("github", help="scaffold and push Crust repos with E2B + Solana GitHub Actions workflows")
     gh_sub = p.add_subparsers(dest="github_command", required=True)
@@ -1618,8 +1625,11 @@ def main(argv=None) -> int:
                    help="note directory whose files must still match the receipt's hashes")
     a.set_defaults(func=_cmd_note)
 
-    from crustcli import lab
-    lab.add_parser(sub)
+    if argv[:1] == ["lab"]:
+        from crustcli import lab
+        lab.add_parser(sub)
+    else:
+        sub.add_parser("lab", help="replay the research proofs and compare reports")
 
     if not argv:
         print(START)

@@ -2,8 +2,6 @@
 from __future__ import annotations
 
 from functools import lru_cache
-import hashlib
-from importlib import metadata
 from pathlib import Path
 
 __version__ = "0.1.0"
@@ -14,6 +12,7 @@ Z3_VERSION = "5.5.0"
 @lru_cache(maxsize=1)
 def compiler_sha256() -> str | None:
     """One hash over every compiler source file, by name and content. None in a packaged binary."""
+    import hashlib
     folder = Path(__file__).resolve().parent
     files = sorted(folder.rglob("*.py"))
     if not files:
@@ -26,6 +25,7 @@ def compiler_sha256() -> str | None:
 
 
 def z3_version() -> str | None:
+    from importlib import metadata
     try:
         return ".".join(metadata.version("z3-solver").split(".")[:3])
     except metadata.PackageNotFoundError:
