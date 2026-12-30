@@ -59,7 +59,7 @@ class BrowserTests(unittest.TestCase):
             if sum(k.values()):
                 rows.append({"github": c["github"], "slots": sum(k.values()), **k})
         rows.sort(key=lambda r: (-(r["paid"] + r["accepted"]), -r["active"], r["github"].lower()))
-        return {"last_sync": "2026-12-30T23:20:00.000Z", "source": "github:Solizardking/Crust@main", "count": len(rows), "contributors": rows}
+        return {"ledger_updated_at": self.snapshot["snapshot"], "last_sync": "2026-12-30T23:20:00.000Z", "source": "github:Solizardking/Crust@main", "count": len(rows), "contributors": rows}
 
     def page(self, api="live", width=1280, height=900, reduced=False, evidence=True):
         ctx = self.browser.new_context(viewport={"width": width, "height": height},
@@ -79,6 +79,11 @@ class BrowserTests(unittest.TestCase):
                 route.fulfill(status=200, content_type="application/json", body=json.dumps(p), headers={"Access-Control-Allow-Origin": "*"})
             elif api == "malformed":
                 route.fulfill(status=200, content_type="application/json", body="{not json", headers={"Access-Control-Allow-Origin": "*"})
+            elif api == "wrong-shape":
+                route.fulfill(status=200, content_type="application/json", body=json.dumps({"contributors": {"bad": True}}), headers={"Access-Control-Allow-Origin": "*"})
+            elif api == "stale-evidence":
+                payload["ledger_updated_at"] = "2026-12-31T00:01:00Z"
+                route.fulfill(status=200, content_type="application/json", body=json.dumps(payload), headers={"Access-Control-Allow-Origin": "*"})
             elif api == "429":
                 route.fulfill(status=429, content_type="application/json", body="{}", headers={"Access-Control-Allow-Origin": "*"})
             elif api == "empty":
@@ -163,6 +168,23 @@ class BrowserTests(unittest.TestCase):
         self.ready(pg)
         self.assertIn("DATED SNAPSHOT", pg.inner_text("#hof-fresh-text"))
 
+    def test_valid_json_with_wrong_shape_falls_back(self):
+        pg = self.page(api="wrong-shape")
+        self.ready(pg)
+        self.assertIn("DATED SNAPSHOT", pg.inner_text("#hof-fresh-text"))
+        self.assertIn("unexpected response shape", pg.inner_text("#hof-provenance"))
+        self.assertEqual(pg.errors, [])
+
+    def test_newer_live_ledger_withholds_old_receipts(self):
+        pg = self.page(api="stale-evidence")
+        self.ready(pg, "/contributors.html")
+        self.assertTrue(pg.is_disabled("#hof-track"))
+        self.assertTrue(pg.is_disabled("#hof-timeframe button[data-timeframe=week]"))
+        self.assertTrue(pg.locator("#hof-sort option[value=merged]").is_disabled())
+        self.assertIn("ledger versions differ", pg.inner_text("#hof-provenance"))
+        pg.click("#hof-podium button.hof-handle-btn >> nth=0")
+        self.assertIn("Per-slot receipts are unavailable for this ledger revision", pg.inner_text("#hof-detail"))
+
     def test_everything_unavailable(self):
         pg = self.page(api="offline-all")
         self.ready(pg)
@@ -208,6 +230,8 @@ class BrowserTests(unittest.TestCase):
         pg = self.page(evidence=False)
         self.ready(pg)
         self.assertTrue(pg.is_disabled("#hof-track"))
+        self.assertTrue(pg.is_disabled("#hof-timeframe button[data-timeframe=week]"))
+        self.assertTrue(pg.locator("#hof-sort option[value=merged]").is_disabled())
         self.assertIn("per-slot receipts unavailable", pg.inner_text("#hof-provenance"))
 
     def test_keyboard_focus_and_aria(self):
