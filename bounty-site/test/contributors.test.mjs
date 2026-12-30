@@ -52,13 +52,15 @@ test("the card works inside GitHub's image proxy and says when it is a cached co
 });
 
 test("the card, the JSON and the page are served, and the card is never stored", async (t) => {
-  const base = await listen(t, createServer({ board: createBoard({ remote: false }), claims: createClaims({ board: null, env: {} }) }));
+  const board = createBoard({ remote: false });
+  const base = await listen(t, createServer({ board, claims: createClaims({ board: null, env: {} }) }));
   const r = await fetch(base + "/api/board.svg");
   assert.equal(r.status, 200);
   assert.match(r.headers.get("content-type"), /^image\/svg\+xml/);
   assert.match(r.headers.get("cache-control"), /no-store/);
   const people = await (await fetch(base + "/api/contributors")).json();
   assert.equal(people.count, people.contributors.length);
+  assert.equal(people.ledger_updated_at, board.state.ledger.updated_at);
   assert.match(await (await fetch(base + "/contribute")).text(), /Contribute to Crust/);
   for (const p of ["/contribute.css", "/contribute.js"]) assert.equal((await fetch(base + p)).status, 200, p);
 });
