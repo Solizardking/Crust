@@ -1,0 +1,1262 @@
+{
+  "accepted": {
+    "overall": {
+      "count": 140000,
+      "cu": {
+        "baseline": {
+          "max": 524,
+          "mean": 110.4091,
+          "p50": 84,
+          "p95": 265
+        },
+        "reviewed": {
+          "max": 524,
+          "mean": 110.1233,
+          "p50": 84,
+          "p95": 265
+        },
+        "rootbit": {
+          "max": 569,
+          "mean": 139.8631,
+          "p50": 86,
+          "p95": 360
+        }
+      },
+      "lower_equal_higher": {
+        "baseline_vs_rootbit": [
+          70267,
+          30401,
+          39332
+        ],
+        "reviewed_vs_baseline": [
+          40000,
+          100000,
+          0
+        ],
+        "reviewed_vs_rootbit": [
+          83581,
+          27647,
+          28772
+        ]
+      }
+    },
+    "per_operation": {
+      "Add Liquidity": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 431,
+            "mean": 273.9527,
+            "p50": 265,
+            "p95": 341
+          },
+          "reviewed": {
+            "max": 431,
+            "mean": 273.9527,
+            "p50": 265,
+            "p95": 341
+          },
+          "rootbit": {
+            "max": 408,
+            "mean": 361.0617,
+            "p50": 372,
+            "p95": 384
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            9799,
+            14,
+            187
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            9799,
+            14,
+            187
+          ]
+        }
+      },
+      "Block Fit": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 56,
+            "mean": 54.4096,
+            "p50": 53,
+            "p95": 56
+          },
+          "reviewed": {
+            "max": 55,
+            "mean": 53.4096,
+            "p50": 52,
+            "p95": 55
+          },
+          "rootbit": {
+            "max": 55,
+            "mean": 52.8605,
+            "p50": 51,
+            "p95": 55
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            0,
+            0,
+            10000
+          ],
+          "reviewed_vs_baseline": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            0,
+            4509,
+            5491
+          ]
+        }
+      },
+      "Claim": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 170,
+            "mean": 118.0417,
+            "p50": 84,
+            "p95": 158
+          },
+          "reviewed": {
+            "max": 170,
+            "mean": 118.0417,
+            "p50": 84,
+            "p95": 158
+          },
+          "rootbit": {
+            "max": 185,
+            "mean": 119.1936,
+            "p50": 81,
+            "p95": 169
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            5000,
+            0,
+            5000
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            5000,
+            0,
+            5000
+          ]
+        }
+      },
+      "Compute Budget": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 71,
+            "mean": 66.4595,
+            "p50": 69,
+            "p95": 70
+          },
+          "reviewed": {
+            "max": 70,
+            "mean": 65.4595,
+            "p50": 68,
+            "p95": 69
+          },
+          "rootbit": {
+            "max": 73,
+            "mean": 66.2196,
+            "p50": 69,
+            "p95": 72
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2541,
+            2535,
+            4924
+          ],
+          "reviewed_vs_baseline": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            5076,
+            3655,
+            1269
+          ]
+        }
+      },
+      "Fee Schedule": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 524,
+            "mean": 125.1431,
+            "p50": 87,
+            "p95": 311
+          },
+          "reviewed": {
+            "max": 524,
+            "mean": 125.1431,
+            "p50": 87,
+            "p95": 311
+          },
+          "rootbit": {
+            "max": 569,
+            "mean": 152.1472,
+            "p50": 114,
+            "p95": 355
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            10000,
+            0,
+            0
+          ]
+        }
+      },
+      "Priority Cost": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 89,
+            "mean": 88.0,
+            "p50": 87,
+            "p95": 89
+          },
+          "reviewed": {
+            "max": 89,
+            "mean": 88.0,
+            "p50": 87,
+            "p95": 89
+          },
+          "rootbit": {
+            "max": 88,
+            "mean": 87.0,
+            "p50": 86,
+            "p95": 88
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            0,
+            0,
+            10000
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            0,
+            0,
+            10000
+          ]
+        }
+      },
+      "Pump Curve": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 108,
+            "mean": 94.3517,
+            "p50": 100,
+            "p95": 108
+          },
+          "reviewed": {
+            "max": 108,
+            "mean": 94.3517,
+            "p50": 100,
+            "p95": 108
+          },
+          "rootbit": {
+            "max": 315,
+            "mean": 308.9879,
+            "p50": 310,
+            "p95": 314
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            10000,
+            0,
+            0
+          ]
+        }
+      },
+      "Remove Liquidity": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 178,
+            "mean": 156.7933,
+            "p50": 158,
+            "p95": 168
+          },
+          "reviewed": {
+            "max": 178,
+            "mean": 156.7933,
+            "p50": 158,
+            "p95": 168
+          },
+          "rootbit": {
+            "max": 216,
+            "mean": 190.2515,
+            "p50": 196,
+            "p95": 204
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            10000,
+            0,
+            0
+          ]
+        }
+      },
+      "Rent Transition": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 66,
+            "mean": 60.6494,
+            "p50": 60,
+            "p95": 65
+          },
+          "reviewed": {
+            "max": 65,
+            "mean": 59.6494,
+            "p50": 59,
+            "p95": 64
+          },
+          "rootbit": {
+            "max": 62,
+            "mean": 59.746,
+            "p50": 60,
+            "p95": 60
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            0,
+            7928,
+            2072
+          ],
+          "reviewed_vs_baseline": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            7928,
+            0,
+            2072
+          ]
+        }
+      },
+      "Swap (input fee)": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 187,
+            "mean": 176.6595,
+            "p50": 176,
+            "p95": 181
+          },
+          "reviewed": {
+            "max": 187,
+            "mean": 176.6595,
+            "p50": 176,
+            "p95": 181
+          },
+          "rootbit": {
+            "max": 217,
+            "mean": 200.523,
+            "p50": 199,
+            "p95": 211
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            10000,
+            0,
+            0
+          ]
+        }
+      },
+      "Swap (output fee)": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 186,
+            "mean": 172.694,
+            "p50": 172,
+            "p95": 177
+          },
+          "reviewed": {
+            "max": 186,
+            "mean": 172.694,
+            "p50": 172,
+            "p95": 177
+          },
+          "rootbit": {
+            "max": 219,
+            "mean": 202.4177,
+            "p50": 201,
+            "p95": 213
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            10000,
+            0,
+            0
+          ]
+        }
+      },
+      "Vault Coverage": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 50,
+            "mean": 50.0,
+            "p50": 50,
+            "p95": 50
+          },
+          "reviewed": {
+            "max": 50,
+            "mean": 50.0,
+            "p50": 50,
+            "p95": 50
+          },
+          "rootbit": {
+            "max": 50,
+            "mean": 50.0,
+            "p50": 50,
+            "p95": 50
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            0,
+            10000,
+            0
+          ]
+        }
+      },
+      "Vesting": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 57,
+            "mean": 52.4384,
+            "p50": 57,
+            "p95": 57
+          },
+          "reviewed": {
+            "max": 56,
+            "mean": 51.4384,
+            "p50": 56,
+            "p95": 56
+          },
+          "rootbit": {
+            "max": 56,
+            "mean": 51.2482,
+            "p50": 55,
+            "p95": 56
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            0,
+            2851,
+            7149
+          ],
+          "reviewed_vs_baseline": [
+            10000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2851,
+            2396,
+            4753
+          ]
+        }
+      },
+      "Wallet": {
+        "count": 10000,
+        "cu": {
+          "baseline": {
+            "max": 58,
+            "mean": 56.1339,
+            "p50": 56,
+            "p95": 58
+          },
+          "reviewed": {
+            "max": 58,
+            "mean": 56.1339,
+            "p50": 56,
+            "p95": 58
+          },
+          "rootbit": {
+            "max": 59,
+            "mean": 56.4266,
+            "p50": 56,
+            "p95": 59
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2927,
+            7073,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            10000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2927,
+            7073,
+            0
+          ]
+        }
+      }
+    },
+    "refusal_codes_by_op": {},
+    "trace_sha256": "11f7d93463cf44a47049d47fe67bea1bdd92462cb54b1ec1a0e64cd2504d718a"
+  },
+  "controls": [
+    "altered expected state detected after execution",
+    "changed input rejected before scoring"
+  ],
+  "rejected": {
+    "overall": {
+      "count": 28000,
+      "cu": {
+        "baseline": {
+          "max": 200,
+          "mean": 45.7853,
+          "p50": 38,
+          "p95": 113
+        },
+        "reviewed": {
+          "max": 200,
+          "mean": 45.4996,
+          "p50": 37,
+          "p95": 113
+        },
+        "rootbit": {
+          "max": 210,
+          "mean": 54.8914,
+          "p50": 41,
+          "p95": 150
+        }
+      },
+      "lower_equal_higher": {
+        "baseline_vs_rootbit": [
+          24198,
+          820,
+          2982
+        ],
+        "reviewed_vs_baseline": [
+          8000,
+          20000,
+          0
+        ],
+        "reviewed_vs_rootbit": [
+          24198,
+          820,
+          2982
+        ]
+      }
+    },
+    "per_operation": {
+      "Add Liquidity": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 200,
+            "mean": 65.3675,
+            "p50": 50,
+            "p95": 128
+          },
+          "reviewed": {
+            "max": 200,
+            "mean": 65.3675,
+            "p50": 50,
+            "p95": 128
+          },
+          "rootbit": {
+            "max": 210,
+            "mean": 114.042,
+            "p50": 119,
+            "p95": 162
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            1974,
+            0,
+            26
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            1974,
+            0,
+            26
+          ]
+        }
+      },
+      "Block Fit": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 42,
+            "mean": 35.536,
+            "p50": 34,
+            "p95": 40
+          },
+          "reviewed": {
+            "max": 41,
+            "mean": 34.536,
+            "p50": 33,
+            "p95": 39
+          },
+          "rootbit": {
+            "max": 44,
+            "mean": 39.8375,
+            "p50": 39,
+            "p95": 43
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Claim": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 32,
+            "mean": 30.325,
+            "p50": 30,
+            "p95": 32
+          },
+          "reviewed": {
+            "max": 32,
+            "mean": 30.325,
+            "p50": 30,
+            "p95": 32
+          },
+          "rootbit": {
+            "max": 42,
+            "mean": 41.1625,
+            "p50": 41,
+            "p95": 42
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Compute Budget": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 45,
+            "mean": 40.0655,
+            "p50": 40,
+            "p95": 40
+          },
+          "reviewed": {
+            "max": 44,
+            "mean": 39.0655,
+            "p50": 39,
+            "p95": 39
+          },
+          "rootbit": {
+            "max": 43,
+            "mean": 38.0655,
+            "p50": 38,
+            "p95": 38
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            0,
+            0,
+            2000
+          ],
+          "reviewed_vs_baseline": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            0,
+            0,
+            2000
+          ]
+        }
+      },
+      "Fee Schedule": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 52,
+            "mean": 37.0305,
+            "p50": 35,
+            "p95": 52
+          },
+          "reviewed": {
+            "max": 52,
+            "mean": 37.0305,
+            "p50": 35,
+            "p95": 52
+          },
+          "rootbit": {
+            "max": 55,
+            "mean": 40.7155,
+            "p50": 39,
+            "p95": 55
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Priority Cost": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 42,
+            "mean": 38.0195,
+            "p50": 38,
+            "p95": 39
+          },
+          "reviewed": {
+            "max": 42,
+            "mean": 38.0195,
+            "p50": 38,
+            "p95": 39
+          },
+          "rootbit": {
+            "max": 45,
+            "mean": 41.0195,
+            "p50": 41,
+            "p95": 42
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Pump Curve": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 39,
+            "mean": 37.304,
+            "p50": 36,
+            "p95": 39
+          },
+          "reviewed": {
+            "max": 39,
+            "mean": 37.304,
+            "p50": 36,
+            "p95": 39
+          },
+          "rootbit": {
+            "max": 41,
+            "mean": 39.3675,
+            "p50": 39,
+            "p95": 41
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            1015,
+            820,
+            165
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            1015,
+            820,
+            165
+          ]
+        }
+      },
+      "Remove Liquidity": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 161,
+            "mean": 75.9335,
+            "p50": 83,
+            "p95": 152
+          },
+          "reviewed": {
+            "max": 161,
+            "mean": 75.9335,
+            "p50": 83,
+            "p95": 152
+          },
+          "rootbit": {
+            "max": 199,
+            "mean": 82.7,
+            "p50": 75,
+            "p95": 152
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            1289,
+            0,
+            711
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            1289,
+            0,
+            711
+          ]
+        }
+      },
+      "Rent Transition": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 43,
+            "mean": 40.4315,
+            "p50": 42,
+            "p95": 43
+          },
+          "reviewed": {
+            "max": 42,
+            "mean": 39.4315,
+            "p50": 41,
+            "p95": 42
+          },
+          "rootbit": {
+            "max": 44,
+            "mean": 41.822,
+            "p50": 43,
+            "p95": 44
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Swap (input fee)": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 129,
+            "mean": 64.267,
+            "p50": 33,
+            "p95": 124
+          },
+          "reviewed": {
+            "max": 129,
+            "mean": 64.267,
+            "p50": 33,
+            "p95": 124
+          },
+          "rootbit": {
+            "max": 201,
+            "mean": 84.749,
+            "p50": 38,
+            "p95": 196
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Swap (output fee)": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 143,
+            "mean": 64.066,
+            "p50": 34,
+            "p95": 113
+          },
+          "reviewed": {
+            "max": 143,
+            "mean": 64.066,
+            "p50": 34,
+            "p95": 113
+          },
+          "rootbit": {
+            "max": 158,
+            "mean": 77.8205,
+            "p50": 38,
+            "p95": 150
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            1920,
+            0,
+            80
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            1920,
+            0,
+            80
+          ]
+        }
+      },
+      "Vault Coverage": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 43,
+            "mean": 32.2085,
+            "p50": 30,
+            "p95": 43
+          },
+          "reviewed": {
+            "max": 43,
+            "mean": 32.2085,
+            "p50": 30,
+            "p95": 43
+          },
+          "rootbit": {
+            "max": 45,
+            "mean": 35.826,
+            "p50": 34,
+            "p95": 45
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Vesting": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 49,
+            "mean": 48.89,
+            "p50": 49,
+            "p95": 49
+          },
+          "reviewed": {
+            "max": 48,
+            "mean": 47.89,
+            "p50": 48,
+            "p95": 48
+          },
+          "rootbit": {
+            "max": 55,
+            "mean": 51.322,
+            "p50": 51,
+            "p95": 52
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      },
+      "Wallet": {
+        "count": 2000,
+        "cu": {
+          "baseline": {
+            "max": 33,
+            "mean": 31.55,
+            "p50": 33,
+            "p95": 33
+          },
+          "reviewed": {
+            "max": 33,
+            "mean": 31.55,
+            "p50": 33,
+            "p95": 33
+          },
+          "rootbit": {
+            "max": 41,
+            "mean": 40.0305,
+            "p50": 41,
+            "p95": 41
+          }
+        },
+        "lower_equal_higher": {
+          "baseline_vs_rootbit": [
+            2000,
+            0,
+            0
+          ],
+          "reviewed_vs_baseline": [
+            0,
+            2000,
+            0
+          ],
+          "reviewed_vs_rootbit": [
+            2000,
+            0,
+            0
+          ]
+        }
+      }
+    },
+    "refusal_codes_by_op": {
+      "Add Liquidity": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Block Fit": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Claim": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Compute Budget": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Fee Schedule": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Priority Cost": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Pump Curve": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Remove Liquidity": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Rent Transition": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Swap (input fee)": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Swap (output fee)": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Vault Coverage": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Vesting": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      },
+      "Wallet": {
+        "[[0,{\"Custom\":1}],[0,{\"Custom\":1}],[0,{\"Custom\":1}]]": 2000
+      }
+    },
+    "trace_sha256": "baeb30e177130476e28c5fd4c729278b0dc3598670089fbd08615972df99169e"
+  },
+  "seed": 10443294274603112228
+}

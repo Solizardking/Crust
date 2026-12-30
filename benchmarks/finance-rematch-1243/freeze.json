@@ -1,0 +1,38 @@
+{
+  "abi": "one writable 48-byte program-owned account, 10 little-endian u64s in, 6 out",
+  "python": "3.12.13",
+  "revisions": {
+    "baseline": "5388c5a97fe915d1293424c1e5c1911499200539",
+    "original": "75f9a4cf83a39958de12caf320a0524a9cf41a19",
+    "reviewed": "f5c6e0ccc2d7e5a287cfe5115850a63186f2bd4e",
+    "rootbit": "ec5fd4d5fce63b28d5b73841d6b2885266edd277",
+    "vectors": "d9db05979dbe443e50ad96aaa45c0f5a1b36365a"
+  },
+  "seeds": {
+    "held_out": 8855736812920184602,
+    "published": 10443294274603112228
+  },
+  "sha256": {
+    "baseline.so": "ebf25f9bc57e8c9a041debb11b0ed428e2e4cecd97845fa6d37bd2cd8bde36b7",
+    "held_out.bin": "198b6552c5ff833634f5115647e5eabc23b82a2ef0f9bca70b15152a13920223",
+    "held_out.csv": "3564a3b7fcf39da984072b483ce27de9219c39273ed20eccb68daf00511a7237",
+    "original.so": "87268d3049fbe5fffbc1f1152ae7f359bb756dfa32f39821f52f3b37f6870107",
+    "published.bin": "748e1a90236feccb82cd3b435ba33d0010cbaa53f63492fc793c5392833106f2",
+    "published.csv": "69e890f630112e8590df69e14b05b6e64feaa6d627d9d322d6f1aa667716d2b1",
+    "reviewed.so": "87268d3049fbe5fffbc1f1152ae7f359bb756dfa32f39821f52f3b37f6870107",
+    "rootbit.so": "d1e20ccedc37100b888cd8b567b6b022b22f544f9a7afd63a4cc52106335b88f"
+  },
+  "solders": "0.29.0",
+  "solders_extension_sha256": "7e0ab43fb1238baa66def491990c5d480b6f3a764a43e9e1759ed3cbce0d3c9a",
+  "source_sha256": {
+    "generate": "c2fa6af27d947bc524e0a18ccce7afd583048028a0a0a4462b40ca1e7c32c78d",
+    "generator": "b0dd9440444d308b0e7ae0c21b2b0257f45d717677e1c964e6951e5444bbf354",
+    "native/finance_full_score.py": "67fabd77f0689d7b26c312e50f56d53e574f1e9cd6bfcc6b9cd85d11fa3d6127",
+    "native/finance_reference.py": "d89f124edf127972e7f82fa817aeec7c130db1646c6c3634a91645e0bc7cda0d",
+    "native/receipts/finance-full-14-op-rematch.json": "fb4358acd97906fd6ba7f374d4cd74ec9e3fd09de0e445e92f3f9d95d2f7933d",
+    "oracle": "524bca2514b6cd04b568a89129eb250cd6cb11e49e300b89b37034830302b261",
+    "prepare.py": "96907515bc6932fccc1e9ce70683afc3af088b934632f44bb699ffe13f128479",
+    "replay.py": "6d6f8b1eb9004feca510d2ec9db93afdc6365bb397b9cd327fe1e21e1375910e"
+  },
+  "vm": "LiteSVM() from the pinned Solders extension, no feature overrides"
+}
