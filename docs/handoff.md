@@ -8,7 +8,7 @@ Written 2026-12-30 for the next agent. It says what is finished, what is missing
 
 | Track | Where it is | Nearest real goal | Mainnet |
 |---|---|---|---|
-| Percolator with a SOL/USD price | Rehearsed on a private Agave 4.5.2 cluster with real signed prices. The market now stops on an old price | Devnet, once the patch has a review and the owner has picked a price source | **NO-GO** |
+| Percolator with a SOL/USD price | Rehearsed on a private Agave 4.5.2 cluster with real signed prices. The market now stops on an old price | Devnet, once the patch has a review. A fast free price is found | **NO-GO** |
 | Validator | Crust's own bank runs programs like Agave does. 20 of 44 system calls. It ran 1 whole transaction out of 40 real Devnet blocks | More system calls, then a follower that never votes | **NO-GO**, far away |
 | launch.crust.trade | Live on Devnet for test tokens | The owner's test run on the public site | **NO-GO**, the closest of the three |
 
@@ -34,7 +34,7 @@ Start with these three, in this order:
 
 Merge from the bottom of a stack upwards, each after its own review. Nothing below is merged.
 
-**Percolator, in order:** #1101, #1137, #1140, #1141, #1144, #1159, #1196, #1205, #1207, #1208, #1209, #1219, #1226, #1228, #1231, #1233, #1246, #1255.
+**Percolator, in order:** #1101, #1137, #1140, #1141, #1144, #1159, #1196, #1205, #1207, #1208, #1209, #1219, #1226, #1228, #1231, #1233, #1246, #1255, #1275.
 
 **Validator, in order:** #1079, #1095, #1098, #1100, #1162, #1186, #1220, #1224, #1225, #1227, #1245, #1253. Next to it, not in the line: #1183 (covers similar ground to #1220) and #1222 (compute budget, needed soon).
 
@@ -61,7 +61,7 @@ The newest five:
 
 ### Open, before Devnet
 
-1. **Owner: the price source.** The mainnet report comes about once a minute, and the limit is 30 seconds, so the market would be closed for part of every minute. Either a faster source (Pyth Pro or a Hermes key) or a longer limit. This blocks everything after it.
+1. The price source for **Devnet** is found: Chainlink's SOL/USD account. It needs no key, the program already reads it, and it was updated about every 3 seconds. With M27's file the market was open in 300 of 300 checks over 10 recorded minutes, if an operator cranks at least every 20 seconds. Pyth's public report gave 52% in the same replay with a crank every 8 seconds. See #1275. Chainlink sends no confidence interval, so the limit of 0.50% checks nothing there.
 2. Independent review of `price-pause.patch`.
 3. Look at each of the 64 failed tests of upstream's `v16_program_fuzz_regressions`. The codes are in `m27/tests.json`.
 4. Finish upstream's `v16_program_stateful_fuzz` (343 tests, stopped after 60 and 32) and `v16_cu` (1,625 tests, NOT RUN). Plan several hours.
@@ -74,6 +74,8 @@ An operator needs one empty portfolio account. Without it a market cannot finish
 
 ### Then, before mainnet
 
+- **Owner: the price source for mainnet.** Chainlink's mainnet account is too slow, with gaps of up to 3 minutes, and Pyth's public report comes about every 52 seconds. That leaves Pyth's server with a key (`m28/hermes.py` is ready and tested offline), another fast source, or a longer limit. The owner did not want to enter a key on 2026-12-30, so do not ask for it again without a reason.
+- A replacement for the missing confidence limit, if Chainlink stays.
 - Weeks on Devnet with real price gaps, restarts and a written plan for incidents.
 - An outside security audit of program, patch and operation.
 - Several people who hold the upgrade key together, and a cap on deposits.
@@ -164,7 +166,7 @@ Each command works on the branch of its own pull request. Some proof tests in `t
 ## Only the owner can do this
 
 - Clear the GitHub billing lock.
-- Choose the price source or the limit for Percolator.
+- Choose the price source or the limit for Percolator on mainnet.
 - Choose the launchpad program and the graduation path.
 - Find and pay reviewers and auditors.
 - Sign off commits, merge, deploy, and hold the keys.
