@@ -1,0 +1,6 @@
+Package {
+    name: "pattern"
+    version: "0.1.0"
+    entry: "pattern.main"
+    caps: [.Stdio]
+}

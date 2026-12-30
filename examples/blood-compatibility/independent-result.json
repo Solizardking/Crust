@@ -1,0 +1,36 @@
+{
+  "platform": "linux-x86_64",
+  "clang": "Debian clang version 19.1.7 (3+b1)",
+  "archives_sha256": {
+    "0.0.22": "f2189452575967f00d754e8a9c67dc6a915f9d8e8110b65514dcf52547e20b7b",
+    "0.0.26": "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6"
+  },
+  "releases": {
+    "0.0.22": {
+      "version": "blood 0.0.22 (#22a8a91f, store vintage #97d9c993)",
+      "check": "pass",
+      "lint": "pass",
+      "native tests": "pass",
+      "vm tests": "pass",
+      "build": "pass",
+      "answers": 2214,
+      "wrong answers": 0,
+      "answers sha256": "e6688ec9e4ac11a6ac48360cdddce6b2e91f37f09d7397f13a337cc34d450e25",
+      "Order { LIMIT }": "prints false",
+      "Order { LIMIT: LIMIT }": "prints false"
+    },
+    "0.0.26": {
+      "version": "blood 0.0.26 (#9278c48e, store vintage #33f2e756)",
+      "check": "pass",
+      "lint": "pass",
+      "native tests": "pass",
+      "vm tests": "pass",
+      "build": "pass",
+      "answers": 2214,
+      "wrong answers": 0,
+      "answers sha256": "e6688ec9e4ac11a6ac48360cdddce6b2e91f37f09d7397f13a337cc34d450e25",
+      "Order { LIMIT }": "refused: unreachable_match_arm",
+      "Order { LIMIT: LIMIT }": "prints false"
+    }
+  }
+}
