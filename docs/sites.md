@@ -4,8 +4,8 @@ One process serves every public Crust site. `studio/gateway.py` picks the site f
 
 | Address | What it serves |
 | --- | --- |
-| `https://crust.trade` | The website in `site/`, plus `/SKILL.md`, `/CRUST.md`, `/llms.txt` and `/install.sh` |
-| `https://crust.trade/mcp` | The public MCP server. POST only |
+| `https://crust.trade` | The website in `site/`, plus `/SKILL.md`, `/CRUST.md`, `/llms.txt`, `/competition.md` and `/install.sh` |
+| `https://crust.trade/mcp` | The MCP server with Clerk OAuth. POST only |
 | `https://studio.crust.trade` | Crust Studio |
 | `https://benchmarks.crust.trade` | `site/benchmarks.html`, the live benchmark page |
 | `https://install.crust.trade` | `install.sh`, as plain text |
@@ -58,15 +58,18 @@ Then check it:
 curl -fsS https://crust.trade/api/health
 curl -fsS https://studio.crust.trade/api/health
 curl -fsSL https://install.crust.trade | head -5
-curl -fsS https://crust.trade/mcp -H 'content-type: application/json' \
-  -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"crust_devnet_compare","arguments":{"program":"token"}}}'
+curl -fsS https://crust.trade/.well-known/oauth-protected-resource/mcp
+curl -i https://crust.trade/mcp  # expect 401 with a Bearer challenge
 ```
+
+See [Clerk OAuth rollout](mcp-clerk-oauth.md) for the authenticated client test.
 
 ## Limits
 
 - Check, compile and compare share a limit of 60 calls a minute for each caller. Behind Render the caller comes from `CF-Connecting-IP`, and behind Railway from `X-Real-IP`.
 - `crust_devnet_compare` reads six fixed addresses from the public devnet RPC and keeps each answer for two minutes.
 - MCP cannot sign, deploy, or run uploaded Python, Lean or native code.
+- A registered bot may call `crust_faucet_claim` for 0.25 test SOL on devnet or edgenet. Mainnet is refused. The tool never takes a private key and has no paid top-up. Claims are limited per caller, per cluster wallet, and per bot handle.
 
 ## Sign-in, Clawd and the terminal on crust.trade
 

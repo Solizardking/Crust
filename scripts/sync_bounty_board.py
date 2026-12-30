@@ -15,6 +15,10 @@ Usage:
   python3 scripts/sync_bounty_board.py              # live GitHub sync
   python3 scripts/sync_bounty_board.py --offline    # regenerate from the ledger only
   python3 scripts/sync_bounty_board.py --check      # exit 1 if BOUNTIES.md is stale
+  python3 scripts/sync_bounty_board.py --check --base-ref origin/main
+      # also refuse a duplicate acceptance: a slot already accepted at the
+      # base ref whose contributor or accepted_at is rewritten (default
+      # base in --check mode: HEAD)
 
 Auth: `GITHUB_TOKEN` env var, otherwise the `gh` CLI token if available,
 otherwise unauthenticated public API requests.
@@ -77,11 +81,23 @@ def load_ledger(path: Path = LEDGER) -> dict:
 
 def validate_ledger(ledger: dict) -> None:
     ids = set()
+    active_accounts = {}
+    active_logins = {}
     for slot in ledger["slots"]:
         sid = slot["slot_id"]
         if sid in ids:
             raise SystemExit(f"duplicate slot_id {sid}")
         ids.add(sid)
+        if slot["status"] == "active":
+            account = slot.get("contributor_id")
+            login = slot.get("contributor")
+            if type(account) is not int or account <= 0 or not isinstance(login, str) or not login.strip():
+                raise SystemExit(f"{sid}: active assignment needs a verified GitHub account ID and login")
+            prior = active_accounts.get(account) or active_logins.get(login.casefold())
+            if prior:
+                raise SystemExit(f"duplicate active assignment: {prior} and {sid}; finish the first slot before activation")
+            active_accounts[account] = sid
+            active_logins[login.casefold()] = sid
         if "claim_require_star_and_fork" in slot and type(slot["claim_require_star_and_fork"]) is not bool:
             raise SystemExit(f"{sid}: claim_require_star_and_fork must be a boolean")
         if slot["status"] not in STATUSES:
@@ -90,6 +106,55 @@ def validate_ledger(ledger: dict) -> None:
             raise SystemExit(f"{sid}: status paid without tx_signature")
         if slot["status"] != "paid" and slot.get("tx_signature"):
             raise SystemExit(f"{sid}: tx_signature set but status is {slot['status']}")
+
+
+# Fields that identify an acceptance itself: who was accepted, and when.
+# Rewriting either on a slot that is already accepted means a second,
+# competing acceptance record — the PR #423 / PR #424 collision, where two
+# sessions recorded CC-03's acceptance in the same hour and one PR had to
+# be closed as a duplicate. Credit refinements stay allowed: PR #423
+# legitimately re-pointed PQ-01's pr_url (#376 -> #399) and rewrote its
+# note after PR #400 accepted it, without touching contributor or
+# accepted_at. Payouts (accepted -> paid) never touch these fields either.
+ACCEPTANCE_IDENTITY_FIELDS = ("contributor", "contributor_id", "accepted_at")
+ALREADY_ACCEPTED_STATUSES = ("accepted", "paid")
+
+
+def duplicate_acceptance_errors(base: dict, new: dict) -> list[str]:
+    """Errors for slots already accepted in `base` whose acceptance identity
+    is rewritten by `new`. An empty list means no duplicate acceptance."""
+    base_slots = {s["slot_id"]: s for s in base.get("slots", [])}
+    errors = []
+    for slot in new.get("slots", []):
+        old = base_slots.get(slot["slot_id"])
+        if old is None or old.get("status") not in ALREADY_ACCEPTED_STATUSES:
+            continue
+        changed = [f for f in ACCEPTANCE_IDENTITY_FIELDS if old.get(f) != slot.get(f)]
+        if changed:
+            errors.append(
+                f"{slot['slot_id']}: already accepted "
+                f"(contributor={old.get('contributor')!r}, accepted_at={old.get('accepted_at')!r}); "
+                f"this change rewrites {', '.join(changed)} — duplicate acceptance refused. "
+                "Refine note/pr_url/acceptance_comment_url instead, or revert the "
+                "earlier acceptance in its own change first."
+            )
+    return errors
+
+
+def load_ledger_at_ref(ref: str) -> dict | None:
+    """The ledger as committed at a git ref, or None if it cannot be read."""
+    rel = LEDGER.relative_to(ROOT).as_posix()
+    try:
+        out = subprocess.run(["git", "show", f"{ref}:{rel}"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=30)
+    except Exception:  # noqa: BLE001
+        return None
+    if out.returncode != 0:
+        return None
+    try:
+        return json.loads(out.stdout)
+    except json.JSONDecodeError:
+        return None
 
 
 def github_token() -> str | None:
@@ -268,13 +333,57 @@ def issue_key_sort(key: str):
     return (0, "", int(key))
 
 
+EARLY_PAYOUT_DEADLINES = ("2026-12-30", "2026-12-31")
+UNIVERSAL_CLAIMS_THRESHOLD = 100
+
+
+def payout_schedule_lines(ledger: dict) -> list[str]:
+    """Payout-schedule policy, with cohort counts computed from the ledger.
+
+    An accepted slot's payout date is its explicit ``payout_due`` when set,
+    otherwise its ``deadline``. The early 2026-12-30 and
+    2026-12-31 commitments are preserved on their original schedule, while the
+    universal claim portal opens only on owner approval; 100 is a milestone
+    accepted. Nothing here changes slot data.
+    """
+    slots = ledger["slots"]
+    accepted = [s for s in slots if s.get("status") == "accepted"]
+    # The universal gate counts accepted and later paid slots, as the site does.
+    toward_gate = sum(1 for s in slots if s.get("status") in ("accepted", "paid"))
+
+    def payout_date(s: dict):
+        # Honor an explicit payout_due over deadline.
+        return s.get("payout_due") or s.get("deadline")
+
+    def cohort(day: str) -> tuple[int, float]:
+        rows = [s for s in accepted if payout_date(s) == day]
+        return len(rows), sum(float(s.get("reward_sol") or 0) for s in rows)
+
+    n30, sol30 = cohort("2026-12-30")
+    n31, sol31 = cohort("2026-12-31")
+    later = [s for s in accepted if payout_date(s) not in EARLY_PAYOUT_DEADLINES]
+    later_days = sorted({payout_date(s) for s in later if payout_date(s)})
+    later_label = ", ".join(f"`{d}`" for d in later_days) or "later"
+    return [
+        "**Payout schedule**",
+        "",
+        f"- **Original Dec 30 / Dec 31 commitments preserved:** the **{n30} accepted slots with a `2026-12-30` payout date "
+        f"({fmt_sol(sol30)} equivalent)** and the **{n31} accepted slots with a `2026-12-31` payout date "
+        f"({fmt_sol(sol31)} equivalent)** keep their original payout commitments and are settled on their original schedule. "
+        "A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.",
+        f"- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties "
+        f"({later_label} cohort and newer; currently {len(later)} accepted) only when explicitly opened by the owner. Progress toward the milestone of "
+        f"**{UNIVERSAL_CLAIMS_THRESHOLD} accepted slots** (currently **{toward_gate} / {UNIVERSAL_CLAIMS_THRESHOLD}**). "
+        "Accepted work remains accepted until claimed. No payout addresses are collected in public GitHub comments or DMs.",
+    ]
+
+
 def render_board(ledger: dict) -> str:
     t = totals(ledger)
     repo = ledger.get("repo", "Solizardking/Crust")
     issues = ledger.get("issues", {})
     site = ledger.get("site", "https://bounty.crust.trade")
-    channel = ledger.get("payout_channel", "DM @crustlanguage on X")
-    deadline = ledger.get("payout_deadline", "TBD")
+    channel = ledger.get("payout_channel", "crust.trade/claim")
     synced = ledger.get("synced_at") or "not yet synced"
     lines: list[str] = []
     a = lines.append
@@ -282,8 +391,10 @@ def render_board(ledger: dict) -> str:
     a("")
     a("<!-- Generated by scripts/sync_bounty_board.py from bounties/ledger.json. Do not edit by hand. -->")
     a("")
-    a(f"Live board: **[{site}]({site})** · Payout deadline: **{deadline}** · "
-      f"Payout coordination: **{channel}** (private)")
+    a(f"Live board: **[{site}]({site})** · Payout coordination: **{channel}** (private)")
+    a("")
+    for line in payout_schedule_lines(ledger):
+        a(line)
     a("")
     a(f"⭐ **Star and fork [{repo}](https://github.com/{repo}) to support Crust.** "
       f"The [claim page]({site}/claim) enforces the original eligibility terms of each slot. New bounties must disclose any requirements before activation.")
@@ -345,9 +456,12 @@ def render_board(ledger: dict) -> str:
       "Follow the published terms for the slot; new star and fork requirements are disclosed before activation, not imposed retroactively.")
     a("3. **Submit your work.** Post your reproduction report on the issue, or open a PR against the target branch named in the issue, with exact pins, hashes, commands and honest scope limits.")
     a("4. **Review.** A maintainer reviews the submission and posts acceptance on the issue.")
-    a(f"5. **Get paid.** After acceptance, {channel} with your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC. "
+    a("5. **Get paid.** After acceptance, submit your GitHub handle, your Solana receiving address and whether you prefer SOL or USDC "
+      f"privately through {channel}. Accepted slots with an original 2026-12-30 or 2026-12-31 payout deadline keep that original commitment; "
+      "for all remaining accepted bounties, 100 accepted is a milestone; payout claim windows open only by explicit owner announcement, and accepted work remains accepted until claimed. "
       "Never post wallet addresses, keys or seed phrases in a public thread. Nobody from Crust will ever ask you for a fee, deposit or seed phrase.")
-    a(f"6. **Receipt.** Once paid, the slot is marked ✅ Paid here with a link to its Solscan transaction. Target payout is by {deadline}.")
+    a("6. **Receipt.** Once paid, the slot is marked ✅ Paid here with a link to its Solscan transaction. "
+      "Payout timing follows the payout schedule at the top of this page and each slot's own deadline.")
     a("")
     a("A merged PR or a posted report is not by itself a payout. Rewards are paid by the sponsor after review; there is no escrow.")
     a("")
@@ -363,7 +477,7 @@ def write_if_changed(path: Path, content: str) -> bool:
     if path.exists() and path.read_text(encoding="utf-8") == content:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(content, encoding="utf-8")
+    path.write_text(content, encoding="utf-8", newline="\n")
     return True
 
 
@@ -379,6 +493,7 @@ def main(argv=None) -> int:
     ap.add_argument("--offline", action="store_true", help="do not call GitHub; regenerate from the ledger as stored")
     ap.add_argument("--repo", default=os.environ.get("GITHUB_REPOSITORY") or None, help="owner/name (default: ledger repo)")
     ap.add_argument("--check", action="store_true", help="offline check: exit 1 if BOUNTIES.md, the site copy or a public page is stale")
+    ap.add_argument("--base-ref", default=None, help="git ref holding the base ledger for the duplicate-acceptance guard in --check mode (default: HEAD)")
     ap.add_argument("--json", action="store_true", help="print totals as JSON")
     args = ap.parse_args(argv)
 
@@ -394,6 +509,19 @@ def main(argv=None) -> int:
     board_text = render_board(ledger)
 
     if args.check:
+        base_ref = args.base_ref or "HEAD"
+        base_ledger = load_ledger_at_ref(base_ref)
+        if base_ledger is None:
+            if args.base_ref:
+                print(f"duplicate-acceptance guard: no ledger readable at {base_ref}", file=sys.stderr)
+                return 1
+            print("duplicate-acceptance guard: skipped (no base ledger at HEAD)", file=sys.stderr)
+        else:
+            dup_errors = duplicate_acceptance_errors(base_ledger, ledger)
+            if dup_errors:
+                for err in dup_errors:
+                    print("duplicate acceptance: " + err)
+                return 1
         stale = []
         if not BOARD.exists() or BOARD.read_text(encoding="utf-8") != board_text:
             stale.append("BOUNTIES.md")
