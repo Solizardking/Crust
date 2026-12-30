@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T22:10:07Z",
+  "snapshot": "2026-12-30T22:26:47Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2763,9 +2763,12 @@
           "slot_id": "PERF-REMATCH-01",
           "title": "Round 4.20 independent Finance competitor replay",
           "issue": "https://github.com/Solizardking/Crust/issues/1243",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
-          "references": []
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1284",
+            "https://github.com/Solizardking/Crust/issues/1243#issuecomment-8236602304"
+          ]
         }
       ],
       "community_entries": []
