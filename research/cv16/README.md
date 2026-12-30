@@ -8,7 +8,7 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 | Capability | Current local research support | Qualification required |
 |---|---|---|
 | sBPF file handling | v3 files with one code segment, with or without read-only data | Supported loader formats and platform/version matrix |
-| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 16 of 44 syscalls | Independent review |
+| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 20 of 44 syscalls | Independent review |
 | Memory | Input, account data with its reserve, stack, heap and read-only data | Independent review |
 | Runtime integration | System transfers and account creation, and calls between programs | Other built-in programs, and independent review |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
@@ -58,7 +58,7 @@ Up to 63 calls can be open inside each other. The stack is zero when a program s
 
 ## Syscalls and read-only data
 
-solana-syscalls 4.5.2 can register 44 syscalls. 16 of them run here:
+solana-syscalls 4.5.2 can register 44 syscalls. 20 of them run here:
 
 | Syscalls | Units |
 |---|---|
@@ -68,10 +68,12 @@ solana-syscalls 4.5.2 can register 44 syscalls. 16 of them run here:
 | `sol_log_data` | 100, 100 for each piece, and 1 for each byte |
 | `sol_sha256` | 85, and for each piece 1 for 2 bytes, at least 10 |
 | `sol_get_stack_height`, `sol_remaining_compute_units` | 100 |
+| `sol_get_clock_sysvar`, `sol_get_rent_sysvar` ([CV-17](../cv17/README.md)) | 140 and 124 |
+| `abort`, `sol_panic_` ([CV-17](../cv17/README.md)) | nothing, and 1 for each byte of the message |
 | `sol_create_program_address`, `sol_try_find_program_address` | 1,500 for each try |
 | `sol_invoke_signed_c`, `sol_invoke_signed_rust` | See [calls between programs](#calls-between-programs) |
 
-The other 28 are refused before the program starts. They include sysvars, return data and the other hash
+The other 24 are refused before the program starts. They include other sysvars, return data and the other hash
 functions, so many real programs still do not run. Log messages are
 checked and paid for, but not kept or compared. A syscall that fails also fails the transaction, as in Agave.
 

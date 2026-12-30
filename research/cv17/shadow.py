@@ -207,15 +207,20 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--blocks", type=int, default=40)
     parser.add_argument("--every", type=int, default=200, help="slots between two blocks")
+    parser.add_argument("--again", help="an earlier receipt: reads its blocks once more")
     args = parser.parse_args()
+    before = json.load(open(args.again, encoding="utf-8")) if args.again else {}
+    again = before.get("shadow", before).get("blocks", [])
     if ask("getGenesisHash") != GENESIS:
         raise SystemExit("this is not Devnet")
     newest, blocks = ask("getSlot", {"commitment": "finalized"}) - 10, []
-    for n in range(args.blocks):
-        slot = ask("getBlocksWithLimit", newest - n * args.every, 1, {"commitment": "finalized"}, pause=.8)[0]
+    for n in range(len(again) or args.blocks):
+        slot = again[n]["slot"] if again else ask("getBlocksWithLimit", newest - n * args.every, 1, {"commitment": "finalized"}, pause=.8)[0]
         block = ask("getBlock", slot, {"encoding": "base64", "transactionDetails": "full", "rewards": False, "commitment": "finalized", "maxSupportedTransactionVersion": 1})
+        if again and block["blockhash"] != again[n]["blockhash"]:
+            raise SystemExit(f"slot {slot} holds another block than before")
         blocks.append({"slot": slot, "blockhash": block["blockhash"], "transactions": block["transactions"]})
-        print(f"{n + 1}/{args.blocks}: slot {slot}, {len(block['transactions'])} transactions", file=sys.stderr, flush=True)
+        print(f"{n + 1}/{len(again) or args.blocks}: slot {slot}, {len(block['transactions'])} transactions", file=sys.stderr, flush=True)
     seen = set()
     for block in blocks:
         for row in block["transactions"]:

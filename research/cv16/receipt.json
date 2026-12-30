@@ -69,8 +69,10 @@
     "syscalls": {
       "reference": "every name that solana-syscalls 4.5.2 can register",
       "names": 44,
-      "run_by_cv16": 16,
+      "run_by_cv16": 20,
       "run": [
+        "abort",
+        "sol_panic_",
         "sol_log_",
         "sol_log_64_",
         "sol_log_pubkey",
@@ -79,6 +81,8 @@
         "sol_create_program_address",
         "sol_try_find_program_address",
         "sol_sha256",
+        "sol_get_clock_sysvar",
+        "sol_get_rent_sysvar",
         "sol_memcpy_",
         "sol_memmove_",
         "sol_memset_",
@@ -89,8 +93,6 @@
         "sol_remaining_compute_units"
       ],
       "refused": [
-        "abort",
-        "sol_panic_",
         "sol_keccak256",
         "sol_blake3",
         "sol_sha512",
@@ -104,10 +106,8 @@
         "sol_alt_bn128_group_op",
         "sol_alt_bn128_compression",
         "sol_big_mod_exp",
-        "sol_get_clock_sysvar",
         "sol_get_epoch_schedule_sysvar",
         "sol_get_fees_sysvar",
-        "sol_get_rent_sysvar",
         "sol_get_last_restart_slot",
         "sol_get_epoch_rewards_sysvar",
         "sol_get_sysvar",

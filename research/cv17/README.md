@@ -30,11 +30,31 @@ One is very few. The value of this step is the list of what is missing:
 | Lookup tables | 14 |
 | Other built-in programs | 6 |
 
-Most transactions need more than one. Of the 99 programs, 63 are v3 and 36 are v0. The system calls to build next are `abort` (82 programs), `sol_get_rent_sysvar` (69), `sol_get_clock_sysvar` (66) and `sol_panic_` (44).
+Most transactions need more than one. Of the 99 programs, 63 are v3 and 36 are v0. The system calls that most programs lacked were `abort` (82 programs), `sol_get_rent_sysvar` (69), `sol_get_clock_sysvar` (66) and `sol_panic_` (44). [They run now](#clock-rent-and-giving-up).
 
 **The next limit is data.** A block says how many lamports each account had, not its data or owner. To run a program, the node needs the state from before the block, so from a snapshot. That is the step after the list above.
 
 [devnet-manifest.json](devnet-manifest.json) lists every gate before a non-voting node and before voting. There is no command yet that starts a Crust validator on Devnet.
+
+## Clock, Rent and giving up
+
+The first four of these calls now run: `abort`, `sol_panic_`, `sol_get_clock_sysvar` and `sol_get_rent_sysvar` ([sysvars.py](../cv16/sysvars.py)).
+
+Clock and Rent are accounts of the runtime. **The bank takes them from its own state at the start of a block. A transaction cannot bring its own**, and a bank without them refuses a program that asks. Whoever runs the bank sets them, so they are as good as that state. This bank does not work out the time from votes, as a validator does.
+
+`clock_reference.py` runs 718 transactions in this bank and in Agave 4.5.2: 118 named cases and 600 of random programs, in 17 blocks that each have another clock. **Error, fee, compute units, account bytes and total lamports are the same in all of them** ([clock-receipt.json](clock-receipt.json)). 256 fail in both, for example because a program asks for the time at a bad address, or with one unit too few. In six cases a program calls another one that asks or gives up. Agave's own Clock and Rent accounts held the same bytes. `test_clock.py` changes 13 rules one by one, and each change is noticed.
+
+On the same 40 Devnet blocks as before ([shadow-after-clock.json](shadow-after-clock.json)):
+
+| | Before | Now |
+|---|---:|---:|
+| Transactions with a system call that is missing | 395 | 284 |
+| Transactions whose programs could run, but for the data of their accounts | 28 | 111 |
+| Run in the Crust bank with the same result | 1 | **1** |
+
+So the number that runs has not changed. Without the accounts' data none of these can start. Next are `sol_get_sysvar` (17 programs) and return data (15 and 10).
+
+lean-svm has a model of the same two calls in Lean. It refuses the same addresses in the input and at odd places. There is one difference: at address 0 it returns 1, while Agave 4.5.2 stops the program. This bank does what Agave does.
 
 ## Program files
 
@@ -46,6 +66,10 @@ Most transactions need more than one. Of the 99 programs, 63 are v3 and 36 are v
 export PYTHONPATH=.:sdk/python
 python -m unittest research.cv17.test_cv17                    # no network
 python -m research.cv17.shadow --blocks 40 > new.json         # reads Devnet, about three minutes
+python -m unittest research.cv17.test_clock
+cargo +1.99.1 build --release --locked --manifest-path research/cv17/agave/Cargo.toml
+python -m research.cv17.clock_reference --agave research/cv17/agave/target/release/crust-cv17-agave
+python -m research.cv17.shadow --again research/cv17/receipt.json > new.json       # the same blocks once more
 cargo build --release --locked --manifest-path research/cv17/loader/Cargo.toml
 python -m research.cv17.loader_reference --loader research/cv17/loader/target/release/crust-cv17-loader
 ```
