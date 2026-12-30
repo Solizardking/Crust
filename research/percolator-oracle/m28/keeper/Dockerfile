@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/requ
 
 # The code belongs to root, so the service cannot change it. It writes only its own Devnet wallet, to /data.
 WORKDIR /app
-COPY research/percolator-oracle/m28/keeper/keeper.py research/percolator-oracle/m28/keeper/market.json research/percolator-oracle/m27/positions.py /app/
+COPY research/percolator-oracle/m28/keeper/keeper.py research/percolator-oracle/m28/keeper/fees.py research/percolator-oracle/m28/keeper/market.json research/percolator-oracle/m27/positions.py /app/
 USER 10001
 EXPOSE 8080
 CMD ["python3", "keeper.py", "--data", "/data"]
