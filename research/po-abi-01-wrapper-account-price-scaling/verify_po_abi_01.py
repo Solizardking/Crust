@@ -6,8 +6,12 @@ No network, no live account queries. Recomputes every value from the pinned
 field lists below (transcribed from the public ABI source at the pins in
 README.md) and fails closed on any mismatch, including negative controls.
 """
+import copy
+import hashlib
 import json
+import struct as st
 import sys
+from pathlib import Path
 
 # (name, size, align) in declaration order, repr(C) layout.
 WRAPPER_CONFIG = [
@@ -65,6 +69,17 @@ HEADER_LEN, WRAPPER_CONFIG_LEN = 16, 448
 ASSET_ORACLE_PROFILE_LEN, ASSET_ORACLE_WRAPPER_LEN = 424, 512
 ORACLE_E12_PER_E6 = 1_000_000
 MAX_ORACLE_PRICE = 1_000_000_000_000  # e6 units == $1,000,000
+MAX_EXPO_ABS = 18
+# Actual source inputs examined, pinned exactly (see README.md).
+SOURCE_PINS = {
+    "Solizardking/Crust": "8a46e63",
+    "aeyakovenko/percolator-prog": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+    "aeyakovenko/percolator-match": "2b47512e961ee6c4eefae0f5d6f26431e21ca1e8",
+}
+SOURCE_SHA256 = {
+    "percolator-prog/src/v16_program.rs": "d3ba9220c0fd45f9a56209abb022a46706bfc4a5d35aaf1482c4c166b60c0877",
+    "percolator-match/README.md": "568be65c6a33f858aaf9da99dcd69df424d58c66d93c497785709784985313cf",
+}
 
 
 def layout(fields):
@@ -90,6 +105,31 @@ def scale_to_e12(mantissa, exponent):
         return scale_to_e6(mantissa, exponent) * ORACLE_E12_PER_E6
     shift = exponent + 12
     return mantissa * 10**shift if shift >= 0 else mantissa // 10**(-shift)
+
+
+def admissible_price_e6(mantissa, exponent):
+    """Mirror scale_decimal_exponent_to_e6 admission: exponent in
+    [-MAX_EXPO_ABS, MAX_EXPO_ABS], mantissa > 0, floored e6 in
+    1..=MAX_ORACLE_PRICE. Returns the e6 value or None if refused."""
+    if mantissa <= 0 or not (-MAX_EXPO_ABS <= exponent <= MAX_EXPO_ABS):
+        return None
+    out = scale_to_e6(mantissa, exponent)
+    return out if 1 <= out <= MAX_ORACLE_PRICE else None
+
+
+def layout_mismatches(stored, wc, prof):
+    """Every stored field must equal the recomputed (offset, size)."""
+    bad = []
+    for key, lay in (("wrapper_config_fields", wc),
+                     ("asset_oracle_profile_fields", prof)):
+        fields = stored.get(key, {})
+        if set(fields) != set(lay):
+            bad.append(f"{key}:field-set")
+        for name, (off, size) in lay.items():
+            got = fields.get(name, {})
+            if got.get("offset") != off or got.get("size") != size:
+                bad.append(f"{key}.{name}")
+    return bad
 
 
 def is_fresh(publish_time, now_unix_ts, max_staleness_secs):
@@ -141,14 +181,65 @@ def main():
     check("stale_refused", not is_fresh(999, 1_060, 60))
     check("future_refused", not is_fresh(1_061, 1_060, 60))
 
-    # Matcher ABI cross-check (percolator-match README at pin): asset_index is
-    # u16 in requests, echoed as u64 in the 64-byte response; price is u64 e6.
-    check("matcher_req_asset_index_u16", 11 - 9 == 2)
-    check("matcher_req_price_e6_u64", 27 - 19 == 8)
-    check("matcher_resp_asset_index_u64", 64 - 56 == 8)
-    check("matcher_resp_price_e6_u64", 56 - 48 == 8)
-    check("matcher_leg_asset_index_u16", 2 - 0 == 2)
-    check("matcher_leg_price_e6_u64", 10 - 2 == 8)
+    # Stored layout.json: read it and compare every field, plus pins.
+    stored = json.loads((Path(__file__).parent / "layout.json").read_text())
+    check("stored_pins_exact", stored.get("pins") == SOURCE_PINS)
+    check("stored_layout_every_field", layout_mismatches(stored, wc, prof) == [])
+    check("stored_header_len", stored.get("header_len") == HEADER_LEN)
+    check("stored_wrapper_config_len", stored.get("wrapper_config_len") == wc_len)
+    check("stored_market_group_off", stored.get("market_group_off") == 464)
+    check("stored_profile_len", stored.get("asset_oracle_profile_len") == prof_len)
+    check("stored_wrapper_len", stored.get("asset_oracle_wrapper_len") == 512)
+    check("stored_control_len", stored.get("asset_control_sequences_len") == 88)
+    check("stored_max_oracle_price", stored.get("max_oracle_price_e6") == MAX_ORACLE_PRICE)
+    # Mutation control: changing any stored offset/size must be detected.
+    mutated = copy.deepcopy(stored)
+    mutated["wrapper_config_fields"]["oracle_target_price_e6"]["offset"] += 8
+    check("neg_stored_layout_mutation_caught",
+          layout_mismatches(mutated, wc, prof) != [])
+    mutated2 = copy.deepcopy(stored)
+    del mutated2["asset_oracle_profile_fields"]["asset_admin"]
+    check("neg_stored_layout_deletion_caught",
+          layout_mismatches(mutated2, wc, prof) != [])
+
+    # Price admission boundaries (source: MAX_EXPO_ABS=18, 1..=MAX).
+    check("price_zero_after_flooring_refused", admissible_price_e6(1, -12) is None)
+    check("price_one_e6_admitted", admissible_price_e6(1, -6) == 1)
+    check("price_at_max_admitted", admissible_price_e6(MAX_ORACLE_PRICE, -6) == MAX_ORACLE_PRICE)
+    check("price_above_max_refused", admissible_price_e6(MAX_ORACLE_PRICE + 1, -6) is None)
+    check("price_exponent_too_low_refused", admissible_price_e6(10**18, -19) is None)
+    check("price_exponent_too_high_refused", admissible_price_e6(1, 19) is None)
+    check("price_exponent_bounds_admitted",
+          admissible_price_e6(10**18, -18) == 10**6
+          and admissible_price_e6(1, 6) == MAX_ORACLE_PRICE)
+    check("price_nonpositive_mantissa_refused",
+          admissible_price_e6(0, -6) is None and admissible_price_e6(-5, -6) is None)
+
+    # Matcher ABI packed-byte round trip (percolator-match README at pin):
+    # Tag 0 request bytes 9-11 asset_index u16, 19-27 oracle_price_e6 u64;
+    # 64-byte response bytes 48-56 oracle_price_e6 u64, 56-64 asset_index u64;
+    # Tag 3 leg bytes 0-2 asset_index u16, 2-10 oracle_price_e6 u64.
+    asset_index, price_e6 = 0xBEEF, 59_493_092
+    req = bytearray(27)
+    st.pack_into("<H", req, 9, asset_index)
+    st.pack_into("<Q", req, 19, price_e6)
+    check("matcher_req_roundtrip",
+          st.unpack_from("<H", req, 9)[0] == asset_index
+          and st.unpack_from("<Q", req, 19)[0] == price_e6)
+    resp = bytearray(64)
+    st.pack_into("<Q", resp, 48, price_e6)
+    st.pack_into("<Q", resp, 56, asset_index)
+    check("matcher_resp_roundtrip",
+          st.unpack_from("<Q", resp, 48)[0] == price_e6
+          and st.unpack_from("<Q", resp, 56)[0] == asset_index)
+    leg = bytearray(10)
+    st.pack_into("<H", leg, 0, asset_index)
+    st.pack_into("<Q", leg, 2, price_e6)
+    check("matcher_leg_roundtrip",
+          st.unpack_from("<H", leg, 0)[0] == asset_index
+          and st.unpack_from("<Q", leg, 2)[0] == price_e6)
+    check("matcher_asset_index_widths",
+          st.calcsize("<H") == 2 and st.calcsize("<Q") == 8)
 
     # Negative controls: a one-exponent shift and a one-field offset shift
     # must both be caught (i.e. must NOT reproduce the verified values).

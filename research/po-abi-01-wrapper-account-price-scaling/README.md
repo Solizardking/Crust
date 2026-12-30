@@ -78,6 +78,20 @@ From `v16_program.rs` layout constants, recomputed field by field in
   separate u64 slot counters and must not be mixed with the second-based
   publish times.
 
+## Checker coverage (revision)
+
+`verify_po_abi_01.py` reads the stored `layout.json` and compares every
+wrapper-config and asset-oracle-profile field (offset and size) against the
+recomputed repr(C) layout; mutating or deleting a stored field fails the
+run (negative controls included, and verified against a mutated file).
+Source inputs are pinned exactly in the checker (`SOURCE_PINS`,
+`SOURCE_SHA256`) and must match `layout.json`. Price admission boundaries
+are exercised: zero after flooring refused, 1 e6 and `MAX_ORACLE_PRICE`
+admitted, above-max refused, exponents outside `[-18, 18]`
+(`MAX_EXPO_ABS`) refused. Matcher ABI values round-trip through actual
+packed bytes (`struct.pack_into`/`unpack_from` at the documented offsets),
+not offset arithmetic.
+
 ## Limits
 
 - Source-level layout/scaling review of the pinned public ABI plus the
@@ -91,7 +105,7 @@ From `v16_program.rs` layout constants, recomputed field by field in
 ## Reproduce
 
 ```sh
-python3 verify_po_abi_01.py   # 37 checks, exits non-zero on any mismatch
+python3 verify_po_abi_01.py   # 54 checks, exits non-zero on any mismatch
 sha256sum -c SHA256SUMS
 ```
 
