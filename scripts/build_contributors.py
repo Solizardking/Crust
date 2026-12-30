@@ -5,6 +5,11 @@ import html
 import json
 import re
 from urllib.parse import urlparse
+import sys
+
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+from build_spotlight import public_ledger_version
 
 ROOT = Path(__file__).resolve().parents[1]
 esc = html.escape
@@ -54,7 +59,7 @@ def build():
             raise ValueError("Invalid public community reference")
         group = accounts.setdefault(user.lower(), {"github": user, "bounties": [], "community_entries": []})
         group["community_entries"].append({k:entry[k] for k in ("title","receipt","status")})
-    return {"schema": "crust/contributor-directory/v1", "snapshot": ledger.get("updated_at"),
+    return {"schema": "crust/contributor-directory/v1", "snapshot": ledger.get("updated_at"), "ledger_version": public_ledger_version(ledger),
             "contributors": sorted(accounts.values(), key=lambda x:x["github"].lower())}
 
 def render(data):
