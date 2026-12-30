@@ -1,13 +1,30 @@
 name: CTC1 Rust developer preview
 on:
   pull_request:
+    paths:
+      - 'sdk/ctc1/**'
+      - 'sdk/ctc1-rs/**'
+      - 'compiler/**'
+      - 'native/**'
+      - 'tests/test_ctc1*'
+      - '.github/workflows/ctc1-developer-preview.yml'
   push:
     branches: [main]
+    paths:
+      - 'sdk/ctc1/**'
+      - 'sdk/ctc1-rs/**'
+      - 'compiler/**'
+      - 'native/**'
+      - 'tests/test_ctc1*'
+      - '.github/workflows/ctc1-developer-preview.yml'
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   preview:
     runs-on: ubuntu-24.04
