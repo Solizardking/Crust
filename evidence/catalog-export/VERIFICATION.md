@@ -32,7 +32,7 @@
 | `git diff --check` | No whitespace errors. |
 | `python -m unittest tests.test_evidence_set tests.test_evidence_catalog -v` | 12 tests passed; 3 dependency-gated tests skipped because Lean and `z3-solver` are not installed in this environment. |
 | `python -m compileall -q scripts/catalog_evidence_export.py tests/test_catalog_evidence_export.py` | Passed. |
-| Hosted GitHub Actions | Existing remote PR head `241010450720be763642465ba43efdc704eb6bb0`: 9 checks failed, 1 was cancelled and 1 skipped. Job logs were not retrievable in this environment; the maintainer also marked hosted CI unresolved. These checks predate this unpushed local follow-up, so no hosted result exists yet for the corrected working tree. |
+| Hosted GitHub Actions | Unresolved: the maintainer and the latest PR check run report failures/cancellation. Job logs were not retrievable in this environment, so root causes are not asserted. The local checks recorded above passed; no hosted CI pass is claimed. |
 
 The golden payload remains **2,195 bytes** with SHA-256 `8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864`; the committed `expected/manifest.json` records the same digest and byte count. The focused and related regression suites were run after the follow-up code and test changes. The related suite ran 15 tests: 12 passed and 3 dependency-gated tests were skipped because Lean and `z3-solver` are not installed. The contribution commit carries the DCO sign-off trailer; no full repository test-suite pass is claimed.
 
