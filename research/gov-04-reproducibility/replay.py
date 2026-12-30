@@ -30,6 +30,7 @@ PINNED_REVIEW_SHA256 = "5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c105
 PINNED_CRUST_BASE_COMMIT = "7e95349c7895575dc37572c4212cad14e3a60664"
 PINNED_RATTLE_COMMIT = "3237c1496"
 PINNED_LEAN_VERSION_SUBSTR = "4.36.0"
+EXPECTED_ANTT_ADMITTED = 185
 
 REQUIRED_EVIDENCE_FILES = sorted([
     "governance_decision.crust",
@@ -208,7 +209,7 @@ def verify_bundled():
         if not (
             antt_t.get("check_exit") == 0
             and antt_t.get("two_no_cache_runs_byte_identical") is True
-            and log_adm > 0
+            and log_adm == EXPECTED_ANTT_ADMITTED
             and log_rej == 0
             and log_holes == 0
             and antt_t.get("declarations_admitted") == log_adm
@@ -216,7 +217,7 @@ def verify_bundled():
             and antt_t.get("holes") == log_holes
         ):
             print(
-                f"FAIL: AnTT passed verdict mismatch vs parsed log ({log_adm} admitted, {log_rej} rejected, {log_holes} holes)",
+                f"FAIL: AnTT passed verdict mismatch vs parsed log ({log_adm} admitted [expected {EXPECTED_ANTT_ADMITTED}], {log_rej} rejected, {log_holes} holes)",
                 file=sys.stderr,
             )
             return 1
@@ -481,9 +482,9 @@ def run_full(source_dir: pathlib.Path, antt_bin_arg: str = None):
         if (o_a1, e_a1) != (o_a2, e_a2):
             raise RuntimeError("Non-deterministic antt check output across two --no-cache runs")
         admitted, rejected, holes = parse_antt_counts(o_a1 + "\n" + e_a1)
-        if admitted <= 0 or rejected != 0 or holes != 0:
+        if admitted != EXPECTED_ANTT_ADMITTED or rejected != 0 or holes != 0:
             raise RuntimeError(
-                f"antt check reported invalid counts: admitted={admitted}, rejected={rejected}, holes={holes}"
+                f"antt check reported invalid counts: admitted={admitted} (expected {EXPECTED_ANTT_ADMITTED}), rejected={rejected}, holes={holes}"
             )
         (logs_dir / "antt-check.log").write_text(
             f"version: {antt_ver}\nrattle_commit: {PINNED_RATTLE_COMMIT}\nexit: {rc_a1}\ntwo_no_cache_runs_identical: true\n{o_a1}{e_a1}",
