@@ -1290,6 +1290,16 @@
       "title": "Reference version release-note crosswalk"
     },
     {
+      "contributor": null,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1247",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CV-STATE-01",
+      "stage": "open_for_activation",
+      "status": "open",
+      "title": "CV-17 snapshot ingestion and persistent bank recovery"
+    },
+    {
       "contributor": "Arch1ve",
       "issue_url": "https://github.com/Solizardking/Crust/issues/811",
       "references": [
@@ -3072,5 +3082,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T17:23:55Z"
+  "snapshot": "2026-12-30T18:09:53Z"
 }

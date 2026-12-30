@@ -17,13 +17,13 @@ Last GitHub sync: 2026-12-26T04:45:27Z
 
 | Metric | Slots | Amount |
 | --- | ---: | ---: |
-| **Total pool** | 210 | **52.50 SOL** |
-| Available to earn (open, unclaimed) | 12 | 3.00 SOL |
+| **Total pool** | 211 | **52.75 SOL** |
+| Available to earn (open, unclaimed) | 13 | 3.25 SOL |
 | Claimed / active (in progress or awaiting review) | 57 | 14.25 SOL |
 | Accepted, awaiting payout | 141 | 35.25 SOL |
 | Paid out | 0 | 0.00 SOL |
 
-Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 52.50 SOL is still committed and unpaid.
+Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 52.75 SOL is still committed and unpaid.
 
 ## Slots
 
@@ -239,6 +239,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 52.5
 | `PO-READY-01` | [#1203](https://github.com/Solizardking/Crust/issues/1203) | Independent Devnet readiness dossier | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `PO-M24-REPLAY-01` | [#1237](https://github.com/Solizardking/Crust/issues/1237) | Independent ARM64 Percolator runtime replay | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 | `PERF-REMATCH-01` | [#1243](https://github.com/Solizardking/Crust/issues/1243) | Round 4.20 independent Finance competitor replay | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
+| `CV-STATE-01` | [#1247](https://github.com/Solizardking/Crust/issues/1247) | CV-17 snapshot ingestion and persistent bank recovery | — (unclaimed) | 0.25 SOL (or USDC equivalent) | 🟢 Open<br><sub>open for activation</sub> | — |
 
 ## Live GitHub activity
 
@@ -403,6 +404,7 @@ Every slot pays **0.25 SOL or the USDC equivalent** on Solana mainnet-beta. 52.5
 | [#1203 [Bounty] PO-READY-01: Independent Devnet readiness dossier (0.25 SOL equivalent)](https://github.com/Solizardking/Crust/issues/1203) | open | 0 | — | — |
 | [#1237 [Bounty] PO-M24-REPLAY-01: Independent ARM64 Percolator runtime replay (0.25 SOL equivalent)](https://github.com/Solizardking/Crust/issues/1237) | open | 0 | — | — |
 | [#1243 [Bounty] PERF-REMATCH-01: Round 4.20 independent Finance competitor replay (0.25 SOL equivalent)](https://github.com/Solizardking/Crust/issues/1243) | open | 0 | — | — |
+| [#1247 [Bounty] CV-STATE-01: CV-17 snapshot ingestion and persistent bank recovery (0.25 SOL equivalent)](https://github.com/Solizardking/Crust/issues/1247) | open | 0 | — | — |
 | [crust-svm#3 [Bounty][Round 2] Cross-platform reproduction & leanchecker audit (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/3) | open | 17 | [@BobAshfordWorks](https://github.com/Solizardking/crust-svm/issues/3#issuecomment-8074342221) · 2026-12-25T19:15:14Z | [#9](https://github.com/Solizardking/crust-svm/pull/9) (open, @kevkaseeker-source), [#11](https://github.com/Solizardking/crust-svm/pull/11) (open, @boopy253), [#15](https://github.com/Solizardking/crust-svm/pull/15) (open, @1032311094) |
 | [crust-svm#4 [Bounty][Round 2] TCB audit of CrustSVM/Core.lean & CrustSVM/Frontend/Elab.lean (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/4) | closed | 12 | [@Solizardking](https://github.com/Solizardking/crust-svm/issues/4#issuecomment-8039517311) · 2026-12-24T16:29:42Z | [#10](https://github.com/Solizardking/crust-svm/pull/10) (open, @kevkaseeker-source), [#14](https://github.com/Solizardking/crust-svm/pull/14) (closed, @devtino2605), [#16](https://github.com/Solizardking/crust-svm/pull/16) (merged, @devtino2605) |
 | [crust-svm#5 [Bounty][Round 2] New real-world .crust program with proved ensures & LiteSVM replay (0.25 SOL)](https://github.com/Solizardking/crust-svm/issues/5) | open | 14 | [@TANGJIE-0212](https://github.com/Solizardking/crust-svm/issues/5#issuecomment-8060317519) · 2026-12-25T07:56:08Z | [#12](https://github.com/Solizardking/crust-svm/pull/12) (open, @boopy253), [#17](https://github.com/Solizardking/crust-svm/pull/17) (merged, @TANGJIE-0212) |
@@ -618,6 +620,7 @@ Linked PRs are pull requests that GitHub shows as cross-referenced from the issu
 - `PO-READY-01` (#1203): Owner-approved Road to Persistent Markets, master #1197. Existing terms preserved; unpaid and not escrowed; open unassigned. One active slot per contributor, explicit selection after star and public fork; DCO, original distinct work and independent review. Offline fixture-only scope. No deployment, live market activity, signing, spending or payment.
 - `PO-M24-REPLAY-01` (#1237): Owner-approved new 0.25 SOL equivalent research commitment, unpaid/not escrowed. Conditional invitation to @webski101 subject to sole preference, star/public fork and scope consent; work only after explicit individual activation and merged ledger. Existing queues and one-active-slot rule preserved. No public network signing, broadcasting, deployment, actual funds or production qualification.
 - `PERF-REMATCH-01` (#1243): Owner-approved new 0.25 SOL equivalent research commitment, unpaid/not escrowed. Open unassigned; star and public fork, one active slot, explicit activation and merged ledger required. Honest equal-work results, not a win, determine review eligibility. No public-network signing, broadcasting, deployment, spending, actual funds or production claim.
+- `CV-STATE-01` (#1247): Owner-approved new 0.25 SOL equivalent research commitment, unpaid/not escrowed. Conditional invitation for @webski101; preserve #1237 invitation and existing queue positions until sole preference consent. Star/public fork, one active slot, explicit selection and merged activation ledger required. No public-network writes, actual funds, deployment, signing or voting.
 - `crust-svm-1` (crust-svm#3): Round 2 (crust-svm) slot based on crust-svm PR #2 (merged at 227bdf9); activated for 1032311094 9:57 AM ET Dec 24. PR pending. Deadline 2027-01-06.
 - `crust-svm-2` (crust-svm#4): Accepted: Solizardking/crust-svm PR #16 (commit e8641a3) squash-merged into main (merge commit 84ed3a740a61221d23dbaee4940d7f109395cf58). Independently verified: all 5 elaborator bugs reproduced on 227bdf9 and fixed on e8641a3, lake test 126/126, 1,700/1,700 LiteSVM replay vectors, all four example .so SHA-256 hashes match 227bdf9, CrustSVM.Audit and leanchecker clean (no new axioms, no sorry). Submit address at bounty.crust.trade/claim.
 - `crust-svm-3` (crust-svm#5): Accepted: Solizardking/crust-svm PR #17 at 86c636a. Checked on 227bdf9 and on main 84ed3a7: 14/14 obligations proved with no extra axioms, ELF hash matches, 640 replay vectors with 0 mismatches. PR not merged yet. Submit address at bounty.crust.trade/claim.
