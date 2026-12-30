@@ -1429,6 +1429,16 @@
       "title": "Indonesian FIRST-PROGRAM translation"
     },
     {
+      "contributor": "Evan7452",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1242",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DOCS-KO-01",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "Korean onboarding quickstart and five-minute guide translation"
+    },
+    {
       "contributor": "EL2244",
       "issue_url": "https://github.com/Solizardking/Crust/issues/494",
       "references": [
@@ -3099,5 +3109,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T23:32:00Z"
+  "snapshot": "2026-12-30T23:35:40Z"
 }
