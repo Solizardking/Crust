@@ -4,7 +4,7 @@ import { mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from "n
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { App, address, addressBytes, digest, matchReceipt, type Receipt, type Value } from "../src/index.ts";
+import { App, address, SYSTEM_PROGRAM, addressBytes, digest, matchReceipt, type Receipt, type Value } from "../src/index.ts";
 import { open } from "../src/node.ts";
 
 const folder = new URL("../../vectors/", import.meta.url);
@@ -89,4 +89,36 @@ test("a receipt must be about these files and say that all of it was proved", as
     writeFileSync(join(dir, "t.so"), Uint8Array.of(9));
     await assert.rejects(open(dir, join(dir, "t.crust")), /different program/);
   } finally { rmSync(dir, { recursive: true }); }
+});
+
+
+test("base58 boundary roundtrips and canonical rejections", () => {
+  assert.equal(address(new Uint8Array(32)), SYSTEM_PROGRAM);
+  assert.deepEqual(addressBytes(SYSTEM_PROGRAM), new Uint8Array(32));
+  const maxRaw = new Uint8Array(32).fill(0xff);
+  assert.deepEqual(addressBytes(address(maxRaw)), maxRaw);
+  const leadRaw = new Uint8Array(32);
+  leadRaw[3] = 1;
+  const leadStr = address(leadRaw);
+  assert.ok(leadStr.startsWith("111"));
+  assert.deepEqual(addressBytes(leadStr), leadRaw);
+  for (const bad of ["1".repeat(33), "z".repeat(44), "0".repeat(32), "1".repeat(31), "1".repeat(45), ""]) {
+    assert.throws(() => addressBytes(bad));
+  }
+});
+
+test("u64 boundary values (0, 2^53-1, 2^64-1) and rejections", async () => {
+  const vec = JSON.parse(readFileSync(new URL("../../vectors/payments.json", import.meta.url), "utf8"));
+  const app = new App(vec.idl, vec.program_id);
+  const deal = address(new Uint8Array(32).fill(1));
+  const buyer = address(new Uint8Array(32).fill(2));
+  const seller = address(new Uint8Array(32).fill(3));
+  for (const amount of [0n, 1n, (1n << 53n) - 1n, (1n << 64n) - 1n]) {
+    const ix = await app.instruction("open", { deal, buyer }, { seller, amount });
+    const view = new DataView(ix.data.buffer, ix.data.byteOffset, ix.data.byteLength);
+    assert.equal(view.getBigUint64(ix.data.length - 8, true), amount);
+  }
+  for (const bad of [-1n, 1n << 64n, 42 as unknown as bigint]) {
+    await assert.rejects(() => app.instruction("open", { deal, buyer }, { seller, amount: bad }));
+  }
 });
