@@ -19,7 +19,7 @@ def files(oracle):
     """Every file of M0 to M14, with its size and SHA-256."""
     paths = sorted(p.relative_to(oracle).as_posix() for p in oracle.rglob("*") if p.is_file() and "__pycache__" not in p.parts)
     return {path: {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
-            for path in paths if not path.startswith("m15/") for raw in [(oracle / path).read_bytes()]}
+            for path in paths if not path.startswith(("m15/", "m17/")) for raw in [(oracle / path).read_bytes()]}
 
 
 def look_up(value, path):
