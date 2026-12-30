@@ -2260,13 +2260,15 @@
       "title": "Localnet persistence and restart receipt format"
     },
     {
-      "contributor": null,
+      "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1199",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1199#issuecomment-8236215513"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-PERSIST-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Independent persistent-state evidence review"
     },
     {
@@ -3094,5 +3096,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T22:00:26Z"
+  "snapshot": "2026-12-30T22:10:07Z"
 }

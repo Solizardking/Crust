@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T22:00:26Z",
+  "snapshot": "2026-12-30T22:10:07Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -533,6 +533,16 @@
             "https://github.com/Solizardking/crust-svm/pull/26",
             "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8235348622",
             "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
+          ]
+        },
+        {
+          "slot_id": "PO-PERSIST-02",
+          "title": "Independent persistent-state evidence review",
+          "issue": "https://github.com/Solizardking/Crust/issues/1199",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1199#issuecomment-8236215513"
           ]
         }
       ],
