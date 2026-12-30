@@ -430,7 +430,7 @@ export function createServer(opts = {}) {
       if (p === "/api/contributors" && (req.method === "GET" || req.method === "HEAD")) {
         await board.ensure();
         const contributors = listContributors(board.state.ledger);
-        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
+        return sendJson(req, res, 200, { last_sync: board.state.lastSync, ledger_updated_at: board.state.ledger.updated_at ?? null, source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
       }
 
       // The README embeds this. GitHub's image proxy keeps a copy unless it is told not to.
