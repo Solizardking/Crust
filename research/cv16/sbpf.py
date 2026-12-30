@@ -3,22 +3,24 @@
 It shares no code with the prover's model in ``verify/sbpf.py``, with LiteSVM or with Agave. It knows
 SBPF v3 files with one code segment, with or without a segment of read-only data before it, the instructions
 in ``instructions.py`` and the syscalls in ``syscalls.py``. The whole program is checked before it runs.
-A division by zero and running out of units raise Fault, which says what Agave answers. Everything else raises
-Unsupported: another syscall, a register that was never set, too many nested calls, or memory outside the
-read-only data, the stack and ``program_input``. So an unknown program stops the run and is never taken as a success.
+A division by zero, a wrong address, a call that is not possible, a syscall that fails and running out of units raise
+Fault, which says what Agave answers. Everything else raises Unsupported: another syscall, a register that was never
+set, or a write to the parts of ``program_input`` around the account data. So an unknown program stops the run and is
+never taken as a success.
 """
 import struct
 
 from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
 from research.cv16 import instructions as isa, syscalls
-from research.cv16.syscalls import Fault
+from research.cv16.syscalls import FAILED, Fault
 
 U64 = (1 << 64) - 1
-CONSTANTS, CODE, STACK, INPUT = 0, 1 << 32, 2 << 32, 4 << 32
+CONSTANTS, CODE, STACK, HEAP, INPUT = 0, 1 << 32, 2 << 32, 3 << 32, 4 << 32
+HEAP_SIZE, LONGEST = 32 * 1024, 10 * 1024 * 1024            # bytes: the heap, and the most data of an account
 FRAME, DEPTH = 4096, 64          # bytes of stack for each function, and how many functions can be open at once
 MAX_UNITS = 200_000             # what one program instruction adds to the units of its transaction
-SPARE = 10_240                  # bytes after an account's data that a program could grow into
+SPARE = 10_240                  # bytes after an account's data that a program can write to, but that are not kept
 SIZES = {0x71: 1, 0x69: 2, 0x61: 4, 0x79: 8}                    # loads
 STORE_IMM = {0x72: 1, 0x6A: 2, 0x62: 4, 0x7A: 8}
 STORE_REG = {0x73: 1, 0x6B: 2, 0x63: 4, 0x7B: 8}
@@ -47,26 +49,37 @@ def load(elf: bytes):
     return code, (entry - CODE) // 8, b"" if count == 1 else parts[0]
 
 
+class AccountData(bytearray):
+    """The data of an account in memory. ``error`` is what a write gives, or empty if the program can change the data."""
+
+    def __init__(self, data, error):
+        super().__init__(data)
+        self.error = error
+
+
 def program_input(accounts, data: bytes, program_id: str):
     """The memory Solana gives a program, as [start, bytes, writable account].
 
     ``accounts`` holds (address, Account, signer, writable), in the order of the instruction.
     """
-    regions, start, head, seen = [], INPUT, bytearray(struct.pack("<Q", len(accounts))), {}
+    regions, start, head, seen, places = [], INPUT, bytearray(struct.pack("<Q", len(accounts))), {}, []
     for position, (key, a, signer, writable) in enumerate(accounts):
         if key in seen:
             head += struct.pack("<Q", seen[key])        # the same account again: only its first position
+            places.append(places[seen[key]])
             continue
         seen[key] = position
+        places.append(start + len(head))
         head += struct.pack("<BBBB4x", 255, signer, writable, a.executable)
         head += address_bytes(key) + address_bytes(a.owner) + struct.pack("<QQ", a.lamports, len(a.data))
         regions.append([start, head, None])
         start += len(head)
-        mine = writable and a.owner == program_id and not a.executable
-        regions.append([start, bytearray(a.data), key if mine else None])
+        error = "ReadonlyDataModified" if not writable else "ExternalAccountDataModified" if a.owner != program_id else ""
+        regions.append([start, AccountData(a.data, error), None if error else key])
         start += len(a.data) + SPARE
         head = bytearray(-len(a.data) % 8) + struct.pack("<Q", U64)
     head += struct.pack("<Q", len(data)) + data + address_bytes(program_id)
+    head += bytes(-(start + len(head)) % 8) + struct.pack(f"<{len(places)}Q", *places)     # where each account is
     regions.append([start, head, None])
     return regions
 
@@ -83,7 +96,8 @@ def run(elf: bytes, regions, limit=MAX_UNITS):
     reg = [None] * 11
     reg[1], reg[10], units, frames = INPUT, STACK + FRAME, 0, []
     memories = [*regions, [STACK, bytearray(FRAME * DEPTH), "stack"],           # new and zero for each run
-                [CONSTANTS, constants, None]]
+                [HEAP, bytearray(HEAP_SIZE), "heap"], [CONSTANTS, constants, None]]
+    lengths = [len(memory) for _, memory, _ in regions]
 
     def get(n):
         if n > 10 or reg[n] is None:
@@ -97,17 +111,24 @@ def run(elf: bytes, regions, limit=MAX_UNITS):
 
     def find(at, size, store=False):
         for start, memory, owner in memories:
-            if start <= at and at + size <= start + len(memory):
-                if store and owner is None:
-                    raise Unsupported(f"a write to {at:#x}")
+            if start <= at and at + size <= start + len(memory) and (owner or not store):
                 return memory, at - start
-        raise Unsupported(f"memory at {at:#x}")
+        for (start, memory, owner), length in zip(regions, lengths):
+            if not isinstance(memory, AccountData):
+                if store and start <= at and at + size <= start + len(memory):
+                    raise Unsupported("a write to the input around the account data")
+            elif start <= at < start + length + SPARE and at + size <= start + length + SPARE:
+                if store and owner and at + size <= start + LONGEST:
+                    memory.extend(bytes(min(length + SPARE, LONGEST) - len(memory)))
+                    return memory, at - start
+                raise Fault("InvalidRealloc" if not memory.error else memory.error if store else "AccountDataTooSmall", f"memory at {at:#x}")
+        raise Fault(FAILED, f"memory at {at:#x}")
 
     while True:
         if units == limit:
-            raise Fault("ProgramFailedToComplete", "a program that uses all its units")
+            raise Fault(FAILED, "a program that uses all its units")
         if not 0 <= pc < len(code) // 8:
-            raise Unsupported("running past the code")
+            raise Fault(FAILED, "running past the code")
         op, regs, off, imm = struct.unpack_from("<BBhi", code, 8 * pc)
         dst, src = regs & 15, regs >> 4
         pc, units = pc + 1, units + 1
@@ -130,7 +151,7 @@ def run(elf: bytes, regions, limit=MAX_UNITS):
             left = 0 if name == "mov" else get(dst)
             right = get(src) if op & 8 else imm
             if name in ("div", "mod") and not right & (1 << bits) - 1:
-                raise Fault("ProgramFailedToComplete", "a division by zero")
+                raise Fault(FAILED, "a division by zero")
             put(dst, isa.compute(name, bits, left, right))
         elif op in (isa.LITTLE, isa.BIG):
             put(dst, isa.swap(op, imm, get(dst)))
@@ -141,18 +162,25 @@ def run(elf: bytes, regions, limit=MAX_UNITS):
                 pc += off
         elif op == isa.CALL and not src:
             machine = syscalls.Machine(get, find, limit - units)
-            put(0, syscalls.RUN[imm & isa.U32](machine) or 0)
+            try:
+                put(0, syscalls.RUN[imm & isa.U32](machine) or 0)
+            except Fault as fault:
+                fault.units = limit - machine.left
+                raise
             units = limit - machine.left
         elif op in (isa.CALL, isa.CALL_REGISTER):
             if len(frames) == DEPTH - 1:
-                raise Unsupported("calls nested too deep")
+                raise Fault(FAILED, "calls nested too deep")
             target = pc + imm if op == isa.CALL else ((get(dst) - CODE) & U64) // 8
             frames.append((pc, reg[6:]))
             reg[10] += FRAME
             pc = target                 # the loop checks that it is in the code
         elif op == isa.EXIT:
             if not frames:
-                return get(0), units
+                value = get(0)
+                for (_, memory, _), length in zip(regions, lengths):
+                    del memory[length:]
+                return value, units
             pc, reg[6:] = frames.pop()
         else:
             raise Unsupported(f"instruction {op:#04x}")

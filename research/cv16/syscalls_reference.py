@@ -113,7 +113,7 @@ def fixed():
 
 
 def outside():
-    """(title, program file). Each of these fails in Agave, and stops with Unsupported here."""
+    """(title, program file). Each of these fails in Agave, and none is taken as a success here."""
     def one(title, *parts, constants=CONSTANTS):
         return title, file([[*START, *parts, *FINISH]], constants)
 

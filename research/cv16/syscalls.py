@@ -1,8 +1,8 @@
 """The syscalls that the CV-16 interpreter runs. The rules come from Agave 4.5.2, and this file copies no code from it.
 
 A program names a syscall by the hash of its name. ``RUN`` holds the ones that work here, and every other one is
-refused before the program starts. A syscall that costs too much raises Fault. One that fails in another way raises
-Unsupported. Log messages are checked and paid for, but nobody keeps them.
+refused before the program starts. A syscall that fails raises Fault, and the program stops with the error that Agave
+gives. Log messages are checked and paid for, but nobody keeps them.
 """
 import hashlib
 import struct
@@ -11,6 +11,8 @@ from research.cv14.m1.bank import Unsupported
 
 U32, U64 = (1 << 32) - 1, (1 << 64) - 1
 BASE, MEMORY, PER_UNIT, HASH = 100, 10, 250, 85     # units: most syscalls, the least for memory, its bytes for one unit, SHA-256
+PIECES, LONGEST = 20_000, (1 << 63) - 1             # the most pieces for SHA-256, and the most bytes of one range
+FAILED, EXCEEDED = "ProgramFailedToComplete", "ComputationalBudgetExceeded"
 # Every name that Agave 4.5.2 can register, whichever features are on.
 NAMES = """abort sol_panic_ sol_log_ sol_log_64_ sol_log_pubkey sol_log_compute_units_ sol_log_data
 sol_create_program_address sol_try_find_program_address sol_sha256 sol_keccak256 sol_blake3 sol_sha512 sol_poseidon
@@ -40,11 +42,15 @@ def identifier(name):
 
 
 class Fault(Unsupported):
-    """The program stopped with an error that Agave also gives. It costs every unit that the transaction had left."""
+    """The program stopped with an error that Agave also gives.
+
+    ``units`` is what the instruction used, if a syscall failed. Without it, the fault costs every unit that the
+    transaction had left.
+    """
 
     def __init__(self, error, why):
         super().__init__(why)
-        self.error = error
+        self.error, self.units = error, None
 
 
 class Machine:
@@ -55,16 +61,20 @@ class Machine:
 
     def pay(self, units):
         if units > self.left:
-            raise Fault("ComputationalBudgetExceeded", "a syscall that costs more units than are left")
+            self.left = 0
+            raise Fault(EXCEEDED, "a syscall that costs more units than are left")
         self.left -= units
 
     def place(self, at, size, store=False, aligned=1):
         """Where these bytes are. An empty range is always fine, wherever it points."""
         if not size:
             return bytearray(), 0
+        if size > LONGEST:
+            raise Fault(FAILED, "a range that is too long")
+        found = self.find(at, size, store)
         if at % aligned:
-            raise Unsupported(f"an address that is not a multiple of {aligned}")
-        return self.find(at, size, store)
+            raise Fault(FAILED, f"an address that is not a multiple of {aligned}")
+        return found
 
     def read(self, at, size, aligned=1):
         memory, start = self.place(at, size, aligned=aligned)
@@ -83,7 +93,8 @@ def copy(m, overlap):
     to, start, size = m.get(1), m.get(2), m.get(3)
     m.pay(max(MEMORY, size // PER_UNIT))
     if not overlap and abs(to - start) < size:
-        raise Unsupported("sol_memcpy_ between ranges that overlap")
+        raise Fault(FAILED, "sol_memcpy_ between ranges that overlap")
+    m.place(to, size, store=True)           # first: it decides the error if both ranges are wrong
     m.write(to, m.read(start, size))
 
 
@@ -107,7 +118,7 @@ def log(m):
     try:
         m.read(m.get(1), size).decode()
     except UnicodeDecodeError:
-        raise Unsupported("a message that is not UTF-8") from None
+        raise Fault(FAILED, "a message that is not UTF-8") from None
 
 
 def log_numbers(m):
@@ -131,8 +142,10 @@ def log_data(m):
 
 
 def sha256(m):
-    m.pay(HASH)
     count, result, total = m.get(2), m.get(3), hashlib.sha256()
+    if count > PIECES:
+        raise Fault(FAILED, "too many pieces")
+    m.pay(HASH)
     m.place(result, 32, store=True)
     for at, size in m.ranges(m.get(1), count):
         data = m.read(at, size)

@@ -44,7 +44,7 @@ class Calls(unittest.TestCase):
                 self.assertNotEqual(result[1], RECEIPT["result_sha256"])
 
     def test_what_is_outside_the_scope_stops(self):
-        """Agave fails the first two of these transactions. Here they stop, and are never taken as a success."""
+        """All of these fail in Agave too. None is taken as a success."""
         for title, elf in {"64 nested calls": calls.link(calls.recursive(64)),
                            "a call to outside the code": ordinary.assemble([(0x85, 0, 1, 0, 50), *calls.RETURN]),
                            "a call by register to outside the code": ordinary.assemble([(0xB7, 2, 0, 0, 8), (0x8D, 2, 0, 0, 0), *calls.RETURN]),

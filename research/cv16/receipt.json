@@ -1,7 +1,7 @@
 {
   "schema": "crust/cv16/receipt/v1",
   "inventory": {
-    "schema": "crust/cv16/instruction-inventory/v5",
+    "schema": "crust/cv16/instruction-inventory/v6",
     "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
     "accepted_by_reference": 113,
     "run_by_cv14": 32,
@@ -120,15 +120,11 @@
       ]
     },
     "unsupported_outcomes": [
-      "memory faults",
-      "syscalls that fail, unless they cost too much",
-      "calls nested deeper than 63",
-      "calls to outside the code"
+      "changes to the input around the account data: lamports, owner and length"
     ],
     "unsupported_runtime": [
       "the other syscalls",
       "calls between programs",
-      "heap",
       "log messages",
       "files other than v3 with one code segment and at most one of read-only data"
     ],
