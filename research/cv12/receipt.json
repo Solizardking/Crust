@@ -1,0 +1,16 @@
+{
+  "accounts": 12,
+  "blocks": 100,
+  "crust_source_sha256": "7214088664331dfa109375629baca455eb9b4b61ab5ac0cbbe974ea258cf9fb3",
+  "cv11_lean_and_litesvm_final_state_matches": true,
+  "generated_source_sha256": "e6717912c99275c7e0bbbf2fb27edfe20a1fd53a7f3821e7d2d0545ff049fe69",
+  "interrupted_after_record": 1010,
+  "matching_completed_block_commitments": 200,
+  "persisted_bin_bytes_equal": true,
+  "records_per_run": 2000,
+  "recovered_checkpoint": 50,
+  "runner_sha256": "cc7f7cea9de61e36f4e52b6b4e293a4c463906588d46a638dfb1f0b2dc81e9e7",
+  "schema": "crust/cv12-native-host/v0",
+  "scope": "Generated checked Rust host arithmetic for fictional inventory; independent native process with SQLite wrapper and forced wrapper exit. Not the same ELF, Solana consensus, full state storage, or validator deployment.",
+  "state_sha256": "2e4b7004b64649acc33909dc7485866ed0978c37c1646b5de5d0371130e9b2ba"
+}

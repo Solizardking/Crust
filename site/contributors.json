@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T18:32:49Z",
+  "snapshot": "2026-12-30T23:35:40Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -527,10 +527,22 @@
           "slot_id": "SVM-EVIDENCE-01",
           "title": "Crust-SVM: independent receipt identity and proof evidence review",
           "issue": "https://github.com/Solizardking/crust-svm/issues/25",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/crust-svm/pull/26",
+            "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8235348622",
+            "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
+          ]
+        },
+        {
+          "slot_id": "PO-PERSIST-02",
+          "title": "Independent persistent-state evidence review",
+          "issue": "https://github.com/Solizardking/Crust/issues/1199",
           "status": "active",
           "reward_sol": 0.25,
           "references": [
-            "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
+            "https://github.com/Solizardking/Crust/issues/1199#issuecomment-8236215513"
           ]
         }
       ],
@@ -744,9 +756,11 @@
           "slot_id": "PO-AUTH-01",
           "title": "Authenticated receiver provenance review",
           "issue": "https://github.com/Solizardking/Crust/issues/1200",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1212",
+            "https://github.com/Solizardking/Crust/issues/1200#issuecomment-8235176912",
             "https://github.com/Solizardking/Crust/issues/1200#issuecomment-8206318896"
           ]
         }
@@ -953,6 +967,20 @@
           "references": [
             "https://github.com/Solizardking/Crust/issues/820#issuecomment-8158515282"
           ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Evan7452",
+      "bounties": [
+        {
+          "slot_id": "DOCS-KO-01",
+          "title": "Korean onboarding quickstart and five-minute guide translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/1242",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
         }
       ],
       "community_entries": []
@@ -2494,9 +2522,11 @@
           "slot_id": "COMP-EVID-01",
           "title": "Independent compiler-pin and receipt provenance review",
           "issue": "https://github.com/Solizardking/Crust/issues/1118",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1256",
+            "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8234973470",
             "https://github.com/Solizardking/Crust/issues/1118#issuecomment-8226588286"
           ]
         }
@@ -2622,12 +2652,23 @@
           ]
         },
         {
-          "slot_id": "CV-STATE-01",
-          "title": "CV-17 snapshot ingestion and persistent bank recovery",
-          "issue": "https://github.com/Solizardking/Crust/issues/1247",
+          "slot_id": "PO-M24-REPLAY-01",
+          "title": "Independent ARM64 Percolator runtime replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/1237",
           "status": "active",
           "reward_sol": 0.25,
           "references": []
+        },
+        {
+          "slot_id": "CV-STATE-01",
+          "title": "CV-17 snapshot ingestion and persistent bank recovery",
+          "issue": "https://github.com/Solizardking/Crust/issues/1247",
+          "status": "accepted",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1259",
+            "https://github.com/Solizardking/Crust/issues/1247#issuecomment-8235104092"
+          ]
         }
       ],
       "community_entries": []
@@ -2675,9 +2716,12 @@
           "slot_id": "IMP-GP-02",
           "title": "Evidence export format",
           "issue": "https://github.com/Solizardking/Crust/issues/1132",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
-          "references": []
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1276",
+            "https://github.com/Solizardking/Crust/issues/1132#issuecomment-8235977532"
+          ]
         }
       ],
       "community_entries": []
@@ -2741,9 +2785,12 @@
           "slot_id": "PERF-REMATCH-01",
           "title": "Round 4.20 independent Finance competitor replay",
           "issue": "https://github.com/Solizardking/Crust/issues/1243",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
-          "references": []
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1284",
+            "https://github.com/Solizardking/Crust/issues/1243#issuecomment-8236602304"
+          ]
         }
       ],
       "community_entries": []

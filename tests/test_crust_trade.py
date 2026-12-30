@@ -223,7 +223,10 @@ class HostRoutingTests(unittest.TestCase):
         self.assertEqual((status, body), (200, (SITE / "benchmarks.html").read_bytes()))
         self.assertIn("connect-src 'self' https://api.github.com https://raw.githubusercontent.com;",
                       headers["Content-Security-Policy"])
-        self.assertIn("connect-src 'self';", self.call("crust.trade", "/")[2]["Content-Security-Policy"])
+        home_csp = self.call("crust.trade", "/")[2]["Content-Security-Policy"]
+        self.assertIn("connect-src 'self' https://bounty.crust.trade;", home_csp)
+        self.assertIn("img-src 'self' data: https://avatars.githubusercontent.com;", home_csp)
+        self.assertIn("connect-src 'self';", self.call("crust.trade", "/start")[2]["Content-Security-Policy"])
         for host in ("studio.crust.trade", "crust-computer.onrender.com", "crust.trade.evil.example"):
             self.assertIn(b"Crust Studio", self.call(host, "/")[1])
 

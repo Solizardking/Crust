@@ -1,0 +1,7 @@
+# Independent M8 review
+
+Reviewed exact head 3f8420fc1b4c93babd6237c521301012e281f6ec. The saved Backpack public metadata response independently matched SHA-256 b88dc1410570c335020bead1effe08535c3991d764e3be3107775acddf8e898e and the 193 unique symbols, 104 PERP, 89 SPOT, 20 STOCK, three INDEX and 170 unclassified rows; 190 visible, three hidden. This is a snapshot, not a guarantee of current market availability.
+
+Official [Backpack docs](https://docs.backpack.exchange/) corroborate the public list and classification. Official [Raydium V3 docs](https://docs.raydium.io/api-reference/api-v3-endpoints/pools/list-pools-with-advanced-filters-v2) and [program addresses](https://docs.raydium.io/reference/program-addresses) corroborate the documented pool families, but the actual catalog was not retrieved. The official [Solana Sunrise overview](https://solana.com/ja/news/how-external-assets-start-trading-on-solana-from-day-one) corroborates the asset gateway role, not issuer-level identity or a comprehensive current catalog. Do not infer source trust or coverage from names or display symbols.
+
+Next evidence: use separately authorized public RPC metadata for known, officially documented mint identities, preserving the observation slot, timestamp, response digest and missing entries. This is not a workaround for a blocked API; the provider can supply a supported catalog export. No private credentials or real keys in evidence. Keep the full catalog completeness and source authentication gates pending.

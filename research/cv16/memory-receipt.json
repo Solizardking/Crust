@@ -1,0 +1,199 @@
+{
+  "schema": "crust/cv16-memory-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
+  "random_programs": 250,
+  "account_comparisons": 5627,
+  "differences": 0,
+  "unsupported_here": 0,
+  "transactions": 1108,
+  "failed": 830,
+  "facts_sha256": "f887df08b549f7f555b8dc1a7106fc97300ec8f2f8ad4a85c8d72233f0d267c3",
+  "cases": [
+    {
+      "case": "store: a read-only account",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "store: an account of another program",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "store: read-only and of another program",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "store: past the reserve",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "store: read-only data of the program",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "store: nowhere",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "fill: a read-only account",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "fill: an account of another program",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "fill: read-only and of another program",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "fill: past the reserve",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "fill: read-only data of the program",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "fill: nowhere",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "load: past the own account",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "load: past a read-only account",
+      "status": "failed",
+      "error": "InstructionError(0, AccountDataTooSmall)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "load: past an account of another program",
+      "status": "failed",
+      "error": "InstructionError(0, AccountDataTooSmall)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "load: from before an account into it",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "load: the code",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "copy from: past the own account",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "copy from: past a read-only account",
+      "status": "failed",
+      "error": "InstructionError(0, AccountDataTooSmall)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "copy from: past an account of another program",
+      "status": "failed",
+      "error": "InstructionError(0, AccountDataTooSmall)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "copy from: from before an account into it",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "copy from: the code",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 16
+    },
+    {
+      "case": "a large account: the last byte it can have",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 6
+    },
+    {
+      "case": "a large account: one byte more",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a write in an earlier instruction is undone",
+      "status": "failed",
+      "error": "InstructionError(1, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "a failing syscall keeps what the others could use",
+      "status": "failed",
+      "error": "InstructionError(1, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 20
+    }
+  ],
+  "signatures_checked": false,
+  "full_runtime_execution": false,
+  "voting": false
+}

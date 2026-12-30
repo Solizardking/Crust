@@ -122,7 +122,12 @@ def _tool(name, args):
     return {"crust_check": toolchain.check, "crust_compile": toolchain.compile_source, "crust_compute_profile": toolchain.compute_profile}[name](**args)
 
 
-OPERATIONS = {"build": _build, "prove": _prove, "pipeline": _pipeline, "check": _check, "tool": _tool}
+def _mcp_proof_receipt(receipt, source):
+    from verify.program import check_receipt
+    return check_receipt(source, receipt)
+
+
+OPERATIONS = {"mcp_proof_receipt": _mcp_proof_receipt, "build": _build, "prove": _prove, "pipeline": _pipeline, "check": _check, "tool": _tool}
 
 
 def _confine() -> str:

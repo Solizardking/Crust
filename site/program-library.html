@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Solana program library · Crust</title>
+<link rel="stylesheet" href="tokens.css">
+<style>
+body{background:var(--bg);color:var(--fg);font:16px/1.6 var(--font);max-width:980px;padding:4vw;margin:auto}
+a{color:var(--lav)}small{color:var(--green);letter-spacing:.14em}
+h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:.6em 0}
+p{max-width:75ch;color:var(--muted)}input,select{background:var(--raised);color:inherit;padding:1em;border:1px solid var(--line);border-radius:6px;font:inherit;max-width:100%;box-sizing:border-box}
+input{width:min(100%,32rem)}article{border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}code{display:block;color:var(--muted)}
+</style>
+<header><a href="/">Crust</a> / <a href="spl-index.json">Source index</a></header>
+<main>
+<h1>Solana program library</h1>
+<small>28 DEC 2026 · SOURCE CATALOG</small>
+<p>Explore archived SPL directories and Rust manifests, public solana-program repositories including tools, and 23 documented program addresses. Entries overlap. Listing a source does not establish runtime support.</p>
+<p><a href="https://github.com/Solizardking/Crust/pull/1028">LIB-01</a> confirmed 17 identities in a separate 50-row snapshot. The other 33 remain unresolved. Rankings stay local.</p>
+<input id="search" type="search" aria-label="Search sources" placeholder="Search by name, path or address">
+<select id="filter" aria-label="Source group"><option value="">All sources</option></select>
+<p id="status" role="status">Loading…</p><section id="results" aria-label="Sources"></section>
+</main>
+<script src="program-library.js"></script></html>

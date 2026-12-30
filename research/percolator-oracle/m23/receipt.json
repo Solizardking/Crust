@@ -1,0 +1,77 @@
+{
+  "schema": "crust/percolator-m23-evidence/v1",
+  "price": {
+    "price": 6055287462,
+    "confidence": 2442546,
+    "exponent": -8,
+    "publish_time": 1798621880,
+    "previous_publish_time": 1798621879,
+    "average_price": 6029437070,
+    "average_confidence": 2047805
+  },
+  "core": {
+    "signers": 5,
+    "signed_by": [
+      0,
+      1,
+      2
+    ],
+    "standard_quorum": 4,
+    "signer_set": 1,
+    "receiver_authority": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+    "minimum_signatures_for_partial": 3
+  },
+  "transaction": {
+    "signature": "4smQMgDvKihQ7gQpyFM5rpUKXWBh4VojqRpvZS5CGVtTonL7aQWp8ZvuH73KZoSiVgTiKMM7Bmc79me63v6kg1T3",
+    "slot": 487739623
+  },
+  "age_when_captured": 35,
+  "captured_in_slot": 487739774,
+  "programs": {
+    "receiver": {
+      "deployed_in_slot": 327047637,
+      "can_be_changed_by": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "bytes": 1355920,
+      "sha256": "0d6bf9142c2eb1fdb8ead48054491369bed3a8d6846c5887e362844155599ab2"
+    },
+    "verifier": {
+      "deployed_in_slot": 441901675,
+      "can_be_changed_by": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "bytes": 1355328,
+      "sha256": "6d5cb6b4d9a7f4b04c4e157bc82c3ebe97045bf51684b03971caa723c7cfc774"
+    },
+    "pro": {
+      "deployed_in_slot": 330575503,
+      "can_be_changed_by": "6oXTdojyfDS8m5VtTaYB9xRCxpKGSvKJFndLUPV3V3wT",
+      "bytes": 298704,
+      "sha256": "3cfe21cea519b47f63196fc29f05822ec74a0ca563dfba0d51d0516eb50ce023"
+    }
+  },
+  "pro": {
+    "rotation": 1799334000,
+    "clock": 1798621915,
+    "trusted": {
+      "current_ed25519": true,
+      "current_ecdsa": true,
+      "new_ed25519": false,
+      "new_ecdsa": false
+    },
+    "signed_message_checked": false
+  },
+  "checked_offline": [
+    "signatures",
+    "path to the signed root",
+    "the account equals the signed message"
+  ],
+  "trusted_from_the_server": [
+    "account contents and owners",
+    "signer set",
+    "finalized slot",
+    "transaction place",
+    "clock",
+    "program bytes"
+  ],
+  "independent_server": false,
+  "program_built_from_source": false,
+  "live_authority": false
+}

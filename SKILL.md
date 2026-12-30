@@ -190,11 +190,16 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_bounty_tracks` | Aggregates public slot counts by track family derived from slot ID prefixes |
 | `crust_compiler_info` | Describes compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF); not a general-purpose SVM compiler; includes Crustium research-prototype status |
 | `crust_launch_discovery` | Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example: devnet / TEST ONLY / no real funds, mainnet NO-GO; live public listing or labeled snapshot; no signing, wallet or deployment |
-| `crust_oracle_status` | Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price). |
+| `crust_oracle_status` | Read-only Percolator M28 Devnet market status from the public #1292 status service: state, freshness, program readback and sampling. Unknown when stale; no price fallback; mainnet false. |
 | `crust_observer_status` | Read-only status from fixed `https://observer.crust.trade` endpoints (RPC observer, not consensus). |
-| `crust_validator_capabilities` | Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control). |
+| `crust_validator_capabilities` | Read-only CV-17 evidence: 23/44 syscalls and the 168/168 scoped block replay receipt. Whole bank, voting and consensus are not qualified. |
 | `crust_launchpad_status` | Read-only Launchpad evidence separating live devnet site, research `.crust` artifact, and prior mainnet curve (NO-GO mainnet). |
 | `crust_developer_leaderboard` | Read-only public GitHub developer leaderboard from `bounty.crust.trade` with dated snapshot fallback. |
+| `crust_amm_quote_preview` | Deterministic local integer quote for the draft AMM research model. Preview only: not execution, not a pool on chain, not financial advice. u64 inputs are decimal strings |
+| `crust_amm_evidence` | Read-only AMM research evidence: status component, committed receipt hashes and limits |
+| `crust_proof_receipt` | Re-proves a `crust/program-proof/v1` receipt from its `.crust` source in the sandbox and lists differences. Unknown if the checker cannot run |
+| `crust_lean_check_receipt` | Runs the pinned Lean 4.36.0 kernel on one pinned repository Lean file (`once`, Agent Kit constitution M0 or M1). No caller-supplied code |
+| `crust_agent_kit` | Agent Kit M0-M2 constitution, specs and evidence hashes, and the local `crust agent` commands. Read-only |
 
 ## Install with MCP guidance
 

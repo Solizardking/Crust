@@ -1,0 +1,919 @@
+{
+  "schema": "crust/percolator-oracle-evidence-manifest/v1",
+  "date": "2026-12-29",
+  "scope": "Which recorded claim rests on which file. Not an independent review and not a statement that anything is ready for a market.",
+  "statuses": {
+    "reproduced": "checked again from the pinned files for this manifest, by the author's side",
+    "reported": "recorded by the author or the owner, not checked again here",
+    "missing": "the evidence is not in the repository",
+    "failed": "tried, and it did not work",
+    "not_run": "no result exists"
+  },
+  "release": {
+    "mainnet": "NO-GO",
+    "live_market": "NO-GO",
+    "source_authentication_implemented": false,
+    "funds": false
+  },
+  "pins": {
+    "stack": {
+      "1101": "2a54468b4af2f936ee95aa3dd47a8b416efb57e4",
+      "1137": "0df2e45e6a240a2781a5a1098e4440009c731646",
+      "1140": "eb1163a6b16ee843281995c371fba888030f403c",
+      "1141": "81cea3fa7742148159fb3ca829ccbe30a08d6bdd",
+      "1144": "28456e01fe3a3532253e2c4de7ed8dba7476768a",
+      "1195": "83faa09f9e8f22558324515cc3d790424ba474ea"
+    },
+    "beside_the_stack": {
+      "1138": "fee745ccd0fa5445e55638ac3c075b0df03eaa32",
+      "1139": "8921e132e622edc94f34203c60fd45867c1e9938"
+    },
+    "compiler_tree": "4467c37ea2eedf34245cd89f1fc4f0cf65f2201b",
+    "verify_tree": "31115ff4e04bb1af6029fb68536be0600a21b3b6",
+    "percolator_wrapper": {
+      "source": "https://github.com/aeyakovenko/percolator-prog/tree/121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+      "elf_bytes": 1456680,
+      "elf_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+    },
+    "agave": {
+      "version": "4.5.2",
+      "source": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+      "owner_reported_executables_sha256": {
+        "macos": "60688cf22b70fcade3c43fd19a7484c7cd5599425d9e00ef18d72fbda1fef26b",
+        "linux_arm64": "44fb720a87f04aef4cd357ca1cb4d5fc8dcbec1430f088f0e1e5da1cfb9fb50d"
+      }
+    },
+    "rerun_with": {
+      "platform": "linux-x86_64",
+      "solders": "0.29.0",
+      "z3": "5.5.0",
+      "cryptography": "50.0.0",
+      "lean": "4.36.0"
+    }
+  },
+  "claims": [
+    {
+      "id": "M0-1",
+      "status": "reproduced",
+      "claim": "6,144 made-up cases agree in the interpreter and in generated Python.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt.",
+      "evidence": [
+        "observation.crust",
+        "replay.py",
+        "receipt.json"
+      ],
+      "values": [
+        [
+          "receipt.json",
+          [
+            "ordinary_fictional_cases"
+          ],
+          6144
+        ],
+        [
+          "receipt.json",
+          [
+            "backend_comparisons"
+          ],
+          12288
+        ]
+      ]
+    },
+    {
+      "id": "M1-1",
+      "status": "reproduced",
+      "claim": "10 rules are proved for the compiled observation report, 1,336 bytes, with Z3 5.5.0.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt.",
+      "evidence": [
+        "m1/observation_report.crust",
+        "m1/prove.py",
+        "m1/receipt.json"
+      ],
+      "values": [
+        [
+          "m1/receipt.json",
+          [
+            "elf_bytes"
+          ],
+          1336
+        ],
+        [
+          "m1/receipt.json",
+          [
+            "compiled_byte_check"
+          ],
+          "proved"
+        ]
+      ]
+    },
+    {
+      "id": "M2-1",
+      "status": "reproduced",
+      "claim": "Five theorems about an abstract observation policy, four without axioms and one with propext.",
+      "how": "Lean 4.36.0 and leanchecker accept the pinned source on Linux x86-64. The theorems are about the abstract policy, not the compiled program.",
+      "evidence": [
+        "m2/ObservationPolicy.lean",
+        "m2/README.md"
+      ],
+      "values": []
+    },
+    {
+      "id": "M3-1",
+      "status": "reproduced",
+      "claim": "7 rules are proved for the compiled bounded record, 952 bytes, with Z3 5.5.0.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt.",
+      "evidence": [
+        "m3/bounded_sample_record.crust",
+        "m3/prove.py",
+        "m3/receipt.json"
+      ],
+      "values": [
+        [
+          "m3/receipt.json",
+          [
+            "elf_bytes"
+          ],
+          952
+        ],
+        [
+          "m3/receipt.json",
+          [
+            "elf_sha256"
+          ],
+          "ea91abf68bb5b452eeae2598d8caf8be75c5940f06091905a37216836b23fa89"
+        ]
+      ]
+    },
+    {
+      "id": "M4-1",
+      "status": "reproduced",
+      "claim": "80 local updates of the made-up record match the expected record in LiteSVM 0.29.0.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt.",
+      "evidence": [
+        "m4/replay.py",
+        "m4/receipt.json"
+      ],
+      "values": [
+        [
+          "m4/receipt.json",
+          [
+            "account_state_matches"
+          ],
+          80
+        ],
+        [
+          "m4/receipt.json",
+          [
+            "elf_sha256"
+          ],
+          "ea91abf68bb5b452eeae2598d8caf8be75c5940f06091905a37216836b23fa89"
+        ]
+      ]
+    },
+    {
+      "id": "M6-1",
+      "status": "reproduced",
+      "claim": "32 made-up messages pass Ed25519 on the host. The key is a public test key and names no real source.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt.",
+      "evidence": [
+        "m6/canary.py",
+        "m6/receipt.json"
+      ],
+      "values": [
+        [
+          "m6/receipt.json",
+          [
+            "ordinary_verified_observations"
+          ],
+          32
+        ],
+        [
+          "m6/receipt.json",
+          [
+            "provider_authenticated"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "M7-1",
+      "status": "reproduced",
+      "claim": "The same 32 readings match in the M3 program and on the host. The program checks no signature.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt.",
+      "evidence": [
+        "m7/replay.py",
+        "m7/receipt.json"
+      ],
+      "values": [
+        [
+          "m7/receipt.json",
+          [
+            "ordinary_fixture_correspondences"
+          ],
+          32
+        ],
+        [
+          "m7/receipt.json",
+          [
+            "compiled_source_authentication"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "M8-1",
+      "status": "reproduced",
+      "claim": "The saved Backpack index has 193 markets: 104 perpetual, 89 spot, 20 stock and 3 index, 190 visible.",
+      "how": "Counted again from the saved index. The venue was not asked, so this does not show that the index is current or complete.",
+      "evidence": [
+        "m8/backpack-index.json",
+        "m8/receipt.json"
+      ],
+      "values": [
+        [
+          "m8/backpack-index.json",
+          [
+            "count"
+          ],
+          193
+        ],
+        [
+          "m8/receipt.json",
+          [
+            "backpack",
+            "market_types",
+            "PERP"
+          ],
+          104
+        ],
+        [
+          "m8/receipt.json",
+          [
+            "backpack",
+            "visible"
+          ],
+          190
+        ]
+      ]
+    },
+    {
+      "id": "M8-2",
+      "status": "missing",
+      "claim": "The raw Backpack response has SHA-256 b88dc141....",
+      "how": "The response is not in the repository, so its hash cannot be checked from it.",
+      "evidence": [
+        "m8/receipt.json"
+      ],
+      "values": []
+    },
+    {
+      "id": "M8-3",
+      "status": "missing",
+      "claim": "Two owner captures from public RPC match their recorded hashes: 7 token mints.",
+      "how": "The captures are not in the repository. An independent review of them is recorded, but it did not ask the network again.",
+      "evidence": [
+        "m8/independent-owner-capture-review.json",
+        "m8/owner-mac-rpc-baseline.json",
+        "m8/owner-mac-issuer-mint-observation.json"
+      ],
+      "values": [
+        [
+          "m8/independent-owner-capture-review.json",
+          [
+            "sha256_matches"
+          ],
+          2
+        ],
+        [
+          "m8/owner-mac-issuer-mint-observation.json",
+          [
+            "independent_raw_replay"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "M8-4",
+      "status": "failed",
+      "claim": "Raydium pools and Sunrise listings are covered.",
+      "how": "The Raydium request returned HTTP 403 and the Sunrise documents were not available. No coverage is established.",
+      "evidence": [
+        "m8/receipt.json"
+      ],
+      "values": [
+        [
+          "m8/receipt.json",
+          [
+            "raydium",
+            "coverage"
+          ],
+          "not established"
+        ],
+        [
+          "m8/receipt.json",
+          [
+            "sunrise",
+            "coverage"
+          ],
+          "not established"
+        ]
+      ]
+    },
+    {
+      "id": "M9-1",
+      "status": "reported",
+      "claim": "Provider documents distinguish the tokenized share, the underlying share and derivatives.",
+      "how": "A documentation review by the author. The documents are linked, not saved.",
+      "evidence": [
+        "m9/PRICE-FEED-QUALIFICATION.md",
+        "m9/INDEPENDENT-INSTRUMENT-REVIEW.md"
+      ],
+      "values": []
+    },
+    {
+      "id": "M10-1",
+      "status": "reported",
+      "claim": "The owner's Pyth plan lists 22 real-time symbols.",
+      "how": "Owner's list. The symbols add up to 14 crypto, 3 FX, 2 metal and 3 US equity. The provider has not confirmed the plan or the permitted use.",
+      "evidence": [
+        "m10/owner-reported-entitlement.json"
+      ],
+      "values": [
+        [
+          "m10/owner-reported-entitlement.json",
+          [
+            "listed_count"
+          ],
+          22
+        ],
+        [
+          "m10/owner-reported-entitlement.json",
+          [
+            "licensed_use_confirmed"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "M10-2",
+      "status": "failed",
+      "claim": "The private provider check returns data.",
+      "how": "The owner reports HTTP 403 from Pyth and HTTP 401 from Birdeye. No receipt of it is in the repository.",
+      "evidence": [],
+      "values": []
+    },
+    {
+      "id": "M11-1",
+      "status": "reproduced",
+      "claim": "The offline gate refuses 16 altered made-up payloads and never marks one as fit for execution.",
+      "how": "The 3 test methods pass on Linux x86-64. No real payload was used.",
+      "evidence": [
+        "m11/qualify.py",
+        "m11/test_qualify.py"
+      ],
+      "values": []
+    },
+    {
+      "id": "M12-1",
+      "status": "reproduced",
+      "claim": "A provider test vector passes Ed25519 on the host and in the SVM precompile, and an altered one fails.",
+      "how": "Rerun from the pinned files on Linux x86-64. The output has the same bytes as the receipt. The vector is signed by a test key, and the SOL/USD policy refuses it.",
+      "evidence": [
+        "m12/replay.py",
+        "m12/qualification.py",
+        "m12/pyth_protocol_vector.hex",
+        "m12/receipt.json"
+      ],
+      "values": [
+        [
+          "m12/receipt.json",
+          [
+            "live_provider_trust_established"
+          ],
+          false
+        ],
+        [
+          "m12/receipt.json",
+          [
+            "fixture_qualified_as_sol"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "M12-2",
+      "status": "reproduced",
+      "claim": "The archived SOL/USD account of slot 487451898 has 134 bytes and the recorded hash.",
+      "how": "The hash was computed again from the archived bytes. That the bytes were on mainnet rests on one public RPC server.",
+      "evidence": [
+        "m12/sol_receiver_snapshot.json"
+      ],
+      "values": [
+        [
+          "m12/sol_receiver_snapshot.json",
+          [
+            "context",
+            "slot"
+          ],
+          487451898
+        ],
+        [
+          "m12/sol_receiver_snapshot.json",
+          [
+            "data_sha256"
+          ],
+          "5f1b1f357cbdc3d931b3c89bc8daa805f489b9904fa57e87d92bdaeb4657e38c"
+        ]
+      ]
+    },
+    {
+      "id": "M12-3",
+      "status": "reported",
+      "claim": "The pinned Percolator wrapper accepts the archived account with 6,336 compute units and refuses 8 altered cases.",
+      "how": "Author's local run. The wrapper was not built or run again here.",
+      "evidence": [
+        "m12/replay_wrapper.py",
+        "m12/wrapper_probe.rs",
+        "m12/wrapper_abi.json",
+        "m12/wrapper_receipt.json"
+      ],
+      "values": [
+        [
+          "m12/wrapper_receipt.json",
+          [
+            "elf_sha256"
+          ],
+          "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+        ],
+        [
+          "m12/wrapper_receipt.json",
+          [
+            "elf_bytes"
+          ],
+          1456680
+        ],
+        [
+          "m12/wrapper_receipt.json",
+          [
+            "cases",
+            "captured full update",
+            "cu"
+          ],
+          6336
+        ]
+      ]
+    },
+    {
+      "id": "M13-1",
+      "status": "reproduced",
+      "claim": "The second archived account, of slot 487454792, has the recorded hash.",
+      "how": "The hash was computed again from the archived bytes. That the bytes were on mainnet rests on one public RPC server.",
+      "evidence": [
+        "m13/sol_receiver_update.json"
+      ],
+      "values": [
+        [
+          "m13/sol_receiver_update.json",
+          [
+            "context",
+            "slot"
+          ],
+          487454792
+        ],
+        [
+          "m13/sol_receiver_update.json",
+          [
+            "data_sha256"
+          ],
+          "5ec090a691bde42ad08b5ed4fd0d8bdfd67daba8b5a4132181b16adb05934192"
+        ]
+      ]
+    },
+    {
+      "id": "M13-2",
+      "status": "reported",
+      "claim": "An empty local market moves from 59.615628 to 59.493092 USD with 50,827 compute units, on two archived prices.",
+      "how": "Author's unsigned local simulation, not run again here. M14 changed replay_market.py after this receipt was recorded, so the receipt belongs to the version in 81cea3fa. M14's README says that M13 still replayed.",
+      "evidence": [
+        "m13/replay_market.py",
+        "m13/market_probe.rs",
+        "m13/receipt.json"
+      ],
+      "values": [
+        [
+          "m13/receipt.json",
+          [
+            "cu",
+            "permissionless_crank"
+          ],
+          50827
+        ],
+        [
+          "m13/receipt.json",
+          [
+            "configured_profile",
+            "price_e6"
+          ],
+          59615628
+        ],
+        [
+          "m13/receipt.json",
+          [
+            "updated_profile",
+            "price_e6"
+          ],
+          59493092
+        ],
+        [
+          "m13/receipt.json",
+          [
+            "wrapper_elf_sha256"
+          ],
+          "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+        ]
+      ]
+    },
+    {
+      "id": "M14-1",
+      "status": "reported",
+      "claim": "Agave 4.5.2 writes a local genesis with the pinned wrapper and four matching accounts.",
+      "how": "As recorded by the author. Its independent review is reserved for PO-EVID-02 (#1146) and was not done here.",
+      "evidence": [
+        "m14/local_market.py",
+        "m14/market.json",
+        "m14/README.md"
+      ],
+      "values": [
+        [
+          "m14/market.json",
+          [
+            "status"
+          ],
+          "agave_genesis_verified"
+        ],
+        [
+          "m14/market.json",
+          [
+            "wrapper_elf_sha256"
+          ],
+          "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+        ]
+      ]
+    },
+    {
+      "id": "M14-2",
+      "status": "missing",
+      "claim": "On the owner's Mac the local market check takes 52,712 compute units.",
+      "how": "The Mac receipt is not in the repository. The owner reports it. Its price update has changed timestamps, so it is a made-up fixture and not an archived price.",
+      "evidence": [],
+      "values": []
+    },
+    {
+      "id": "M14-3",
+      "status": "reported",
+      "claim": "Owner Linux ARM64 completed the M14 local market RPC simulation on Agave 4.5.2 at 50,827 CU; state did not persist.",
+      "how": "Owner executed the pinned M14 launcher; original JSON received and independently rehashed against the supplied archive. Genesis hash and exact embedded wrapper ELF independently matched. Independent execution not repeated; update timestamps rebased for local fixture.",
+      "evidence": [
+        "m14/owner-linux-arm64-dec29/market.json",
+        "m14/owner-linux-arm64-dec29/README.md",
+        "m14/owner-linux-arm64-dec29/verify_archive.py"
+      ],
+      "values": [
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "status"
+          ],
+          "agave_rpc_verified"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "cluster"
+          ],
+          "localnet"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "agave",
+            "solana-core"
+          ],
+          "4.5.2"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "genesis_hash"
+          ],
+          "81ugkdARY1Feg2G8PiXGX5G4SpLxidNgcj8LnCGyVFaC"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "genesis_market_profile",
+            "target_e6"
+          ],
+          59615628
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_crank_profile",
+            "target_e6"
+          ],
+          59493092
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_crank_profile",
+            "last_good_slot"
+          ],
+          2
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_crank_cu"
+          ],
+          50827
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_update_persisted"
+          ],
+          false
+        ]
+      ]
+    },
+    {
+      "id": "CI-1",
+      "status": "not_run",
+      "claim": "Hosted checks pass for #1101, #1137, #1138, #1139, #1140, #1141 and #1144.",
+      "how": "All jobs at these heads ended with no step run. GitHub says the account is locked due to a billing issue. This is neither a pass nor a test failure.",
+      "evidence": [],
+      "values": []
+    },
+    {
+      "id": "REVIEW-1",
+      "status": "not_run",
+      "claim": "Someone other than the author has reviewed M11 to M14.",
+      "how": "No such review is recorded.",
+      "evidence": [],
+      "values": []
+    }
+  ],
+  "files": {
+    "m1/observation_report.crust": {
+      "bytes": 1792,
+      "sha256": "07acee483abe705651c43b736dd822243201f38dff6bfb174ec3a2bc8d1ed19a"
+    },
+    "m1/prove.py": {
+      "bytes": 1234,
+      "sha256": "6ed76352a4a20fdf3847f81c0ac060c4c1501df68ddbcb3e4c59f9de52ea7548"
+    },
+    "m1/README.md": {
+      "bytes": 1197,
+      "sha256": "cc570ed2afef603d6e7692cb8dc5e04d5a3a2ff48cd88cdb0f9f6db50d51420f"
+    },
+    "m1/receipt.json": {
+      "bytes": 2167,
+      "sha256": "ba4efef04e19b4ec15f23c5a7c6d91647f14d44377703fa0839537facfcf148f"
+    },
+    "m10/owner-reported-entitlement.json": {
+      "bytes": 1117,
+      "sha256": "3f57ff4ce8f2e40639547d9df53722d84c0ca95e8e44ff69ae33e03139bc411d"
+    },
+    "m10/QUALIFICATION-PLAN.md": {
+      "bytes": 1589,
+      "sha256": "e84f023b7c183690a6b0348d7c88635a864f8f61f00e67fbe29a82c95de587d2"
+    },
+    "m11/qualify.py": {
+      "bytes": 5305,
+      "sha256": "a81012ea9591d9ef63d32e2909e7f830b4458d945806930a82a28b7c6da587b6"
+    },
+    "m11/README.md": {
+      "bytes": 3144,
+      "sha256": "05753aa1bd0f943b3ef309cdfab289a08024b74111fe3012b150f6a250dd4b20"
+    },
+    "m11/test_qualify.py": {
+      "bytes": 4116,
+      "sha256": "b3c7cff089bb54f0291700122d4c52463a813faea69cdeae1fea8a188e0e8cd0"
+    },
+    "m12/pyth_protocol_vector.hex": {
+      "bytes": 401,
+      "sha256": "2f7c3e29728137c751501a8a448e6397a739c42b90f4beea345f239fc977ed42"
+    },
+    "m12/qualification.py": {
+      "bytes": 5043,
+      "sha256": "f78e79dab5e3789b5f9ea43f8c915dd3f58ef93f9692de3bbd4fd3d6e7fa8b59"
+    },
+    "m12/README.md": {
+      "bytes": 5924,
+      "sha256": "44953ca0c49527b734c4bdde332de93ec3eadfa4f9d429468fd33544fe163c0e"
+    },
+    "m12/receipt.json": {
+      "bytes": 1165,
+      "sha256": "55abf1f333d842375227830cc7486eb594c145605b9870c3ad6cbd0e7fcac975"
+    },
+    "m12/replay_wrapper.py": {
+      "bytes": 6240,
+      "sha256": "96614bd422a77015d6a4edc3b7e6f3540e4d1a92fce2393a5aeba797ef475bb8"
+    },
+    "m12/replay.py": {
+      "bytes": 5197,
+      "sha256": "775bf7285316d4a338f4a4f98e51a64d123e08a32666ffdf4f451aaa0d651a37"
+    },
+    "m12/sol_receiver_snapshot.json": {
+      "bytes": 690,
+      "sha256": "f8ebea49a06f484af6c0b4ddc595b47f6eee5357b0df359db1ff250a56bad992"
+    },
+    "m12/test_qualification.py": {
+      "bytes": 4713,
+      "sha256": "0cfb076b74620c9ba6eda1362b0375b3dd7faf1b8b9df6eb858076da6636e79c"
+    },
+    "m12/wrapper_abi.json": {
+      "bytes": 821,
+      "sha256": "cf2df7122875de98f7c72df876e65651ae1b0a44877b096adc8b7cb58523a753"
+    },
+    "m12/wrapper_probe.rs": {
+      "bytes": 6750,
+      "sha256": "8991a7ccdeb568d2c5f431d05c393f5f2a9c50c1b4715a0a92b3edf6a5d3825d"
+    },
+    "m12/wrapper_receipt.json": {
+      "bytes": 1557,
+      "sha256": "269db306b76b5e670033ae1b2069f831cfca32432f4809b9b3882586a6c82bf4"
+    },
+    "m13/market_probe.rs": {
+      "bytes": 1739,
+      "sha256": "ef48aba295b8215c0c39084fee6506dae23f2510a48163a6d99e1b2c00f8d643"
+    },
+    "m13/README.md": {
+      "bytes": 3304,
+      "sha256": "1ef304325d2d8f587d9b3a7eef5f289f98f665e8ca610a49b1213aaab1dd86c8"
+    },
+    "m13/receipt.json": {
+      "bytes": 1586,
+      "sha256": "06a227489e58f32ae7db82d2c138cdf774d4e2ee638ae534376497c584d8cb95"
+    },
+    "m13/replay_market.py": {
+      "bytes": 8558,
+      "sha256": "f88a260230b874c93bb378efc3d21ac776dbb454ced34bd4279036ccedfa1b21"
+    },
+    "m13/sol_receiver_update.json": {
+      "bytes": 690,
+      "sha256": "57a7e43e0ad371ab6ac8d3208a7c692e75242103f9713169e273152e36bb7f3d"
+    },
+    "m14/local_market.py": {
+      "bytes": 8662,
+      "sha256": "b5de6b1ec23436d671df867e5f832b6831fadd06a0a587ab12ccd7c3db81f42b"
+    },
+    "m14/market.json": {
+      "bytes": 1834,
+      "sha256": "4b305c5e33eff4e6d23a7dcf4d3119bd38d2f1d5d7aea7aa299e2697102274ae"
+    },
+    "m14/owner-linux-arm64-dec29/market.json": {
+      "bytes": 1404,
+      "sha256": "f1ed14b0586b103e671a500a96edda2618cbcf13d7a15f24f822be80437f8798"
+    },
+    "m14/owner-linux-arm64-dec29/README.md": {
+      "bytes": 2156,
+      "sha256": "305451c77fddd35e3dd478f26cbb59ebbcbfa224c9a63268a429bc41826fb977"
+    },
+    "m14/owner-linux-arm64-dec29/verify_archive.py": {
+      "bytes": 2772,
+      "sha256": "6cc70f4dc525aab2b1bb5b53192a337fc655c8377cdc0395b703167c981cd73c"
+    },
+    "m14/README.md": {
+      "bytes": 2551,
+      "sha256": "cef93e112d64ec24e4a5670ebf82d78b62a98141762069cc0dd38c5dae435ca9"
+    },
+    "m2/ObservationPolicy.lean": {
+      "bytes": 2028,
+      "sha256": "d8022962097b425d8eb580a9f2348d6c14322b83dddecb430af2afdf7b4e49b8"
+    },
+    "m2/README.md": {
+      "bytes": 1460,
+      "sha256": "9dbadd53d311b7657bc01ad0f658baf3d15c66c74aca0400673a07d9813af11e"
+    },
+    "m3/bounded_sample_record.crust": {
+      "bytes": 885,
+      "sha256": "365ef9825f6a65e6cb150650d09d44edccad4bb0687119e26ec0e64bda8ed219"
+    },
+    "m3/prove.py": {
+      "bytes": 1061,
+      "sha256": "0f36a0ad5bfcb82c5247b742976c55fc42d4f51a49306c65b02579b2f0fe1d3c"
+    },
+    "m3/README.md": {
+      "bytes": 1212,
+      "sha256": "8d7fe11a5ca47846466d17201eba5a69b0ef1b6c506cf243f1f4524413f0a5ee"
+    },
+    "m3/receipt.json": {
+      "bytes": 1444,
+      "sha256": "aa5ec5a450f7d133d71601b530428c46be7ab0de7ec83600e7ce625341ed82b5"
+    },
+    "m4/README.md": {
+      "bytes": 1062,
+      "sha256": "ac4307c3a006a940868a5031efae922c3ffa559e968482d267306610588e54c7"
+    },
+    "m4/receipt.json": {
+      "bytes": 584,
+      "sha256": "ac41f3af7fc8c8eaf9426c99cfd09441bccfde11d431f45d3f803b903a8aa8ef"
+    },
+    "m4/replay.py": {
+      "bytes": 2615,
+      "sha256": "fb56393e52b2bdb9032faa61f1e9ab2e7a74f39e0a48ca37f925ddb48a711235"
+    },
+    "m5/QUALIFICATION.md": {
+      "bytes": 2454,
+      "sha256": "33d8e4c05f3968e74e6e74a81949ae6942bd231c8b744790a5b23fe8d70d7bc4"
+    },
+    "m6/canary.py": {
+      "bytes": 1421,
+      "sha256": "4319f816a6a392cb908ada4dd1f3d19435359e0dd46745282877e5b341f87852"
+    },
+    "m6/README.md": {
+      "bytes": 1720,
+      "sha256": "c793b1a2e1cf0c1277b9812c6af8ee51eaadea74224b0c2f46c33926f55df13d"
+    },
+    "m6/receipt.json": {
+      "bytes": 449,
+      "sha256": "749a0e4b469e4d5dad06a566ff2613f118148ab6bfdcc4a57e5250cc7386c059"
+    },
+    "m7/README.md": {
+      "bytes": 1488,
+      "sha256": "7bd574960f7ebc24609fc0fb440ced1191108e1e3e69b8ef5654c78e911b8145"
+    },
+    "m7/receipt.json": {
+      "bytes": 661,
+      "sha256": "db43e6279c413e10ccfb26a4512b6e3fe3b44004f469d6b6f4bcefa113afb5e1"
+    },
+    "m7/replay.py": {
+      "bytes": 3336,
+      "sha256": "ad8119b6171817d73fcbd1912d7a3d87e089f1d46fde7017a92f53a0266b0290"
+    },
+    "m8/backpack-index.json": {
+      "bytes": 35225,
+      "sha256": "d93b7e342b7d37075134f455ea7ad84df53aa65d82fe0e48819e57fa74300d32"
+    },
+    "m8/independent-owner-capture-review.json": {
+      "bytes": 1292,
+      "sha256": "2bd1549d02744b24dd427d3712050baf5082fd275c2f2f8f721517da55884f7b"
+    },
+    "m8/INDEPENDENT-REVIEW.md": {
+      "bytes": 1516,
+      "sha256": "fe8782e5e0a8a67ca539e6372f21152390195645a40062286afc733a6c67fc68"
+    },
+    "m8/issuer-identity-seed.json": {
+      "bytes": 2528,
+      "sha256": "4497e7fcd6fffc47b89ff4c206744c89ff11782b15ac4fc60b3dcd304989ebd5"
+    },
+    "m8/MARKET-CATALOG.md": {
+      "bytes": 2798,
+      "sha256": "ada728059f1a404d7ee13d0b42fd750af35f22cb6fd8e843395e059749cbb53e"
+    },
+    "m8/owner-mac-issuer-mint-observation.json": {
+      "bytes": 1865,
+      "sha256": "6cec2808955fbdf3b3cdbf3996c50ff42d0418637c3cf754bce6544ce2fb83a4"
+    },
+    "m8/owner-mac-rpc-baseline.json": {
+      "bytes": 910,
+      "sha256": "90e5ef60dc71655952463a3ccc300173d8d268a12e82450bbe853e829f789c72"
+    },
+    "m8/receipt.json": {
+      "bytes": 868,
+      "sha256": "322cda9e59b9cfea0472a5c9eec6ebaae6d870a589ad39fcc3a0b367ddd8746a"
+    },
+    "m9/INDEPENDENT-INSTRUMENT-REVIEW.md": {
+      "bytes": 1666,
+      "sha256": "bafa731b71e375f4d438ad671bc1f528ce54705ec6ea836705de0cc8c697b2e4"
+    },
+    "m9/PRICE-FEED-QUALIFICATION.md": {
+      "bytes": 2066,
+      "sha256": "32ddaabf17fa9b36b830afe719560d15ed0853e42be8591f69326e7328155181"
+    },
+    "observation.crust": {
+      "bytes": 521,
+      "sha256": "4fe7f8fb31d7d3a2fd54c38fb634449f4473738fc0053feb2529eb7993f3f422"
+    },
+    "README.md": {
+      "bytes": 1849,
+      "sha256": "d30d26fc42b2affd41faafed35aac53aaecdb07ed6ec1321e38f495f90d93520"
+    },
+    "receipt.json": {
+      "bytes": 708,
+      "sha256": "27952edae4c4c86e0e3f0fcaa8d1189cef0ff0a19c49791597c99ecd2db55c5d"
+    },
+    "replay.py": {
+      "bytes": 2050,
+      "sha256": "bae45123ab1638ea2bc6ea2937cfedb932477a429b838aa5d862a6244acb8189"
+    }
+  }
+}

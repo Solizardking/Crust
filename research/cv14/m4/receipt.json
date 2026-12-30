@@ -1,0 +1,833 @@
+{
+  "agave": {
+    "accounts_compared_after_blocks": 3266,
+    "every_bank_hash_sha256": "e1eb97f68b2a5451ec91786b22e8940b779aa1e8192d2bc781bf69d5e6de42c4",
+    "facts_sha256": "94754d37a2f5b3454a882c6ec814c6f52d40ddfa924b4e8cbdccceb515487b3f",
+    "final_accounts_compared": 1177,
+    "final_bank_hash": "Ez1TYKMBViSKCqsXWfqWiPfiVAHbSyKyaP11Y12ainC",
+    "outcomes_match": true,
+    "same_from_stored_blocks": true,
+    "same_twice": true,
+    "solana_runtime": "4.5.2",
+    "total_lamports_match_after_every_block": true
+  },
+  "bank": {
+    "every_state_sha256": "9d2e6484784adb8fcf3159c09be658a480f0c7aa82dbcc6bce23bde37a5588bc",
+    "facts_sha256": "94754d37a2f5b3454a882c6ec814c6f52d40ddfa924b4e8cbdccceb515487b3f",
+    "final_state_sha256": "ed045bddc4098e884247d637f9462eaa3d993220f4d937bb2c62ef26a67c853d",
+    "restarted_after": [
+      1,
+      155,
+      200
+    ],
+    "restarts_match": true,
+    "stored_blocks_match": true
+  },
+  "cases": {
+    "SOL to a bin, then move": {
+      "block": 59,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 218
+    },
+    "a failed transaction again": {
+      "block": 20,
+      "error": "AlreadyProcessed",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "a low data account receives": {
+      "block": 40,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low payer receives": {
+      "block": 45,
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 0,
+      "status": "failed",
+      "units": 3000
+    },
+    "a low wallet becomes a low data account": {
+      "block": 41,
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "a low wallet becomes a low empty account": {
+      "block": 42,
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "a low wallet reaches the minimum": {
+      "block": 39,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet receives": {
+      "block": 34,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet receives nothing": {
+      "block": 35,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet sends": {
+      "block": 36,
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a low wallet sends all": {
+      "block": 37,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet sends and gets it back": {
+      "block": 38,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "a move is undone when a transfer fails": {
+      "block": 58,
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 218
+    },
+    "a new wallet below the rent minimum": {
+      "block": 9,
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a payer below the fee": {
+      "block": 88,
+      "error": "InsufficientFundsForFee",
+      "fee": 0,
+      "status": "failed",
+      "units": 200000
+    },
+    "a payer left at the rent minimum receives": {
+      "block": 46,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer left below the rent minimum": {
+      "block": 31,
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 0,
+      "status": "failed",
+      "units": 3000
+    },
+    "a payer left exactly at the rent minimum": {
+      "block": 32,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer with exactly the fee": {
+      "block": 33,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer with exactly the fee receives a little": {
+      "block": 43,
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a payer with exactly the fee receives more": {
+      "block": 44,
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a transfer is undone when a move fails": {
+      "block": 57,
+      "error": "InstructionError(1, Custom(6001))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 208
+    },
+    "a transfer that fails": {
+      "block": 20,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "again after 149 blocks": {
+      "block": 154,
+      "error": "AlreadyProcessed",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "again after the blockhash expired": {
+      "block": 156,
+      "error": "BlockhashNotFound",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "again at the oldest blockhash": {
+      "block": 155,
+      "error": "AlreadyProcessed",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "again in the next block": {
+      "block": 6,
+      "error": "AlreadyProcessed",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "again in the same block": {
+      "block": 5,
+      "error": "AlreadyProcessed",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "an unknown blockhash": {
+      "block": 10,
+      "error": "BlockhashNotFound",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "an unknown instruction": {
+      "block": 73,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 19
+    },
+    "an unpayable transaction again": {
+      "block": 21,
+      "error": "AlreadyProcessed",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "create": {
+      "block": 19,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 150
+    },
+    "create and initialize": {
+      "block": 84,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 186
+    },
+    "create below the rent minimum": {
+      "block": 20,
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create below the rent minimum and initialize": {
+      "block": 86,
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 186
+    },
+    "create over a used account": {
+      "block": 22,
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create over a used account, not signed": {
+      "block": 23,
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create too large": {
+      "block": 25,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create too small and initialize": {
+      "block": 87,
+      "error": "InstructionError(1, Custom(3))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 160
+    },
+    "create twice": {
+      "block": 28,
+      "error": "InstructionError(1, Custom(0))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "create with too little SOL": {
+      "block": 26,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create without lamports": {
+      "block": 21,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 150
+    },
+    "create, initialize and move": {
+      "block": 85,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 254
+    },
+    "create, not signed": {
+      "block": 24,
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create, then add SOL": {
+      "block": 27,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "data one byte long": {
+      "block": 71,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 16
+    },
+    "data one byte short": {
+      "block": 70,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 16
+    },
+    "empty a wallet": {
+      "block": 12,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "empty a wallet and refill it": {
+      "block": 13,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "first time": {
+      "block": 5,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "in the last block": {
+      "block": 340,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "initialize": {
+      "block": 77,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 36
+    },
+    "initialize a used bin": {
+      "block": 81,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 31
+    },
+    "initialize a wallet": {
+      "block": 83,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 10
+    },
+    "initialize read-only": {
+      "block": 80,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 17
+    },
+    "initialize twice": {
+      "block": 82,
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 67
+    },
+    "initialize with the largest number": {
+      "block": 78,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 36
+    },
+    "initialize, not signed": {
+      "block": 79,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 15
+    },
+    "leave less than the rent minimum": {
+      "block": 14,
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "more than itself holds": {
+      "block": 8,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "move": {
+      "block": 47,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 68
+    },
+    "move all": {
+      "block": 48,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 68
+    },
+    "move nothing": {
+      "block": 49,
+      "error": "InstructionError(0, Custom(6000))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 55
+    },
+    "move past the largest number": {
+      "block": 52,
+      "error": "InstructionError(0, Custom(2))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 67
+    },
+    "move the largest number": {
+      "block": 51,
+      "error": "InstructionError(0, Custom(6001))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 58
+    },
+    "move there and back": {
+      "block": 54,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 136
+    },
+    "move too many": {
+      "block": 50,
+      "error": "InstructionError(0, Custom(6001))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 58
+    },
+    "move up to the largest number": {
+      "block": 53,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 68
+    },
+    "no accounts": {
+      "block": 74,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 6
+    },
+    "no data": {
+      "block": 72,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 16
+    },
+    "no payer account": {
+      "block": 29,
+      "error": "InvalidAccountForFee",
+      "fee": 0,
+      "status": "failed",
+      "units": 3000
+    },
+    "nothing to a new wallet": {
+      "block": 5,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "one account": {
+      "block": 75,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 15
+    },
+    "one block too old": {
+      "block": 156,
+      "error": "BlockhashNotFound",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "source also signs": {
+      "block": 62,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 68
+    },
+    "source of another program": {
+      "block": 63,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 24
+    },
+    "source one byte long": {
+      "block": 67,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 10
+    },
+    "source one byte short": {
+      "block": 66,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 10
+    },
+    "source read-only": {
+      "block": 60,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 21
+    },
+    "source with another mark": {
+      "block": 69,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 36
+    },
+    "source without a mark": {
+      "block": 68,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 36
+    },
+    "source without lamports": {
+      "block": 65,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 10
+    },
+    "target is a wallet": {
+      "block": 64,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 14
+    },
+    "target read-only": {
+      "block": 61,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 38
+    },
+    "the blockhash of this block": {
+      "block": 10,
+      "error": "BlockhashNotFound",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "the leader pays": {
+      "block": 31,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the leader sends too much": {
+      "block": 32,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the oldest blockhash": {
+      "block": 155,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer does not exist": {
+      "block": 21,
+      "error": "InvalidAccountForFee",
+      "fee": 0,
+      "status": "failed",
+      "units": 3000
+    },
+    "the payer empties itself": {
+      "block": 16,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer forgets the fee": {
+      "block": 17,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the payer gets lamports": {
+      "block": 21,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer keeps too little": {
+      "block": 18,
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the payer sends": {
+      "block": 2,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the same bin twice": {
+      "block": 55,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 12
+    },
+    "the same transaction one block later": {
+      "block": 11,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the same transfer with a new blockhash": {
+      "block": 6,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the second move fails": {
+      "block": 56,
+      "error": "InstructionError(1, Custom(6001))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 126
+    },
+    "the second transfer fails": {
+      "block": 11,
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 300
+    },
+    "the sender did not sign": {
+      "block": 15,
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "three accounts": {
+      "block": 76,
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 6
+    },
+    "to a new wallet": {
+      "block": 4,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to an account with data": {
+      "block": 6,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to itself": {
+      "block": 7,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to the leader": {
+      "block": 30,
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "too much": {
+      "block": 10,
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "transfer": {
+      "block": 1,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "two transfers in order": {
+      "block": 3,
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "with a new blockhash and a payer that can pay": {
+      "block": 22,
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    }
+  },
+  "config": {
+    "lamports_per_signature": 5000,
+    "rent_per_byte": 6960
+  },
+  "ledger": {
+    "blocks": 340,
+    "genesis_accounts": 1066,
+    "offered": 930,
+    "outcomes": {
+      "failed": 336,
+      "processed": 584,
+      "rejected": 10
+    },
+    "programs": 61,
+    "stored": 920
+  },
+  "not_checked": [
+    "signatures",
+    "proof of history",
+    "bank hash",
+    "consensus"
+  ],
+  "platform": "Linux x86_64, Python 3.13.18",
+  "review": "author only, no independent review",
+  "schema": "crust/cv14-m4-block-replay/v1",
+  "source_sha256": {
+    "../m1/bank.py": "6c9e48ecd17d708bb737079d7744cef597693e94a63496c8559a3c51ce3088fa",
+    "../m1/replay.py": "a7d4c1cca3a60db0313709b3c333189e89b43c8f2027fee1f888e45ed8f8e19f",
+    "../m1/rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94",
+    "../m2/agave.py": "354bae9d0d631a4a9e3351c49e2dbab73330ed6c6a6984c6460f5a376c58244e",
+    "../m2/bank.py": "a31763bdb473258b8922b641f912d480cdde1026024f4c7d854abeaa3e4b5e23",
+    "../m2/cases.py": "1eb41bbbf041827a514650394f833a3b98be305f5025f08dce97fb9871fd3ec8",
+    "../m3/bank.py": "5f17b6392b83460f9f30658d6262cdd0799f21e1b7a86df12e4aec3049f11aaa",
+    "../m3/cases.py": "daf04439ca51c9252b5b400a3e556b49b50138da5ca07852305428b6a9190e4f",
+    "../m3/sbpf.py": "3149d080425f99c3a8d1645feee44dff4bcd0b05d17a20d3aa79a30a20ce38cf",
+    "agave/Cargo.lock": "67e23f005d9a1bdfe34c8fa0632ff74e13a44c55bbddb20f3fde657fc8fb8ad0",
+    "agave/Cargo.toml": "36d159bec76f17a5b8f641ddf004e39a59b4e52908f2c8d318696988cb54d758",
+    "agave/src/main.rs": "c05e6448bde56b6113b0dee3336e09c35b962ed83de65078463963a178ef4bbf",
+    "bank.py": "3bfc9179893a6be967d5eb1d1fb7acd321fd3e0a99e5bcd90e6d25d48f8c4927",
+    "ledger.py": "53506fa790eb66117fb0b52fd763e2d15dc351480d1ef05dd35f0fef8510c7db",
+    "replay.py": "00101d3976b161b479f4531d4fdbf3eeb2892e5b970c23df221a3511623b4bcd"
+  }
+}

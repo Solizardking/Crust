@@ -1,0 +1,1683 @@
+{
+  "schema": "crust/cv16-invoke-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
+  "random_transactions": 700,
+  "unsupported_here": 0,
+  "account_comparisons": 7812,
+  "differences": 0,
+  "transactions": 938,
+  "failed": 370,
+  "facts_sha256": "c00c5ca35438acd9fcca6de09e398769c47d8cf3e7009b302fe24ff6efe03e98",
+  "cases": [
+    {
+      "case": "a call that does nothing/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 984
+    },
+    {
+      "case": "the height in each program/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 107
+    },
+    {
+      "case": "the callee sees what the caller wrote, and the caller what the callee wrote/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "lamports moved by the callee/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1002
+    },
+    {
+      "case": "lamports moved before the call/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 998
+    },
+    {
+      "case": "lamports moved before the call, and only one account in it/c",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 988
+    },
+    {
+      "case": "lamports half moved in accounts that are not in the call/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 994
+    },
+    {
+      "case": "the callee loses lamports/c",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 987
+    },
+    {
+      "case": "the caller takes lamports before the call/c",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountLamportSpend)",
+      "fee": 5000,
+      "units": 983
+    },
+    {
+      "case": "the caller changes a read-only account before the call/c",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyLamportChange)",
+      "fee": 5000,
+      "units": 983
+    },
+    {
+      "case": "the callee makes its account longer/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the callee makes its account shorter/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the callee makes its account empty/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the callee makes its account as long as it can be/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the callee makes its account too long/c",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 985
+    },
+    {
+      "case": "the callee makes an account longer, and the caller reads the new part/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 994
+    },
+    {
+      "case": "the callee makes an account shorter, and the caller reads the old part/c",
+      "status": "failed",
+      "error": "InstructionError(0, AccountDataTooSmall)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a callee makes its own account longer twice/c",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 2011
+    },
+    {
+      "case": "the caller changes a length before the call, in both places/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the caller changes a length before the call, only in the input/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the caller changes a length before the call, only in its list/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the caller changes a length before the call, shorter in both places/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the caller changes a length before the call, too long in its list/c",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 981
+    },
+    {
+      "case": "the caller changes the length of an account that it may not change/c",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 978
+    },
+    {
+      "case": "the caller changes the length of a read-only account/c",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 978
+    },
+    {
+      "case": "an account given to the callee/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1009
+    },
+    {
+      "case": "the caller writes to an account that it gave away/c",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "the caller writes to an account that it gave away without the call/c",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 999
+    },
+    {
+      "case": "an account with data given to the callee/c",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 990
+    },
+    {
+      "case": "the callee gives an account to the caller/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1005
+    },
+    {
+      "case": "a signer that did not sign/c",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a read-only account made writable/c",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a writable account made read-only/c",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "an account twice, read-only first/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 987
+    },
+    {
+      "case": "a signer passed on/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 988
+    },
+    {
+      "case": "a program that the caller does not have/c",
+      "status": "failed",
+      "error": "InstructionError(1, MissingAccount)",
+      "fee": 5000,
+      "units": 973
+    },
+    {
+      "case": "an account that the caller does not have/c",
+      "status": "failed",
+      "error": "InstructionError(1, MissingAccount)",
+      "fee": 5000,
+      "units": 973
+    },
+    {
+      "case": "an account that the transaction does not name/c",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a program that the transaction does not name/c",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a program that the transaction does not name, and a signer that did not sign/c",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an empty list/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 974
+    },
+    {
+      "case": "an empty list where the input starts/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an account that is not in the list/c",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a wallet called like a program/c",
+      "status": "failed",
+      "error": "InstructionError(0, UnsupportedProgramId)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an account of the caller called like a program/c",
+      "status": "failed",
+      "error": "InstructionError(0, UnsupportedProgramId)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "the native loader/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a program passed on, and a program that reads it/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 996
+    },
+    {
+      "case": "the callee returns an error/c",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(7))",
+      "fee": 5000,
+      "units": 988
+    },
+    {
+      "case": "the callee divides by zero/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a syscall of the callee fails/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 994
+    },
+    {
+      "case": "the callee uses all units/c",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "nine programs deep/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 7986
+    },
+    {
+      "case": "ten programs deep/c",
+      "status": "failed",
+      "error": "InstructionError(0, CallDepth)",
+      "fee": 5000,
+      "units": 8903
+    },
+    {
+      "case": "a program called again by its callee/c",
+      "status": "failed",
+      "error": "InstructionError(0, ReentrancyNotAllowed)",
+      "fee": 5000,
+      "units": 1957
+    },
+    {
+      "case": "a program called again after it ended/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3931
+    },
+    {
+      "case": "64 instructions/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 62059
+    },
+    {
+      "case": "65 instructions/c",
+      "status": "failed",
+      "error": "InstructionError(0, MaxInstructionTraceLengthExceeded)",
+      "fee": 5000,
+      "units": 63033
+    },
+    {
+      "case": "a transfer/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1124
+    },
+    {
+      "case": "a transfer that the wallet cannot pay/c",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "units": 1118
+    },
+    {
+      "case": "a transfer without the signature/c",
+      "status": "failed",
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 5000,
+      "units": 1118
+    },
+    {
+      "case": "an account at a derived address/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1127
+    },
+    {
+      "case": "the longest account that a call can create/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1127
+    },
+    {
+      "case": "an account too long for a call/c",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 1118
+    },
+    {
+      "case": "a derived address without its seeds/c",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a derived address with other seeds/c",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an address derived by another program/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1946
+    },
+    {
+      "case": "a derived signer passed to the next program/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 2100
+    },
+    {
+      "case": "16 signers/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 985
+    },
+    {
+      "case": "17 signers/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 972
+    },
+    {
+      "case": "17 seeds/c",
+      "status": "failed",
+      "error": "InstructionError(0, MaxSeedLengthExceeded)",
+      "fee": 5000,
+      "units": 971
+    },
+    {
+      "case": "a seed of 33 bytes/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 971
+    },
+    {
+      "case": "seeds without an address/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 971
+    },
+    {
+      "case": "a wrong key in the list/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a wrong owner in the list/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "wrong lamports in the list/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "wrong data in the list/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a list in the input/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a list that ends where the input starts/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a list at an odd address/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a signer flag of 2/c",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidArgument)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a writable flag of 2/c",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidArgument)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "10,241 bytes of data/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 999
+    },
+    {
+      "case": "10,240 bytes of data/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1045
+    },
+    {
+      "case": "255 accounts/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1014
+    },
+    {
+      "case": "256 accounts/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 974
+    },
+    {
+      "case": "a list of 255/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1102
+    },
+    {
+      "case": "a list of 256/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1015
+    },
+    {
+      "case": "units for an account of 249 bytes/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 974
+    },
+    {
+      "case": "units for an account of 250 bytes/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 976
+    },
+    {
+      "case": "units for an account of 2499 bytes/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 992
+    },
+    {
+      "case": "units for an account of 2500 bytes/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 994
+    },
+    {
+      "case": "945 units left for a call/c",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "949 units left for a call/c",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "958 units left for a call/c",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "2000 units left for a call/c",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 198959
+    },
+    {
+      "case": "20 MiB: 80 bytes in two programs/c",
+      "status": "processed",
+      "error": null,
+      "fee": 15000,
+      "units": 1290
+    },
+    {
+      "case": "20 MiB: 81 bytes in two programs/c",
+      "status": "failed",
+      "error": "InstructionError(2, MaxAccountsDataAllocationsExceeded)",
+      "fee": 15000,
+      "units": 1288
+    },
+    {
+      "case": "a call that does nothing/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 989
+    },
+    {
+      "case": "the height in each program/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 107
+    },
+    {
+      "case": "the callee sees what the caller wrote, and the caller what the callee wrote/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "lamports moved by the callee/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1007
+    },
+    {
+      "case": "lamports moved before the call/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1003
+    },
+    {
+      "case": "lamports moved before the call, and only one account in it/rust",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 993
+    },
+    {
+      "case": "lamports half moved in accounts that are not in the call/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 999
+    },
+    {
+      "case": "the callee loses lamports/rust",
+      "status": "failed",
+      "error": "InstructionError(0, UnbalancedInstruction)",
+      "fee": 5000,
+      "units": 992
+    },
+    {
+      "case": "the caller takes lamports before the call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountLamportSpend)",
+      "fee": 5000,
+      "units": 988
+    },
+    {
+      "case": "the caller changes a read-only account before the call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyLamportChange)",
+      "fee": 5000,
+      "units": 988
+    },
+    {
+      "case": "the callee makes its account longer/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the callee makes its account shorter/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the callee makes its account empty/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the callee makes its account as long as it can be/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the callee makes its account too long/rust",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 990
+    },
+    {
+      "case": "the callee makes an account longer, and the caller reads the new part/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 999
+    },
+    {
+      "case": "the callee makes an account shorter, and the caller reads the old part/rust",
+      "status": "failed",
+      "error": "InstructionError(0, AccountDataTooSmall)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a callee makes its own account longer twice/rust",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 2021
+    },
+    {
+      "case": "the caller changes a length before the call, in both places/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the caller changes a length before the call, only in the input/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the caller changes a length before the call, only in its list/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the caller changes a length before the call, shorter in both places/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1000
+    },
+    {
+      "case": "the caller changes a length before the call, too long in its list/rust",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 986
+    },
+    {
+      "case": "the caller changes the length of an account that it may not change/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 983
+    },
+    {
+      "case": "the caller changes the length of a read-only account/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 983
+    },
+    {
+      "case": "an account given to the callee/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1014
+    },
+    {
+      "case": "the caller writes to an account that it gave away/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ExternalAccountDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "the caller writes to an account that it gave away without the call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 1004
+    },
+    {
+      "case": "an account with data given to the callee/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ModifiedProgramId)",
+      "fee": 5000,
+      "units": 995
+    },
+    {
+      "case": "the callee gives an account to the caller/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1010
+    },
+    {
+      "case": "a signer that did not sign/rust",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a read-only account made writable/rust",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a writable account made read-only/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ReadonlyDataModified)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "an account twice, read-only first/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 992
+    },
+    {
+      "case": "a signer passed on/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 993
+    },
+    {
+      "case": "a program that the caller does not have/rust",
+      "status": "failed",
+      "error": "InstructionError(1, MissingAccount)",
+      "fee": 5000,
+      "units": 973
+    },
+    {
+      "case": "an account that the caller does not have/rust",
+      "status": "failed",
+      "error": "InstructionError(1, MissingAccount)",
+      "fee": 5000,
+      "units": 973
+    },
+    {
+      "case": "an account that the transaction does not name/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a program that the transaction does not name/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a program that the transaction does not name, and a signer that did not sign/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an empty list/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 974
+    },
+    {
+      "case": "an empty list where the input starts/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an account that is not in the list/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MissingAccount)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a wallet called like a program/rust",
+      "status": "failed",
+      "error": "InstructionError(0, UnsupportedProgramId)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an account of the caller called like a program/rust",
+      "status": "failed",
+      "error": "InstructionError(0, UnsupportedProgramId)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "the native loader/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a program passed on, and a program that reads it/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1001
+    },
+    {
+      "case": "the callee returns an error/rust",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(7))",
+      "fee": 5000,
+      "units": 993
+    },
+    {
+      "case": "the callee divides by zero/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a syscall of the callee fails/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 999
+    },
+    {
+      "case": "the callee uses all units/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "nine programs deep/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8045
+    },
+    {
+      "case": "ten programs deep/rust",
+      "status": "failed",
+      "error": "InstructionError(0, CallDepth)",
+      "fee": 5000,
+      "units": 8972
+    },
+    {
+      "case": "a program called again by its callee/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ReentrancyNotAllowed)",
+      "fee": 5000,
+      "units": 1967
+    },
+    {
+      "case": "a program called again after it ended/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3951
+    },
+    {
+      "case": "64 instructions/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 62374
+    },
+    {
+      "case": "65 instructions/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MaxInstructionTraceLengthExceeded)",
+      "fee": 5000,
+      "units": 63353
+    },
+    {
+      "case": "a transfer/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1124
+    },
+    {
+      "case": "a transfer that the wallet cannot pay/rust",
+      "status": "failed",
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "units": 1118
+    },
+    {
+      "case": "a transfer without the signature/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 5000,
+      "units": 1118
+    },
+    {
+      "case": "an account at a derived address/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1127
+    },
+    {
+      "case": "the longest account that a call can create/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1127
+    },
+    {
+      "case": "an account too long for a call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidRealloc)",
+      "fee": 5000,
+      "units": 1118
+    },
+    {
+      "case": "a derived address without its seeds/rust",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a derived address with other seeds/rust",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "an address derived by another program/rust",
+      "status": "failed",
+      "error": "InstructionError(0, PrivilegeEscalation)",
+      "fee": 5000,
+      "units": 1951
+    },
+    {
+      "case": "a derived signer passed to the next program/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 2105
+    },
+    {
+      "case": "16 signers/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 993
+    },
+    {
+      "case": "17 signers/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 980
+    },
+    {
+      "case": "17 seeds/rust",
+      "status": "failed",
+      "error": "InstructionError(0, MaxSeedLengthExceeded)",
+      "fee": 5000,
+      "units": 977
+    },
+    {
+      "case": "a seed of 33 bytes/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 976
+    },
+    {
+      "case": "seeds without an address/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 976
+    },
+    {
+      "case": "a wrong key in the list/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a wrong owner in the list/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "wrong lamports in the list/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "wrong data in the list/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a list in the input/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a list that ends where the input starts/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a list at an odd address/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a signer flag of 2/rust",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidArgument)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "a writable flag of 2/rust",
+      "status": "failed",
+      "error": "InstructionError(0, InvalidArgument)",
+      "fee": 5000,
+      "units": 968
+    },
+    {
+      "case": "10,241 bytes of data/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 999
+    },
+    {
+      "case": "10,240 bytes of data/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1045
+    },
+    {
+      "case": "255 accounts/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1033
+    },
+    {
+      "case": "256 accounts/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 993
+    },
+    {
+      "case": "a list of 255/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1167
+    },
+    {
+      "case": "a list of 256/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1081
+    },
+    {
+      "case": "units for an account of 249 bytes/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 974
+    },
+    {
+      "case": "units for an account of 250 bytes/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 976
+    },
+    {
+      "case": "units for an account of 2499 bytes/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 992
+    },
+    {
+      "case": "units for an account of 2500 bytes/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 994
+    },
+    {
+      "case": "945 units left for a call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "949 units left for a call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "958 units left for a call/rust",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "2000 units left for a call/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 198964
+    },
+    {
+      "case": "20 MiB: 80 bytes in two programs/rust",
+      "status": "processed",
+      "error": null,
+      "fee": 15000,
+      "units": 1295
+    },
+    {
+      "case": "20 MiB: 81 bytes in two programs/rust",
+      "status": "failed",
+      "error": "InstructionError(2, MaxAccountsDataAllocationsExceeded)",
+      "fee": 15000,
+      "units": 1293
+    },
+    {
+      "case": "addresses: create with no seeds",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with no seeds",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3034
+    },
+    {
+      "case": "addresses: create with one seed",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with one seed",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with an empty seed",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with an empty seed",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with a seed of 32 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with a seed of 32 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 6034
+    },
+    {
+      "case": "addresses: create with a seed of 33 bytes",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1521
+    },
+    {
+      "case": "addresses: find with a seed of 33 bytes",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1522
+    },
+    {
+      "case": "addresses: create with 15 seeds",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with 15 seeds",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with 16 seeds",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with 16 seeds",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 384034
+    },
+    {
+      "case": "addresses: create with 17 seeds",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1521
+    },
+    {
+      "case": "addresses: find with 17 seeds",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1522
+    },
+    {
+      "case": "addresses: create with seed 0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 0",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 7534
+    },
+    {
+      "case": "addresses: create with seed 1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 1",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 2",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 2",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 3",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 3",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 4",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 4",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 4534
+    },
+    {
+      "case": "addresses: create with seed 5",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 5",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 6",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 6",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3034
+    },
+    {
+      "case": "addresses: create with seed 7",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 7",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 4534
+    },
+    {
+      "case": "addresses: create with seed 8",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 8",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 9",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 9",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 10",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 10",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1534
+    },
+    {
+      "case": "addresses: create with seed 11",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1533
+    },
+    {
+      "case": "addresses: find with seed 11",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3034
+    },
+    {
+      "case": "addresses: next to each other",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 3024
+    },
+    {
+      "case": "addresses: overlapping at the end",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 3022
+    },
+    {
+      "case": "addresses: the bump first",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1524
+    },
+    {
+      "case": "addresses: the bump at the start",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1522
+    }
+  ],
+  "signatures_checked": false,
+  "full_runtime_execution": false,
+  "voting": false
+}

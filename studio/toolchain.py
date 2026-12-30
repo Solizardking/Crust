@@ -291,9 +291,9 @@ TOOLS = [
     _tool("crust_compiler_info", "Describe Crust compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability, and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF). Not a general-purpose SVM compiler; includes Crustium research-prototype status."),
     _tool("crust_launch_discovery", "Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example. Devnet / TEST ONLY / no real funds; mainnet NO-GO. Live public listing when reachable, otherwise a labeled snapshot. No signing, broadcasting, wallet or deployment.", open_world=True),
     _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
-    _tool("crust_oracle_status", "Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price).", {}),
+    _tool("crust_oracle_status", "Read-only Percolator M28 Devnet market status from the public #1292 status service: state, freshness, program readback and sampling. Unknown when stale; no price fallback; mainnet false.", {}),
     _tool("crust_observer_status", "Read-only health and lag status from fixed https://observer.crust.trade endpoints (RPC observer, not consensus).", {}),
-    _tool("crust_validator_capabilities", "Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control).", {}),
+    _tool("crust_validator_capabilities", "Read-only CV-17 evidence: 23/44 syscalls and the 168/168 scoped block replay receipt. Whole bank, voting and consensus are not qualified.", {}),
     _tool("crust_launchpad_status", "Read-only Launchpad evidence separating live devnet site, research .crust artifact, and prior mainnet curve (NO-GO mainnet).", {}),
     _tool("crust_developer_leaderboard", "Read-only public GitHub developer leaderboard from bounty.crust.trade with dated snapshot fallback.", {
         "limit": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Maximum contributors to return (1-50, default 20)."},
@@ -303,7 +303,8 @@ from studio import farm_preview
 from studio import imp_preview
 TOOLS += farm_preview.tools()
 TOOLS += imp_preview.tools()
-from studio import discovery_preview, evidence_mcp
+from studio import discovery_preview, evidence_mcp, stack_mcp
+TOOLS += stack_mcp.tools()
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile"})
 
@@ -343,6 +344,16 @@ def call_tool(name: str, args: dict) -> dict:
         return discovery_preview.compiler_info()
     if name == "crust_launch_discovery":
         return discovery_preview.launch_discovery()
+    if name == "crust_amm_quote_preview":
+        return stack_mcp.amm_quote_preview(args)
+    if name == "crust_amm_evidence":
+        return stack_mcp.amm_evidence()
+    if name == "crust_proof_receipt":
+        return stack_mcp.proof_receipt(args)
+    if name == "crust_lean_check_receipt":
+        return stack_mcp.lean_check_receipt(args)
+    if name == "crust_agent_kit":
+        return stack_mcp.agent_kit()
     if name == "crust_oracle_status":
         return evidence_mcp.oracle_status()
     if name == "crust_observer_status":

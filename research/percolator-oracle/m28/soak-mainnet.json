@@ -1,0 +1,47 @@
+{
+ "schema": "crust/percolator-oracle-m28-soak/v1",
+ "scope": "private loopback cluster with Devnet's features and Pyth programs; live signed prices; test tokens; no public transaction",
+ "validator": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)",
+ "elf": {
+  "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "bytes": 1361688,
+  "sbpf": 3,
+  "tools": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3 -- --locked"
+ },
+ "source": "mainnet",
+ "seconds": 368,
+ "asked": 347,
+ "answers": {
+  "21": 15,
+  "27": 290,
+  "open": 42
+ },
+ "open_percent": 12.1,
+ "cranks": 353,
+ "fees_lamports": 225000,
+ "prices": [
+  {
+   "publish_time": 1798658797,
+   "age_when_fetched": 14.0,
+   "age_in_the_market": 17.2
+  },
+  {
+   "publish_time": 1798658955,
+   "age_when_fetched": 13.2,
+   "age_in_the_market": 17.5
+  },
+  {
+   "publish_time": 1798659009,
+   "age_when_fetched": 12.8,
+   "age_in_the_market": 15.8
+  },
+  {
+   "publish_time": 1798659117,
+   "age_when_fetched": 7.0,
+   "age_in_the_market": 10.7
+  }
+ ],
+ "transactions": 67,
+ "refused_transactions": 0,
+ "repeated_in_litesvm": 35
+}

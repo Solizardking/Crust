@@ -1,0 +1,15 @@
+{
+  "schema": "crust/percolator-m22-sdk-check/v1",
+  "sdk": "pyth-solana-receiver-sdk 1.1.0",
+  "accounts": 4073,
+  "decoded alike": 4019,
+  "the SDK alone would accept a time in the future": 834,
+  "refused by both": 42,
+  "refused here only": 12,
+  "refused_here_only_because": {
+    "another length": 4,
+    "nonzero unused byte": 5,
+    "not Full": 3
+  },
+  "differences": 0
+}

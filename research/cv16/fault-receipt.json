@@ -1,0 +1,240 @@
+{
+  "schema": "crust/cv16-fault-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
+  "random_programs": 200,
+  "account_comparisons": 757,
+  "differences": 0,
+  "transactions": 632,
+  "failed": 162,
+  "facts_sha256": "f318338dc8c69fb4e3f22db7079f8b878e647ffc6f085cd807738ee4d6461418",
+  "cases": [
+    {
+      "case": "div32 by zero",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "div32 by seven",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "div32 by 1 << 32",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "mod32 by zero",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "mod32 by seven",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "mod32 by 1 << 32",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "div64 by zero",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "div64 by seven",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "div64 by 1 << 32",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "mod64 by zero",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "mod64 by seven",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "mod64 by 1 << 32",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 8
+    },
+    {
+      "case": "a write before the fault",
+      "status": "failed",
+      "error": "InstructionError(1, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "nothing runs after the fault",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "a transfer before the fault",
+      "status": "failed",
+      "error": "InstructionError(1, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 203000
+    },
+    {
+      "case": "a transfer after the fault",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 203000
+    },
+    {
+      "case": "the last unit",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a syscall that costs too much",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "a loop that never ends",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "one instruction uses the units of two",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 250004
+    },
+    {
+      "case": "the second instruction finds too few left",
+      "status": "failed",
+      "error": "InstructionError(1, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "both use everything",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "one unit left for the second",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 400307
+    },
+    {
+      "case": "a loop takes what the others left",
+      "status": "failed",
+      "error": "InstructionError(1, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 600000
+    },
+    {
+      "case": "nothing is left for the second",
+      "status": "failed",
+      "error": "InstructionError(1, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 400000
+    },
+    {
+      "case": "the units that the program sees",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 260
+    },
+    {
+      "case": "seven programs use the most a transaction can",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1400000
+    },
+    {
+      "case": "an eighth program finds nothing",
+      "status": "failed",
+      "error": "InstructionError(7, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 1400000
+    },
+    {
+      "case": "a transfer finds nothing",
+      "status": "failed",
+      "error": "InstructionError(7, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 1400000
+    },
+    {
+      "case": "a transfer finds one unit too few",
+      "status": "failed",
+      "error": "InstructionError(7, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 1400000
+    },
+    {
+      "case": "a transfer finds just enough",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 1400000
+    }
+  ],
+  "signatures_checked": false,
+  "full_runtime_execution": false,
+  "voting": false
+}

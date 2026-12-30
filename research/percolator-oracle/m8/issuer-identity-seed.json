@@ -1,0 +1,69 @@
+{
+  "schema": "crust/m8-issuer-identity-seed/v1",
+  "observed_on": "2026-12-29",
+  "scope": "Subset of issuer-published Solana mint identities, not entire Sunrise or Raydium inventory; no market or price qualification.",
+  "issuer": "Backpack Securities",
+  "entries": [
+    {
+      "symbol": "NVDA",
+      "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+      "source": "https://learn.backpack.exchange/blog/tokenized-nvidia-nvda",
+      "asset_class": "tokenized_equity",
+      "issuer_publication_reviewed": true,
+      "rpc_corroborated": false,
+      "sunrise_listing_verified": false,
+      "raydium_pool_verified": false
+    },
+    {
+      "symbol": "AAPL",
+      "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+      "source": "https://learn.backpack.exchange/blog/tokenized-apple-aapl",
+      "asset_class": "tokenized_equity",
+      "issuer_publication_reviewed": true,
+      "rpc_corroborated": false,
+      "sunrise_listing_verified": false,
+      "raydium_pool_verified": false
+    },
+    {
+      "symbol": "META",
+      "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+      "source": "https://learn.backpack.exchange/blog/tokenized-meta-platforms-meta",
+      "asset_class": "tokenized_equity",
+      "issuer_publication_reviewed": true,
+      "rpc_corroborated": false,
+      "sunrise_listing_verified": false,
+      "raydium_pool_verified": false
+    },
+    {
+      "symbol": "BLK",
+      "mint": "BLKKYfF41c6xRPrtX1rdYbxLE1xxEdZUnxQsB5hcZ8Nf",
+      "source": "https://learn.backpack.exchange/blog/tokenized-blackrock-blk",
+      "asset_class": "tokenized_equity",
+      "issuer_publication_reviewed": true,
+      "rpc_corroborated": false,
+      "sunrise_listing_verified": false,
+      "raydium_pool_verified": false
+    },
+    {
+      "symbol": "MSTR",
+      "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+      "source": "https://learn.backpack.exchange/blog/tokenized-strategy-mstr",
+      "asset_class": "tokenized_equity",
+      "issuer_publication_reviewed": true,
+      "rpc_corroborated": false,
+      "sunrise_listing_verified": false,
+      "raydium_pool_verified": false
+    },
+    {
+      "symbol": "IONQ",
+      "mint": "NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF",
+      "source": "https://learn.backpack.exchange/blog/tokenized-ionq",
+      "asset_class": "tokenized_equity",
+      "issuer_publication_reviewed": true,
+      "rpc_corroborated": false,
+      "sunrise_listing_verified": false,
+      "raydium_pool_verified": false
+    }
+  ],
+  "complete": false
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "crust/m20-fictional-readonly-runtime-gate/v1",
+  "elf_bytes": 1208,
+  "elf_sha256": "560890c4ddf57c610a3a3b24eb4f7dbed070d78b56e2e72c442d9d10b4bf7651",
+  "runtime": "Solders 0.29.0",
+  "ordinary_cases": 128,
+  "runtime_clock_boundary": [
+    {
+      "runtime_time": 1030,
+      "accepted": true
+    },
+    {
+      "runtime_time": 1031,
+      "accepted": false
+    }
+  ],
+  "cu_min": 245,
+  "cu_max": 245,
+  "case_digest": "695f24acd1709ccc4e86f45a88bfeb65f8123eedb864270c647a034a7d1c66cd",
+  "no_instruction_data": true,
+  "local_runtime_clock_syscall": true,
+  "runtime_metadata_identity_guard_present": true,
+  "provider_authenticated": false,
+  "fixture_accounts_seeded": true,
+  "actual_market_integration": false,
+  "compiled_byte_proof": false,
+  "settlement_eligible": false
+}

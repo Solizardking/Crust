@@ -1,0 +1,103 @@
+{
+ "schema": "crust/oracle-devnet-manifest/v1",
+ "verdict": "NO-GO",
+ "read_on": "2026-12-30",
+ "cluster": {
+  "name": "devnet",
+  "genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+ },
+ "program": {
+  "source": "https://github.com/aeyakovenko/percolator-prog",
+  "commit": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+  "cargo_lock_sha256": "bb321765510bfc99ba793f7de118baa23d628f41747348509a615e28c629371f",
+  "build": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3, --locked, on Linux x86-64",
+  "elf_sha256": "ac0907b074dc992508bb04e1efafd10f2ef2c84891cddbb385e1908539b7627a",
+  "elf_bytes": 1354568,
+  "sbpf": 3,
+  "loader": "BPFLoaderUpgradeab1e11111111111111111111111"
+ },
+ "not_deployable": {
+  "elf_sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+  "sbpf": 0,
+  "why": "SIMD-0500 (B8JJXCy5amZyWG9r7EnUYLwzXSXTxG7GZ1qZ1qggo83g), active on Devnet since slot 528768000"
+ },
+ "price": {
+  "product": "Pyth Core",
+  "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+  "account": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+  "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+  "max_age_seconds": 30,
+  "max_confidence_bps": 50
+ },
+ "test_sol": {
+  "program_data_rent": 3.488458075,
+  "limit_proposed": 4,
+  "approved_limit": null
+ },
+ "gates": {
+  "build repeats on one host": {
+   "status": "passed",
+   "evidence": "two folders, same bytes"
+  },
+  "build repeats on another host": {
+   "status": "not_run",
+   "evidence": null
+  },
+  "v3 file equals the model of M24": {
+   "status": "passed",
+   "evidence": "v3-receipt.json: 36,000 random cranks and the 27 transactions of M24"
+  },
+  "loader of Devnet's feature set takes the file": {
+   "status": "passed",
+   "evidence": "rehearsal.json"
+  },
+  "market set up with signed transactions and a live signed price": {
+   "status": "passed",
+   "evidence": "rehearsal.json"
+  },
+  "rehearsal repeated by somebody else": {
+   "status": "not_run",
+   "evidence": null
+  },
+  "price rule of M22 inside the program": {
+   "status": "not_met",
+   "evidence": "The market's own rules apply. After 60 slots without a new price it accepts a crank with an old one and uses its own average"
+  },
+  "a source of fresh prices on Devnet": {
+   "status": "not_met",
+   "evidence": "Devnet's own price was 13 to 50 minutes old. relay.py can hand on mainnet prices, about one a minute, but nobody runs it"
+  },
+  "market with positions, funding, settlement and liquidation": {
+   "status": "not_run",
+   "evidence": null
+  },
+  "signer set and receiver confirmed by a second server": {
+   "status": "not_run",
+   "evidence": null
+  },
+  "independent security review": {
+   "status": "not_run",
+   "evidence": null
+  },
+  "hosted checks": {
+   "status": "not_run",
+   "evidence": "GitHub account locked for billing"
+  },
+  "owner approval for deployment": {
+   "status": "not_given",
+   "evidence": null
+  },
+  "owner approval for the market": {
+   "status": "not_given",
+   "evidence": null
+  }
+ },
+ "observed": {
+  "program_id": null,
+  "program_data": null,
+  "upgrade_authority": null,
+  "market": null,
+  "asset_index": null,
+  "deployment_transaction": null
+ }
+}

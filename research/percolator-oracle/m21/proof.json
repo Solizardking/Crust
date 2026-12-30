@@ -1,0 +1,14 @@
+{
+  "schema": "crust/m21-clock-suffix-proof/v1",
+  "elf_sha256": "3b589d8530f9b32d7d57d68b9a0176ee9a32bc492269eb75a832b088850b65cc",
+  "start_pc": 207,
+  "z3": "5.5.0",
+  "fixed_capture": "7b000269381c0d1bbe92ec81e7e4c79f7c9cafc84570864b19649393765bffd0",
+  "clock_result_and_timestamp_symbolic": true,
+  "status": "proved",
+  "paths": 5,
+  "queries_unsat": 5,
+  "full_adapter_proof": false,
+  "syscall_semantics_proved": false,
+  "provider_authenticated": false
+}

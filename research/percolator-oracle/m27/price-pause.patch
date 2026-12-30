@@ -1,0 +1,572 @@
+diff --git a/src/v16_program.rs b/src/v16_program.rs
+index 9a1a2880..5f45263c 100644
+--- a/src/v16_program.rs
++++ b/src/v16_program.rs
+@@ -91,6 +91,10 @@ pub mod constants {
+     pub const ORACLE_LEG_CAP: usize = 3;
+     pub const ORACLE_MODE_MANUAL: u8 = 0;
+     pub const ORACLE_MODE_HYBRID_AFTER_HOURS: u8 = 1;
++    /// Crust price pause: the only soft-stale window a feed may be configured with. It never ends.
++    pub const NO_AFTER_HOURS_SLOTS: u64 = u64::MAX;
++    /// Crust price pause: the widest confidence interval, 0.5% of the price.
++    pub const MAX_CONF_FILTER_BPS: u16 = 50;
+     pub const ORACLE_MODE_EWMA_MARK: u8 = 2;
+     pub const ORACLE_MODE_AUTH_MARK: u8 = 3;
+     pub const EFFECTIVE_PRICE_PROVENANCE_AUTHENTICATED: u8 = 0;
+@@ -6471,6 +6475,59 @@ pub mod processor {
+         Ok(())
+     }
+ 
++    /// Crust price pause. A live asset has a price only while the last external report whose price
++    /// was staged is at most `max_staleness_secs` old by the runtime clock. There is no after-hours
++    /// average: `handle_configure_hybrid_oracle` admits only `NO_AFTER_HOURS_SLOTS`. The market must
++    /// also have its permissionless resolution configured, so that a feed that never returns ends in
++    /// a payout and not in a pause without end; that setting cannot be taken back. A Recovery asset
++    /// keeps the price that shutdown froze, as in `trade_resolve_matured_at_slot`.
++    fn require_current_price_view(
++        cfg: &WrapperConfigV16,
++        group: &state::MarketViewMutV16<'_>,
++        asset_index: usize,
++    ) -> ProgramResult {
++        let lifecycle = group
++            .markets
++            .get(asset_index)
++            .ok_or(PercolatorError::InvalidInstruction)?
++            .engine
++            .asset
++            .lifecycle;
++        if group.header.mode != 0 || lifecycle == ASSET_LIFECYCLE_RECOVERY {
++            return Ok(());
++        }
++        let profile = read_oracle_profile_from_view(group, cfg, asset_index)?;
++        let now = Clock::get()?.unix_timestamp;
++        if cfg.permissionless_resolve_stale_slots == 0
++            || !oracle_v16::profile_is_hybrid(&profile)
++            || profile.hybrid_soft_stale_slots != constants::NO_AFTER_HOURS_SLOTS
++            || !oracle_v16::oracle_publish_time_is_fresh(
++                profile.oracle_target_publish_time,
++                now,
++                profile.max_staleness_secs,
++            )
++        {
++            return Err(PercolatorError::OracleStale.into());
++        }
++        Ok(())
++    }
++
++    /// The same for every asset in which the account has a position. An account without positions
++    /// does not depend on a price. (The engine lets no account with a position withdraw.)
++    fn require_current_prices_for_positions_view(
++        cfg: &WrapperConfigV16,
++        group: &state::MarketViewMutV16<'_>,
++        portfolio: &percolator::PortfolioV16ViewMut<'_>,
++    ) -> ProgramResult {
++        for leg in portfolio.header.legs.iter() {
++            let leg = leg.try_to_runtime().map_err(map_v16_error)?;
++            if leg.active {
++                require_current_price_view(cfg, group, leg.asset_index as usize)?;
++            }
++        }
++        Ok(())
++    }
++
+     fn reject_permissionless_resolve_matured_live_view(
+         cfg: &WrapperConfigV16,
+         group: &state::MarketViewMutV16<'_>,
+@@ -6591,6 +6648,9 @@ pub mod processor {
+             return Err(PercolatorError::EngineLockActive.into());
+         }
+         reject_exposed_target_effective_lag_view(group, asset_index)?;
++        if asset_local_has_exposure_or_loss_state_view(group, asset_index) {
++            require_current_price_view(cfg, group, asset_index)?;
++        }
+         Ok(false)
+     }
+ 
+@@ -8644,6 +8704,9 @@ pub mod processor {
+             expect_portfolio_view_account_key(&account_b, account_b_ai.key)?;
+             expect_portfolio_view_owner(&account_a, account_a_owner_key)?;
+             expect_portfolio_view_owner(&account_b, account_b_owner_key)?;
++            require_current_price_view(&cfg, &group, asset_index_usize)?;
++            require_current_prices_for_positions_view(&cfg, &group, &account_a)?;
++            require_current_prices_for_positions_view(&cfg, &group, &account_b)?;
+             let size_abs = if size_q == i128::MIN || size_q == 0 {
+                 return Err(PercolatorError::InvalidInstruction.into());
+             } else {
+@@ -8998,6 +9061,8 @@ pub mod processor {
+             expect_portfolio_view_account_key(&account_b, account_b_ai.key)?;
+             expect_portfolio_view_owner(&account_a, account_a_owner_key)?;
+             expect_portfolio_view_owner(&account_b, account_b_owner_key)?;
++            require_current_prices_for_positions_view(&cfg, &group, &account_a)?;
++            require_current_prices_for_positions_view(&cfg, &group, &account_b)?;
+ 
+             // Pre-pass: per leg, read its oracle profile, normalize the reported print to the
+             // wrapper-accepted fee/mark basis, and build the SIGNED engine request. Reject duplicate
+@@ -9026,6 +9091,7 @@ pub mod processor {
+                 }
+                 let mut oracle_profile = read_oracle_profile_from_view(&group, &cfg, asset_index)?;
+                 reject_trade_resolve_matured_live_view(&cfg, &oracle_profile, &group, asset_index)?;
++                require_current_price_view(&cfg, &group, asset_index)?;
+                 if leg.size_q == i128::MIN || leg.size_q == 0 {
+                     return Err(PercolatorError::InvalidInstruction.into());
+                 }
+@@ -12142,6 +12208,9 @@ pub mod processor {
+                 if permissionless_resolve_matured_now_view(cfg, group) {
+                     return Err(V16Error::LockActive);
+                 }
++                if require_current_prices_for_positions_view(cfg, group, portfolio).is_err() {
++                    return Err(V16Error::LockActive);
++                }
+                 reject_lapsed_source_backing_for_conversion_view(
+                     group,
+                     portfolio,
+@@ -12303,6 +12372,9 @@ pub mod processor {
+                 if group.header.mode == 0 && permissionless_resolve_matured_now_view(cfg, group) {
+                     return Err(V16Error::LockActive);
+                 }
++                if require_current_prices_for_positions_view(cfg, group, portfolio).is_err() {
++                    return Err(V16Error::LockActive);
++                }
+                 accrue_zero_move_funding_before_position_change_view(
+                     cfg,
+                     group,
+@@ -13973,7 +14045,9 @@ pub mod processor {
+                 &oracle_leg_feeds,
+             )
+             || max_staleness_secs == 0
+-            || hybrid_soft_stale_slots == 0
++            || hybrid_soft_stale_slots != constants::NO_AFTER_HOURS_SLOTS
++            || conf_filter_bps == 0
++            || conf_filter_bps > constants::MAX_CONF_FILTER_BPS
+             || invert > 1
+         {
+             return Err(PercolatorError::InvalidInstruction.into());
+@@ -14846,6 +14920,9 @@ pub mod processor {
+                                 .get()
+                                 .saturating_add(1);
+                             oracle_profile.oracle_target_price_e6 = staged_target;
++                            // Crust price pause: the new price is not in force yet, so its time is not either.
++                            oracle_profile.oracle_target_publish_time =
++                                oracle_profile_before.oracle_target_publish_time;
+                         }
+                         let path = canonical_accrual_path_for_target_view(
+                             &mut oracle_profile,
+diff --git a/tests/crust_price_pause.rs b/tests/crust_price_pause.rs
+new file mode 100644
+index 00000000..deecc566
+--- /dev/null
++++ b/tests/crust_price_pause.rs
+@@ -0,0 +1,413 @@
++//! The Crust price pause: nothing that relies on a price happens without a fresh one.
++//!
++//! Drives the compiled program in LiteSVM with public instructions only. The price reports are made
++//! by the harness and carry no signature; signatures are the receiver program's part.
++
++#[allow(dead_code)]
++mod support;
++
++use percolator::POS_SCALE;
++use percolator_prog::ix::{BatchTradeLeg, CrankObservationHint};
++use solana_sdk::pubkey::Pubkey;
++use support::v16_svm::{MarketConfig, TxSuccess, V16Svm};
++
++const MARK: u64 = 1_000_000;
++const FEED: [u8; 32] = [0xa0; 32];
++const NEVER: u64 = u64::MAX;
++const EXIT_SLOTS: u64 = 10_000;
++/// The harness configures `max_staleness_secs` as 60.
++const LIMIT: i64 = 60;
++const START: i64 = 1_000_000;
++const UNIT: i128 = POS_SCALE as i128;
++
++type Outcome = Result<TxSuccess, String>;
++
++fn configure(env: &mut V16Svm, pyth: Pubkey, soft: u64, conf: u16) -> Outcome {
++    env.configure_hybrid_oracle(0, 1, START, 0, [FEED, [0; 32], [0; 32]], &[pyth], soft, conf)
++}
++
++/// A market whose asset 0 follows one report. Actor 0 is long and actor 1 is short; 2 is flat.
++fn market(seed: u8, soft: u64, exit: bool) -> (V16Svm, Pubkey) {
++    let config = MarketConfig { initial_price: MARK, ..MarketConfig::default() };
++    let mut env = V16Svm::new([seed; 32], config);
++    env.set_clock(1, START);
++    let pyth = env.set_pyth_price(&FEED, MARK as i64, -6, 0, START);
++    if exit {
++        env.configure_permissionless_resolve(EXIT_SLOTS, 10).expect("configure the exit");
++    }
++    configure(&mut env, pyth, soft, 50).expect("configure the feed");
++    env.top_up_insurance_domain(0, 1_000).expect("fund the insurance");
++    (env, pyth)
++}
++
++fn with_position(seed: u8, soft: u64) -> (V16Svm, Pubkey) {
++    let (mut env, pyth) = market(seed, soft, true);
++    env.trade_no_cpi(0, 1, 0, 10 * UNIT, MARK, 0).expect("open with a fresh price");
++    (env, pyth)
++}
++
++fn crank(env: &mut V16Svm, actor: usize, slot: u64, pyth: Pubkey) -> Outcome {
++    let hint = vec![CrankObservationHint { asset_index: 0, oracle_accounts: 1 }];
++    env.crank_with_oracles(actor, slot, hint, &[pyth])
++}
++
++fn batch(env: &mut V16Svm, size_q: i128, exec_price: u64) -> Outcome {
++    let market_id = env.primary_market_state().1.assets[0].market_id;
++    let leg = BatchTradeLeg { asset_index: 0, market_id, size_q, exec_price, fee_bps: 0 };
++    env.batch_trade_no_cpi(0, 1, vec![leg])
++}
++
++/// Everything that must stop, each by the route a user would take.
++fn guarded(env: &mut V16Svm, price: u64) -> Vec<(&'static str, Outcome)> {
++    vec![
++        ("open more", env.trade_no_cpi(0, 1, 0, UNIT, price, 0)),
++        ("reduce by trade", env.trade_no_cpi(0, 1, 0, -UNIT, price, 0)),
++        ("flat accounts open", env.trade_no_cpi(2, 3, 0, UNIT, price, 0)),
++        ("batch trade", batch(env, UNIT, price)),
++        ("matcher trade", env.trade_cpi(0, 1, 0, UNIT, 0, 0)),
++        ("reduce alone", env.rebalance_reduce(0, 0, POS_SCALE)),
++        ("insurance withdrawal", env.withdraw_insurance_asset_as_admin(0, 1)),
++    ]
++}
++
++/// The other side of `assert_paused`: the same calls go through, so nothing else refused them.
++fn assert_open(env: &mut V16Svm, price: u64) {
++    matcher_on(env);
++    env.trade_cpi(0, 1, 0, UNIT, 0, 0).expect("matcher trade");
++    env.trade_no_cpi(0, 1, 0, UNIT, price, 0).expect("open more");
++    env.trade_no_cpi(0, 1, 0, -UNIT, price, 0).expect("reduce by trade");
++    batch(env, UNIT, price).expect("batch trade");
++    env.withdraw_insurance_asset_as_admin(0, 1).expect("insurance withdrawal");
++    env.trade_no_cpi(2, 3, 0, UNIT, price, 0).expect("flat accounts open");
++    env.trade_no_cpi(2, 3, 0, -UNIT, price, 0).expect("and close");
++    env.rebalance_reduce(0, 0, POS_SCALE).expect("reduce alone");
++}
++
++/// A trade switches the maker's matcher off.
++fn matcher_on(env: &mut V16Svm) {
++    env.ensure_primary_matcher_enabled(1).expect("switch the matcher on");
++}
++
++fn code(outcome: &Outcome) -> Option<u32> {
++    let text = outcome.as_ref().err()?;
++    let digits = text.split("Custom(").nth(1)?;
++    digits.split(')').next()?.parse().ok()
++}
++
++fn everything(env: &V16Svm) -> (Vec<u8>, Vec<Vec<u8>>, u128) {
++    let portfolios = (0..5).map(|actor| env.primary_portfolio_data(actor)).collect();
++    (env.market_data(false), portfolios, env.token_supply_observed())
++}
++
++fn assert_paused(env: &mut V16Svm, price: u64) {
++    paused(env, price, false);
++}
++
++fn paused(env: &mut V16Svm, price: u64, catching_up: bool) {
++    matcher_on(env);
++    let before = everything(env);
++    for (name, outcome) in guarded(env, price) {
++        // 27 is OracleStale; the route inside an engine call answers 21, EngineLockActive.
++        // While the market catches up, the engine's own lock can stop the insurance first.
++        let allowed: &[u32] = match name {
++            "reduce alone" => &[21],
++            "insurance withdrawal" if catching_up => &[21, 27],
++            _ => &[27],
++        };
++        assert!(code(&outcome).is_some_and(|c| allowed.contains(&c)), "{name}: {outcome:?}");
++        assert!(everything(env) == before, "{name} changed an account");
++    }
++}
++
++#[test]
++fn trading_works_up_to_the_limit_and_stops_one_second_later() {
++    let (mut env, _) = with_position(1, NEVER);
++    env.set_clock(1, START + LIMIT);
++    assert_open(&mut env, MARK);
++    env.set_clock(1, START + LIMIT + 1);
++    assert_paused(&mut env, MARK);
++}
++
++#[test]
++fn a_new_report_reopens_the_market() {
++    let (mut env, pyth) = with_position(2, NEVER);
++    env.set_clock(3, START + 100);
++    assert_paused(&mut env, MARK);
++    let before = everything(&env);
++    assert_eq!(code(&crank(&mut env, 0, 3, pyth)), Some(27), "the old report cannot be used");
++    assert!(everything(&env) == before);
++    env.update_pyth_price(pyth, &FEED, MARK as i64, -6, 0, START + 99);
++    crank(&mut env, 0, 3, pyth).expect("a fresh report");
++    crank(&mut env, 1, 3, pyth).ok();
++    assert_open(&mut env, MARK);
++}
++
++#[test]
++fn what_needs_no_price_keeps_working() {
++    let (mut env, _) = with_position(3, NEVER);
++    env.set_clock(3, START + 5_000);
++    env.deposit_primary(0, 5).expect("add collateral to a position");
++    let before = env.token_amount(env.actors[2].destination_token);
++    env.withdraw_primary(2, 7).expect("an account without positions gets its money");
++    assert_eq!(env.token_amount(env.actors[2].destination_token), before + 7);
++    // Not a rule of this patch: the engine lets no account with a position withdraw.
++    assert_eq!(code(&env.withdraw_primary(0, 1)), Some(19));
++}
++
++/// Profit from one asset while a position in another is open: the second price must be fresh.
++#[test]
++fn profit_is_not_converted_while_another_price_is_old() {
++    let (mut env, pyth) = with_position(12, NEVER);
++    let other = [0xa1; 32];
++    let second = env.set_pyth_price(&other, MARK as i64, -6, 0, START);
++    env.configure_hybrid_oracle(1, 1, START, 0, [other, [0; 32], [0; 32]], &[second], NEVER, 50)
++        .expect("a second feed");
++    env.trade_no_cpi(0, 2, 1, UNIT, MARK, 0).expect("a position in asset 1");
++    let price = MARK + MARK / 100;
++    let hints = |count| {
++        (0..count).map(|asset_index| CrankObservationHint { asset_index, oracle_accounts: 1 }).collect::<Vec<_>>()
++    };
++    env.set_clock(2, START + 1);
++    env.update_pyth_price(pyth, &FEED, price as i64, -6, 0, START + 1);
++    env.update_pyth_price(second, &other, MARK as i64, -6, 0, START + 1);
++    let settle = |env: &mut V16Svm, slot| {
++        for _ in 0..3 {
++            for actor in [1, 0, 2] {
++                env.crank_with_oracles(actor, slot, hints(2), &[pyth, second]).ok();
++                env.crank(actor, slot, vec![]).ok();
++            }
++        }
++    };
++    settle(&mut env, 2);
++    env.trade_no_cpi(0, 1, 0, -10 * UNIT, price, 0).expect("close asset 0 with a profit");
++    settle(&mut env, 2);
++    let profit = env.primary_portfolio(0).pnl.get();
++    assert_eq!(profit, 100_000, "10 units, 1%");
++    env.set_clock(2, START + 1 + LIMIT + 1);
++    let before = everything(&env);
++    assert_eq!(code(&env.convert_released_pnl(0, profit as u128)), Some(21));
++    assert!(everything(&env) == before);
++    env.set_clock(2, START + 1 + LIMIT);
++    env.convert_released_pnl(0, profit as u128).expect("one second earlier it converts");
++    assert_eq!(env.primary_portfolio(0).pnl.get(), 0);
++}
++
++#[test]
++fn stale_cranks_never_start_working() {
++    let (mut env, pyth) = with_position(4, NEVER);
++    for (slot, seconds) in [(20, 61), (61, 70), (62, 80), (200, 200), (5_000, 3_000)] {
++        env.set_clock(slot, START + seconds);
++        let before = everything(&env);
++        assert_eq!(code(&crank(&mut env, 0, slot, pyth)), Some(27), "slot {slot}");
++        assert!(everything(&env) == before);
++        assert_paused(&mut env, MARK);
++    }
++}
++
++/// After a long outage the engine catches up a few slots per crank, and it holds a new price back
++/// until then. The new report must not count as the price before it is one.
++#[test]
++fn a_held_back_price_does_not_reopen_the_market() {
++    let price = MARK + MARK / 20;
++    for (seed, outage) in [(5, 8u64), (6, 40), (7, 400)] {
++        let (mut env, pyth) = with_position(seed, NEVER);
++        let slot = 1 + outage;
++        let now = START + LIMIT + 1 + outage as i64;
++        env.set_clock(slot, now);
++        env.update_pyth_price(pyth, &FEED, price as i64, -6, 0, now);
++        let (mut cranks, mut waits) = (0, 0);
++        loop {
++            crank(&mut env, 0, slot, pyth).expect("catch up");
++            cranks += 1;
++            let profile = env.primary_profile(0);
++            let staged = profile.oracle_target_price_e6;
++            if staged != price {
++                paused(&mut env, MARK, true);
++                waits += 1;
++            } else if env.primary_market_state().1.assets[0].slot_last == slot {
++                break;
++            }
++            assert!(cranks < 1_000, "no progress: {profile:?}");
++        }
++        crank(&mut env, 1, slot, pyth).ok();
++        let trade = env.trade_no_cpi(0, 1, 0, -UNIT, env.primary_market_state().1.assets[0].effective_price, 0);
++        println!("outage {outage} slots: {cranks} cranks, {waits} times still paused, then {trade:?}");
++        assert!(waits > 0);
++        trade.expect("open once the new price is in force");
++    }
++}
++
++#[test]
++fn unsafe_settings_are_refused() {
++    let config = MarketConfig { initial_price: MARK, ..MarketConfig::default() };
++    let mut env = V16Svm::new([8; 32], config);
++    env.set_clock(1, START);
++    let pyth = env.set_pyth_price(&FEED, MARK as i64, -6, 0, START);
++    let before = env.market_data(false);
++    for (soft, conf) in [(0, 50), (1, 50), (60, 50), (NEVER - 1, 50), (NEVER, 0), (NEVER, 51), (NEVER, u16::MAX)] {
++        assert_eq!(code(&configure(&mut env, pyth, soft, conf)), Some(9), "{soft} {conf}");
++        assert_eq!(env.market_data(false), before);
++    }
++    configure(&mut env, pyth, NEVER, 50).expect("the only allowed setting");
++}
++
++#[test]
++fn only_a_feed_and_an_exit_open_the_market() {
++    let (mut env, _) = market(9, NEVER, false);
++    assert_eq!(code(&env.trade_no_cpi(0, 1, 0, UNIT, MARK, 0)), Some(27), "no exit configured");
++    env.configure_permissionless_resolve(EXIT_SLOTS, 10).expect("configure the exit");
++    env.trade_no_cpi(0, 1, 0, UNIT, MARK, 0).expect("then it trades");
++    // Asset 1 has a price that an administrator typed in, not a feed.
++    env.configure_auth_mark(false, 1, 1, MARK).expect("administrator price");
++    assert_eq!(code(&env.trade_no_cpi(2, 3, 1, UNIT, MARK, 0)), Some(27));
++}
++
++#[test]
++fn a_feed_that_never_returns_ends_in_a_payout() {
++    let (mut env, _) = with_position(10, NEVER);
++    let held = env.token_amount(env.actors[0].destination_token);
++    env.set_clock(5_000, START + 2_000);
++    assert!(env.resolve_stale_permissionless(5_000).is_err(), "too early");
++    assert_paused(&mut env, MARK);
++    let slot = EXIT_SLOTS + 2;
++    env.set_clock(slot, START + 4_000);
++    env.resolve_stale_permissionless(slot).expect("anyone may close the market");
++    env.set_clock(slot + 20, START + 4_010);
++    for _ in 0..8 {
++        for actor in 0..2 {
++            env.close_resolved_primary_signed(actor).ok();
++        }
++    }
++    let paid = env.token_amount(env.actors[0].destination_token) - held;
++    println!("paid to the long side: {paid}");
++    assert_eq!(paid as u128, support::v16_svm::USER_DEPOSIT, "the deposit, at an unchanged price");
++}
++
++/// The unchanged upstream program, as a control: with the same old report everything goes through.
++/// Run it alone with `PERCOLATOR_FUZZ_SBF` set to that file.
++#[test]
++#[ignore = "needs the upstream program"]
++fn control_upstream_trades_on_an_old_price() {
++    let (mut env, pyth) = with_position(11, 60);
++    env.set_clock(70, START + 5_000);
++    for _ in 0..40 {
++        if crank(&mut env, 0, 70, pyth).is_err() {
++            break;
++        }
++    }
++    println!("the report is 5,000 seconds old");
++    assert_open(&mut env, MARK);
++}
++
++/// xorshift64*: the sequences are the same on every machine.
++struct Random(u64);
++
++impl Random {
++    fn below(&mut self, bound: u64) -> u64 {
++        self.0 ^= self.0 >> 12;
++        self.0 ^= self.0 << 25;
++        self.0 ^= self.0 >> 27;
++        (self.0.wrapping_mul(0x2545_F491_4F6C_DD1D) >> 33) % bound
++    }
++}
++
++/// Market bytes without the one field that the patch keeps back during catch-up: the time of the
++/// price in force. (The order of reports is decided by the time of each feed, which is compared.)
++fn comparable(env: &V16Svm) -> (percolator_prog::state::AssetOracleProfileV16, Vec<u8>, Vec<Vec<u8>>, u128) {
++    let (mut market, portfolios, supply) = everything(env);
++    let mut profile = percolator_prog::state::read_asset_oracle_profile(&market, 0).unwrap();
++    profile.oracle_target_publish_time = 0;
++    percolator_prog::state::write_asset_oracle_profile(&mut market, 0, &profile).unwrap();
++    // Asset 0 is mirrored in the market's configuration.
++    let (mut config, _) = percolator_prog::state::read_market(&market).unwrap();
++    config.oracle_target_publish_time = 0;
++    percolator_prog::state::write_wrapper_config(&mut market, &config).unwrap();
++    (profile, market, portfolios, supply)
++}
++
++/// The same random calls on this program and on upstream's. What this one accepts, upstream accepts
++/// with the same accounts afterwards. What it refuses, upstream refuses with the same error, unless
++/// the price in force is too old. Needs `PRICE_PAUSE_UPSTREAM_SBF`.
++#[test]
++#[ignore = "needs the upstream program as well"]
++fn the_only_difference_is_the_refusal_of_an_old_price() {
++    let upstream = std::env::var("PRICE_PAUSE_UPSTREAM_SBF").expect("the upstream file");
++    let shard: u64 = std::env::var("PRICE_PAUSE_SHARD").map_or(0, |s| s.parse().unwrap());
++    let runs: u64 = std::env::var("PRICE_PAUSE_RUNS").map_or(4, |s| s.parse().unwrap());
++    let (mut accepted, mut refused, mut held) = (0u64, 0u64, 0u64);
++    let mut kinds = std::collections::BTreeMap::new();
++    for run in 0..runs {
++        let mut random = Random(0x9E37_79B9_7F4A_7C15 ^ (shard * 1_000 + run + 1));
++        let seed = 100 + run as u8;
++        let (mut ours, pyth) = with_position(seed, NEVER);
++        std::env::set_var("PERCOLATOR_FUZZ_SBF", &upstream);
++        let (mut theirs, theirs_pyth) = with_position(seed, NEVER);
++        std::env::remove_var("PERCOLATOR_FUZZ_SBF");
++        let (mut slot, mut now) = (1u64, START);
++        // Every report has its own price, so the price in force names its report.
++        let mut reports = std::collections::BTreeMap::from([(MARK, START)]);
++        for step in 0..250u64 {
++            let (action, actor) = (random.below(16), random.below(4) as usize);
++            if action < 2 {
++                let slots = [1, 1, 2, 4, 12][random.below(5) as usize];
++                slot += slots;
++                now += (slots as i64 * 2).max(random.below(20) as i64);
++                ours.set_clock(slot, now);
++                theirs.set_clock(slot, now);
++                continue;
++            }
++            if action < 4 {
++                let mut price = MARK - 10_000 + random.below(20_000);
++                while reports.contains_key(&price) {
++                    price += 1;
++                }
++                let time = now - random.below(65).saturating_sub(35) as i64;
++                reports.insert(price, time);
++                ours.update_pyth_price(pyth, &FEED, price as i64, -6, 0, time);
++                theirs.update_pyth_price(theirs_pyth, &FEED, price as i64, -6, 0, time);
++                continue;
++            }
++            let effective = ours.primary_market_state().1.assets[0].effective_price;
++            let other = (actor + 1 + random.below(3) as usize) % 4;
++            let size = (random.below(6) as i128 + 1) * UNIT * if random.below(2) == 0 { 1 } else { -1 };
++            let units = random.below(3) as u128 + 1;
++            let call = |env: &mut V16Svm, pyth: Pubkey| match action {
++                4..=8 => crank(env, actor, slot, pyth),
++                9 => env.trade_no_cpi(actor, other, 0, size, effective, 0),
++                10 => {
++                    let market_id = env.primary_market_state().1.assets[0].market_id;
++                    let leg = BatchTradeLeg { asset_index: 0, market_id, size_q: size, exec_price: effective, fee_bps: 0 };
++                    env.batch_trade_no_cpi(actor, other, vec![leg])
++                }
++                11 => env.rebalance_reduce(actor, 0, units * POS_SCALE),
++                12 => env.withdraw_primary(actor, units),
++                13 => env.deposit_primary(actor, units),
++                14 => env.withdraw_insurance_asset_as_admin(0, units),
++                _ => env.convert_released_pnl(actor, 1_000_000_000),
++            };
++            let staged = ours.primary_profile(0).oracle_target_price_e6;
++            let fresh = now - reports[&staged] <= LIMIT;
++            let guarded = matches!(action, 9 | 10 | 11 | 14);
++            let before = everything(&ours);
++            let mine = call(&mut ours, pyth);
++            let name = format!("run {run} step {step} action {action} fresh {fresh}: {mine:?}");
++            *kinds.entry((action, code(&mine))).or_insert(0u64) += 1;
++            if mine.is_err() {
++                assert!(everything(&ours) == before, "changed by a refusal: {name}");
++                if !fresh && matches!(code(&mine), Some(21 | 27)) && !matches!(action, 4..=8 | 12 | 13) {
++                    held += 1;
++                    continue;
++                }
++            }
++            assert!(mine.is_err() || fresh || !guarded || action == 14, "accepted on an old price: {name}");
++            let reference = call(&mut theirs, theirs_pyth);
++            assert_eq!(code(&mine), code(&reference), "{name} but upstream {reference:?}");
++            assert_eq!(mine.is_ok(), reference.is_ok(), "{name}");
++            assert!(comparable(&ours) == comparable(&theirs), "different accounts: {name}");
++            if mine.is_ok() { accepted += 1 } else { refused += 1 }
++        }
++    }
++    println!("same {accepted} accepted, same {refused} refused, {held} stopped for an old price");
++    println!("{kinds:?}");
++    assert!(accepted > 100 && held > 20);
++}

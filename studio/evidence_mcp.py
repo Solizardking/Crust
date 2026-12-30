@@ -73,31 +73,11 @@ def _cached_fetch(url: str, fetcher=_fetch_json):
     return result
 
 
-def oracle_status() -> dict:
-    """Actual Percolator oracle qualification status. Never fabricates a live price."""
-    return {
-        "schema": "crust/mcp-oracle-status/v1",
-        "read_only": True,
-        "status": "local_private_only",
-        "public_qualified": False,
-        "qualified_for_live_execution": False,
-        "live_price_available": False,
-        "latest_milestone": {
-            "id": "M26",
-            "pr": "https://github.com/Solizardking/Crust/pull/1246",
-            "state": "draft",
-            "scope": "Private/local cluster Devnet release rehearsal only; no public deployment.",
-        },
-        "open_blockers": [
-            "Stale-source and fallback policy unresolved.",
-            "Independent ARM64 replay evidence pending.",
-            "No public deployment or live qualified price feed.",
-        ],
-        "limits": [
-            "Source authentication, runtime clock check, arithmetic proof, and market execution are separate evidence stages.",
-            "Stale or unverified oracle observations are unavailable for qualified use.",
-        ],
-    }
+def oracle_status(fetcher=None) -> dict:
+    """Current public Devnet market readback from the #1292 status service. Never fabricates a price."""
+    from studio import stack_mcp
+    return stack_mcp.oracle_status() if fetcher is None else stack_mcp.oracle_status(
+        lambda url: fetcher(url))
 
 
 def observer_status(fetcher=_fetch_json) -> dict:
@@ -127,36 +107,9 @@ def observer_status(fetcher=_fetch_json) -> dict:
 
 
 def validator_capabilities() -> dict:
-    """Current Crust Bank / CV17 validator capability summary and voting NO-GO boundary."""
-    return {
-        "schema": "crust/mcp-validator-capabilities/v1",
-        "read_only": True,
-        "voting_status": "NO-GO",
-        "latest_milestone": {
-            "id": "CV17",
-            "pr": "https://github.com/Solizardking/Crust/pull/1253",
-            "head": "fa273a5813e1b076dd96bc84606edc78a9f72ddd",
-            "state": "draft",
-        },
-        "syscalls_supported": 20,
-        "syscalls_total": 44,
-        "recent_syscalls_added": ["abort", "panic", "Clock", "Rent"],
-        "local_matching_transactions": 718,
-        "local_blocks": 17,
-        "independent_public_sampled_executions": {"matched": 1, "total": 521},
-        "devnet_shadow_gaps": {
-            "missing_syscall_before": 395,
-            "missing_syscall_after": 284,
-            "missing_prestate_before": 28,
-            "missing_prestate_after": 111,
-        },
-        "clock_receipt_sha256": "73448e1ceb695632755654dcfe3968303d193356fe64273e5339470f0bbb4098",
-        "limits": [
-            "One matched public sampled execution is not a validator or snapshot claim.",
-            "ARM64 independent replay and hosted CI remain pending.",
-            "MCP provides read-only evidence only; no node control, votes, or keys.",
-        ],
-    }
+    """CV-17 scoped evidence from committed receipts; whole bank, voting and consensus not qualified."""
+    from studio import stack_mcp
+    return stack_mcp.validator_capabilities()
 
 
 def launchpad_status() -> dict:

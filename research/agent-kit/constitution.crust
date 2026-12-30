@@ -1,0 +1,41 @@
+// M0: a local action admission record, never transfers tokens or invokes tools.
+program agent_constitution;
+
+account Constitution {
+    owner: key,
+    agent: key,
+    limit: u64,
+    spent: u64,
+    next_nonce: u64,
+    last_intent: key,
+    always owner == old(owner);
+    always spent <= limit;
+}
+
+instruction open(gate: new Constitution, owner: signer, agent: key, limit: u64) {
+    gate.owner = owner;
+    gate.agent = agent;
+    gate.limit = limit;
+    ensure gate.spent == 0;
+    ensure gate.next_nonce == 0;
+}
+
+// Only fixture tools 1 (quote) and 2 (risk calculation) may be admitted.
+// Runtime signer identity, not a caller's string. No caller-supplied clock.
+// nonce is an exact sequence number. intent binds the admitted request digest.
+instruction admit(gate: mut Constitution, agent: signer, tool: u64, nonce: u64, amount: u64, intent: key) {
+    require agent == gate.agent;
+    require tool == 1 || tool == 2;
+    require nonce == gate.next_nonce;
+    require gate.next_nonce < 18446744073709551615;
+    require amount > 0;
+    require amount <= gate.limit - gate.spent;
+    gate.spent = gate.spent + amount;
+    gate.next_nonce = gate.next_nonce + 1;
+    gate.last_intent = intent;
+    ensure gate.spent == old(gate.spent) + amount;
+    ensure gate.next_nonce == old(gate.next_nonce) + 1;
+    ensure gate.last_intent == intent;
+    ensure gate.limit == old(gate.limit);
+    ensure gate.agent == old(gate.agent);
+}

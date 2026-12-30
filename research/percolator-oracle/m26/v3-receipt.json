@@ -1,0 +1,174 @@
+{
+ "schema": "crust/percolator-oracle-m26-v3/v1",
+ "elf": {
+  "sha256": "ac0907b074dc992508bb04e1efafd10f2ef2c84891cddbb385e1908539b7627a",
+  "bytes": 1354568,
+  "sbpf": 3,
+  "tools": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3, the wrapper's own Cargo.lock"
+ },
+ "runtime": "Solders LiteSVM 0.29.0",
+ "seed": 26,
+ "m24_transactions_repeated": 27,
+ "units": [
+  {
+   "name": "not published yet",
+   "v0_units": 12684,
+   "v3_units": 12116
+  },
+  {
+   "name": "ten minutes old",
+   "v0_units": 12695,
+   "v3_units": 12127
+  },
+  {
+   "name": "other feed",
+   "v0_units": 12641,
+   "v3_units": 12078
+  },
+  {
+   "name": "other owner",
+   "v0_units": 12612,
+   "v3_units": 12050
+  },
+  {
+   "name": "partly verified",
+   "v0_units": 12608,
+   "v3_units": 12054
+  },
+  {
+   "name": "price zero",
+   "v0_units": 12653,
+   "v3_units": 12087
+  },
+  {
+   "name": "other account type",
+   "v0_units": 12606,
+   "v3_units": 12052
+  },
+  {
+   "name": "too short",
+   "v0_units": 12600,
+   "v3_units": 12048
+  },
+  {
+   "name": "first price",
+   "v0_units": 26402,
+   "v3_units": 24566
+  },
+  {
+   "name": "same price again",
+   "v0_units": 26530,
+   "v3_units": 24672
+  },
+  {
+   "name": "same price again, caller claims a far slot",
+   "v0_units": 26530,
+   "v3_units": 24672
+  },
+  {
+   "name": "older than the last price",
+   "v0_units": 13692,
+   "v3_units": 13039
+  },
+  {
+   "name": "same time with another price",
+   "v0_units": 13685,
+   "v3_units": 13033
+  },
+  {
+   "name": "wide confidence",
+   "v0_units": 13018,
+   "v3_units": 12429
+  },
+  {
+   "name": "ten minutes old, just after a good price",
+   "v0_units": 12703,
+   "v3_units": 12128
+  },
+  {
+   "name": "an asset that does not exist",
+   "v0_units": 11479,
+   "v3_units": 10956
+  },
+  {
+   "name": "no price account announced",
+   "v0_units": 11889,
+   "v3_units": 11338
+  },
+  {
+   "name": "price account missing",
+   "v0_units": 11892,
+   "v3_units": 11342
+  },
+  {
+   "name": "one price account too many",
+   "v0_units": 25306,
+   "v3_units": 23572
+  },
+  {
+   "name": "the first price is now too old",
+   "v0_units": 25523,
+   "v3_units": 23735
+  },
+  {
+   "name": "other feed, long after the last price",
+   "v0_units": 12649,
+   "v3_units": 12079
+  },
+  {
+   "name": "second price",
+   "v0_units": 26433,
+   "v3_units": 24583
+  },
+  {
+   "name": "catch up",
+   "v0_units": 524776,
+   "v3_units": 487631
+  },
+  {
+   "name": "catch up",
+   "v0_units": 524900,
+   "v3_units": 487740
+  },
+  {
+   "name": "catch up",
+   "v0_units": 446065,
+   "v3_units": 414502
+  },
+  {
+   "name": "catch up",
+   "v0_units": 52823,
+   "v3_units": 50006
+  },
+  {
+   "name": "a crank after the restart",
+   "v0_units": 26680,
+   "v3_units": 24839
+  }
+ ],
+ "random": {
+  "runs": 600,
+  "cranks": 36000,
+  "results": {
+   "15": 21,
+   "26": 10617,
+   "27": 2514,
+   "28": 2845,
+   "29": 1405,
+   "IllegalOwner": 1484,
+   "InvalidAccountData": 972,
+   "None": 16142
+  },
+  "accepted": {
+   "new price": 5877,
+   "same price again": 1049,
+   "own average": 9216
+  },
+  "beside_the_m22_gate": {
+   "both take the price": 3346,
+   "neither takes a new price": 30123,
+   "only the wrapper takes the price (gate: 1)": 549,
+   "only the wrapper takes the price (gate: 6006)": 1982
+  }
+ }
+}

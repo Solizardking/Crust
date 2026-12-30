@@ -1,0 +1,12 @@
+{
+  "source": "https://solana.com/developers/docs/rpc/json-structures#confirmed-blocks",
+  "retrieved": "2026-12-28",
+  "kind": "anonymized_projection_of_published_documentation_example",
+  "scope": "Three ordered balance rows from one documented successful legacy transaction; fictional labels and local slot metadata; zero reward example is outside the projection.",
+  "initial": {"fixture-a": 83925023422, "fixture-b": 321677325, "fixture-c": 1},
+  "rpc_example_projection": {
+    "parentSlot": 0,
+    "transactions": [{"version":"legacy", "transaction":{"message":{"accountKeys":["fixture-a","fixture-b","fixture-c"]}}, "meta":{"err":null,"fee":5000,"preBalances":[83925023422,321677325,1],"postBalances":[83925018422,321677325,1]}}]
+  },
+  "expected": {"fixture-a": 83925018422, "fixture-b": 321677325, "fixture-c": 1}
+}
