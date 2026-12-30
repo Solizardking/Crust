@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createClaims } from "../claims.mjs";
-import { listContributors, renderBoardSvg } from "../contributors.mjs";
+import { listContributors, publicLedgerVersion, renderBoardSvg } from "../contributors.mjs";
 import { computeTotals, createBoard, createServer } from "../server.mjs";
 
 const ROOT = new URL("../../", import.meta.url);
@@ -29,6 +29,8 @@ test("the card and the public directory name the same people with the same count
   const mine = Object.fromEntries(listContributors(read("bounties/ledger.json")).map((p) =>
     [p.github, Object.fromEntries(["paid", "accepted", "active", "conditional"].filter((k) => p[k]).map((k) => [k, p[k]]))]));
   assert.deepEqual(mine, directory);
+  assert.equal(publicLedgerVersion(read("bounties/ledger.json")), built.ledger_version);
+  assert.equal(read("site/spotlight.json").ledger_version, built.ledger_version);
 });
 
 test("open slots, bad names and private repositories are never listed", () => {
@@ -52,13 +54,16 @@ test("the card works inside GitHub's image proxy and says when it is a cached co
 });
 
 test("the card, the JSON and the page are served, and the card is never stored", async (t) => {
-  const base = await listen(t, createServer({ board: createBoard({ remote: false }), claims: createClaims({ board: null, env: {} }) }));
+  const board = createBoard({ remote: false });
+  const base = await listen(t, createServer({ board, claims: createClaims({ board: null, env: {} }) }));
   const r = await fetch(base + "/api/board.svg");
   assert.equal(r.status, 200);
   assert.match(r.headers.get("content-type"), /^image\/svg\+xml/);
   assert.match(r.headers.get("cache-control"), /no-store/);
   const people = await (await fetch(base + "/api/contributors")).json();
   assert.equal(people.count, people.contributors.length);
+  assert.equal(people.ledger_updated_at, board.state.ledger.updated_at);
+  assert.equal(people.ledger_version, publicLedgerVersion(board.state.ledger));
   assert.match(await (await fetch(base + "/contribute")).text(), /Contribute to Crust/);
   for (const p of ["/contribute.css", "/contribute.js"]) assert.equal((await fetch(base + p)).status, 200, p);
 });
