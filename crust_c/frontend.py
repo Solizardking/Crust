@@ -1178,7 +1178,7 @@ class _Typer:
         if op == "+" and ((lnode["kind"] == "lit" and lnode["value"] == 0)
                            or (rnode["kind"] == "lit" and rnode["value"] == 0)):
             common = _promote(lt, rt, line, col)
-            other = rnode if lnode["kind"] == "lit" else lnode
+            other = rnode if lnode["kind"] == "lit" and lnode["value"] == 0 else lnode
             return self._coerce(other, common, line, col)
         if op in ("&&", "||"):
             return {

@@ -117,6 +117,13 @@ uint64_t tap_sum(void) {
         ir = lower_text(self._literal_fn(literal))
         return evaluate(ir, "f", {})
 
+    def test_adding_a_literal_zero_keeps_the_other_side(self):
+        for expr, want in (("499 + 0", 499), ("0 + 499", 499), ("5 + 0U", 5), ("0ULL + 7", 7), ("0 + 0", 0), ("(3 + 0) + (0 + 4)", 7)):
+            with self.subTest(expr):
+                self.assertEqual(self._literal_value(expr), want)
+        ir = lower_text("uint64_t f(uint64_t x) { return (x + 0) * (2 + 0) + (0 + x); }\n")
+        self.assertEqual(evaluate(ir, "f", {"x": 21}), 63)
+
     def test_rejects_octal_literals(self):
         for literal in ("010", "00", "07", "010ULL", "08", "09", "077"):
             with self.subTest(literal=literal):
