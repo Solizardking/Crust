@@ -1,0 +1,496 @@
+{
+  "schema": "crust/percolator-m22-replay/v1",
+  "elf_bytes": 1704,
+  "elf_sha256": "d9e6bbd16ad61ee1202564c25c84cb5af81c0fe6f3da2e87bf683fd4d83ef05b",
+  "source_sha256": "4dbacc46442b1ec5991659e01913ce2fc63e1637010f177b44c33012a8d8d642",
+  "runtime": "solders 0.29.0",
+  "cases": [
+    {
+      "case": "accepted",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "age -1",
+      "code": 6003,
+      "return_data": null,
+      "compute_units": 250
+    },
+    {
+      "case": "age 0",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "age 1",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "age 29",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "age 30",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "age 31",
+      "code": 6004,
+      "return_data": null,
+      "compute_units": 258
+    },
+    {
+      "case": "publish time 0",
+      "code": 6002,
+      "return_data": null,
+      "compute_units": 247
+    },
+    {
+      "case": "publish time -1",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 92
+    },
+    {
+      "case": "publish time lowest",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 92
+    },
+    {
+      "case": "price 0",
+      "code": 6005,
+      "return_data": null,
+      "compute_units": 261
+    },
+    {
+      "case": "price -1",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 87
+    },
+    {
+      "case": "price lowest",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 87
+    },
+    {
+      "case": "price 99",
+      "code": 6005,
+      "return_data": null,
+      "compute_units": 261
+    },
+    {
+      "case": "price 100",
+      "code": 0,
+      "return_data": "010000000000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "price 199 rounds down",
+      "code": 0,
+      "return_data": "010000000000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "price at the ceiling",
+      "code": 0,
+      "return_data": "00e40b540200000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "price above the ceiling",
+      "code": 6006,
+      "return_data": null,
+      "compute_units": 264
+    },
+    {
+      "case": "price highest",
+      "code": 6006,
+      "return_data": null,
+      "compute_units": 264
+    },
+    {
+      "case": "confidence 0",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "confidence at 50 bps",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "confidence over 50 bps",
+      "code": 6008,
+      "return_data": null,
+      "compute_units": 288
+    },
+    {
+      "case": "confidence at the ceiling",
+      "code": 6008,
+      "return_data": null,
+      "compute_units": 288
+    },
+    {
+      "case": "confidence above the ceiling",
+      "code": 6007,
+      "return_data": null,
+      "compute_units": 267
+    },
+    {
+      "case": "confidence highest",
+      "code": 6007,
+      "return_data": null,
+      "compute_units": 267
+    },
+    {
+      "case": "confidence that wraps when multiplied",
+      "code": 6007,
+      "return_data": null,
+      "compute_units": 267
+    },
+    {
+      "case": "exponent -7",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 68
+    },
+    {
+      "case": "exponent -9",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 68
+    },
+    {
+      "case": "exponent 8",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 68
+    },
+    {
+      "case": "exponent 0",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 68
+    },
+    {
+      "case": "another feed",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 55
+    },
+    {
+      "case": "another feed by its last byte",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 64
+    },
+    {
+      "case": "another discriminator",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 50
+    },
+    {
+      "case": "Partial with 5 signatures",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 52
+    },
+    {
+      "case": "Partial with 1 signature",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 52
+    },
+    {
+      "case": "Partial with 255 signatures",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 52
+    },
+    {
+      "case": "other fields may hold anything",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "variant 2",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 52
+    },
+    {
+      "case": "variant 255",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 52
+    },
+    {
+      "case": "nonzero unused byte",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 70
+    },
+    {
+      "case": "0 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "8 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "40 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "41 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "132 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "133 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "135 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "136 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "200 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "another address",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 26
+    },
+    {
+      "case": "another owner",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 38
+    },
+    {
+      "case": "price account writable",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 9
+    },
+    {
+      "case": "price account executable",
+      "code": null,
+      "not_run": "LiteSVM refuses to hold such an account"
+    },
+    {
+      "case": "record writable",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 17
+    },
+    {
+      "case": "record not owned by the gate",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 73
+    },
+    {
+      "case": "record another tag",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 85
+    },
+    {
+      "case": "record empty",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 21
+    },
+    {
+      "case": "record one byte short",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 21
+    },
+    {
+      "case": "record one byte long",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 21
+    },
+    {
+      "case": "record new and all zero",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 85
+    },
+    {
+      "case": "the same update again",
+      "code": 6009,
+      "return_data": null,
+      "compute_units": 291
+    },
+    {
+      "case": "an update older than the record",
+      "code": 6009,
+      "return_data": null,
+      "compute_units": 291
+    },
+    {
+      "case": "the update after the record",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "an empty history",
+      "code": 0,
+      "return_data": "c06878040000000000d2496b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "a record at the highest time",
+      "code": 6009,
+      "return_data": null,
+      "compute_units": 291
+    },
+    {
+      "case": "accounts: none",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "accounts: source",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "accounts: record, source",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "accounts: source, source",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 15
+    },
+    {
+      "case": "accounts: source, record, record",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "instruction data that names a time",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 23
+    },
+    {
+      "case": "clock before 1970",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 241
+    },
+    {
+      "case": "clock at 0",
+      "code": 6003,
+      "return_data": null,
+      "compute_units": 250
+    },
+    {
+      "case": "M18 account at age -1",
+      "code": 6003,
+      "return_data": null,
+      "compute_units": 250
+    },
+    {
+      "case": "M18 account at age 0",
+      "code": 0,
+      "return_data": "e4ca8b03000000002564346b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "M18 account at age 24",
+      "code": 0,
+      "return_data": "e4ca8b03000000002564346b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "M18 account at age 30",
+      "code": 0,
+      "return_data": "e4ca8b03000000002564346b00000000",
+      "compute_units": 403
+    },
+    {
+      "case": "M18 account at age 31",
+      "code": 6004,
+      "return_data": null,
+      "compute_units": 258
+    }
+  ],
+  "random_calls": 4000,
+  "random_answers": {
+    "0": 396,
+    "1": 195,
+    "6003": 832,
+    "6004": 839,
+    "6005": 122,
+    "6006": 815,
+    "6007": 118,
+    "6008": 444,
+    "6009": 239
+  },
+  "random_most_compute_units": 403,
+  "differences": 0,
+  "accounts_changed": 0,
+  "accounts_seeded_by_the_test": true,
+  "clock_failure_reached": false,
+  "provider_authenticated": false,
+  "market_integration": false,
+  "settlement_eligible": false
+}

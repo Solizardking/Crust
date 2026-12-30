@@ -1,0 +1,23 @@
+{
+  "schema": "crust/percolator-m22-agave-replay/v1",
+  "reference": "Agave 4.5.2 bank, one process, no network",
+  "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
+  "elf_sha256": "d9e6bbd16ad61ee1202564c25c84cb5af81c0fe6f3da2e87bf683fd4d83ef05b",
+  "transactions": 72,
+  "accepted": 13,
+  "refused": 59,
+  "same_error_and_units_as_litesvm": 71,
+  "only_agave_could_run": [
+    "price account executable"
+  ],
+  "not_run_here": [
+    "clock before 1970"
+  ],
+  "differences": 0,
+  "price_and_record_accounts_unchanged": true,
+  "return_data_compared": false,
+  "signatures_checked": false,
+  "consensus": false,
+  "provider_authenticated": false,
+  "market_integration": false
+}
