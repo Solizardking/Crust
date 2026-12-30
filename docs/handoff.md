@@ -8,7 +8,7 @@ Written 2026-12-30 for the next agent. It says what is finished, what is missing
 
 | Track | Where it is | Nearest real goal | Mainnet |
 |---|---|---|---|
-| Percolator with a SOL/USD price | Rehearsed on a private Agave 4.5.2 cluster with real signed prices. The market now stops on an old price | Devnet, once the patch has a review. A fast free price is found | **NO-GO** |
+| Percolator with a SOL/USD price | On Devnet for tests, with Chainlink's price. The market stops on an old price | Weeks on Devnet with an operator, and a review of the patch | **NO-GO** |
 | Validator | Crust's own bank runs programs like Agave does. 20 of 44 system calls. It ran 1 whole transaction out of 40 real Devnet blocks | More system calls, then a follower that never votes | **NO-GO**, far away |
 | launch.crust.trade | Live on Devnet for test tokens | The owner's test run on the public site | **NO-GO**, the closest of the three |
 
@@ -59,9 +59,9 @@ The newest five:
 - The real program on a private Agave cluster with real signed prices: open, trade, pause, catch up, close, pay out (#1246, #1255).
 - The patch in #1255. The program for Devnet has the SHA-256 `0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63` (sBPF v3, 1,361,688 bytes).
 
-### Open, before Devnet
+### Devnet
 
-1. The price source for **Devnet** is found: Chainlink's SOL/USD account. It needs no key, the program already reads it, and it was updated about every 3 seconds. With M27's file the market was open in 300 of 300 checks over 10 recorded minutes, if an operator cranks at least every 20 seconds. Pyth's public report gave 52% in the same replay with a crank every 8 seconds. See #1275. Chainlink sends no confidence interval, so the limit of 0.50% checks nothing there.
+1. **Done on 2026-12-30: the test market is on Devnet** with Chainlink's SOL/USD price, on the owner's instruction and before an outside review. Program `65Rem2L4QbPGGZQMw1BYeBYZ4JS9t2P9btsnQq7zwXHC`, market `2TrkqjTDqkVNbaCiBrh1AfAqYq5mKG3VuonJnVofBuAj`. A trade would have passed in 81.9% of 138 checks over 5 minutes. No operator runs all the time, so it is paused. The upgrade key is in the agent's session and must go to the owner's own Devnet address. Chainlink sends no confidence interval, so the limit of 0.50% checks nothing there. See #1275.
 2. Independent review of `price-pause.patch`.
 3. Look at each of the 64 failed tests of upstream's `v16_program_fuzz_regressions`. The codes are in `m27/tests.json`.
 4. Finish upstream's `v16_program_stateful_fuzz` (343 tests, stopped after 60 and 32) and `v16_cu` (1,625 tests, NOT RUN). Plan several hours.
