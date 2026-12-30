@@ -2,7 +2,7 @@
 
 M27 stops the market when its price is older than 30 seconds. With the price we had, that was much of the time. M28 looks for a faster one that needs **no new program**: the file is M27's, byte for byte.
 
-**On Devnet since Dec 30, 2026, for tests only.** The owner gave the go-ahead before an outside review. No operator runs all the time, so the market is paused except during a test.
+**On Devnet since Dec 30, 2026, for tests only.** The owner gave the go-ahead before an outside review. The market is open only while an [operator](#the-nonstop-operator) runs. Without one it pauses by itself.
 
 | Devnet | Address |
 |---|---|
@@ -56,6 +56,10 @@ The program refused another owner, a copy at another address, another kind of ac
 - **No confidence interval.** Chainlink does not say how sure it is, so the limit of 0.50% from M22 and M27 checks nothing here. Before real money, that needs a replacement or the owner's decision.
 - **Other trust.** With Pyth, everybody can check the signatures. Here the program trusts Chainlink's store program and the one writer that the account names (`5B2HHCWG82R6qCbTVdL9hfLmHbZ752qoNimqUQSbHtEd`). On Devnet one address (`7jfjtmYBmqJZ5SuJjz4TkbjiV5Hz75BuSzKTpacGf44e`) owns the account and may also replace that program.
 - We know of no promise that this Devnet account stays fast. Ten good minutes are not a month.
+
+## The nonstop operator
+
+[`keeper/`](keeper) is a small service that cranks the price all the time. It makes a Devnet wallet of its own at its first start. Anybody may crank, so that wallet holds fees and no other right: it cannot change the market or the program, and it cannot trade. It refuses every network but Devnet, spends at most 0.4 test SOL a day, and waits when its wallet is empty. After a pause of 4,000 slots it had the market open again in one round.
 
 ## The operator on Devnet
 

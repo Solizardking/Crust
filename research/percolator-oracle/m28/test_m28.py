@@ -13,7 +13,8 @@ from unittest import mock
 import urllib.error
 
 HERE = Path(__file__).resolve().parent
-sys.path[:0] = [str(HERE), str(HERE.parent / "m23"), str(HERE.parents[2] / "sdk" / "python"), str(HERE.parents[2])]
+sys.path[:0] = [str(HERE), str(HERE / "keeper"), str(HERE.parent / "m23"), str(HERE.parents[2] / "sdk" / "python"), str(HERE.parents[2])]
+import keeper                                                                                                       # noqa: E402
 import devnet                                                                                                       # noqa: E402
 import evidence                                                                                                     # noqa: E402
 import sources                                                                                                   # noqa: E402
@@ -200,6 +201,59 @@ class M28(unittest.TestCase):
         self.assertIsNone(hermes.NoRedirect().redirect_request(seen[0], None, 302, "", {}, "https://example.com"))
         with self.assertRaises(Refused):
             hermes.fetch(lambda request, timeout: io.BytesIO(bytes(hermes.MAX_BYTES + 1)))
+
+
+class Keeper(unittest.TestCase):
+    """The service that keeps the Devnet market open, without a network."""
+
+    def make(self, folder, lag=0, balance=10**9, passes=lambda sent: None):
+        sent = []
+
+        class Fake(keeper.Link):
+            slot = 10**6
+
+            def rpc(self, method, *params):
+                return {"getSlot": self.slot, "getLatestBlockhash": {"value": {"blockhash": "1" * 32}}, "getBalance": {"value": balance}}[method] if method != "sendTransaction" else sent.append(params[0])
+
+        operator = keeper.Operator(Fake(keeper.wallet(folder)), json.loads((HERE / "keeper/market.json").read_text()))
+        operator.desk.priced_at = lambda: Fake.slot - (lag if not sent else 0)
+        operator.would_pass = lambda: passes(sent)
+        return operator, sent
+
+    def setUp(self):
+        folder = tempfile.TemporaryDirectory()
+        self.addCleanup(folder.cleanup)
+        self.folder = Path(folder.name)
+        quiet = mock.patch.object(keeper.time, "sleep")
+        quiet.start()
+        self.addCleanup(quiet.stop)
+
+    def test_the_wallet_is_made_once_and_only_its_owner_reads_it(self):
+        first = keeper.wallet(self.folder)
+        self.assertEqual(first, keeper.wallet(self.folder))
+        self.assertEqual((self.folder / "wallet.json").stat().st_mode & 0o777, 0o600)
+
+    def test_a_round_sends_single_cranks_and_a_long_pause_takes_full_ones(self):
+        operator, sent = self.make(self.folder)
+        self.assertEqual(operator.round(), (None, None, None))
+        self.assertEqual((len(sent), len(set(sent)), operator.spent), (5, 5, 25_000))
+        operator, sent = self.make(self.folder, lag=4_000)
+        operator.round()
+        self.assertEqual(len(sent), 8 + 5)
+
+    def test_it_stops_at_the_cap_and_with_an_empty_wallet(self):
+        operator, sent = self.make(self.folder)
+        operator.day, operator.spent = keeper.time.strftime("%Y-%m-%d", keeper.time.gmtime()), keeper.MOST_A_DAY
+        self.assertEqual(operator.round()[2], "spent the most for today")
+        operator, sent = self.make(self.folder, balance=keeper.FLOOR)
+        self.assertEqual(operator.round()[2], "the wallet needs test SOL")
+        self.assertEqual(sent, [])
+
+    def test_it_runs_on_devnet_only(self):
+        operator, sent = self.make(self.folder)
+        operator.link.rpc = lambda method, *params: "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
+        with self.assertRaises(SystemExit):
+            operator.check()
 
 
 if __name__ == "__main__":
