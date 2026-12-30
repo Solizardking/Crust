@@ -177,29 +177,74 @@ fn both<'a>(program: &Pubkey, accounts: &'a [AccountInfo]) -> Result<(&'a [Accou
     let accounts: &[AccountInfo; 9] = accounts.try_into().map_err(|_| ProgramError::NotEnoughAccountKeys)?;
     let pool = Pool::read(program, &accounts[1])?;
     need(accounts[2].key() == &pool.vault_x && accounts[3].key() == &pool.vault_y && accounts[4].key() == &pool.shares, Refused::Account)?;
+    need(accounts[0].is_signer(), Refused::Account)?;
     let supply = Mint::from_account_info(&accounts[4])?.supply();
     Ok((accounts, pool, supply))
+}
+
+/// The named token accounts must be genuine SPL accounts of the intended
+/// mint and owner. User accounts never alias a pool vault. Gifts to vaults
+/// remain outside the recorded reserves.
+fn balance(account: &AccountInfo, mint: &Pubkey, owner: &Pubkey) -> Result<u64, ProgramError> {
+    let state = TokenAccount::from_account_info(account)?;
+    need(state.mint() == mint && state.owner() == owner, Refused::Account)?;
+    Ok(state.amount())
+}
+
+fn disjoint(pool: &Pool, users: &[&AccountInfo]) -> ProgramResult {
+    for (i, user) in users.iter().enumerate() {
+        need(user.key() != &pool.vault_x && user.key() != &pool.vault_y
+            && user.key() != &pool.shares
+            && users[..i].iter().all(|other| other.key() != user.key()), Refused::Account)?;
+    }
+    Ok(())
 }
 
 fn add(program: &Pubkey, accounts: &[AccountInfo], max_x: u64, max_y: u64, least: u64) -> ProgramResult {
     let ([owner, account, vault_x, vault_y, mint, from_x, from_y, to, _token], pool, supply) = both(program, accounts)?;
     let (x, y, shares) = math::add(max_x, max_y, pool.x, pool.y, supply).ok_or(Refused::Amount)?;
     need(shares >= least, Refused::Limit)?;
-    pool.keep(account, pool.x + x, pool.y + y)?;
+    disjoint(&pool, &[from_x, from_y, to])?;
+    let vx = balance(vault_x, &pool.mint_x, account.key())?;
+    let vy = balance(vault_y, &pool.mint_y, account.key())?;
+    let ux = balance(from_x, &pool.mint_x, owner.key())?;
+    let uy = balance(from_y, &pool.mint_y, owner.key())?;
+    let us = balance(to, &pool.shares, owner.key())?;
+    need(vx >= pool.x && vy >= pool.y, Refused::Account)?;
     Transfer { from: from_x, to: vault_x, authority: owner, amount: x }.invoke()?;
     Transfer { from: from_y, to: vault_y, authority: owner, amount: y }.invoke()?;
-    MintTo { mint, account: to, mint_authority: account, amount: shares }.invoke_signed(&[Signer::from(&pool.seeds())])
+    MintTo { mint, account: to, mint_authority: account, amount: shares }.invoke_signed(&[Signer::from(&pool.seeds())])?;
+    need(vx.checked_add(x) == Some(balance(vault_x, &pool.mint_x, account.key())?)
+        && vy.checked_add(y) == Some(balance(vault_y, &pool.mint_y, account.key())?)
+        && ux.checked_sub(x) == Some(balance(from_x, &pool.mint_x, owner.key())?)
+        && uy.checked_sub(y) == Some(balance(from_y, &pool.mint_y, owner.key())?)
+        && us.checked_add(shares) == Some(balance(to, &pool.shares, owner.key())?)
+        && supply.checked_add(shares) == Some(Mint::from_account_info(mint)?.supply()), Refused::Account)?;
+    pool.keep(account, pool.x + x, pool.y + y)
 }
 
 fn remove(program: &Pubkey, accounts: &[AccountInfo], shares: u64, least_x: u64, least_y: u64) -> ProgramResult {
     let ([owner, account, vault_x, vault_y, mint, to_x, to_y, from, _token], pool, supply) = both(program, accounts)?;
     let (x, y) = math::remove(shares, pool.x, pool.y, supply).ok_or(Refused::Amount)?;
     need(x >= least_x && y >= least_y, Refused::Limit)?;
-    pool.keep(account, pool.x - x, pool.y - y)?;
+    disjoint(&pool, &[to_x, to_y, from])?;
+    let vx = balance(vault_x, &pool.mint_x, account.key())?;
+    let vy = balance(vault_y, &pool.mint_y, account.key())?;
+    let ux = balance(to_x, &pool.mint_x, owner.key())?;
+    let uy = balance(to_y, &pool.mint_y, owner.key())?;
+    let us = balance(from, &pool.shares, owner.key())?;
+    need(vx >= pool.x && vy >= pool.y, Refused::Account)?;
     Burn { mint, account: from, authority: owner, amount: shares }.invoke()?;
     let seeds = pool.seeds();
     Transfer { from: vault_x, to: to_x, authority: account, amount: x }.invoke_signed(&[Signer::from(&seeds)])?;
-    Transfer { from: vault_y, to: to_y, authority: account, amount: y }.invoke_signed(&[Signer::from(&seeds)])
+    Transfer { from: vault_y, to: to_y, authority: account, amount: y }.invoke_signed(&[Signer::from(&seeds)])?;
+    need(vx.checked_sub(x) == Some(balance(vault_x, &pool.mint_x, account.key())?)
+        && vy.checked_sub(y) == Some(balance(vault_y, &pool.mint_y, account.key())?)
+        && ux.checked_add(x) == Some(balance(to_x, &pool.mint_x, owner.key())?)
+        && uy.checked_add(y) == Some(balance(to_y, &pool.mint_y, owner.key())?)
+        && us.checked_sub(shares) == Some(balance(from, &pool.shares, owner.key())?)
+        && supply.checked_sub(shares) == Some(Mint::from_account_info(mint)?.supply()), Refused::Account)?;
+    pool.keep(account, pool.x - x, pool.y - y)
 }
 
 /// trader (signs), pool, vault that receives, vault that pays, trader's account that pays, trader's account that receives, token program.
@@ -214,9 +259,22 @@ fn swap(program: &Pubkey, accounts: &[AccountInfo], amount: u64, least: u64) -> 
     need(out >= least, Refused::Limit)?;
     let (reserve_in, reserve_out) = (reserve_in + amount, reserve_out - out);
     let (x, y) = if x_to_y { (reserve_in, reserve_out) } else { (reserve_out, reserve_in) };
-    pool.keep(account, x, y)?;
+    need(trader.is_signer(), Refused::Account)?;
+    disjoint(&pool, &[from, to])?;
+    let (mint_in, mint_out) = if x_to_y { (&pool.mint_x, &pool.mint_y) } else { (&pool.mint_y, &pool.mint_x) };
+    let vi = balance(vault_in, mint_in, account.key())?;
+    let vo = balance(vault_out, mint_out, account.key())?;
+    let ui = balance(from, mint_in, trader.key())?;
+    let uo = balance(to, mint_out, trader.key())?;
+    let (old_in, old_out) = if x_to_y { (pool.x, pool.y) } else { (pool.y, pool.x) };
+    need(vi >= old_in && vo >= old_out, Refused::Account)?;
     Transfer { from, to: vault_in, authority: trader, amount }.invoke()?;
-    Transfer { from: vault_out, to, authority: account, amount: out }.invoke_signed(&[Signer::from(&pool.seeds())])
+    Transfer { from: vault_out, to, authority: account, amount: out }.invoke_signed(&[Signer::from(&pool.seeds())])?;
+    need(vi.checked_add(amount) == Some(balance(vault_in, mint_in, account.key())?)
+        && vo.checked_sub(out) == Some(balance(vault_out, mint_out, account.key())?)
+        && ui.checked_sub(amount) == Some(balance(from, mint_in, trader.key())?)
+        && uo.checked_add(out) == Some(balance(to, mint_out, trader.key())?), Refused::Account)?;
+    pool.keep(account, x, y)
 }
 
 /// owner (signs), mint, owner's token account, this program's address "test", token program.

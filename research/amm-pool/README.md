@@ -2,7 +2,7 @@
 
 A constant-product pool for Solana as a small Rust program, and the page that trades in it. It is meant for **Devnet**.
 
-**Not audited, not formally verified, not for real money.** Nobody outside the project has reviewed it. Mainnet is a no-go.
+**Not audited, not formally verified, not for real money.** This follow-up hardens the candidate source and client, but the reported Devnet program still uses the historical artifact. Mainnet is a no-go; public write controls stay disabled until the owner approves independently reviewed requalification.
 
 The other AMM programs of this repository (`examples/amm`, `benchmarks/amm-arena`) keep two numbers and move no tokens. This one moves them. It is written in Rust, because Crust cannot call the token program yet. The proofs of the other programs say nothing about this one.
 
@@ -27,7 +27,7 @@ All numbers are whole, in the smallest unit of a token. Every division rounds in
 | `1` add `max_x, max_y, least_shares` | First deposit: `√(x·y) − 1,000` shares. Later: as many shares as both limits allow at the pool's present ratio |
 | `2` remove `shares, least_x, least_y` | Burns the shares and pays their part of both tokens |
 | `3` swap `amount, least_out` | `net = amount − ⌊amount·3/1000⌋`, `out = ⌊net·reserve_out/(reserve_in + net)⌋`. The fee stays in the pool. The order of the two vaults is the direction |
-| `4` test tokens | Only with the feature `test-tokens`: fills a wallet's account up to 1,000 of a mint whose authority is this program |
+| `4` test tokens | Only with the feature `test-tokens`: tops up a token account to 1,000 of a test mint whose authority is this program (replenishable, not a wallet/lifetime quota) |
 
 - 1,000 shares always belong to nobody. So the value of a share cannot be pushed up at the cost of the next deposit.
 - The pool counts its reserves itself. Tokens sent to a vault by hand change no price, and nobody gets them back.
@@ -56,13 +56,19 @@ A swap costs about 3,900 compute units, of which the token program takes a part;
 ```sh
 cd research/amm-pool/program
 cargo-build-sbf --tools-version v1.58 --arch v3 --features test-tokens   # cargo-build-sbf 4.6.0
-sha256sum target/deploy/crust_pool.so                                    # 7553956ddc93d4280e35f20d1c60c5b5e6b8b48e6ea35a3355bc9605ae02ab23
+sha256sum target/deploy/crust_pool.so                                    # record a new candidate digest
 
-cd .. && pip install -r requirements.txt && python -m unittest test_pool
+cd .. && pip install -r requirements.txt
+# Historical ELF remains tracked only for reproducing the previous receipt.
+python -m unittest test_pool
+# Fresh candidate: use the independently built local ELF (not the historical file).
+CRUST_POOL_CANDIDATE_ELF="$PWD/program/target/deploy/crust_pool.so" python -m unittest test_pool test_pool_hardening
+python -m unittest test_setup_guards
+node --test test_chain_guards.mjs
 ```
 
-`setup.py` puts it on a node on this machine or, with `--devnet`, on Devnet: program, two test tokens, one filled pool. It refuses mainnet. It writes the public addresses that the page reads from `site/amm-pool.json`.
+`setup.py` now requires a fresh candidate ELF plus exact SHA-256. Local operation requires an independently pinned private-validator genesis and rejects known public clusters; Devnet requires the exact official endpoint and explicit flag. It rechecks the network before signing/deployment/sending. Never run it with a public RPC proxy, production credentials or funds. It writes a read-only configuration; enabling writes and changing any deployed program require separate owner approval and evidence.
 
 ## The page
 
-`site/amm-swap.html` is the front page of amm.crust.trade; the research console moves to `/research`. The visitor's browser talks to Devnet's public node itself. The server sees no wallet, holds no key and signs nothing. Before it asks the wallet to sign, the page checks the network and simulates the trade.
+`site/amm-swap.html` is the front page of amm.crust.trade; the research console moves to `/research`. The visitor's browser talks to Devnet's public node itself. The server sees no wallet, holds no key and signs nothing. The page defaults to read-only. On a qualified future release the wallet and selected account must support Devnet, the same message is simulated and signed, the Ed25519 signature must verify against that account, and the blockhash must remain current. The page checks canonical PDA derivation, mint owners/authority, vault backing and account layouts. No write controls may be enabled until candidate ELF parity, alias/delta regressions, real-wallet/local browser replay, independent code and Devnet qualification are complete.

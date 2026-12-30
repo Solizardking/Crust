@@ -75,6 +75,33 @@ export const swap = (pool, owner, mine, amount, least, xToY) => {
 const both = tag => (pool, owner, mine, ...numbers) => ({program: pool.program, accounts: [sign(owner), ...[pool.pool, pool.vault_x, pool.vault_y, pool.shares, mine.x, mine.y, mine.shares].map(write), read(TOKEN)], data: join(Uint8Array.of(tag), ...numbers.map(number => little(number, 8)))});
 export const add = both(1), remove = both(2);
 
+export const sameBytes = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+/** Wallet Standard must advertise Devnet for both the wallet and this account. */
+export function devnetAccount(wallet, account) {
+  if (!wallet?.chains?.includes("solana:devnet") || !account?.chains?.includes("solana:devnet")
+      || !account?.features?.includes("solana:signTransaction")
+      || !(account.publicKey instanceof Uint8Array) || account.publicKey.length !== 32
+      || !sameBytes(decode(account.address), account.publicKey)) throw new Error("Use a wallet account that supports Devnet.");
+  const versions = wallet.features?.["solana:signTransaction"]?.supportedTransactionVersions;
+  if (!versions?.includes("legacy")) throw new Error("This wallet cannot sign the legacy transaction.");
+  return account;
+}
+
+/** Do not send a wallet-returned message other than the exact simulated one. */
+export async function verifiedSignedTransaction(unsigned, returned, payer) {
+  if (!(returned instanceof Uint8Array) || unsigned[0] !== 1 || returned[0] !== 1
+      || unsigned.length < 66 || returned.length !== unsigned.length
+      || !sameBytes(returned.subarray(65), unsigned.subarray(65))) {
+    throw new Error("The wallet returned a different transaction. Nothing was sent.");
+  }
+  const key = await crypto.subtle.importKey("raw", decode(payer), "Ed25519", false, ["verify"]);
+  const signature = returned.slice(1, 65), message = returned.slice(65);
+  if (!await crypto.subtle.verify("Ed25519", key, signature, message))
+    throw new Error("The wallet signature did not match the selected account. Nothing was sent.");
+  return returned.slice();
+}
+
 /** A transaction with one empty signature, for the wallet to fill in. */
 export function transaction(payer, instructions, blockhash) {
   const found = new Map([[payer, {key: payer, signs: true, writes: true}]]);

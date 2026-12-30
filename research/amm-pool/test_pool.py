@@ -2,6 +2,7 @@
 import importlib.util
 import json
 import math
+import os
 from pathlib import Path
 import random
 import shutil
@@ -83,7 +84,8 @@ class Model:
 class World:
     def __init__(self, funds=10**15, elf="crust_pool_test.so"):
         self.vm = LiteSVM().with_blockhash_check(False).with_sigverify(True)
-        self.vm.add_program(PROGRAM, (HERE / "artifacts" / elf).read_bytes())
+        path = Path(os.environ["CRUST_POOL_CANDIDATE_ELF"]) if os.environ.get("CRUST_POOL_CANDIDATE_ELF") else HERE / "artifacts" / elf
+        self.vm.add_program(PROGRAM, path.read_bytes())
         self.a, self.b, self.thief = key(1), key(2), key(3)
         self.pool = client.Pool(PROGRAM, key(10).pubkey(), key(11).pubkey())
         for mint in (self.pool.x, self.pool.y):
