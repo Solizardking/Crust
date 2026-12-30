@@ -61,7 +61,7 @@ The program refused another owner, a copy at another address, another kind of ac
 
 [`keeper/`](keeper) is a small service that cranks the price all the time. It makes a Devnet wallet of its own at its first start. Anybody may crank, so that wallet holds fees and no other right: it cannot change the market or the program, and it cannot trade. It refuses every network but Devnet, spends at most 0.4 test SOL a day, and waits when its wallet is empty. After a pause of 4,000 slots it had the market open again in one round.
 
-It has run on Railway since Dec 30, 2026, 22:23 UTC, as `percolator-devnet-keeper` in the project `crust-landing`, from commit `a49c0c0a`, with no public address. Its wallet is `8WmanrF7WhxgmchRc18smXyC5cEYneqe2hnkNN2ZdsiN`. Measured from another machine after it had caught up, a trade would have passed in 41 of 41 checks over 100 seconds. That is a first look, not a long run. It used about 0.19 test SOL a day, so its 1.25 test SOL last about a week.
+It has run on Railway since Dec 30, 2026, 22:23 UTC, as `percolator-devnet-keeper` in the project `crust-landing`, from commit `a49c0c0a`, with no public address. Its wallet is `8WmanrF7WhxgmchRc18smXyC5cEYneqe2hnkNN2ZdsiN`. Measured from another machine after it had caught up, a trade would have passed in 41 of 41 checks over 100 seconds, and shortly after in 10 of 13 over 30 seconds; the other 3 fell into a round. That is a first look, not a long run. It used about 0.19 test SOL a day, so its 1.25 test SOL last about a week.
 
 ## The operator on Devnet
 
