@@ -15,6 +15,7 @@ import importlib.util
 import json
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -26,7 +27,7 @@ REPO_ROOT = HERE.parents[1]
 PINNED_PR41_COMMIT = "b52ebca693586ebba8f1c7ddb6f96cde0b59176f"
 PINNED_GOVERNANCE_SHA256 = "35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764"
 PINNED_REVIEW_SHA256 = "5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a"
-PINNED_CRUST_BASE_COMMIT = "63d151f86f1774990ee1e2a5d86baf84304b1331"
+PINNED_CRUST_BASE_COMMIT = "7e95349c7895575dc37572c4212cad14e3a60664"
 PINNED_RATTLE_COMMIT = "3237c1496"
 PINNED_LEAN_VERSION_SUBSTR = "4.36.0"
 
@@ -76,6 +77,20 @@ def sha256_file(path: pathlib.Path) -> str:
         for chunk in iter(lambda: f.read(65536), b""):
             h.update(chunk)
     return h.hexdigest()
+
+
+ANTT_SUMMARY_RE = re.compile(
+    r"(\d+)\s+declaration\(s\)\s+admitted,\s+(\d+)\s+rejected,\s+(\d+)\s+with\s+holes"
+)
+
+
+def parse_antt_counts(output: str):
+    m = ANTT_SUMMARY_RE.search(output)
+    if not m:
+        raise RuntimeError(
+            f"Failed to parse admitted/rejected/holes counts from antt check output: {output!r}"
+        )
+    return int(m.group(1)), int(m.group(2)), int(m.group(3))
 
 
 def run_cmd(cmd, cwd=None, env=None):
@@ -184,8 +199,26 @@ def verify_bundled():
         print(f"FAIL: unexpected antt_local status {antt_t.get('status')}", file=sys.stderr)
         return 1
     if antt_t.get("status") == "passed":
-        if not (antt_t.get("check_exit") == 0 and antt_t.get("two_no_cache_runs_byte_identical") is True and antt_t.get("declarations_admitted") == 185 and antt_t.get("declarations_rejected") == 0 and antt_t.get("holes") == 0):
-            print("FAIL: AnTT passed verdict missing required kernel guarantees", file=sys.stderr)
+        antt_log_text = (HERE / "logs" / "antt-check.log").read_text(encoding="utf-8")
+        try:
+            log_adm, log_rej, log_holes = parse_antt_counts(antt_log_text)
+        except RuntimeError as exc:
+            print(f"FAIL: {exc}", file=sys.stderr)
+            return 1
+        if not (
+            antt_t.get("check_exit") == 0
+            and antt_t.get("two_no_cache_runs_byte_identical") is True
+            and log_adm > 0
+            and log_rej == 0
+            and log_holes == 0
+            and antt_t.get("declarations_admitted") == log_adm
+            and antt_t.get("declarations_rejected") == log_rej
+            and antt_t.get("holes") == log_holes
+        ):
+            print(
+                f"FAIL: AnTT passed verdict mismatch vs parsed log ({log_adm} admitted, {log_rej} rejected, {log_holes} holes)",
+                file=sys.stderr,
+            )
             return 1
 
     # Verify Lean bundled 162-row log matches decision_table.csv
@@ -440,12 +473,18 @@ def run_full(source_dir: pathlib.Path, antt_bin_arg: str = None):
     if antt_bin and pathlib.Path(antt_bin).exists() and antt_file.exists():
         rc_av, av_out, av_err = run_cmd([antt_bin, "--version"])
         antt_ver = (av_out + av_err).strip()
-        rc_a1, o_a1, e_a1 = run_cmd([antt_bin, "check", "--no-cache", str(antt_file)])
-        rc_a2, o_a2, e_a2 = run_cmd([antt_bin, "check", "--no-cache", str(antt_file)])
+        antt_rel = str(antt_file.relative_to(HERE))
+        rc_a1, o_a1, e_a1 = run_cmd([antt_bin, "check", "--no-cache", antt_rel], cwd=HERE)
+        rc_a2, o_a2, e_a2 = run_cmd([antt_bin, "check", "--no-cache", antt_rel], cwd=HERE)
         if rc_a1 != 0 or rc_a2 != 0:
             raise RuntimeError(f"antt check failed: rc={rc_a1}/{rc_a2}\n{o_a1}{e_a1}")
         if (o_a1, e_a1) != (o_a2, e_a2):
             raise RuntimeError("Non-deterministic antt check output across two --no-cache runs")
+        admitted, rejected, holes = parse_antt_counts(o_a1 + "\n" + e_a1)
+        if admitted <= 0 or rejected != 0 or holes != 0:
+            raise RuntimeError(
+                f"antt check reported invalid counts: admitted={admitted}, rejected={rejected}, holes={holes}"
+            )
         (logs_dir / "antt-check.log").write_text(
             f"version: {antt_ver}\nrattle_commit: {PINNED_RATTLE_COMMIT}\nexit: {rc_a1}\ntwo_no_cache_runs_identical: true\n{o_a1}{e_a1}",
             encoding="utf-8",
@@ -456,9 +495,9 @@ def run_full(source_dir: pathlib.Path, antt_bin_arg: str = None):
             "rattle_commit": PINNED_RATTLE_COMMIT,
             "two_no_cache_runs_byte_identical": True,
             "check_exit": rc_a1,
-            "declarations_admitted": 185,
-            "declarations_rejected": 0,
-            "holes": 0,
+            "declarations_admitted": admitted,
+            "declarations_rejected": rejected,
+            "holes": holes,
             "cases_evaluated": 162,
             "cases_matched": 162,
             "cases_unverified": 0,

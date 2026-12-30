@@ -18,7 +18,7 @@ deadline 2027-01-06).
 | Research context | `Solizardking/percolator-crust` PR #41 (`b52ebca693586ebba8f1c7ddb6f96cde0b59176f`) |
 | `Governance.lean` SHA-256 | `35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764` |
 | `Review.lean` SHA-256 | `5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a` |
-| Crust repo base commit | `63d151f86f1774990ee1e2a5d86baf84304b1331` |
+| Crust repo base commit | `7e95349c7895575dc37572c4212cad14e3a60664` |
 | Lean 4 | `Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)` |
 | Lean kernel checker | `leanchecker Review` (exit `0`, two clean byte-identical runs) |
 | AnTT proof assistant | `anthropics/rattle` (`antt`, commit `3237c1496`), `antt check --no-cache` (exit `0`, **185 declarations admitted, 0 rejected, 0 holes**, two clean byte-identical runs) |
@@ -66,7 +66,7 @@ All 162 rows are published in [`decision_table.csv`](decision_table.csv), full s
 
 `replay.py --check` exits `0` **only if every required check passes**:
 1. **Complete evidence inventory (16/16 required files):** verifies exact keyset match and SHA-256 digest of `governance_decision.crust`, `DecisionTable.lean`, `antt/{antt-project.json,Lib.antt,GovernanceDecision.antt}`, `decision_table.csv`, `results.json`, and all 9 logs under `logs/` (`lean-version.log`, `governance-lean.log`, `review-lean.log`, `leanchecker.log`, `decision-table-lean.log`, `crust-check.log`, `crust-py-compile.log`, `crust-to-lean.log`, `antt-check.log`).
-2. **Pin reconciliation:** enforces exact match of `percolator_crust_pr41_commit` (`b52ebca6...`), `governance_lean_sha256` (`35a04585...`), `review_lean_sha256` (`5d6650ee...`), and `crust_base_commit` (`63d151f8...`) across `README.md` and `results.json`.
+2. **Pin reconciliation:** enforces exact match of `percolator_crust_pr41_commit` (`b52ebca6...`), `governance_lean_sha256` (`35a04585...`), `review_lean_sha256` (`5d6650ee...`), and `crust_base_commit` (`7e95349c...`) across `README.md` and `results.json`.
 3. **Tool verdict gates:** enforces `lean_4_36_0` (`passed`, `leanchecker_exit == 0`, two byte-identical clean runs), `crust_reference_interpreter` (`passed`), `crust_compiled_python_backend` (`passed`), `independent_python_oracle` (`passed`), and `antt_local` (`passed`, `185` admitted, `0` rejected, `0` holes, two byte-identical `--no-cache` runs).
 4. **Live offline re-execution:** runs `python3 -m compiler check` + `python3 -m compiler compile --target python`, re-evaluates all **162 unique cases** across Crust interpreter, compiled Python backend, Lean 162-row log (`logs/decision-table-lean.log`), and independent Python oracle, and re-verifies all 3 controlled mutation divergence counts (`7`, `12`, `14`).
 
@@ -77,6 +77,16 @@ All 162 rows are published in [`decision_table.csv`](decision_table.csv), full s
 ### Verify bundled evidence offline (no network, no external clone required)
 ```bash
 python3 research/gov-04-reproducibility/replay.py --check
+```
+
+### Build the exact pinned AnTT binary (`anthropics/rattle@3237c1496bb7566637d2bacf51c67d8c984d4e56`)
+```bash
+git clone https://github.com/anthropics/rattle.git
+git -C rattle checkout 3237c1496bb7566637d2bacf51c67d8c984d4e56
+# Rust toolchain is pinned by rattle/antt/rust-toolchain.toml (nightly-2026-08-15, profile minimal)
+cd rattle/antt
+cargo build --release --locked -p antt -p antt-core
+./target/release/antt --version
 ```
 
 ### Full fresh replay from pinned `percolator-crust` PR #41 + local `antt`
