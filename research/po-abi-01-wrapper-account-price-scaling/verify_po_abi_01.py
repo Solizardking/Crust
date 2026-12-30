@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
-"""PO-ABI-01 offline cross-check: Percolator v16 wrapper account layout,
-asset index, integer price scaling and timestamp units.
+"""PO-ABI-01 cross-check: Percolator v16 wrapper account layout, asset
+index, integer price scaling and timestamp units.
 
-No network, no live account queries. Recomputes every value from the pinned
-field lists below (transcribed from the public ABI source at the pins in
-README.md) and fails closed on any mismatch, including negative controls.
+The checker reads the actual pinned source inputs: it fetches
+percolator-prog/src/v16_program.rs and percolator-match/README.md at the
+exact commits in SOURCE_PINS (raw.githubusercontent.com), verifies their
+SHA-256 against SOURCE_SHA256, parses the repr(C) struct fields, length
+constants, MAX_EXPO_ABS and the matcher byte ranges out of those files,
+and fails closed on any mismatch, including negative controls. Set
+PO_ABI_01_PROG_SRC / PO_ABI_01_MATCH_README to local file paths to run
+fully offline against already-fetched copies; the hash check still runs.
+No live account queries.
 """
 import copy
 import hashlib
+import os
+import re
+import urllib.request
 import json
 import struct as st
 import sys
@@ -82,6 +91,75 @@ SOURCE_SHA256 = {
 }
 
 
+# Pinned source inputs: (env override, raw URL at exact commit, sha256 key)
+SOURCE_INPUTS = {
+    "prog": ("PO_ABI_01_PROG_SRC",
+             "https://raw.githubusercontent.com/aeyakovenko/percolator-prog/"
+             + SOURCE_PINS["aeyakovenko/percolator-prog"] + "/src/v16_program.rs",
+             "percolator-prog/src/v16_program.rs"),
+    "match": ("PO_ABI_01_MATCH_README",
+              "https://raw.githubusercontent.com/aeyakovenko/percolator-match/"
+              + SOURCE_PINS["aeyakovenko/percolator-match"] + "/README.md",
+              "percolator-match/README.md"),
+}
+TYPE_SIZES = {"u8": (1, 1), "u16": (2, 2), "u32": (4, 4), "u64": (8, 8),
+              "i64": (8, 8), "u128": (16, 16)}
+
+
+def read_pinned_source(key):
+    """Return (bytes, sha256 hex) of a pinned source input, fetched at the
+    exact pinned commit unless a local override path is given."""
+    env, url, _ = SOURCE_INPUTS[key]
+    local = os.environ.get(env)
+    if local:
+        data = Path(local).read_bytes()
+    else:
+        req = urllib.request.Request(url, headers={"User-Agent": "po-abi-01-checker"})
+        with urllib.request.urlopen(req, timeout=30) as resp:
+            data = resp.read()
+    return data, hashlib.sha256(data).hexdigest()
+
+
+def parse_const(text, name):
+    m = re.search(rf"\b{name}\b[^=]*=\s*([0-9_]+)\s*;", text)
+    return int(m.group(1).replace("_", "")) if m else None
+
+
+def parse_struct_fields(text, struct_name, leg_cap):
+    """Parse `pub name: type,` lines of a repr(C) struct into
+    [(name, size, align)] in declaration order."""
+    m = re.search(rf"pub struct {struct_name} \{{(.*?)\n    \}}", text, re.S)
+    if not m:
+        return None
+    fields = []
+    for name, typ in re.findall(r"pub (\w+): ([^,]+),", m.group(1)):
+        typ = typ.strip()
+        if typ in TYPE_SIZES:
+            size, align = TYPE_SIZES[typ]
+        elif typ == "[u8; 32]":
+            size, align = 32, 1
+        elif typ == "[u8; 3]":
+            size, align = 3, 1
+        elif typ == "[[u8; 32]; ORACLE_LEG_CAP]":
+            size, align = 32 * leg_cap, 1
+        elif typ in ("[u64; ORACLE_LEG_CAP]", "[i64; ORACLE_LEG_CAP]"):
+            size, align = 8 * leg_cap, 8
+        else:
+            return None
+        fields.append((name, size, align))
+    return fields
+
+
+def parse_matcher_ranges(text):
+    """Byte ranges documented in the matcher README tables, in file order,
+    as {(field, type): [(start, end), ...]}."""
+    out = {}
+    for start, end, name, typ in re.findall(
+            r"\|\s*(\d+)-(\d+)\s*\|\s*(\w+)\s*\|\s*(u\d+)\s*\|", text):
+        out.setdefault((name, typ), []).append((int(start), int(end)))
+    return out
+
+
 def layout(fields):
     off, out = 0, {}
     for name, size, align in fields:
@@ -144,6 +222,47 @@ def main():
         checks.append((name, bool(cond)))
         if not cond:
             print(f"FAIL {name}")
+
+
+    # Pinned source inputs: actually read + hash + parse them.
+    try:
+        prog_bytes, prog_sha = read_pinned_source("prog")
+        match_bytes, match_sha = read_pinned_source("match")
+        prog_text = prog_bytes.decode("utf-8")
+        match_text = match_bytes.decode("utf-8")
+    except Exception as exc:  # fail closed: unreadable input is not a pass
+        print(f"FAIL pinned_source_read: {exc}")
+        return 1
+    check("pinned_prog_sha256",
+          prog_sha == SOURCE_SHA256["percolator-prog/src/v16_program.rs"])
+    check("pinned_match_sha256",
+          match_sha == SOURCE_SHA256["percolator-match/README.md"])
+    check("source_header_len", parse_const(prog_text, "HEADER_LEN") == HEADER_LEN)
+    check("source_wrapper_config_len",
+          parse_const(prog_text, "WRAPPER_CONFIG_LEN") == WRAPPER_CONFIG_LEN)
+    check("source_profile_len",
+          parse_const(prog_text, "ASSET_ORACLE_PROFILE_LEN") == ASSET_ORACLE_PROFILE_LEN)
+    leg_cap = parse_const(prog_text, "ORACLE_LEG_CAP")
+    check("source_oracle_leg_cap_3", leg_cap == 3)
+    check("source_max_expo_abs",
+          parse_const(prog_text, "MAX_EXPO_ABS") == MAX_EXPO_ABS)
+    check("source_wrapper_fields_exact",
+          parse_struct_fields(prog_text, "WrapperConfigV16", leg_cap) == WRAPPER_CONFIG)
+    check("source_profile_fields_exact",
+          parse_struct_fields(prog_text, "AssetOracleProfileV16", leg_cap) == ASSET_ORACLE_PROFILE)
+    ranges = parse_matcher_ranges(match_text)
+    check("source_matcher_req_ranges",
+          (9, 11) in ranges.get(("asset_index", "u16"), [])
+          and (19, 27) in ranges.get(("oracle_price_e6", "u64"), []))
+    check("source_matcher_resp_ranges",
+          (48, 56) in ranges.get(("oracle_price_e6", "u64"), [])
+          and (56, 64) in ranges.get(("asset_index", "u64"), []))
+    check("source_matcher_leg_ranges",
+          (0, 2) in ranges.get(("asset_index", "u16"), [])
+          and (2, 10) in ranges.get(("oracle_price_e6", "u64"), []))
+    # Negative control: a tampered source copy must change the hash.
+    check("neg_tampered_source_hash_caught",
+          hashlib.sha256(prog_bytes + b" ").hexdigest() != prog_sha)
 
     wc, wc_len = layout(WRAPPER_CONFIG)
     prof, prof_len = layout(ASSET_ORACLE_PROFILE)

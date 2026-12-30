@@ -85,7 +85,15 @@ wrapper-config and asset-oracle-profile field (offset and size) against the
 recomputed repr(C) layout; mutating or deleting a stored field fails the
 run (negative controls included, and verified against a mutated file).
 Source inputs are pinned exactly in the checker (`SOURCE_PINS`,
-`SOURCE_SHA256`) and must match `layout.json`. Price admission boundaries
+`SOURCE_SHA256`) and must match `layout.json`. The checker reads the
+actual pinned inputs: it fetches `percolator-prog/src/v16_program.rs` and
+`percolator-match/README.md` at the exact pinned commits, verifies their
+SHA-256, and parses the `WrapperConfigV16` / `AssetOracleProfileV16`
+field lists, `HEADER_LEN`, `WRAPPER_CONFIG_LEN`,
+`ASSET_ORACLE_PROFILE_LEN`, `ORACLE_LEG_CAP`, `MAX_EXPO_ABS` and the
+matcher byte ranges out of those files (a tampered copy fails the hash
+check). Set `PO_ABI_01_PROG_SRC` / `PO_ABI_01_MATCH_README` to local
+paths to run offline against already-fetched copies. Price admission boundaries
 are exercised: zero after flooring refused, 1 e6 and `MAX_ORACLE_PRICE`
 admitted, above-max refused, exponents outside `[-18, 18]`
 (`MAX_EXPO_ABS`) refused. Matcher ABI values round-trip through actual
@@ -105,7 +113,7 @@ not offset arithmetic.
 ## Reproduce
 
 ```sh
-python3 verify_po_abi_01.py   # 54 checks, exits non-zero on any mismatch
+python3 verify_po_abi_01.py   # 67 checks, exits non-zero on any mismatch
 sha256sum -c SHA256SUMS
 ```
 
