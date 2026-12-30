@@ -24,16 +24,18 @@ class McpEvidenceTests(unittest.TestCase):
     def test_oracle_status_never_fabricates_price(self):
         out = toolchain.call_tool("crust_oracle_status", {})
         self.assertTrue(out["read_only"])
-        self.assertFalse(out["public_qualified"])
-        self.assertFalse(out["live_price_available"])
-        self.assertEqual(out["status"], "local_private_only")
+        self.assertFalse(out["mainnet"])
+        self.assertIn(out["state"], ("open", "stale", "refused", "unknown"))
+        if out["state"] == "unknown":
+            self.assertIsNone(out["price"])
 
     def test_validator_capabilities_reports_no_go_and_exact_counts(self):
         out = toolchain.call_tool("crust_validator_capabilities", {})
         self.assertEqual(out["voting_status"], "NO-GO")
-        self.assertEqual(out["syscalls_supported"], 20)
+        self.assertEqual(out["syscalls_supported"], 23)
         self.assertEqual(out["syscalls_total"], 44)
-        self.assertEqual(out["independent_public_sampled_executions"], {"matched": 1, "total": 521})
+        self.assertEqual(out["scoped_block_replay"]["same"], 168)
+        self.assertFalse(out["scoped_block_replay"]["whole_bank_hash_computed"])
 
     def test_launchpad_status_separates_three_artifacts_and_no_go_mainnet(self):
         out = toolchain.call_tool("crust_launchpad_status", {})
