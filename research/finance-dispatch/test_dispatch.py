@@ -76,5 +76,13 @@ class DispatchTests(unittest.TestCase):
         solver.add(code!=10, z3.If(a==high_reject,low_reject,a)!=b)
         self.assertEqual(solver.check(),z3.unsat)
 
+    def test_composed_vault_recheck_matches_receipt(self):
+        import json
+        from pathlib import Path
+        from prove_composed import recheck
+        result = recheck()
+        self.assertEqual(result["status"], "proved")
+        self.assertEqual(result, json.loads(Path(__file__).with_name("proof-composed.json").read_text()))
+
 
 if __name__ == '__main__': unittest.main()

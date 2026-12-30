@@ -38,9 +38,22 @@ code. Z3 5.5.0 reported UNSAT for a routing discrepancy. This is a scoped
 control-flow result, **not** an end-to-end compiler equivalence or complete
 financial arithmetic proof. Separate exact-ELF recheck of the three previously
 proved opcodes: Block Capacity (9 paths) and unknown opcode (2 paths) proved;
-Vault Coverage (7 paths) is **UNKNOWN** due to a 180s per-query solver timeout
-(316s whole proof). See `proof-recheck.json`. Do not promote this candidate
-until Vault Coverage rechecks successfully. No live network, deployment or funds.
+Vault Coverage (7 paths) originally returned **UNKNOWN** due to a 180s per-query
+solver timeout (316s whole proof). Preserve that direct result in `proof-recheck.json`.
+
+The new composed recheck closes this timeout without narrowing inputs or
+changing the original specification: four universal Z3 lemmas establish the
+192-bit sum/checked-subtraction relationship, a fifth query checks the original
+accept predicate and all six output words against that equivalent spec, and the
+existing sBPF model checks the exact candidate bytes. All five negated algebraic
+obligations are UNSAT; all 18 paths (Vault 7, Block Capacity 9, unknown opcode 2)
+are proved. Two independent process runs of `prove_composed.py` produced
+byte-identical `proof-composed.json` (SHA256
+`2e65a3614c5d2a2e2dabec216bb402bc90bba1b367c84f36acafcd26e6d868bb`).
+This is exact-ELF correspondence in the existing model under canonical ABI only;
+not an independent audit of the model or the whole 14-op program. Independent
+review, DCO, CI and same-corpus benchmark remain before promotion. No live
+network, deployment or funds.
 
 ## Reproduce
 
@@ -51,8 +64,11 @@ From the repository root (with those local dependencies installed):
 PYTHONPATH=. python -m unittest discover -s research/finance-dispatch -v
 PYTHONPATH=. python research/finance-dispatch/replay.py --output /tmp/finance-dispatch.json
 cmp /tmp/finance-dispatch.json research/finance-dispatch/receipt.json
-# The proof script exits nonzero if any query remains unknown.
+# Historical direct proof script exits nonzero if any query remains unknown.
 PYTHONPATH=. python research/finance-dispatch/prove.py
+# Composed recheck of the unchanged wide-sum spec:
+PYTHONPATH=. python research/finance-dispatch/prove_composed.py > /tmp/finance-composed.json
+cmp /tmp/finance-composed.json research/finance-dispatch/proof-composed.json
 ```
 
 The replay refuses overwrite of an existing output. It uses only the local
