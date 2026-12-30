@@ -61,7 +61,7 @@ The newest five:
 
 ### Devnet
 
-1. **Done on 2026-12-30: the test market is on Devnet** with Chainlink's SOL/USD price, on the owner's instruction and before an outside review. Program `65Rem2L4QbPGGZQMw1BYeBYZ4JS9t2P9btsnQq7zwXHC`, market `2TrkqjTDqkVNbaCiBrh1AfAqYq5mKG3VuonJnVofBuAj`. A trade would have passed in 81.9% of 138 checks over 5 minutes. No operator runs all the time, so it is paused. The upgrade key is in the agent's session and must go to the owner's own Devnet address. Chainlink sends no confidence interval, so the limit of 0.50% checks nothing there. See #1275.
+1. **Done on 2026-12-30: the test market is on Devnet** with Chainlink's SOL/USD price, on the owner's instruction and before an outside review. Program `65Rem2L4QbPGGZQMw1BYeBYZ4JS9t2P9btsnQq7zwXHC`, market `2TrkqjTDqkVNbaCiBrh1AfAqYq5mKG3VuonJnVofBuAj`. A trade would have passed in 81.9% of 138 checks over 5 minutes. No operator runs all the time, so it is paused. The owner's wallet holds the upgrade right. The market's admin key, which also pays the operator, is still in the agent's session. Chainlink sends no confidence interval, so the limit of 0.50% checks nothing there. See #1275.
 2. Independent review of `price-pause.patch`.
 3. Look at each of the 64 failed tests of upstream's `v16_program_fuzz_regressions`. The codes are in `m27/tests.json`.
 4. Finish upstream's `v16_program_stateful_fuzz` (343 tests, stopped after 60 and 32) and `v16_cu` (1,625 tests, NOT RUN). Plan several hours.
