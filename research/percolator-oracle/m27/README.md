@@ -27,7 +27,7 @@ A pause must end. So the program now refuses to trade until the owner has config
 |---|---|
 | Two v3 builds in different folders | same bytes, `0b123066…698e63` ([build.json](build.json)) |
 | Rust tests of the rule | 9 passed. The same story on the upstream program trades on a price 5,000 seconds old |
-| Each guard removed in turn | 8 of 8 noticed by a test |
+| Each guard removed in turn ([guards.py](guards.py)) | 8 of 8 noticed by a test |
 | Random calls beside the upstream program | 2,825 calls. 2,589 had the same result and state, 236 were stopped for an old price, nothing else differed |
 | Random cranks beside M24's model, v3 file | 36,000, no difference ([receipt.json](receipt.json)) |
 | Two traders, v0 file beside v3 file | same errors and account bytes in all 454 steps |
