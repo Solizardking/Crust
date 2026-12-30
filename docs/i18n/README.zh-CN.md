@@ -93,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 | 编写 Solana 程序并证明其规则 | `crust program` | [编写程序](../write-a-program.md) |
 | 在编写之前用 Lean 4 证明一个设计 | `crust prove`、`crust verify` | [工具链](../crust-toolchain.md) |
 | 找出或排除 C 函数中的错误 | `crust prove-c`、`crust verify-c` | [Crust-C 示例](../../fixtures/crust-c/swap_quote/README.md) |
-| 构建 14 个原生 sBPF v3 目标之一 | `crust compile` | [语言与目标](../language.md) |
+| 构建 15 个原生 sBPF v3 目标之一 | `crust compile` | [语言与目标](../language.md) |
 | 检查已编译的 `.so` | `crust verify-artifact` | [验证产物](../verify-artifact.md) |
 | 查看计算单元用在哪里 | `crust cu-report`、`crust bench` | [CU 报告](../cu-report.md)、[bench](../crust-bench.md) |
 | 转换 IDL 并生成客户端 | `crust idl-import`、`idl-export`、`client-gen` | [IDL](../anchor-idl.md)、[客户端](../client-gen.md) |

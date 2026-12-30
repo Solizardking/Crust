@@ -415,6 +415,27 @@ def comment_activates_user(
     return False
 
 
+def matches_pinned_owner_approval(
+    comment: dict[str, Any], slot: dict[str, Any] | None, user: str,
+) -> bool:
+    """Recognize historical owner templates only for the ledger-pinned receipt."""
+    if (not slot or not SLOT_RE.fullmatch(str(slot.get("slot_id") or ""))
+            or not USER_RE.fullmatch(user)
+            or str(slot.get("contributor") or "").lower() != user.lower()
+            or slot.get("status") != "accepted"
+            or not slot.get("activation_comment_url")
+            or str((comment.get("user") or {}).get("login") or "").lower() not in MAINTAINER_LOGINS
+            or comment.get("html_url") != slot["activation_comment_url"]):
+        return False
+    u = re.escape(user)
+    identifier = re.escape(slot["slot_id"])
+    body = str(comment.get("body") or "").lstrip()
+    return bool(
+        re.match(rf"Welcome @{u}! The owner has approved activation for \*\*{identifier}\*\*:", body, re.IGNORECASE)
+        or re.match(rf"@{u} Owner approved {identifier} for you,", body, re.IGNORECASE)
+    )
+
+
 def has_valid_signoff(message: str) -> bool:
     normalized = message.replace("\r\n", "\n").replace("\r", "\n")
     return bool(SIGNOFF_RE.search(normalized))
@@ -766,7 +787,8 @@ def verify_claim(
                         body = comment.get("body")
                         if not isinstance(body, str):
                             continue
-                        if comment_activates_user(body, user, slot_id=slot_id):
+                        if (comment_activates_user(body, user, slot_id=slot_id)
+                                or matches_pinned_owner_approval(comment, slot_entry, user)):
                             matched_url = (
                                 comment.get("html_url")
                                 if isinstance(comment.get("html_url"), str)

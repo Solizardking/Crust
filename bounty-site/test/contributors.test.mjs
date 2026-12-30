@@ -116,3 +116,15 @@ test("with CONTRIBUTE_LOGIN=1 the whole sign-in stays on contribute.crust.trade"
   const other = await get(base, "/auth/login", { host: "evil.example" });
   assert.equal(new URL(other.headers.location).searchParams.get("redirect_uri"), "https://bounty.crust.trade/auth/callback");
 });
+
+test("isPublic derives repo from issue_url when issue_repo is omitted", () => {
+  const ledger = {
+    repo: "Solizardking/Crust",
+    slots: [
+      { slot_id: "PUB-1", issue: 25, issue_url: "https://github.com/Solizardking/crust-svm/issues/25", contributor: "alice", status: "active" },
+      { slot_id: "PRIV-1", issue: 9, issue_url: "https://github.com/Solizardking/crust-studio/issues/9", contributor: "bob", status: "active" },
+    ],
+  };
+  const people = listContributors(ledger);
+  assert.deepEqual(people.map((p) => p.github), ["alice"]);
+});

@@ -10,7 +10,7 @@ from compiler.errors import CompileError
 from compiler.parser import parse_source
 from compiler.typecheck import check_module
 
-EFFECTS = frozenset({"checked-arithmetic", "explicit-trap", "assertion", "recursive-call"})
+from crustcli.choices import EFFECTS
 
 
 def summarize(source):

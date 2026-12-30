@@ -25,8 +25,10 @@
 <link rel="stylesheet" href="home.css">
 <link rel="stylesheet" href="clawd.css">
 <link rel="stylesheet" href="race-media.css">
+<link rel="stylesheet" href="hall-of-fame.css">
 <script src="home.js" defer></script>
 <script src="clawd.js" defer></script>
+<script src="hall-of-fame.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -78,6 +80,30 @@
   </div>
   <h3 class="sub" id="h-open-slots">Open slots right now</h3>
   <ul class="slots" id="slots" aria-labelledby="h-open-slots"></ul>
+</section>
+
+<section class="hof-section" id="hall-of-fame" aria-labelledby="h-hof">
+  <div class="hof-head">
+    <div>
+      <p class="eyebrow">GitHub-backed · Canonical Public Ledger</p>
+      <h2 id="h-hof">Crustacean Hall of Fame</h2>
+      <p class="fine">Live public contributor counts from <code>bounty.crust.trade/api/contributors</code> (dated snapshot fallback when offline). GitHub accounts, not verified unique people. Accepted means approved for payout coordination, not paid.</p>
+    </div>
+    <p class="fresh-badge" id="hof-fresh" data-state="loading"><span class="dot" aria-hidden="true"></span><span id="hof-fresh-text">Loading leaderboard</span></p>
+  </div>
+  <div class="hof-controls">
+    <label class="skip" for="hof-search">Search GitHub contributor handles</label>
+    <input id="hof-search" type="search" placeholder="Filter by GitHub handle…">
+    <button class="btn small" type="button" id="hof-toggle" hidden>Show all contributors</button>
+    <a class="btn small" href="/contributors.html">Full directory</a>
+  </div>
+  <p class="fine" id="hof-status" aria-live="polite">Loading public contributor accounts…</p>
+  <div class="hof-podium" id="hof-podium" aria-label="Top three contributors"></div>
+  <ol class="hof-list" id="hof-list" aria-label="Contributor leaderboard"></ol>
+  <div class="hof-foot">
+    <p class="fine">No private repository content or wallet addresses are exposed. Source: <a href="https://bounty.crust.trade/api/contributors">API JSON ↗</a> · <a href="/contributors.json">Static snapshot ↗</a>.</p>
+    <a class="btn small primary" href="https://bounty.crust.trade/contribute">Join the leaderboard</a>
+  </div>
 </section>
 
 <div class="hero">
@@ -133,7 +159,7 @@
   <div class="head"><p class="eyebrow">Featured · SolanaBench</p><h2 id="h-solanabench">Featured: the SolanaBench 48-workload race.</h2><p>Mean compute units over the 48 SolanaBench workloads. Lower is faster. Crust's number is a local replay; the other three are published baselines.</p></div>
   <div class="race-grid">
     <figure class="race-media">
-      <video class="race-video" autoplay muted loop playsinline controls preload="metadata" poster="benchmarks/solanabench-race-comparison.png" width="1280" height="720" aria-label="Ten-second animation of the SolanaBench 48-workload race. SolanaBench 48-workload race: Crust 35.61 CU from a local LiteSVM 1.6.4 replay, ahead of the published baselines Rootbit 38.83 CU, Anza Rust 44.28 CU and Rattlec 63.54 CU. Lower CU is faster.">
+      <video class="race-video" muted loop playsinline controls preload="none" poster="benchmarks/solanabench-race-comparison.png" width="1280" height="720" aria-label="Ten-second animation of the SolanaBench 48-workload race. SolanaBench 48-workload race: Crust 35.61 CU from a local LiteSVM 1.6.4 replay, ahead of the published baselines Rootbit 38.83 CU, Anza Rust 44.28 CU and Rattlec 63.54 CU. Lower CU is faster.">
         <source src="benchmarks/solanabench-race-10s.mp4" type="video/mp4">
         <img src="benchmarks/solanabench-race-comparison.png" width="1280" height="720" alt="SolanaBench 48-workload race: Crust 35.61 CU from a local LiteSVM 1.6.4 replay, ahead of the published baselines Rootbit 38.83 CU, Anza Rust 44.28 CU and Rattlec 63.54 CU. Lower CU is faster.">
       </video>
@@ -407,6 +433,22 @@ Crust is ready.
       <li><code>crust_devnet_compare</code><span>Compare one with devnet, byte for byte</span></li>
       <li><code>crust_benchmarks</code><span>Recorded results, wins and losses</span></li>
     </ul>
+  </div>
+</section>
+
+<section id="shipped" aria-labelledby="h-shipped">
+  <div class="head">
+    <p class="eyebrow">What shipped · exact receipts</p>
+    <h2 id="h-shipped">Current milestones and honest boundaries.</h2>
+    <p>Every milestone below links its exact pull request or receipt. Experimental and draft research stays clearly separated from production claims.</p>
+  </div>
+  <div class="shipped-grid">
+    <article class="shipped-card"><span class="shipped-tag">Merged · #1251 / #1252</span><h3>Canonical Bounty Ledger &amp; Cross-Repo Attribution</h3><p>Live board synced from <code>main</code> with cross-repo issue attribution (<code>crust-svm</code>) and 61+ automated bounty-site tests. Claims stay closed until owner-opened.</p><a href="https://github.com/Solizardking/Crust/pull/1252">PR #1252 ↗</a></article>
+    <article class="shipped-card"><span class="shipped-tag">Merged · #1230 / #1232 / #1234</span><h3>Faster CLI Startup, Lighter Pages &amp; 15 Native Targets</h3><p>Lazy CLI imports cut startup latency, pages defer heavy media, and documentation reflects all 15 currently supported native targets.</p><a href="https://github.com/Solizardking/Crust/pull/1230">PR #1230 ↗</a></article>
+    <article class="shipped-card"><span class="shipped-tag warn">Draft · CV17 #1253 · NO-GO voting</span><h3>Crust Bank Syscalls &amp; Devnet Shadow</h3><p>20/44 syscalls supported in draft #1253 (Clock, Rent, abort, panic); 718 matching local txs over 17 blocks. Independent public sampled executions remain 1/521; NO-GO for voting.</p><a href="https://github.com/Solizardking/Crust/pull/1253">Draft #1253 ↗</a></article>
+    <article class="shipped-card"><span class="shipped-tag warn">Draft · #1246 · Private Only</span><h3>Percolator Oracle M26</h3><p>Local/private devnet rehearsal only. Stale-source/fallback policy and independent ARM64 evidence remain open; no public deployment.</p><a href="https://github.com/Solizardking/Crust/pull/1246">Draft #1246 ↗</a></article>
+    <article class="shipped-card"><span class="shipped-tag warn">Experimental · Unaudited · NO-GO Mainnet</span><h3>Launchpad Research &amp; Devnet Site</h3><p>Scoped Z3 103/103 rules and 20,000 pinned reference trades with zero diffs on compared workload. Separate from the live Devnet test site and prior mainnet curve.</p><a href="https://github.com/Solizardking/Crust/blob/main/examples/launchpad/README.md">Launchpad README ↗</a></article>
+    <article class="shipped-card"><span class="shipped-tag">Hosted · Grok &amp; MCP</span><h3>Crust Bot &amp; Agent Tooling</h3><p>Hosted <a href="https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO" target="_blank" rel="noopener noreferrer">Crust Bot on Grok</a> plus read-only compiler MCP at <code>crust.trade/mcp</code> and <code>SKILL.md</code>.</p><a href="/SKILL.md">Read SKILL.md ↗</a></article>
   </div>
 </section>
 

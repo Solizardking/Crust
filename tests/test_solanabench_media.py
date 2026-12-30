@@ -45,7 +45,7 @@ class SolanaBenchMediaTests(unittest.TestCase):
                     self.assertEqual(status, 200)
                     page = body.decode("utf-8")
                     self.assertIn('id="solanabench"', page)
-                    self.assertIn("<video class=\"race-video\" autoplay muted loop playsinline controls", page)
+                    self.assertIn("<video class=\"race-video\" muted loop playsinline controls preload=\"none\"", page)
                     self.assertIn('poster="benchmarks/solanabench-race-comparison.png"', page)
                     self.assertIn(f'<source src="{MP4.lstrip("/")}" type="video/mp4">', page)
                     self.assertIn(f'src="{PNG.lstrip("/")}"', page)

@@ -2,6 +2,7 @@
 import hashlib
 import json
 
+from crustcli.choices import PQ_NETWORKS
 from shield_edgenet import GENESIS
 
 
@@ -9,7 +10,7 @@ class BackendUnavailable(ValueError):
     """The optional PQ dependency or backend is unavailable."""
 
 DOMAIN = b"crust/pq/artifact-attestation/v1\x00"
-NETWORKS = {"solana-edgenet": GENESIS, "offline": None}
+NETWORKS = dict(zip(PQ_NETWORKS, (GENESIS, None), strict=True))
 MAX_ARTIFACT = 64 * 1024 * 1024
 
 

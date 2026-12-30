@@ -93,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 | Solana 프로그램을 작성하고 규칙을 증명 | `crust program` | [프로그램 작성](../write-a-program.md) |
 | 작성 전에 Lean 4로 설계를 증명 | `crust prove`, `crust verify` | [툴체인](../crust-toolchain.md) |
 | C 함수의 버그를 찾거나 없음을 확인 | `crust prove-c`, `crust verify-c` | [Crust-C 예제](../../fixtures/crust-c/swap_quote/README.md) |
-| 14개 네이티브 sBPF v3 타깃 중 하나를 빌드 | `crust compile` | [언어와 타깃](../language.md) |
+| 15개 네이티브 sBPF v3 타깃 중 하나를 빌드 | `crust compile` | [언어와 타깃](../language.md) |
 | 컴파일된 `.so` 검사 | `crust verify-artifact` | [아티팩트 검증](../verify-artifact.md) |
 | 컴퓨트 유닛이 어디에 쓰이는지 확인 | `crust cu-report`, `crust bench` | [CU 리포트](../cu-report.md), [bench](../crust-bench.md) |
 | IDL 변환과 클라이언트 생성 | `crust idl-import`, `idl-export`, `client-gen` | [IDL](../anchor-idl.md), [클라이언트](../client-gen.md) |
