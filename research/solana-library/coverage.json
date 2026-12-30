@@ -1,0 +1,201 @@
+{
+  "schema": "crust/solana-port-coverage/v1",
+  "scope": "Published identity catalog only, not a ranked top-50 denominator or production register",
+  "audited_commit": "5388c5a97fe915d1293424c1e5c1911499200539",
+  "rows": [
+    {
+      "program_id": "11111111111111111111111111111111",
+      "name": "System Program",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Reproduce the native runtime instruction/state contract under the pinned Agave feature set; do not conflate adapters with the builtin."
+    },
+    {
+      "program_id": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "name": "Pump bonding curve",
+      "status": "interface_only",
+      "evidence": [
+        "examples/lib05-metadata/README.md"
+      ],
+      "next": "Establish permission and pinned public interface semantics before a clean-room implementation; existing examples use fictional display data."
+    },
+    {
+      "program_id": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "name": "Associated Token Account",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Implement canonical PDA derivation, create/idempotent/recover instruction semantics, token-program selection, rent and exact local state differential."
+    },
+    {
+      "program_id": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "name": "Raydium CLMM",
+      "status": "interface_only",
+      "evidence": [
+        "research/lib03/README.md",
+        "research/lib03/catalog.json"
+      ],
+      "next": "Begin original checked tick/liquidity arithmetic against a pinned reference, then instruction/account parity."
+    },
+    {
+      "program_id": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+      "name": "Raydium CPMM",
+      "status": "native_slice",
+      "evidence": [
+        "docs/raydium-quote.md",
+        "docs/raydium-same-vm-benchmark.md",
+        "native/examples/raydium_exact_in.crust",
+        "native/receipts/raydium-cp-swap-same-vm.json"
+      ],
+      "next": "Extend the isolated quote to exact-in account/instruction execution, vault movement and fees, then remaining entrypoints and complete state comparison."
+    },
+    {
+      "program_id": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+      "name": "DFlow swap orchestrator",
+      "status": "interface_only",
+      "evidence": [
+        "research/lib04/README.md"
+      ],
+      "next": "Only a named routing interface is cataloged; establish separately documented schema and permission before further work."
+    },
+    {
+      "program_id": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "name": "Phoenix Eternal (perpetuals)",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Confirm public instruction/account contract and license before any implementation or parity claim."
+    },
+    {
+      "program_id": "FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+      "name": "Kamino Farms",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "BUSL scope needs license review; maintain identity and independently authored interfaces until approved."
+    },
+    {
+      "program_id": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "name": "Jupiter Aggregator v6",
+      "status": "interface_only",
+      "evidence": [
+        "research/lib04/README.md",
+        "research/lib04/quote_display.crust"
+      ],
+      "next": "API display helpers are not deployed v6 program parity; scope the independent public router contract and licensing."
+    },
+    {
+      "program_id": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+      "name": "Lighthouse",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Prioritize after Memo/core prerequisites as MIT candidate; enumerate public pinned assertion instruction families and exact errors."
+    },
+    {
+      "program_id": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+      "name": "Meteora DLMM",
+      "status": "native_slice",
+      "evidence": [
+        "research/lib03/README.md",
+        "native/examples/dlmm_sell_x.crust",
+        "native/examples/dlmm_sell_y.crust",
+        "native/receipts/meteora-dlmm-vectors.json",
+        "native/swap_route.py",
+        "native/receipts/swap-route.json"
+      ],
+      "next": "One-bin quote arithmetic only; published client/IDL does not grant source rights; establish interface scope and permission before broader implementation."
+    },
+    {
+      "program_id": "MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e",
+      "name": "Mayhem program",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Confirm authoritative public contract and rights first."
+    },
+    {
+      "program_id": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+      "name": "Manifest",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "GPL-3.0 requires explicit licensing compatibility and redistribution review before implementation or source reuse."
+    },
+    {
+      "program_id": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "name": "Memo",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Continue existing draft #1058 (not on audited main); arbitrary payload, all signer checks, UTF-8, logging, complete local parity and exact ELF."
+    },
+    {
+      "program_id": "SAGE2HAwep459SNq61LHvjxPk4pLPEJLoMETef7f7EE",
+      "name": "SAGE Starbased",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Confirm executable implementation source rather than SDK alone and derive complete instruction coverage."
+    },
+    {
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "name": "SPL Token",
+      "status": "interface_only",
+      "evidence": [
+        "research/lib-02-solana-spl-types/README.md",
+        "stdlib/solana_types.crust",
+        "docs/crust-token-native.md"
+      ],
+      "next": "Extend documented 82/165-byte states into all supported legacy SPL instructions and signer/authority/multisig/frozen/native delegation cases; CTC1 is a distinct ABI."
+    },
+    {
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "name": "SPL Token-2022",
+      "status": "native_slice",
+      "evidence": [
+        "docs/token-2022-payout.md",
+        "native/examples/payout_rules.crust",
+        "native/receipts/token-2022-payout.json"
+      ],
+      "next": "Payout math/check is native; Rust invokes transfer-fee token program. Expand native CPI, extension parsing, account runtime fixtures; enumerate every instruction/extension before complete claims."
+    },
+    {
+      "program_id": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+      "name": "Meteora DAMM v2",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Noncommercial license review and independent interface contract needed."
+    },
+    {
+      "program_id": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+      "name": "Meteora DLMM Pro",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Do not transfer DLMM evidence to a distinct program identity without independently reviewed mapping."
+    },
+    {
+      "program_id": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "name": "Meteora Dynamic Bonding Curve",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Noncommercial license review and independent interface contract needed."
+    },
+    {
+      "program_id": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "name": "PumpSwap (Pump AMM)",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Document independently pinned ABI and rights; do not conflate generic AMM examples with protocol parity."
+    },
+    {
+      "program_id": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+      "name": "Pump Fees",
+      "status": "identity_only",
+      "evidence": [],
+      "next": "Document program identity, public fee configuration and rights; exact local reference needed."
+    },
+    {
+      "program_id": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "name": "Orca Whirlpools",
+      "status": "interface_only",
+      "evidence": [
+        "research/lib03/README.md",
+        "research/lib03/catalog.json"
+      ],
+      "next": "Review custom license; begin with original arithmetic against explicitly permitted fixtures, then separate public interface parity."
+    }
+  ]
+}
