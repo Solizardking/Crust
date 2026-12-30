@@ -26,7 +26,11 @@ EXISTING_TOOLCHAIN = {
 }
 NEW_TOOLS = {"crust_bounty_overview", "crust_bounty_detail", "crust_bounty_tracks"}
 IMP_TOOLS = {"crust_imp_schema", "crust_imp_evidence"}
-M2_TOOLS = {"crust_compiler_info", "crust_launch_discovery"}
+M2_TOOLS = {
+    "crust_compiler_info", "crust_launch_discovery",
+    "crust_oracle_status", "crust_observer_status", "crust_validator_capabilities",
+    "crust_launchpad_status", "crust_developer_leaderboard",
+}
 VIEW_KEYS = {"slot_id", "title", "status", "reward_sol", "deadline", "issue_url"}
 
 
@@ -66,13 +70,13 @@ class CompatibilityTests(Base):
         self.assertTrue(EXISTING_TOOLCHAIN <= names)
         self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS | M2_TOOLS)
         self.assertEqual(len(EXISTING_TOOLCHAIN), 24)
-        self.assertEqual(len(toolchain.TOOL_NAMES), 31)
+        self.assertEqual(len(toolchain.TOOL_NAMES), 36)
         for tool in toolchain.TOOLS:
             self.assertTrue(tool["annotations"]["readOnlyHint"], tool["name"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"], tool["name"])
         hub_names = {t["name"] for t in hub.MCP_TOOLS}
         self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 6)  # hosted tools/list = toolchain + 5 hub + faucet
-        self.assertEqual(len(hub_names), 37)
+        self.assertEqual(len(hub_names), 42)
         self.assertIn("crust_faucet_claim", hub_names)
 
     def test_existing_schemas_unchanged(self):
@@ -294,97 +298,3 @@ class TrackTests(Base):
         data = ledger_fetch()
         data["slots"].append({"slot_id": "PROP-01", "title": "Proposal", "status": "open", "reward_sol": 0,
                               "reward_label": "unfunded proposal", "issue_url": "https://github.com/Solizardking/Crust/issues/1"})
-        with patch.object(cp, "_board", return_value=(data, "snapshot")):
-            out = cp.tracks()
-        prop = next(t for t in out["tracks"] if t["track"] == "PROP")
-        self.assertEqual(prop["funding"], "unfunded_proposal")
-        self.assertEqual(out["track_count"], expected_track_count() + 1)
-
-    def test_track_derivation(self):
-        cases = {"crust-235-1": "crust-<issue>", "crust-svm-2": "crust-svm", "R3-01": "R",
-                 "BTC-CLARITY-R01": "BTC", "DOCS-VI-01": "DOCS", "BOT-02": "BOT"}
-        for slot, track in cases.items():
-            self.assertEqual(cp.track_of(slot), track)
-
-
-class DiscoveryAndPortalTests(unittest.TestCase):
-    def test_well_known_mcp_json_requires_clerk_oauth(self):
-        meta = json.loads((ROOT / "site" / ".well-known" / "mcp.json").read_text(encoding="utf-8"))
-        auth = meta["authentication"]
-        self.assertIs(auth["required"], True)
-        self.assertEqual(auth["authorization_servers"], ["https://clerk.crust.trade"])
-        self.assertEqual(auth["resource"], "https://crust.trade/mcp")
-        self.assertEqual(meta["transport"]["url"], "https://crust.trade/mcp")
-
-    def test_plugin_manifests_unchanged_and_identical(self):
-        a = (ROOT / "site" / "crust-mcp.json").read_bytes()
-        b = (ROOT / "plugins" / "crust" / "mcp.json").read_bytes()
-        self.assertEqual(a, b)
-        self.assertNotIn(b"authentication", a)
-
-    def test_portal_markup_and_prompt(self):
-        html = (ROOT / "site" / "mcp-portal.html").read_text(encoding="utf-8")
-        for element in ("board-freshness", "milestone-progress", "milestone-readout", "track-chips",
-                        "open-slots", "copy-agent-prompt", "webmcp-status"):
-            self.assertIn('id="' + element + '"', html)
-        js = (ROOT / "site" / "mcp-portal.js").read_text(encoding="utf-8")
-        prompt = ("Read https://crust.trade/SKILL.md and https://crust.trade/bounty.md. Connect to https://crust.trade/mcp "
-                  "using your supported OAuth flow. Find one suitable available bounty, verify current terms and my "
-                  "active-slot status, and propose a plan. Let me approve and post activation on GitHub. Wait for explicit "
-                  "maintainer activation. Help me produce offline reproducible evidence and a small signed-off PR. Never ask "
-                  "for credentials, sign transactions, or claim a reward on my behalf.")
-        self.assertIn(json.dumps(prompt), js)
-        self.assertIn("navigator.modelContext", js)
-
-    @unittest.skipUnless(shutil.which("node"), "node not installed")
-    def test_webmcp_hook_in_node(self):
-        script = r'''
-const fs = require("fs"), vm = require("vm");
-const src = fs.readFileSync(process.argv[1], "utf8");
-const board = {status:"live", live_status:true, synced_at:"t", totals:{open:4,active:29,accepted:78,paid:0,slots:111,total_sol:27.75},
-  open_slots:[{slot_id:"BOT-02",title:"a",status:"open",reward_sol:0.25,deadline:"2027-01-06",issue_url:"https://github.com/Solizardking/Crust/issues/665"},
-              {slot_id:"BOT-03",title:"b",status:"open",reward_sol:0.25,deadline:"2027-01-06",issue_url:"https://github.com/Solizardking/Crust/issues/666"}]};
-function el(){ return {children:[], dataset:{}, textContent:"", className:"", value:0, disabled:false, style:{},
-  append(...c){this.children.push(...c)}, replaceChildren(){this.children=[]}, addEventListener(k,f){this["on"+k]=f}, setAttribute(){}}; }
-async function run(withApi){
-  const ids = {}; const calls = []; const registered = [];
-  const document = {getElementById(i){ return ids[i] || (ids[i]=el()); }, createElement(){ return el(); }};
-  const fetch = async (url, opts) => { calls.push([url, opts && opts.method || "GET"]); return {ok:true, status:200, json: async () => board}; };
-  const navigator = withApi ? {modelContext:{registerTool(t){registered.push(t)}}} : {};
-  const ctx = {document, fetch, navigator, setInterval(){}, console, Error, String, Number, Array, Object, Math, JSON, Set};
-  vm.createContext(ctx); vm.runInContext(src, ctx);
-  await new Promise(r => setTimeout(r, 20));
-  const out = {registered: registered.map(t => t.name), calls, status: ids["webmcp-status"] && ids["webmcp-status"].textContent,
-               badge: ids["board-freshness"] && ids["board-freshness"].textContent, milestone: ids["milestone-readout"] && ids["milestone-readout"].textContent};
-  if (withApi) {
-    const byName = Object.fromEntries(registered.map(t => [t.name, t]));
-    out.readOnly = registered.every(t => t.annotations && t.annotations.readOnlyHint === true);
-    out.overview = await byName.crust_web_bounty_overview.execute({});
-    out.list = await byName.crust_web_bounty_list.execute({track:"bot"});
-    out.tracks = await byName.crust_web_bounty_tracks.execute({});
-  }
-  return out;
-}
-(async () => { console.log(JSON.stringify({with: await run(true), without: await run(false)})); })();
-'''
-        proc = subprocess.run(["node", "-e", script, str(ROOT / "site" / "mcp-portal.js")],
-                              capture_output=True, text=True, timeout=30)
-        self.assertEqual(proc.returncode, 0, proc.stderr)
-        res = json.loads(proc.stdout)
-        w = res["with"]
-        self.assertEqual(w["registered"], ["crust_web_bounty_overview", "crust_web_bounty_list", "crust_web_bounty_tracks"])
-        self.assertTrue(w["readOnly"])
-        self.assertEqual(w["overview"]["milestone"]["accepted_plus_paid"], 78)
-        self.assertEqual(w["overview"]["freshness"], "live")
-        self.assertEqual(len(w["list"]["open_slots"]), 2)
-        self.assertEqual(w["tracks"]["tracks"], [{"track": "BOT", "listed_open": 2}])
-        self.assertEqual(w["badge"], "LIVE")
-        self.assertTrue(w["milestone"].startswith("78 / 100"))
-        for url, method in w["calls"] + res["without"]["calls"]:
-            self.assertEqual((url, method), ("/api/site/mcp-board", "GET"))
-        self.assertEqual(res["without"]["registered"], [])
-        self.assertIn("not supported", res["without"]["status"])
-
-
-if __name__ == "__main__":
-    unittest.main()

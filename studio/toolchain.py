@@ -291,12 +291,19 @@ TOOLS = [
     _tool("crust_compiler_info", "Describe Crust compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability, and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF). Not a general-purpose SVM compiler; includes Crustium research-prototype status."),
     _tool("crust_launch_discovery", "Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example. Devnet / TEST ONLY / no real funds; mainnet NO-GO. Live public listing when reachable, otherwise a labeled snapshot. No signing, broadcasting, wallet or deployment.", open_world=True),
     _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
+    _tool("crust_oracle_status", "Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price).", {}),
+    _tool("crust_observer_status", "Read-only health and lag status from fixed https://observer.crust.trade endpoints (RPC observer, not consensus).", {}),
+    _tool("crust_validator_capabilities", "Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control).", {}),
+    _tool("crust_launchpad_status", "Read-only Launchpad evidence separating live devnet site, research .crust artifact, and prior mainnet curve (NO-GO mainnet).", {}),
+    _tool("crust_developer_leaderboard", "Read-only public GitHub developer leaderboard from bounty.crust.trade with dated snapshot fallback.", {
+        "limit": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Maximum contributors to return (1-50, default 20)."},
+    }),
 ]
 from studio import farm_preview
 from studio import imp_preview
 TOOLS += farm_preview.tools()
 TOOLS += imp_preview.tools()
-from studio import discovery_preview
+from studio import discovery_preview, evidence_mcp
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile"})
 
@@ -336,6 +343,16 @@ def call_tool(name: str, args: dict) -> dict:
         return discovery_preview.compiler_info()
     if name == "crust_launch_discovery":
         return discovery_preview.launch_discovery()
+    if name == "crust_oracle_status":
+        return evidence_mcp.oracle_status()
+    if name == "crust_observer_status":
+        return evidence_mcp.observer_status()
+    if name == "crust_validator_capabilities":
+        return evidence_mcp.validator_capabilities()
+    if name == "crust_launchpad_status":
+        return evidence_mcp.launchpad_status()
+    if name == "crust_developer_leaderboard":
+        return evidence_mcp.developer_leaderboard(limit=args.get("limit", 20))
     if name in ("crust_check", "crust_compile", "crust_compute_profile"):
         from studio import sandbox
         return sandbox.run("tool", name, args)

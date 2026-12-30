@@ -33,6 +33,11 @@
   | `crust_bounty_tracks` | Aggregates public slot counts by track family derived from slot ID prefixes |
   | `crust_compiler_info` | Describes compiler targets by kind, hosted compile availability and proof tiers; not a general-purpose SVM compiler; includes Crustium research-prototype status |
   | `crust_launch_discovery` | Read-only launch.crust.trade and TEST ONLY fair-launch discovery: devnet / TEST ONLY / no real funds, mainnet NO-GO; no signing, wallet or deployment |
+  | `crust_oracle_status` | Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price). |
+  | `crust_observer_status` | Read-only status from fixed `https://observer.crust.trade` endpoints (RPC observer, not consensus). |
+  | `crust_validator_capabilities` | Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control). |
+  | `crust_launchpad_status` | Read-only Launchpad evidence separating live devnet site, research `.crust` artifact, and prior mainnet curve (NO-GO mainnet). |
+  | `crust_developer_leaderboard` | Read-only public GitHub developer leaderboard from `bounty.crust.trade` with dated snapshot fallback. |
   | `crust_svm_research_wave` | Lists the five conditional SVM Notes assignments and public evidence links |
   | `crust_bounties` | Lists current open slots or labeled fallback |
   | `crust_contributor_guide` | Returns contributor onboarding, public links and optional human-controlled local wallet guidance |
