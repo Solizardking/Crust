@@ -1,0 +1,61 @@
+{
+ "schema": "crust/cv17-full-block-replay/receipt/v1",
+ "snapshot_before": {
+  "slot": 4,
+  "bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+  "accounts_hash": "Byfxr1fdDFbv8HwN4Ew5aBNG71F3fFR5EmsxZpdz2AK2"
+ },
+ "snapshot_after": {
+  "slot": 72,
+  "bank_hash": "8hzfpe4j5HjJnkwJbVwp7ZgEvWWVbx1rF7GuLk89hzt7",
+  "accounts_hash": "6FAtqmA2rZGyLowpT3BsnVkkDkpbtNRuMu458RJ8WZUe"
+ },
+ "blocks": {
+  "total_blocks": 68,
+  "non_empty_blocks": 66,
+  "multi_tx_blocks": 28,
+  "events": 236
+ },
+ "execution": {
+  "transactions": 168,
+  "same": 168,
+  "different": 0,
+  "unsupported": 0,
+  "blocked": 0,
+  "same_or_different_by_status": {
+   "failed": 46,
+   "processed": 116,
+   "rejected": 6
+  },
+  "compared_values": {
+   "status": 168,
+   "error": 168,
+   "fee": 168,
+   "units": 168,
+   "lamports in the block": 587,
+   "lamports": 353,
+   "owner": 353,
+   "data": 353,
+   "executable": 353
+  },
+  "differences": [],
+  "not_run_by_crust": []
+ },
+ "slot_72_state_agreement": {
+  "modeled_scope_accounts_total": 30,
+  "modeled_scope_accounts_same": 30,
+  "modeled_scope_accounts_different": [],
+  "stale_accounts_remaining": 0,
+  "recent_blockhashes_count": 73,
+  "recent_blockhashes_same": true
+ },
+ "output_sha256": "667894ec412b5ebd4cec160f568c119f21343c601fa3c8af0887dccfdde1a985",
+ "final_state_sha256": "9caa6617e15962b8d509a80559a7751114d387dc483c9e92c5ed704e61726738",
+ "claims": {
+  "all_168_transactions_matched_agave_4_5_2": true,
+  "all_30_modeled_accounts_match_slot_72_snapshot": true,
+  "whole_bank_hash_computed": false,
+  "snapshot_authenticated_by_votes": false,
+  "public_cluster_readiness": false
+ }
+}
