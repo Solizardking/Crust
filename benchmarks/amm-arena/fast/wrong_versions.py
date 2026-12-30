@@ -4,8 +4,7 @@
     PYTHONPATH=. python benchmarks/amm-arena/fast/wrong_versions.py --lean LEAN [NAME ...]
 
 Each wrong version changes one line of compiler/sbpf_arena_fast.py. Its first paths are then given to Lean.
-Nine versions fail there. "zero amount in wide" does not: it is wrong only on a path with the 128-bit
-division, which has no theorem. The tests in tests/test_arena_fast.py catch that one.
+All ten versions fail there (use --theorems 331 for "zero amount in wide", which hits the 128-bit division paths).
 """
 import argparse
 import inspect
@@ -55,7 +54,7 @@ WRONG = {
 }
 
 
-ONLY_TESTED = {"zero amount in wide"}
+ONLY_TESTED = set()
 
 
 def attempt(name, lean, folder, count):
