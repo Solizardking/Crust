@@ -14,6 +14,13 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
+try:
+    from jsonschema import Draft202012Validator, FormatChecker, ValidationError
+except ImportError:  # The core exporter remains standard-library-only.
+    Draft202012Validator = None
+    FormatChecker = None
+    ValidationError = None
+
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "scripts"))
 import catalog_evidence_export as export  # noqa: E402
@@ -98,6 +105,55 @@ class CatalogEvidenceExportTest(unittest.TestCase):
                 self.assertRegex(citation["revision"], citation_schema["revision"]["pattern"])
                 self.assertRegex(citation["sha256"], citation_schema["sha256"]["pattern"])
                 self.assertRegex(citation["locator"], citation_schema["locator"]["pattern"])
+
+    @unittest.skipUnless(
+        Draft202012Validator is not None,
+        "install jsonschema==4.25.1 for full Draft 2020-12 validation",
+    )
+    def test_full_draft_2020_12_schemas_validate_golden_files_and_reject_bad_urls(self) -> None:
+        payload_schema = json.loads(
+            (ROOT / "evidence/catalog-export/catalog-evidence-v1.schema.json").read_text(encoding="utf-8")
+        )
+        manifest_schema = json.loads(
+            (ROOT / "evidence/catalog-export/catalog-evidence-manifest-v1.schema.json").read_text(encoding="utf-8")
+        )
+        payload = json.loads(
+            (ROOT / "evidence/catalog-export/expected/catalog-evidence.json").read_text(encoding="utf-8")
+        )
+        manifest = json.loads(
+            (ROOT / "evidence/catalog-export/expected/manifest.json").read_text(encoding="utf-8")
+        )
+
+        payload_validator = Draft202012Validator(payload_schema, format_checker=FormatChecker())
+        manifest_validator = Draft202012Validator(manifest_schema, format_checker=FormatChecker())
+        Draft202012Validator.check_schema(payload_schema)
+        Draft202012Validator.check_schema(manifest_schema)
+        payload_validator.validate(payload)
+        manifest_validator.validate(manifest)
+
+        valid_url = payload["records"][0]["citations"][0]["url"]
+        source_directory = valid_url.rsplit("/", 1)[0]
+        malformed_urls = (
+            valid_url.replace("github.com/", "github.com//", 1),
+            valid_url.replace("/Solizardking/", "/Solizardking//", 1),
+            valid_url.replace("/Crust/blob/", "/Crust//blob/", 1),
+            valid_url.rsplit("/", 1)[0] + "//" + valid_url.rsplit("/", 1)[1],
+            valid_url + "/",
+            valid_url + "?query=1",
+            valid_url + "#fragment",
+            source_directory + "/bad path.md",
+        )
+        for malformed_url in malformed_urls:
+            with self.subTest(url=malformed_url):
+                bad_payload = copy.deepcopy(payload)
+                bad_payload["records"][0]["citations"][0]["url"] = malformed_url
+                with self.assertRaises(ValidationError):
+                    payload_validator.validate(bad_payload)
+
+                bad_manifest = copy.deepcopy(manifest)
+                bad_manifest["sources"][0]["url"] = malformed_url
+                with self.assertRaises(ValidationError):
+                    manifest_validator.validate(bad_manifest)
 
     def test_unknown_fields_and_duplicate_ids_are_rejected(self) -> None:
         bad = copy.deepcopy(self.input)

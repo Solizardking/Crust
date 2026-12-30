@@ -23,12 +23,12 @@
 
 | Command | Result |
 | --- | --- |
-| `python -m unittest tests.test_catalog_evidence_export -v` | 14 tests passed, including CLI-level refusal of all reviewed invalid cases without writing output, explicit socket blocking during export/verify, singular/plural reversed-range rejection, malformed GitHub path rejection, 140-character line/section locator boundaries, URL/revision mismatch, unique IDs, and byte-for-byte comparison with both committed golden files. |
+| `python -m unittest tests.test_catalog_evidence_export -v` with `jsonschema==4.25.1` available | 15 tests passed, including full Draft 2020-12 schema checks, rejection of malformed URLs by both schemas, CLI-level refusal of reviewed invalid cases, socket blocking during export/verify, reversed-range rejection, locator boundaries, URL/revision mismatch, unique IDs, and byte-for-byte golden comparisons. Without the optional schema dependency, this one engine-backed test is skipped; the remaining 14 standard-library tests still run. |
 | `python scripts/catalog_evidence_export.py export --input evidence/catalog-export/fixtures/input.json --out-dir evidence/catalog-export/expected` | Exported 2 records and 3 sources. |
 | `python scripts/catalog_evidence_export.py verify --payload evidence/catalog-export/expected/catalog-evidence.json --manifest evidence/catalog-export/expected/manifest.json` | Verified 2 records and 3 sources. |
 | `python -m json.tool evidence/catalog-export/catalog-evidence-v1.schema.json` and `...catalog-evidence-manifest-v1.schema.json` | Both schemas parse as valid JSON; the focused tests compile both matching URL patterns, check identical locator limits, and verify malformed paths do not match. |
 | Node.js ECMAScript regex smoke test | Both schema URL patterns accepted valid `/blob/` and `/tree/` links and rejected seven malformed variants (empty segments, query, fragment, whitespace, and trailing slash); locator pattern and 140-character limit checks passed. |
-| Full JSON Schema Draft 2020-12 engine validation | Not rerun in this local follow-up: neither Python `jsonschema` nor Node `ajv` is installed in this environment. JSON parsing and targeted schema-pattern/limit checks passed. |
+| Full JSON Schema Draft 2020-12 engine validation | Passed locally with `jsonschema==4.25.1`: `Draft202012Validator.check_schema` accepted both schemas, and the committed payload and manifest validated with URI format checking. Eight malformed source-URL variants were rejected by each schema. This is also covered by an engine-backed regression test and the dedicated catalog-export CI workflow. |
 | `git diff --check` | No whitespace errors. |
 | `python -m unittest tests.test_evidence_set tests.test_evidence_catalog -v` | 12 tests passed; 3 dependency-gated tests skipped because Lean and `z3-solver` are not installed in this environment. |
 | `python -m compileall -q scripts/catalog_evidence_export.py tests/test_catalog_evidence_export.py` | Passed. |
