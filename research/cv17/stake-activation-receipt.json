@@ -1,0 +1,64 @@
+{
+ "schema": "crust/cv17-stake-activation-subset/v1",
+ "reference": {
+  "stake_interface": "5.1.1",
+  "crate_sha256": "36bba7bab030c8e7eb0150abd8db29a959924cea44b55f89a587694706ccda9b",
+  "function": "Delegation::stake_activating_and_deactivating_v2 (history-free cases)"
+ },
+ "snapshots": [
+  {
+   "slot": 4,
+   "epoch": 0,
+   "snapshot_bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+   "rows": [
+    {
+     "stake_account": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+     "vote_account": "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm",
+     "stake_data_sha256": "a74339bd2801dfda3eec8acea53cecc22cb45aa76b50e879a6dd549f4403f9a3",
+     "delegated_lamports": 999999997717120,
+     "account_lamports": 1000000000000000,
+     "activation_epoch": 18446744073709551615,
+     "deactivation_epoch": 18446744073709551615,
+     "status": {
+      "effective": 999999997717120,
+      "activating": 0,
+      "deactivating": 0
+     }
+    }
+   ],
+   "represented_effective_by_vote": {
+    "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm": 999999997717120
+   }
+  },
+  {
+   "slot": 72,
+   "epoch": 0,
+   "snapshot_bank_hash": "8hzfpe4j5HjJnkwJbVwp7ZgEvWWVbx1rF7GuLk89hzt7",
+   "rows": [
+    {
+     "stake_account": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+     "vote_account": "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm",
+     "stake_data_sha256": "a74339bd2801dfda3eec8acea53cecc22cb45aa76b50e879a6dd549f4403f9a3",
+     "delegated_lamports": 999999997717120,
+     "account_lamports": 1000000000000000,
+     "activation_epoch": 18446744073709551615,
+     "deactivation_epoch": 18446744073709551615,
+     "status": {
+      "effective": 999999997717120,
+      "activating": 0,
+      "deactivating": 0
+     }
+    }
+   ],
+   "represented_effective_by_vote": {
+    "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm": 999999997717120
+   }
+  }
+ ],
+ "scope": "only represented decoded stake accounts, history-free subset; snapshots are local and internally checked",
+ "source_reference_executed": false,
+ "full_epoch_history_supported": false,
+ "stake_set_authenticated": false,
+ "fork_choice": false,
+ "voting": false
+}
