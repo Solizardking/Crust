@@ -7,7 +7,13 @@ any signature: signature verification is the receiver program's job on-chain
 (or the Pro program's for signed payloads). A byte fixture that passes here
 proves only layout/policy conformance, never authenticity. Authenticity in a
 real consumer additionally requires the account owner to be the chosen Pyth
-receiver program (checked here only as a caller-supplied string match).
+receiver program. Two entry points, kept explicitly separate:
+  * parse_layout_only(data) -- LAYOUT ONLY. Decodes bytes; checks no owner,
+    no feed, no freshness, no authenticity. Never sufficient on its own.
+  * validate(data, ..., owner=...) -- strict synthetic consumer policy.
+    Owner metadata is REQUIRED: missing/None/empty owner is rejected, and a
+    supplied owner must be in allowed_owners (caller-supplied string match;
+    this still verifies no real signature).
 
 Layout (little-endian, Borsh):
   0..8    discriminator = sha256("account:PriceUpdateV2")[:8]
@@ -36,6 +42,7 @@ SOL_USD_CORE_FEED_ID_HEX = (
 )
 SOL_USD_PRO_NUMERIC_FEED_ID = 5
 LEGACY_RECEIVER_PROGRAM_ID = "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+PRO_COMPATIBLE_RECEIVER_PROGRAM_ID = "rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp"
 PRO_PROGRAM_ID = "pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt"
 
 DISCRIMINATOR = hashlib.sha256(b"account:PriceUpdateV2").digest()[:8]
@@ -118,7 +125,12 @@ def build_fixture(
     )
 
 
-def parse(data: bytes) -> PriceUpdate:
+def parse_layout_only(data: bytes) -> PriceUpdate:
+    """LAYOUT-ONLY parser: decode PriceUpdateV2 bytes, nothing more.
+
+    Explicitly separate from the strict consumer policy in validate(): this
+    checks no account owner, feed, verification level, freshness or
+    signature, and its success must never be read as authenticity."""
     if len(data) < 41:
         raise CheckError(f"truncated: {len(data)} bytes, need at least 41")
     if data[:8] != DISCRIMINATOR:
@@ -162,6 +174,10 @@ def parse(data: bytes) -> PriceUpdate:
     )
 
 
+# Backwards-compatible alias; layout-only, exactly like parse_layout_only.
+parse = parse_layout_only
+
+
 def validate(
     data: bytes,
     *,
@@ -175,14 +191,29 @@ def validate(
     owner: str | None = None,
     allowed_owners: tuple[str, ...] = (LEGACY_RECEIVER_PROGRAM_ID,),
 ) -> PriceUpdate:
-    """Fail-closed policy check. `now`/`maximum_age` are app policy, mirroring
-    get_price_no_older_than(clock, maximum_age, feed_id) semantics: the SDK
-    method additionally enforces Full verification; the future-dated and
-    confidence/exponent/slot rules here are stricter consumer policy, labelled
-    as such in README.md, not claimed as SDK behaviour."""
-    if owner is not None and owner not in allowed_owners:
+    """Strict synthetic consumer policy (fail-closed).
+
+    Owner metadata is REQUIRED (maintainer revision, PR #1212 review):
+    owner=None/absent/empty is rejected before any byte is trusted, because
+    anyone can fabricate discriminator-correct bytes under another owner.
+    A supplied owner must be in allowed_owners. This is a caller-supplied
+    string match only; it verifies no real signature.
+
+    Age rule mirrors the pinned SDK source exactly:
+    publish_time.saturating_add(maximum_age) >= clock.unix_timestamp
+    (inclusive boundary: age == maximum_age is fresh). The future-dated and
+    confidence/exponent/slot rules here are stricter consumer policy,
+    labelled as such in README.md, not claimed as SDK behaviour."""
+    if owner is None or not str(owner).strip():
+        raise CheckError(
+            "owner metadata is required: missing/empty owner rejected "
+            "(strict consumer policy; use parse_layout_only for layout only)"
+        )
+    if not allowed_owners:
+        raise CheckError("allowed_owners must not be empty")
+    if owner not in allowed_owners:
         raise CheckError(f"owner {owner} is not an allowed receiver program")
-    u = parse(data)
+    u = parse_layout_only(data)
     if require_full and u.verification_level != "Full":
         raise CheckError(
             f"verification_level is Partial({u.num_signatures}), Full required"
@@ -247,9 +278,14 @@ def main(argv: list[str] | None = None) -> int:
             prev_publish_time=1_767_225_600),
         "conf_too_wide": build_fixture(conf=1_000_000_000),
     }
+    negatives["missing_owner"] = fixture  # valid bytes, no owner metadata
     for name, blob in negatives.items():
         try:
-            validate(blob, now=args.now, maximum_age=args.maximum_age)
+            if name == "missing_owner":
+                validate(blob, now=args.now, maximum_age=args.maximum_age)
+            else:
+                validate(blob, now=args.now, maximum_age=args.maximum_age,
+                         owner=LEGACY_RECEIVER_PROGRAM_ID)
         except CheckError as exc:
             print(f"negative control {name}: correctly rejected ({exc})")
         else:

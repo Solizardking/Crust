@@ -1,6 +1,6 @@
 {
-  "checker_result": "OK: synthetic fixture valid (133 bytes, Full, discriminator 22f123639d7ef4cd); 8 negative controls fail closed (wrong discriminator, wrong feed, Partial-vs-Full, stale, future, truncated, prev>=publish, conf too wide)",
-  "clean_copy_result": "checker OK, 15 tests OK, sha256sum -c all 6 OK in clean copy",
+  "checker_result": "OK: synthetic fixture valid (133 bytes, Full, discriminator 22f123639d7ef4cd); 9 negative controls fail closed (wrong discriminator, wrong feed, Partial-vs-Full, stale, future, truncated, prev>=publish, conf too wide, missing owner)",
+  "clean_copy_result": "checker OK (9 negative controls), 17 tests OK, sha256sum -c all 6 OK in clean copy (/tmp)",
   "commands": [
     "python3 check_receiver_provenance.py",
     "python3 -m unittest -v",
@@ -16,6 +16,7 @@
     "no spending"
   ],
   "placement": "Placed on branch poauth01-authenticated-receiver-provenance from Solizardking/Crust main 8a46e639b47013f04bb643b5f34cc97c2192a7d6 (PR #1206 activation merge) after contributor approval 2026-12-30; reproduction re-run in clone and clean copy, all pass.",
+  "revision": "Maintainer-requested revision (Solizardking comment 8212139387, PR #1212): pinned pyth-crosschain 22d153271b63d1fd78a5d25ed8f29487ec7bc62b source refs, SDK inclusive age formula, posted_slot=Clock::get()?.slot, Jan 7 2027 15:00 UTC Pro signing-key rotation notice cited, source/ABI vs deployed signer-path and Core vs Pro gaps separated, strict policy requires owner metadata, parse_layout_only explicitly separate. Checksums regenerated.",
   "slot": "PO-AUTH-01",
-  "tests_result": "15 tests ran, OK"
+  "tests_result": "17 tests ran, OK (incl. missing-owner regression + layout-only separation)"
 }

@@ -27,6 +27,87 @@ machine-readable claim record is `provenance.json`.
   that policy against a synthetic fixture — and proves nothing about any real
   signature (see Limits).
 
+## Maintainer-requested revision (PR #1212 review, 2026-12-30)
+
+Pinned source revision for every source/ABI claim below:
+`pyth-network/pyth-crosschain` commit
+[`22d153271b63d1fd78a5d25ed8f29487ec7bc62b`](https://github.com/pyth-network/pyth-crosschain/commit/22d153271b63d1fd78a5d25ed8f29487ec7bc62b)
+(main HEAD when read, committer date 2026-12-23). Exact references:
+
+| Item | Pinned reference |
+|---|---|
+| Original receiver program | `target_chains/solana/programs/pyth-solana-receiver/src/lib.rs` L42 `declare_id!(pyth_solana_receiver_sdk::ID)`; ID resolves in SDK `target_chains/solana/pyth_solana_receiver_sdk/src/lib.rs` L17–25: without `pro-compatible`, `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` (original Core receiver) + push oracle `pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT`; with `pro-compatible`, `rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp` (Core Compatible receiver) + push oracle `pyt2F414BA6dPttK6RddPZUdHfapoBN24GL5wbrPCou` |
+| JS address constants (same commit) | `target_chains/solana/sdk/js/pyth_solana_receiver/src/address.ts` L10–35: same receiver/push-oracle IDs, plus wormhole `HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ` (original) and `HDw2E7P8X1SkCyjvoGsfBGAVUutKcj874bXjHrpVYrVL` (pro-compatible) |
+| `PriceUpdateV2` / `VerificationLevel` | `target_chains/solana/pyth_solana_receiver_sdk/src/price_update.rs` L18–25 (enum `Partial{num_signatures}` / `Full`), L43–60 (struct + `LEN`) |
+| `PriceFeedMessage` | `pythnet/pythnet_sdk/src/messages.rs` L91–114 (field order/types; uniqueness semantics L99–101) |
+| SDK age formula | `price_update.rs` L235–255: `publish_time.saturating_add(maximum_age) >= clock.unix_timestamp`, else `PriceTooOld`; `get_price_no_older_than` L279–291 additionally requires `Full`. **Inclusive boundary: age exactly `maximum_age` is fresh** (equivalently `clock - publish_time <= maximum_age` for non-future prices; note the SDK formula alone also admits future-dated prices, which this package's stricter policy rejects separately) |
+| `posted_slot` definition/assignment | Defined `price_update.rs` L48: "The slot at which this price update was posted." Assigned in receiver `lib.rs` L467: `price_update_account.posted_slot = Clock::get()?.slot;` — i.e. the Solana Clock sysvar slot of the posting transaction, set by the receiver program at write time (same write sets `write_authority` L464, `verification_level` L465, `price_message` L466), not a publisher/aggregate timestamp |
+| `Full` in receiver source | Receiver `lib.rs` L143–156: `Full` iff VAA `signature_count >= quorum(guardian_keys.len())`, else `Partial{num_signatures: signature_count}`; minimum signatures from on-chain config (L145–149) |
+
+### Source/ABI evidence vs deployed signer-path verification (separate)
+
+- **Source/ABI evidence (this package):** the pinned commit proves what the
+  receiver/SDK *source* declares — account layout, program IDs in
+  `declare_id!`/constants, age formula, `posted_slot` assignment, and the
+  quorum rule as coded. It does **not** prove the deployed programs at those
+  addresses run this exact bytecode, nor what their on-chain config contains.
+- **Deployed signer-path verification (not done, no live calls):** would
+  require reading the deployed program/upgrade authority and config accounts
+  (data sources, `minimum_signatures`, guardian/router set account contents)
+  and verifying a real signed update end-to-end. None of that was performed;
+  no signature of any kind was verified here.
+
+### Current Core vs Pro receiver/signer provenance gaps
+
+- **Core (original + Core Compatible receivers):** source pins above close the
+  program-ID and layout gaps. Remaining gaps: (a) deployed bytecode/config
+  unverified (above); (b) how the coded `quorum(guardian_keys.len())` rule
+  maps to the documented post-upgrade 3-of-5 router quorum depends on the
+  deployed guardian-set account contents, which were not read — so
+  "`Full` = exactly 3/5 routers in the deployed receiver" remains
+  **unconfirmed**, not assumed; (c) router/guardian signer key sets not pinned.
+- **Pro (direct signed payloads):** signer is a single Pro signing key per
+  scheme (Ed25519 for `solana` format), rotating 7 January 2027 (below).
+  Remaining gaps: the deployed Pro program/storage trusted-signer set was not
+  read on-chain, and no Pro payload signature was verified; key provenance
+  rests on the official notice, not on deployed-state verification.
+
+### Signing-key rotation notice (7 January 2027)
+
+Official notice: "Pyth Pro price update signing key rotation - Jan 7, 2027",
+Pyth Developer Forum, 18 December 2026 —
+<https://dev-forum.pyth.network/t/pyth-pro-price-update-signing-key-rotation-jan-7-2027/964>
+(linked from <https://docs.pyth.network/pro/contract-addresses>, which states
+"The key that signs Pyth Pro price updates rotates on January 7, 2027").
+What the notice itself states:
+
+- Affected: consumers getting live/historical updates from
+  `pyth-lazer-{0,1,2}.dourolabs.app` in `Evm`, `Solana`, `LeEcdsa` or
+  `PackedEvmEcdsa` format **and** verifying signatures outside the official
+  contracts. Explicitly **not** affected: Pyth Core APIs (Hermes) users.
+- Keys — Ed25519: current `9gKEEcFzSd1PDYBKWAKZi4Sq4ZCUaVX5oTr8kEjdwsfR` →
+  new `8W7MwR5vzbNqPzZ3ez41XXJ9ShUskRpTfZQkbXNBvPc6`;
+  ECDSA: current `0x26fb61a864c758ae9fba027a96010480658385b9` →
+  new `0x35B21bBbeadd1DFf080eDa65335aBE20e35d343b`.
+- Timeline: accept both keys until **7 January 2027 15:00 UTC**; at that time
+  Pro APIs start signing with the new key; after that, stop accepting the
+  current key.
+
+So this rotation is a **Pro direct-signer** event; per the notice it does not
+change Core/Hermes consumption, and it says nothing about Core router/guardian
+sets. Consumers verifying Pro signatures outside official contracts must
+dual-accept before the switchover or they will reject valid updates after it.
+
+### Strict consumer policy: owner now required
+
+`validate()` (strict synthetic consumer policy) now **requires owner
+metadata**: `owner=None`/absent/empty/whitespace is rejected before any byte
+is trusted, with a regression test
+(`test_missing_owner_rejected_regression`). The layout-only parser is retained
+as the explicitly separate `parse_layout_only()` (alias `parse`): it decodes
+bytes only — no owner, feed, freshness or authenticity check — and its success
+must never be read as validation (`test_layout_only_parser_is_explicitly_separate`).
+
 ## Feed identity: two namespaces
 
 | Namespace | SOL/USD identifier | Status |
@@ -66,7 +147,7 @@ checker, not copied: `sha256("account:PriceUpdateV2")[:8] = 22f123639d7ef4cd`.
 | +60 | `price_message.prev_publish_time` | `i64` | Previous update time; unique-update semantics: for time *t*, the update with `prev_publish_time < t ≤ publish_time` (pythnet-sdk source) |
 | +68 | `price_message.ema_price` | `i64` | EMA mantissa, same exponent |
 | +76 | `price_message.ema_conf` | `u64` | EMA confidence mantissa |
-| 125 (Full) / 126 (Partial) | `posted_slot` | `u64` | Solana slot associated with posting (name/type verified; exact definition not confirmed from SDK source — missing) |
+| 125 (Full) / 126 (Partial) | `posted_slot` | `u64` | "The slot at which this price update was posted" (SDK L48); assigned `Clock::get()?.slot` by receiver at write time (receiver L467) — see revision section |
 
 Total size: **133 bytes (Full)** or **134 bytes (Partial)** — the Borsh enum
 makes Partial one byte longer and shifts every later field by one. Any
@@ -89,12 +170,12 @@ the two variants. `price_message` itself is 84 bytes.
    does this; non-Anchor consumers must do it themselves), because anyone can
    fabricate bytes with the right discriminator under a different owner.
 
-Stale-semantics warning: docs.rs 1.1.0 describes `verification_level` as "how
-many Wormhole guardian signatures have been verified" and `Full` as two-thirds
-of guardians. That wording predates the router upgrade. Whether `Full` now
-maps exactly to the 3/5 router quorum inside the deployed receiver was **not
-confirmed from receiver source in this run** and is listed as missing
-evidence, not assumed.
+Stale-semantics warning: docs.rs 1.1.0 and the pinned SDK source still describe
+`verification_level` in Wormhole-guardian wording. The pinned receiver source
+codes `Full` as `signature_count >= quorum(guardian_keys.len())` (L150–156);
+whether that equals the documented 3/5 router quorum in the *deployed*
+receiver depends on deployed guardian-set contents, not read here — unconfirmed,
+not assumed (see revision section).
 
 ## Program IDs: verified vs missing
 
@@ -103,13 +184,14 @@ evidence, not assumed.
 | Pyth Pro program (Solana) | `pytd2yyk641x7ak7mkaasSJVXh6YYZnC7wTmtgAyxPt` | Verified, official Solana guide |
 | Pyth Pro storage | `3rdJbqfnagQ4yx9HXJViD4zc4xpiSqmFsKpPuSCQVyQL` | Verified, official Solana guide |
 | Pyth Pro treasury | `Gx4MBPb1vqZLJajZmsKLg8fGw9ErhoKsR8LeKcCKFyak` | Verified, official Solana guide |
-| Original Core receiver (legacy) | `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` | Corroborated by solana.com developer docs; **not** extracted from Pyth's contract-address table in this run (table values did not render in the text fetch) |
-| Core Compatible receiver / push oracle / wormhole | — | **Missing.** Official guide names the `PRO_COMPATIBLE_*_PROGRAM_ID` constants; values were not extracted from an official source, and third-party values were deliberately not copied as fact |
-| Original push oracle / wormhole | — | **Missing** for the same reason |
+| Original Core receiver | `rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ` | Verified in pinned source: SDK `lib.rs` L22 (non-`pro-compatible` `declare_id!`), JS `address.ts` L10–12; also corroborated by solana.com |
+| Core Compatible receiver | `rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp` | Verified in pinned source: SDK `lib.rs` L19, JS `address.ts` L25–27 |
+| Original push oracle / wormhole | `pythWSnswVUd12oZpeFP8e9CVaEqJg25g1Vtc2biRsT` / `HDwcJBJXjL9FpJ7UBsYBtaDjsBUhuLCUYoz3zr8SWWaQ` | Verified in pinned source: SDK `lib.rs` L23; JS `address.ts` L17–23 |
+| Core Compatible push oracle / wormhole | `pyt2F414BA6dPttK6RddPZUdHfapoBN24GL5wbrPCou` / `HDw2E7P8X1SkCyjvoGsfBGAVUutKcj874bXjHrpVYrVL` | Verified in pinned source: SDK `lib.rs` L20; JS `address.ts` L29–35 |
 
-Also noted from the official contract-addresses page: the Pro signing key
-rotates on **7 January 2027**; the rotation notice itself was not read in
-full (missing), and no signer set is pinned here.
+Source-declared IDs are source/ABI evidence, not deployed-state verification
+(see revision section). The Pro signing-key rotation notice for
+**7 January 2027 15:00 UTC** is cited in full in the revision section.
 
 ## Provenance chain
 
@@ -134,12 +216,14 @@ publisher data removed) → then either:
 
 ## Freshness semantics
 
-- `publish_time` is the aggregate's publication time (seconds, Core). Age is
-  `clock − publish_time`; `get_price_no_older_than(clock, maximum_age,
-  feed_id)` is the SDK's combined feed + Full-verification + age check
-  (official example uses `maximum_age = 30`). The exact boundary inequality
-  was not confirmed from SDK source; the checker treats `age ≤ maximum_age`
-  as fresh and labels that as consumer policy.
+- `publish_time` is the aggregate's publication time (seconds, Core).
+  `get_price_no_older_than(clock, maximum_age, feed_id)` is the SDK's combined
+  feed + Full-verification + age check (official example uses
+  `maximum_age = 30`). Pinned SDK formula (`price_update.rs` L247–253):
+  `publish_time.saturating_add(maximum_age) >= clock.unix_timestamp` —
+  **inclusive**: age exactly `maximum_age` is fresh. The checker implements
+  that boundary and additionally rejects future-dated prices as stricter
+  consumer policy (the SDK formula alone would admit them).
 - `prev_publish_time < publish_time` must hold; the pair identifies the
   unique update covering an instant, which is what makes
   first-update-at-or-after-*t* settlement rules expressible.
@@ -167,13 +251,13 @@ publisher data removed) → then either:
 | 7 | `pro-compatible` needs crate ≥1.2.0; 1.2.0↔Anchor 0.32.1, 2.0.0↔Anchor 1.0 | Verified (official docs) |
 | 8 | Latest crate version on crates.io | **Missing** (fetch failed; no claim made) |
 | 9 | Pro program/storage/treasury IDs | Verified (official Solana guide) |
-| 10 | Legacy receiver ID `rec5EKM…LtFJ` | Corroborated (solana.com), not primary-extracted |
-| 11 | Core Compatible / push-oracle / wormhole ID values | **Missing** (constants named officially; values not extracted) |
-| 12 | `Full` post-upgrade = exactly 3/5 router quorum in deployed receiver | **Missing** (legacy guardian wording is stale; source not read) |
+| 10 | Original receiver ID `rec5EKM…LtFJ` | Verified in pinned source (SDK `lib.rs` L22; JS `address.ts` L10–12) + solana.com corroboration |
+| 11 | Core Compatible receiver/push-oracle/wormhole + original push-oracle/wormhole ID values | Verified in pinned source (SDK `lib.rs` L17–25; JS `address.ts` L10–35); deployed state not verified |
+| 12 | `Full` post-upgrade = exactly 3/5 router quorum in deployed receiver | **Unconfirmed**: pinned source codes `signature_count >= quorum(guardian_keys.len())`; deployed guardian-set contents not read |
 | 13 | Sponsored SOL/USD 1-min heartbeat is a guarantee | **False as stated**: target with official delay disclaimer |
 | 14 | Any real signature, Hermes/Pro response, or on-chain account | **Not run** (no credentials, per scope) |
-| 15 | Signer/guardian/router key sets; 2027-01-07 rotation details | **Missing / not pinned** |
-| 16 | `posted_slot` exact definition; SDK age-boundary inequality | **Missing** (checker policy labelled) |
+| 15 | Signer/guardian/router key sets; 2027-01-07 rotation details | Rotation notice verified + cited (Pro direct signer only; Hermes/Core not affected; old/new Ed25519+ECDSA keys, 15:00 UTC switchover). Deployed Core router/guardian set and Pro trusted-signer set **not read** |
+| 16 | `posted_slot` exact definition; SDK age-boundary inequality | Verified in pinned source: `posted_slot = Clock::get()?.slot` at posting (receiver L467; SDK L48); age inclusive `publish_time + maximum_age >= clock` (SDK L247–253) |
 
 ## Offline reproduction (clean, no network)
 
@@ -188,20 +272,21 @@ Stdlib only. The checker builds a synthetic Full `PriceUpdateV2` fixture
 (price 200.00 ± 0.10 at exponent −8, fixed timestamps/slot — **not** a real
 price or signed update), validates discriminator, offsets, SOL/USD feed id,
 Full verification, freshness window, `prev < publish`, exponent/confidence
-sanity, `posted_slot`, and owner string; then proves eight negative controls
-fail closed: wrong discriminator, wrong feed, Partial when Full is required,
-stale, future-dated, truncated, `prev ≥ publish`, over-wide confidence. Unit
-tests additionally cover the Partial one-byte shift, boundary age, padding,
-unknown variant and wrong owner.
+sanity, `posted_slot`, and required owner metadata; then proves nine negative
+controls fail closed: wrong discriminator, wrong feed, Partial when Full is
+required, stale, future-dated, truncated, `prev ≥ publish`, over-wide
+confidence, and missing owner. 17 unit tests additionally cover the Partial
+one-byte shift, inclusive boundary age, padding, unknown variant, wrong
+owner, missing-owner regression, and layout-only parser separation.
 
 ## Limits
 
 - No live Hermes/Pro call, no on-chain read, no real payload, no signature
   verification of any kind was performed; the fixture is synthetic and a
   passing fixture proves layout/policy conformance only, never authenticity.
-- Program-ID values listed as missing must be taken from Pyth's contract
-  addresses / SDK constants before any real integration; do not fill them
-  from third-party posts.
+- Program IDs are pinned from source at the commit above, not verified
+  against deployed state; re-check deployed program/config accounts before
+  any real integration.
 - Docs are a moving target (signing-key rotation 2027-01-07; sponsored list
   "subject to change"); re-pin before relying on this after those dates.
 - Freshness/confidence thresholds here are illustrative consumer policy, not
