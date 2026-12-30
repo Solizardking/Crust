@@ -27,16 +27,22 @@ STORE_REG = {0x73: 1, 0x6B: 2, 0x63: 4, 0x7B: 8}
 
 
 def load(elf: bytes):
-    """The code, the first instruction and the read-only data of an SBPF v3 file, with the headers checked."""
-    if len(elf) < 128:
+    """The code, the first instruction and the read-only data of an SBPF v3 file, with the headers checked.
+
+    As in solana-sbpf 0.27.0, the first part is read-only data or the code, and the code follows such data. Later program
+    headers and the file type mean nothing, so they are not looked at. The linker of the platform tools adds an empty one.
+    """
+    if len(elf) < 64 + 56:
         raise Unsupported("not a program file")
-    ident, file_type, machine, version, entry, ph, _, flags, eh, ph_size, count = struct.unpack_from("<16sHHIQQQIHHH", elf)
-    expected = [(1, 1, CODE)] if count == 1 else [(1, 4, CONSTANTS), (1, 1, CODE)]        # kind, access and address
-    if (ident != b"\x7fELF\x02\x01\x01" + bytes(9) or (file_type, machine, version, flags) != (3, 247, 1, 3)
-            or (ph, eh, ph_size) != (64, 64, 56) or count not in (1, 2) or len(elf) < 64 + 56 * count):
+    ident, _, machine, version, entry, ph, _, flags, eh, ph_size, count = struct.unpack_from("<16sHHIQQQIHHH", elf)
+    if (ident != b"\x7fELF\x02\x01\x01" + bytes(9) or (machine, version, flags) != (247, 1, 3)
+            or (ph, eh, ph_size) != (64, 64, 56) or not count or len(elf) < 64 + 56 * count):
+        raise Unsupported("a program file of another layout")
+    constants = struct.unpack_from("<I", elf, 68)[0] == 4                               # the access of the first part
+    if constants and count < 2:
         raise Unsupported("a program file of another layout")
     parts, at = [], 64 + 56 * count
-    for n, want in enumerate(expected):
+    for n, want in enumerate([(1, 4, CONSTANTS), (1, 1, CODE)] if constants else [(1, 1, CODE)]):       # kind, access and address
         kind, access, offset, start, physical, size, memory = struct.unpack_from("<IIQQQQQ", elf, 64 + 56 * n)
         if ((kind, access, start) != want or physical != start or offset != at or offset >= len(elf)
                 or size != memory or size % 8 or offset + size > len(elf)):
@@ -46,7 +52,7 @@ def load(elf: bytes):
     code = parts[-1]
     if entry % 8 or not CODE <= entry < CODE + len(code):
         raise Unsupported("a program file of another layout")
-    return code, (entry - CODE) // 8, b"" if count == 1 else parts[0]
+    return code, (entry - CODE) // 8, b"" if not constants else parts[0]
 
 
 class AccountData(bytearray):

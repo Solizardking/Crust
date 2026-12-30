@@ -1,0 +1,11 @@
+# Asks the pinned verifier about programs. See ../verifier_reference.py.
+[package]
+name = "crust-cv17-loader"
+version = "0.0.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+solana-sbpf = { version = "=0.27.0", default-features = false }
+
+[workspace]
