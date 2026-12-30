@@ -1,0 +1,93 @@
+{
+ "schema": "crust/cv-state-01/manifest/v1",
+ "scope": {
+  "accounts": [
+   "1RouqnfPNLpZo9FveB46BmE2jiynvokSVPnbTWrUmQ8",
+   "2HtZADVsRha56cTL6kNX92pBSL32APWyTteS1xVRNkTX",
+   "31rc8Eo7dGjWn1vk3pEGnQZCTuGbj2XmxHyW7sNhUGj5",
+   "3pTYz71nDMY7274E2YPMmjX6hbsPbQy3ytvLwvTz5CpW",
+   "43qFveYuhEYN5JhVJpBstpe3usuqJd9cyDHyH4taxNHe",
+   "4CnrdYMid42KPHJr5FH9opS4jKx2HoSwEBsgmiXL7JzE",
+   "4M1pH3amhNpQ9bRjBe99P2EW86oF68ptXCi5mtR2wumb",
+   "5KmMUST8XBbYdt1BnJS8XDBtcexEZWPJi2HBsRnHmXzp",
+   "5g78snmK9UZpSB2d5wghEdN5HzqGt7z51n1QVNUHQD5H",
+   "6rrnRxPHbNzKdq4JsJUHJuo3suUwMhJ2bVakK8YJ3Acu",
+   "A6qH46TXqaHa7FPr1Vdt6qcVCyHFv6Xr124QvYirgzSy",
+   "CJNmZdnRccgxUrZjQQ4rSaJpGjVX1zYLcMVivB1v1a7h",
+   "CYq9WgpbKskhHu9mTus9w3EK5L7tp5XDBW3Jza9THpVN",
+   "D2n75TK5etgRz23VeRJpnBfWdD6o1veorP6nSozpWCM2",
+   "DLrgWozuyMpYPbyAAV6hmx8iTXA3H4sM4rLZysdiSf5",
+   "EE5EbcrtZWpVj2Yyw8q2aMHRUyDEj3h5565wHn7mgqiU",
+   "EKNMy62DKUxe9H78yKsZW2CxHZ3cTWFFMYiBDzmMB7fc",
+   "F2NHo7b1u1koGXy4r7xTcmVKkoW2qdBkyUaryUd3jrnj",
+   "G3LPR4BJGjHj7EoqJkPasppdpSCDXGZeGAb93SmcERSD",
+   "HFGZg2SHs6Tx78teFJkWWUWd8TMoqw9s5HT9EBmq7QgU",
+   "HjnQ4REmJMbQodHE6jJK8pP9EMpmaKDB7WrRXVHxYWPD",
+   "HzJWMMucaDVCB8tYpLckB1zvZ91mHQQDxEKud3s9hYHo",
+   "J7EoK3hBUJfE9jC7qaz7HTqKYoRRjtrzwngshpxZoVj3",
+   "iFiNrUvHQjEyHqjzLrTYubUAbsTwhxA1n4SYEoY5TTy"
+  ],
+  "absent": [
+   "5uaTtL85h4fCzK4ZBYXXH2tTWJJif8cEtFsiK3YUp4yc",
+   "6LTKQRaUbR6DNxwPu824jzbM597gFM7q2xcrSARjFtwE",
+   "Fb8nMhTYq19v647DHZ2v66mg4JrUFJ7MZ4iCtr2n7pCr",
+   "FiRvRNqmvn8sGe5jQUfkHktKkECZrQWHTBJCxoepEm4j",
+   "HXUSLTym5URvTDfhJDTcRBFC3eaTNrYPFjsVUrHVH6f2",
+   "Kj5uVPfyBFQnwbLBvhbepp8n9yRoWGFjcnfFDrFmxn9"
+  ],
+  "programs": [
+   "4gmSAMJXbhtHhsxtuzc1NvLfh8Km5oAn3vcsRAdevPuQ",
+   "9a5tmszr61r92EVhJvFwXknZcogBDd64iyjPTb5o9aic",
+   "DkVQsvwVXtAJrkCmSKdjPuMqoDdvLZeKxrNZBWLxogP5",
+   "EYgsKZDVqhLjbo3n19xfEDxUXyDh2avobYxG2e3k5miU",
+   "HbAFFPswEeQvF5v2TaTtYUinYP87Fka1DTAUAtVxfthQ"
+  ]
+ },
+ "snapshots": {
+  "before": "before/snapshot-4-Byfxr1fdDFbv8HwN4Ew5aBNG71F3fFR5EmsxZpdz2AK2.tar.zst",
+  "after": "after/snapshot-72-6FAtqmA2rZGyLowpT3BsnVkkDkpbtNRuMu458RJ8WZUe.tar.zst"
+ },
+ "reference": {
+  "release": "Agave 4.5.2",
+  "commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+  "reported": {
+   "feature-set": 3542326233,
+   "solana-core": "4.5.2"
+  },
+  "binaries_sha256": {
+   "solana-test-validator": "8ef7eb196a533a950a3f8b12accf107418392e7e19f90c47d3a3ab0190633cad",
+   "agave-ledger-tool": "a5475e6e5ead2431930ce8b2fdcea5e80f6ea9c98fbc79c60006801ce7ab6a5d"
+  },
+  "archive": "solana-release-x86_64-unknown-linux-gnu.tar.bz2",
+  "archive_sha256": "57705a1dc97306cdf5c43026c0b4baaa99c3b4601fc07c40dd42abc0f38a3933"
+ },
+ "chain": {
+  "genesis_hash": "3GQYoiRybvtYxREf95GzeJiVRWZBVViWxg2WMVmkmBjN",
+  "network": "one private node on 127.0.0.1, deleted after the capture",
+  "first_slot": 5,
+  "last_slot": 72,
+  "vote_transactions_in_blocks": 0,
+  "steps": 168,
+  "in_blocks": 162,
+  "blocks_with_more_than_one": 24
+ },
+ "programs_sha256": {
+  "4gmSAMJXbhtHhsxtuzc1NvLfh8Km5oAn3vcsRAdevPuQ": "0d7008c51e2c403fd3777250408660329f4a41f1fa7db6471df917f91985f464",
+  "9a5tmszr61r92EVhJvFwXknZcogBDd64iyjPTb5o9aic": "5350fbbb2103ffde75fd7c1a6b396b9b5eac0dfe4b682b7db227e558dc013722",
+  "DkVQsvwVXtAJrkCmSKdjPuMqoDdvLZeKxrNZBWLxogP5": "d841b0e0352861e42674380b07388de441adc0d9cf5851cbc65497bb204d2c7d",
+  "EYgsKZDVqhLjbo3n19xfEDxUXyDh2avobYxG2e3k5miU": "e748dc4d046db3f2cfcc903c7d8064879c54fc8e4cc96e4aac84fd83ca65b0a1",
+  "HbAFFPswEeQvF5v2TaTtYUinYP87Fka1DTAUAtVxfthQ": "dedb6fc6840c72454bafcef7a37dc8633c7c34398cae9dff7fbb25423446b1bb"
+ },
+ "captured_with": {
+  "python": "3.13.18",
+  "system": "Linux x86_64"
+ },
+ "files_sha256": {
+  "after/snapshot-72-6FAtqmA2rZGyLowpT3BsnVkkDkpbtNRuMu458RJ8WZUe.tar.zst": "e29fdb5e987a2affe8e80d1bfc9e11a089fe2f22ad7cbf5e85e7bbd56a55ab14",
+  "agave.json": "8188d471e6b31dd45575a8500acff5ff33af5190918b8ae002ed90069999f3fc",
+  "before/snapshot-4-Byfxr1fdDFbv8HwN4Ew5aBNG71F3fFR5EmsxZpdz2AK2.tar.zst": "ceab43b37a077d1a4b2038e1290d6281ec408397268568e22727990f928f560a",
+  "blocks.json": "a80a9c2af90a2590f0b73cc1e0efcb445beb5589728fb8e78ce63141c561cf17",
+  "ledger-tool.log": "902224bf00a9949c16f579c36de412dc83088f6f9535485ef707c3f5ca326f99",
+  "validator.log": "ecc4d6b26981e8d8fe40cde3c194c2997280309f51e7efdf5df076fb24be76b9"
+ }
+}

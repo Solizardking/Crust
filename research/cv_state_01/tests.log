@@ -1,0 +1,29 @@
+test_a_changed_checkpoint_is_refused (research.cv_state_01.test_pilot.Checkpoints.test_a_changed_checkpoint_is_refused) ... ok
+test_continue_after_every_event (research.cv_state_01.test_pilot.Checkpoints.test_continue_after_every_event) ... ok
+test_a_difference_would_show (research.cv_state_01.test_pilot.Execution.test_a_difference_would_show)
+The comparison is not blind: other answers, or another rule in the bank, give differences. ... ok
+test_a_program_cannot_change_unnoticed (research.cv_state_01.test_pilot.Execution.test_a_program_cannot_change_unnoticed) ... ok
+test_after_an_unsupported_transaction_its_accounts_are_unknown (research.cv_state_01.test_pilot.Execution.test_after_an_unsupported_transaction_its_accounts_are_unknown) ... ok
+test_an_old_blockhash_is_refused (research.cv_state_01.test_pilot.Execution.test_an_old_blockhash_is_refused) ... ok
+test_it_needs_no_answer_from_agave (research.cv_state_01.test_pilot.Execution.test_it_needs_no_answer_from_agave)
+The results are the same in a folder without Agave's answers and without its state after the blocks. ... ok
+test_signatures_and_blocks (research.cv_state_01.test_pilot.Execution.test_signatures_and_blocks) ... ok
+test_the_blocks_hold_the_corpus (research.cv_state_01.test_pilot.Execution.test_the_blocks_hold_the_corpus)
+Apart from the blockhash and the signatures, each transaction is the one that corpus.py makes. ... ok
+test_a_program_that_someone_can_change_is_refused (research.cv_state_01.test_pilot.Import.test_a_program_that_someone_can_change_is_refused) ... ok
+test_the_bank_starts_with_the_accounts_of_the_snapshot (research.cv_state_01.test_pilot.Import.test_the_bank_starts_with_the_accounts_of_the_snapshot) ... ok
+test_the_files_are_the_ones_in_the_manifest (research.cv_state_01.test_pilot.Import.test_the_files_are_the_ones_in_the_manifest) ... ok
+test_what_the_snapshot_does_not_say_is_not_made_up (research.cv_state_01.test_pilot.Import.test_what_the_snapshot_does_not_say_is_not_made_up) ... ok
+test_the_receipt_is_what_the_pilot_gives (research.cv_state_01.test_pilot.Receipt.test_the_receipt_is_what_the_pilot_gives) ... ok
+test_what_the_receipt_says (research.cv_state_01.test_pilot.Receipt.test_what_the_receipt_says) ... ok
+test_a_missing_account_file_is_noticed (research.cv_state_01.test_pilot.Snapshots.test_a_missing_account_file_is_noticed) ... ok
+test_every_field_of_an_account_counts (research.cv_state_01.test_pilot.Snapshots.test_every_field_of_an_account_counts) ... ok
+test_packing_the_same_files_again_gives_the_same_state (research.cv_state_01.test_pilot.Snapshots.test_packing_the_same_files_again_gives_the_same_state) ... ok
+test_the_bank_file (research.cv_state_01.test_pilot.Snapshots.test_the_bank_file) ... ok
+test_the_name_must_fit (research.cv_state_01.test_pilot.Snapshots.test_the_name_must_fit) ... ok
+test_wrong_archives (research.cv_state_01.test_pilot.Snapshots.test_wrong_archives) ... ok
+
+----------------------------------------------------------------------
+Ran 21 tests in 12.397s
+
+OK
