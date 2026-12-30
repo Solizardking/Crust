@@ -5,6 +5,8 @@ or a ``muldiv`` quotient past u64). ``&&`` and ``||`` keep Crust's short circuit
 literals, names, ``let``, ``if``/``else``, calls, ``muldiv``, ``ceildiv``, comparisons and
 ``+ - * / %``. Anything else is a CompileError, never a guess.
 """
+import json
+
 from . import ast_nodes as A
 from .errors import CompileError
 from .parser import parse_source
@@ -38,6 +40,8 @@ def generate_rust(source):
     def kind(name, node):
         if name.startswith("[u8;"):
             return name
+        if name == "str":
+            return "&'static str"
         return name if name in ("u64", "bool") else unsupported(node, f"type {name}")
 
     def expr(n):
@@ -49,6 +53,8 @@ def generate_rust(source):
             return f"{n.value}u64"
         if isinstance(n, A.BoolLit):
             return "true" if n.value else "false"
+        if isinstance(n, A.StrLit):
+            return json.dumps(n.value)
         if isinstance(n, A.Ident):
             return "u64::MAX" if n.name == "U64_MAX" else n.name
         if isinstance(n, A.BinOp):
