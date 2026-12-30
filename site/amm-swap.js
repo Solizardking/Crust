@@ -1,15 +1,124 @@
-import * as chain from "/amm-chain.js";
+import * as chain from "./amm-chain.js";
 
-const NODE = "https://api.devnet.solana.com", DEVNET = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG", FULL = 1_000_000_000n, NONE = "–";
+const NODE = "https://api.devnet.solana.com", FULL = 1_000_000_000n, NONE = "–";
+export const DEVNET = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG";
+export const DEVNET_CHAIN = "solana:devnet";
+
 const $ = id => document.getElementById(id);
 const REASON = {101: "An account is not the pool's own.", 102: "The amount is too small or too large for this pool.", 103: "The price moved further than you accept. Try again, or accept more.", 105: "You already have 1,000 of this test token.", 1: "Your wallet does not have enough tokens."};
 let pool = null, now = null, wallet = null, account = null, mine = null, has = null, mode = "swap", xToY = true, busy = false, broken = null;
 
+export const hasDevnetChain = chains => Array.isArray(chains) && chains.includes(DEVNET_CHAIN);
+export const isUsableWallet = one => !!(one && one.features && one.features["standard:connect"] && one.features["solana:signTransaction"] && hasDevnetChain(one.chains));
+
+export async function assertDevnet({pool: cfg, wallet: w, account: acct, rpc: rpcCall}) {
+  if (!hasDevnetChain(w && w.chains)) throw new Error("Your wallet does not support Solana Devnet (solana:devnet required). Switch to Devnet and reconnect.");
+  if (!hasDevnetChain(acct && acct.chains)) throw new Error("Connected wallet account is not on Solana Devnet (solana:devnet required). Switch to Devnet and reconnect.");
+  if (!cfg || cfg.genesis !== DEVNET) throw new Error("Pool configuration genesis hash does not match Solana Devnet. Refused.");
+  const genesis = await rpcCall("getGenesisHash");
+  if (genesis !== DEVNET) throw new Error("RPC node genesis hash does not match Solana Devnet. Refused.");
+}
+
+function readCompactU16(buf, offset) {
+  if (offset >= buf.length) throw new Error("Transaction is truncated.");
+  let value = 0, shift = 0, pos = offset;
+  for (let i = 0; i < 3; i++) {
+    if (pos >= buf.length) throw new Error("Transaction is truncated.");
+    const byte = buf[pos++];
+    value |= (byte & 0x7f) << shift;
+    if ((byte & 0x80) === 0) return {value, next: pos};
+    shift += 7;
+  }
+  throw new Error("Transaction has an invalid compact-u16 length.");
+}
+
+const bytesEqual = (a, b) => a.length === b.length && a.every((v, i) => v === b[i]);
+
+export function parseTransaction(txBytes) {
+  if (!(txBytes instanceof Uint8Array) || txBytes.length < 68) throw new Error("Transaction bytes are invalid or truncated.");
+  const {value: sigCount, next: sigStart} = readCompactU16(txBytes, 0);
+  if (sigCount < 1) throw new Error("Transaction has no signature slots.");
+  const msgStart = sigStart + sigCount * 64;
+  if (msgStart >= txBytes.length) throw new Error("Transaction is missing message bytes.");
+  const signatures = [];
+  for (let i = 0; i < sigCount; i++) signatures.push(txBytes.subarray(sigStart + i * 64, sigStart + (i + 1) * 64));
+  const message = txBytes.subarray(msgStart);
+  // Legacy message header: [numRequiredSignatures, numReadonlySigned, numReadonlyUnsigned]
+  if (message.length < 4 || (message[0] & 0x80) !== 0) throw new Error("Unsupported or truncated transaction message.");
+  if (message[0] !== sigCount) throw new Error("Transaction signature count does not match message header.");
+  const {value: acctCount, next: acctsStart} = readCompactU16(message, 3);
+  if (acctCount < sigCount || acctsStart + acctCount * 32 > message.length) throw new Error("Transaction account keys are truncated.");
+  const feePayerBytes = message.subarray(acctsStart, acctsStart + 32);
+  return {sigCount, signatures, message, feePayerBytes};
+}
+
+export async function verifySignedTransaction(simulatedTx, signedTx, feePayerAddress, {decode = chain.decode, cryptoObj = globalThis.crypto} = {}) {
+  const sim = parseTransaction(simulatedTx);
+  const sig = parseTransaction(signedTx);
+  if (sim.sigCount !== 1 || sig.sigCount !== 1) throw new Error("Signed transaction signature count does not match the simulated transaction. Refused to send.");
+  if (!bytesEqual(sim.message, sig.message)) throw new Error("Signed transaction message does not match the simulated transaction (accounts, instructions, blockhash, or fee payer changed). Refused to send.");
+  const expectedPayer = decode(feePayerAddress);
+  if (!bytesEqual(sig.feePayerBytes, expectedPayer)) throw new Error("Signed transaction fee payer does not match the connected account. Refused to send.");
+  const feePayerSig = sig.signatures[0];
+  if (feePayerSig.length !== 64 || feePayerSig.every(b => b === 0)) throw new Error("Signed transaction is missing a fee-payer signature. Refused to send.");
+  if (!cryptoObj || !cryptoObj.subtle) throw new Error("WebCrypto is unavailable to verify the fee-payer signature. Refused to send.");
+  let verified = false;
+  try {
+    const key = await cryptoObj.subtle.importKey("raw", sig.feePayerBytes, {name: "Ed25519"}, false, ["verify"]);
+    verified = await cryptoObj.subtle.verify({name: "Ed25519"}, key, feePayerSig, sig.message);
+  } catch {
+    throw new Error("Could not verify the fee-payer Ed25519 signature. Refused to send.");
+  }
+  if (!verified) throw new Error("Signed transaction carries an invalid fee-payer signature. Refused to send.");
+  return {message: sig.message, signature: feePayerSig};
+}
+
+const bytes = text => Uint8Array.from(atob(text), letter => letter.charCodeAt(0));
+const text64 = data => btoa(Array.from(data, byte => String.fromCharCode(byte)).join(""));
+
+export function words(error) {
+  if (!error) return "";
+  const custom = error.InstructionError && error.InstructionError[1] && error.InstructionError[1].Custom;
+  if (REASON[custom]) return REASON[custom];
+  if (JSON.stringify(error).includes("BlockhashNotFound")) return "It took too long. Try again.";
+  return error === "AccountNotFound" || JSON.stringify(error).includes("InsufficientFunds") ? "This wallet needs a little Devnet SOL for fees." : "Devnet refused this trade.";
+}
+
+export async function executeSwapTransaction({
+  pool: cfg,
+  wallet: w,
+  account: acct,
+  instructions,
+  rpc: rpcCall,
+  buildTx = chain.transaction,
+  limitIx = chain.limit,
+  decode = chain.decode,
+  cryptoObj = globalThis.crypto,
+  onStage = () => {},
+}) {
+  await assertDevnet({pool: cfg, wallet: w, account: acct, rpc: rpcCall});
+  const latest = (await rpcCall("getLatestBlockhash", {commitment: "confirmed"})).value;
+  const made = buildTx(acct.address, [limitIx(250_000), ...instructions], latest.blockhash);
+  const {message: simulatedMessage} = parseTransaction(made);
+  const tried = await rpcCall("simulateTransaction", text64(made), {encoding: "base64", sigVerify: false, commitment: "confirmed"});
+  if (tried.value.err) throw new Error(words(tried.value.err));
+  onStage("sign");
+  let signed;
+  try {
+    const out = await w.features["solana:signTransaction"].signTransaction({account: acct, transaction: made, chain: DEVNET_CHAIN});
+    signed = out && out[0] && out[0].signedTransaction;
+  } catch {
+    throw new Error("You did not sign. Nothing was sent.");
+  }
+  await verifySignedTransaction(made, signed, acct.address, {decode, cryptoObj});
+  await assertDevnet({pool: cfg, wallet: w, account: acct, rpc: rpcCall});
+  onStage("send");
+  const signature = await rpcCall("sendTransaction", text64(signed), {encoding: "base64", preflightCommitment: "confirmed"});
+  return {signature, signed, made, simulatedMessage};
+}
+
 const wallets = new Map();
-const usable = one => one && one.features && one.features["standard:connect"] && one.features["solana:signTransaction"] && (one.chains || []).some(name => name.startsWith("solana:"));
-const register = (...found) => { found.filter(usable).forEach(one => wallets.set(one.name, one)); return () => {}; };
-addEventListener("wallet-standard:register-wallet", event => { if (typeof event.detail === "function") event.detail({register}); });
-dispatchEvent(new CustomEvent("wallet-standard:app-ready", {detail: {register}}));
+const register = (...found) => { found.filter(isUsableWallet).forEach(one => wallets.set(one.name, one)); return () => {}; };
 
 async function rpc(method, ...params) {
   let answer;
@@ -21,15 +130,6 @@ async function rpc(method, ...params) {
   if (answer.error) throw Object.assign(new Error(words(answer.error.data && answer.error.data.err) || "Devnet refused this."), {refused: true});
   return answer.result;
 }
-function words(error) {
-  if (!error) return "";
-  const custom = error.InstructionError && error.InstructionError[1] && error.InstructionError[1].Custom;
-  if (REASON[custom]) return REASON[custom];
-  if (JSON.stringify(error).includes("BlockhashNotFound")) return "It took too long. Try again.";
-  return error === "AccountNotFound" || JSON.stringify(error).includes("InsufficientFunds") ? "This wallet needs a little Devnet SOL for fees." : "Devnet refused this trade.";
-}
-const bytes = text => Uint8Array.from(atob(text), letter => letter.charCodeAt(0));
-const text64 = data => btoa(Array.from(data, byte => String.fromCharCode(byte)).join(""));
 const amountIn = value => value ? chain.readLittle(bytes(value.data[0]), 64, 8) : 0n;
 
 async function refresh() {
@@ -100,7 +200,7 @@ function draw() {
 
 async function choose() {
   if (account) { account = wallet = mine = has = null; say(""); return draw(); }
-  if (!wallets.size) return say("No Solana wallet found in this browser. Install one, set it to Devnet and load this page again.", "bad");
+  if (!wallets.size) return say("No Solana Devnet wallet found in this browser. Install one, set it to Devnet and load this page again.", "bad");
   $("wallet-list").replaceChildren(...[...wallets.values()].map(one => {
     const button = document.createElement("button");
     button.type = "button"; button.className = "btn"; button.textContent = one.name;
@@ -111,7 +211,9 @@ async function choose() {
 }
 async function connect(one) {
   try {
+    if (!hasDevnetChain(one && one.chains)) throw new Error("Your wallet does not support Solana Devnet (solana:devnet required). Switch to Devnet and reconnect.");
     const answer = await one.features["standard:connect"].connect(), found = (answer.accounts || one.accounts)[0];
+    if (!found || !hasDevnetChain(found.chains)) throw new Error("Connected wallet account is not on Solana Devnet (solana:devnet required). Switch to Devnet and reconnect.");
     chain.decode(found.address);
     const [x, y, shares] = await Promise.all([pool.x.mint, pool.y.mint, pool.shares].map(mint => chain.walletAccount(found.address, mint)));
     [wallet, account, mine] = [one, found, {x, y, shares}];
@@ -125,16 +227,14 @@ async function send(instructions, done) {
   if (busy) return;
   busy = true; say("Checking the trade with Devnet…"); draw();
   try {
-    if (await rpc("getGenesisHash") !== pool.genesis) throw new Error("This is not Devnet.");
     if (has.lamports < 5_000_000n) throw new Error("This wallet needs a little Devnet SOL for fees. Get some free at faucet.solana.com.");
-    const latest = (await rpc("getLatestBlockhash", {commitment: "confirmed"})).value, made = chain.transaction(account.address, [chain.limit(250_000), ...instructions], latest.blockhash);
-    const tried = await rpc("simulateTransaction", text64(made), {encoding: "base64", sigVerify: false, commitment: "confirmed"});
-    if (tried.value.err) throw new Error(words(tried.value.err));
-    say("Your wallet asks you to sign.");
-    let signed;
-    try { [{signedTransaction: signed}] = await wallet.features["solana:signTransaction"].signTransaction({account, transaction: made, chain: "solana:devnet"}); } catch { throw new Error("You did not sign. Nothing was sent."); }
-    say("Sent. Waiting for Devnet…");
-    const signature = await rpc("sendTransaction", text64(signed), {encoding: "base64", preflightCommitment: "confirmed"});
+    const {signature} = await executeSwapTransaction({
+      pool, wallet, account, instructions, rpc,
+      onStage: stage => {
+        if (stage === "sign") say("Your wallet asks you to sign.");
+        if (stage === "send") say("Sent. Waiting for Devnet…");
+      },
+    });
     let result = null;
     for (let i = 0; i < 45 && !result; i++) {
       await new Promise(next => setTimeout(next, 1500));
@@ -153,32 +253,6 @@ async function send(instructions, done) {
   busy = false; draw();
 }
 const opening = names => names.filter(name => !has.open[name]).map(name => chain.openAccount(account.address, name === "shares" ? pool.shares : pool[name].mint, mine[name]));
-
-$("go").onclick = () => {
-  if (!account) return choose();
-  const found = plan();
-  if (!found.problem) send([...opening(found.opens), found.build()], {swap: "Swapped.", add: "Added to the pool.", remove: "Taken out."}[mode]);
-};
-$("tokens").onclick = async () => {
-  if (!account) return choose();
-  const wanted = ["x", "y"].filter(name => has[name] < FULL);
-  if (!wanted.length) return say("You already have 1,000 of each.");
-  send([...opening(wanted), ...wanted.map(name => chain.takeTestTokens(pool, account.address, pool[name].mint, mine[name]))], "You have your test tokens.");
-};
-$("connect").onclick = choose;
-$("turn").onclick = () => { xToY = !xToY; draw(); };
-for (const id of ["first", "slip"]) $(id).oninput = () => { say(""); draw(); };
-const tabs = ["swap", "add", "remove"];
-function pick(name, focus) {
-  mode = name; $("first").value = ""; say("");
-  for (const one of tabs) { const tab = $(`tab-${one}`), on = one === name; tab.setAttribute("aria-selected", on); tab.tabIndex = on ? 0 : -1; if (on && focus) tab.focus(); }
-  $("panel").setAttribute("aria-labelledby", `tab-${name}`);
-  draw();
-}
-for (const name of tabs) {
-  $(`tab-${name}`).onclick = () => pick(name);
-  $(`tab-${name}`).onkeydown = event => { const step = {ArrowLeft: 2, ArrowRight: 1}[event.key]; if (step) pick(tabs[(tabs.indexOf(name) + step) % 3], true); };
-}
 
 async function start() {
   try {
@@ -200,4 +274,35 @@ async function start() {
   };
   draw(); again();
 }
-start();
+
+if (typeof window !== "undefined" && typeof document !== "undefined") {
+  addEventListener("wallet-standard:register-wallet", event => { if (typeof event.detail === "function") event.detail({register}); });
+  dispatchEvent(new CustomEvent("wallet-standard:app-ready", {detail: {register}}));
+
+  $("go").onclick = () => {
+    if (!account) return choose();
+    const found = plan();
+    if (!found.problem) send([...opening(found.opens), found.build()], {swap: "Swapped.", add: "Added to the pool.", remove: "Taken out."}[mode]);
+  };
+  $("tokens").onclick = async () => {
+    if (!account) return choose();
+    const wanted = ["x", "y"].filter(name => has[name] < FULL);
+    if (!wanted.length) return say("You already have 1,000 of each.");
+    send([...opening(wanted), ...wanted.map(name => chain.takeTestTokens(pool, account.address, pool[name].mint, mine[name]))], "You have your test tokens.");
+  };
+  $("connect").onclick = choose;
+  $("turn").onclick = () => { xToY = !xToY; draw(); };
+  for (const id of ["first", "slip"]) $(id).oninput = () => { say(""); draw(); };
+  const tabs = ["swap", "add", "remove"];
+  function pick(name, focus) {
+    mode = name; $("first").value = ""; say("");
+    for (const one of tabs) { const tab = $(`tab-${one}`), on = one === name; tab.setAttribute("aria-selected", on); tab.tabIndex = on ? 0 : -1; if (on && focus) tab.focus(); }
+    $("panel").setAttribute("aria-labelledby", `tab-${name}`);
+    draw();
+  }
+  for (const name of tabs) {
+    $(`tab-${name}`).onclick = () => pick(name);
+    $(`tab-${name}`).onkeydown = event => { const step = {ArrowLeft: 2, ArrowRight: 1}[event.key]; if (step) pick(tabs[(tabs.indexOf(name) + step) % 3], true); };
+  }
+  start();
+}
