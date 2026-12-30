@@ -23,6 +23,7 @@ Every 15 seconds [`collector.py`](collector.py) reads the market, Chainlink's ac
 - **The age is that of the price in the market**, which the program itself compares with its limit. Chainlink's newest price is usually some seconds younger and has its own field. The limit is read from the market too.
 - **Unknown never counts as open.** The share of open readings and the coverage are two numbers, and a time without a reading lowers the coverage.
 - **Once an hour the whole program is read back** and compared with the tested file: hash, size, slot and owner.
+- **Each reading comes at a random moment of its 15 seconds.** The operator also works every 15 seconds, and a fixed time met it at the same point of every round: 11 readings in a row showed a price of 11 seconds.
 - It doesn't use the operator's log. Fees and the last refresh come from the chain.
 
 A second node is optional: `STACK_RPC_2` (https, may hold a key, never shown) and `STACK_RPC_2_NAME`. Without it the page says that no comparison was run.

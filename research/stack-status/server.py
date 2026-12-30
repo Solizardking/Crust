@@ -11,6 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import os
 from pathlib import Path
+import random
 import signal
 import threading
 import time
@@ -24,7 +25,7 @@ FILES = {"/": (HERE / "web/index.html", "text/html; charset=utf-8"), "/stack.js"
          "/fonts/jetbrains-mono.woff2": (SITE / "fonts/jetbrains-mono.woff2", "font/woff2"), "/brand/crust-logo.svg": (SITE / "brand/crust-logo.svg", "image/svg+xml"), "/brand/favicon.svg": (SITE / "brand/favicon.svg", "image/svg+xml")}
 HEADERS = {"Content-Security-Policy": "default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'",
            "X-Content-Type-Options": "nosniff", "Referrer-Policy": "no-referrer", "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=()", "Strict-Transport-Security": "max-age=31536000"}
-AT_ONCE, STALE_AFTER = 64, 60
+AT_ONCE, STALE_AFTER, SPREAD = 64, 60, 12
 LIMITS = ["Devnet, with test tokens. Nothing here has value.", "One observer in one place. A reading every 15 seconds does not see what happens in between.",
           "A trade is tried without keeping it. No outside trader has used the market.", "Not reviewed by anybody outside the project. Mainnet is a no-go."]
 
@@ -34,8 +35,8 @@ def canonical(value):
 
 
 class Stack:
-    def __init__(self, nodes, names, book, components, commit=None, clock=time.time):
-        self.nodes, self.names, self.book, self.components, self.commit, self.clock = nodes, names, book, components, commit, clock
+    def __init__(self, nodes, names, book, components, commit=None, clock=time.time, spread=lambda: random.uniform(0, SPREAD)):
+        self.nodes, self.names, self.book, self.components, self.commit, self.clock, self.spread = nodes, names, book, components, commit, clock, spread
         self.started, self.answers, self.tick = int(clock()), {}, 0
         self.deployed = self.operator = None
         self.checked = {"deployment": 0, "operator": 0}
@@ -51,6 +52,7 @@ class Stack:
         best = next((one for one in found if one["state"] != collector.UNKNOWN), found[0])
         if agreement[0] == "disagree" or (self.deployed["status"] == "changed" and not self.deployed["matches"]["genesis"]):
             best = {**best, "state": collector.UNKNOWN, "code": None, "why": agreement[1] or "this is not Devnet"}
+        self.seen_at = int(self.clock())
         self.book.add(tick, best)
         self.publish(tick, best, found, agreement)
 
@@ -59,7 +61,7 @@ class Stack:
         windows = {name: collector.window(rows, tick, seconds, first) for name, seconds in WINDOWS.items()}
         text = lambda name: None if best.get(name) is None else str(best[name])
         market = {
-            "id": "sol-usd", "network": "devnet", "tokens": "test tokens", "state": best["state"], "error_code": best["code"], "why": best["why"], "observed_at": tick, "commitment": "confirmed",
+            "id": "sol-usd", "network": "devnet", "tokens": "test tokens", "state": best["state"], "error_code": best["code"], "why": best["why"], "observed_at": self.seen_at, "commitment": "confirmed",
             "context_slot": text("slot"), "network_time": best.get("clock"),
             "source": {"name": "Chainlink SOL/USD", "account": self.names["feed"], "answer": text("feed_answer"), "decimals": 8, "published_at": best.get("feed_time"), "published_slot": text("feed_slot"), "age_seconds": best.get("feed_age"), "confidence": None,
                        "confidence_note": "Chainlink gives none, so the program's 0.50% limit checks nothing here", "qualified_for_mainnet": False},
@@ -69,16 +71,16 @@ class Stack:
                     "note": "A refresh with nothing to do is refused by design, so failed transactions are normal"}
         nodes = {"agreement": agreement[0], "why": agreement[1], "seen": [{"name": node.name, "ok": one["state"] != collector.UNKNOWN, "why": one["why"] if one["state"] == collector.UNKNOWN else None, "context_slot": str(one["slot"]) if "slot" in one else None, "ms": one["ms"]}
                                                                               for node, one in zip(self.nodes, found)]}
-        base = {"schema": "crust/stack-status/v1", "as_of": tick, "stale_after_seconds": STALE_AFTER, "read_only": True, "mainnet_ready": False}
+        base = {"schema": "crust/stack-status/v1", "as_of": self.seen_at, "stale_after_seconds": STALE_AFTER, "read_only": True, "mainnet_ready": False}
         answers = {
             "/api/stack/status": {**base, "service": {"started_at": self.started, "commit": self.commit, "every_seconds": EVERY}, "market": market, "windows": windows, "operator": operator, "deployment": self.deployed,
                                   "expected": EXPECTED, "nodes": nodes, "alerts": collector.alerts(tick, rows, best, self.deployed, agreement, windows["1h"]),
                                   "components": [{name: part[name] for name in ("id", "name", "gate", "evidence", "summary")} for part in self.components["components"]], "limits": LIMITS},
-            "/api/stack/markets/sol-usd": {**base, "market": market, "recent": {"every_seconds": EVERY, "columns": ["tick", "state", "error_code", "price_age_seconds"], "rows": [row[:4] for row in rows if row[0] > tick - 3_600]}},
+            "/api/stack/markets/sol-usd": {**base, "market": market, "recent": {"every_seconds": EVERY, "last_tick": tick, "columns": ["tick", "state", "error_code", "price_age_seconds"], "rows": [row[:4] for row in rows if row[0] > tick - 3_600]}},
             "/api/stack/components": {**base, "reviewed_on": self.components["reviewed_on"], "components": self.components["components"]}}
         answers |= {f"/api/stack/components/{part['id']}": {**base, "reviewed_on": self.components["reviewed_on"], "component": part} for part in self.components["components"]}
         for name, one in windows.items():
-            receipt = {"schema": "crust/stack-receipt/v1", "window": name, "market": self.names["market"], "network": "devnet", "every_seconds": EVERY, "commit": self.commit, "measured": one, "limits": LIMITS}
+            receipt = {"schema": "crust/stack-receipt/v1", "window": name, "market": self.names["market"], "network": "devnet", "every_seconds": EVERY, "at_a_random_moment": True, "commit": self.commit, "measured": one, "limits": LIMITS}
             answers[f"/api/stack/receipts/{name}"] = {"receipt": receipt, "sha256": hashlib.sha256(canonical(receipt)).hexdigest(), "hash_of": "the receipt as JSON with sorted keys and no spaces"}
         self.answers, self.tick = {path: json.dumps(value).encode() for path, value in answers.items()}, tick
 
@@ -89,7 +91,8 @@ class Stack:
     def run(self, stop):
         while not stop.is_set():
             tick = int(self.clock()) // EVERY * EVERY
-            if tick > self.tick:
+            # The operator works every 15 seconds too. A reading at a fixed time would always meet it at the same point of its round.
+            if tick > self.tick and not stop.wait(max(0, tick + self.spread() - self.clock())):
                 self.read(tick)
             stop.wait(max(.2, tick + EVERY - self.clock()))
 

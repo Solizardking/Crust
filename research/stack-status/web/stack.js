@@ -73,7 +73,7 @@ function strip() {
   if (!recent || drawn === recent.as_of) return;
   drawn = recent.as_of;
   const every = recent.recent.every_seconds, found = new Map(recent.recent.rows.map(one => [one[0], one])), cells = [], tally = {};
-  for (let tick = recent.as_of - 3600 + every; tick <= recent.as_of; tick += every) {
+  for (let tick = recent.recent.last_tick - 3600 + every; tick <= recent.recent.last_tick; tick += every) {
     const one = found.get(tick), state = one && NAME[one[1]] ? one[1] : "missing", cell = make("i", null, {"data-state": state});
     cell.dataset.text = `${time(tick)}  ${NAME[state]}${one && one[3] !== null ? `, price ${one[3]} s old` : ""}`;
     tally[state] = (tally[state] || 0) + 1; cells.push(cell);

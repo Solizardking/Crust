@@ -175,6 +175,14 @@ class Serve(unittest.TestCase):
         status = json.loads(self.ask("/api/stack/status")[1])
         self.assertEqual((status["market"]["state"], status["nodes"]["agreement"], len(status["alerts"])), (UNKNOWN, "disagree", 1))
 
+    def test_readings_do_not_keep_step_with_the_operator(self):
+        waits, stop = [], threading.Event()
+        stop.wait = lambda seconds: (waits.append(seconds), self.now.__setitem__(0, self.now[0] + seconds), len(waits) >= 80 and stop.set())[2]
+        self.stack.run(stop)
+        moments = {round(wait, 1) for wait in waits[::2]}
+        self.assertGreater(len(moments), 20)
+        self.assertTrue(all(0 <= moment <= server.SPREAD for moment in moments), moments)
+
     def test_only_known_paths_and_only_reading(self):
         self.stack.read(NOW)
         for path in ("/../server.py", "/collector.py", "/api/stack/markets/other", "/%2e%2e/server.py", "/data/stack.db"):
