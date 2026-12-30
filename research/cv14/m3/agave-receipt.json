@@ -1,0 +1,305 @@
+{
+  "agave_version": "4.5.2",
+  "compared": {
+    "accounts": 1414,
+    "after success": [
+      "lamports",
+      "data",
+      "owner",
+      "executable"
+    ],
+    "always": [
+      "status",
+      "error",
+      "fee",
+      "units",
+      "lamports of every account"
+    ],
+    "complete_accounts": 778
+  },
+  "config": {
+    "lamports_per_signature": 5000,
+    "rent_per_byte": 6960
+  },
+  "interface": "crust/local-bank/v3",
+  "named_cases": {
+    "SOL to a bin, then move": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 218
+    },
+    "a move is undone when a transfer fails": {
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 218
+    },
+    "a payer below the fee": {
+      "error": "InsufficientFundsForFee",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "a transfer is undone when a move fails": {
+      "error": "InstructionError(1, Custom(6001))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 208
+    },
+    "an unknown instruction": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 19
+    },
+    "create and initialize": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 186
+    },
+    "create below the rent minimum and initialize": {
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 186
+    },
+    "create too small and initialize": {
+      "error": "InstructionError(1, Custom(3))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 160
+    },
+    "create, initialize and move": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 254
+    },
+    "data one byte long": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 16
+    },
+    "data one byte short": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 16
+    },
+    "initialize": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 36
+    },
+    "initialize a used bin": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 31
+    },
+    "initialize a wallet": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 10
+    },
+    "initialize read-only": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 17
+    },
+    "initialize twice": {
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 67
+    },
+    "initialize with the largest number": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 36
+    },
+    "initialize, not signed": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 15
+    },
+    "move": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 68
+    },
+    "move all": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 68
+    },
+    "move nothing": {
+      "error": "InstructionError(0, Custom(6000))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 55
+    },
+    "move past the largest number": {
+      "error": "InstructionError(0, Custom(2))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 67
+    },
+    "move the largest number": {
+      "error": "InstructionError(0, Custom(6001))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 58
+    },
+    "move there and back": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 136
+    },
+    "move too many": {
+      "error": "InstructionError(0, Custom(6001))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 58
+    },
+    "move up to the largest number": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 68
+    },
+    "no accounts": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 6
+    },
+    "no data": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 16
+    },
+    "one account": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 15
+    },
+    "source also signs": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 68
+    },
+    "source of another program": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 24
+    },
+    "source one byte long": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 10
+    },
+    "source one byte short": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 10
+    },
+    "source read-only": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 21
+    },
+    "source with another mark": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 36
+    },
+    "source without a mark": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 36
+    },
+    "source without lamports": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 10
+    },
+    "target is a wallet": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 14
+    },
+    "target read-only": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 38
+    },
+    "the same bin twice": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 12
+    },
+    "the second move fails": {
+      "error": "InstructionError(1, Custom(6001))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 126
+    },
+    "three accounts": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 6
+    }
+  },
+  "not_returned_by_agave": "data and owner after a failed or rejected transaction",
+  "outcomes": {
+    "failed": 184,
+    "processed": 277,
+    "rejected": 1
+  },
+  "program_elf_sha256": "0d7008c51e2c403fd3777250408660329f4a41f1fa7db6471df917f91985f464",
+  "random_programs": {
+    "programs": 60,
+    "runs": 120
+  },
+  "schema": "crust/cv14-m3-agave-comparison/v1",
+  "scope": "Unsigned simulations on a new local chain, each from its own accounts. Not consecutive blocks.",
+  "source_sha256": {
+    "../../cv11/bin.crust": "7bb6f1c83020c4bb86ed1167a603ba0762a16da6821a0ebeda51bcc3c8904540",
+    "../m1/bank.py": "6c9e48ecd17d708bb737079d7744cef597693e94a63496c8559a3c51ce3088fa",
+    "../m1/rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94",
+    "../m2/agave.py": "354bae9d0d631a4a9e3351c49e2dbab73330ed6c6a6984c6460f5a376c58244e",
+    "../m2/bank.py": "a31763bdb473258b8922b641f912d480cdde1026024f4c7d854abeaa3e4b5e23",
+    "agave.py": "db4534dd3874cd09a3080cb568fb4427b4f2a843153e5644edd2fbae89db82f1",
+    "bank.py": "5f17b6392b83460f9f30658d6262cdd0799f21e1b7a86df12e4aec3049f11aaa",
+    "cases.py": "daf04439ca51c9252b5b400a3e556b49b50138da5ca07852305428b6a9190e4f",
+    "sbpf.py": "3149d080425f99c3a8d1645feee44dff4bcd0b05d17a20d3aa79a30a20ce38cf"
+  },
+  "transactions": 462,
+  "validator_sha256": "8ef7eb196a533a950a3f8b12accf107418392e7e19f90c47d3a3ab0190633cad"
+}

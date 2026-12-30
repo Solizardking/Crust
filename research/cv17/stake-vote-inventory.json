@@ -1,0 +1,91 @@
+{
+ "schema": "crust/cv17-stake-vote-inventory/v1",
+ "reference": {
+  "agave": "4.5.2",
+  "stake_interface": "5.1.1",
+  "crate_sha256": "36bba7bab030c8e7eb0150abd8db29a959924cea44b55f89a587694706ccda9b"
+ },
+ "snapshots": [
+  {
+   "slot": 4,
+   "snapshot_bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+   "vote_accounts_decoded": 1,
+   "stake_accounts": [
+    {
+     "address": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+     "account_lamports": 1000000000000000,
+     "data_sha256": "a74339bd2801dfda3eec8acea53cecc22cb45aa76b50e879a6dd549f4403f9a3",
+     "status": "decoded",
+     "state": {
+      "version": "StakeStateV2::Stake",
+      "stored_rent_reserve": 2282880,
+      "staker": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+      "withdrawer": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+      "lockup": {
+       "unix_timestamp": 0,
+       "epoch": 0,
+       "custodian": "11111111111111111111111111111111"
+      },
+      "delegated_vote_account": "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm",
+      "delegated_lamports": 999999997717120,
+      "activation_epoch": 18446744073709551615,
+      "deactivation_epoch": 18446744073709551615,
+      "bootstrap_epoch_marker": true,
+      "not_deactivated_epoch_marker": true,
+      "reserved_hex": "0000000000000000",
+      "credits_observed": 0,
+      "flags": 0,
+      "decoded_bytes": 197,
+      "trailing_bytes": 3
+     },
+     "target_vote_account_decoded": true
+    }
+   ],
+   "decoded": 1,
+   "unsupported": 0
+  },
+  {
+   "slot": 72,
+   "snapshot_bank_hash": "8hzfpe4j5HjJnkwJbVwp7ZgEvWWVbx1rF7GuLk89hzt7",
+   "vote_accounts_decoded": 1,
+   "stake_accounts": [
+    {
+     "address": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+     "account_lamports": 1000000000000000,
+     "data_sha256": "a74339bd2801dfda3eec8acea53cecc22cb45aa76b50e879a6dd549f4403f9a3",
+     "status": "decoded",
+     "state": {
+      "version": "StakeStateV2::Stake",
+      "stored_rent_reserve": 2282880,
+      "staker": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+      "withdrawer": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+      "lockup": {
+       "unix_timestamp": 0,
+       "epoch": 0,
+       "custodian": "11111111111111111111111111111111"
+      },
+      "delegated_vote_account": "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm",
+      "delegated_lamports": 999999997717120,
+      "activation_epoch": 18446744073709551615,
+      "deactivation_epoch": 18446744073709551615,
+      "bootstrap_epoch_marker": true,
+      "not_deactivated_epoch_marker": true,
+      "reserved_hex": "0000000000000000",
+      "credits_observed": 0,
+      "flags": 0,
+      "decoded_bytes": 197,
+      "trailing_bytes": 3
+     },
+     "target_vote_account_decoded": true
+    }
+   ],
+   "decoded": 1,
+   "unsupported": 0
+  }
+ ],
+ "effective_stake_computed": false,
+ "stake_set_authenticated": false,
+ "rust_reference_differential": false,
+ "voting": false,
+ "public_network_used": false
+}

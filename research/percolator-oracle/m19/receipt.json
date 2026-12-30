@@ -1,0 +1,25 @@
+{
+  "schema": "crust/m19-fictional-policy-record/v1",
+  "source_sha256": "6e3b77fda2b2628c8bf6cb6f035775fa8840e71f7ed3f387bb3a955237304908",
+  "elf_sha256": "8b93842ff18c37142956d187532638e34501902d6991cfc3763a1a931ca83e7c",
+  "elf_bytes": 1288,
+  "rules": 14,
+  "proof": {
+    "status": "proved",
+    "paths": 48,
+    "queries": 585
+  },
+  "z3": "5.5.0",
+  "runtime": "Solders 0.29.0",
+  "ordinary_fixture_cases": 256,
+  "case_digest": "c1512501e7b71f7162fc6cb3b393fa4d776c39ea4495da50c9f70736f95e18b9",
+  "cu_min": 84,
+  "cu_max": 84,
+  "source_authentication": false,
+  "trusted_clock": false,
+  "receiver_abi_correspondence": false,
+  "real_price_data": false,
+  "market_integration": false,
+  "persisted_state": false,
+  "settlement_eligible": false
+}

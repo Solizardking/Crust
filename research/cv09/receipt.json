@@ -1,0 +1,12 @@
+{
+  "accounts": 8,
+  "blocks": 100,
+  "checkpoint": 50,
+  "final_sha256": "cdb56c0bcd4d8cdf26de88a125e7fe8b8deb9ac24928a2b31f464d72a3f099da",
+  "fixture_sha256": "a751b07da776a088b5b8d187be7356bd20c374c496ad0384da8605f67edb8fee",
+  "matched": true,
+  "mode": "fictional-offline-balance-metadata",
+  "schema": "crust/cv09-balance-observation/v0",
+  "scope": "Metadata reconstruction only; no transaction execution, real block decoding, consensus or networking.",
+  "transactions": 1000
+}

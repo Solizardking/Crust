@@ -1,0 +1,474 @@
+{
+ "schema": "crust/percolator-oracle-m27-rehearsal/v1",
+ "scope": "private loopback cluster with Devnet's features and Pyth programs; live signed prices; test tokens; no public transaction",
+ "validator": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)",
+ "elf": {
+  "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "bytes": 1361688,
+  "sbpf": 3,
+  "tools": "cargo-build-sbf 4.6.0, platform tools v1.58, --arch v3 -- --locked"
+ },
+ "price_at_open_e6": 58693086,
+ "price_at_close_e6": 58553102,
+ "catch_up_cranks": 77,
+ "catch_up_transactions": 7,
+ "price_age_after_closing": 19,
+ "short_side_paid": 1000000000,
+ "signed_prices": {
+  "first": {
+   "transaction": "3L6kHK8muTuFqsJ7QVfG7oWFsH5tkyoCdJG1zKduVG5Qq4fhzRyjYLFmEgVAE4Z1D6A6Wk3PonPUeWm83eCDPmRU",
+   "slot": 487889054,
+   "publish_time": 1798654205,
+   "write_encoded_vaa": "c7d06eb1964c762a00000000240100000100000001030088765368b1e3e1864bdfc8ae4b122b615257301837351bba5c15a1f0af5a77f41bfbfd4511b7947aac18fdb25ac95eae1a567919cca9369cb5bf35d010a4d5040101ca0a3285eb38ad15ce2e1e1f0ae1a63b46cb510425c74e34270398cfd53e7a9470e76e1ebb6697aecf49aa0c246536c8aece299d8ea5ee5c703f0cfd385cb4670102fa64fd05031c8fac86b12c0923e417a9e0c9d198a95e7e9da294ffae9d1984cc7f7a26d467211232fa4000579cd26aa76a8052e8b742614ba6a4bc47f77bec2a006b3548fd00000000001a507974686e6574507974686e6574507974686e6574507974686e657450797468000000086029b3c4004155575600000000086029b3c4000000002d97aaaeedec6b295c4791304abe25d8f18aa24b",
+   "post_update": "855fcfaf0b4f762c5500000000ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d000000015dd68ab9000000000023d057fffffff8000000006b3548fd000000006b3548fc000000016182f34000000000001eb52a0c00000087d079dcf0f582eb57acadaf8a879ffe8b8fc29d25b85beb7effe1699b58ba8bc324a734496178cf004db0406581cffa9b0fe26ed8bf0720902d46f616e0aa9590da8e0fc172ca642eb23abbc81a45aaf0b3df2dbcc26746f29303f97f41309ea00353e22f6f585f848b6fc117ea6ca702ce565b35558d37d15da0f85143f38bef8b68f8483df6b57d73e00a937a7dcf43667ea0e888ee54f2dcbbfaf46b589dbbd4fadcd4729aa6bdc107cca37337757cb22e8a45bc5bcb0ae4a5a32dc23957b64b97ea3757d907528b5d93f828f9929ef6ed7e636f934f4bd55fa05d57b421cb99194760b349fbf94d2c2a8886fa1700"
+  },
+  "second": {
+   "transaction": "5kvbDQp6Pz5vk2ripXmYFz1Ws12GSVLGm2zkGRGRjubxWLVKBCn5P2HyoUj7MQinPJAtqUmU4JBHYeTknW3AMsdm",
+   "slot": 487889307,
+   "publish_time": 1798654261,
+   "write_encoded_vaa": "c7d06eb1964c762a000000002401000001000000010300215bef3602a1e1ec450e6db3bbfc5b8448ad2051e5badad950f1a561b345ffe32b602d9887b59d06e185470fe93de90936c0f8a9d3059e5a4d159a02f12d3413010123d3ca0649352c70c2add5a0f26cf0826838ddf3dbd9ef9e6d9f191068e142975df0d04bdde50a4959c05eb3f245ce905e10eac93415028b013fa09cbf15d49500023815eb8bf249dc576bef72546c32c1249a1e7a3ffd1235e6442afe20d1bc467107a4c61312892a78fb76a3ec563147fb7ccbbc9c2619a29258a2307f4c117921016b35493500000000001a507974686e6574507974686e6574507974686e6574507974686e657450797468000000086029b824004155575600000000086029b82400000000890e4e5b86264642871d8d5b702e55837b134772",
+   "post_update": "855fcfaf0b4f762c5500000000ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d000000015d00f1a6000000000023f258fffffff8000000006b354935000000006b3549340000000161748b2a00000000001ebc940c00000064aae83df20335d749be4e98709f6fae174d9868c0882dba2a499b69ff8af3ebac2f27ba74dfbf5e17a450a4f6c197d45ff7530c50a0433b0301bdfbeb1cdb7f6b4be32b023dd26c5e0deaf483771e758d3bef655f94babbab6962067886500e49d0c3ca684f7941e7aba765f9c182beb80ae3b7507c131a0d13929d079fbe0e3ddfa06d2755be7987eacfb814904bea5c1ee7b1023ad8821435bb0e0bb0c221e0c06e024827f2730e2257fc2018023ee4cd4427f605f02162bece6206f88ade0cd8aa4e993944fa33289c4b511026510ea35dbbde730e43351fb684de2e2059f1c6998f111eed31b813e93a39b3220e00"
+  }
+ },
+ "transactions": [
+  {
+   "name": "mint",
+   "slot": 32,
+   "unix_time": 1798653947,
+   "error": null,
+   "units": 352,
+   "fee": 10000
+  },
+  {
+   "name": "market account",
+   "slot": 33,
+   "unix_time": 1798653947,
+   "error": null,
+   "units": 150,
+   "fee": 10000
+  },
+  {
+   "name": "init market",
+   "slot": 34,
+   "unix_time": 1798653948,
+   "error": null,
+   "units": 4956,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "set the feed with M24's window of 60 slots",
+   "slot": 35,
+   "unix_time": 1798653948,
+   "error": 9,
+   "units": 1606,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "first live price: message",
+   "slot": 783,
+   "unix_time": 1798654164,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "first live price: signatures",
+   "slot": 784,
+   "unix_time": 1798654164,
+   "error": null,
+   "units": 81876,
+   "fee": 5000
+  },
+  {
+   "name": "first live price: price account",
+   "slot": 785,
+   "unix_time": 1798654165,
+   "error": null,
+   "units": 51001,
+   "fee": 5000
+  },
+  {
+   "name": "first live price: rent back",
+   "slot": 786,
+   "unix_time": 1798654165,
+   "error": null,
+   "units": 1194,
+   "fee": 5000
+  },
+  {
+   "name": "set the feed",
+   "slot": 787,
+   "unix_time": 1798654165,
+   "error": null,
+   "units": 5888,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "vault",
+   "slot": 788,
+   "unix_time": 1798654166,
+   "error": null,
+   "units": 13480,
+   "fee": 5000
+  },
+  {
+   "name": "long side: test tokens",
+   "slot": 789,
+   "unix_time": 1798654166,
+   "error": null,
+   "units": 503,
+   "fee": 10000
+  },
+  {
+   "name": "long side: portfolio account",
+   "slot": 790,
+   "unix_time": 1798654166,
+   "error": null,
+   "units": 150,
+   "fee": 10000
+  },
+  {
+   "name": "long side: portfolio",
+   "slot": 791,
+   "unix_time": 1798654166,
+   "error": null,
+   "units": 28120,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "long side: deposit",
+   "slot": 793,
+   "unix_time": 1798654167,
+   "error": null,
+   "units": 33139,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "short side: test tokens",
+   "slot": 794,
+   "unix_time": 1798654167,
+   "error": null,
+   "units": 503,
+   "fee": 10000
+  },
+  {
+   "name": "short side: portfolio account",
+   "slot": 795,
+   "unix_time": 1798654168,
+   "error": null,
+   "units": 150,
+   "fee": 10000
+  },
+  {
+   "name": "short side: portfolio",
+   "slot": 796,
+   "unix_time": 1798654168,
+   "error": null,
+   "units": 28118,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "short side: deposit",
+   "slot": 797,
+   "unix_time": 1798654168,
+   "error": null,
+   "units": 33139,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "keeper: portfolio account",
+   "slot": 799,
+   "unix_time": 1798654169,
+   "error": null,
+   "units": 150,
+   "fee": 10000
+  },
+  {
+   "name": "keeper: empty portfolio",
+   "slot": 800,
+   "unix_time": 1798654169,
+   "error": null,
+   "units": 28118,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "configure the exit",
+   "slot": 801,
+   "unix_time": 1798654169,
+   "error": null,
+   "units": 1984,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "newer live price: message",
+   "slot": 979,
+   "unix_time": 1798654221,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "newer live price: signatures",
+   "slot": 980,
+   "unix_time": 1798654221,
+   "error": null,
+   "units": 81876,
+   "fee": 5000
+  },
+  {
+   "name": "newer live price: price account",
+   "slot": 981,
+   "unix_time": 1798654221,
+   "error": null,
+   "units": 50535,
+   "fee": 5000
+  },
+  {
+   "name": "newer live price: rent back",
+   "slot": 982,
+   "unix_time": 1798654222,
+   "error": null,
+   "units": 1194,
+   "fee": 5000
+  },
+  {
+   "name": "before the first trade: 20 cranks in one transaction",
+   "slot": 984,
+   "unix_time": 1798654222,
+   "error": null,
+   "units": 488874,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "open 10 units",
+   "slot": 985,
+   "unix_time": 1798654222,
+   "error": null,
+   "units": 132922,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old: buy more",
+   "slot": 1039,
+   "unix_time": 1798654238,
+   "error": 27,
+   "units": 11923,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old: sell some",
+   "slot": 1041,
+   "unix_time": 1798654239,
+   "error": 27,
+   "units": 11923,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old: reduce alone",
+   "slot": 1042,
+   "unix_time": 1798654239,
+   "error": 21,
+   "units": 8878,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old: crank",
+   "slot": 1044,
+   "unix_time": 1798654239,
+   "error": 27,
+   "units": 18212,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old, after 60 slots: buy more",
+   "slot": 1049,
+   "unix_time": 1798654241,
+   "error": 27,
+   "units": 11923,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old, after 60 slots: sell some",
+   "slot": 1050,
+   "unix_time": 1798654241,
+   "error": 27,
+   "units": 11923,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old, after 60 slots: reduce alone",
+   "slot": 1051,
+   "unix_time": 1798654242,
+   "error": 21,
+   "units": 8878,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old, after 60 slots: crank",
+   "slot": 1052,
+   "unix_time": 1798654242,
+   "error": 27,
+   "units": 18212,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "second live price: message",
+   "slot": 1156,
+   "unix_time": 1798654272,
+   "error": null,
+   "units": 2717,
+   "fee": 10000
+  },
+  {
+   "name": "second live price: signatures",
+   "slot": 1157,
+   "unix_time": 1798654272,
+   "error": null,
+   "units": 81876,
+   "fee": 5000
+  },
+  {
+   "name": "second live price: price account",
+   "slot": 1158,
+   "unix_time": 1798654273,
+   "error": null,
+   "units": 50529,
+   "fee": 5000
+  },
+  {
+   "name": "second live price: rent back",
+   "slot": 1159,
+   "unix_time": 1798654273,
+   "error": null,
+   "units": 1194,
+   "fee": 5000
+  },
+  {
+   "name": "new price in its account, not yet in the market: buy more",
+   "slot": 1161,
+   "unix_time": 1798654273,
+   "error": 27,
+   "units": 11923,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 20 cranks in one transaction",
+   "slot": 1162,
+   "unix_time": 1798654274,
+   "error": null,
+   "units": 489018,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 20 cranks in one transaction",
+   "slot": 1164,
+   "unix_time": 1798654274,
+   "error": null,
+   "units": 488840,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 20 cranks in one transaction",
+   "slot": 1166,
+   "unix_time": 1798654275,
+   "error": null,
+   "units": 488800,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 14 cranks in one transaction",
+   "slot": 1168,
+   "unix_time": 1798654275,
+   "error": null,
+   "units": 342254,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 1 cranks in one transaction",
+   "slot": 1171,
+   "unix_time": 1798654276,
+   "error": null,
+   "units": 24733,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 1 cranks in one transaction",
+   "slot": 1173,
+   "unix_time": 1798654277,
+   "error": null,
+   "units": 24733,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "catch-up: 1 cranks in one transaction",
+   "slot": 1175,
+   "unix_time": 1798654277,
+   "error": null,
+   "units": 53648,
+   "fee": 5000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "new price in force: buy more",
+   "slot": 1178,
+   "unix_time": 1798654278,
+   "error": null,
+   "units": 245432,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "withdraw with an open position",
+   "slot": 1180,
+   "unix_time": 1798654279,
+   "error": 19,
+   "units": 27515,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "close all",
+   "slot": 1182,
+   "unix_time": 1798654279,
+   "error": null,
+   "units": 142056,
+   "fee": 15000,
+   "litesvm": "same error, units and bytes"
+  },
+  {
+   "name": "price too old again: the flat short side leaves",
+   "slot": 1256,
+   "unix_time": 1798654301,
+   "error": null,
+   "units": 39746,
+   "fee": 10000,
+   "litesvm": "same error, units and bytes"
+  }
+ ]
+}

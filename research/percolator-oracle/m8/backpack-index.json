@@ -1,0 +1,1554 @@
+{
+  "schema": "crust/venue-instrument-index/v1",
+  "venue": "Backpack",
+  "source": "https://api.backpack.exchange/api/v1/markets",
+  "observed_on": "2026-12-29",
+  "scope": "metadata only, no price/eligibility/execution or cross-venue identity",
+  "count": 193,
+  "items": [
+    {
+      "symbol": "0G_USDC",
+      "baseSymbol": "0G",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "0G_USDC_PERP",
+      "baseSymbol": "0G",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "2Z_USDC",
+      "baseSymbol": "2Z",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "2Z_USDC_PERP",
+      "baseSymbol": "2Z",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "AAPL.US_USDC_PERP",
+      "baseSymbol": "AAPL.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "AAVE_USDC",
+      "baseSymbol": "AAVE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "AAVE_USDC_PERP",
+      "baseSymbol": "AAVE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ACT_USDC",
+      "baseSymbol": "ACT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ADA_USDC_PERP",
+      "baseSymbol": "ADA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "AERO_USDC_PERP",
+      "baseSymbol": "AERO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "AMD.US_USDC_PERP",
+      "baseSymbol": "AMD.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "AMZN.US_USDC_PERP",
+      "baseSymbol": "AMZN.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "ANT.US_USDC_PERP",
+      "baseSymbol": "ANT.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "APEX_USDC_PERP",
+      "baseSymbol": "APEX",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "APE_USDC",
+      "baseSymbol": "APE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "APR_USDC",
+      "baseSymbol": "APR",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "APR_USDC_PERP",
+      "baseSymbol": "APR",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "APT_USDC",
+      "baseSymbol": "APT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "APT_USDC_PERP",
+      "baseSymbol": "APT",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ARB_USDC_PERP",
+      "baseSymbol": "ARB",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ASTER_USDC_PERP",
+      "baseSymbol": "ASTER",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "AVAX_USDC_PERP",
+      "baseSymbol": "AVAX",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "AVNT_USDC_PERP",
+      "baseSymbol": "AVNT",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BERA_USDC_PERP",
+      "baseSymbol": "BERA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BILL_USDC_PERP",
+      "baseSymbol": "BILL",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BLUE_USDC",
+      "baseSymbol": "BLUE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BNB_USDC",
+      "baseSymbol": "BNB",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BNB_USDC_PERP",
+      "baseSymbol": "BNB",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BOME_USDC",
+      "baseSymbol": "BOME",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BONK_USDC",
+      "baseSymbol": "BONK",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BP_USDC",
+      "baseSymbol": "BP",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BTC_USDC",
+      "baseSymbol": "BTC",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "BTC_USDC_PERP",
+      "baseSymbol": "BTC",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "CC_USDC_PERP",
+      "baseSymbol": "CC",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "CHIP_USDC_PERP",
+      "baseSymbol": "CHIP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "CLOUD_USDC",
+      "baseSymbol": "CLOUD",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "CRCL.US_USDC_PERP",
+      "baseSymbol": "CRCL.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "CRV_USDC_PERP",
+      "baseSymbol": "CRV",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "DBR_USDC",
+      "baseSymbol": "DBR",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "DEEP_USDC",
+      "baseSymbol": "DEEP",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "DOGE_USDC",
+      "baseSymbol": "DOGE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "DOGE_USDC_PERP",
+      "baseSymbol": "DOGE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "DOT_USDC_PERP",
+      "baseSymbol": "DOT",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "DRAM.US_USDC_PERP",
+      "baseSymbol": "DRAM.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "INDEX",
+      "visible": true
+    },
+    {
+      "symbol": "DRIFT_USDC",
+      "baseSymbol": "DRIFT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "EDGE_USDC_PERP",
+      "baseSymbol": "EDGE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ENA_USDC",
+      "baseSymbol": "ENA",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ENA_USDC_PERP",
+      "baseSymbol": "ENA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ES_USDC",
+      "baseSymbol": "ES",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ETH_USDC",
+      "baseSymbol": "ETH",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ETH_USDC_PERP",
+      "baseSymbol": "ETH",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FARTCOIN_USDC_PERP",
+      "baseSymbol": "FARTCOIN",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FLOCK_USDC",
+      "baseSymbol": "FLOCK",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FLOCK_USDC_PERP",
+      "baseSymbol": "FLOCK",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FOGO_USDC",
+      "baseSymbol": "FOGO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FOGO_USDC_PERP",
+      "baseSymbol": "FOGO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FRAG_USDC",
+      "baseSymbol": "FRAG",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "FRAG_USDC_PERP",
+      "baseSymbol": "FRAG",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": false
+    },
+    {
+      "symbol": "GEOD_USDC",
+      "baseSymbol": "GEOD",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "GOAT_USDC",
+      "baseSymbol": "GOAT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "GOOGL.US_USDC_PERP",
+      "baseSymbol": "GOOGL.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "GRAM_USDC_PERP",
+      "baseSymbol": "GRAM",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "HAEDAL_USDC",
+      "baseSymbol": "HAEDAL",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "HBAR_USDC_PERP",
+      "baseSymbol": "HBAR",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "HNT_USDC",
+      "baseSymbol": "HNT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "HONEY_USDC",
+      "baseSymbol": "HONEY",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "HOOD.US_USDC_PERP",
+      "baseSymbol": "HOOD.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "HYPE_USDC",
+      "baseSymbol": "HYPE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "HYPE_USDC_PERP",
+      "baseSymbol": "HYPE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "INTC.US_USDC_PERP",
+      "baseSymbol": "INTC.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "IO_USDC",
+      "baseSymbol": "IO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "IP_USDC_PERP",
+      "baseSymbol": "IP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "JTO_USDC",
+      "baseSymbol": "JTO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "JTO_USDC_PERP",
+      "baseSymbol": "JTO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "JUP_USDC",
+      "baseSymbol": "JUP",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "JUP_USDC_PERP",
+      "baseSymbol": "JUP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "J_USDC",
+      "baseSymbol": "J",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "KAITO_USDC_PERP",
+      "baseSymbol": "KAITO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "KMNO_USDC",
+      "baseSymbol": "KMNO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "KMNO_USDC_PERP",
+      "baseSymbol": "KMNO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LDO_USDC",
+      "baseSymbol": "LDO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LDO_USDC_PERP",
+      "baseSymbol": "LDO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LINEA_USDC_PERP",
+      "baseSymbol": "LINEA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LINK_USDC",
+      "baseSymbol": "LINK",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LINK_USDC_PERP",
+      "baseSymbol": "LINK",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LIT_USDC",
+      "baseSymbol": "LIT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LIT_USDC_PERP",
+      "baseSymbol": "LIT",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "LTC_USDC_PERP",
+      "baseSymbol": "LTC",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MEGA_USDC_PERP",
+      "baseSymbol": "MEGA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MELANIA_USDC",
+      "baseSymbol": "MELANIA",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "META.US_USDC_PERP",
+      "baseSymbol": "META.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "MET_USDC",
+      "baseSymbol": "MET",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MET_USDC_PERP",
+      "baseSymbol": "MET",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MEW_USDC",
+      "baseSymbol": "MEW",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ME_USDC",
+      "baseSymbol": "ME",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MNT_USDC_PERP",
+      "baseSymbol": "MNT",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MOBILE_USDC",
+      "baseSymbol": "MOBILE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MON_USDC",
+      "baseSymbol": "MON",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MON_USDC_PERP",
+      "baseSymbol": "MON",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MOODENG_USDC",
+      "baseSymbol": "MOODENG",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "MSFT.US_USDC_PERP",
+      "baseSymbol": "MSFT.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": false
+    },
+    {
+      "symbol": "MU.US_USDC",
+      "baseSymbol": "MU.US",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "MU.US_USDC_PERP",
+      "baseSymbol": "MU.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "NEAR_USDC",
+      "baseSymbol": "NEAR",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "NEAR_USDC_PERP",
+      "baseSymbol": "NEAR",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "NS_USDC",
+      "baseSymbol": "NS",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "NVDA.US_USDC_PERP",
+      "baseSymbol": "NVDA.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "ONDO_USDC",
+      "baseSymbol": "ONDO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ONDO_USDC_PERP",
+      "baseSymbol": "ONDO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "OP_USDC_PERP",
+      "baseSymbol": "OP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ORDER_USDC_PERP",
+      "baseSymbol": "ORDER",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": false
+    },
+    {
+      "symbol": "PAXG_USDC",
+      "baseSymbol": "PAXG",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PAXG_USDC_PERP",
+      "baseSymbol": "PAXG",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PENDLE_USDC_PERP",
+      "baseSymbol": "PENDLE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PENGU_USDC",
+      "baseSymbol": "PENGU",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PENGU_USDC_PERP",
+      "baseSymbol": "PENGU",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PEPE_USDC",
+      "baseSymbol": "PEPE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PIPE_USDC",
+      "baseSymbol": "PIPE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PIPE_USDC_PERP",
+      "baseSymbol": "PIPE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "POL_USDC",
+      "baseSymbol": "POL",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PRCL_USDC",
+      "baseSymbol": "PRCL",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PUMP_USDC",
+      "baseSymbol": "PUMP",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PUMP_USDC_PERP",
+      "baseSymbol": "PUMP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PYTH_USDC",
+      "baseSymbol": "PYTH",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "PYTH_USDC_PERP",
+      "baseSymbol": "PYTH",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "QQQ.US_USDC_PERP",
+      "baseSymbol": "QQQ.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "INDEX",
+      "visible": true
+    },
+    {
+      "symbol": "RAY_USDC",
+      "baseSymbol": "RAY",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "RENDER_USDC",
+      "baseSymbol": "RENDER",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SEI_USDC",
+      "baseSymbol": "SEI",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SEI_USDC_PERP",
+      "baseSymbol": "SEI",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SEND_USDC",
+      "baseSymbol": "SEND",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SHIB_USDC",
+      "baseSymbol": "SHIB",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SKHY.US_USDC",
+      "baseSymbol": "SKHY.US",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "SKHY.US_USDC_PERP",
+      "baseSymbol": "SKHY.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "SKR_USDC",
+      "baseSymbol": "SKR",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SKR_USDC_PERP",
+      "baseSymbol": "SKR",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SNDK.US_USDC",
+      "baseSymbol": "SNDK.US",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "SNDK.US_USDC_PERP",
+      "baseSymbol": "SNDK.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "SOL_USDC",
+      "baseSymbol": "SOL",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SOL_USDC_PERP",
+      "baseSymbol": "SOL",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SONIC_USDC",
+      "baseSymbol": "SONIC",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SPCX.US_USDC",
+      "baseSymbol": "SPCX.US",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "SPCX.US_USDC_PERP",
+      "baseSymbol": "SPCX.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "SPY.US_USDC_PERP",
+      "baseSymbol": "SPY.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "INDEX",
+      "visible": true
+    },
+    {
+      "symbol": "STABLE_USDC",
+      "baseSymbol": "STABLE",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "STABLE_USDC_PERP",
+      "baseSymbol": "STABLE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "STRK_USDC",
+      "baseSymbol": "STRK",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "STRK_USDC_PERP",
+      "baseSymbol": "STRK",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SUI_USDC",
+      "baseSymbol": "SUI",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SUI_USDC_PERP",
+      "baseSymbol": "SUI",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "SWTCH_USDC",
+      "baseSymbol": "SWTCH",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "S_USDC_PERP",
+      "baseSymbol": "S",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TAO_USDC_PERP",
+      "baseSymbol": "TAO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TIA_USDC_PERP",
+      "baseSymbol": "TIA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TNSR_USDC",
+      "baseSymbol": "TNSR",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TON_USDC_PERP",
+      "baseSymbol": "TON",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TRUMP_USDC",
+      "baseSymbol": "TRUMP",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TRUMP_USDC_PERP",
+      "baseSymbol": "TRUMP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TRX_USDC",
+      "baseSymbol": "TRX",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TRX_USDC_PERP",
+      "baseSymbol": "TRX",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "TSLA.US_USDC_PERP",
+      "baseSymbol": "TSLA.US",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": "STOCK",
+      "visible": true
+    },
+    {
+      "symbol": "UNI_USDC",
+      "baseSymbol": "UNI",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "UNI_USDC_PERP",
+      "baseSymbol": "UNI",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "USDT_USDC",
+      "baseSymbol": "USDT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "VIRTUAL_USDC_PERP",
+      "baseSymbol": "VIRTUAL",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "VVV_USDC_PERP",
+      "baseSymbol": "VVV",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WAL_USDC",
+      "baseSymbol": "WAL",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WCT_USDC",
+      "baseSymbol": "WCT",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WEN_USDC",
+      "baseSymbol": "WEN",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WIF_USDC",
+      "baseSymbol": "WIF",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WIF_USDC_PERP",
+      "baseSymbol": "WIF",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WLD_USDC",
+      "baseSymbol": "WLD",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WLD_USDC_PERP",
+      "baseSymbol": "WLD",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WLFI_USDC",
+      "baseSymbol": "WLFI",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "WLFI_USDC_PERP",
+      "baseSymbol": "WLFI",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "W_USDC",
+      "baseSymbol": "W",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "W_USDC_PERP",
+      "baseSymbol": "W",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "XLM_USDC_PERP",
+      "baseSymbol": "XLM",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "XMR_USDC_PERP",
+      "baseSymbol": "XMR",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "XPL_USDC",
+      "baseSymbol": "XPL",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "XPL_USDC_PERP",
+      "baseSymbol": "XPL",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "XRP_USDC",
+      "baseSymbol": "XRP",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "XRP_USDC_PERP",
+      "baseSymbol": "XRP",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZAMA_USDC_PERP",
+      "baseSymbol": "ZAMA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZEC_USDC",
+      "baseSymbol": "ZEC",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZEC_USDC_PERP",
+      "baseSymbol": "ZEC",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZEUS_USDC",
+      "baseSymbol": "ZEUS",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZORA_USDC_PERP",
+      "baseSymbol": "ZORA",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZRO_USDC",
+      "baseSymbol": "ZRO",
+      "quoteSymbol": "USDC",
+      "marketType": "SPOT",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "ZRO_USDC_PERP",
+      "baseSymbol": "ZRO",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "kBONK_USDC_PERP",
+      "baseSymbol": "kBONK",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "kPEPE_USDC_PERP",
+      "baseSymbol": "kPEPE",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    },
+    {
+      "symbol": "kSHIB_USDC_PERP",
+      "baseSymbol": "kSHIB",
+      "quoteSymbol": "USDC",
+      "marketType": "PERP",
+      "rwaMarketType": null,
+      "visible": true
+    }
+  ]
+}

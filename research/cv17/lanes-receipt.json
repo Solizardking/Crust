@@ -1,0 +1,55 @@
+{
+ "schema": "crust/cv17-four-lanes/receipt/v1",
+ "corpus": "research/cv_state_01 (Agave 4.5.2 local 168-tx corpus; author files untouched)",
+ "lanes_enabled": [
+  "compute_budget (SetComputeUnitLimit/SetComputeUnitPrice/RequestHeapFrame/SetLoadedAccountsDataSizeLimit)",
+  "system_allocate (SystemInstruction::Allocate kind 8)",
+  "clock_account (read-only SysvarC1ock/SysvarRent from snapshot block state)",
+  "v0_alt (version 0 message Ed25519 verification + ALT resolution)"
+ ],
+ "baseline_1259": {
+  "transactions": 168,
+  "same": 162,
+  "different": 0,
+  "unsupported": 5,
+  "blocked": 1
+ },
+ "four_lane_execution": {
+  "transactions": 168,
+  "same": 167,
+  "different": 0,
+  "unsupported": 1,
+  "blocked": 0,
+  "same_or_different_by_status": {
+   "failed": 46,
+   "processed": 115,
+   "rejected": 6
+  },
+  "compared_values": {
+   "status": 167,
+   "error": 167,
+   "fee": 167,
+   "units": 167,
+   "lamports in the block": 586,
+   "lamports": 352,
+   "owner": 352,
+   "data": 352,
+   "executable": 352
+  },
+  "remaining_not_run_by_crust": [
+   {
+    "title": "not supported: a memo, a v0 program",
+    "status": "unsupported",
+    "why": "program MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
+   }
+  ]
+ },
+ "output_sha256": "c8d55a22ee1d387124f754a2052cf37b53d1f19ecdec965e019ce39c2b2bb18a",
+ "last_state_sha256": "e2243e9989e796b221eb75777024d0dbbcfe170f1ee6c35946976eb0ce94a31b",
+ "claims": {
+  "newly_matched_agave_4_5_2_transactions": 5,
+  "remaining_unsupported_only_sbpf_v0_memo": true,
+  "snapshot_authenticated_by_votes": false,
+  "public_cluster_readiness": false
+ }
+}

@@ -1,0 +1,32 @@
+{
+  "schema": "crust/oracle-m12-offline/v1",
+  "runtime": "Solders LiteSVM 0.29.0",
+  "upstream_fixture_sha256": "7d4d2aa35155334793a59584d6c57405f518ee221736185c96629543445434b0",
+  "verified_payload_sha256": "11ec2d5b1004ccf48db6a236f29b5fafde1e7faf9cdf56204609a36f0cac214d",
+  "fixture_signature_valid_under_fixture_key": true,
+  "fixture_qualified_as_sol": false,
+  "live_provider_trust_established": false,
+  "source_authentication_in_m3": false,
+  "ed25519_precompile": {
+    "valid_vector_accepted": true,
+    "tampered_vector_error": "TransactionErrorInstructionError((0, Tagged(InstructionErrorCustom(2))))"
+  },
+  "compiled_crust_fictional_record": {
+    "elf_sha256": "ea91abf68bb5b452eeae2598d8caf8be75c5940f06091905a37216836b23fa89",
+    "elf_bytes": 952,
+    "cases": {
+      "at step bound": {
+        "cu": 54,
+        "error": null
+      },
+      "over step bound": {
+        "cu": 52,
+        "error": "TransactionErrorInstructionError((0, Tagged(InstructionErrorCustom(6000))))"
+      },
+      "read-only record": {
+        "cu": 23,
+        "error": "TransactionErrorInstructionError((0, Tagged(InstructionErrorCustom(1))))"
+      }
+    }
+  }
+}

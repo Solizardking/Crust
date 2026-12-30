@@ -1,0 +1,48 @@
+{
+  "schema": "crust/m10-owner-entitlement/v1",
+  "date": "2026-12-29",
+  "source": "Owner supplied Pyth Terminal entitlement list; no credential collected, independent entitlement query not run",
+  "provider": "Pyth Pro",
+  "channel": "real_time",
+  "listed_count": 22,
+  "asset_class_counts": {
+    "Crypto": 14,
+    "FX": 3,
+    "Metal": 2,
+    "Equity": 3
+  },
+  "symbols": [
+    "Crypto.BTC/USD",
+    "Crypto.ETH/USD",
+    "Crypto.PYTH/USD",
+    "Crypto.SOL/USD",
+    "Crypto.USDC/USD",
+    "Crypto.USDT/USD",
+    "Crypto.SUI/USD",
+    "Crypto.BNB/USD",
+    "Crypto.WBTC/USD",
+    "Crypto.HYPE/USD",
+    "FX.EUR/USD",
+    "FX.USD/JPY",
+    "Metal.XAG/USD",
+    "Metal.XAU/USD",
+    "Crypto.JITOSOL/USD",
+    "Crypto.STETH/USD",
+    "Equity.US.QQQ/USD",
+    "Equity.US.TSLA/USD",
+    "Equity.US.VOO/USD",
+    "FX.USD/CNH",
+    "Crypto.DOGE/USD",
+    "Crypto.XRP/USD"
+  ],
+  "prior_review_underlying_equities_listed": 0,
+  "listed_equities": [
+    "QQQ",
+    "TSLA",
+    "VOO"
+  ],
+  "licensed_use_confirmed": false,
+  "live_feed_observed": false,
+  "compiled_authentication": false,
+  "market_qualified": false
+}

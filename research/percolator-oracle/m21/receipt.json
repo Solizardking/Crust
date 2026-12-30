@@ -1,0 +1,222 @@
+{
+  "schema": "crust/m21-historical-receiver-layout-gate/v1",
+  "elf_bytes": 2400,
+  "elf_sha256": "3b589d8530f9b32d7d57d68b9a0176ee9a32bc492269eb75a832b088850b65cc",
+  "source_sha256": "b96784f15c4944005c9f111857fa15bc1df86f3fc167ccb07ff7d208864988d5",
+  "capture_data_sha256": "7b000269381c0d1bbe92ec81e7e4c79f7c9cafc84570864b19649393765bffd0",
+  "capture_slot": 487618149,
+  "capture_time": 1798595645,
+  "capture_age_seconds": 24,
+  "price_e6": 59493092,
+  "runtime": "Solders 0.29.0",
+  "cases": [
+    {
+      "runtime_time": 1798595620,
+      "age_seconds": -1,
+      "accepted": false,
+      "compute_units": 357
+    },
+    {
+      "runtime_time": 1798595621,
+      "age_seconds": 0,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595622,
+      "age_seconds": 1,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595623,
+      "age_seconds": 2,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595624,
+      "age_seconds": 3,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595625,
+      "age_seconds": 4,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595626,
+      "age_seconds": 5,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595627,
+      "age_seconds": 6,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595628,
+      "age_seconds": 7,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595629,
+      "age_seconds": 8,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595630,
+      "age_seconds": 9,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595631,
+      "age_seconds": 10,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595632,
+      "age_seconds": 11,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595633,
+      "age_seconds": 12,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595634,
+      "age_seconds": 13,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595635,
+      "age_seconds": 14,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595636,
+      "age_seconds": 15,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595637,
+      "age_seconds": 16,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595638,
+      "age_seconds": 17,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595639,
+      "age_seconds": 18,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595640,
+      "age_seconds": 19,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595641,
+      "age_seconds": 20,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595642,
+      "age_seconds": 21,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595643,
+      "age_seconds": 22,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595644,
+      "age_seconds": 23,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595645,
+      "age_seconds": 24,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595646,
+      "age_seconds": 25,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595647,
+      "age_seconds": 26,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595648,
+      "age_seconds": 27,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595649,
+      "age_seconds": 28,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595650,
+      "age_seconds": 29,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595651,
+      "age_seconds": 30,
+      "accepted": true,
+      "compute_units": 394
+    },
+    {
+      "runtime_time": 1798595652,
+      "age_seconds": 31,
+      "accepted": false,
+      "compute_units": 365
+    }
+  ],
+  "no_instruction_data": true,
+  "runtime_clock_only": true,
+  "runtime_metadata_only": true,
+  "clock_unavailable_tested": false,
+  "fixture_seeded": true,
+  "provider_authenticated": false,
+  "receiver_write_replayed": false,
+  "compiled_byte_proof": false,
+  "market_integration": false,
+  "settlement_eligible": false
+}

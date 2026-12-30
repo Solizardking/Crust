@@ -1,0 +1,7 @@
+{
+  "endpoint": "https://api.mainnet-beta.solana.com",
+  "address": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+  "commitment": "finalized",
+  "time_slot": 487618149,
+  "scope": "public RPC read; block-time request uses the returned context slot"
+}

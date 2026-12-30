@@ -1,0 +1,54 @@
+{
+  "schema": "crust/percolator-oracle-market/v1",
+  "runtime": "Solders LiteSVM 0.29.0",
+  "mode": "unsigned local simulation with fixture bank advancement",
+  "wrapper_elf_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d",
+  "source_slots": [
+    487451898,
+    487454792
+  ],
+  "source_data_sha256": [
+    "5f1b1f357cbdc3d931b3c89bc8daa805f489b9904fa57e87d92bdaeb4657e38c",
+    "5ec090a691bde42ad08b5ed4fd0d8bdfd67daba8b5a4132181b16adb05934192"
+  ],
+  "cu": {
+    "init_market": 5202,
+    "configure": 6336,
+    "init_portfolio": 27820,
+    "permissionless_crank": 50827
+  },
+  "configured_profile": {
+    "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+    "last_good_slot": 1,
+    "leg_count": 1,
+    "mode": 1,
+    "price_e6": 59615628,
+    "publish_time": 1798559633,
+    "target_e6": 59615628,
+    "target_publish_time": 1798559633
+  },
+  "updated_profile": {
+    "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+    "last_good_slot": 2,
+    "leg_count": 1,
+    "mode": 1,
+    "price_e6": 59493092,
+    "publish_time": 1798560258,
+    "target_e6": 59493092,
+    "target_publish_time": 1798560258
+  },
+  "duplicate_update": {
+    "advanced_oracle_watermark": false,
+    "cu": 34762
+  },
+  "negative_controls": {
+    "stale update": {
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(27))))",
+      "cu": 12695
+    },
+    "wrong receiver owner": {
+      "error": "TransactionErrorInstructionError((2, Fieldless(IllegalOwner)))",
+      "cu": 12612
+    }
+  }
+}

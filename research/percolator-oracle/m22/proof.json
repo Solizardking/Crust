@@ -1,0 +1,52 @@
+{
+  "schema": "crust/percolator-m22-proof/v1",
+  "elf_sha256": "d9e6bbd16ad61ee1202564c25c84cb5af81c0fe6f3da2e87bf683fd4d83ef05b",
+  "elf_bytes": 1704,
+  "z3": "5.5.0",
+  "proof": {
+    "status": "proved",
+    "exits": 44,
+    "accepting_exits": 1,
+    "clock_calls": 1,
+    "return_data_calls": 1
+  },
+  "from_the_first_instruction": true,
+  "input_bytes_unconstrained": true,
+  "clock_result_and_fields_unconstrained": true,
+  "error_codes_and_return_data_included": true,
+  "one_change_at_a_time": {
+    "read moved": {
+      "tried": 39,
+      "with_a_counterexample": 39,
+      "undecided": 0,
+      "still_proved_at": []
+    },
+    "jump removed": {
+      "tried": 50,
+      "with_a_counterexample": 44,
+      "undecided": 0,
+      "still_proved_at": [
+        127,
+        154,
+        157,
+        164,
+        167,
+        184
+      ]
+    },
+    "constant changed": {
+      "tried": 58,
+      "with_a_counterexample": 55,
+      "undecided": 0,
+      "still_proved_at": [
+        154,
+        164,
+        184
+      ]
+    }
+  },
+  "syscalls_proved": false,
+  "runtime_serialization_proved": false,
+  "compiler_proved": false,
+  "provider_authenticated": false
+}

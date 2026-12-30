@@ -1,0 +1,43 @@
+// Offline integer summaries of fictional readings; not an oracle feed.
+program observation_report;
+
+account Summary {
+    median: u64,
+    spread: u64,
+    fresh: u64,
+    always fresh <= 1;
+}
+
+instruction open(report: new Summary) {
+    ensure report.median == 0;
+    ensure report.spread == 0;
+    ensure report.fresh == 0;
+}
+
+instruction summarize(report: mut Summary, a: u64, b: u64, c: u64, observed: u64, current: u64, max_age: u64) {
+    report.median = median_three(a,b,c);
+    report.spread = display_spread(a,c);
+    if observation_fresh(observed,current,max_age) { report.fresh = 1; } else { report.fresh = 0; }
+    ensure (report.median >= a && report.median >= b) || (report.median >= a && report.median >= c) || (report.median >= b && report.median >= c);
+    ensure (report.median <= a && report.median <= b) || (report.median <= a && report.median <= c) || (report.median <= b && report.median <= c);
+    ensure report.median == a || report.median == b || report.median == c;
+    ensure (a <= c && report.spread == c - a) || (c <= a && report.spread == a - c);
+    ensure (observed <= current && current - observed <= max_age && report.fresh == 1) || ((observed > current || observed <= current && current - observed > max_age) && report.fresh == 0);
+}
+
+// Original fictional observation model; no network or protocol integration.
+fn observation_fresh(observed: u64, current: u64, max_age: u64) -> bool {
+    if observed <= current { current - observed <= max_age } else { false }
+}
+
+fn median_three(a: u64, b: u64, c: u64) -> u64 {
+    if a <= b {
+        if b <= c { b } else { if a <= c { c } else { a } }
+    } else {
+        if a <= c { a } else { if b <= c { c } else { b } }
+    }
+}
+
+fn display_spread(a: u64, b: u64) -> u64 {
+    if a <= b { b - a } else { a - b }
+}

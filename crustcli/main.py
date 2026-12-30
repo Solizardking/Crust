@@ -1620,6 +1620,8 @@ def main(argv=None) -> int:
 
     from crustcli import lab
     lab.add_parser(sub)
+    from crustcli import agent as agent_cli
+    agent_cli.add_parser(sub)
 
     if not argv:
         print(START)

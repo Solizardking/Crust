@@ -37,7 +37,7 @@
   <nav aria-label="Primary">
     <a href="#build-paths">Build</a>
     <a href="#proofs">Prove</a>
-    <a href="#compete">Compete</a>
+    <a href="#compete">Compete</a><a href="#hall-of-fame">Spotlight</a>
     <a href="#bounties">Contribute</a>
     <a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a>
     <a class="opt sec" href="#directory">Directory</a>
@@ -45,7 +45,7 @@
     <a class="opt sec" href="https://github.com/Solizardking/Crust">GitHub</a>
   </nav>
   <div class="acct"><button class="btn small wallet" type="button" id="wallet">Connect wallet</button><a class="btn small primary" id="signin" href="/terminal">Sign in</a></div>
-  <details class="menu" id="menu"><summary class="btn small">Menu</summary><nav aria-label="Menu"><button type="button" id="wallet-menu">Connect wallet</button><a href="#build-paths">Build</a><a href="#proofs">Prove</a><a href="#compete">Compete</a><a href="#bounties">Contribute</a><a href="#directory">Directory</a><a href="#research">Research</a><a href="/start">Start here</a><a href="/terminal">Terminal</a><a href="https://studio.crust.trade">Studio</a><a href="#program">Write</a><a href="#install">Install</a><a href="#benchmarks">Benchmarks</a><a href="#pq">Post-quantum</a><a href="#agents">Agents</a><a href="#apps">Apps</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a><a href="/competition">Beat this curve</a><a href="https://bounty.crust.trade">Bounties</a><a href="/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a><a href="#devnet">Devnet programs</a><a href="https://launch.crust.trade">Launchpad</a><a href="https://discord.gg/GHHR4vXNk">Discord</a></nav></details>
+  <details class="menu" id="menu"><summary class="btn small">Menu</summary><nav aria-label="Menu"><button type="button" id="wallet-menu">Connect wallet</button><a href="#build-paths">Build</a><a href="#proofs">Prove</a><a href="#compete">Compete</a><a href="#hall-of-fame">Spotlight</a><a href="#bounties">Contribute</a><a href="#directory">Directory</a><a href="#research">Research</a><a href="/start">Start here</a><a href="/terminal">Terminal</a><a href="https://studio.crust.trade">Studio</a><a href="#program">Write</a><a href="#install">Install</a><a href="#benchmarks">Benchmarks</a><a href="#pq">Post-quantum</a><a href="#agents">Agents</a><a href="#apps">Apps</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a><a href="/competition">Beat this curve</a><a href="https://bounty.crust.trade">Bounties</a><a href="/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a><a href="#devnet">Devnet programs</a><a href="https://launch.crust.trade">Launchpad</a><a href="https://discord.gg/GHHR4vXNk">Discord</a></nav></details>
 </div></header>
 
 <main id="main">
@@ -82,26 +82,50 @@
   <ul class="slots" id="slots" aria-labelledby="h-open-slots"></ul>
 </section>
 
-<section class="hof-section" id="hall-of-fame" aria-labelledby="h-hof">
+<section class="hof-section" id="hall-of-fame" aria-labelledby="h-hof" data-spotlight-mode="home">
   <div class="hof-head">
     <div>
-      <p class="eyebrow">GitHub-backed · Canonical Public Ledger</p>
+      <p class="eyebrow">Creator Spotlight · GitHub-backed · Canonical Public Ledger</p>
       <h2 id="h-hof">Crustacean Hall of Fame</h2>
-      <p class="fine">Live public contributor counts from <code>bounty.crust.trade/api/contributors</code> (dated snapshot fallback when offline). GitHub accounts, not verified unique people. Accepted means approved for payout coordination, not paid.</p>
+      <p class="fine">Live public contributor counts from <code>bounty.crust.trade/api/contributors</code> (dated snapshot fallback when offline), enriched with public GitHub pull-request evidence. GitHub accounts, not verified unique people. Accepted means approved for payout coordination, not paid.</p>
     </div>
     <p class="fresh-badge" id="hof-fresh" data-state="loading"><span class="dot" aria-hidden="true"></span><span id="hof-fresh-text">Loading leaderboard</span></p>
   </div>
-  <div class="hof-controls">
+  <div class="hof-totals" id="hof-totals" aria-label="Public aggregate totals"></div>
+  <div class="hof-controls" role="group" aria-label="Leaderboard filters">
     <label class="skip" for="hof-search">Search GitHub contributor handles</label>
-    <input id="hof-search" type="search" placeholder="Filter by GitHub handle…">
-    <button class="btn small" type="button" id="hof-toggle" hidden>Show all contributors</button>
+    <input id="hof-search" type="search" placeholder="Filter by GitHub handle…" autocomplete="off">
+    <label class="hof-label" for="hof-track">Track</label>
+    <select id="hof-track"><option value="all">All tracks</option></select>
+    <label class="hof-label" for="hof-sort">Rank by</label>
+    <select id="hof-sort"><option value="accepted">Accepted awards</option><option value="merged">Merged PRs</option></select>
+    <div class="hof-seg" id="hof-timeframe" role="group" aria-label="Timeframe">
+      <button class="btn small" type="button" data-timeframe="all" aria-pressed="true">All-time</button>
+      <button class="btn small" type="button" data-timeframe="week" aria-pressed="false">This week</button>
+    </div>
+    <button class="btn small" type="button" id="hof-toggle" aria-controls="hof-list" aria-expanded="false" hidden>Show all contributors</button>
     <a class="btn small" href="/contributors.html">Full directory</a>
   </div>
-  <p class="fine" id="hof-status" aria-live="polite">Loading public contributor accounts…</p>
-  <div class="hof-podium" id="hof-podium" aria-label="Top three contributors"></div>
+  <p class="fine" id="hof-status" role="status" aria-live="polite">Loading public contributor accounts…</p>
+  <div class="hof-podium" id="hof-podium" role="list" aria-label="Top contributors"></div>
   <ol class="hof-list" id="hof-list" aria-label="Contributor leaderboard"></ol>
+  <div class="hof-side">
+    <section class="hof-side-card" aria-labelledby="h-hof-weekly"><h3 id="h-hof-weekly">Weekly spotlight</h3><div id="hof-weekly"></div></section>
+    <section class="hof-side-card" aria-labelledby="h-hof-rising"><h3 id="h-hof-rising">Rising this week</h3><ol class="hof-mini-list" id="hof-rising"></ol></section>
+    <section class="hof-side-card" aria-labelledby="h-hof-ships"><h3 id="h-hof-ships">Recent ships</h3><ol class="hof-ships" id="hof-ships"></ol></section>
+  </div>
+  <details class="hof-method" id="hof-method"><summary>How ranking works</summary>
+    <ul>
+      <li>Default rank: distinct accepted award slots. Paid awards are accepted awards that were later paid; they are counted in the rank and shown separately as paid.</li>
+      <li>Ties share a rank (1, 2, 2, 4). Display order among ties: more active slots, then GitHub handle A–Z.</li>
+      <li>“Merged PRs” ranks by distinct linked implementation pull requests that GitHub reports as merged.</li>
+      <li>“This week” counts accepted slots whose ledger acceptance date is within 7 days before the data timestamp.</li>
+      <li>Raw commit counts, stars and followers are never used. Community challenge entries with no prize are listed separately and not ranked.</li>
+    </ul>
+  </details>
+  <p class="fine hof-provenance" id="hof-provenance"></p>
   <div class="hof-foot">
-    <p class="fine">No private repository content or wallet addresses are exposed. Source: <a href="https://bounty.crust.trade/api/contributors">API JSON ↗</a> · <a href="/contributors.json">Static snapshot ↗</a>.</p>
+    <p class="fine">No private repository content or wallet addresses are exposed. Source: <a href="https://bounty.crust.trade/api/contributors">API JSON ↗</a> · <a href="/contributors.json">Static snapshot ↗</a> · <a href="/spotlight.json">Evidence JSON ↗</a>.</p>
     <a class="btn small primary" href="https://bounty.crust.trade/contribute">Join the leaderboard</a>
   </div>
 </section>

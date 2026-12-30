@@ -1,0 +1,22 @@
+{
+  "schema": "crust/cv13-mac-chain-console/v1",
+  "revision": "9bea27ad4f715e842e3c159f7330083977ac6a1c",
+  "blocks": 10,
+  "checkpoint": 470,
+  "first_slot": 466,
+  "last_slot": 475,
+  "reopen_matched": true,
+  "capture_sha256": [
+    "0b052c5662ea2a99b2da8550a017e8d5a6140b0d166e807b270b9f37752971cf",
+    "29e8dad1bed9650a13c822aac5863e49af47f581461954963c6fc583c5e13a84",
+    "ff073553a5c26a4b2cf35c36b50b07076240f31c2debcaf6e89139d6bc38c914",
+    "83999e4b104cb641f38569f4c74c314bcd56d056b1de8c806b57aa587449e4c2",
+    "de7e8b6ce855929ca449dc8b5c7f66ad71e8f42e6e13019e002c72e7085d803d",
+    "500116b1d19c28b0ebb32d00445a697f065121398bea98e99e0a762a9aa0cc94",
+    "a7e9a7b264ba05c06be54687a9b693e894626e3837c1ed2cf78375108d7d6015",
+    "542e4b590bf2be30655ac4b079a0fa42f2706bde94f33f1fa087b69709e2e778",
+    "cca4e9b93055ed525f4063b13d2cab255c9ad58b78b5844e1b2b3982c1f4f0a0",
+    "ce1af33705052df7f2ffee0a72ff03e4f557a658a8506a9aeac2046fe51b2020"
+  ],
+  "scope": "Owner Mac console summary; raw local empty block capture files retained by owner, no transaction execution, authentication, network participation or independent consensus."
+}

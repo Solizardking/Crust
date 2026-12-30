@@ -1,0 +1,91 @@
+{
+ "schema": "crust/validator-devnet-manifest/v1",
+ "verdict": "NO-GO",
+ "voting": false,
+ "read_on": "2026-12-30",
+ "cluster": {
+  "name": "devnet",
+  "genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
+ },
+ "candidate": {
+  "source": "research/cv17 on the CV-16 bank",
+  "executable": null,
+  "modes": [
+   "read-only shadow of finalized blocks"
+  ],
+  "can_sign": false,
+  "can_send": false
+ },
+ "reference": "Agave 4.5.2 (cc3309b5), solana-sbpf 0.27.0",
+ "gates": {
+  "fees of real Devnet transactions": {
+   "status": "passed",
+   "evidence": "receipt.json: 521 of 521 in 40 sampled blocks"
+  },
+  "v3 program files as the reference loader reads them": {
+   "status": "passed",
+   "evidence": "receipt.json: 34,893 files, no difference"
+  },
+  "run real Devnet transactions": {
+   "status": "not_met",
+   "evidence": "receipt.json: 1 of 521. The other 520 are listed by what is missing"
+  },
+  "version 0 and version 1 messages, lookup tables": {
+   "status": "not_met",
+   "evidence": "read for the fee, not run"
+  },
+  "Compute Budget instructions": {
+   "status": "not_met",
+   "evidence": "pilot in #1222"
+  },
+  "all 44 system calls": {
+   "status": "not_met",
+   "evidence": "20 of 44"
+  },
+  "sBPF v0 programs that Devnet still runs": {
+   "status": "not_met",
+   "evidence": "36 of the 99 programs that were seen"
+  },
+  "state from an authenticated snapshot": {
+   "status": "not_met",
+   "evidence": null
+  },
+  "bank hash of whole blocks": {
+   "status": "not_met",
+   "evidence": null
+  },
+  "gossip, shreds, repair and block storage": {
+   "status": "not_met",
+   "evidence": null
+  },
+  "fork choice, lockouts and vote safety in a private cluster": {
+   "status": "not_met",
+   "evidence": null
+  },
+  "recovery after a crash": {
+   "status": "not_met",
+   "evidence": null
+  },
+  "non-voting node that keeps up with Devnet": {
+   "status": "not_met",
+   "evidence": null
+  },
+  "independent review": {
+   "status": "not_run",
+   "evidence": null
+  },
+  "owner approval for a non-voting node": {
+   "status": "not_given",
+   "evidence": null
+  },
+  "owner approval for voting": {
+   "status": "not_given",
+   "evidence": null
+  }
+ },
+ "observed": {
+  "node_identity": null,
+  "vote_account": null,
+  "votes": 0
+ }
+}

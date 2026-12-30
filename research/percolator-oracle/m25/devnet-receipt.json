@@ -1,0 +1,94 @@
+{
+  "report": {
+    "schema": "crust/percolator-oracle-m25-devnet-preflight/v1",
+    "cluster": "devnet",
+    "genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "status": "NO-GO",
+    "network": "read-only",
+    "authentication_independently_verified": false,
+    "runtime_deployment_verified": false,
+    "market_initialized": false,
+    "signing_or_submission": false,
+    "context_slot": 538799954,
+    "clock_slot": 538799954,
+    "clock_unix_time": 1798646007,
+    "source_owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+    "source_sha256": "1b8a0c1beee9a314fee0a718e39ad0a00338a1dc2845208c4adeb727aeadd954",
+    "feed_id": "ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d",
+    "publish_time": 1798643804,
+    "age_seconds": 2203,
+    "candidate_gate_code": 6004,
+    "candidate_gate_accepted": false,
+    "reason": "candidate refused by M22 policy",
+    "version": {
+      "feature-set": 3542326233,
+      "solana-core": "4.5.2"
+    },
+    "account_snapshot_sha256": "96d70bb417974230118b3602015ff38d3090ddeeb79b2d7c76dd63981c2fcb4f",
+    "minimum_elf_storage_lamports": 3751396475,
+    "rent_excludes_buffer_and_fees": true
+  },
+  "snapshot": {
+    "context": {
+      "apiVersion": "4.5.2",
+      "slot": 538799954
+    },
+    "value": [
+      {
+        "data": [
+          "AgAAAHhAXjY+wUHGS3Qfgb1QTD2dnPnrrtrrJqCv2CeScS3u",
+          "base64"
+        ],
+        "executable": true,
+        "lamports": 1141440,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "rentEpoch": 18446744073709551615,
+        "space": 36
+      },
+      {
+        "data": [
+          "AgAAAAMEKy44Hb679goQsOXjZyP+bt67JCxh392xmnAIDsZU",
+          "base64"
+        ],
+        "executable": true,
+        "lamports": 1141440,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "rentEpoch": 18446744073709551615,
+        "space": 36
+      },
+      {
+        "data": [
+          "AgAAAKJgKebC51gDFysWU3OGTAWZiUg1Suajs3F+5xOFlBmK",
+          "base64"
+        ],
+        "executable": true,
+        "lamports": 1141440,
+        "owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+        "rentEpoch": 18446744073709551615,
+        "space": 36
+      },
+      {
+        "data": [
+          "IvEjY51+9M1gMUcENA3t3zcf1CRyFI8kjp0abRpesqw6zYt/1dayQwHvDYtv2izrpB2hXUCV0do5Kg0vjtDGx7wPTPrIwoC1bSDj/WUBAAAAx9UlAAAAAAD4////XCA1awAAAABbIDVrAAAAACwI6mcBAAAAnWYeAAAAAABdSx0gAAAAAAA=",
+          "base64"
+        ],
+        "executable": false,
+        "lamports": 5249481291,
+        "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+        "rentEpoch": 18446744073709551615,
+        "space": 134
+      },
+      {
+        "data": [
+          "Um8dIAAAAABEzzRrAAAAAN8EAAAAAAAA4AQAAAAAAAD3KDVrAAAAAA==",
+          "base64"
+        ],
+        "executable": false,
+        "lamports": 1169280,
+        "owner": "Sysvar1111111111111111111111111111111111111",
+        "rentEpoch": 18446744073709551615,
+        "space": 40
+      }
+    ]
+  }
+}

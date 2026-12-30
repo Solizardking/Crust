@@ -1,0 +1,41 @@
+// Local synthetic policy record. Caller-supplied identity flags are NOT authentication.
+program price_policy_record;
+
+account Reading {
+    label: u64,
+    last_time: u64,
+    value_e6: u64,
+    always label == old(label);
+}
+
+instruction open(record: new Reading, label: u64, last_time: u64, value_e6: u64) {
+    record.label = label;
+    record.last_time = last_time;
+    record.value_e6 = value_e6;
+    ensure record.label == label;
+    ensure record.last_time == last_time;
+    ensure record.value_e6 == value_e6;
+}
+
+instruction record_sample(record: mut Reading, label: u64, observed: u64, now: u64, price: u64, confidence: u64) {
+    require label == record.label;
+    require observed > record.last_time;
+    require observed <= now;
+    require now - observed <= 30;
+    require price >= 100;
+    require price <= 1000000000000;
+    require confidence <= 1000000000000;
+    require confidence * 10000 <= price * 50;
+    record.last_time = observed;
+    record.value_e6 = price / 100;
+    ensure record.last_time == observed;
+    ensure record.value_e6 == price / 100;
+    ensure record.last_time > old(record.last_time);
+    ensure label == old(record.label);
+    ensure observed <= now;
+    ensure now - observed <= 30;
+    ensure price >= 100;
+    ensure price <= 1000000000000;
+    ensure confidence <= 1000000000000;
+    ensure confidence * 10000 <= price * 50;
+}

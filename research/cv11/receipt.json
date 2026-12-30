@@ -1,0 +1,22 @@
+{
+  "accounts": 12,
+  "block_commitments_matched": 200,
+  "blocks": 100,
+  "byte_correspondence": "proved",
+  "checkpoint": 50,
+  "elf_bytes": 1056,
+  "elf_sha256": "0d7008c51e2c403fd3777250408660329f4a41f1fa7db6471df917f91985f464",
+  "max_cu": 68,
+  "min_cu": 68,
+  "ordinary_local_vm_transaction_rollback_matches": true,
+  "persisted_final_data_match": true,
+  "proof_status": "proved",
+  "records_per_run": 2000,
+  "schema": "crust/cv11-native-program-replay/v0",
+  "scope": "Fictional inventory on local LiteSVM, generated sBPF and scoped written rules; no Lean, Agave reference run, signature verification, bank hash, real funds, network, forced crash or validator deployment.",
+  "scoped_rules": 3,
+  "solders": "0.29.0",
+  "source_sha256": "7bb6f1c83020c4bb86ed1167a603ba0762a16da6821a0ebeda51bcc3c8904540",
+  "state_sha256": "2e4b7004b64649acc33909dc7485866ed0978c37c1646b5de5d0371130e9b2ba",
+  "successful_relocations_executed": 4000
+}
