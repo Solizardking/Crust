@@ -442,6 +442,18 @@ def dispatch_extended(path: str, body: dict) -> dict | None:
     if not isinstance(body, dict):
         raise ValueError("JSON object body expected.")
 
+    if path == "/api/proof-studio/run":
+        from studio import sandbox
+        if set(body) != {"source"}:
+            raise ValueError("Send exactly {source}.")
+        return sandbox.run("proof_studio", body["source"], wall_seconds=60)
+
+    if path == "/api/proof-studio/check-receipt":
+        from studio import sandbox
+        if set(body) != {"receipt"}:
+            raise ValueError("Send exactly {receipt}.")
+        return sandbox.run("proof_studio_receipt", body["receipt"], wall_seconds=60)
+
     if path == "/api/generate":
         tpl = body.get("template_id")
         if not isinstance(tpl, str):

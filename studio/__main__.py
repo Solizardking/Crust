@@ -47,7 +47,7 @@ LARGE_BODY_ROUTES = {
     "/api/github/webhook", "/api/compile-native", "/api/prove-program", "/api/e2b/run",
     "/api/e2b/computer/push", "/api/e2b/interpreter", "/api/pipeline",
     "/api/sbpf/disassemble", "/api/clawd/prove", "/api/solana/multisig-proposal",
-    "/api/pq/attest", "/mcp",
+    "/api/pq/attest", "/mcp", "/api/proof-studio/check-receipt",
 }
 MAX_LARGE_BODY = 524288
 STATIC = {
@@ -56,6 +56,8 @@ STATIC = {
     "/studio.js": ("studio.js", "text/javascript; charset=utf-8"),
     "/lab.js": ("lab.js", "text/javascript; charset=utf-8"),
     "/web3_client.js": ("web3_client.js", "text/javascript; charset=utf-8"),
+    "/proof_studio.js": ("proof_studio.js", "text/javascript; charset=utf-8"),
+    "/proof_studio.css": ("proof_studio.css", "text/css; charset=utf-8"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/fonts/inter.woff2": ("../site/fonts/inter.woff2", "font/woff2"),
     "/fonts/jetbrains-mono.woff2": ("../site/fonts/jetbrains-mono.woff2", "font/woff2"),
@@ -68,6 +70,8 @@ PAGES = {
                      "  <url><loc>https://studio.crust.trade/</loc></url>\n</urlset>\n", "application/xml; charset=utf-8"),
 }
 POSTS = {
+    "/api/proof-studio/run",
+    "/api/proof-studio/check-receipt",
     "/api/payment",
     "/api/check",
     "/api/run",
@@ -111,7 +115,7 @@ POSTS = {
 
 
 # Requests that start a compiler job, and requests that start a paid cloud machine.
-BUILD_ROUTES = {"/api/compile-native", "/api/prove-program", "/api/check", "/api/pipeline", "/api/sbpf/disassemble", "/api/solana/deploy",
+BUILD_ROUTES = {"/api/proof-studio/run", "/api/proof-studio/check-receipt", "/api/compile-native", "/api/prove-program", "/api/check", "/api/pipeline", "/api/sbpf/disassemble", "/api/solana/deploy",
                 "/api/solana/multisig-proposal", "/api/pq/attest"}
 MACHINE_ROUTES = {"/api/e2b/run", "/api/e2b/test-template", "/api/e2b/interpreter", "/api/e2b/computer/start",
                   "/api/trigger/dispatch"}
@@ -399,6 +403,12 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.json(200, {"templates": list_templates()})
         if path == "/api/reference":
             return self.json(200, crust_reference())
+        if path == "/api/stack":
+            from studio import stack_status
+            return self.json(200, stack_status.payload())
+        if path == "/api/proof-studio/starters":
+            from studio import proof_studio
+            return self.json(200, proof_studio.starters())
         if path == "/api/lab":
             return self.json(200, lab.payload())
         if path == "/api/benchmarks":

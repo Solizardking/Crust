@@ -73,7 +73,7 @@ function switchSection(name) {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-selected", String(active));
   });
-  ["ide", "lab", "computer", "playground", "github", "reference"].forEach((s) => {
+  ["ide", "lab", "computer", "playground", "github", "reference", "proof", "stack", "start", "agents"].forEach((s) => {
     const el = $("section-" + s);
     if (el) el.hidden = s !== name;
   });
