@@ -14,6 +14,10 @@
   var LIVE_URL = "https://bounty.crust.trade/api/contributors";
   var FALLBACK_URL = "/contributors.json";
   var EVIDENCE_URL = "/spotlight.json";
+  /* Live per-slot ledger from the same bounty service. Only slot_id, contributor, status and stage are read;
+     every other field (including any claim or payout data) is ignored and never rendered. */
+  var LIVE_SLOTS_URL = "https://bounty.crust.trade/api/bounties";
+  var SLOT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$/;
   var PUBLIC_REPOS = ["crust", "crust-svm", "percolator-crust", "pqai", "crypto-notes", "cuda-crust"];
   var PAGE_SIZE = 20;
   var HOME_ROWS = 9;
@@ -175,6 +179,86 @@
     return map;
   }
 
+  function indexLiveSlots(payload, stats) {
+    if (!payload || typeof payload !== "object" || !Array.isArray(payload.slots)) return null;
+    var map = new Map();
+    payload.slots.forEach(function (s) {
+      if (!s || typeof s !== "object" || typeof s.slot_id !== "string" || !SLOT_ID_RE.test(s.slot_id)) { stats.malformedLiveSlots++; return; }
+      var st = s.status;
+      if (st === "active" && s.stage === "activation_requested") st = "conditional";
+      if (st !== "paid" && st !== "accepted" && st !== "active" && st !== "conditional" && st !== "open") { stats.malformedLiveSlots++; return; }
+      var who = safeHandle(s.contributor);
+      if (map.has(s.slot_id)) { stats.duplicateSlots++; return; }
+      map.set(s.slot_id, { status: st, contributor: who ? who.toLowerCase() : null });
+    });
+    return {
+      slots: map,
+      ledger_updated_at: typeof payload.ledger_updated_at === "string" && !Number.isNaN(parseTime(payload.ledger_updated_at)) ? payload.ledger_updated_at : null,
+    };
+  }
+
+  function snapshotSlotIndex(snap) {
+    if (!snap || typeof snap !== "object" || !Array.isArray(snap.contributors)) return null;
+    var map = new Map();
+    snap.contributors.forEach(function (c) {
+      var h = safeHandle(c && c.github);
+      if (!h) return;
+      (Array.isArray(c.bounties) ? c.bounties : []).forEach(function (b) {
+        if (!b || typeof b.slot_id !== "string" || !SLOT_ID_RE.test(b.slot_id)) return;
+        if (["paid", "accepted", "active", "conditional"].indexOf(b.status) < 0) return;
+        if (!map.has(b.slot_id)) map.set(b.slot_id, { status: b.status, contributor: h.toLowerCase() });
+      });
+    });
+    return { slots: map, snapshot: typeof snap.snapshot === "string" ? snap.snapshot : null };
+  }
+
+  function ageText(iso, now) {
+    var t = parseTime(iso);
+    if (Number.isNaN(t)) return "age unknown";
+    var mins = Math.max(0, Math.round((now - t) / 60000));
+    if (mins < 120) return mins + " min old";
+    var hrs = Math.round(mins / 60);
+    if (hrs < 48) return hrs + " h old";
+    return Math.round(hrs / 24) + " days old";
+  }
+
+  /* Reconcile one evidence slot against the authoritative per-slot source.
+     Live per-slot ledger wins; otherwise live per-account counts can only *demote* a paid/accepted claim. */
+  function reconcileSlot(slot, key, c, liveSlots, countsAreLive, recon) {
+    slot.snapshot_status = slot.status;
+    slot.status_state = "snapshot";
+    slot.live_status = null;
+    if (liveSlots) {
+      var ls = liveSlots.slots.get(slot.slot_id);
+      if (!ls || (ls.contributor && ls.contributor !== key) || ls.status === "open") {
+        slot.status = "unverified";
+        slot.status_state = "stale";
+        recon.corrected++;
+        return;
+      }
+      slot.live_status = ls.status;
+      if (ls.status !== slot.status) {
+        slot.status = ls.status;
+        slot.status_state = "corrected";
+        recon.corrected++;
+      } else slot.status_state = "live";
+      return;
+    }
+    if (countsAreLive) {
+      /* No live per-slot data: a snapshot paid/accepted claim that the live counts cannot support is stale. */
+      var claimsDone = slot.status === "accepted" || slot.status === "paid";
+      if (slot.status === "paid" && !(c.paid > 0)) {
+        slot.status = "unverified"; slot.status_state = "stale"; recon.stale++;
+      } else if (claimsDone && !(c.done > 0)) {
+        slot.status = "unverified"; slot.status_state = "stale"; recon.stale++;
+      } else if (claimsDone && c.evidenceDone > c.done) {
+        slot.status_state = "stale"; recon.stale++;
+      } else if (c.evidenceMismatchAny) {
+        slot.status_state = "stale"; recon.stale++;
+      }
+    }
+  }
+
   /* ---------- model ---------- */
 
   function normalizeHallOfFame(livePayload, fallbackPayload, nowMs) {
@@ -205,7 +289,8 @@
 
   function buildModel(opts) {
     var now = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
-    var stats = { malformed: 0, duplicates: 0, duplicateSlots: 0, malformedEvidence: 0, badUrls: 0 };
+    var stats = { malformed: 0, duplicates: 0, duplicateSlots: 0, malformedEvidence: 0, badUrls: 0, malformedLiveSlots: 0 };
+    var nowMs = now;
     var rows = [], state = "unavailable", timestamp = null, source = "unavailable";
     var live = opts.live, snap = opts.snapshot;
 
@@ -230,6 +315,7 @@
         ledger_updated_at: typeof opts.evidence.ledger_updated_at === "string" ? opts.evidence.ledger_updated_at : null,
         github_status: src && typeof src.status === "string" ? src.status : "unknown",
         github_fetched_at: src && typeof src.fetched_at === "string" ? src.fetched_at : null,
+        ledger_commit: typeof opts.evidence.ledger_commit === "string" && /^[0-9a-f]{40}$/.test(opts.evidence.ledger_commit) ? opts.evidence.ledger_commit : null,
       };
     }
 
@@ -281,6 +367,65 @@
       return c;
     });
 
+    /* ---- status reconciliation: live data wins over snapshot/enrichment ---- */
+    var countsAreLive = state === "live" || state === "stale";
+    var liveSlots = countsAreLive ? indexLiveSlots(opts.liveSlots, stats) : null;
+    var snapIdx = snapshotSlotIndex(opts.snapshot);
+    var recon = { mode: "snapshot", corrected: 0, stale: 0, ledger_match: "unknown", snapshot_vs_evidence: 0,
+                  live_ledger_updated_at: liveSlots ? liveSlots.ledger_updated_at : null };
+    if (evidence && liveSlots && liveSlots.ledger_updated_at && evMeta && evMeta.ledger_updated_at) {
+      recon.ledger_match = liveSlots.ledger_updated_at === evMeta.ledger_updated_at ? "match" : "mismatch";
+    } else if (evidence && snapIdx && snapIdx.snapshot && evMeta && evMeta.ledger_updated_at) {
+      recon.ledger_match = snapIdx.snapshot === evMeta.ledger_updated_at ? "match" : "mismatch";
+    }
+    if (evidence && snapIdx) {
+      evidence.forEach(function (ev) {
+        ev.slots.forEach(function (sl) {
+          var ss = snapIdx.slots.get(sl.slot_id);
+          if (ss && ss.status !== sl.status) recon.snapshot_vs_evidence++;
+        });
+      });
+    }
+    contributors.forEach(function (c) {
+      if (!c.evidence) return;
+      var key = c.github.toLowerCase();
+      c.evidenceDone = c.evidence.filter(function (s) { return s.status === "accepted" || s.status === "paid"; }).length;
+      c.evidenceMismatchAny = c.evidenceDone !== c.done ||
+        c.evidence.filter(function (s) { return s.status === "paid"; }).length !== c.paid ||
+        c.evidence.filter(function (s) { return s.status === "accepted"; }).length !== c.accepted;
+      c.evidence.forEach(function (s) { reconcileSlot(s, key, c, liveSlots, countsAreLive, recon); });
+      if (!countsAreLive && snapIdx) {
+        /* Offline: the fallback snapshot is the displayed source, so it wins over a disagreeing spotlight.json. */
+        c.evidence.forEach(function (s) {
+          var ss = snapIdx.slots.get(s.slot_id);
+          if (ss && ss.status !== s.status) {
+            s.snapshot_status = s.status;
+            s.status = ss.status;
+            s.status_state = "corrected";
+            recon.corrected++;
+          }
+        });
+      }
+      /* recompute evidence-derived figures from reconciled statuses */
+      var merged = new Set(), submitted = new Set(), week = 0, mergedCode = 0, documentary = 0;
+      c.evidence.forEach(function (s) {
+        var isAcc = s.status_state !== "stale" && (s.status === "accepted" || s.status === "paid");
+        if (s.pr) { if (s.pr.github === "merged") merged.add(s.pr.url); else submitted.add(s.pr.url); }
+        if (isAcc) {
+          if (s.evidence === "implementation_pr" && s.pr && s.pr.github === "merged") mergedCode++; else documentary++;
+          var t = s.accepted_at ? parseTime(s.accepted_at) : NaN;
+          if (!Number.isNaN(t) && t >= anchor - WEEK_MS && t <= anchor + 60 * 60 * 1000) week++;
+        }
+      });
+      submitted.forEach(function (u) { if (merged.has(u)) submitted.delete(u); });
+      c.merged_prs = merged.size; c.unmerged_prs = submitted.size; c.week_accepted = week;
+      c.merged_code_slots = mergedCode; c.documentary_slots = documentary;
+      c.evidence_mismatch = c.evidence.filter(function (s) { return s.status === "accepted" || s.status === "paid"; }).length !== c.done;
+      delete c.evidenceDone; delete c.evidenceMismatchAny;
+    });
+    if (liveSlots) recon.mode = "live-slots";
+    else if (countsAreLive) recon.mode = "live-counts";
+
     var totals = { contributors: contributors.length, slots: 0, paid: 0, accepted: 0, active: 0, conditional: 0 };
     contributors.forEach(function (c) {
       totals.slots += c.slots; totals.paid += c.paid; totals.accepted += c.accepted; totals.active += c.active; totals.conditional += c.conditional;
@@ -303,7 +448,7 @@
 
     return {
       state: state, timestamp: timestamp, source: source, totals: totals, stats: stats,
-      evidence: evMeta, evidenceAvailable: !!evidence, tracks: tracks, anchor: anchor,
+      evidence: evMeta, evidenceAvailable: !!evidence, tracks: tracks, anchor: anchor, recon: recon, now: nowMs,
       contributors: contributors,
     };
   }
@@ -326,10 +471,11 @@
             var t = s.accepted_at ? parseTime(s.accepted_at) : NaN;
             if (Number.isNaN(t) || t < model.anchor - WEEK_MS) return;
           }
-          if (s.status === "accepted") acc++;
+          if (s.status_state === "stale") { /* stale snapshot status: not counted as accepted or paid */ }
+          else if (s.status === "accepted") acc++;
           else if (s.status === "paid") paid++;
           else if (s.status === "active" || s.status === "conditional") { if (!week) active++; }
-          if ((s.status === "accepted" || s.status === "paid") && s.pr && s.pr.github === "merged") merged.add(s.pr.url);
+          if (s.status_state !== "stale" && (s.status === "accepted" || s.status === "paid") && s.pr && s.pr.github === "merged") merged.add(s.pr.url);
         });
         r.accepted = acc; r.paid = paid; r.active = active; r.done = acc + paid; r.merged_prs = merged.size;
         if (!r.done && !r.active) return;
@@ -359,7 +505,7 @@
     var out = [];
     model.contributors.forEach(function (c) {
       (c.evidence || []).forEach(function (s) {
-        if ((s.status === "accepted" || s.status === "paid") && s.accepted_at) out.push({ github: c.github, slot: s });
+        if (s.status_state !== "stale" && (s.status === "accepted" || s.status === "paid") && s.accepted_at) out.push({ github: c.github, slot: s });
       });
     });
     out.sort(function (a, b) { return parseTime(b.slot.accepted_at) - parseTime(a.slot.accepted_at) || a.slot.slot_id.localeCompare(b.slot.slot_id); });
@@ -375,6 +521,7 @@
     avatarUrl: avatarUrl,
     safeHandle: safeHandle,
     safeEvidenceUrl: safeEvidenceUrl,
+    ageText: ageText,
     REFRESH_MS: REFRESH_MS,
   };
 
@@ -601,8 +748,24 @@
     else parts.push("Source: unavailable" + (extra ? " (" + extra + ")" : ""));
     if (model.evidenceAvailable) {
       var e = model.evidence;
-      parts.push("Evidence: /spotlight.json from ledger " + fmtUtc(e.ledger_updated_at) + "; GitHub PR states " + e.github_status + ", fetched " + fmtUtc(e.github_fetched_at));
+      parts.push("Evidence: /spotlight.json from ledger " + fmtUtc(e.ledger_updated_at) + " (" + ageText(e.ledger_updated_at, model.now) + ")" +
+        (e.ledger_commit ? ", ledger commit " + e.ledger_commit.slice(0, 8) : ", ledger commit not recorded") +
+        "; GitHub PR states " + e.github_status + ", fetched " + fmtUtc(e.github_fetched_at));
     } else parts.push("Evidence: per-slot receipts unavailable; track and week filters are off");
+    if (model.state === "snapshot") parts.push("Fallback snapshot age: " + ageText(model.timestamp, model.now));
+    var rc = model.recon;
+    if (rc && model.evidenceAvailable) {
+      if (rc.mode === "live-slots") {
+        parts.push("Slot statuses checked against the live ledger" + (rc.live_ledger_updated_at ? " (ledger " + fmtUtc(rc.live_ledger_updated_at) + ")" : "") +
+          (rc.corrected ? "; " + rc.corrected + " slot status(es) overridden or unverified because the snapshot disagreed" : "; all agree"));
+      } else if (rc.mode === "live-counts") {
+        parts.push("Live per-slot ledger unavailable; slot statuses come from the snapshot" +
+          (rc.stale ? " and " + rc.stale + " are marked stale where the live counts do not support them" : " and agree with the live counts"));
+      } else parts.push("Slot statuses are from the dated snapshot (live API unavailable)");
+      if (rc.ledger_match === "mismatch") parts.push("Snapshot ledger updated_at does not match the current ledger: snapshot is stale");
+      else if (rc.ledger_match === "match") parts.push("Snapshot ledger updated_at matches the current ledger");
+      if (rc.snapshot_vs_evidence) parts.push(rc.snapshot_vs_evidence + " slot(s) differ between /spotlight.json and /contributors.json");
+    }
     parts.push("Auto-refresh every " + Math.round(REFRESH_MS / 60000) + " min");
     var s = model.stats;
     if (s.malformed || s.duplicates || s.duplicateSlots || s.badUrls || s.malformedEvidence) {
@@ -615,8 +778,11 @@
     var li = el("li", "hof-receipt");
     li.appendChild(el("strong", null, s.title || s.slot_id));
     var meta = el("p", "hof-receipt-meta");
-    var st = el("span", "hof-chip hof-chip-" + s.status, s.status === "conditional" ? "requested" : s.status);
+    var label = s.status === "conditional" ? "requested" : (s.status === "unverified" ? "not in live ledger" : s.status);
+    var st = el("span", "hof-chip hof-chip-" + (s.status_state === "stale" ? "stale" : s.status), s.status_state === "stale" && s.status !== "unverified" ? label + " (stale)" : label);
     meta.appendChild(st);
+    if (s.status_state === "corrected") meta.appendChild(el("span", "hof-chip hof-chip-corrected", (model && model.state === "snapshot" ? "fallback snapshot status" : "live status") + "; spotlight.json said " + s.snapshot_status));
+    else if (s.status_state === "stale") meta.appendChild(el("span", "hof-chip hof-chip-stale", "stale snapshot: live data does not confirm this"));
     meta.appendChild(document.createTextNode(" · " + s.track + " · " + s.slot_id));
     if (s.accepted_at) meta.appendChild(document.createTextNode(" · accepted " + fmtDay(s.accepted_at)));
     li.appendChild(meta);
@@ -852,14 +1018,16 @@
 
   function load() {
     var evP = fetchJson(EVIDENCE_URL, 6000).catch(function () { return null; });
+    var slotsP = fetchJson(LIVE_SLOTS_URL, 8000).catch(function () { return null; });
+    var snapCmpP = fetchJson(FALLBACK_URL, 5000).catch(function () { return null; });
     var liveErr = null;
     return fetchJson(LIVE_URL, 6000).then(function (live) {
       if (!validLive(live)) throw new Error("bad shape");
       return live;
     }, function (e) { liveErr = describe(e); return null; }).then(function (live) {
-      var snapP = live ? Promise.resolve(null) : fetchJson(FALLBACK_URL, 5000).catch(function (e) { liveErr = (liveErr || "") + "; snapshot " + describe(e); return null; });
-      return Promise.all([snapP, evP]).then(function (r) {
-        applyModel(buildModel({ live: live, snapshot: r[0], evidence: r[1] }), live ? null : liveErr);
+      var snapP = live ? snapCmpP : snapCmpP.then(function (s) { if (!s) liveErr = (liveErr || "") + "; snapshot unavailable"; return s; });
+      return Promise.all([snapP, evP, slotsP]).then(function (r) {
+        applyModel(buildModel({ live: live, snapshot: r[0], evidence: r[1], liveSlots: live ? r[2] : null }), live ? null : liveErr);
       });
     });
   }

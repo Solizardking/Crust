@@ -145,3 +145,5 @@
   #hall-of-fame .hof-controls input[type="search"]{flex:1 1 100%;width:100%}
   #hall-of-fame .hof-controls select{flex:1 1 auto}
 }
+.hof-chip-stale,.hof-chip-unverified{color:var(--warn,#fbbf24);border-color:rgba(251,191,36,.5)}
+.hof-chip-corrected{color:var(--lav,#c4a1ff);border-color:var(--purple,#9945FF)}

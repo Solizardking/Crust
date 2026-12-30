@@ -33,7 +33,7 @@ class GeneratorTests(unittest.TestCase):
         cls.cache = json.loads((ROOT / "contributors/spotlight-github-cache.json").read_bytes())
 
     def test_committed_output_is_current_offline(self):
-        data = bs.build(self.ledger, self.directory, self.cache)
+        data = bs.build(self.ledger, self.directory, self.cache, bs.ledger_commit())
         self.assertEqual((ROOT / "site/spotlight.json").read_text(encoding="utf-8"), bs.dumps(data))
 
     def test_deterministic(self):
@@ -42,7 +42,7 @@ class GeneratorTests(unittest.TestCase):
         self.assertEqual(a, b)
 
     def test_only_public_fields(self):
-        data = bs.build(self.ledger, self.directory, self.cache)
+        data = bs.build(self.ledger, self.directory, self.cache, bs.ledger_commit())
         text = json.dumps(data)
         for key in ("contributor_x", "tx_signature", "paid_at", "paid_asset", "paid_amount", "stage", "note", "wallet"):
             self.assertNotIn('"%s"' % key, text)
@@ -99,3 +99,16 @@ class GeneratorTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class LedgerCommitTests(unittest.TestCase):
+    def test_records_ledger_commit_and_updated_at(self):
+        ledger = json.loads((ROOT / "bounties/ledger.json").read_bytes())
+        directory = json.loads((ROOT / "site/contributors.json").read_bytes())
+        sha = bs.ledger_commit()
+        self.assertRegex(sha or "", r"^[0-9a-f]{40}$")
+        data = bs.build(ledger, directory, None, sha)
+        self.assertEqual(data["ledger_commit"], sha)
+        self.assertEqual(data["ledger_updated_at"], ledger["updated_at"])
+        committed = json.loads((ROOT / "site/spotlight.json").read_bytes())
+        self.assertEqual(committed["ledger_commit"], sha)

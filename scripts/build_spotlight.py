@@ -103,6 +103,18 @@ def iso_date(value):
     return value
 
 
+def ledger_commit():
+    """Commit that last changed bounties/ledger.json, or None if git/history is unavailable."""
+    import subprocess
+    try:
+        out = subprocess.run(["git", "log", "-1", "--format=%H", "--", "bounties/ledger.json"], cwd=ROOT,
+                             capture_output=True, text=True, timeout=20, check=False)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    sha = out.stdout.strip()
+    return sha if out.returncode == 0 and re.fullmatch(r"[0-9a-f]{40}", sha) else None
+
+
 def now_iso():
     return datetime.now(timezone.utc).replace(microsecond=0).isoformat().replace("+00:00", "Z")
 
@@ -197,7 +209,7 @@ def load_json(path):
     return json.loads(Path(path).read_bytes())
 
 
-def build(ledger, directory, cache):
+def build(ledger, directory, cache, ledger_sha=None):
     dir_by_slot = {}
     community = {}
     for c in directory.get("contributors", []):
@@ -287,6 +299,7 @@ def build(ledger, directory, cache):
     return {
         "schema": "crust/creator-spotlight/v1",
         "ledger_updated_at": ledger.get("updated_at"),
+        "ledger_commit": ledger_sha,
         "directory_snapshot": directory.get("snapshot"),
         "sources": {
             "canonical_live": "https://bounty.crust.trade/api/contributors",
@@ -339,7 +352,7 @@ def main(argv=None):
         else:
             print("github: cache fresh (%s), no requests" % cache["fetched_at"])
 
-    data = build(ledger, directory, cache)
+    data = build(ledger, directory, cache, ledger_commit())
     text = dumps(data)
     if args.check:
         current = OUT_PATH.read_text(encoding="utf-8") if OUT_PATH.exists() else ""

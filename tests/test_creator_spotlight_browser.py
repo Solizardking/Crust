@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
 SHOTS = Path(os.environ.get("SPOTLIGHT_SCREENSHOTS", tempfile.gettempdir() + "/crust-spotlight-screenshots"))
 LIVE = "https://bounty.crust.trade/api/contributors"
+LIVE_SLOTS = "https://bounty.crust.trade/api/bounties"
 XSS = "<img src=x onerror=window.__xss=1>"
 
 
@@ -61,7 +62,17 @@ class BrowserTests(unittest.TestCase):
         rows.sort(key=lambda r: (-(r["paid"] + r["accepted"]), -r["active"], r["github"].lower()))
         return {"last_sync": "2026-12-30T23:20:00.000Z", "source": "github:Solizardking/Crust@main", "count": len(rows), "contributors": rows}
 
-    def page(self, api="live", width=1280, height=900, reduced=False, evidence=True):
+    def live_slots(self, mutate=None, updated=None):
+        slots = []
+        for c in self.snapshot["contributors"]:
+            for b in c["bounties"]:
+                slots.append({"slot_id": b["slot_id"], "contributor": c["github"], "status": "active" if b["status"] == "conditional" else b["status"],
+                              "stage": "activation_requested" if b["status"] == "conditional" else None})
+        if mutate:
+            mutate(slots)
+        return {"ledger_updated_at": updated or self.snapshot["snapshot"], "slots": slots}
+
+    def page(self, api="live", width=1280, height=900, reduced=False, evidence=True, slots_mode="agree", slots_override=None):
         ctx = self.browser.new_context(viewport={"width": width, "height": height},
                                        reduced_motion="reduce" if reduced else "no-preference")
         pg = ctx.new_page()
@@ -87,10 +98,17 @@ class BrowserTests(unittest.TestCase):
                 route.abort()
 
         pg.route(LIVE, handle)
+        # Live per-slot ledger: by default mirror the committed directory so statuses agree.
+        pg.route(LIVE_SLOTS, lambda r: r.fulfill(status=200, content_type="application/json",
+                 body=json.dumps(self.live_slots()), headers={"Access-Control-Allow-Origin": "*"}) if slots_mode == "agree" else r.abort())
         if api == "offline-all":
             pg.route("**/contributors.json", lambda r: r.abort())
         if not evidence:
             pg.route("**/spotlight.json", lambda r: r.fulfill(status=404, body=""))
+        elif isinstance(evidence, dict):
+            pg.route("**/spotlight.json", lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(evidence)))
+        if slots_override is not None:
+            pg.route(LIVE_SLOTS, lambda r: r.fulfill(status=200, content_type="application/json", body=json.dumps(slots_override), headers={"Access-Control-Allow-Origin": "*"}))
         return pg
 
     def ready(self, pg, path="/"):
@@ -254,6 +272,70 @@ class BrowserTests(unittest.TestCase):
         self.assertIn("accepted, not paid", totals)
         self.assertIn("paid", totals)
         self.assertIn("0 paid", pg.inner_text("#hof-podium"))
+
+    # ---- stale snapshot / mismatch cases ----
+
+    def stale_evidence(self, who, slot_id, status):
+        ev = json.loads(json.dumps(self.spot))
+        ev["ledger_updated_at"] = "2026-12-20T00:00:00Z"
+        found = False
+        for c in ev["contributors"]:
+            if c["github"].lower() == who.lower():
+                for sl in c["slots"]:
+                    if sl["slot_id"] == slot_id:
+                        sl["status"] = status
+                        found = True
+        assert found, (who, slot_id)
+        return ev
+
+    def pick_slot(self, status):
+        for c in self.snapshot["contributors"]:
+            for b in c["bounties"]:
+                if b["status"] == status:
+                    return c["github"], b["slot_id"]
+        self.skipTest("no slot with status " + status)
+
+    def detail_text(self, pg, who):
+        self.ready(pg, "/contributors.html?contributor=" + who)
+        pg.wait_for_selector("#hof-detail:not([hidden])")
+        return pg.inner_text("#hof-detail")
+
+    def test_stale_paid_flag_in_snapshot_loses_to_live_ledger(self):
+        who, sid = self.pick_slot("accepted")
+        pg = self.page(evidence=self.stale_evidence(who, sid, "paid"))
+        text = self.detail_text(pg, who)
+        item = pg.locator("#hof-detail .hof-receipt", has_text=sid).first.inner_text()
+        self.assertNotRegex(item.split("\n")[1] if "\n" in item else item, r"^paid")
+        self.assertIn("live status; spotlight.json said paid", item)
+        self.assertIn("does not match the current ledger", pg.inner_text("#hof-provenance"))
+        self.assertIn("overridden", pg.inner_text("#hof-provenance"))
+        self.assertRegex(pg.inner_text("#hof-provenance"), r"\d+ (min|h|days) old")
+        self.assertIn("ledger commit", pg.inner_text("#hof-provenance"))
+        pg.locator("#hof-detail").screenshot(path=str(SHOTS / "stale-paid-flag-corrected.png"))
+
+    def test_stale_accepted_flag_in_snapshot_loses_to_live_ledger(self):
+        who, sid = self.pick_slot("active")
+        pg = self.page(evidence=self.stale_evidence(who, sid, "accepted"))
+        self.detail_text(pg, who)
+        item = pg.locator("#hof-detail .hof-receipt", has_text=sid).first.inner_text()
+        self.assertIn("live status; spotlight.json said accepted", item)
+        self.assertTrue(item.split("\n")[2].startswith("activelive status"), item)
+        pg.locator("#hof-detail").screenshot(path=str(SHOTS / "stale-accepted-flag-corrected.png"))
+
+    def test_live_slot_ledger_unavailable_marks_stale_paid_flag(self):
+        who, sid = self.pick_slot("accepted")
+        pg = self.page(evidence=self.stale_evidence(who, sid, "paid"), slots_mode="down")
+        self.detail_text(pg, who)
+        item = pg.locator("#hof-detail .hof-receipt", has_text=sid).first.inner_text()
+        self.assertIn("stale", item)
+        self.assertIn("Live per-slot ledger unavailable", pg.inner_text("#hof-provenance"))
+
+    def test_agreeing_data_reports_match(self):
+        pg = self.page()
+        self.ready(pg)
+        prov = pg.inner_text("#hof-provenance")
+        self.assertIn("all agree", prov)
+        self.assertIn("Snapshot ledger updated_at matches the current ledger", prov)
 
 
 if __name__ == "__main__":
