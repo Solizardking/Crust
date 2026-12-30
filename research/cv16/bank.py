@@ -4,13 +4,14 @@ The frozen CV-14/15 bank remains unchanged. This is not network ingress.
 """
 from dataclasses import replace
 import functools
+import hashlib
 import struct
 
 from compiler.pda import find_program_address
 from crust_sdk.app import SYSTEM_PROGRAM, address_bytes
 from research.cv14.m1.bank import _RULE, ABSENT, PACKET, Account, Unsupported, _Failed
 from research.cv14.m3.bank import Bank as FrozenBank
-from research.cv16 import invoke, sbpf
+from research.cv16 import invoke, sbpf, sysvars as clocks
 
 
 # Solana program-error ABI encodes Custom(0) separately from success (0).
@@ -23,8 +24,10 @@ NATIVE, INCINERATOR = "NativeLoader1111111111111111111111111111111", "1nc1nerato
 class Bank(FrozenBank):
     schema = "crust/local-bank/cv16-preview"
 
-    def __init__(self, accounts, config, programs):
+    def __init__(self, accounts, config, programs, sysvars=None):
+        """``sysvars`` maps the addresses of Clock and Rent to what these accounts hold. Whoever runs the bank sets them for each block."""
         super().__init__(accounts, config, {})
+        self.sysvars = clocks.checked(sysvars or {}, config.rent_per_byte)
         self.files = dict(programs)             # the frozen bank refuses files with read-only data
         for key, elf in self.files.items():
             address_bytes(key)
@@ -33,10 +36,20 @@ class Bank(FrozenBank):
                 raise ValueError(f"{key} is already in use")
         self.programs = frozenset({SYSTEM_PROGRAM, *self.files})
 
+    def digest(self):
+        """The same as before for a bank without sysvars."""
+        out = hashlib.sha256(bytes.fromhex(super().digest()))
+        for key, data in self.sysvars.items():
+            out.update(address_bytes(key) + data)
+        return out.hexdigest() if self.sysvars else super().digest()
+
+    def snapshot(self):
+        return {**super().snapshot(), **({"sysvars": {k: v.hex() for k, v in self.sysvars.items()}} if self.sysvars else {})}
+
     @classmethod
     def restore(cls, saved):
-        programs = {k: bytes.fromhex(elf) for k, elf in saved.get("programs", {}).items()}
-        make = type("Restored", (cls,), {"__init__": lambda self, accounts, config: Bank.__init__(self, accounts, config, programs)})
+        programs, sysvars = ({k: bytes.fromhex(v) for k, v in saved.get(what, {}).items()} for what in ("programs", "sysvars"))
+        make = type("Restored", (cls,), {"__init__": lambda self, accounts, config: Bank.__init__(self, accounts, config, programs, sysvars)})
         return super(FrozenBank, make).restore(saved)
 
     # -- programs as accounts

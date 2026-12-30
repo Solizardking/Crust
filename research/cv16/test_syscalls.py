@@ -76,7 +76,7 @@ class Syscalls(unittest.TestCase):
     def test_other_syscalls_are_refused_before_the_program_starts(self):
         end = [(0xB7, 0, 0, 0, 0), (0x95, 0, 0, 0, 0)]
         refused = [n for n in syscalls.NAMES if syscalls.identifier(n) not in syscalls.RUN]
-        self.assertEqual(len(refused), len(syscalls.NAMES) - 16)
+        self.assertEqual(len(refused), len(syscalls.NAMES) - 20)
         for what in refused:
             with self.subTest(what), self.assertRaisesRegex(Unsupported, "this program: a syscall"):
                 start(ordinary.assemble([*end, (isa.CALL, 0, 0, 0, syscalls.identifier(what))]))

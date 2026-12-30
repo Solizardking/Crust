@@ -11,7 +11,7 @@ import struct
 
 from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
-from research.cv16 import instructions as isa, invoke, syscalls       # invoke adds syscalls
+from research.cv16 import instructions as isa, invoke, syscalls, sysvars as _       # both add syscalls
 from research.cv16.syscalls import FAILED, Fault
 
 U64 = (1 << 64) - 1

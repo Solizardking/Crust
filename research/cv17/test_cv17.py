@@ -111,7 +111,8 @@ class Shadow(unittest.TestCase):
             call = struct.pack("<BBhi", 0x85, 0, 0, struct.unpack("<i", struct.pack("<I", syscalls.identifier(name)))[0])
             return loader_reference.build([(1, sbpf.CODE, struct.pack("<BBhi", 0xB7, 0, 0, 0) + call + struct.pack("<BBhi", 0x95, 0, 0, 0))])
         self.assertEqual(shadow.program_file(program("sol_log_")), ("v3", ["sol_log_"], ""))
-        self.assertEqual(shadow.program_file(program("sol_get_clock_sysvar")), ("v3", ["sol_get_clock_sysvar"], "v3, with system calls that are not there yet"))
+        self.assertEqual(shadow.program_file(program("sol_get_clock_sysvar")), ("v3", ["sol_get_clock_sysvar"], ""))
+        self.assertEqual(shadow.program_file(program("sol_poseidon")), ("v3", ["sol_poseidon"], "v3, with system calls that are not there yet"))
         self.assertEqual(shadow.program_file(b"")[2], "no program file")
         self.assertEqual(shadow.program_file(program("sol_log_")[:48] + bytes(4) + program("sol_log_")[52:])[2], "file version v0")
 

@@ -4,7 +4,7 @@ Counts them only. It runs no program. The ``*_reference.py`` files compare what 
 """
 import json
 from research.cv14.m3 import sbpf as frozen
-from research.cv16 import instructions as isa, sbpf as _, syscalls       # sbpf adds the syscalls of invoke.py
+from research.cv16 import instructions as isa, sbpf as _, syscalls       # sbpf adds the syscalls of invoke.py and sysvars.py
 
 FAMILIES = {
     "loads": set(isa.LOADS), "stores": set(isa.STORES), "constant": {isa.CONSTANT},
