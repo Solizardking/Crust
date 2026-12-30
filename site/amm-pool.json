@@ -22,5 +22,7 @@
  "vault_x": "H99ZKQu6fMsMDYNpWvj2LPQ6XG8nH62zq6SioVryrHEi",
  "vault_y": "EjmtkdmdkrS5zx7ZXcJAjtyxgABqx5Botsy5MSpa4Fp4",
  "shares": "45YBbKhYPxG6pFWyDCUyhw6dTY6Wobfm4LheQ9k6ruN5",
- "test_authority": "EruoA8ZrLiFkcBQnpnaQy3k5vsYFThk9SDfKPnketCnA"
+ "test_authority": "EruoA8ZrLiFkcBQnpnaQy3k5vsYFThk9SDfKPnketCnA",
+ "writes_enabled": false,
+ "qualification": "pending-independent-requalification"
 }
