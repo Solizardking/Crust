@@ -9,7 +9,7 @@ on:
       - "scripts/catalog_evidence_export.py"
       - "tests/test_catalog_evidence_export.py"
   push:
-    branches: [main]
+    branches: [main, "bounty/**"]
     paths:
       - ".github/workflows/catalog-evidence-export.yml"
       - "evidence/README.md"
