@@ -2140,13 +2140,15 @@
       "title": "HIGH PRIORITY: independent M14 cross-platform evidence qualification"
     },
     {
-      "contributor": null,
+      "contributor": "arya161100",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1126",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1126#issuecomment-8212138878"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-GP-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Issuer catalog evidence normalization"
     },
     {
