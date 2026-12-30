@@ -1,0 +1,20 @@
+{
+  "schema": "crust/surf-m0-receipt/v1",
+  "upstream_commit": "8ff319c88fac563716dd1acfcff75d340fb8e750",
+  "node": "24.24.0",
+  "tests": {
+    "mock_transport_passed": 6,
+    "failed": 0
+  },
+  "actual_engine_smoke": "blocked_engine_unavailable",
+  "real_rendering_verified": false,
+  "formal_policy_proved": false,
+  "deployed": false,
+  "artifact_sha256": {
+    "surf.mjs": "d2c80418153467b60799beffa728458e348726462dccbcd21a4e7fbee25b7346",
+    "smoke.mjs": "1c1fba64506f50440f1794ebcffff1669f59662e7d5ff5c4d675f8314f9bb87e",
+    "test.mjs": "a0eaa0b270adc525ec9e0154f4842f8fcde4140a9386b7cbd22fd6e04f3840f5",
+    "package.json": "2e749976271acbdcffd27b90adc23137f1b636f93fcad0630ad6e37c886d6255",
+    "README.md": "2801273ef9b59fdaa65f1e97cb4f6e3eafa386489e8eb75dac431e42a614c07b"
+  }
+}
