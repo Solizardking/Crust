@@ -305,8 +305,12 @@ export function createServer(opts = {}) {
     return false;
   }
 
+  const COMMENT_REPO_RE = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
   async function recentComments(issue, issueRepo) {
     const repo = issueRepo || board.repo;
+    if (typeof repo !== "string" || !COMMENT_REPO_RE.test(repo) || !/^\d+$/.test(String(issue))) {
+      return { available: false, reason: "invalid issue reference" };
+    }
     const key = repo + "#" + String(issue);
     const c = commentCache.get(key);
     if (c && Date.now() - c.at < 60000) return c.value;
