@@ -1,6 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
  "ledger_updated_at": "2026-12-30T21:33:56Z",
+ "ledger_commit": "84d45c03250983a0dac2f60de6a6ee03ccb361f1",
  "directory_snapshot": "2026-12-30T21:33:56Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
