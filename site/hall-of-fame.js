@@ -10,6 +10,7 @@
   var HANDLE_RE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
   var STALE_MS = 24 * 60 * 60 * 1000;
   var WEEK_MS = 7 * 24 * 60 * 60 * 1000;
+  var MERGE_CACHE_STALE_MS = 24 * 60 * 60 * 1000;
   var REFRESH_MS = 5 * 60 * 1000;
   var LIVE_URL = "https://bounty.crust.trade/api/contributors";
   var FALLBACK_URL = "/contributors.json";
@@ -118,6 +119,20 @@
     return !!p && typeof p === "object" && Array.isArray(p.contributors);
   }
 
+  function sameTime(a, b) {
+    return !Number.isNaN(parseTime(a)) && parseTime(a) === parseTime(b);
+  }
+
+  function evidenceCountsMatch(row, slots) {
+    var counts = { accepted: 0, paid: 0, active: 0, conditional: 0 };
+    slots.forEach(function (s) {
+      if (Object.prototype.hasOwnProperty.call(counts, s.status)) counts[s.status]++;
+    });
+    return ["accepted", "paid", "active", "conditional"].every(function (k) {
+      return counts[k] === row[k];
+    }) && slots.length === row.slots;
+  }
+
   /* ---------- evidence ---------- */
 
   function indexEvidence(ev, stats) {
@@ -167,7 +182,17 @@
       });
       var key = h.toLowerCase();
       var prev = map.get(key);
-      if (prev) { stats.duplicates++; prev.slots = prev.slots.concat(slots); prev.community = prev.community.concat(community); return; }
+      if (prev) {
+        stats.duplicates++;
+        var oldIds = new Set(prev.slots.map(function (s) { return s.slot_id; }));
+        slots.forEach(function (s) {
+          if (oldIds.has(s.slot_id)) { stats.duplicateSlots++; return; }
+          oldIds.add(s.slot_id);
+          prev.slots.push(s);
+        });
+        prev.community = prev.community.concat(community);
+        return;
+      }
       var rec = { github: h, slots: slots, community: community };
       if (Number.isSafeInteger(c.github_id) && c.github_id > 0) rec.github_id = c.github_id;
       map.set(key, rec);
@@ -206,7 +231,7 @@
   function buildModel(opts) {
     var now = typeof opts.nowMs === "number" ? opts.nowMs : Date.now();
     var stats = { malformed: 0, duplicates: 0, duplicateSlots: 0, malformedEvidence: 0, badUrls: 0 };
-    var rows = [], state = "unavailable", timestamp = null, source = "unavailable";
+    var rows = [], state = "unavailable", timestamp = null, ledgerUpdatedAt = null, ledgerVersion = null, source = "unavailable";
     var live = opts.live, snap = opts.snapshot;
 
     if (validLive(live)) {
@@ -214,10 +239,14 @@
       timestamp = typeof live.last_sync === "string" && !Number.isNaN(parseTime(live.last_sync)) ? live.last_sync : null;
       var isRemote = typeof live.source === "string" && live.source.indexOf("github:") === 0;
       state = isRemote && timestamp && (now - parseTime(timestamp)) <= STALE_MS && (parseTime(timestamp) - now) < 10 * 60 * 1000 ? "live" : "stale";
+      ledgerUpdatedAt = typeof live.ledger_updated_at === "string" ? live.ledger_updated_at : null;
+      ledgerVersion = typeof live.ledger_version === "string" ? live.ledger_version : null;
       source = "https://bounty.crust.trade/api/contributors";
     } else if (snap && typeof snap === "object" && Array.isArray(snap.contributors)) {
       rows = rowsFromDirectory(snap, stats);
       timestamp = typeof snap.snapshot === "string" && !Number.isNaN(parseTime(snap.snapshot)) ? snap.snapshot : null;
+      ledgerUpdatedAt = timestamp;
+      ledgerVersion = typeof snap.ledger_version === "string" ? snap.ledger_version : null;
       state = "snapshot";
       source = "/contributors.json";
     }
@@ -228,25 +257,54 @@
       var src = opts.evidence.sources && opts.evidence.sources.github;
       evMeta = {
         ledger_updated_at: typeof opts.evidence.ledger_updated_at === "string" ? opts.evidence.ledger_updated_at : null,
+        ledger_version: typeof opts.evidence.ledger_version === "string" ? opts.evidence.ledger_version : null,
         github_status: src && typeof src.status === "string" ? src.status : "unknown",
         github_fetched_at: src && typeof src.fetched_at === "string" ? src.fetched_at : null,
       };
     }
 
+    /* Never mix the live ledger's totals with a differently dated receipt set.
+       Require the same published ledger version AND every status count, not
+       just accepted+paid. Older API servers without a ledger version remain
+       valid for all-time totals but cannot enable receipt-derived rankings. */
+    var evidenceReason = null;
+    if (!evidence) evidenceReason = "per-slot receipts unavailable";
+    else if (!sameTime(ledgerUpdatedAt, evMeta.ledger_updated_at) || !/^[a-f0-9]{64}$/.test(ledgerVersion || "") || ledgerVersion !== evMeta.ledger_version) evidenceReason = "ledger versions differ or are unknown";
+    else {
+      var rowKeys = new Set(rows.map(function (r) { return r.github.toLowerCase(); }));
+      var countsAgree = rows.every(function (r) {
+        var rec = evidence.get(r.github.toLowerCase());
+        return rec && evidenceCountsMatch(r, rec.slots);
+      });
+      evidence.forEach(function (rec, key) {
+        if (rec.slots.length && !rowKeys.has(key)) countsAgree = false;
+      });
+      if (!countsAgree) evidenceReason = "per-slot status counts differ from the canonical ledger";
+    }
+    var evidenceAvailable = evidenceReason === null;
+    var mergeFetched = evMeta ? parseTime(evMeta.github_fetched_at) : NaN;
+    var mergeEvidenceAvailable = evidenceAvailable && evMeta.github_status === "ok" &&
+      !Number.isNaN(mergeFetched) && now - mergeFetched <= MERGE_CACHE_STALE_MS &&
+      mergeFetched - now < 10 * 60 * 1000;
+    /* A last sync is a fetch time, not the ledger's modification time. Use
+       ledger time for the fallback and live fetch time for a fresh live API. */
     var anchor = timestamp ? parseTime(timestamp) : now;
     var contributors = rows.map(function (r) {
       var key = r.github.toLowerCase();
-      var ev = evidence ? evidence.get(key) : null;
+      var ev = evidenceAvailable ? evidence.get(key) : null;
       var c = Object.assign({}, r);
       if (!c.github_id && ev && ev.github_id) c.github_id = ev.github_id;
-      c.evidence = ev ? ev.slots : null;
+      c.evidence = ev ? ev.slots.map(function (s) {
+        if (mergeEvidenceAvailable || !s.pr) return s;
+        return Object.assign({}, s, { pr: { url: s.pr.url, github: "unknown" } });
+      }) : null;
       c.community = ev ? ev.community : [];
       c.avatar = avatarUrl(c);
       c.done = c.accepted + c.paid; /* accepted awards, whether or not paid yet */
       if (ev) {
         var merged = new Set(), submitted = new Set(), tracks = new Set();
         var week = 0, firstAccepted = null, mergedCode = 0, documentary = 0;
-        ev.slots.forEach(function (s) {
+        c.evidence.forEach(function (s) {
           tracks.add(s.track);
           var isAcc = s.status === "accepted" || s.status === "paid";
           if (s.pr) {
@@ -256,27 +314,26 @@
             if (s.evidence === "implementation_pr" && s.pr && s.pr.github === "merged") mergedCode++; else documentary++;
             var t = s.accepted_at ? parseTime(s.accepted_at) : NaN;
             if (!Number.isNaN(t)) {
-              if (t >= anchor - WEEK_MS && t <= anchor + 60 * 60 * 1000) week++;
+              if (t >= anchor - WEEK_MS && t <= anchor) week++;
               if (firstAccepted === null || t < firstAccepted) firstAccepted = t;
             }
           }
         });
         submitted.forEach(function (u) { if (merged.has(u)) submitted.delete(u); });
-        c.merged_prs = merged.size;
-        c.unmerged_prs = submitted.size;
+        c.merged_prs = mergeEvidenceAvailable ? merged.size : null;
+        c.unmerged_prs = mergeEvidenceAvailable ? submitted.size : null;
         c.tracks = Array.from(tracks).sort();
         c.week_accepted = week;
-        c.merged_code_slots = mergedCode;
-        c.documentary_slots = documentary;
+        c.merged_code_slots = mergeEvidenceAvailable ? mergedCode : null;
+        c.documentary_slots = mergeEvidenceAvailable ? documentary : null;
         c.first_accepted_at = firstAccepted === null ? null : new Date(firstAccepted).toISOString();
         c.first_accepted_ms = firstAccepted;
         c.first_time = firstAccepted !== null && firstAccepted >= anchor - WEEK_MS;
-        var evAcc = ev.slots.filter(function (s) { return s.status === "accepted" || s.status === "paid"; }).length;
-        c.evidence_mismatch = evAcc !== c.done;
+        c.evidence_mismatch = !evidenceCountsMatch(c, c.evidence);
       } else {
         c.merged_prs = null; c.unmerged_prs = null; c.tracks = []; c.week_accepted = null;
         c.merged_code_slots = null; c.documentary_slots = null; c.first_accepted_at = null; c.first_time = false;
-        c.evidence_mismatch = false;
+        c.evidence_mismatch = !!evidence && !evidenceAvailable;
       }
       return c;
     });
@@ -295,7 +352,7 @@
     contributors.forEach(function (c) { c.first_time = !!c.first_time && historyLongerThanWeek; delete c.first_accepted_ms; });
 
     var tracks = [];
-    if (evidence) {
+    if (evidenceAvailable) {
       var ts = new Set();
       contributors.forEach(function (c) { c.tracks.forEach(function (t) { ts.add(t); }); });
       tracks = Array.from(ts).sort();
@@ -303,7 +360,8 @@
 
     return {
       state: state, timestamp: timestamp, source: source, totals: totals, stats: stats,
-      evidence: evMeta, evidenceAvailable: !!evidence, tracks: tracks, anchor: anchor,
+      evidence: evMeta, evidenceAvailable: evidenceAvailable, evidenceReason: evidenceReason,
+      mergeEvidenceAvailable: mergeEvidenceAvailable, tracks: tracks, anchor: anchor, ledgerVersion: ledgerVersion,
       contributors: contributors,
     };
   }
@@ -319,26 +377,29 @@
       var r = Object.assign({}, c);
       if (useEvidence) {
         if (!c.evidence) return;
-        var acc = 0, paid = 0, active = 0, merged = new Set();
+        var acc = 0, paid = 0, active = 0, conditional = 0, merged = new Set();
         c.evidence.forEach(function (s) {
           if (track && s.track !== track) return;
           if (week) {
             var t = s.accepted_at ? parseTime(s.accepted_at) : NaN;
-            if (Number.isNaN(t) || t < model.anchor - WEEK_MS) return;
+            if (Number.isNaN(t) || t < model.anchor - WEEK_MS || t > model.anchor) return;
           }
           if (s.status === "accepted") acc++;
           else if (s.status === "paid") paid++;
-          else if (s.status === "active" || s.status === "conditional") { if (!week) active++; }
+          else if (s.status === "active") { if (!week) active++; }
+          else if (s.status === "conditional") { if (!week) conditional++; }
           if ((s.status === "accepted" || s.status === "paid") && s.pr && s.pr.github === "merged") merged.add(s.pr.url);
         });
-        r.accepted = acc; r.paid = paid; r.active = active; r.done = acc + paid; r.merged_prs = merged.size;
-        if (!r.done && !r.active) return;
-      } else if (week) {
-        return; /* week needs dated evidence */
+        r.accepted = acc; r.paid = paid; r.active = active; r.conditional = conditional;
+        r.done = acc + paid; r.slots = r.done + active + conditional;
+        r.merged_prs = model.mergeEvidenceAvailable ? merged.size : null;
+        if (!r.slots) return;
+      } else if (week || track) {
+        return; /* filtered views require matching dated evidence */
       }
       rows.push(r);
     });
-    var mode = view.sort === "merged" && model.evidenceAvailable ? "merged" : "accepted";
+    var mode = view.sort === "merged" && model.mergeEvidenceAvailable ? "merged" : "accepted";
     rows.sort(function (a, b) {
       if (mode === "merged") return ((b.merged_prs || 0) - (a.merged_prs || 0)) || (b.done - a.done) || (b.active - a.active) || cmpHandle(a, b);
       return (b.done - a.done) || (b.active - a.active) || cmpHandle(a, b);
@@ -359,7 +420,7 @@
     var out = [];
     model.contributors.forEach(function (c) {
       (c.evidence || []).forEach(function (s) {
-        if ((s.status === "accepted" || s.status === "paid") && s.accepted_at) out.push({ github: c.github, slot: s });
+        if ((s.status === "accepted" || s.status === "paid") && s.accepted_at && parseTime(s.accepted_at) <= model.anchor) out.push({ github: c.github, slot: s });
       });
     });
     out.sort(function (a, b) { return parseTime(b.slot.accepted_at) - parseTime(a.slot.accepted_at) || a.slot.slot_id.localeCompare(b.slot.slot_id); });
@@ -599,10 +660,12 @@
     else if (model.state === "stale") parts.push("Source: " + model.source + " (cached or stale, last sync " + fmtUtc(model.timestamp) + ")");
     else if (model.state === "snapshot") parts.push("Source: dated repository snapshot " + model.source + " from " + fmtUtc(model.timestamp) + " (live API unavailable" + (extra ? ": " + extra : "") + ")");
     else parts.push("Source: unavailable" + (extra ? " (" + extra + ")" : ""));
-    if (model.evidenceAvailable) {
+    if (model.evidence) {
       var e = model.evidence;
-      parts.push("Evidence: /spotlight.json from ledger " + fmtUtc(e.ledger_updated_at) + "; GitHub PR states " + e.github_status + ", fetched " + fmtUtc(e.github_fetched_at));
-    } else parts.push("Evidence: per-slot receipts unavailable; track and week filters are off");
+      parts.push("Evidence snapshot: /spotlight.json from ledger " + fmtUtc(e.ledger_updated_at) + "; GitHub PR states " + e.github_status + ", fetched " + fmtUtc(e.github_fetched_at));
+    }
+    if (!model.evidenceAvailable) parts.push("Evidence: " + model.evidenceReason + "; receipt details, track, week and merged PR rankings are off");
+    else if (!model.mergeEvidenceAvailable) parts.push("GitHub PR merge states are incomplete, stale or unavailable; merged PR ranking is off");
     parts.push("Auto-refresh every " + Math.round(REFRESH_MS / 60000) + " min");
     var s = model.stats;
     if (s.malformed || s.duplicates || s.duplicateSlots || s.badUrls || s.malformedEvidence) {
@@ -671,8 +734,10 @@
     var bd = badges(c);
     if (bd.childNodes.length) ui.detail.appendChild(bd);
     if (c.evidence) {
-      ui.detail.appendChild(el("p", "fine", "Accepted slots: " + c.merged_code_slots + " with a merged implementation PR · " + c.documentary_slots + " documentary or unmerged. " +
-        c.merged_prs + " distinct merged PRs · " + c.unmerged_prs + " linked PRs not merged." + (c.evidence_mismatch ? " Note: slot evidence differs from the canonical count; the canonical count is shown." : "")));
+      if (model.mergeEvidenceAvailable) {
+        ui.detail.appendChild(el("p", "fine", "Accepted slots: " + c.merged_code_slots + " with a merged implementation PR · " + c.documentary_slots + " documentary or unmerged. " +
+          c.merged_prs + " distinct merged PRs · " + c.unmerged_prs + " linked PRs not merged."));
+      } else ui.detail.appendChild(el("p", "fine", "GitHub merge states are incomplete, stale or unavailable."));
       var ol = el("ol", "hof-receipts");
       ol.setAttribute("aria-label", "Award slots and public receipts for @" + c.github);
       var order = { paid: 0, accepted: 1, active: 2, conditional: 3, unknown: 4 };
@@ -680,7 +745,7 @@
         return (order[a.status] - order[b.status]) || ((parseTime(b.accepted_at) || 0) - (parseTime(a.accepted_at) || 0)) || a.slot_id.localeCompare(b.slot_id);
       }).forEach(function (s) { ol.appendChild(slotItem(s)); });
       ui.detail.appendChild(ol);
-    } else ui.detail.appendChild(el("p", "fine", "Per-slot receipts are unavailable right now."));
+    } else ui.detail.appendChild(el("p", "fine", "Per-slot receipts are unavailable for this ledger revision."));
     if (c.community && c.community.length) {
       ui.detail.appendChild(el("h4", null, "Community challenge entries (no prize, not counted in rank)"));
       var ul = el("ul", "hof-receipts");
@@ -797,12 +862,22 @@
     view.track = ui.track.value;
     ui.track.disabled = !model.evidenceAvailable;
     if (ui.timeframe) {
-      var wk = ui.timeframe.querySelector('option[value="week"]');
+      var wk = ui.timeframe.querySelector('button[data-timeframe="week"]');
       if (wk) wk.disabled = !model.evidenceAvailable;
+      if (!model.evidenceAvailable) {
+        view.timeframe = "all";
+        Array.prototype.forEach.call(ui.timeframe.querySelectorAll("button[data-timeframe]"), function (b) {
+          b.setAttribute("aria-pressed", b.getAttribute("data-timeframe") === "all" ? "true" : "false");
+        });
+      }
     }
     if (ui.sort) {
       var m = ui.sort.querySelector('option[value="merged"]');
-      if (m) m.disabled = !model.evidenceAvailable;
+      if (m) m.disabled = !model.mergeEvidenceAvailable;
+      if (!model.mergeEvidenceAvailable && view.sort === "merged") {
+        view.sort = "accepted";
+        ui.sort.value = "accepted";
+      }
     }
   }
 
@@ -837,16 +912,16 @@
     var opts = { cache: "no-cache", credentials: "omit", redirect: "error" };
     if (ctrl) opts.signal = ctrl.signal;
     return fetch(url, opts).then(function (r) {
-      if (timer) clearTimeout(timer);
       if (!r.ok) { var err = new Error("HTTP " + r.status); err.status = r.status; throw err; }
       return r.json();
-    }, function (e) { if (timer) clearTimeout(timer); throw e; });
+    }).finally(function () { if (timer) clearTimeout(timer); });
   }
 
   function describe(e) {
     if (e && e.status === 429) return "HTTP 429 rate limited";
     if (e && e.status) return "HTTP " + e.status;
     if (e && e.name === "AbortError") return "timeout";
+    if (e && e.message === "bad shape") return "unexpected response shape";
     return "unreachable or invalid JSON";
   }
 
@@ -856,7 +931,7 @@
     return fetchJson(LIVE_URL, 6000).then(function (live) {
       if (!validLive(live)) throw new Error("bad shape");
       return live;
-    }, function (e) { liveErr = describe(e); return null; }).then(function (live) {
+    }).catch(function (e) { liveErr = describe(e); return null; }).then(function (live) {
       var snapP = live ? Promise.resolve(null) : fetchJson(FALLBACK_URL, 5000).catch(function (e) { liveErr = (liveErr || "") + "; snapshot " + describe(e); return null; });
       return Promise.all([snapP, evP]).then(function (r) {
         applyModel(buildModel({ live: live, snapshot: r[0], evidence: r[1] }), live ? null : liveErr);

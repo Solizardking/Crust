@@ -1,5 +1,7 @@
 // Who holds bounty slots, counted from the public ledger, and the live card the README embeds.
 // The rules match scripts/build_contributors.py, which builds crust.trade/contributors.html.
+import { createHash } from "node:crypto";
+
 const HANDLE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
 const PUBLIC_REPOS = new Set(["crust", "crust-svm", "percolator-crust", "pqai", "crypto-notes", "cuda-crust"]);
 const KINDS = ["paid", "accepted", "active", "conditional"];
@@ -9,6 +11,27 @@ function isPublic(slot, ledger) {
   const fromUrl = typeof slot.issue_url === "string" ? ISSUE_URL_RE.exec(slot.issue_url)?.[1] : null;
   const repo = String(slot.issue_repo || fromUrl || ledger.repo || "Solizardking/Crust").toLowerCase().split("/");
   return repo.length === 2 && repo[0] === "solizardking" && PUBLIC_REPOS.has(repo[1]);
+}
+
+// Canonical public slot projection shared with build_spotlight.public_ledger_version.
+// Only public receipt fields; no private claim or payout data in this version.
+function publicLink(value) {
+  if (typeof value !== "string") return null;
+  if (!value.startsWith("https://github.com/")) return null;
+  const n = /^https:\/\/github\.com\/Solizardking\/([\w.-]+)\/(issues|pull)\/[0-9]+(?:#issuecomment-[0-9]+)?$/i.exec(value);
+  return n && n[0] === value && PUBLIC_REPOS.has(n[1].toLowerCase()) && (!value.includes("#") || /#issuecomment-[0-9]+$/.test(value)) ? value : null;
+}
+export function publicLedgerVersion(ledger) {
+  const rows = [];
+  for (const slot of ledger.slots) {
+    const login = slot.contributor;
+    if (typeof login !== "string" || !HANDLE.test(login) || !["active", "accepted", "paid"].includes(slot.status) || !isPublic(slot, ledger)) continue;
+    const status = slot.status === "active" && slot.stage === "activation_requested" ? "conditional" : slot.status;
+    const scalar = ["slot_id", "contributor", "accepted_at", "title", "issue"].map(k => typeof slot[k] === "string" || Number.isSafeInteger(slot[k]) ? slot[k] : null);
+    rows.push([...scalar, status, ...["issue_url", "pr_url", "acceptance_comment_url", "activation_comment_url", "report_comment_url"].map(k => publicLink(slot[k]))]);
+  }
+  rows.sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : 0);
+  return createHash("sha256").update(JSON.stringify(rows), "utf8").digest("hex");
 }
 
 /** One entry per GitHub account, most completed work first. "conditional" means activation was only requested. */

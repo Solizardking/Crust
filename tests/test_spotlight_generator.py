@@ -2,6 +2,8 @@
 import importlib.util
 import io
 import json
+import tempfile
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 from urllib.error import HTTPError
@@ -35,6 +37,16 @@ class GeneratorTests(unittest.TestCase):
     def test_committed_output_is_current_offline(self):
         data = bs.build(self.ledger, self.directory, self.cache)
         self.assertEqual((ROOT / "site/spotlight.json").read_text(encoding="utf-8"), bs.dumps(data))
+
+    def test_public_version_tracks_receipt_changes_without_private_fields(self):
+        version = bs.public_ledger_version(self.ledger)
+        self.assertEqual(self.directory["ledger_version"], version)
+        altered = json.loads(json.dumps(self.ledger))
+        slot = next(s for s in altered["slots"] if s.get("contributor") and s["status"] == "accepted")
+        slot["note"] = "private-field mutation"
+        self.assertEqual(bs.public_ledger_version(altered), version)
+        slot["pr_url"] = "https://github.com/Solizardking/Crust/pull/9999"
+        self.assertNotEqual(bs.public_ledger_version(altered), version)
 
     def test_deterministic(self):
         a = bs.dumps(bs.build(self.ledger, self.directory, self.cache))
@@ -91,6 +103,24 @@ class GeneratorTests(unittest.TestCase):
         cache = bs.refresh_cache({"Crust"}, f)
         self.assertLessEqual(f.requests, 2)
         self.assertFalse(cache["complete"])
+
+    def test_sync_refresh_keeps_offline_check_deterministic_and_marks_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "cache.json"
+            stale = dict(self.cache, fetched_at="2020-01-01T00:00:00Z")
+            path.write_text(bs.dumps(stale), encoding="utf-8")
+            failed = {"schema": "crust/spotlight-github-cache/v1",
+                      "fetched_at": bs.now_iso(), "authenticated": False,
+                      "requests": 3, "complete": False, "errors": ["Crust: HTTPError"], "pulls": {}}
+            with patch.object(bs, "CACHE_PATH", path), patch.object(bs, "refresh_cache", return_value=failed) as refresh:
+                self.assertEqual(bs.cached_evidence(self.ledger), stale)
+                refresh.assert_not_called()
+                cache = bs.cached_evidence(self.ledger, refresh=True)
+                self.assertEqual(cache, failed)
+                self.assertEqual(json.loads(path.read_bytes()), failed)
+                self.assertEqual(bs.cached_evidence(self.ledger, refresh=True), failed)
+                refresh.assert_called_once()
+                self.assertEqual(bs.build(self.ledger, self.directory, cache)["sources"]["github"]["status"], "partial")
 
     def test_no_cache_means_unknown_merge_state(self):
         data = bs.build(self.ledger, self.directory, None)
