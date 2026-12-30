@@ -70,6 +70,8 @@ The newest five:
 7. The same results on ARM64 (#1237).
 8. Write a tool that prints the Devnet steps without signing them. The owner then deploys. It takes about 3.5 test SOL. The cap is not approved.
 
+The Railway service `percolator-devnet-keeper` (project `crust-landing`, code in `research/percolator-oracle/m28/keeper`) cranks the Devnet market nonstop since 2026-12-30. Its wallet `8WmanrF7WhxgmchRc18smXyC5cEYneqe2hnkNN2ZdsiN` needs about 0.19 test SOL a day and was filled for about a week. When it is empty the market pauses.
+
 An operator needs one empty portfolio account. Without it a market cannot finish catching up after a gap.
 
 ### Then, before mainnet
