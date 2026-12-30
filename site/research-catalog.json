@@ -1635,11 +1635,14 @@
     {
       "contributor": "wondxpt",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1132",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1276",
+        "https://github.com/Solizardking/Crust/issues/1132#issuecomment-8235977532"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-GP-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Evidence export format"
     },
     {
@@ -3091,5 +3094,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T21:33:56Z"
+  "snapshot": "2026-12-30T22:00:26Z"
 }

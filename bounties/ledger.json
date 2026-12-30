@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-30T21:33:56Z",
+  "updated_at": "2026-12-30T22:00:26Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -9226,20 +9226,22 @@
       "contributor": "wondxpt",
       "contributor_id": 166769804,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-30T18:32:49Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-30T22:00:26Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved Wave A; master #1120. 0.25 SOL equivalent unpaid and not escrowed; open unassigned. One active slot per account; star/public fork and explicit individual activation required. Offline research only; no live market operation, deployment, signing or funds. Owner-approved individual selection after sole preference, scope consent, star self-attestation and verified public fork; zero prior active canonical slots. Maintainer selection: https://github.com/Solizardking/Crust/issues/1132#issuecomment-8230748054. Contributor confirmation: https://github.com/Solizardking/Crust/issues/1132#issuecomment-8230086981. Work only after merged activation ledger; unpaid, original reward/deadline unchanged.",
-      "claim_require_star_and_fork": true
+      "note": "Owner-approved Wave A; master #1120. 0.25 SOL equivalent unpaid and not escrowed; open unassigned. One active slot per account; star/public fork and explicit individual activation required. Offline research only; no live market operation, deployment, signing or funds. Owner-approved individual selection after sole preference, scope consent, star self-attestation and verified public fork; zero prior active canonical slots. Maintainer selection: https://github.com/Solizardking/Crust/issues/1132#issuecomment-8230748054. Contributor confirmation: https://github.com/Solizardking/Crust/issues/1132#issuecomment-8230086981. Work only after merged activation ledger; unpaid, original reward/deadline unchanged. Owner approved scoped offline acceptance after independent exact-head ff7359bb5b5c71204d350667182585b235e679fa replay: 26 passed, 3 optional skips, both golden files byte-identical, both JSON Schemas validated, three pinned source hashes and citation ranges matched, all four matching DCO trailers. Requested validation corrections passed. Hosted CI unresolved; no live integration, source authentication, payment or deployment claimed.",
+      "claim_require_star_and_fork": true,
+      "pr_url": "https://github.com/Solizardking/Crust/pull/1276",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/1132#issuecomment-8235977532"
     },
     {
       "slot_id": "IMP-GP-03",
