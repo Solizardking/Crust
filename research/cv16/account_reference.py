@@ -68,7 +68,7 @@ class Case:
         own = AccountMeta(self.keys["own"], False, True)
         self.metas = [own, *(AccountMeta(self.keys[kind], False, KINDS[kind][1]) for kind in KINDS if kind != "own"), AccountMeta(self.payer, True, True), own]
         self.bank, self.work, self.error = Bank(self.held, m4.CONFIG, {}), dict(self.held), None
-        self.bank.grown = 0
+        self.bank.begin(0, 0)
         self.steps, self.bodies = [], {pid: [] for pid in self.programs}
 
     def places(self, who=0):

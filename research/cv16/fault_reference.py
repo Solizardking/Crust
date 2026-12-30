@@ -111,19 +111,19 @@ def fixtures():
 
 
 def local(genesis, elfs, blocks, expected):
-    """This bank's results, checked against what ``cases`` says: error, fee, units, and no trace of a failed transaction but the fee."""
+    """This bank's results, checked against what ``cases`` says: error, fee, units unless they are None, and no trace of a failed transaction but the fee."""
     chain = Chain(genesis, m4.CONFIG, {}, ledger.LEADER, ledger.blockhash(0))
     chain.bank = Bank(genesis, m4.CONFIG, elfs)
     results = m4.run(chain, blocks, only_included=True)
     for block, (outcomes, _, accounts, _) in zip(blocks[1:], results, strict=True):
         for (title, tx, _), outcome in zip(block, outcomes, strict=True):
             fee = m4.CONFIG.lamports_per_signature * len({tx.payer, *(a.address for i in tx.instructions for a in i.accounts if a.signer)})
-            if title in expected and (outcome.error, outcome.units, outcome.fee) != (*expected[title], fee):
+            if title in expected and (outcome.error, outcome.units if expected[title][1] is not None else None, outcome.fee) != (*expected[title], fee):
                 raise AssertionError(f"{title}: {outcome}, expected {expected[title]}")
             if title in expected and outcome.error and accounts[tx.payer].lamports != genesis[tx.payer].lamports - fee:
                 raise AssertionError(f"{title}: the payer lost more or less than the fee")
             for key in {a.address for i in tx.instructions for a in i.accounts} - {tx.payer}:
-                if outcome.error and accounts[key] != genesis[key]:
+                if outcome.error and accounts[key] != genesis.get(key, chain.bank.held({}, key)):
                     raise AssertionError(f"{title}: {key} changed")
     return chain, results
 
@@ -137,7 +137,9 @@ def summary(blocks, expected, results):
 def agree(runner, genesis, elfs, blocks, expected):
     """Compares both banks. Returns how many accounts, and the summary. Stops at the first difference."""
     chain, results = local(genesis, elfs, blocks, expected)
-    count, end, facts = m4.check(blocks, genesis, results, m4.agave(runner, m4.request(genesis, elfs, blocks, chain)))
+    asked = m4.request(genesis, elfs, blocks, chain)
+    asked["watch"] = [k for k in asked["watch"] if k not in chain.bank.programs]        # they never change, and each block compares the ones it names
+    count, end, facts = m4.check(blocks, genesis, results, m4.agave(runner, asked))
     mine = summary(blocks, expected, results)
     if facts != mine["facts_sha256"] or end != chain.bank.accounts:
         raise AssertionError("the final accounts differ")

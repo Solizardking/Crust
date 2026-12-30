@@ -8,9 +8,9 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 | Capability | Current local research support | Qualification required |
 |---|---|---|
 | sBPF file handling | v3 files with one code segment, with or without read-only data | Supported loader formats and platform/version matrix |
-| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 12 of 44 syscalls | Independent review |
-| Memory | Input, account data with its reserve, stack, heap and read-only data | Independent review, and ordinary program-call support |
-| Runtime integration | Narrow local System and compiled inventory execution | Reviewed built-in and cross-program compatibility |
+| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 16 of 44 syscalls | Independent review |
+| Memory | Input, account data with its reserve, stack, heap and read-only data | Independent review |
+| Runtime integration | System transfers and account creation, and calls between programs | Other built-in programs, and independent review |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
 | Bank state | Initial-reference-snapshot fixtures, no later state import | Independently initialized, complete runtime state and commitments |
 | Storage | Clean-process checkpoint continuation | Durable storage and independently reviewed recovery behavior |
@@ -58,7 +58,7 @@ Up to 63 calls can be open inside each other. The stack is zero when a program s
 
 ## Syscalls and read-only data
 
-solana-syscalls 4.5.2 can register 44 syscalls. 12 of them run here:
+solana-syscalls 4.5.2 can register 44 syscalls. 16 of them run here:
 
 | Syscalls | Units |
 |---|---|
@@ -68,9 +68,11 @@ solana-syscalls 4.5.2 can register 44 syscalls. 12 of them run here:
 | `sol_log_data` | 100, 100 for each piece, and 1 for each byte |
 | `sol_sha256` | 85, and for each piece 1 for 2 bytes, at least 10 |
 | `sol_get_stack_height`, `sol_remaining_compute_units` | 100 |
+| `sol_create_program_address`, `sol_try_find_program_address` | 1,500 for each try |
+| `sol_invoke_signed_c`, `sol_invoke_signed_rust` | See [calls between programs](#calls-between-programs) |
 
-The other 32 are refused before the program starts. They include calls between programs, program addresses,
-sysvars, return data and the other hash functions, so many real programs still do not run. Log messages are
+The other 28 are refused before the program starts. They include sysvars, return data and the other hash
+functions, so many real programs still do not run. Log messages are
 checked and paid for, but not kept or compared. A syscall that fails also fails the transaction, as in Agave.
 
 A v3 file can hold a segment of read-only data before its code. Programs see it at address 0. This is the
@@ -171,6 +173,41 @@ python -m research.cv16.account_reference --agave research/cv14/m4/agave/target/
 ```
 
 [account-receipt.json](account-receipt.json) holds the results.
+
+## Calls between programs
+
+A program can call another one, with the account list of a C or of a Rust program. [invoke.py](invoke.py) holds the rules.
+
+| What the caller does | Error in Agave and here |
+|---|---|
+| Gives an account more rights than it has itself, apart from an address derived from its own seeds | `PrivilegeEscalation` |
+| Names an account or a program that it does not have, or leaves an account out of its list | `MissingAccount` |
+| Calls an account that is not a program | `UnsupportedProgramId` |
+| Calls a loader or a signature check, or lists an account with a wrong pointer | `ProgramFailedToComplete` |
+| More than 255 accounts, 10,240 bytes of data, or 16 derived signers | `ProgramFailedToComplete` |
+| More than 16 seeds for one signer | `MaxSeedLengthExceeded` |
+| Calls a program that is open further up. A program may call itself | `ReentrancyNotAllowed` |
+| More than 9 programs open inside each other | `CallDepth` |
+| More than 64 instructions in a transaction, with those that programs call | `MaxInstructionTraceLengthExceeded` |
+| Moves lamports, and passes on only one of the two accounts | `UnbalancedInstruction` |
+
+- **Units:** 946 for a call. Then 1 for each 250 bytes, counted apart for the data of the call, its accounts (34 bytes each),
+  the list (80 bytes each) and the data of each account. Both programs use the units of the transaction.
+- Before the call, the bank checks what the caller changed in the accounts of the call, by the rules above. The callee sees it.
+  After the call, the caller sees what the callee changed.
+- If the callee fails, the transaction fails. The caller cannot catch the error.
+- The callee can make an account up to 10,240 bytes longer than it was when the caller started, not more.
+- Programs can be accounts of an instruction, but only read-only ones. They hold what the upgradeable loader stores for them.
+  The account of System holds the text `solana_system_program`, as in a new Agave 4.5.2 chain. An older chain can hold another text.
+- These are refused with `Unsupported`: sysvars and other built-in programs as accounts, calls to the upgradeable loader,
+  and the syscall `sol_invoke_signed_v2`.
+
+```bash
+python -m unittest research.cv16.test_invoke
+python -m research.cv16.invoke_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+```
+
+[invoke-receipt.json](invoke-receipt.json) holds the results.
 
 ## Operational boundary
 

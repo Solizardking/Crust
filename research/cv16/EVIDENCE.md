@@ -114,3 +114,15 @@ Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 
 This part also corrects one rule for System: accounts that it creates count toward the 20 MiB that a transaction can add. The frozen CV-14 bank does not count them.
 
 Not covered: Compute Budget instructions, calls between programs, sysvars, and everything listed above for syscalls. Programs are samples. The proof of `box.crust` says nothing about this bank. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
+
+### Calls between programs on Linux x86-64 (Dec 30, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0, solana-syscalls 4.5.2.
+
+- `invoke_reference.py`: 938 transactions, 370 of them failed, and 7,812 accounts agree with Agave's bank on the exact error, fee, compute units, account contents and total lamports. The accounts of the programs and of System are compared too.
+- 238 of them have an error or a success written by hand, most of them once with a C list and once with a Rust list. 700 are random: up to 9 calls, up to 5 programs open at once, with changes of data, lamports, length and owner before, inside and after the calls.
+- 70 altered rules, one at a time, are all noticed. An unaltered copy changes nothing.
+- The receipts of account changes, memory faults, faults, returned errors, ordinary instructions, calls inside a program and syscalls have not changed. The inventory in `receipt.json` now counts 16 syscalls.
+
+The comparison found one mistake while this part was written: System's account holds `solana_system_program` in Agave 4.5.2, and this bank had a shorter text.
+
+Not covered: the other 28 syscalls, Compute Budget instructions, built-in programs other than System, programs as writable accounts, and calls made by the Rust or C SDK itself: the programs here are made by the test. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.

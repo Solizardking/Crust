@@ -1,7 +1,7 @@
 """The syscalls that the CV-16 interpreter runs. The rules come from Agave 4.5.2, and this file copies no code from it.
 
-A program names a syscall by the hash of its name. ``RUN`` holds the ones that work here, and every other one is
-refused before the program starts. A syscall that fails raises Fault, and the program stops with the error that Agave
+A program names a syscall by the hash of its name. ``RUN`` holds the ones that work here, and ``invoke.py`` adds program
+addresses and calls between programs to it. Every other one is refused before the program starts. A syscall that fails raises Fault, and the program stops with the error that Agave
 gives. Log messages are checked and paid for, but nobody keeps them.
 """
 import hashlib
@@ -54,10 +54,14 @@ class Fault(Unsupported):
 
 
 class Machine:
-    """What a syscall can use: its arguments, the memory of the program and the units that are left."""
+    """What a syscall can use: its arguments, the memory of the program, the units that are left, and who runs it."""
 
-    def __init__(self, get, find, left):
-        self.get, self.find, self.left = get, find, left
+    def __init__(self, get, find, left, frame=None):
+        self.get, self.find, self.left, self.frame = get, find, left, frame
+
+    @staticmethod
+    def failed(why):
+        return Fault(FAILED, why)
 
     def pay(self, units):
         if units > self.left:
@@ -156,7 +160,7 @@ def sha256(m):
 
 def height(m):
     m.pay(BASE)
-    return 1                                # no program calls another one here
+    return m.frame.height if m.frame else 1
 
 
 def remaining(m):

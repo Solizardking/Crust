@@ -15,18 +15,18 @@ RECEIPT = json.loads((Path(__file__).parent / "account-receipt.json").read_text(
 FIXTURES = reference.fixtures()
 RULES = (
     ("if self.grown + length - len(data) > sbpf.GROWTH", "if self.grown + length - len(data) > sbpf.GROWTH + 1"), ("if self.grown + length - len(data) > sbpf.GROWTH", "if self.grown + length - len(data) >= sbpf.GROWTH"),
-    ("self.grown += sum(len(data) - size for", "self.grown += sum(0 for"), ("            self.grown += length - len(data)\n", "            self.grown += max(0, length - len(data))\n"),
+    ("            self.grown += length - len(data)\n", "            self.grown += max(0, length - len(data))\n"),
     ("if lamports < old.lamports and not mine:", "if False:"), ("if lamports != old.lamports and not can_write:", "if False:"),
-    ('                return "ExternalAccountLamportSpend"\n            if lamports != old.lamports and not can_write:\n                return "ReadonlyLamportChange"\n',
-     '                return "ReadonlyLamportChange" if not can_write else "ExternalAccountLamportSpend"\n            if lamports != old.lamports and not can_write:\n                return "ReadonlyLamportChange"\n'),
-    ("len(old.data) + sbpf.SPARE, sbpf.LONGEST", "len(old.data) + sbpf.SPARE + 1, sbpf.LONGEST"), ("len(old.data) + sbpf.SPARE, sbpf.LONGEST", "len(old.data) + sbpf.SPARE - 1, sbpf.LONGEST"),
-    ("if length != len(old.data) and data.error:", "if False:"), ("if length != len(old.data) and data.error:", "if length > len(old.data) and data.error:"),
+    ('            return "ExternalAccountLamportSpend"\n        if lamports != old.lamports and not can_write:\n            return "ReadonlyLamportChange"\n',
+     '            return "ReadonlyLamportChange" if not can_write else "ExternalAccountLamportSpend"\n        if lamports != old.lamports and not can_write:\n            return "ReadonlyLamportChange"\n'),
+    ("first + sbpf.SPARE, sbpf.LONGEST", "first + sbpf.SPARE + 1, sbpf.LONGEST"), ("first + sbpf.SPARE, sbpf.LONGEST", "first + sbpf.SPARE - 1, sbpf.LONGEST"),
+    ("if self.refusal(frame, key):", "if False:"), ("if self.refusal(frame, key):", "if length > len(data) and self.refusal(frame, key):"), ("if length != len(data):", "if length > len(data):"),
     ("bytes(data[:length]).ljust", "bytes(data[:len(old.data)][:length]).ljust"), ("bytes(data[:length]).ljust(length, ", "bytes(data).ljust(length, "),
     ("(not mine or not can_write or any(kept))", "(not can_write or any(kept))"), ("(not mine or not can_write or any(kept))", "(not mine or any(kept))"),
     ("(not mine or not can_write or any(kept))", "(not mine or not can_write)"), ("(not mine or not can_write or any(kept))", "(not mine or not can_write or any(old.data))"),
-    ("old.owner == ins.program_id, key", "owner == ins.program_id, key"), ('return "UnbalancedInstruction" if total else None', "return None"),
+    ("old.owner == frame.program, key", "owner == frame.program, key"), ('return "UnbalancedInstruction" if total else None', "return None"),
     ('return "UnbalancedInstruction" if total else None', 'return "UnbalancedInstruction" if total > 0 else None'),
-    ("data=kept, owner=owner)", "data=kept)"), ("replace(old, lamports=lamports, data", "replace(old, data"), ("dict.fromkeys(a.address for a in ins.accounts)", "dict.fromkeys(a.address for a in reversed(ins.accounts))"))
+    ("data=kept, owner=owner)", "data=kept)"), ("replace(old, lamports=lamports, data", "replace(old, data"), ("for key in frame.accounts:", "for key in reversed(frame.accounts):"))
 
 
 class Accounts(unittest.TestCase):
@@ -37,7 +37,7 @@ class Accounts(unittest.TestCase):
         """The results with a bank made from this source. It keeps the usual class, so that everything else still knows it."""
         space = {"__name__": "copy"}
         exec(source, space)
-        with mock.patch.object(bank.Bank, "_keep", space["Bank"].__dict__["_keep"]):
+        with mock.patch.multiple(bank.Bank, **{n: space["Bank"].__dict__[n] for n in ("_keep", "change", "refusal")}):
             return results(FIXTURES)["facts_sha256"]
 
     def test_each_wrong_rule_is_noticed(self):
@@ -55,7 +55,7 @@ class Accounts(unittest.TestCase):
     def test_the_growth_of_a_whole_transaction_is_noticed(self):
         run = sbpf.run
         for title, change in (("creating an account does not count", mock.patch.object(bank.Bank, "_create", bank.FrozenBank._create)),
-                              ("a write can always take more", mock.patch.object(sbpf, "run", lambda elf, regions, left, room: run(elf, regions, left)))):
+                              ("a write can always take more", mock.patch.object(sbpf, "run", lambda elf, regions, left, growth, frame: run(elf, regions, left)))):
             with self.subTest(title), change:
                 try:
                     facts = results(FIXTURES)["facts_sha256"]
