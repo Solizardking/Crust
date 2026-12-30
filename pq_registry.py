@@ -212,19 +212,21 @@ def _verify_ml_dsa_44(key, message, signature):
         return False
 
 
-def _signature_status(intent, signed):
+def _signature_status(intent, signed, provider=None):
     """First failure in order: (supported, valid). Mirrors the Rust loop."""
+    prov = provider if provider is not None else PythonMlDsaProvider()
     for scheme_id, key, _proof, sig in signed:
         if len(sig) != interp.call(_POLICY, "scheme_sig_len", scheme_id):
             return True, False
-        if scheme_id != ML_DSA_44:
+        status = prov.verify(scheme_id, key, intent.signing_bytes(scheme_id), sig)
+        if status == "unsupported":
             return False, False
-        if not _verify_ml_dsa_44(key, intent.signing_bytes(scheme_id), sig):
+        if status != "valid":
             return True, False
     return True, True
 
 
-def verify_all_and_advance(intent, expected, record, signed, required, next_nonce):
+def verify_all_and_advance(intent, expected, record, signed, required, next_nonce, provider=None):
     """Returns (verdict, new_next_nonce). `signed` holds (scheme_id, key,
     proof_bytes, signature) tuples; `required` the scheme ids that must all sign."""
     _u64(next_nonce)
@@ -257,9 +259,116 @@ def verify_all_and_advance(intent, expected, record, signed, required, next_nonc
             and record.scheme_ids[proof[0]] == s
             and verify_inclusion(record.authority, record.commitment, s, k, proof)
             for s, k, proof, _sig in parsed)
-    supported, valid = (_signature_status(intent, parsed)
+    supported, valid = (_signature_status(intent, parsed, provider=provider)
                         if policy_ok and keys_registered else (True, False))
     verdict = interp.call(_POLICY, "registry_intent_verdict", binding_ok, expected.current_slot,
                           intent.expires_slot, intent.nonce, next_nonce, policy_ok,
                           keys_registered, supported, valid)
     return verdict, interp.call(_POLICY, "nonce_after", verdict, next_nonce)
+
+
+# ---------------------------------------------------------------------------
+# Explicit versioned cryptographic provider interface (Stage C hybrid boundary)
+# ---------------------------------------------------------------------------
+# Native .crust (stdlib/pq_registry.crust) handles canonical decoding, scheme
+# lengths, proof shape, 208-byte intent serialization, binding, policy, and
+# checked nonce transitions. Cryptographic signature verification is delegated
+# through an explicit versioned provider returning ("valid" | "invalid" | "unsupported").
+# Unknown status NEVER translates to "valid".
+
+@dataclass(frozen=True)
+class ProviderInfo:
+    backend: str
+    profiles: dict
+
+
+class PythonMlDsaProvider:
+    """Default Python provider: ML-DSA-44 via pinned cryptography; all others fail closed."""
+    info = ProviderInfo(
+        backend="python-cryptography-mldsa44",
+        profiles={ML_DSA_44: SCHEME_VERSIONS[ML_DSA_44]},
+    )
+
+    def verify(self, scheme_id: int, public_key: bytes, message: bytes, signature: bytes) -> str:
+        if scheme_id != ML_DSA_44:
+            return "unsupported"
+        if len(public_key) != interp.call(_POLICY, "scheme_pk_len", scheme_id):
+            return "invalid"
+        if len(signature) != interp.call(_POLICY, "scheme_sig_len", scheme_id):
+            return "invalid"
+        return "valid" if _verify_ml_dsa_44(public_key, message, signature) else "invalid"
+
+
+class RustHostProvider:
+    """Bounded verifier-only Rust host ABI covering all four registrable schemes.
+
+    Clearly labeled hybrid host/provider path: delegates ONLY raw signature
+    verification to the pinned verifier-only binary (fn-dsa 0.4.0, slh-dsa 0.2.0,
+    ml-dsa 0.1.3). Missing binary, malformed response, or unknown scheme ALWAYS
+    fails closed as "unsupported".
+    """
+    info = ProviderInfo(
+        backend="rust-reference-host-v1",
+        profiles=dict(SCHEME_VERSIONS),
+    )
+
+    def __init__(self, binary_path):
+        self.binary_path = Path(binary_path)
+        self._proc = None
+
+    def _ensure_proc(self):
+        import subprocess
+        if not self.binary_path.is_file():
+            return None
+        if self._proc is None or self._proc.poll() is not None:
+            self._proc = subprocess.Popen(
+                [str(self.binary_path)],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+                bufsize=1,
+            )
+        return self._proc
+
+    def close(self):
+        if self._proc is not None:
+            for stream in (self._proc.stdin, self._proc.stdout, self._proc.stderr):
+                if stream is not None:
+                    try:
+                        stream.close()
+                    except Exception:
+                        pass
+            try:
+                self._proc.wait(timeout=2)
+            except Exception:
+                self._proc.kill()
+            self._proc = None
+
+    def verify(self, scheme_id: int, public_key: bytes, message: bytes, signature: bytes) -> str:
+        import json
+        if scheme_id not in SCHEMES:
+            return "unsupported"
+        proc = self._ensure_proc()
+        if proc is None:
+            return "unsupported"
+        req = json.dumps({
+            "scheme_id": scheme_id,
+            "profile": SCHEME_VERSIONS[scheme_id],
+            "public_key_hex": public_key.hex(),
+            "message_hex": message.hex(),
+            "signature_hex": signature.hex(),
+        })
+        try:
+            proc.stdin.write(req + "\n")
+            proc.stdin.flush()
+            line = proc.stdout.readline()
+            if not line:
+                return "unsupported"
+            resp = json.loads(line)
+            status = resp.get("status")
+            if status in ("valid", "invalid", "unsupported"):
+                return status
+            return "unsupported"
+        except Exception:
+            return "unsupported"
