@@ -46,7 +46,7 @@ Below 200 units a swap cannot go, because the specification asks for two log cal
 
 - **Lean 4.36.0 accepts all 79.** They use only `propext`, `Classical.choice` and `Quot.sound`.
 - **17 paths have no theorem**: 16 that call the 128-bit division for the largest pools, and one for a pool that is not 24 bytes long. They are only tested.
-- Nine wrong versions of the program were tried, such as a missing overflow test or a fee that rounds down. All nine fail in Lean.
+- [`wrong_versions.py`](wrong_versions.py) breaks the program in ten ways, such as a missing overflow test or a fee that rounds down. **Lean notices nine.** The tenth is wrong only on a path with the 128-bit division, so no theorem covers it. The tests catch that one.
 - You have to trust the program that reads the file, its list of what the instructions do, the layout of the input, and Lean's kernel. This is not a proof of the compiler, of the runtime, or that a pool like this is safe to use.
 
 ## What is tested
