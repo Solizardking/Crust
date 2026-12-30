@@ -206,19 +206,27 @@ class M28(unittest.TestCase):
 class Keeper(unittest.TestCase):
     """The service that keeps the Devnet market open, without a network."""
 
-    def make(self, folder, lag=0, balance=10**9, passes=lambda sent: None):
-        sent = []
+    def make(self, folder, lag=0, balance=10**9, passes=lambda sent: None, statuses=None, priced_at=None):
+        sent, polls = [], []
 
         class Fake(keeper.Link):
             slot = 10**6
 
             def rpc(self, method, *params):
-                return {"getSlot": self.slot, "getLatestBlockhash": {"value": {"blockhash": "1" * 32}}, "getBalance": {"value": balance}}[method] if method != "sendTransaction" else sent.append(params[0])
+                if method == "sendTransaction":
+                    sent.append(params[0])
+                    return f"sig-{len(sent)}"
+                if method == "getSignatureStatuses":
+                    polls.append(params[0])
+                    if statuses is None:
+                        return {"value": [{"confirmationStatus": "confirmed", "err": None} for _ in params[0]]}
+                    return {"value": statuses(params[0], len(polls))}
+                return {"getSlot": self.slot, "getLatestBlockhash": {"value": {"blockhash": "1" * 32}}, "getBalance": {"value": balance}}[method]
 
         operator = keeper.Operator(Fake(keeper.wallet(folder)), json.loads((HERE / "keeper/market.json").read_text()))
-        operator.desk.priced_at = lambda: Fake.slot - (lag if not sent else 0)
+        operator.desk.priced_at = priced_at if priced_at is not None else (lambda: Fake.slot - (lag if not sent else 0))
         operator.would_pass = lambda: passes(sent)
-        return operator, sent
+        return operator, sent, polls
 
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
@@ -234,23 +242,92 @@ class Keeper(unittest.TestCase):
         self.assertEqual((self.folder / "wallet.json").stat().st_mode & 0o777, 0o600)
 
     def test_a_round_sends_single_cranks_and_a_long_pause_takes_full_ones(self):
-        operator, sent = self.make(self.folder)
+        operator, sent, _ = self.make(self.folder)
         self.assertEqual(operator.round(), (None, None, None))
         self.assertEqual((len(sent), len(set(sent)), operator.spent), (5, 5, 25_000))
-        operator, sent = self.make(self.folder, lag=4_000)
+        operator, sent, _ = self.make(self.folder, lag=4_000)
         operator.round()
         self.assertEqual(len(sent), 8 + 5)
 
     def test_it_stops_at_the_cap_and_with_an_empty_wallet(self):
-        operator, sent = self.make(self.folder)
+        operator, sent, _ = self.make(self.folder)
         operator.day, operator.spent = keeper.time.strftime("%Y-%m-%d", keeper.time.gmtime()), keeper.MOST_A_DAY
         self.assertEqual(operator.round()[2], "spent the most for today")
-        operator, sent = self.make(self.folder, balance=keeper.FLOOR)
+        self.assertEqual(sent, [])
+        self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
+        operator, sent, _ = self.make(self.folder)
+        operator.day, operator.spent = keeper.time.strftime("%Y-%m-%d", keeper.time.gmtime()), keeper.MOST_A_DAY - keeper.FEE * 3
+        self.assertEqual(operator.round()[2], "spent the most for today")
+        self.assertEqual(sent, [])
+        self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
+        operator, sent, _ = self.make(self.folder, balance=keeper.FLOOR)
         self.assertEqual(operator.round()[2], "the wallet needs test SOL")
         self.assertEqual(sent, [])
 
+    def test_dropped_transactions_stop_without_breaching_cap(self):
+        operator, sent, _ = self.make(
+            self.folder,
+            lag=4_000,
+            passes=lambda s: keeper.positions.STALE,
+            statuses=lambda sigs, poll: [None for _ in sigs],
+            priced_at=lambda: 10**6 - 4_000,
+        )
+        self.assertEqual(operator.round()[2], "transactions did not confirm")
+        self.assertEqual(len(sent), 8)
+        self.assertEqual(operator.spent, 0)
+        self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
+
+    def test_unconfirming_rpc_stops_without_spinning_or_breaching_cap(self):
+        operator, sent, polls = self.make(
+            self.folder,
+            lag=4_000,
+            passes=lambda s: keeper.positions.STALE,
+            statuses=lambda sigs, poll: [{"confirmationStatus": "processed", "err": None} for _ in sigs],
+            priced_at=lambda: 10**6 - 4_000,
+        )
+        self.assertEqual(operator.round()[2], "transactions did not confirm")
+        self.assertEqual(len(sent), 8)
+        self.assertEqual(len(polls), keeper.CONFIRM_POLLS)
+        self.assertEqual(operator.spent, 0)
+        self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
+
+    def test_matured_exit_window_stops_before_sending(self):
+        for lag in (keeper.positions.EXIT_SLOTS, keeper.positions.EXIT_SLOTS + 100):
+            operator, sent, polls = self.make(self.folder, lag=lag, passes=lambda s: keeper.positions.STALE)
+            self.assertEqual(operator.round()[2], "exit window matured")
+            self.assertEqual((sent, polls, operator.spent), ([], [], 0))
+
+    def test_no_progress_and_max_iterations_bound_catch_up_loop(self):
+        operator, sent, _ = self.make(
+            self.folder,
+            lag=4_000,
+            passes=lambda s: keeper.positions.STALE,
+            priced_at=lambda: 10**6 - 4_000,
+        )
+        self.assertEqual(operator.round()[2], "no progress")
+        self.assertEqual(len(sent), 8)
+        self.assertEqual(operator.spent, 8 * keeper.FEE)
+        self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
+
+        slot_val = [10**6 - 40_000]
+        def slowly_advance():
+            return slot_val[0]
+        def advance_on_status(sigs, poll):
+            slot_val[0] += 100
+            return [{"confirmationStatus": "confirmed", "err": None} for _ in sigs]
+        operator, sent, _ = self.make(
+            self.folder,
+            lag=40_000,
+            passes=lambda s: keeper.positions.STALE,
+            statuses=advance_on_status,
+            priced_at=slowly_advance,
+        )
+        self.assertEqual(operator.round()[2], "max iterations reached")
+        self.assertEqual(len(sent), 8 * keeper.MAX_ITERATIONS)
+        self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
+
     def test_it_runs_on_devnet_only(self):
-        operator, sent = self.make(self.folder)
+        operator, sent, _ = self.make(self.folder)
         operator.link.rpc = lambda method, *params: "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d"
         with self.assertRaises(SystemExit):
             operator.check()

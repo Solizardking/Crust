@@ -2,7 +2,7 @@
 
     python keeper.py --data FOLDER [--rounds 4]
 
-Anybody may crank, so this service has a wallet of its own, made at its first start in FOLDER. It holds test SOL for fees and no other right:
+Anybody may crank, so this service has a wallet of its own, made at its start in FOLDER. It holds test SOL for fees and no other right:
 it cannot change the market or the program, and it cannot trade. It talks to Devnet only. It stops for the day after MOST_A_DAY and
 waits when its wallet is empty. The state is in the log and at http://localhost:PORT/health.
 """
@@ -30,6 +30,7 @@ from solders.transaction import Transaction                                     
 
 DEVNET, GENESIS = "https://api.devnet.solana.com", "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
 EVERY, SINGLES, GAP, TURNS, CRANKS_IN_ONE = 15, 5, .3, 5, 20
+MAX_ITERATIONS, CONFIRM_POLLS, CONFIRM_WAIT = 12, 10, 1.0
 FEE, FLOOR, MOST_A_DAY = 5_000, 5_000_000, 400_000_000                     # lamports: of a transaction, that stay in the wallet, of a day
 
 
@@ -115,16 +116,34 @@ class Operator:
         self.desk.trade("ask", 1)
         return self.link.found
 
+    def confirm(self, signatures):
+        """Polls getSignatureStatuses until all sent transactions confirm or CONFIRM_POLLS elapses. Returns confirmed count."""
+        if not signatures:
+            return 0
+        confirmed = 0
+        for poll in range(CONFIRM_POLLS):
+            statuses = self.link.rpc("getSignatureStatuses", signatures, {"searchTransactionHistory": False})["value"]
+            confirmed = sum(isinstance(s, dict) and s.get("confirmationStatus") in ("confirmed", "finalized") for s in statuses)
+            if confirmed == len(signatures):
+                break
+            if poll + 1 < CONFIRM_POLLS:
+                time.sleep(CONFIRM_WAIT)
+        return confirmed
+
     def send(self, counts):
-        """One transaction for the known lag, then single cranks closely behind it. A single one with nothing to do fails alone."""
+        """One transaction for the known lag, then single cranks closely behind it. Counts spend only for confirmed transactions."""
         latest = Hash.from_string(self.link.rpc("getLatestBlockhash", {"commitment": "confirmed"})["value"]["blockhash"])
+        signatures = []
         for number, count in enumerate(counts):
             budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(60_000 + 70_000 * count - number)]    # the number makes each one another transaction
             message = Message.new_with_blockhash([*budget, *[self.desk.crank_instruction(self.feed, 2)] * count], self.link.payer.pubkey(), latest)
-            self.link.rpc("sendTransaction", base64.b64encode(bytes(Transaction([self.link.payer], message, latest))).decode(), {"encoding": "base64", "skipPreflight": True})
-            self.spent += FEE
+            tx = Transaction([self.link.payer], message, latest)
+            sig = self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True})
+            signatures.append(sig if isinstance(sig, str) else str(tx.signatures[0]))
             time.sleep(GAP)
-        time.sleep(1)
+        confirmed = self.confirm(signatures)
+        self.spent += FEE * confirmed
+        return confirmed
 
     def round(self):
         """Cranks until a trade would pass. Returns what a trade got before and after, and why it stopped early, if it did."""
@@ -133,19 +152,29 @@ class Operator:
             self.day, self.spent = today, 0
         before = self.would_pass()
         turn = 0
-        while turn < TURNS:
-            lag = self.link.rpc("getSlot", {"commitment": "confirmed"}) - self.desk.priced_at()
+        for _ in range(MAX_ITERATIONS):
+            if turn >= TURNS:
+                return before, self.would_pass(), None
+            priced_before = self.desk.priced_at()
+            lag = self.link.rpc("getSlot", {"commitment": "confirmed"}) - priced_before
+            if lag >= positions.EXIT_SLOTS:
+                return before, self.would_pass(), "exit window matured"
             if turn and lag <= 40 and self.would_pass() not in (positions.STALE, positions.LOCKED):
-                break
-            full, rest = divmod(lag // 4, CRANKS_IN_ONE)                     # after a pause the market walks through every slot that it missed
+                return before, self.would_pass(), None
+            full, rest = divmod(max(lag, 0) // 4, CRANKS_IN_ONE)             # after a pause the market walks through every slot that it missed
             counts = [CRANKS_IN_ONE] * min(full, 8) if full > 1 else [CRANKS_IN_ONE] * full + [rest] * (rest > 0) + [1] * SINGLES
             if self.spent + FEE * len(counts) > MOST_A_DAY:
                 return before, self.would_pass(), "spent the most for today"
             if self.link.balance() < FLOOR + FEE * len(counts):
                 return before, self.would_pass(), "the wallet needs test SOL"
-            self.send(counts)
+            confirmed = self.send(counts)
+            if confirmed == 0:
+                return before, self.would_pass(), "transactions did not confirm"
+            priced_after = self.desk.priced_at()
+            if priced_after <= priced_before and (full > 1 or lag > 40 or self.would_pass() in (positions.STALE, positions.LOCKED)):
+                return before, self.would_pass(), "no progress"
             turn += len(counts) != counts.count(CRANKS_IN_ONE)               # the way back from a pause does not count
-        return before, self.would_pass(), None
+        return before, self.would_pass(), "max iterations reached"
 
 
 def serve(state, port):
