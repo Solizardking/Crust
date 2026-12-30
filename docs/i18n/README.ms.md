@@ -96,7 +96,7 @@ python3 -m pip install z3-solver==5.5.0
 | Menulis program Solana dan membuktikan peraturannya | `crust program` | [Tulis program](../write-a-program.md) |
 | Membuktikan reka bentuk dalam Lean 4 sebelum menulisnya | `crust prove`, `crust verify` | [Toolchain](../crust-toolchain.md) |
 | Mencari atau menolak pepijat dalam fungsi C | `crust prove-c`, `crust verify-c` | [Contoh Crust-C](../../fixtures/crust-c/swap_quote/README.md) |
-| Membina satu daripada 15 sasaran asli sBPF v3 | `crust compile` | [Bahasa dan sasaran](../language.md) |
+| Membina satu daripada 16 sasaran asli sBPF v3 | `crust compile` | [Bahasa dan sasaran](../language.md) |
 | Menyemak `.so` yang dikompil | `crust verify-artifact` | [Sahkan artifak](../verify-artifact.md) |
 | Melihat ke mana unit pengiraan pergi | `crust cu-report`, `crust bench` | [Laporan CU](../cu-report.md), [bench](../crust-bench.md) |
 | Menukar IDL dan menjana client | `crust idl-import`, `idl-export`, `client-gen` | [IDL](../anchor-idl.md), [client](../client-gen.md) |

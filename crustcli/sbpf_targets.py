@@ -1,4 +1,4 @@
-"""Catalog of the 15 experimental native sBPF v3 targets.
+"""Catalog of the 16 experimental native sBPF v3 targets.
 
 Each entry records the accepted source shape so `crust build --list-targets`
 and the language docs can stay aligned. These are not a general Solana
@@ -157,6 +157,14 @@ SBPF_TARGETS: tuple[dict, ...] = (
         "example_source": "native/examples/arena_amm.crust",
         "notes": "Source-driven swap kernels with the frozen upstream benchmark ABI adapter (benchmarks/amm-arena). Local fixture.",
     },
+    {
+        "name": "sbpf-arena-amm-fast",
+        "kernel": "arena-amm-fast",
+        "kind": "source-driven",
+        "source_shape": "exactly the kernels of native/examples/arena_amm.crust",
+        "example_source": "native/examples/arena_amm.crust",
+        "notes": "The same program as sbpf-arena-amm in fewer compute units (benchmarks/amm-arena/fast). Local fixture.",
+    },
 )
 
 SBPF_TARGET_NAMES: tuple[str, ...] = tuple(item["name"] for item in SBPF_TARGETS)
@@ -171,7 +179,7 @@ def list_sbpf_targets() -> list[dict]:
 
 
 def resolve_sbpf_target(target: str | None, kernel: str | None = None) -> str:
-    """Map --target/--kernel onto one of the 14 sbpf-* names."""
+    """Map --target/--kernel onto one of the sbpf-* names."""
     if target in (None, SBPF_FAMILY):
         if not kernel:
             raise ValueError(

@@ -197,6 +197,7 @@ def _sbpf_emitters():
     from compiler.sbpf_wide_expr import compile_wide_expr
     from compiler.sbpf_draft_amm import compile_draft_amm
     from compiler.sbpf_arena_amm import compile_arena_amm
+    from compiler.sbpf_arena_fast import compile_arena_amm_fast
     from compiler.sbpf_schedule_b import compile_schedule_b
     from compiler.sbpf_x402_release import compile_x402_release
     from compiler.sbpf_pq_gate import compile_pq_gate
@@ -223,6 +224,7 @@ def _sbpf_emitters():
         "sbpf-ctc1-vault": compile_vault,
         "sbpf-draft-amm": compile_draft_amm,
         "sbpf-arena-amm": compile_arena_amm,
+        "sbpf-arena-amm-fast": compile_arena_amm_fast,
         "sbpf-schedule-b": compile_schedule_b,
         "sbpf-x402-release": compile_x402_release,
         "sbpf-pq-gate": compile_pq_gate,
@@ -247,7 +249,7 @@ def _emit_sbpf(target, source, out, network="both") -> int:
     except (OSError, UnicodeError) as exc:
         print(f"crust: {exc}", file=sys.stderr)
         return 3
-    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-arena-amm",
+    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-arena-amm", "sbpf-arena-amm-fast",
                   "sbpf-schedule-b", "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
         print("Local fixture only. Do not deploy or fund.", file=sys.stderr)
     print(f"{out}: {len(artifact)} bytes (experimental sBPF v3: {target})")
@@ -1239,7 +1241,7 @@ def main(argv=None) -> int:
     )
     p.add_argument("--out", type=Path)
     p.add_argument("--list-targets", action="store_true",
-                   help="list the 15 native sBPF targets and accepted source shapes")
+                   help="list the 16 native sBPF targets and accepted source shapes")
     p.add_argument("--json", action="store_true", help="JSON output for --list-targets")
     p.add_argument("--network", choices=["devnet", "mainnet", "both"], default="both",
                    help="compile-time target for the sbpf-program kernel: emit only that network's "

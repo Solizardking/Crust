@@ -93,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 | एक Solana program लिखना और उसके rules prove करना | `crust program` | [एक program लिखें](../write-a-program.md) |
 | लिखने से पहले Lean 4 में एक design prove करना | `crust prove`, `crust verify` | [Toolchain](../crust-toolchain.md) |
 | एक C function में bug ढूँढना या उसकी संभावना खत्म करना | `crust prove-c`, `crust verify-c` | [Crust-C उदाहरण](../../fixtures/crust-c/swap_quote/README.md) |
-| 15 native sBPF v3 targets में से एक build करना | `crust compile` | [Language और targets](../language.md) |
+| 16 native sBPF v3 targets में से एक build करना | `crust compile` | [Language और targets](../language.md) |
 | एक compiled `.so` जाँचना | `crust verify-artifact` | [एक artifact verify करें](../verify-artifact.md) |
 | देखना कि compute units कहाँ जाते हैं | `crust cu-report`, `crust bench` | [CU report](../cu-report.md), [bench](../crust-bench.md) |
 | IDLs convert करना और clients generate करना | `crust idl-import`, `idl-export`, `client-gen` | [IDL](../anchor-idl.md), [clients](../client-gen.md) |

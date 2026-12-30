@@ -1,5 +1,7 @@
 # AMM Arena — the matched five-way AMM benchmark
 
+**Newer:** [`fast/`](fast/README.md) compiles the same source to a program that needs 67.5 units per swap without the log calls instead of 95.5, with a Lean theorem for 79 of its 96 paths.
+
 A fair, independently reproducible benchmark of virtual-reserve AMM
 arithmetic in native Crust, Rattle, Pinocchio, standard Solana Rust and
 Anchor, frozen against the upstream Rattle benchmark at a pinned
