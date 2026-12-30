@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T01:37:53Z",
+  "snapshot": "2026-12-30T04:13:43Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1343,9 +1343,10 @@
           "slot_id": "PO-EVID-02",
           "title": "HIGH PRIORITY: independent M14 cross-platform evidence qualification",
           "issue": "https://github.com/Solizardking/Crust/issues/1146",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1155",
             "https://github.com/Solizardking/Crust/issues/1146#issuecomment-8194046205"
           ]
         }

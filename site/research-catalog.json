@@ -2131,12 +2131,13 @@
       "contributor": "jefrinmsa",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1146",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1155",
         "https://github.com/Solizardking/Crust/issues/1146#issuecomment-8194046205"
       ],
       "reward_sol": 0.25,
       "slot_id": "PO-EVID-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "HIGH PRIORITY: independent M14 cross-platform evidence qualification"
     },
     {
@@ -3050,5 +3051,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T01:37:53Z"
+  "snapshot": "2026-12-30T04:13:43Z"
 }
