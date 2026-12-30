@@ -21,7 +21,8 @@
       "1137": "0df2e45e6a240a2781a5a1098e4440009c731646",
       "1140": "eb1163a6b16ee843281995c371fba888030f403c",
       "1141": "81cea3fa7742148159fb3ca829ccbe30a08d6bdd",
-      "1144": "28456e01fe3a3532253e2c4de7ed8dba7476768a"
+      "1144": "28456e01fe3a3532253e2c4de7ed8dba7476768a",
+      "1195": "83faa09f9e8f22558324515cc3d790424ba474ea"
     },
     "beside_the_stack": {
       "1138": "fee745ccd0fa5445e55638ac3c075b0df03eaa32",
@@ -574,17 +575,79 @@
     },
     {
       "id": "M14-3",
-      "status": "not_run",
-      "claim": "The local market runs on Linux.",
-      "how": "The recorded file says that RPC did not come up. The owner later confirmed that the service starts, but no market result is recorded.",
+      "status": "reported",
+      "claim": "Owner Linux ARM64 completed the M14 local market RPC simulation on Agave 4.5.2 at 50,827 CU; state did not persist.",
+      "how": "Owner executed the pinned M14 launcher; original JSON received and independently rehashed against the supplied archive. Genesis hash and exact embedded wrapper ELF independently matched. Independent execution not repeated; update timestamps rebased for local fixture.",
       "evidence": [
-        "m14/market.json"
+        "m14/owner-linux-arm64-dec29/market.json",
+        "m14/owner-linux-arm64-dec29/README.md",
+        "m14/owner-linux-arm64-dec29/verify_archive.py"
       ],
       "values": [
         [
-          "m14/market.json",
+          "m14/owner-linux-arm64-dec29/market.json",
           [
-            "rpc_verified"
+            "status"
+          ],
+          "agave_rpc_verified"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "cluster"
+          ],
+          "localnet"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "agave",
+            "solana-core"
+          ],
+          "4.5.2"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "genesis_hash"
+          ],
+          "81ugkdARY1Feg2G8PiXGX5G4SpLxidNgcj8LnCGyVFaC"
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "genesis_market_profile",
+            "target_e6"
+          ],
+          59615628
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_crank_profile",
+            "target_e6"
+          ],
+          59493092
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_crank_profile",
+            "last_good_slot"
+          ],
+          2
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_crank_cu"
+          ],
+          50827
+        ],
+        [
+          "m14/owner-linux-arm64-dec29/market.json",
+          [
+            "simulated_update_persisted"
           ],
           false
         ]
@@ -608,14 +671,6 @@
     }
   ],
   "files": {
-    "README.md": {
-      "bytes": 1849,
-      "sha256": "d30d26fc42b2affd41faafed35aac53aaecdb07ed6ec1321e38f495f90d93520"
-    },
-    "m1/README.md": {
-      "bytes": 1197,
-      "sha256": "cc570ed2afef603d6e7692cb8dc5e04d5a3a2ff48cd88cdb0f9f6db50d51420f"
-    },
     "m1/observation_report.crust": {
       "bytes": 1792,
       "sha256": "07acee483abe705651c43b736dd822243201f38dff6bfb174ec3a2bc8d1ed19a"
@@ -624,33 +679,33 @@
       "bytes": 1234,
       "sha256": "6ed76352a4a20fdf3847f81c0ac060c4c1501df68ddbcb3e4c59f9de52ea7548"
     },
+    "m1/README.md": {
+      "bytes": 1197,
+      "sha256": "cc570ed2afef603d6e7692cb8dc5e04d5a3a2ff48cd88cdb0f9f6db50d51420f"
+    },
     "m1/receipt.json": {
       "bytes": 2167,
       "sha256": "ba4efef04e19b4ec15f23c5a7c6d91647f14d44377703fa0839537facfcf148f"
-    },
-    "m10/QUALIFICATION-PLAN.md": {
-      "bytes": 1589,
-      "sha256": "e84f023b7c183690a6b0348d7c88635a864f8f61f00e67fbe29a82c95de587d2"
     },
     "m10/owner-reported-entitlement.json": {
       "bytes": 1117,
       "sha256": "3f57ff4ce8f2e40639547d9df53722d84c0ca95e8e44ff69ae33e03139bc411d"
     },
-    "m11/README.md": {
-      "bytes": 3144,
-      "sha256": "05753aa1bd0f943b3ef309cdfab289a08024b74111fe3012b150f6a250dd4b20"
+    "m10/QUALIFICATION-PLAN.md": {
+      "bytes": 1589,
+      "sha256": "e84f023b7c183690a6b0348d7c88635a864f8f61f00e67fbe29a82c95de587d2"
     },
     "m11/qualify.py": {
       "bytes": 5305,
       "sha256": "a81012ea9591d9ef63d32e2909e7f830b4458d945806930a82a28b7c6da587b6"
     },
+    "m11/README.md": {
+      "bytes": 3144,
+      "sha256": "05753aa1bd0f943b3ef309cdfab289a08024b74111fe3012b150f6a250dd4b20"
+    },
     "m11/test_qualify.py": {
       "bytes": 4116,
       "sha256": "b3c7cff089bb54f0291700122d4c52463a813faea69cdeae1fea8a188e0e8cd0"
-    },
-    "m12/README.md": {
-      "bytes": 5924,
-      "sha256": "44953ca0c49527b734c4bdde332de93ec3eadfa4f9d429468fd33544fe163c0e"
     },
     "m12/pyth_protocol_vector.hex": {
       "bytes": 401,
@@ -660,17 +715,21 @@
       "bytes": 5043,
       "sha256": "f78e79dab5e3789b5f9ea43f8c915dd3f58ef93f9692de3bbd4fd3d6e7fa8b59"
     },
+    "m12/README.md": {
+      "bytes": 5924,
+      "sha256": "44953ca0c49527b734c4bdde332de93ec3eadfa4f9d429468fd33544fe163c0e"
+    },
     "m12/receipt.json": {
       "bytes": 1165,
       "sha256": "55abf1f333d842375227830cc7486eb594c145605b9870c3ad6cbd0e7fcac975"
     },
-    "m12/replay.py": {
-      "bytes": 5197,
-      "sha256": "775bf7285316d4a338f4a4f98e51a64d123e08a32666ffdf4f451aaa0d651a37"
-    },
     "m12/replay_wrapper.py": {
       "bytes": 6240,
       "sha256": "96614bd422a77015d6a4edc3b7e6f3540e4d1a92fce2393a5aeba797ef475bb8"
+    },
+    "m12/replay.py": {
+      "bytes": 5197,
+      "sha256": "775bf7285316d4a338f4a4f98e51a64d123e08a32666ffdf4f451aaa0d651a37"
     },
     "m12/sol_receiver_snapshot.json": {
       "bytes": 690,
@@ -692,13 +751,13 @@
       "bytes": 1557,
       "sha256": "269db306b76b5e670033ae1b2069f831cfca32432f4809b9b3882586a6c82bf4"
     },
-    "m13/README.md": {
-      "bytes": 3304,
-      "sha256": "1ef304325d2d8f587d9b3a7eef5f289f98f665e8ca610a49b1213aaab1dd86c8"
-    },
     "m13/market_probe.rs": {
       "bytes": 1739,
       "sha256": "ef48aba295b8215c0c39084fee6506dae23f2510a48163a6d99e1b2c00f8d643"
+    },
+    "m13/README.md": {
+      "bytes": 3304,
+      "sha256": "1ef304325d2d8f587d9b3a7eef5f289f98f665e8ca610a49b1213aaab1dd86c8"
     },
     "m13/receipt.json": {
       "bytes": 1586,
@@ -712,10 +771,6 @@
       "bytes": 690,
       "sha256": "57a7e43e0ad371ab6ac8d3208a7c692e75242103f9713169e273152e36bb7f3d"
     },
-    "m14/README.md": {
-      "bytes": 2551,
-      "sha256": "cef93e112d64ec24e4a5670ebf82d78b62a98141762069cc0dd38c5dae435ca9"
-    },
     "m14/local_market.py": {
       "bytes": 8662,
       "sha256": "b5de6b1ec23436d671df867e5f832b6831fadd06a0a587ab12ccd7c3db81f42b"
@@ -723,6 +778,22 @@
     "m14/market.json": {
       "bytes": 1834,
       "sha256": "4b305c5e33eff4e6d23a7dcf4d3119bd38d2f1d5d7aea7aa299e2697102274ae"
+    },
+    "m14/owner-linux-arm64-dec29/market.json": {
+      "bytes": 1404,
+      "sha256": "f1ed14b0586b103e671a500a96edda2618cbcf13d7a15f24f822be80437f8798"
+    },
+    "m14/owner-linux-arm64-dec29/README.md": {
+      "bytes": 2156,
+      "sha256": "305451c77fddd35e3dd478f26cbb59ebbcbfa224c9a63268a429bc41826fb977"
+    },
+    "m14/owner-linux-arm64-dec29/verify_archive.py": {
+      "bytes": 2772,
+      "sha256": "6cc70f4dc525aab2b1bb5b53192a337fc655c8377cdc0395b703167c981cd73c"
+    },
+    "m14/README.md": {
+      "bytes": 2551,
+      "sha256": "cef93e112d64ec24e4a5670ebf82d78b62a98141762069cc0dd38c5dae435ca9"
     },
     "m2/ObservationPolicy.lean": {
       "bytes": 2028,
@@ -732,10 +803,6 @@
       "bytes": 1460,
       "sha256": "9dbadd53d311b7657bc01ad0f658baf3d15c66c74aca0400673a07d9813af11e"
     },
-    "m3/README.md": {
-      "bytes": 1212,
-      "sha256": "8d7fe11a5ca47846466d17201eba5a69b0ef1b6c506cf243f1f4524413f0a5ee"
-    },
     "m3/bounded_sample_record.crust": {
       "bytes": 885,
       "sha256": "365ef9825f6a65e6cb150650d09d44edccad4bb0687119e26ec0e64bda8ed219"
@@ -743,6 +810,10 @@
     "m3/prove.py": {
       "bytes": 1061,
       "sha256": "0f36a0ad5bfcb82c5247b742976c55fc42d4f51a49306c65b02579b2f0fe1d3c"
+    },
+    "m3/README.md": {
+      "bytes": 1212,
+      "sha256": "8d7fe11a5ca47846466d17201eba5a69b0ef1b6c506cf243f1f4524413f0a5ee"
     },
     "m3/receipt.json": {
       "bytes": 1444,
@@ -764,13 +835,13 @@
       "bytes": 2454,
       "sha256": "33d8e4c05f3968e74e6e74a81949ae6942bd231c8b744790a5b23fe8d70d7bc4"
     },
-    "m6/README.md": {
-      "bytes": 1720,
-      "sha256": "c793b1a2e1cf0c1277b9812c6af8ee51eaadea74224b0c2f46c33926f55df13d"
-    },
     "m6/canary.py": {
       "bytes": 1421,
       "sha256": "4319f816a6a392cb908ada4dd1f3d19435359e0dd46745282877e5b341f87852"
+    },
+    "m6/README.md": {
+      "bytes": 1720,
+      "sha256": "c793b1a2e1cf0c1277b9812c6af8ee51eaadea74224b0c2f46c33926f55df13d"
     },
     "m6/receipt.json": {
       "bytes": 449,
@@ -788,14 +859,6 @@
       "bytes": 3336,
       "sha256": "ad8119b6171817d73fcbd1912d7a3d87e089f1d46fde7017a92f53a0266b0290"
     },
-    "m8/INDEPENDENT-REVIEW.md": {
-      "bytes": 1516,
-      "sha256": "fe8782e5e0a8a67ca539e6372f21152390195645a40062286afc733a6c67fc68"
-    },
-    "m8/MARKET-CATALOG.md": {
-      "bytes": 2798,
-      "sha256": "ada728059f1a404d7ee13d0b42fd750af35f22cb6fd8e843395e059749cbb53e"
-    },
     "m8/backpack-index.json": {
       "bytes": 35225,
       "sha256": "d93b7e342b7d37075134f455ea7ad84df53aa65d82fe0e48819e57fa74300d32"
@@ -804,9 +867,17 @@
       "bytes": 1292,
       "sha256": "2bd1549d02744b24dd427d3712050baf5082fd275c2f2f8f721517da55884f7b"
     },
+    "m8/INDEPENDENT-REVIEW.md": {
+      "bytes": 1516,
+      "sha256": "fe8782e5e0a8a67ca539e6372f21152390195645a40062286afc733a6c67fc68"
+    },
     "m8/issuer-identity-seed.json": {
       "bytes": 2528,
       "sha256": "4497e7fcd6fffc47b89ff4c206744c89ff11782b15ac4fc60b3dcd304989ebd5"
+    },
+    "m8/MARKET-CATALOG.md": {
+      "bytes": 2798,
+      "sha256": "ada728059f1a404d7ee13d0b42fd750af35f22cb6fd8e843395e059749cbb53e"
     },
     "m8/owner-mac-issuer-mint-observation.json": {
       "bytes": 1865,
@@ -831,6 +902,10 @@
     "observation.crust": {
       "bytes": 521,
       "sha256": "4fe7f8fb31d7d3a2fd54c38fb634449f4473738fc0053feb2529eb7993f3f422"
+    },
+    "README.md": {
+      "bytes": 1849,
+      "sha256": "d30d26fc42b2affd41faafed35aac53aaecdb07ed6ec1321e38f495f90d93520"
     },
     "receipt.json": {
       "bytes": 708,

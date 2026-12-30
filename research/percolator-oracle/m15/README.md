@@ -7,10 +7,10 @@ This lists each recorded claim, the files behind it, and whether anyone can chec
 | Status | Claims |
 | --- | --- |
 | **Reproduced** from the pinned files | M0, M1, M3, M4, M6, M7 and the signature part of M12: the same receipts, byte for byte. M2: Lean 4.36.0 accepts the five theorems. M8: the market counts. M11: the offline tests. M12 and M13: the hashes of the two archived price accounts |
-| **Reported**, not checked again | M9: document review. M10: the owner's list of 22 symbols. M12: the Percolator wrapper, 6,336 units. M13: the local market, 50,827 units. M14: the local genesis |
+| **Reported**, not checked again | M9: document review. M10: the owner's list of 22 symbols. M12: the Percolator wrapper, 6,336 units. M13: the local market, 50,827 units. M14: historical genesis and owner Linux ARM64 RPC simulation (50,827 CU; original artifact hashes independently inspected, not a fresh independent run) |
 | **Missing** from the repository | M8: the raw Backpack response and the two owner captures. M14: the Mac receipt, 52,712 units |
 | **Failed** | M8: Raydium and Sunrise coverage. M10: the private provider check, HTTP 403 and 401 |
-| **Not run** | M14: the market on Linux. Hosted checks: no job has started, because the account is locked over billing. Independent review of M11 to M14 |
+| **Not run** | Independent reproduction of the owner Linux ARM64 market simulation. Hosted checks: no job has started, because the account is locked over billing. Independent review of M11 to M14 |
 
 "Reproduced" means that the author's side ran it again on Linux x86-64. It is not an independent review.
 
@@ -25,10 +25,16 @@ This lists each recorded claim, the files behind it, and whether anyone can chec
 
 1. An independent review of M11 to M14. M14 is reserved for [PO-EVID-02](https://github.com/Solizardking/Crust/issues/1146).
 2. The missing receipts and captures, added with private details removed.
-3. A complete market result on Linux, and a new M13 receipt with the current runner.
+3. Independently repeat the owner Linux ARM64 market RPC result and regenerate M13 with the current runner. The owner Linux result is now recorded in #1195; the original artifact archive was independently checked offline.
 4. The provider's written answer on access and permitted use.
 5. A review of the wrapper's interface and of what the proofs assume.
 6. Hosted checks that have run.
+
+## M17 qualification gates
+
+- Verify an original, unmodified authenticated SOL/USD receiver update, pin the receiver and wrapper identity and prove the source-to-market binding against the actual ABI; do not claim the timestamp-rebased M14 fixture is a live or authenticated update.
+- Use test-only balances and local execution. Verify receipts for a private market lifecycle and separate replay from formal proof. Keep live feeds, authority changes, deposits, positions, settlement and voting on public networks disabled pending independent evidence and owner approval.
+- Resolve the missing Mac and raw-provider receipts, independent wrapper review, and hosted CI before any production release.
 
 ## Check it
 
