@@ -4,13 +4,12 @@ It shares no code with the prover's model in ``verify/sbpf.py``, with LiteSVM or
 SBPF v3 files with one code segment, with or without a segment of read-only data before it, the instructions
 in ``instructions.py`` and the syscalls in ``syscalls.py``. The whole program is checked before it runs.
 A division by zero, a wrong address, a call that is not possible, a syscall that fails and running out of units raise
-Fault, which says what Agave answers. Everything else raises Unsupported: another syscall, a register that was never
-set, or a write to the parts of ``program_input`` around the account data. So an unknown program stops the run and is
-never taken as a success.
+Fault, which says what Agave answers. Everything else raises Unsupported: another syscall, or a register that was never
+set. So an unknown program stops the run and is never taken as a success.
 """
 import struct
 
-from crust_sdk.app import address_bytes
+from crust_sdk.app import address, address_bytes
 from research.cv14.m1.bank import Unsupported
 from research.cv16 import instructions as isa, syscalls
 from research.cv16.syscalls import FAILED, Fault
@@ -20,6 +19,7 @@ CONSTANTS, CODE, STACK, HEAP, INPUT = 0, 1 << 32, 2 << 32, 3 << 32, 4 << 32
 HEAP_SIZE, LONGEST = 32 * 1024, 10 * 1024 * 1024            # bytes: the heap, and the most data of an account
 FRAME, DEPTH = 4096, 64          # bytes of stack for each function, and how many functions can be open at once
 MAX_UNITS = 200_000             # what one program instruction adds to the units of its transaction
+GROWTH = 2 * LONGEST            # bytes: how much longer one transaction can make all its accounts together
 SPARE = 10_240                  # bytes after an account's data that a program can write to, but that are not kept
 SIZES = {0x71: 1, 0x69: 2, 0x61: 4, 0x79: 8}                    # loads
 STORE_IMM = {0x72: 1, 0x6A: 2, 0x62: 4, 0x7A: 8}
@@ -84,10 +84,20 @@ def program_input(accounts, data: bytes, program_id: str):
     return regions
 
 
-def run(elf: bytes, regions, limit=MAX_UNITS):
+def changes(regions):
+    """What a program left in its input, for each account once: owner, lamports, length, and its data in memory.
+
+    A program can write anything there. The bank decides what it may keep. The rest of the input is ignored.
+    """
+    for (_, head, _), (_, data, _) in zip(regions[::2], regions[1::2]):
+        yield address(head[-48:-16]), *struct.unpack("<QQ", head[-16:]), data
+
+
+def run(elf: bytes, regions, limit=MAX_UNITS, room=GROWTH):
     """Run a program on its input. Returns what it returned and its units, and changes ``regions``.
 
-    ``limit`` is what the transaction has left. It can be more than one instruction adds.
+    ``limit`` is what the transaction has left. It can be more than one instruction adds. ``changes`` reads the result.
+    ``room`` is how many bytes all accounts of the transaction together can still grow.
     """
     code, pc, constants = load(elf)
     why = isa.refusal(code)
@@ -110,16 +120,17 @@ def run(elf: bytes, regions, limit=MAX_UNITS):
         reg[n] = value & U64
 
     def find(at, size, store=False):
+        nonlocal room
         for start, memory, owner in memories:
-            if start <= at and at + size <= start + len(memory) and (owner or not store):
+            around = at >= INPUT and not isinstance(memory, AccountData)        # the input between the data of the accounts
+            if start <= at and at + size <= start + len(memory) and (owner or around or not store):
                 return memory, at - start
         for (start, memory, owner), length in zip(regions, lengths):
-            if not isinstance(memory, AccountData):
-                if store and start <= at and at + size <= start + len(memory):
-                    raise Unsupported("a write to the input around the account data")
-            elif start <= at < start + length + SPARE and at + size <= start + length + SPARE:
-                if store and owner and at + size <= start + LONGEST:
-                    memory.extend(bytes(min(length + SPARE, LONGEST) - len(memory)))
+            if isinstance(memory, AccountData) and start <= at < start + length + SPARE and at + size <= start + length + SPARE:
+                longest = min(length + SPARE, LONGEST, len(memory) + max(room, 0))
+                if store and owner and at + size <= start + longest:
+                    room -= longest - len(memory)
+                    memory.extend(bytes(longest - len(memory)))
                     return memory, at - start
                 raise Fault("InvalidRealloc" if not memory.error else memory.error if store else "AccountDataTooSmall", f"memory at {at:#x}")
         raise Fault(FAILED, f"memory at {at:#x}")
@@ -177,10 +188,7 @@ def run(elf: bytes, regions, limit=MAX_UNITS):
             pc = target                 # the loop checks that it is in the code
         elif op == isa.EXIT:
             if not frames:
-                value = get(0)
-                for (_, memory, _), length in zip(regions, lengths):
-                    del memory[length:]
-                return value, units
+                return get(0), units
             pc, reg[6:] = frames.pop()
         else:
             raise Unsupported(f"instruction {op:#04x}")

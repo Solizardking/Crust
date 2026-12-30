@@ -1,7 +1,7 @@
 {
   "schema": "crust/cv16/receipt/v1",
   "inventory": {
-    "schema": "crust/cv16/instruction-inventory/v6",
+    "schema": "crust/cv16/instruction-inventory/v7",
     "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
     "accepted_by_reference": 113,
     "run_by_cv14": 32,
@@ -119,9 +119,7 @@
         "sol_alloc_free_"
       ]
     },
-    "unsupported_outcomes": [
-      "changes to the input around the account data: lamports, owner and length"
-    ],
+    "unsupported_outcomes": [],
     "unsupported_runtime": [
       "the other syscalls",
       "calls between programs",

@@ -3,12 +3,12 @@
   "reference": "Agave 4.5.2",
   "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
   "random_programs": 250,
-  "account_comparisons": 4809,
+  "account_comparisons": 5627,
   "differences": 0,
-  "unsupported_here": 162,
-  "transactions": 946,
-  "failed": 721,
-  "facts_sha256": "b339ee23bb1f7aa79a2351e45136dfdb8ffadf7b6007d381486e97c79b806f34",
+  "unsupported_here": 0,
+  "transactions": 1108,
+  "failed": 830,
+  "facts_sha256": "f887df08b549f7f555b8dc1a7106fc97300ec8f2f8ad4a85c8d72233f0d267c3",
   "cases": [
     {
       "case": "store: a read-only account",

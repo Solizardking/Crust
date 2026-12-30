@@ -52,7 +52,7 @@ class Memory(unittest.TestCase):
             with self.subTest(new), mock.patch.multiple(module, **{n: space[n] for n in names}):
                 try:
                     facts = results(fixtures)["facts_sha256"]
-                except (AssertionError, Unsupported, ValueError, IndexError):
+                except (AssertionError, Unsupported, ValueError, IndexError, TypeError):
                     continue
                 self.assertNotEqual(facts, usual)
 
@@ -65,8 +65,8 @@ class Memory(unittest.TestCase):
              '"ExternalAccountDataModified" if a.owner != program_id else "ReadonlyDataModified" if not writable else ""'),
             ('memory.error if store else "AccountDataTooSmall"', 'memory.error'), ('"InvalidRealloc" if not memory.error', '"AccountDataTooSmall" if not memory.error'),
             ("<= at < start + length + SPARE and", "<= at < start + length and"), ("and at + size <= start + length + SPARE:", "and True:"),
-            ("if store and owner and at", "if owner and at"), ("min(length + SPARE, LONGEST)", "min(at + size - start, LONGEST)"),
-            ("                    del memory[length:]\n", "                    pass\n"), ("SPARE = 10_240", "SPARE = 10_232"),
+            ("if store and owner and at", "if owner and at"), ("longest = min(length + SPARE, ", "longest = min(at + size - start, "),
+            ("around = at >= INPUT and", "around ="), ("SPARE = 10_240", "SPARE = 10_232"),
             ("HEAP_SIZE, LONGEST = 32 * 1024,", "HEAP_SIZE, LONGEST = 32 * 1024 - 8,"), ("FRAME, DEPTH = 4096, 64", "FRAME, DEPTH = 4096, 65"),
             ("head += bytes(-(start + len(head)) % 8) + struct", "head += struct"), ("places.append(start + len(head))", "places.append(start)"),
             ("fault.units = limit - machine.left", "fault.units = None"), ('"heap"], [CONSTANTS', 'None], [CONSTANTS'))], ("run", "program_input", "AccountData"))

@@ -101,3 +101,16 @@ Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 
 The comparison found one gap: Agave puts the address of each account after the program's address in the input, and this interpreter did not. Now it does. The frozen CV-14 interpreter still does not.
 
 Not covered: changes of lamports, owner or length by a program, Compute Budget instructions, and everything listed above for syscalls. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
+
+### Changes of lamports, owner and length on Linux x86-64 (Dec 30, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0.
+
+- `account_reference.py`: 666 transactions, 301 of them failed, and 5,295 accounts agree with Agave's bank on the exact error, fee, compute units, account contents and total lamports.
+- 57 of them have an answer written by hand. 600 are random, with one to three instructions of two programs. Every second one only does what a program may do. 9 run `box.crust`, whose rules Crust proves.
+- 25 altered rules, one at a time, are all noticed. An unaltered copy changes nothing.
+- `memory_reference.py`: the 162 transactions that stopped before now run and agree too. That makes 1,108 transactions, 830 of them failed, and 5,627 accounts. The error, fee and units of the 946 earlier transactions are the same as before, compared one by one. `memory-receipt.json` holds the new run.
+- The results of faults, returned errors, ordinary instructions, calls and syscalls have not changed.
+
+This part also corrects one rule for System: accounts that it creates count toward the 20 MiB that a transaction can add. The frozen CV-14 bank does not count them.
+
+Not covered: Compute Budget instructions, calls between programs, sysvars, and everything listed above for syscalls. Programs are samples. The proof of `box.crust` says nothing about this bank. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.

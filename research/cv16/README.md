@@ -8,7 +8,7 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 | Capability | Current local research support | Qualification required |
 |---|---|---|
 | sBPF file handling | v3 files with one code segment, with or without read-only data | Supported loader formats and platform/version matrix |
-| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 12 of 44 syscalls | Independent review, and changes of an account's lamports, owner or length, which are not modelled |
+| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 12 of 44 syscalls | Independent review |
 | Memory | Input, account data with its reserve, stack, heap and read-only data | Independent review, and ordinary program-call support |
 | Runtime integration | Narrow local System and compiled inventory execution | Reviewed built-in and cross-program compatibility |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
@@ -125,14 +125,12 @@ See [the bounded failure receipt](failure-receipt.json).
 - **Each of them costs every unit the transaction has left**, not only those used so far. A syscall that fails is the
   exception: it costs only what was used. If it fails because it costs too much, nothing is left.
 - A program can write up to 10,240 bytes after the data of its own account, up to 10 MiB in all. It can read them until
-  it ends. They are not kept, because it would also have to change the account's length.
+  it ends. They are kept only if it also makes the account longer.
 - All instructions of a transaction share one budget: 200,000 units for each program instruction and 3,000 for each
   System instruction, at most 1,400,000. So one program can use more than 200,000 if others use less.
 - The payer pays the fee. Every other change of the transaction is undone, also the writes before the fault.
 
-Requests for another budget (Compute Budget instructions) are not supported. Agave lets a program write to the parts
-of the input around the account data. That is how it changes lamports, owner and length. Here such a write stops the
-run with `Unsupported`.
+Requests for another budget (Compute Budget instructions) are not supported.
 
 ```bash
 python -m unittest research.cv16.test_faults research.cv16.test_memory
@@ -141,6 +139,38 @@ python -m research.cv16.memory_reference --agave research/cv14/m4/agave/target/r
 ```
 
 [fault-receipt.json](fault-receipt.json) and [memory-receipt.json](memory-receipt.json) hold the results.
+
+## When a program changes its accounts
+
+A program changes the lamports, owner and length of an account by writing to its input, around the account's data. It can
+write anything there. After it returns 0, the bank checks the accounts in their order, and each one in this order:
+
+| Change | Error in Agave and here |
+|---|---|
+| Fewer lamports in an account of another program | `ExternalAccountLamportSpend` |
+| Other lamports in a read-only account | `ReadonlyLamportChange` |
+| More than 10,240 bytes longer than before the instruction, or longer than 10 MiB | `InvalidRealloc` |
+| All accounts of the transaction together more than 20 MiB longer, also if System creates them | `MaxAccountsDataAllocationsExceeded` |
+| Another length of a read-only account | `ReadonlyDataModified` |
+| Another length of an account of another program | `ExternalAccountDataModified` |
+| Another owner, if the account is read-only, belongs to another program or has data that is not zero | `ModifiedProgramId` |
+| The lamports of all accounts together are not the same as before | `UnbalancedInstruction` |
+
+- These errors cost only the units that were used.
+- After the last instruction, an account may not have less than the rent asks for: `InsufficientFundsForRent`. It may stay
+  below if its lamports did not fall, its data did not grow and its owner is the same. An account without lamports is gone.
+- Everything else in the input is ignored, for example the address or the signer flag.
+- The incinerator address is refused with `Unsupported`.
+
+[box.crust](box.crust) is a small Crust program that pays from its account and closes it. Crust proves its rules, and the
+compiled file runs in both banks.
+
+```bash
+python -m unittest research.cv16.test_accounts
+python -m research.cv16.account_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+```
+
+[account-receipt.json](account-receipt.json) holds the results.
 
 ## Operational boundary
 
