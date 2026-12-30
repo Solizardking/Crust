@@ -4,7 +4,7 @@
 const {chromium} = require("playwright"), crypto = require("node:crypto"), fs = require("node:fs"), http = require("node:http"), path = require("node:path");
 const [node, poolFile, keyFile, site, pictures] = process.argv.slice(2);
 if (!/^http:\/\/127\.0\.0\.1:\d+$/.test(node)) throw new Error("a node on this machine only");
-const DEVNET = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG", pool = {...JSON.parse(fs.readFileSync(poolFile)), network: "devnet", genesis: DEVNET};
+const DEVNET = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG", pool = {...JSON.parse(fs.readFileSync(poolFile)), network: "devnet", genesis: DEVNET, writes_enabled: true};
 const secret = Buffer.from(JSON.parse(fs.readFileSync(keyFile))), key = crypto.createPrivateKey({key: Buffer.concat([Buffer.from("302e020100300506032b657004220420", "hex"), secret.subarray(0, 32)]), format: "der", type: "pkcs8"});
 const TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".svg": "image/svg+xml", ".woff2": "font/woff2"};
 const CSP = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self' https://api.devnet.solana.com; base-uri 'none'; frame-ancestors 'none'; form-action 'none'";
@@ -42,7 +42,8 @@ const local = async (method, ...params) => (await (await fetch(node, {method: "P
     if (wallet) {
       await page.exposeFunction("signForTest", (message, no) => no ? null : crypto.sign(null, Buffer.from(message), key).toString("base64"));
       await page.addInitScript(({address, refuse}) => {
-        const account = {address, publicKey: new Uint8Array(32), chains: ["solana:devnet"], features: ["solana:signTransaction"]};
+        const decode = text => { const alphabet = "123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz"; let n = 0n; for (const c of text) n = n * 58n + BigInt(alphabet.indexOf(c)); const b = new Uint8Array(32); for (let i=31;i>=0;i--) { b[i] = Number(n & 255n); n >>= 8n; } return b; };
+        const account = {address, publicKey: decode(address), chains: ["solana:devnet"], features: ["solana:signTransaction"]};
         const one = {version: "1.0.0", name: "Test wallet", icon: "data:,", chains: ["solana:devnet"], accounts: [account], features: {
           "standard:connect": {version: "1.0.0", connect: async () => ({accounts: [account]})},
           "solana:signTransaction": {version: "1.0.0", supportedTransactionVersions: ["legacy"], signTransaction: async ({transaction, chain}) => {
@@ -150,6 +151,10 @@ const local = async (method, ...params) => (await (await fetch(node, {method: "P
   const page = await open({wallet: false});
   await page.waitForFunction(() => /not on Devnet yet/.test(document.getElementById("go").textContent));
   check("before the pool exists the page says so", (await text(page, "x")) === "–" && !page.sent.length && await page.locator("#tokens").isDisabled());
+  server.config = {...pool, writes_enabled: false};
+  const readOnly = await open();
+  await readOnly.waitForFunction(() => /Read-only pending requalification/.test(document.getElementById("go").textContent));
+  check("read-only configuration suppresses wallet controls", await readOnly.locator("#connect").isDisabled() && await readOnly.locator("#go").isDisabled() && await readOnly.locator("#tokens").isDisabled() && !readOnly.sent.includes("sendTransaction"));
   check("the page talks to nobody else", !crossed.length, crossed.join());
   await browser.close(); server.close();
   console.log(`${checks.filter(Boolean).length}/${checks.length}`);
