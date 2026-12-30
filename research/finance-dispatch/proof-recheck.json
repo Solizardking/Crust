@@ -1,0 +1,31 @@
+{
+  "schema": "crust/finance-dispatch-proof-recheck/v1",
+  "scope": "existing Finance sBPF model, canonical ABI; no timing or compiler soundness proof",
+  "elf_sha256": "87268d3049fbe5fffbc1f1152ae7f359bb756dfa32f39821f52f3b37f6870107",
+  "solver": "5.5.0",
+  "timeout_ms_per_query": 180000,
+  "results": [
+    {
+      "opcode": 14,
+      "paths": 9,
+      "accepting": 4,
+      "rejecting": 5,
+      "status": "proved"
+    },
+    {
+      "opcode": null,
+      "paths": 2,
+      "accepting": 0,
+      "rejecting": 2,
+      "status": "proved"
+    },
+    {
+      "opcode": 10,
+      "paths": 7,
+      "accepting": 1,
+      "rejecting": 6,
+      "status": "unknown",
+      "reason": "solver timeout on an exit condition"
+    }
+  ]
+}

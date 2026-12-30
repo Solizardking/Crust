@@ -11,7 +11,7 @@ from verify.sbpf import prove
 def main():
     image, _ = candidate(full_image())
     results = []
-    for opcode in (10, 14, None):
+    for opcode in (14, None, 10):
         result = prove(image, opcode, spec_for(opcode), timeout_ms=180000)
         result.pop("seconds", None)  # keep receipt deterministic across host speeds
         results.append(result)

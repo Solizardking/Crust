@@ -36,7 +36,11 @@ that dispatch on every 64-bit opcode (excluding 10, whose original fast path
 never enters this dispatch) reaches the equivalent old body or identical reject
 code. Z3 5.5.0 reported UNSAT for a routing discrepancy. This is a scoped
 control-flow result, **not** an end-to-end compiler equivalence or complete
-financial arithmetic proof. No live network, deployment or funds.
+financial arithmetic proof. Separate exact-ELF recheck of the three previously
+proved opcodes: Block Capacity (9 paths) and unknown opcode (2 paths) proved;
+Vault Coverage (7 paths) is **UNKNOWN** due to a 180s per-query solver timeout
+(316s whole proof). See `proof-recheck.json`. Do not promote this candidate
+until Vault Coverage rechecks successfully. No live network, deployment or funds.
 
 ## Reproduce
 
@@ -47,6 +51,8 @@ From the repository root (with those local dependencies installed):
 PYTHONPATH=. python -m unittest discover -s research/finance-dispatch -v
 PYTHONPATH=. python research/finance-dispatch/replay.py --output /tmp/finance-dispatch.json
 cmp /tmp/finance-dispatch.json research/finance-dispatch/receipt.json
+# The proof script exits nonzero if any query remains unknown.
+PYTHONPATH=. python research/finance-dispatch/prove.py
 ```
 
 The replay refuses overwrite of an existing output. It uses only the local
