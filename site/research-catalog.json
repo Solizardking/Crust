@@ -855,12 +855,13 @@
       "contributor": "flowval",
       "issue_url": "https://github.com/Solizardking/Crust/issues/407",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1176",
         "https://github.com/Solizardking/Crust/issues/407#issuecomment-8077698156"
       ],
       "reward_sol": 0.25,
       "slot_id": "CC-04",
-      "stage": "activation_requested",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Crust-C adversarial: find a wrong verdict in the supported matrix"
     },
     {
@@ -2208,12 +2209,13 @@
       "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1128",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1194",
         "https://github.com/Solizardking/Crust/issues/1128#issuecomment-8204187054"
       ],
       "reward_sol": 0.25,
       "slot_id": "PO-GP-03",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Catalog snapshot provenance manifest"
     },
     {
@@ -3109,5 +3111,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T23:35:40Z"
+  "snapshot": "2026-12-30T23:56:52Z"
 }

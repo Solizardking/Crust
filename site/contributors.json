@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T23:35:40Z",
+  "snapshot": "2026-12-30T23:56:52Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1038,9 +1038,10 @@
           "slot_id": "CC-04",
           "title": "Crust-C adversarial: find a wrong verdict in the supported matrix",
           "issue": "https://github.com/Solizardking/Crust/issues/407",
-          "status": "conditional",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1176",
             "https://github.com/Solizardking/Crust/issues/407#issuecomment-8077698156"
           ]
         }
@@ -1343,9 +1344,10 @@
           "slot_id": "PO-GP-03",
           "title": "Catalog snapshot provenance manifest",
           "issue": "https://github.com/Solizardking/Crust/issues/1128",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1194",
             "https://github.com/Solizardking/Crust/issues/1128#issuecomment-8204187054"
           ]
         }

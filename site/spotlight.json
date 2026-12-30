@@ -1,7 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
- "ledger_updated_at": "2026-12-30T23:35:40Z",
- "directory_snapshot": "2026-12-30T23:35:40Z",
+ "ledger_updated_at": "2026-12-30T23:56:52Z",
+ "directory_snapshot": "2026-12-30T23:56:52Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
   "fallback_snapshot": "/contributors.json",
@@ -1495,14 +1495,21 @@
     {
      "slot_id": "CC-04",
      "title": "Crust-C adversarial: find a wrong verdict in the supported matrix",
-     "status": "conditional",
+     "status": "accepted",
      "track": "Compiler",
      "issue": "https://github.com/Solizardking/Crust/issues/407",
-     "accepted_at": null,
-     "evidence": "documentary",
+     "accepted_at": "2026-12-30T23:56:52Z",
+     "evidence": "implementation_pr",
      "references": [
+      "https://github.com/Solizardking/Crust/pull/1176",
       "https://github.com/Solizardking/Crust/issues/407#issuecomment-8077698156"
-     ]
+     ],
+     "pr": {
+      "url": "https://github.com/Solizardking/Crust/pull/1176",
+      "github": "open",
+      "author": "flowval",
+      "author_matches_contributor": true
+     }
     },
     {
      "slot_id": "CUDA-01",
@@ -1980,14 +1987,21 @@
     {
      "slot_id": "PO-GP-03",
      "title": "Catalog snapshot provenance manifest",
-     "status": "active",
+     "status": "accepted",
      "track": "Oracle",
      "issue": "https://github.com/Solizardking/Crust/issues/1128",
-     "accepted_at": null,
-     "evidence": "documentary",
+     "accepted_at": "2026-12-30T23:56:52Z",
+     "evidence": "implementation_pr",
      "references": [
+      "https://github.com/Solizardking/Crust/pull/1194",
       "https://github.com/Solizardking/Crust/issues/1128#issuecomment-8204187054"
-     ]
+     ],
+     "pr": {
+      "url": "https://github.com/Solizardking/Crust/pull/1194",
+      "github": "open",
+      "author": "Jarvis-184",
+      "author_matches_contributor": true
+     }
     }
    ],
    "community_entries": []
