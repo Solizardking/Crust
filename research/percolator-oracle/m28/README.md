@@ -91,4 +91,4 @@ The second command prints exactly `sources.json`. `capture.py` makes new recordi
 - Nothing was sent to mainnet. On Devnet both traders are ours, one operator ran for minutes, and nobody else has tried it.
 - The public server is trusted for the recorded bytes. A second server was not asked.
 - No ARM64, no funding or liquidation, no independent review. The review of M27 is still missing, and mainnet stays NO-GO.
-- The upgrade key is a single key of the agent's session. It has to go to the owner's own Devnet address.
+- The owner's own wallet has held the right to replace or close the program since Dec 30, 2026. The market's admin key, which also pays the operator, is still in the agent's session.

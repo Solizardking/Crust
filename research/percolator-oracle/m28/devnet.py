@@ -37,6 +37,7 @@ RECORD = json.loads(sources.RECORDS["chainlink-devnet"].read_text())
 FEED, STORE = Pubkey.from_string(RECORD["feed"]), RECORD["store"]
 NAMES = ("market", "mint", "keeper", "long", "long_book", "long_purse", "short", "short_book", "short_purse")
 SINGLES, GAP = 5, .3
+OWNER = "EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe"                              # has the upgrade right on Devnet since the hand-over
 
 
 def check(good, why):
@@ -180,7 +181,7 @@ def deploy(link, args):
     where = Pubkey.find_program_address([bytes(program)], LOADER)[0]
     owner, stored = link.account(where)
     check(owner == str(LOADER) and stored[45:45 + len(elf)] == elf and not any(stored[45 + len(elf):]), "another file is deployed")
-    check(stored[12] == 1 and stored[13:45] == bytes(link.payer.pubkey()), "another upgrade authority")
+    check(stored[12] == 1 and str(Pubkey.from_bytes(stored[13:45])) in (str(link.payer.pubkey()), OWNER), "another upgrade authority")
     link.state |= {"program": str(program), "program_data": str(where), "elf_sha256": compare.m24.sha(elf), "deployed_slot": struct.unpack_from("<Q", stored, 4)[0]}
     link.save()
     print("deployed and read back:", program)
