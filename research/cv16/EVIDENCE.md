@@ -75,3 +75,16 @@ One earlier gap is closed: this loader ignored a segment's physical address. Aga
 The CV-16 bank loads its own files, because the frozen bank refuses a file with read-only data.
 
 Not covered: the other 32 syscalls, calls between programs, heap, the text of log messages, other file versions, and the error and units of a program that fails. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
+
+### Faults of the virtual machine on Linux x86-64 (Dec 30, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0.
+
+- `fault_reference.py`: 32 titled transactions, then 200 random programs that can divide by zero, 3 runs each. 632 transactions, 162 of them failed, and 757 accounts agree with Agave's bank on the exact error, fee, compute units, account contents and total lamports.
+- Division by zero: all four instructions, each alone in a transaction and after a write to the account. The write is undone and the fee stays.
+- Units: both sides of each limit, a loop that never ends, a syscall that costs too much, what one instruction leaves for the next, and the cap of 1,400,000.
+- 14 altered rules, one at a time, are all noticed. A snapshot after each titled transaction changes nothing.
+- The results of returned errors, ordinary instructions, calls and syscalls have not changed.
+
+Until now the CV-16 bank gave every instruction its own 200,000 units. Agave shares them across the transaction, and now this bank does too.
+
+Not covered: memory faults, other failing syscalls, calls nested too deep, calls to outside the code, Compute Budget instructions, and everything listed above for syscalls. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.

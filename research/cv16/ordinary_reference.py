@@ -75,16 +75,19 @@ def data(op, left):
     return struct.pack(f"<{1 + 2 * len(values)}Q", left, *(v & TOP for v in values), *(TOP - 1 for _ in values))
 
 
-def random_program(n):
-    """Random ordinary instructions on eight registers, with forward branches only. Its results are stored at the end."""
-    rng, regs = random.Random(f"crust cv16 program {n}"), range(2, 10)
+def random_program(n, zeros=False):
+    """Random ordinary instructions on eight registers, with forward branches only. Its results are stored at the end.
+
+    With ``zeros`` it can also divide by a register, which could hold a zero.
+    """
+    rng, regs = random.Random(f"crust cv16 {'fault' if zeros else 'program'} {n}"), range(2, 10)
     parts = [(LOAD, r, 1, AT + 8 * (r - 2), 0) for r in regs]
     end, choices = len(parts) + 60, sorted({*isa.ALU, *isa.BRANCH, isa.LITTLE, isa.BIG})
     while len(parts) < end:
         op, a, b = rng.choice(choices), rng.choice(regs), rng.choice(regs)
         what = (isa.ALU.get(op) or isa.BRANCH.get(op) or (None,))[0]
-        if what in ("div", "mod") and op & 8:
-            continue                        # the register could hold a zero
+        if what in ("div", "mod") and op & 8 and not zeros:
+            continue
         register = bool(op & 8) and op != isa.BIG
         imm = 0 if register else rng.choice(rights(op))
         parts.append((op, a, b if register else 0, rng.randrange(len(parts) + 1, end + 1) if op in isa.BRANCH else 0, imm))

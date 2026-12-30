@@ -9,6 +9,11 @@ from research.cv14.m3.bank import Bank as FrozenBank
 from research.cv16 import sbpf
 
 
+# Solana program-error ABI encodes Custom(0) separately from success (0).
+CUSTOM_ZERO = 1 << 32
+BUILTIN_UNITS, TRANSACTION_UNITS = 3_000, 1_400_000     # what a System instruction adds, and the most for a transaction
+
+
 class Bank(FrozenBank):
     schema = "crust/local-bank/cv16-preview"
 
@@ -28,13 +33,30 @@ class Bank(FrozenBank):
         make = type("Restored", (cls,), {"__init__": lambda self, accounts, config: Bank.__init__(self, accounts, config, programs)})
         return super(FrozenBank, make).restore(saved)
 
+    def execute(self, tx):
+        self.left = min(TRANSACTION_UNITS, sum(BUILTIN_UNITS if i.program_id == SYSTEM_PROGRAM else sbpf.MAX_UNITS for i in tx.instructions))
+        return super().execute(tx)
+
     def _run(self, work, ins, signers, writable):
+        """One instruction. All instructions share the units of the transaction, and a fault takes what is left of them."""
+        try:
+            units, error = self._one(work, ins, signers, writable)
+            if units > self.left:           # only a System instruction: a program stops at the limit by itself
+                raise sbpf.Fault("ComputationalBudgetExceeded", "no units for a System instruction")
+        except sbpf.Fault as fault:
+            units, error = self.left, fault.error
+        self.left -= units
+        return units, error
+
+    def _one(self, work, ins, signers, writable):
         if ins.program_id not in self.files:
             return super()._run(work, ins, signers, writable)
         regions = sbpf.program_input([(a.address, work.get(a.address, ABSENT),
                                        a.address in signers, a.address in writable)
                                       for a in ins.accounts], ins.data, ins.program_id)
-        result, units = sbpf.run(self.files[ins.program_id], regions)
+        result, units = sbpf.run(self.files[ins.program_id], regions, self.left)
+        if result == CUSTOM_ZERO:
+            return units, "Custom(0)"
         if result >> 32:
             raise Unsupported("unsupported research return value")
         if result:

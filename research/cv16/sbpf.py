@@ -3,20 +3,21 @@
 It shares no code with the prover's model in ``verify/sbpf.py``, with LiteSVM or with Agave. It knows
 SBPF v3 files with one code segment, with or without a segment of read-only data before it, the instructions
 in ``instructions.py`` and the syscalls in ``syscalls.py``. The whole program is checked before it runs.
-Everything else raises Unsupported: another syscall, a division by zero, a register that was never set, too many
-nested calls, or memory outside the read-only data, the stack and ``program_input``. So an unknown program stops
-the run and is never taken as a success.
+A division by zero and running out of units raise Fault, which says what Agave answers. Everything else raises
+Unsupported: another syscall, a register that was never set, too many nested calls, or memory outside the
+read-only data, the stack and ``program_input``. So an unknown program stops the run and is never taken as a success.
 """
 import struct
 
 from crust_sdk.app import address_bytes
 from research.cv14.m1.bank import Unsupported
 from research.cv16 import instructions as isa, syscalls
+from research.cv16.syscalls import Fault
 
 U64 = (1 << 64) - 1
 CONSTANTS, CODE, STACK, INPUT = 0, 1 << 32, 2 << 32, 4 << 32
 FRAME, DEPTH = 4096, 64          # bytes of stack for each function, and how many functions can be open at once
-MAX_UNITS = 200_000             # Agave's default for one instruction
+MAX_UNITS = 200_000             # what one program instruction adds to the units of its transaction
 SPARE = 10_240                  # bytes after an account's data that a program could grow into
 SIZES = {0x71: 1, 0x69: 2, 0x61: 4, 0x79: 8}                    # loads
 STORE_IMM = {0x72: 1, 0x6A: 2, 0x62: 4, 0x7A: 8}
@@ -70,8 +71,11 @@ def program_input(accounts, data: bytes, program_id: str):
     return regions
 
 
-def run(elf: bytes, regions):
-    """Run a program on its input. Returns what it returned and its units, and changes ``regions``."""
+def run(elf: bytes, regions, limit=MAX_UNITS):
+    """Run a program on its input. Returns what it returned and its units, and changes ``regions``.
+
+    ``limit`` is what the transaction has left. It can be more than one instruction adds.
+    """
     code, pc, constants = load(elf)
     why = isa.refusal(code)
     if why:
@@ -100,10 +104,10 @@ def run(elf: bytes, regions):
         raise Unsupported(f"memory at {at:#x}")
 
     while True:
+        if units == limit:
+            raise Fault("ProgramFailedToComplete", "a program that uses all its units")
         if not 0 <= pc < len(code) // 8:
             raise Unsupported("running past the code")
-        if units == MAX_UNITS:
-            raise Unsupported("a program that uses all its units")
         op, regs, off, imm = struct.unpack_from("<BBhi", code, 8 * pc)
         dst, src = regs & 15, regs >> 4
         pc, units = pc + 1, units + 1
@@ -126,7 +130,7 @@ def run(elf: bytes, regions):
             left = 0 if name == "mov" else get(dst)
             right = get(src) if op & 8 else imm
             if name in ("div", "mod") and not right & (1 << bits) - 1:
-                raise Unsupported("a division by zero")
+                raise Fault("ProgramFailedToComplete", "a division by zero")
             put(dst, isa.compute(name, bits, left, right))
         elif op in (isa.LITTLE, isa.BIG):
             put(dst, isa.swap(op, imm, get(dst)))
@@ -136,9 +140,9 @@ def run(elf: bytes, regions):
             if isa.holds(*isa.BRANCH[op], get(dst), get(src) if op & 8 else imm):
                 pc += off
         elif op == isa.CALL and not src:
-            machine = syscalls.Machine(get, find, MAX_UNITS - units)
+            machine = syscalls.Machine(get, find, limit - units)
             put(0, syscalls.RUN[imm & isa.U32](machine) or 0)
-            units = MAX_UNITS - machine.left
+            units = limit - machine.left
         elif op in (isa.CALL, isa.CALL_REGISTER):
             if len(frames) == DEPTH - 1:
                 raise Unsupported("calls nested too deep")
