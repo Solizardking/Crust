@@ -1,7 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
- "ledger_updated_at": "2026-12-30T21:33:56Z",
- "directory_snapshot": "2026-12-30T21:33:56Z",
+ "ledger_updated_at": "2026-12-30T23:35:40Z",
+ "directory_snapshot": "2026-12-30T23:35:40Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
   "fallback_snapshot": "/contributors.json",
@@ -681,6 +681,18 @@
       "author": "chenyiheng162-byte",
       "author_matches_contributor": true
      }
+    },
+    {
+     "slot_id": "PO-PERSIST-02",
+     "title": "Independent persistent-state evidence review",
+     "status": "active",
+     "track": "Oracle",
+     "issue": "https://github.com/Solizardking/Crust/issues/1199",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": [
+      "https://github.com/Solizardking/Crust/issues/1199#issuecomment-8236215513"
+     ]
     },
     {
      "slot_id": "R3-05",
@@ -1409,6 +1421,23 @@
       "author": "eliviafiaa-ai",
       "author_matches_contributor": true
      }
+    }
+   ],
+   "community_entries": []
+  },
+  {
+   "github": "Evan7452",
+   "github_id": 299494493,
+   "slots": [
+    {
+     "slot_id": "DOCS-KO-01",
+     "title": "Korean onboarding quickstart and five-minute guide translation",
+     "status": "active",
+     "track": "Documentation",
+     "issue": "https://github.com/Solizardking/Crust/issues/1242",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": []
     }
    ],
    "community_entries": []
@@ -3911,6 +3940,16 @@
       "https://github.com/Solizardking/Crust/issues/763#issuecomment-8099851558",
       "https://github.com/Solizardking/Crust/issues/763#issuecomment-8098918708"
      ]
+    },
+    {
+     "slot_id": "PO-M24-REPLAY-01",
+     "title": "Independent ARM64 Percolator runtime replay",
+     "status": "active",
+     "track": "Oracle",
+     "issue": "https://github.com/Solizardking/Crust/issues/1237",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": []
     }
    ],
    "community_entries": []
@@ -3964,12 +4003,21 @@
     {
      "slot_id": "IMP-GP-02",
      "title": "Evidence export format",
-     "status": "active",
+     "status": "accepted",
      "track": "Research",
      "issue": "https://github.com/Solizardking/Crust/issues/1132",
-     "accepted_at": null,
-     "evidence": "documentary",
-     "references": []
+     "accepted_at": "2026-12-30T22:00:26Z",
+     "evidence": "implementation_pr",
+     "references": [
+      "https://github.com/Solizardking/Crust/pull/1276",
+      "https://github.com/Solizardking/Crust/issues/1132#issuecomment-8235977532"
+     ],
+     "pr": {
+      "url": "https://github.com/Solizardking/Crust/pull/1276",
+      "github": "draft",
+      "author": "wondxpt",
+      "author_matches_contributor": true
+     }
     },
     {
      "slot_id": "RC1-DX-01",
@@ -4076,12 +4124,21 @@
     {
      "slot_id": "PERF-REMATCH-01",
      "title": "Round 4.20 independent Finance competitor replay",
-     "status": "active",
+     "status": "accepted",
      "track": "Compiler",
      "issue": "https://github.com/Solizardking/Crust/issues/1243",
-     "accepted_at": null,
-     "evidence": "documentary",
-     "references": []
+     "accepted_at": "2026-12-30T22:26:47Z",
+     "evidence": "implementation_pr",
+     "references": [
+      "https://github.com/Solizardking/Crust/pull/1284",
+      "https://github.com/Solizardking/Crust/issues/1243#issuecomment-8236602304"
+     ],
+     "pr": {
+      "url": "https://github.com/Solizardking/Crust/pull/1284",
+      "github": "open",
+      "author": "yellowsew",
+      "author_matches_contributor": true
+     }
     }
    ],
    "community_entries": []

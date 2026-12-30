@@ -1429,6 +1429,16 @@
       "title": "Indonesian FIRST-PROGRAM translation"
     },
     {
+      "contributor": "Evan7452",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1242",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "DOCS-KO-01",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "Korean onboarding quickstart and five-minute guide translation"
+    },
+    {
       "contributor": "EL2244",
       "issue_url": "https://github.com/Solizardking/Crust/issues/494",
       "references": [
@@ -1635,11 +1645,14 @@
     {
       "contributor": "wondxpt",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1132",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1276",
+        "https://github.com/Solizardking/Crust/issues/1132#issuecomment-8235977532"
+      ],
       "reward_sol": 0.25,
       "slot_id": "IMP-GP-02",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Evidence export format"
     },
     {
@@ -1934,11 +1947,14 @@
     {
       "contributor": "yellowsew",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1243",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1284",
+        "https://github.com/Solizardking/Crust/issues/1243#issuecomment-8236602304"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PERF-REMATCH-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 4.20 independent Finance competitor replay"
     },
     {
@@ -2237,13 +2253,13 @@
       "title": "Test-only local market lifecycle evidence checklist"
     },
     {
-      "contributor": null,
+      "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1237",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "PO-M24-REPLAY-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Independent ARM64 Percolator runtime replay"
     },
     {
@@ -2257,13 +2273,15 @@
       "title": "Localnet persistence and restart receipt format"
     },
     {
-      "contributor": null,
+      "contributor": "chenyiheng162-byte",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1199",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1199#issuecomment-8236215513"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-PERSIST-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Independent persistent-state evidence review"
     },
     {
@@ -3091,5 +3109,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T21:33:56Z"
+  "snapshot": "2026-12-30T23:35:40Z"
 }

@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T21:33:56Z",
+  "snapshot": "2026-12-30T23:35:40Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -534,6 +534,16 @@
             "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8235348622",
             "https://github.com/Solizardking/crust-svm/issues/25#issuecomment-8154176630"
           ]
+        },
+        {
+          "slot_id": "PO-PERSIST-02",
+          "title": "Independent persistent-state evidence review",
+          "issue": "https://github.com/Solizardking/Crust/issues/1199",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1199#issuecomment-8236215513"
+          ]
         }
       ],
       "community_entries": []
@@ -957,6 +967,20 @@
           "references": [
             "https://github.com/Solizardking/Crust/issues/820#issuecomment-8158515282"
           ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Evan7452",
+      "bounties": [
+        {
+          "slot_id": "DOCS-KO-01",
+          "title": "Korean onboarding quickstart and five-minute guide translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/1242",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
         }
       ],
       "community_entries": []
@@ -2628,6 +2652,14 @@
           ]
         },
         {
+          "slot_id": "PO-M24-REPLAY-01",
+          "title": "Independent ARM64 Percolator runtime replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/1237",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
+        },
+        {
           "slot_id": "CV-STATE-01",
           "title": "CV-17 snapshot ingestion and persistent bank recovery",
           "issue": "https://github.com/Solizardking/Crust/issues/1247",
@@ -2684,9 +2716,12 @@
           "slot_id": "IMP-GP-02",
           "title": "Evidence export format",
           "issue": "https://github.com/Solizardking/Crust/issues/1132",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
-          "references": []
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1276",
+            "https://github.com/Solizardking/Crust/issues/1132#issuecomment-8235977532"
+          ]
         }
       ],
       "community_entries": []
@@ -2750,9 +2785,12 @@
           "slot_id": "PERF-REMATCH-01",
           "title": "Round 4.20 independent Finance competitor replay",
           "issue": "https://github.com/Solizardking/Crust/issues/1243",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
-          "references": []
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1284",
+            "https://github.com/Solizardking/Crust/issues/1243#issuecomment-8236602304"
+          ]
         }
       ],
       "community_entries": []
