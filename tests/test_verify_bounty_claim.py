@@ -183,6 +183,43 @@ def base_routes() -> dict[str, object]:
 
 
 class VerifyBountyClaimTests(unittest.TestCase):
+    def test_historical_owner_approval_exact_receipt_and_dco(self) -> None:
+        evidence = json.loads((Path(__file__).parent / "fixtures" / "claim-owner-approval.json").read_text())
+        for row in evidence:
+            slot, comment = row["slot"], row["comment"]
+            user = slot["contributor"]
+            with self.subTest(slot=slot["slot_id"]):
+                self.assertTrue(vbc.matches_pinned_owner_approval(comment, slot, user))
+                for modified in (
+                    {**comment, "html_url": comment["html_url"] + "0"},
+                    {**comment, "user": {"login": "other"}},
+                    {**comment, "body": "> " + comment["body"]},
+                    {**comment, "body": "Not yet. " + comment["body"]},
+                ):
+                    self.assertFalse(vbc.matches_pinned_owner_approval(modified, slot, user))
+                for modified_slot in (
+                    {**slot, "slot_id": "WRONG-01"},
+                    {**slot, "status": "open"},
+                    {**slot, "status": "active"},
+                    {**slot, "activation_comment_url": None},
+                ):
+                    self.assertFalse(vbc.matches_pinned_owner_approval(comment, modified_slot, user))
+                self.assertFalse(vbc.matches_pinned_owner_approval(comment, slot, user + "x"))
+                issue = slot["issue"]
+                routes = {
+                    f"https://api.github.com/repos/{REPO}/pulls/{PR}": FakeResponse(make_pr_obj(author=user, head_repo={"full_name": f"{user}/Crust", "fork": True, "owner": {"login": user}})),
+                    f"https://api.github.com/repos/{user}/Crust": FakeResponse(make_repo_obj(f"{user}/Crust", user)),
+                    f"https://api.github.com/repos/{REPO}/issues/{issue}": FakeResponse({"number": issue}),
+                    f"https://api.github.com/repos/{REPO}/issues/{issue}/comments?per_page=100": FakeResponse([comment]),
+                    f"https://api.github.com/repos/{REPO}/pulls/{PR}/commits?per_page=100": FakeResponse([make_commit("a" * 40, "unsigned")]),
+                }
+                opener, _ = build_opener(routes)
+                report = vbc.verify_claim(client=vbc.GitHubClient(opener=opener), repo=REPO, pr=PR, issue=issue, user=user, slot_id=slot["slot_id"], ledger={"slots": [slot]})
+                self.assertTrue(report["checks"]["activated"])
+                self.assertEqual(report["activation_comment_url"], comment["html_url"])
+                self.assertFalse(report["checks"]["signoff"])
+                self.assertFalse(report["eligible"])
+
     def test_01_all_four_gates_pass_and_outputs_are_clean(self) -> None:
         opener, _ = build_opener(base_routes())
         client = vbc.GitHubClient(token="ghp_test", opener=opener)

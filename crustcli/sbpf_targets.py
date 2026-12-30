@@ -1,4 +1,4 @@
-"""Catalog of the 14 experimental native sBPF v3 targets.
+"""Catalog of the 15 experimental native sBPF v3 targets.
 
 Each entry records the accepted source shape so `crust build --list-targets`
 and the language docs can stay aligned. These are not a general Solana

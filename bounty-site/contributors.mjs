@@ -4,8 +4,10 @@ const HANDLE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
 const PUBLIC_REPOS = new Set(["crust", "crust-svm", "percolator-crust", "pqai", "crypto-notes", "cuda-crust"]);
 const KINDS = ["paid", "accepted", "active", "conditional"];
 
+const ISSUE_URL_RE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/\d+$/;
 function isPublic(slot, ledger) {
-  const repo = String(slot.issue_repo || ledger.repo || "Solizardking/Crust").toLowerCase().split("/");
+  const fromUrl = typeof slot.issue_url === "string" ? ISSUE_URL_RE.exec(slot.issue_url)?.[1] : null;
+  const repo = String(slot.issue_repo || fromUrl || ledger.repo || "Solizardking/Crust").toLowerCase().split("/");
   return repo.length === 2 && repo[0] === "solizardking" && PUBLIC_REPOS.has(repo[1]);
 }
 

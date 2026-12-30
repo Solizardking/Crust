@@ -199,7 +199,13 @@
     $("meta").textContent = payoutSchedule(d) + " · board checked " + when(d.last_remote_sync || d.last_sync) + " · source " + (d.source || "ledger");
   }
 
+  // One request at a time. The first event of the live connection asks for the board that is already on its way.
+  var loading = null;
   function load() {
+    if (!loading) loading = fetchBoard().then(function () { loading = null; });
+    return loading;
+  }
+  function fetchBoard() {
     return fetch("/api/bounties", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
@@ -379,9 +385,8 @@
     if (!window.EventSource) { setLive("offline", "Auto-refresh"); setInterval(load, 30000); return; }
     var es = new EventSource("/api/events");
     es.addEventListener("hello", function () { load(); });
-    es.addEventListener("update", function () { load(); });
+    es.addEventListener("update", function () { (loading || Promise.resolve()).then(load); });
     es.onerror = function () { setLive("offline", "Reconnecting"); };
-    es.onopen = function () { load(); };
   }
   load();
   connect();

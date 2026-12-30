@@ -263,6 +263,28 @@ export function isActivationForUser(body, user, slotId = null) {
   return hasPositive;
 }
 
+// Recognize the two historical owner-approval templates only when the
+// comment is the exact activation receipt pinned by the canonical ledger.
+// Slot/claimant/issue mismatches are rejected by Gate 3 before this runs.
+export function matchesPinnedOwnerApproval(comment, slot, user) {
+  if (!slot || !SLOT_ID_RE.test(String(slot.slot_id || "")) ||
+      !user || !USER_RE.test(String(user)) ||
+      !sameText(slot.contributor, user) ||
+      slot.status !== "accepted" ||
+      !slot.activation_comment_url ||
+      !["solizardking", "8bitsats"].includes(String(comment.user?.login || "").toLowerCase()) ||
+      comment.html_url !== slot.activation_comment_url) return false;
+  const u = escapeRegExp(user);
+  const id = escapeRegExp(slot.slot_id);
+  // Match only an unquoted, unformatted opening, as written by the owner.
+  const body = String(comment.body || "").trimStart();
+  const welcome = new RegExp("^Welcome @" + u +
+    "! The owner has approved activation for \\*\\*" + id + "\\*\\*:", "i");
+  const direct = new RegExp("^@" + u +
+    " Owner approved " + id + " for you,", "i");
+  return welcome.test(body) || direct.test(body);
+}
+
 function emptyReport({ repo, user, issue, slot_id, pr, nowIso }) {
   return {
     schema: SCHEMA,
@@ -592,7 +614,8 @@ export async function verifyBountyClaim(opts = {}) {
           const assoc = String(c.author_association || "").toUpperCase();
           const authorized = ALLOWED_ASSOCIATIONS.has(assoc) || maintainers.has(author.toLowerCase());
           if (!authorized) continue;
-          if (isActivationForUser(c.body || "", user, slotId)) {
+          if (isActivationForUser(c.body || "", user, slotId) ||
+              matchesPinnedOwnerApproval(c, slotObj, user)) {
             matchedComment = c;
             break;
           }

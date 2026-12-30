@@ -111,7 +111,7 @@ needed. This is the general route for your own program. See
   and live-mode refusal. The generated policy runtime assumes
   well-typed dict inputs — `core.py`'s dataclass type checks have no
   dict-level counterpart.
-- **native sBPF v3** — fourteen experimental Solana targets, listed by
+- **native sBPF v3** — fifteen experimental Solana targets, listed by
   `crust build --list-targets`. `python3 -m compiler` still emits only
   IR and Python. Native images are produced by `crust compile --target
   sbpf-*` or the unified `crust build --target sbpf --kernel <name>`
@@ -120,7 +120,7 @@ needed. This is the general route for your own program. See
 
 ### Native sBPF v3 targets
 
-Apart from [`program` files](write-a-program.md), there is native sBPF v3 code generation for fourteen named targets. Each
+Apart from [`program` files](write-a-program.md), there is native sBPF v3 code generation for fifteen named targets. Each
 target admits one source shape and refuses everything else. None of them
 is a general Solana compiler, and none of the emitted ELFs is a
 bytecode-level proof or a network deployment.
@@ -129,7 +129,7 @@ bytecode-level proof or a network deployment.
 | --- | --- | --- |
 | Fixed lowering | `sbpf-canary`, `sbpf-counter`, `sbpf-anton`, `sbpf-token`, `sbpf-token-supply`, `sbpf-lifecycle`, `sbpf-finance`, `sbpf-finance-full` | Accepts an audited profile (or a tightly constrained predicate) and emits the reviewed image. |
 | Source literal on a fixed ABI | `sbpf-hello`, `sbpf-pda-cpi`, `sbpf-payment`, `sbpf-ctc1-vault` | The program shape is fixed; a greeting or PDA seed is taken from the source literal. |
-| Bounded source-driven emitter | `sbpf-wide-expr`, `sbpf-draft-amm` | Lowers a bounded Crust subset from the typed AST. `wide-expr` is straight-line checked `u64` arithmetic. `draft-amm` compiles the named swap kernels into a fixed 0tx ABI adapter. |
+| Bounded source-driven emitter | `sbpf-wide-expr`, `sbpf-draft-amm`, `sbpf-arena-amm` | Lowers a bounded Crust subset from the typed AST. `wide-expr` is straight-line checked `u64` arithmetic. `draft-amm` compiles the named swap kernels into a fixed 0tx ABI adapter. `arena-amm` does the same for the named AMM Arena kernels. |
 
 ```
 python3 -m crustcli build --list-targets
@@ -166,7 +166,7 @@ the Python backend must agree with it on every input, and
   (recursion only); no closures; no shadowing.
 - No general backends for policy/function modules: no EVM, Wasm,
   or self-hosting claim. Native sBPF v3 exists for `program` files and
-  the fourteen named targets above, each with a fixed or bounded
+  the fifteen named targets above, each with a fixed or bounded
   source shape. The Lean emission path for policies remains
   the original P0 `crust.py`, not this compiler. (Chain *specs* are a
   separate declaration kind with their own Lean verification-package

@@ -19,9 +19,6 @@ import subprocess
 import sys
 import tempfile
 import time
-import urllib.error
-import urllib.request
-from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -142,6 +139,8 @@ def fetch(repository, commit, path, root=ROOT, offline=False, sha256=None):
     if offline:
         return None, "not downloaded yet, and --offline was given"
     url = f"https://raw.githubusercontent.com/{repository}/{commit}/{path}"
+    import urllib.error                         # slow to load, and only needed here
+    import urllib.request
     try:
         with urllib.request.urlopen(url, timeout=30) as reply:
             data = reply.read(8 << 20)
@@ -365,6 +364,7 @@ def verify(root=ROOT, ids=(), by=None, independent=False, offline=False, online=
         say(f"{row['status']:<9} {row['id']}" + (f": {row['reason']}" if row["reason"] else ""))
         return row
 
+    from concurrent.futures import ThreadPoolExecutor
     with ThreadPoolExecutor(max(1, jobs)) as pool:
         results = list(pool.map(one, items))
     report = {

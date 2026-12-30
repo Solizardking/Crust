@@ -92,7 +92,7 @@ python3 -m pip install z3-solver==5.5.0
 | Viết một chương trình Solana và chứng minh các quy tắc của nó | `crust program` | [Viết một chương trình](../../docs/write-a-program.md) |
 | Chứng minh một thiết kế trong Lean 4 trước khi viết nó | `crust prove`, `crust verify` | [Bộ công cụ](../../docs/crust-toolchain.md) |
 | Tìm hoặc loại trừ một lỗi trong hàm C | `crust prove-c`, `crust verify-c` | [Ví dụ Crust-C](../../fixtures/crust-c/swap_quote/README.md) |
-| Xây dựng một trong 14 đích sBPF v3 gốc | `crust compile` | [Ngôn ngữ và các đích](../../docs/language.md) |
+| Xây dựng một trong 15 đích sBPF v3 gốc | `crust compile` | [Ngôn ngữ và các đích](../../docs/language.md) |
 | Kiểm tra một tệp `.so` đã biên dịch | `crust verify-artifact` | [Xác minh một hiện vật](../../docs/verify-artifact.md) |
 | Xem đơn vị tính toán được dùng ở đâu | `crust cu-report`, `crust bench` | [Báo cáo CU](../../docs/cu-report.md), [bench](../../docs/crust-bench.md) |
 | Chuyển đổi IDL và sinh client | `crust idl-import`, `idl-export`, `client-gen` | [IDL](../../docs/anchor-idl.md), [client](../../docs/client-gen.md) |

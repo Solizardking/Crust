@@ -4,6 +4,8 @@ import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { promisify } from "node:util";
+import { gzip } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createClaims } from "./claims.mjs";
 import { listContributors, renderBoardSvg } from "./contributors.mjs";
@@ -187,26 +189,38 @@ export function createBoard(opts = {}) {
 
 // Slots on another repository carry "issue_repo" (and optionally "issue_url"); their GitHub
 // metadata lives under "<issue_repo>#<number>" in ledger.issues.
+const ISSUE_URL_RE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/\d+$/;
 function slotRepo(slot, ledger) {
-  return slot.issue_repo || ledger.repo || "Solizardking/Crust";
+  if (slot.issue_repo) return slot.issue_repo;
+  if (typeof slot.issue_url === "string") {
+    const m = ISSUE_URL_RE.exec(slot.issue_url);
+    if (m) return m[1];
+  }
+  return ledger.repo || "Solizardking/Crust";
 }
 function slotIssueKey(slot, ledger) {
   const repo = slotRepo(slot, ledger);
   return repo.toLowerCase() === (ledger.repo || "Solizardking/Crust").toLowerCase() ? String(slot.issue) : repo + "#" + slot.issue;
 }
 function slotIssueUrl(slot, ledger) {
-  if (typeof slot.issue_url === "string" && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(slot.issue_url)) return slot.issue_url;
+  if (typeof slot.issue_url === "string" && ISSUE_URL_RE.test(slot.issue_url)) return slot.issue_url;
   return "https://github.com/" + slotRepo(slot, ledger) + "/issues/" + slot.issue;
 }
 
 function slotView(slot, ledger) {
+  const defaultRepo = ledger.repo || "Solizardking/Crust";
+  const repo = slotRepo(slot, ledger);
   const issue = (ledger.issues || {})[slotIssueKey(slot, ledger)] || null;
-  return {
+  const view = {
     ...slot,
     issue_url: slotIssueUrl(slot, ledger),
     receipt_url: slot.status === "paid" && slot.tx_signature ? "https://solscan.io/tx/" + slot.tx_signature : null,
     github: issue,
   };
+  if (!view.issue_repo && repo.toLowerCase() !== defaultRepo.toLowerCase()) {
+    view.issue_repo = repo;
+  }
+  return view;
 }
 
 function securityHeaders(res) {
@@ -224,6 +238,24 @@ function sendJson(req, res, code, body, extra = {}) {
   const etag = '"' + createHash("sha1").update(text).digest("hex") + '"';
   res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", ETag: etag, ...extra });
   res.end(req.method === "HEAD" ? undefined : text);
+}
+
+// The public board list is large and most reloads get the same one: compress it, and answer 304 to a reader who has it.
+// Only for public data without anything from the request in it.
+async function sendPublicJson(req, res, body) {
+  const text = JSON.stringify(body) + "\n";
+  const etag = 'W/"' + createHash("sha1").update(text).digest("hex") + '"';
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", "Access-Control-Allow-Origin": "*", ETag: etag, Vary: "Accept-Encoding" };
+  const known = String(req.headers["if-none-match"] || "").split(",").map((tag) => tag.trim());
+  if (known.includes(etag)) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
+  const zipped = /\bgzip\b(?!\s*;\s*q=0(\.0*)?\s*(,|$))/i.test(String(req.headers["accept-encoding"] || ""));
+  const data = zipped ? await promisify(gzip)(text) : Buffer.from(text);
+  if (zipped) headers["Content-Encoding"] = "gzip";
+  res.writeHead(200, { ...headers, "Content-Length": data.length });
+  res.end(req.method === "HEAD" ? undefined : data);
 }
 
 function sendSvg(req, res, code, svg, extra = {}) {
@@ -374,7 +406,7 @@ export function createServer(opts = {}) {
         let slots = ledger.slots;
         if (status) slots = slots.filter((s) => s.status === status);
         if (issue) slots = slots.filter((s) => String(s.issue) === issue);
-        return sendJson(req, res, 200, {
+        return await sendPublicJson(req, res, {
           repo: ledger.repo,
           ...claimsCutover(ledger.slots, claims.open, claims.universalOwnerOpen),
           site: ledger.site,
@@ -398,7 +430,7 @@ export function createServer(opts = {}) {
       if (p === "/api/contributors" && (req.method === "GET" || req.method === "HEAD")) {
         await board.ensure();
         const contributors = listContributors(board.state.ledger);
-        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors });
+        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
       }
 
       // The README embeds this. GitHub's image proxy keeps a copy unless it is told not to.
