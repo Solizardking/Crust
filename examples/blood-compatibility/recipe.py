@@ -1,6 +1,6 @@
-"""Builds the same small Blood programs with two pinned Blood releases and compares what they do.
+"""Builds the same small Blood programs with three pinned Blood releases and compares what they do.
 
-    python3 recipe.py                    # downloads both official archives, about 1 minute
+    python3 recipe.py                    # downloads all three official archives, about 1 minute
     python3 recipe.py --archives DIR     # uses DIR/blood-VERSION-linux-x86_64.tar.gz instead
 
 Needs Linux x86-64, Python 3.12 or later and clang. It checks each archive's SHA-256, and works in a temporary
@@ -22,7 +22,8 @@ import urllib.request
 
 HERE = Path(__file__).resolve().parent
 RELEASES = {"0.0.22": "f2189452575967f00d754e8a9c67dc6a915f9d8e8110b65514dcf52547e20b7b",
-            "0.0.26": "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6"}
+            "0.0.26": "48d8559540831112ae35d5699db990eec5176566eee8e3ac29505fd34e62c1e6",
+            "0.0.28": "6722f48ec0407017595c0539682077132385607710f1657e3766884a6483365b"}
 TOP = (1 << 64) - 1
 EDGES = (0, 1, 2, 3, 7, 12, 255, (1 << 32) - 1, 1 << 32, (1 << 63) - 1, 1 << 63, TOP - 1, TOP)
 OPERATIONS, RANDOM = ("add", "sub", "mul", "div", "mod", "gcd"), 200
@@ -110,12 +111,13 @@ def main():
         rows = {v: try_release(v, options.archives and options.archives.resolve(), Path(folder)) for v in RELEASES}
     result = {"platform": "linux-x86_64", "clang": clang, "archives_sha256": RELEASES, "releases": rows}
     print(json.dumps(result, indent=2))
-    old, new = rows.values()
-    want = (0, 0, old["answers sha256"], "prints false", "prints false", "refused: unreachable_match_arm", "prints false")
-    got = (old["wrong answers"], new["wrong answers"], new["answers sha256"], old["Order { LIMIT }"], old["Order { LIMIT: LIMIT }"],
-           new["Order { LIMIT }"], new["Order { LIMIT: LIMIT }"])
-    if got != want:
-        raise SystemExit("the releases do not behave as README.md says")
+    old = rows["0.0.22"]
+    for version, row in rows.items():
+        abbreviated = "prints false" if version == "0.0.22" else "refused: unreachable_match_arm"
+        if (row["wrong answers"] != 0 or row["answers sha256"] != old["answers sha256"]
+                or row["Order { LIMIT }"] != abbreviated
+                or row["Order { LIMIT: LIMIT }"] != "prints false"):
+            raise SystemExit(f"Blood {version} does not behave as README.md says")
     if options.output:
         with options.output.open("x", encoding="utf-8") as output:
             output.write(json.dumps(result, indent=2) + "\n")
