@@ -1,0 +1,24 @@
+// The price rules of the M22 gate. The adapter in build_gate.py supplies every argument from runtime data.
+spec receiver_policy_m22 {
+  chain solana;
+  fn observationError(last: u64, now: u64, observed: u64, price: u64, confidence: u64) -> u64 {
+    if observed == 0 { 6002 }
+    else if observed > now { 6003 }
+    else if now - observed > 30 { 6004 }
+    else if price < 100 { 6005 }
+    else if price > 1000000000000 { 6006 }
+    else if confidence > 1000000000000 { 6007 }
+    else if confidence * 10000 > price * 50 { 6008 }
+    else if observed <= last { 6009 }
+    else { 0 }
+  }
+  fn priceE6(price: u64) -> u64 { price / 100 }
+  obligation newer_only {
+    statement: "∀ (l n o p c : Nat), observationError l n o p c = 0 → l < o";
+    proof: "by intro l n o p c h; unfold observationError at h; split at h <;> simp_all; repeat (split at h <;> simp_all)";
+  }
+  obligation bounds {
+    statement: "∀ (l n o p c : Nat), observationError l n o p c = 0 → o ≤ n ∧ n ≤ o + 30 ∧ 1 ≤ priceE6 p ∧ priceE6 p ≤ 10000000000 ∧ c * 200 ≤ p";
+    proof: "by intro l n o p c h; by_cases o = 0 <;> by_cases o > n <;> by_cases n - o > 30 <;> by_cases p < 100 <;> by_cases p > 1000000000000 <;> by_cases c > 1000000000000 <;> by_cases c * 10000 > p * 50 <;> by_cases o ≤ l <;> simp_all [observationError, priceE6] <;> omega";
+  }
+}
