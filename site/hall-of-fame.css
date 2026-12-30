@@ -38,3 +38,110 @@
 @keyframes hofRise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes hofBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @media (prefers-reduced-motion:reduce){.hof-podium-card,.hof-bar i{animation:none!important;transition:none!important}.hof-podium-card:hover,.hof-podium-card:focus-within{transform:none!important}}
+
+/* Creator Spotlight additions. Brand: black canvas, #09090b/#18181b panels, #27272a lines,
+   #9945FF purple, #c4a1ff lavender; #14F195 green only marks verified items. */
+#hall-of-fame{--hof-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;color:var(--text,#fafafa);scroll-margin-top:1rem}
+#hall-of-fame h2,#hall-of-fame h3{font-weight:750;letter-spacing:-.02em}
+#hall-of-fame .fine{color:var(--muted,#a1a1aa)}
+#hall-of-fame code{display:inline;padding:.05rem .3rem;background:var(--raised,#18181b);border-radius:6px;font-family:var(--hof-mono);font-size:.85em}
+#hall-of-fame .skip{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+#hall-of-fame .btn{display:inline-flex;align-items:center;gap:.35rem;border:1px solid var(--line-strong,#3f3f46);background:var(--raised,#18181b);color:var(--text,#fafafa);border-radius:8px;padding:.4rem .75rem;font:inherit;font-size:.86rem;cursor:pointer;text-decoration:none}
+#hall-of-fame .btn:hover{border-color:var(--purple,#9945FF)}
+#hall-of-fame .btn[disabled]{opacity:.45;cursor:not-allowed}
+#hall-of-fame :focus-visible{outline:2px solid var(--lav,#c4a1ff);outline-offset:2px}
+#hall-of-fame .fresh-badge{display:inline-flex;align-items:center;gap:8px;padding:5px 12px;border:1px solid var(--line-strong,#3f3f46);border-radius:999px;font:600 11px/1.5 var(--hof-mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#a1a1aa);background:var(--panel,#09090b)}
+#hall-of-fame .fresh-badge .dot{width:8px;height:8px;border-radius:50%;background:var(--faint,#71717a)}
+#hall-of-fame .fresh-badge[data-state=fresh] .dot{background:var(--green,#14F195)}
+#hall-of-fame .fresh-badge[data-state=stale] .dot{background:var(--warn,#fbbf24)}
+#hall-of-fame .fresh-badge[data-state=offline] .dot{background:var(--bad,#f87171)}
+.hof-totals{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin:.5rem 0 1rem}
+.hof-total{background:var(--panel,#09090b);border:1px solid var(--line,#27272a);border-radius:12px;padding:.7rem .85rem;display:flex;flex-direction:column;gap:.15rem}
+.hof-total strong{font-family:var(--hof-mono,monospace);font-size:1.35rem;color:var(--text,#fafafa)}
+.hof-total span{font-size:.76rem;color:var(--muted,#a1a1aa)}
+.hof-label{font-family:var(--hof-mono,monospace);font-size:.74rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted,#a1a1aa)}
+#hall-of-fame select{background:var(--panel,#09090b);color:var(--text,#fafafa);border:1px solid var(--line-strong,#3f3f46);border-radius:8px;padding:.5rem .6rem;font:inherit;font-size:.9rem;max-width:100%}
+.hof-seg{display:inline-flex;gap:.25rem;padding:.2rem;border:1px solid var(--line,#27272a);border-radius:999px;background:var(--panel,#09090b)}
+.hof-seg .btn{border-radius:999px;border-color:transparent;background:transparent}
+.hof-seg .btn[aria-pressed=true]{background:var(--raised,#18181b);border-color:var(--purple,#9945FF);color:var(--lav,#c4a1ff)}
+.hof-podium-card,.hof-row,.hof-side-card{background:var(--panel,#09090b);border-color:var(--line,#27272a)}
+.hof-podium-card[data-rank="1"]{border-color:var(--purple,#9945FF);box-shadow:0 0 0 1px rgba(153,69,255,.25) inset}
+.hof-podium-card[data-rank="1"] .hof-rank{background:linear-gradient(90deg,#9945FF,#14F195);color:#000;border-color:transparent}
+.hof-verified{color:var(--green,#14F195)!important}
+.hof-verified-link{color:var(--green,#14F195)}
+.hof-handle-btn{background:none;border:0;padding:0;font:inherit;font-weight:600;color:var(--text,#fafafa);cursor:pointer;text-align:left;word-break:break-word}
+.hof-handle-btn:hover{color:var(--lav,#c4a1ff);text-decoration:underline}
+.hof-badges{display:flex;flex-wrap:wrap;gap:.35rem}
+.hof-badge{font-family:var(--hof-mono,monospace);font-size:.68rem;padding:.12rem .45rem;border-radius:999px;border:1px solid var(--line-strong,#3f3f46);color:var(--lav,#c4a1ff);background:var(--raised,#18181b)}
+.hof-badge-new{border-color:var(--purple,#9945FF)}
+.hof-row-main{display:flex;flex-direction:column;gap:.3rem}
+.hof-row-counts{white-space:normal;text-align:right}
+.hof-row-counts strong{color:var(--text,#fafafa)}
+.hof-side{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin-top:1.25rem}
+.hof-side-card{border:1px solid var(--line,#27272a);border-radius:16px;padding:1rem;margin:0}
+.hof-side-card h3{font-size:1rem;margin:0 0 .6rem}
+.hof-weekly-card{display:flex;gap:.75rem;align-items:center;padding:.4rem 0}
+.hof-mini-list,.hof-ships{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.5rem}
+.hof-mini{display:flex;justify-content:space-between;gap:.5rem;flex-wrap:wrap;align-items:center}
+.hof-ship{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:.6rem;font-size:.88rem}
+.hof-ship-time{font-family:var(--hof-mono,monospace);font-size:.74rem;color:var(--muted,#a1a1aa);padding-top:.15rem}
+.hof-chip{font-family:var(--hof-mono,monospace);font-size:.68rem;padding:.08rem .42rem;border-radius:999px;border:1px solid var(--line-strong,#3f3f46);color:var(--muted,#a1a1aa)}
+.hof-chip-accepted,.hof-chip-paid{color:var(--green,#14F195);border-color:rgba(20,241,149,.45)}
+.hof-chip-active{color:var(--lav,#c4a1ff)}
+.hof-chip-conditional{color:var(--warn,#fbbf24)}
+.hof-method{margin-top:1.1rem;border:1px solid var(--line,#27272a);border-radius:12px;padding:.6rem .9rem;background:var(--panel,#09090b);font-size:.88rem;color:var(--muted,#a1a1aa)}
+.hof-method summary{cursor:pointer;color:var(--text,#fafafa);font-weight:600}
+.hof-method ul{margin:.5rem 0 0;padding-left:1.2rem}
+.hof-provenance{margin-top:.8rem;font-family:var(--hof-mono,monospace);font-size:.74rem;overflow-wrap:anywhere}
+.hof-pager{display:flex;align-items:center;justify-content:center;gap:.75rem;margin-top:1rem}
+.hof-page-label{font-family:var(--hof-mono,monospace);font-size:.8rem;color:var(--muted,#a1a1aa)}
+.hof-detail{border:1px solid var(--purple,#9945FF);border-radius:16px;background:var(--panel,#09090b);padding:1.1rem;margin:0 0 1.25rem;scroll-margin-top:1rem}
+.hof-detail:focus{outline:2px solid var(--lav,#c4a1ff);outline-offset:2px}
+.hof-detail-head{display:flex;gap:.9rem;align-items:center;flex-wrap:wrap;margin-bottom:.6rem}
+.hof-detail-head h3{margin:0;font-size:1.3rem}
+.hof-detail-close{margin-left:auto}
+.hof-avatar-lg{width:60px;height:60px;flex-basis:60px}
+.hof-receipts{list-style:none;margin:.8rem 0 0;padding:0;display:flex;flex-direction:column;gap:.55rem;border-left:2px solid var(--line,#27272a);padding-left:.9rem}
+.hof-receipt{background:var(--raised,#18181b);border:1px solid var(--line,#27272a);border-radius:12px;padding:.65rem .8rem;position:relative}
+.hof-receipt strong{overflow-wrap:anywhere}
+.hof-receipt-meta,.hof-receipt-links{margin:.3rem 0 0;font-size:.8rem;color:var(--muted,#a1a1aa);overflow-wrap:anywhere}
+.hof-receipt-links a{color:var(--lav,#c4a1ff)}
+.hof-receipt-links a.hof-verified-link{color:var(--green,#14F195)}
+.hof-doc{font-style:italic}
+#hall-of-fame .hof-detail h4{margin:.9rem 0 .2rem;font-size:.95rem}
+.hof-updated .hof-podium-card{animation:hofPulse 1.2s ease 1}
+@keyframes hofPulse{0%{border-color:var(--purple,#9945FF)}100%{border-color:var(--line,#27272a)}}
+@media (max-width:900px){.hof-side{grid-template-columns:1fr}.hof-totals{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:600px){
+  .hof-totals{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hof-row{flex-wrap:wrap}
+  .hof-row-counts{text-align:left;flex-basis:100%;padding-left:0}
+  .hof-controls{gap:.5rem}
+  .hof-controls input[type="search"]{flex-basis:100%;min-width:0}
+  .hof-ship{grid-template-columns:1fr;gap:.1rem}
+}
+@media (max-width:360px){
+  #hall-of-fame{padding-left:0;padding-right:0}
+  .hof-podium-card,.hof-side-card,.hof-detail{padding:.8rem}
+  .hof-totals{grid-template-columns:1fr 1fr}
+}
+@media (prefers-reduced-motion:reduce){
+  #hall-of-fame *,#hall-of-fame *::before,#hall-of-fame *::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+  .hof-podium-card:hover,.hof-podium-card:focus-within{transform:none!important}
+}
+/* Directory page (research.css) overrides */
+#hall-of-fame label.hof-label{display:inline;margin:0}
+#hall-of-fame .hof-controls input[type="search"]{width:auto;flex:1 1 220px}
+#hall-of-fame .hof-side-card{background:var(--panel,#09090b)}
+/* contributors.html: the generated directory cards overflowed a 320px viewport on main (scrollWidth 433). */
+@media (max-width: 500px){
+  main .grid{grid-template-columns:minmax(0,1fr)}
+  main .grid > .card{min-width:0;overflow-wrap:anywhere}
+}
+#hall-of-fame .eyebrow{color:var(--lav,#c4a1ff)}
+#hall-of-fame code{overflow-wrap:anywhere;white-space:normal}
+#hall-of-fame .hof-controls{align-items:center}
+@media (max-width:600px){
+  #hall-of-fame .hof-controls input[type="search"]{flex:1 1 100%;width:100%}
+  #hall-of-fame .hof-controls select{flex:1 1 auto}
+}
