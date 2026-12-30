@@ -1,0 +1,100 @@
+{
+ "schema": "crust/cv17-state-integration/receipt/v1",
+ "integrated_prs": {
+  "base_1245": "dcdb1c382921d87602edc61656fb51dcd7950a99",
+  "cv17_clock_rent_1253": "fa273a5813e1b076dd96bc84606edc78a9f72ddd",
+  "cv_state_01_1259": "a03c9e8bae2ed2fc8b62f566e32207cb7c8d71a6"
+ },
+ "cv_state_01_replay": {
+  "frozen_receipt_sha256": "696523317d1d09b2e4dd3ab6625ae8cad1a8283857a36db6a22f480252f99fd1",
+  "output_sha256": "392f6b7de23e11dc568d2b805f88b0e2ce8a381f6cb6086a583ebd1b2e850a35",
+  "output_identical_to_1259": true,
+  "last_state_sha256": "781b768b049bb05507c423e51206d9c9c16726175ee7675c91a8820ef24489e3",
+  "last_state_identical_to_1259": true,
+  "execution": {
+   "transactions": 168,
+   "same": 162,
+   "different": 0,
+   "unsupported": 5,
+   "blocked": 1
+  },
+  "regressions": [],
+  "expected_source_sha256_deltas": {
+   "research/cv16/bank.py": {
+    "cv_state_01_base": "0bdcc80fae481249b766b06078b9580762fd6a33a335ec9e1e388c78aa0978d9",
+    "integrated_1253": "d8f4bc708dfb8dc288fe5bcfb19740db78ce26e434808b01bbe947f79ccdfe64"
+   },
+   "research/cv16/sbpf.py": {
+    "cv_state_01_base": "4b9d830da906e7c39214c34d509f43a1c96ceb912a549301891f64f273f9e39e",
+    "integrated_1253": "0632668378594c2f31e4c9e577c8082e3661a3e13e0e75d62977e7e16dbdc689"
+   }
+  },
+  "added_sysvars_py_sha256": "4118e672c922da5d121e9b3cf4c40e062ac1978ff6fa7240edf0503107f39357"
+ },
+ "separate_local_sysvar_fixtures": {
+  "scope": "separate local fixtures on slot-4 Agave 4.5.2 snapshot sysvars (not part of #1259 frozen corpus)",
+  "snapshot_slot": 4,
+  "snapshot_bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+  "imported_clock": {
+   "slot": 4,
+   "epoch_start_timestamp": 1798657147,
+   "epoch": 0,
+   "leader_schedule_epoch": 1,
+   "unix_timestamp": 1798657149,
+   "sha256": "ac4800d3f68e291b77d82e96dae42c5874cf3b60dd428df1d27c20b8ffcdd74d"
+  },
+  "imported_rent": {
+   "lamports_per_byte_year": 6960,
+   "exemption_threshold": 1.0,
+   "burn_percent": 50,
+   "sha256": "90dfa0c787553fcd84ca093a258dd3bc781915b0636309e8eecb0187b8613c98"
+  },
+  "bank_initial_digest": "f9c131f4b6092c211bd07b07d18c507a8622c74e2079c9ccafe5cce6967ff76a",
+  "checkpoint_roundtrip_preserved_sysvars": true,
+  "cases": [
+   {
+    "case": "sol_get_clock_sysvar",
+    "status": "processed",
+    "expected_status": "processed",
+    "matched": true,
+    "error": null,
+    "fee": 5000,
+    "units": 145
+   },
+   {
+    "case": "sol_get_rent_sysvar",
+    "status": "processed",
+    "expected_status": "processed",
+    "matched": true,
+    "error": null,
+    "fee": 5000,
+    "units": 129
+   },
+   {
+    "case": "abort",
+    "status": "failed",
+    "expected_status": "failed",
+    "matched": true,
+    "error": "InstructionError(0, ProgramFailedToComplete)",
+    "fee": 5000,
+    "units": 2
+   },
+   {
+    "case": "sol_panic_",
+    "status": "failed",
+    "expected_status": "failed",
+    "matched": true,
+    "error": "InstructionError(0, ProgramFailedToComplete)",
+    "fee": 5000,
+    "units": 6
+   }
+  ],
+  "final_digest": "de1cafc462b305256f76af6f85ca785fe13a3eeaccefdfbbdfd441b875b8bca3"
+ },
+ "claims": {
+  "zero_regressions_on_1259_prestate_and_168_txs": true,
+  "author_1259_receipt_untouched": true,
+  "snapshot_authenticated_by_votes": false,
+  "public_cluster_readiness": false
+ }
+}
