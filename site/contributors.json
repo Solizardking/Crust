@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T18:09:53Z",
+  "snapshot": "2026-12-30T18:32:49Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -2620,6 +2620,14 @@
             "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8163151723",
             "https://github.com/Solizardking/Crust/issues/1004#issuecomment-8161329814"
           ]
+        },
+        {
+          "slot_id": "CV-STATE-01",
+          "title": "CV-17 snapshot ingestion and persistent bank recovery",
+          "issue": "https://github.com/Solizardking/Crust/issues/1247",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
         }
       ],
       "community_entries": []
@@ -2662,6 +2670,14 @@
             "https://github.com/Solizardking/Crust/pull/1174#issuecomment-8198255873",
             "https://github.com/Solizardking/Crust/issues/1108#issuecomment-8197001749"
           ]
+        },
+        {
+          "slot_id": "IMP-GP-02",
+          "title": "Evidence export format",
+          "issue": "https://github.com/Solizardking/Crust/issues/1132",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
         }
       ],
       "community_entries": []
@@ -2714,6 +2730,20 @@
           "references": [
             "https://github.com/Solizardking/Crust/issues/825#issuecomment-8129723108"
           ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "yellowsew",
+      "bounties": [
+        {
+          "slot_id": "PERF-REMATCH-01",
+          "title": "Round 4.20 independent Finance competitor replay",
+          "issue": "https://github.com/Solizardking/Crust/issues/1243",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
         }
       ],
       "community_entries": []
