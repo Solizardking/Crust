@@ -1,0 +1,31 @@
+{
+  "schema": "crust/m18-governance-artifact-crosscheck/v1",
+  "governance_proposal": "https://forum.pyth.network/t/passed-op-pip-55-upgrade-pyth-receiver-program-on-solana-mainnet-to-enable-twap-prices/2032",
+  "proposal_id": "31dHPansHyAAEuVQG6LWn1dWszXMaEucSdPKR9u8rZoi",
+  "release_tag": "pyth-solana-receiver-program-v0.2.1",
+  "resolved_source_commit": "a9e0dcd052bf801477ad1f4c00d840caa2077230",
+  "governance_published_sha256": "543b7a43b58607ba368a5ce76bff9f51408470f1a1e2fb174393dbdf1f5e1a5a",
+  "matched_prefix_length": 481504,
+  "matched_prefix_sha256": "543b7a43b58607ba368a5ce76bff9f51408470f1a1e2fb174393dbdf1f5e1a5a",
+  "trailing_zero_padding_bytes": 874416,
+  "programdata_context_slot": 487619271,
+  "programdata_deployment_slot": 327047637,
+  "deployment_block_time": 1742093156,
+  "programdata_payload_sha256": "0d6bf9142c2eb1fdb8ead48054491369bed3a8d6846c5887e362844155599ab2",
+  "verified_registry_status": {
+    "is_verified": false,
+    "message": "On chain program not verified",
+    "on_chain_hash": "",
+    "executable_hash": "",
+    "repo_url": "",
+    "commit": "",
+    "last_verified_at": null,
+    "is_frozen": false,
+    "is_closed": false
+  },
+  "verified_registry_all": [],
+  "governance_artifact_match": true,
+  "independent_source_rebuild": false,
+  "receiver_signature_path_replayed": false,
+  "settlement_eligible": false
+}

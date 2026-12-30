@@ -1,0 +1,22 @@
+{
+  "schema": "crust/m18-receiver-image-observation/v1",
+  "rpc": "https://api.mainnet-beta.solana.com",
+  "commitment": "finalized",
+  "program_id": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+  "programdata_address": "96QrNCjmh32H9quY9DX4NEH81nECVsbkATBDZeoVbvLV",
+  "program_account_context_slot": 487619181,
+  "programdata_context_slot": 487619271,
+  "loader_owner": "BPFLoaderUpgradeab1e11111111111111111111111",
+  "program_account_executable": true,
+  "program_account_data_sha256": "32cab287ded6848dc79ac6ab1812427df8c00fafefcd653517a1bb539fd8b9a9",
+  "programdata_length": 1355965,
+  "programdata_sha256": "7d6b25889921f04901994d4c9a07d6a8b0c191c8b1c3b0178b72592e060dbe64",
+  "programdata_payload_offset": 45,
+  "programdata_payload_sha256": "0d6bf9142c2eb1fdb8ead48054491369bed3a8d6846c5887e362844155599ab2",
+  "payload_length": 1355920,
+  "deployment_slot": 327047637,
+  "upgrade_authority_present": true,
+  "source_to_binary_verified": false,
+  "receiver_signature_path_replayed": false,
+  "rpc_assumption": true
+}

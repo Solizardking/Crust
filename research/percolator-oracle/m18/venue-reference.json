@@ -1,0 +1,116 @@
+{
+  "schema": "crust/percolator-market-reference/v1",
+  "provider": "Imperial public router",
+  "venue": "Phoenix",
+  "capture_time_basis": "provider-reported fetchedAt timestamps; not source publication time",
+  "catalog_rows": 124,
+  "router_mark_rows": 124,
+  "phoenix_mid_rows": 124,
+  "matched_symbol_rows": 121,
+  "equal_numeric_values": 116,
+  "reference_only": true,
+  "independent_sources": false,
+  "settlement_eligible": false,
+  "examples": [
+    {
+      "symbol": "SOL",
+      "listed": true,
+      "router_mark": {
+        "value": "59.535",
+        "fetched_at_ms": 1798595586355,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "59.535",
+        "fetched_at_ms": 1798595586453
+      }
+    },
+    {
+      "symbol": "BTC",
+      "listed": true,
+      "router_mark": {
+        "value": "48226.5",
+        "fetched_at_ms": 1798595586832,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "48226.5",
+        "fetched_at_ms": 1798595586939
+      }
+    },
+    {
+      "symbol": "ETH",
+      "listed": true,
+      "router_mark": {
+        "value": "1541.75",
+        "fetched_at_ms": 1798595586840,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "1541.75",
+        "fetched_at_ms": 1798595586958
+      }
+    },
+    {
+      "symbol": "AAPL",
+      "listed": true,
+      "router_mark": {
+        "value": "343.42999999999995",
+        "fetched_at_ms": 1798595567828,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "343.42999999999995",
+        "fetched_at_ms": 1798595567947
+      }
+    },
+    {
+      "symbol": "TSLA",
+      "listed": true,
+      "router_mark": {
+        "value": "385.53999999999996",
+        "fetched_at_ms": 1798595586826,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "385.53999999999996",
+        "fetched_at_ms": 1798595586950
+      }
+    },
+    {
+      "symbol": "NVDA",
+      "listed": true,
+      "router_mark": {
+        "value": "140.39999999999998",
+        "fetched_at_ms": 1798595585338,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "140.39999999999998",
+        "fetched_at_ms": 1798595585452
+      }
+    },
+    {
+      "symbol": "EURUSD",
+      "listed": true,
+      "router_mark": {
+        "value": "1.0631599999999999",
+        "fetched_at_ms": 1798595585837,
+        "source": "phoenix_orderbook_ws"
+      },
+      "phoenix_mid": {
+        "value": "1.0631599999999999",
+        "fetched_at_ms": 1798595585953
+      }
+    },
+    {
+      "symbol": "GOLD",
+      "listed": true,
+      "router_mark": null,
+      "phoenix_mid": {
+        "value": "3555.3",
+        "fetched_at_ms": 1798595551935
+      }
+    }
+  ]
+}
