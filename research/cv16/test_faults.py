@@ -47,7 +47,7 @@ class Faults(unittest.TestCase):
                          ("self.left if fault.units is None", "min(self.left, sbpf.MAX_UNITS) if fault.units is None"),
                          ("self.left -= units", "pass"), ("BUILTIN_UNITS, TRANSACTION_UNITS = 3_000,", "BUILTIN_UNITS, TRANSACTION_UNITS = 200_000,"),
                          ("3_000, 1_400_000", "3_000, 1_600_000"), ("if units > self.left:", "if units >= self.left:"),
-                         ("if units > self.left:", "if False:"), ("regions, self.left)", "regions)")):
+                         ("if units > self.left:", "if False:"), ("regions, self.left, ", "regions, sbpf.MAX_UNITS, ")):
             self.notice(new, mock.patch.object(faults, "Bank", altered(bank, old, new)["Bank"]))
         for old, new in (("if units == limit:", "if units == limit - 1:"), ("if units == limit:", "if units == limit + 1:"),
                          ('Fault(FAILED, "a program that', 'Fault("ComputationalBudgetExceeded", "a program that'),

@@ -114,9 +114,10 @@ def local(genesis, elfs, blocks, expected):
     """This bank's results, checked against what ``cases`` says: error, fee, units, and no trace of a failed transaction but the fee."""
     chain = Chain(genesis, m4.CONFIG, {}, ledger.LEADER, ledger.blockhash(0))
     chain.bank = Bank(genesis, m4.CONFIG, elfs)
-    results, fee = m4.run(chain, blocks, only_included=True), m4.CONFIG.lamports_per_signature
+    results = m4.run(chain, blocks, only_included=True)
     for block, (outcomes, _, accounts, _) in zip(blocks[1:], results, strict=True):
         for (title, tx, _), outcome in zip(block, outcomes, strict=True):
+            fee = m4.CONFIG.lamports_per_signature * len({tx.payer, *(a.address for i in tx.instructions for a in i.accounts if a.signer)})
             if title in expected and (outcome.error, outcome.units, outcome.fee) != (*expected[title], fee):
                 raise AssertionError(f"{title}: {outcome}, expected {expected[title]}")
             if title in expected and outcome.error and accounts[tx.payer].lamports != genesis[tx.payer].lamports - fee:

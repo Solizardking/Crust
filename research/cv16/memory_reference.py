@@ -172,7 +172,7 @@ def fixtures():
             Bank(held, m4.CONFIG, {i.program_id: elfs[i.program_id] for i in instructions}).execute(tx)
         except Fault:
             raise
-        except Unsupported:                 # it writes to the input around the account data
+        except Unsupported:                 # none does now
             stopped += 1
             continue
         genesis |= held
