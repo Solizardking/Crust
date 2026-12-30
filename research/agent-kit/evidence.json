@@ -1,0 +1,27 @@
+{
+  "schema": "crust.agent-kit.m0-evidence/v1",
+  "base": "75b48f1bdc0178e2cd26f78b79027fdba2247ceb",
+  "elf_bytes": 1552,
+  "elf_sha256": "4bda7d2b697fb07f06a3880399104ea721bf09e3fd995a45d1a8345c8a979cb8",
+  "rules_proved": 10,
+  "paths": 68,
+  "queries": 1122,
+  "z3": "5.5.0",
+  "solders": "0.29.0",
+  "local_tests_passed": 5,
+  "demo_fresh_replays_byte_identical": true,
+  "lean_kernel": "NOT RUN",
+  "independent_review": "NOT RUN",
+  "deployed": false,
+  "real_funds_used": false,
+  "artifacts": {
+    "Constitution.lean": "fe059c96d8dbe206d295b94446a82a0f49e5a2b0c95347ba9eac07c216066f60",
+    "README.md": "2adaf00b196dd9f895c84c33a9f526b1c3c6069275fe4f289846156cd2fb38bd",
+    "SPEC.md": "b6b0ff49eaab7beee5e0131cac33943e9766314e8eee3dbe2717c123c9984127",
+    "constitution.crust": "7e9fb37216648f521d50bd03b2caf5b0e83b3a253b05f096718cb0af8496bbfc",
+    "demo.jsonl": "afd05850373add25ab87d16fbfabec86af5eb309f59d0040971bde11c392dd2f",
+    "harness.py": "09b9c9ce9cd5499d8d677bae4d5c57d3c35c5da1486f320587d88f02574f8d51",
+    "prepare.py": "9c13ee5f25a2917d4da7f069cc2afc8a986d661e184c5938701c8a0970069b87",
+    "test_harness.py": "82c2da37675c76922978c4b7bbaaa8f3e2dbad9335ae1978b264a8cab2856736"
+  }
+}
