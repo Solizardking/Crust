@@ -60,7 +60,7 @@ class Syscalls(unittest.TestCase):
                 self.notice(mock.patch.multiple(syscalls, RUN=space["RUN"], Machine=space["Machine"]))
         for old, new in (("CONSTANTS, CODE, STACK, INPUT = 0,", "CONSTANTS, CODE, STACK, INPUT = 8,"), ("parts[0]\n", "parts[0][:-8]\n"),
                          ("put(0, syscalls.RUN[imm & isa.U32](machine) or 0)", "syscalls.RUN[imm & isa.U32](machine)"),
-                         ("units = MAX_UNITS - machine.left", "units = MAX_UNITS - machine.left + 1")):
+                         ("units = limit - machine.left", "units = limit - machine.left + 1")):
             self.assertEqual(LOADER.count(old), 1, old)
             space = {"__name__": "altered"}
             exec(LOADER.replace(old, new), space)

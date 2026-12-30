@@ -17,7 +17,7 @@ FROZEN = {*frozen.SIZES, *frozen.STORE_IMM, *frozen.STORE_REG, *frozen.ALU, *(op
 
 
 def report():
-    return {"schema": "crust/cv16/instruction-inventory/v4", "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
+    return {"schema": "crust/cv16/instruction-inventory/v5", "reference": "solana-sbpf 0.27.0, verifier rules for SBPF v3",
             "accepted_by_reference": len(isa.FORMS), "run_by_cv14": len(FROZEN), "run_by_cv16": len(isa.FORMS),
             "families": {name: {"accepted": len(ops), "run_by_cv14": len(ops & FROZEN), "run_by_cv16": len(ops)}
                          for name, ops in FAMILIES.items()},
@@ -25,7 +25,7 @@ def report():
             "syscalls": {"reference": "every name that solana-syscalls 4.5.2 can register", "names": len(syscalls.NAMES), "run_by_cv16": len(syscalls.RUN),
                          "run": [n for n in syscalls.NAMES if syscalls.identifier(n) in syscalls.RUN],
                          "refused": [n for n in syscalls.NAMES if syscalls.identifier(n) not in syscalls.RUN]},
-            "unsupported_outcomes": ["division by zero", "memory faults", "syscalls that fail", "calls nested deeper than 63", "calls to outside the code", "using more than all compute units"],
+            "unsupported_outcomes": ["memory faults", "syscalls that fail, unless they cost too much", "calls nested deeper than 63", "calls to outside the code"],
             "unsupported_runtime": ["the other syscalls", "calls between programs", "heap", "log messages", "files other than v3 with one code segment and at most one of read-only data"],
             "full_runtime_execution": False, "voting": False}
 

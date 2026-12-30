@@ -1,8 +1,8 @@
 """The syscalls that the CV-16 interpreter runs. The rules come from Agave 4.5.2, and this file copies no code from it.
 
 A program names a syscall by the hash of its name. ``RUN`` holds the ones that work here, and every other one is
-refused before the program starts. A syscall that would fail in Agave raises Unsupported. Log messages are checked
-and paid for, but nobody keeps them.
+refused before the program starts. A syscall that costs too much raises Fault. One that fails in another way raises
+Unsupported. Log messages are checked and paid for, but nobody keeps them.
 """
 import hashlib
 import struct
@@ -39,6 +39,14 @@ def identifier(name):
     return total ^ total >> 16
 
 
+class Fault(Unsupported):
+    """The program stopped with an error that Agave also gives. It costs every unit that the transaction had left."""
+
+    def __init__(self, error, why):
+        super().__init__(why)
+        self.error = error
+
+
 class Machine:
     """What a syscall can use: its arguments, the memory of the program and the units that are left."""
 
@@ -47,7 +55,7 @@ class Machine:
 
     def pay(self, units):
         if units > self.left:
-            raise Unsupported("a program that uses all its units")
+            raise Fault("ComputationalBudgetExceeded", "a syscall that costs more units than are left")
         self.left -= units
 
     def place(self, at, size, store=False, aligned=1):

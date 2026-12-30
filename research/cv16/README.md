@@ -8,7 +8,7 @@ See the [manifest](../cv15/frozen-baseline.json). Keep it unchanged.
 | Capability | Current local research support | Qualification required |
 |---|---|---|
 | sBPF file handling | v3 files with one code segment, with or without read-only data | Supported loader formats and platform/version matrix |
-| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 12 of 44 syscalls | Independent review, and the outcomes that are not modelled: division by zero, memory faults, calls nested too deep, running out of units |
+| Scalar execution | All 113 instructions the reference accepts in SBPF v3, but one of them only in part: 0x85 calls functions and 12 of 44 syscalls | Independent review, and the outcomes that are not modelled: memory faults, failing syscalls, calls nested too deep |
 | Memory | Represented input account data, the stack and read-only data; not the heap | Reviewed full VM memory behavior and ordinary program-call support |
 | Runtime integration | Narrow local System and compiled inventory execution | Reviewed built-in and cross-program compatibility |
 | Transactions | Bounded signed legacy input | Supported message format, fees and compute accounting coverage |
@@ -71,7 +71,8 @@ solana-syscalls 4.5.2 can register 44 syscalls. 12 of them run here:
 
 The other 32 are refused before the program starts. They include calls between programs, program addresses,
 sysvars, return data and the other hash functions, so many real programs still do not run. Log messages are
-checked and paid for, but not kept or compared. A syscall that fails in Agave stops the run here.
+checked and paid for, but not kept or compared. A syscall that costs more than is left fails the transaction, as in
+Agave. One that fails in another way stops the run here.
 
 A v3 file can hold a segment of read-only data before its code. Programs see it at address 0. This is the
 layout of the Hello program that Crust compiles, which now runs. Files with more segments are refused.
@@ -94,7 +95,7 @@ python -m unittest research.cv16.test_instructions research.cv16.test_calls rese
 ## Returned program errors and transaction rollback
 
 CV-16 maps the Solana ABI's sentinel for `Custom(0)` to a failed instruction. A raw return value
-of zero still means success. Other high-word return values and VM faults remain unsupported.
+of zero still means success. Other high-word return values remain unsupported.
 
 The local fixture includes one successful write and five failures. It checks custom error codes,
 the failing instruction index, the payer fee, compute units, rollback of earlier writes, and
@@ -106,6 +107,29 @@ python -m research.cv16.failure_reference --agave research/cv14/m4/agave/target/
 ```
 
 See [the bounded failure receipt](failure-receipt.json).
+
+## When the virtual machine stops a program
+
+| What happens | Error in Agave and here |
+|---|---|
+| Division or remainder by zero, 32-bit and 64-bit | `ProgramFailedToComplete` |
+| No units left for the next instruction | `ProgramFailedToComplete` |
+| A syscall or a System instruction costs more than is left | `ComputationalBudgetExceeded` |
+
+- **Each of them costs every unit the transaction has left**, not only those used so far.
+- All instructions of a transaction share one budget: 200,000 units for each program instruction and 3,000 for each
+  System instruction, at most 1,400,000. So one program can use more than 200,000 if others use less.
+- The payer pays the fee. Every other change of the transaction is undone, also the writes before the fault.
+
+Requests for another budget (Compute Budget instructions) are not supported. Memory faults, other failing syscalls,
+calls nested too deep and calls to outside the code still stop the run with `Unsupported`.
+
+```bash
+python -m unittest research.cv16.test_faults
+python -m research.cv16.fault_reference --agave research/cv14/m4/agave/target/release/crust-cv14-m4-agave
+```
+
+[fault-receipt.json](fault-receipt.json) holds the results.
 
 ## Operational boundary
 
