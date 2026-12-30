@@ -2243,13 +2243,13 @@
       "title": "Test-only local market lifecycle evidence checklist"
     },
     {
-      "contributor": null,
+      "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1237",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "PO-M24-REPLAY-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Independent ARM64 Percolator runtime replay"
     },
     {
@@ -3099,5 +3099,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T22:26:47Z"
+  "snapshot": "2026-12-30T23:32:00Z"
 }
