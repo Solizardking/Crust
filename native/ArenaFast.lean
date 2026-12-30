@@ -36,12 +36,13 @@ def swap (rin rout a least : Nat) : Swap :=
     else if 2^64 ≤ rin + a then .abort
     else .done (rin + a) (rout - out) out
 
-/-- The whole program for one account that holds 24 bytes, in the published order of checks. -/
-def amm (accounts writable ixlen o0 o1 o2 o3 p0 p1 p2 p3 tag a b flag x y : Nat) : Outcome :=
+/-- The whole program for one account of any data length, in the published order of checks. -/
+def amm (accounts writable length ixlen o0 o1 o2 o3 p0 p1 p2 p3 tag a b flag x y : Nat) : Outcome :=
   let fail (code : Nat) : Outcome := ⟨some code, flag, x, y, 0, []⟩
   let aborted : Outcome := ⟨none, flag, x, y, 4, []⟩
   if accounts ≠ 1 ∨ writable ≠ 1 ∨ ixlen ≠ 24 then fail 8
   else if ¬ (o0 = p0 ∧ o1 = p1 ∧ o2 = p2 ∧ o3 = p3) then fail 2
+  else if length < 24 then fail 8
   else if tag = 0 then
     if flag ≠ 0 then fail 3
     else if a = 0 ∨ b = 0 then fail 6
@@ -261,5 +262,50 @@ macro "arena_path" : tactic => `(tactic| (
   | (repeat (first | rw [ite_eq_left (by omega)] | rw [ite_eq_right (by omega)])
      all_goals simp only [Outcome.mk.injEq, List.cons.injEq, and_true, true_and]
      all_goals omega)))
+
+
+/-- Exact 128-bit quotient helper contract for the pinned `slow_muldiv` subroutine. -/
+def muldivQ (n rout d : UInt64) : UInt64 :=
+  UInt64.ofNat (n.toNat * rout.toNat / d.toNat)
+
+theorem muldivQ_toNat (n rout d : UInt64) (h : n.toNat * rout.toNat / d.toNat < 2^64) :
+    (muldivQ n rout d).toNat = n.toNat * rout.toNat / d.toNat := by
+  simp only [muldivQ, UInt64.toNat_ofNat', Nat.mod_eq_of_lt h]
+
+/-- Arithmetic proof for Tier 2a of `slow_muldiv` (when the high 64 bits of `a * b` are 0). -/
+theorem muldiv_tier2a_eq (lo d : Nat) : (0 * 2^64 + lo) / d = lo / d := by simp
+
+/-- Arithmetic proof for Tier 2b of `slow_muldiv` (when `hi < qb = (2^64 - 1) / d`). -/
+theorem muldiv_tier2b_eq (hi lo d : Nat) (hd : 0 < d) :
+    (hi * 2^64 + lo) / d =
+      hi * ((2^64 - 1) / d) + lo / d + (hi * (2^64 - (2^64 - 1) / d * d) + lo % d) / d := by
+  have hqle : (2^64 - 1) / d * d ≤ 2^64 :=
+    Nat.le_trans (Nat.div_mul_le_self (2^64 - 1) d) (by decide)
+  have hsplit : 2^64 = (2^64 - 1) / d * d + (2^64 - (2^64 - 1) / d * d) := by omega
+  have hlo : lo = lo / d * d + lo % d := by
+    have := Nat.div_add_mod lo d
+    rw [Nat.mul_comm] at this; omega
+  have hnum : hi * 2^64 + lo =
+      (hi * (2^64 - (2^64 - 1) / d * d) + lo % d) + (hi * ((2^64 - 1) / d) + lo / d) * d := by
+    conv => lhs; rw [hsplit, hlo]
+    rw [Nat.mul_add, Nat.add_mul, Nat.mul_assoc]
+    omega
+  rw [hnum, Nat.add_mul_div_right _ _ hd]
+  omega
+
+/-- What the wide-to-slow-divide path knows before calling `slow_muldiv`. -/
+theorem wide_slow (rin a : UInt64) (h0 : (a >>> (54 : UInt64)).toNat = 0)
+    (h1 : ¬ (rin + a).toNat ≤ a.toNat) :
+    (rin + a).toNat = rin.toNat + a.toNat ∧ 0 < rin.toNat ∧ rin.toNat + a.toNat < 2^64
+    ∧ ((a * 997 + 999) / 1000).toNat = net a.toNat
+    ∧ (rin + (a * 997 + 999) / 1000).toNat = rin.toNat + net a.toNat := by
+  have := rin.toNat_lt; have := a.toNat_lt; have hn := net_le a.toNat
+  rw [UInt64.toNat_add] at h1
+  rw [UInt64.toNat_shiftRight] at h0
+  simp only [show (54 : UInt64).toNat % 64 = 54 from rfl, Nat.shiftRight_eq_div_pow] at h0
+  have hf := fee_word a (by omega)
+  have hd : (rin + (a * 997 + 999) / 1000).toNat = rin.toNat + net a.toNat := by
+    rw [UInt64.toNat_add, hf]; omega
+  exact ⟨by rw [UInt64.toNat_add]; omega, by omega, by omega, hf, hd⟩
 
 end ArenaFast

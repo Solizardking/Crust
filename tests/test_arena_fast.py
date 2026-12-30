@@ -45,8 +45,7 @@ class PathsTest(unittest.TestCase):
 
     def test_what_has_no_theorem(self):
         left = [p[2] for p in self.paths if isinstance(p[2], str)]
-        self.assertEqual((len(self.paths), left.count("the 128-bit division"), left.count("a pool of another length")), (96, 16, 1))
-        self.assertEqual(len(left), 17)
+        self.assertEqual((len(self.paths), len(left)), (331, 0))
 
     def test_instructions_of_the_two_hot_paths(self):
         swaps = [p for p in self.paths if isinstance(p[2], dict) and p[2]["code"] == 0 and "x" in p[2]["pool"]
