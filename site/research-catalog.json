@@ -1290,6 +1290,16 @@
       "title": "Reference version release-note crosswalk"
     },
     {
+      "contributor": "webski101",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1247",
+      "references": [],
+      "reward_sol": 0.25,
+      "slot_id": "CV-STATE-01",
+      "stage": "activated_pr_pending",
+      "status": "active",
+      "title": "CV-17 snapshot ingestion and persistent bank recovery"
+    },
+    {
       "contributor": "Arch1ve",
       "issue_url": "https://github.com/Solizardking/Crust/issues/811",
       "references": [
@@ -1618,13 +1628,13 @@
       "title": "Read-only catalog usability documentation"
     },
     {
-      "contributor": null,
+      "contributor": "wondxpt",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1132",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "IMP-GP-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Evidence export format"
     },
     {
@@ -1917,13 +1927,13 @@
       "title": "Crust × Metaplex: Developer onboarding"
     },
     {
-      "contributor": null,
+      "contributor": "yellowsew",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1243",
       "references": [],
       "reward_sol": 0.25,
       "slot_id": "PERF-REMATCH-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Round 4.20 independent Finance competitor replay"
     },
     {
@@ -3072,5 +3082,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T17:23:55Z"
+  "snapshot": "2026-12-30T18:32:49Z"
 }
