@@ -15,17 +15,17 @@
 <a class="skip" href="#main">Skip to the swap</a>
 <header class="frame top">
   <a href="https://crust.trade" aria-label="Crust home"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a>
-  <nav aria-label="Main"><a href="/research">Research</a><a href="https://launch.crust.trade">Launchpad</a><button type="button" class="btn" id="connect">Connect wallet</button></nav>
+  <nav aria-label="Main"><a href="/research">Research</a><a href="https://launch.crust.trade">Launchpad</a><button type="button" class="btn" id="connect" disabled>Connect wallet</button></nav>
 </header>
 <main id="main" class="frame">
   <div class="split">
     <section aria-labelledby="title">
       <p class="tag">Solana Devnet, test tokens</p>
       <h1 id="title">Swap on Crust</h1>
-      <p class="lead">A real pool on a test network. Your wallet signs each trade, and the tokens move on Devnet. They have no value.</p>
+      <p class="lead">A real pool on a test network. Test tokens have no value. Wallet actions are temporarily disabled until independent requalification of the hardened program.</p>
       <ol class="steps">
         <li><b>Set your wallet to Devnet</b> and get a little free Devnet SOL for fees at <a href="https://faucet.solana.com" rel="noopener">faucet.solana.com</a>.</li>
-        <li><b>Take test tokens.</b> <button type="button" class="link" id="tokens">Get 1,000 of each</button></li>
+        <li><b>Take test tokens.</b> <button type="button" class="link" id="tokens" disabled>Top up each token account to 1,000</button></li>
         <li><b>Swap</b>, or add them to the pool and earn its fee of 0.3%.</li>
       </ol>
       <p class="notice"><b>Not audited.</b> Never send real SOL or real tokens here.</p>
@@ -60,7 +60,7 @@
     <ul class="plain">
       <li>Nobody can take tokens out of the pool except by a swap or with shares of it. There is no administrator and no pause.</li>
       <li>One key of the project can still replace the program itself.</li>
-      <li>Anybody can take free test tokens, so the price here says nothing about real SOL.</li>
+      <li>This is a replenishable per-token-account test faucet, not a wallet or lifetime quota. It is disabled during requalification. The price here says nothing about real SOL.</li>
       <li>Nobody outside the project has reviewed it. Mainnet is a no-go.</li>
     </ul>
   </section>
