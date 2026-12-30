@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-30T23:32:00Z",
+  "updated_at": "2026-12-30T23:35:40Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -3852,6 +3852,20 @@
       "comments": 0,
       "updated_at": "2026-12-30T18:09:09Z",
       "last_comment": null,
+      "linked_prs": []
+    },
+    "1242": {
+      "title": "[Bounty Proposal][Docs] Korean (ko) docs translation: GETTING_STARTED.ko.md + FIVE-MINUTES.ko.md — 0.25 SOL",
+      "url": "https://github.com/Solizardking/Crust/issues/1242",
+      "state": "open",
+      "labels": [],
+      "comments": 5,
+      "updated_at": "2026-12-30T23:23:58Z",
+      "last_comment": {
+        "author": "Evan7452",
+        "created_at": "2026-12-30T23:23:58Z",
+        "url": "https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237894067"
+      },
       "linked_prs": []
     }
   },
@@ -9556,6 +9570,31 @@
       "claim_require_star_and_fork": true,
       "pr_url": "https://github.com/Solizardking/Crust/pull/1259",
       "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/1247#issuecomment-8235104092"
+    },
+    {
+      "slot_id": "DOCS-KO-01",
+      "issue": 1242,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1242",
+      "round": 41,
+      "title": "Korean onboarding quickstart and five-minute guide translation",
+      "scope": "Translate GETTING_STARTED.md and docs/FIVE-MINUTES.md into docs/i18n/GETTING_STARTED.ko.md and docs/i18n/FIVE-MINUTES.ko.md; update only Korean metadata in docs/i18n-status.json, preserve parity for commands, safety notes, links and identifiers, run docs_parity_gate.py and record pinned hashes, DCO and AI disclosure. Label translation status accurately; independent review before acceptance. Existing Korean README excluded.",
+      "contributor": "Evan7452",
+      "contributor_id": 299494493,
+      "contributor_x": null,
+      "status": "active",
+      "stage": "activated_pr_pending",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": true,
+      "reward_label": "0.25 SOL (or USDC equivalent)",
+      "deadline": null,
+      "activated_at": "2026-12-30T23:35:40Z",
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Owner approved one 0.25 SOL-equivalent commitment and individual activation on 2026-12-30; unpaid, not escrowed. No work deadline imposed; earned rewards do not expire. Contributor scope and star self-attestation: https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237782643. Public fork confirmed by https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237894067 and independently verified public. Zero prior active slots; no work before merged activation ledger. No payout or private wallet details requested.",
+      "claim_require_star_and_fork": true
     }
   ],
   "sync_source": "github:Solizardking/Crust"

@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-30T23:32:00Z",
+  "snapshot": "2026-12-30T23:35:40Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -967,6 +967,20 @@
           "references": [
             "https://github.com/Solizardking/Crust/issues/820#issuecomment-8158515282"
           ]
+        }
+      ],
+      "community_entries": []
+    },
+    {
+      "github": "Evan7452",
+      "bounties": [
+        {
+          "slot_id": "DOCS-KO-01",
+          "title": "Korean onboarding quickstart and five-minute guide translation",
+          "issue": "https://github.com/Solizardking/Crust/issues/1242",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": []
         }
       ],
       "community_entries": []
