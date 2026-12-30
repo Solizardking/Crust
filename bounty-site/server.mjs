@@ -8,7 +8,7 @@ import { promisify } from "node:util";
 import { gzip } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createClaims } from "./claims.mjs";
-import { listContributors, renderBoardSvg } from "./contributors.mjs";
+import { listContributors, publicLedgerVersion, renderBoardSvg } from "./contributors.mjs";
 import { createClaimVerifier, parseClaimQuery, renderClaimBadgeSvg } from "./verify-claim.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -430,7 +430,7 @@ export function createServer(opts = {}) {
       if (p === "/api/contributors" && (req.method === "GET" || req.method === "HEAD")) {
         await board.ensure();
         const contributors = listContributors(board.state.ledger);
-        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
+        return sendJson(req, res, 200, { last_sync: board.state.lastSync, ledger_updated_at: board.state.ledger.updated_at ?? null, ledger_version: publicLedgerVersion(board.state.ledger), source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
       }
 
       // The README embeds this. GitHub's image proxy keeps a copy unless it is told not to.
