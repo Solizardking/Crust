@@ -1,0 +1,46 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crust.trade/schema/catalog-evidence-manifest-v1",
+  "title": "Crust catalog evidence export manifest v1",
+  "description": "A reproducible checksum and source-pin manifest for one canonical catalog-evidence export.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "payload", "record_count", "source_count", "sources"],
+  "properties": {
+    "format": {"const": "crust.catalog-evidence-manifest/v1"},
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["file", "sha256", "bytes"],
+      "properties": {
+        "file": {"const": "catalog-evidence.json"},
+        "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "bytes": {"type": "integer", "minimum": 1}
+      }
+    },
+    "record_count": {"type": "integer", "minimum": 1, "maximum": 50},
+    "source_count": {"type": "integer", "minimum": 1, "maximum": 400},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 400,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "title", "url", "revision", "sha256", "locator"],
+        "properties": {
+          "source_id": {"type": "string", "pattern": "^[A-Z][A-Z0-9-]{2,63}$"},
+        "title": {"type": "string", "minLength": 1, "maxLength": 200, "pattern": "^\\S(?:[^\\u0000-\\u001F\\u007F]*\\S)?$"},
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "pattern": "^https://github\\.com/[^/]+/[^/]+/(blob|tree)/[0-9a-f]{40}/[^?#]+$"
+        },
+          "revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+          "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "locator": {"type": "string", "pattern": "^(lines? [1-9][0-9]*(?:-[1-9][0-9]*)?|section \\S(?:[^\\u0000-\\u001F\\u007F]*\\S)?)$", "maxLength": 140}
+        }
+      }
+    }
+  }
+}

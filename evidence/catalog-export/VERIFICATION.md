@@ -1,0 +1,45 @@
+# Verification record
+
+**Scope:** IMP-GP-02 — deterministic offline export for fictional catalog evidence labels and public source citations only.
+
+**Base revision used for public source pins:** `fb42a3107ad24c966e8c2e6989fc271030635550`.
+**Runtime used for the recorded checks:** Python 3.12.10 on Windows PowerShell.
+
+## Acceptance checklist
+
+- [x] Separate, versioned JSON Schema for catalog labels; the existing `solana-evidence/v1` record schema is unchanged.
+- [x] Canonical ordering for records and citations, stable UTF-8 JSON serialization, and committed golden export files.
+- [x] Exact public Git commit links, source file SHA-256 metadata, and line locators for all three sample citations.
+- [x] Offline manifest containing the payload filename, exact byte count, payload SHA-256, record/source counts, and pinned source references.
+- [x] CLI verification checks canonical bytes, payload checksum, source-pin manifest equality, and tamper detection.
+- [x] Synthetic fixtures only; no live records, network access, market signals, financial calculations, API integration, signing, deployment, or trading code.
+- [x] Limitations documented in `README.md`; AI assistance disclosed in `AI-DISCLOSURE.md`.
+- [ ] Independent human review — pending; see `INDEPENDENT-REVIEW.md`.
+- [ ] Contributor DCO sign-off — pending; no `Signed-off-by` attestation is claimed by this verification record.
+
+## Commands and results
+
+| Command | Result |
+| --- | --- |
+| `python -m unittest tests.test_catalog_evidence_export -v` | 8 tests passed, including byte-for-byte comparison with both committed golden files. |
+| `python scripts/catalog_evidence_export.py export --input evidence/catalog-export/fixtures/input.json --out-dir evidence/catalog-export/expected` | Exported 2 records and 3 sources. |
+| `python scripts/catalog_evidence_export.py verify --payload evidence/catalog-export/expected/catalog-evidence.json --manifest evidence/catalog-export/expected/manifest.json` | Verified 2 records and 3 sources. |
+| `python -m json.tool evidence/catalog-export/catalog-evidence-v1.schema.json` | Valid JSON. |
+| `python -m json.tool evidence/catalog-export/catalog-evidence-manifest-v1.schema.json` | Valid JSON. |
+| `git diff --check` | No whitespace errors. |
+| `python -m unittest tests.test_evidence_set tests.test_evidence_catalog -v` | 12 tests passed; 3 dependency-gated tests skipped because Lean and `z3-solver` are not installed in this environment. |
+| `python -m compileall -q scripts/catalog_evidence_export.py tests/test_catalog_evidence_export.py` | Passed. |
+
+The golden payload is **2,195 bytes** with SHA-256 `8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864`. The committed `expected/manifest.json` records the same digest and byte count. The focused and related regression suites were run after the final code and golden-output test changes; no full repository test-suite pass is claimed.
+
+## Source pin checks
+
+The three fixture source digests were computed from the corresponding checked-out source files at the pinned base revision:
+
+| Source | Revision-pinned link | SHA-256 |
+| --- | --- | --- |
+| `CONTRIBUTING.md` | [lines 34–42](https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/CONTRIBUTING.md#L34-L42) | `2b534f648c4ffd9ec974442efa36ab7348bc30c0e86604450d37b9dd319a8cf7` |
+| `evidence/README.md` | [lines 6–11](https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/evidence/README.md#L6-L11) | `b48aa0298d279abb4f2cbc680188563a326e319c578d0dfa2407df67bff81080` |
+| `evidence/evidence-v1.schema.json` | [lines 1–8](https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/evidence/evidence-v1.schema.json#L1-L8) | `21ae05d8f044697ef0dbb87856b5b2bb1111a3add09daa22af13d72ad27d63fe` |
+
+The exporter does not download or independently authenticate those source files. A reviewer should reproduce the source-file hashes against the immutable URLs and record the result in `INDEPENDENT-REVIEW.md`.

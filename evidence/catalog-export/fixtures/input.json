@@ -1,0 +1,47 @@
+{
+  "format": "crust.catalog-evidence/v1",
+  "records": [
+    {
+      "label_id": "CAT-WORKFLOW-001",
+      "label": "Contribution workflow reference",
+      "category": "documentation",
+      "summary": "Synthetic catalog label showing how a public contribution guide can be cited at an immutable source revision.",
+      "citations": [
+        {
+          "source_id": "SRC-EVIDENCE-README",
+          "title": "Crust evidence records overview",
+          "url": "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/evidence/README.md",
+          "revision": "fb42a3107ad24c966e8c2e6989fc271030635550",
+          "sha256": "b48aa0298d279abb4f2cbc680188563a326e319c578d0dfa2407df67bff81080",
+          "locator": "lines 6-11"
+        },
+        {
+          "source_id": "SRC-CONTRIBUTING",
+          "title": "Crust contribution guide",
+          "url": "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/CONTRIBUTING.md",
+          "revision": "fb42a3107ad24c966e8c2e6989fc271030635550",
+          "sha256": "2b534f648c4ffd9ec974442efa36ab7348bc30c0e86604450d37b9dd319a8cf7",
+          "locator": "lines 34-42"
+        }
+      ],
+      "notes": ["Fictional example only; this label is not an assessment of a live project or service."]
+    },
+    {
+      "label_id": "CAT-SCHEMA-001",
+      "label": "Evidence schema reference",
+      "category": "specification",
+      "summary": "Synthetic catalog label demonstrating a citation to a versioned schema file in the public repository.",
+      "citations": [
+        {
+          "source_id": "SRC-EVIDENCE-SCHEMA",
+          "title": "Solana evidence record JSON Schema",
+          "url": "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/evidence/evidence-v1.schema.json",
+          "revision": "fb42a3107ad24c966e8c2e6989fc271030635550",
+          "sha256": "21ae05d8f044697ef0dbb87856b5b2bb1111a3add09daa22af13d72ad27d63fe",
+          "locator": "lines 1-8"
+        }
+      ],
+      "notes": ["This citation demonstrates source pinning; the v1 catalog format is separate from solana-evidence/v1."]
+    }
+  ]
+}

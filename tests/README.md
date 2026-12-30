@@ -20,6 +20,7 @@ python3 -m unittest discover -s conformance/tests -p 'check_*.py' -v
 | `test_rootbit*.py`, `test_client_gen.py`, `test_x402_*.py` | ABI and interoperability |
 | `test_studio*.py`, `test_crustcli.py` | Developer experience |
 | `test_alpha.py`, `test_ml.py` | Checked numerical and training workflows |
+| `test_catalog_evidence_export.py` | Deterministic offline export of fictional catalog labels and pinned source citations |
 
 Optional dependencies and platform tools are intentionally not bundled. Use
 `requirements-pq.txt` for PQ tests and `native/requirements-replay.txt` for

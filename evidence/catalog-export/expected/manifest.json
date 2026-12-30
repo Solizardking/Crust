@@ -1,0 +1,36 @@
+{
+  "format": "crust.catalog-evidence-manifest/v1",
+  "payload": {
+    "bytes": 2195,
+    "file": "catalog-evidence.json",
+    "sha256": "8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864"
+  },
+  "record_count": 2,
+  "source_count": 3,
+  "sources": [
+    {
+      "locator": "lines 34-42",
+      "revision": "fb42a3107ad24c966e8c2e6989fc271030635550",
+      "sha256": "2b534f648c4ffd9ec974442efa36ab7348bc30c0e86604450d37b9dd319a8cf7",
+      "source_id": "SRC-CONTRIBUTING",
+      "title": "Crust contribution guide",
+      "url": "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/CONTRIBUTING.md"
+    },
+    {
+      "locator": "lines 6-11",
+      "revision": "fb42a3107ad24c966e8c2e6989fc271030635550",
+      "sha256": "b48aa0298d279abb4f2cbc680188563a326e319c578d0dfa2407df67bff81080",
+      "source_id": "SRC-EVIDENCE-README",
+      "title": "Crust evidence records overview",
+      "url": "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/evidence/README.md"
+    },
+    {
+      "locator": "lines 1-8",
+      "revision": "fb42a3107ad24c966e8c2e6989fc271030635550",
+      "sha256": "21ae05d8f044697ef0dbb87856b5b2bb1111a3add09daa22af13d72ad27d63fe",
+      "source_id": "SRC-EVIDENCE-SCHEMA",
+      "title": "Solana evidence record JSON Schema",
+      "url": "https://github.com/Solizardking/Crust/blob/fb42a3107ad24c966e8c2e6989fc271030635550/evidence/evidence-v1.schema.json"
+    }
+  ]
+}
