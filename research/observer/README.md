@@ -35,6 +35,9 @@ Without a setting it uses the public server, `api.devnet.solana.com`. That serve
 
 To follow every block, put the address of your own devnet RPC endpoint in `OBSERVER_RPC_URL` and allow a higher `--rate`. The address can contain an access key, so the observer never logs or shows it.
 
+If your paid RPC endpoint hits a billing or quota limit (HTTP 402/403), you can configure an opt-in fallback endpoint via `OBSERVER_FALLBACK_RPC_URL` (or set `OBSERVER_FALLBACK_TO_PUBLIC=1` to fall back to `api.devnet.solana.com`). The observer never forwards `OBSERVER_TATUM_API_KEY` to the fallback server, reports the fallback state honestly in `/status.json`, and retries the primary every five minutes to recover automatically.
+
+
 ## What it checks
 
 | Check | How |
