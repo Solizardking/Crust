@@ -1,0 +1,106 @@
+"""Conservative, crash-durable fee reservations for one Devnet keeper wallet.
+
+Unknown submissions remain reserved across UTC days until finalized transaction
+metadata is available. No timeout or missing status alone releases a reservation.
+"""
+from contextlib import contextmanager
+from datetime import datetime, timezone
+import os
+import sqlite3
+
+
+class BudgetError(ValueError):
+    pass
+
+
+class Fees:
+    def __init__(self, path, identity, cap, *, initialize=False, carry_in=0):
+        self.db = sqlite3.connect(path, timeout=10, isolation_level=None)
+        os.chmod(path, 0o600)
+        self.db.execute('PRAGMA journal_mode=DELETE')
+        self.db.execute('PRAGMA synchronous=FULL')
+        self.cap = cap
+        try:
+            self._initialize(identity, initialize, carry_in)
+        except BaseException:
+            self.db.close()
+            raise
+
+    def _initialize(self, identity, initialize, carry_in):
+        cap = self.cap
+        with self.write():
+            self.db.execute('CREATE TABLE IF NOT EXISTS identity (wallet TEXT PRIMARY KEY, cap INTEGER NOT NULL)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS fees (signature TEXT PRIMARY KEY, reserved INTEGER NOT NULL, fee INTEGER, day TEXT)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS carry (day TEXT PRIMARY KEY, amount INTEGER NOT NULL)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS fault (reason TEXT NOT NULL)')
+            row = self.db.execute('SELECT wallet, cap FROM identity').fetchone()
+            if row is None:
+                if not initialize or type(carry_in) is not int or not 0 <= carry_in <= cap:
+                    raise BudgetError('fee journal uninitialized: owner reconciliation required')
+                self.db.execute('INSERT INTO identity VALUES (?,?)', (identity, cap))
+                self.db.execute('INSERT INTO carry VALUES (?,?)', (self.today(), carry_in))
+            elif row != (identity, cap):
+                raise BudgetError('fee journal wallet or cap mismatch')
+
+    @staticmethod
+    def today():
+        return datetime.now(timezone.utc).date().isoformat()
+
+    @contextmanager
+    def write(self):
+        self.db.execute('BEGIN IMMEDIATE')
+        try:
+            yield
+        except BaseException:
+            self.db.rollback()
+            raise
+        else:
+            self.db.commit()
+
+    def totals(self, day=None):
+        day = day or self.today()
+        settled, pending = self.db.execute('SELECT COALESCE(SUM(CASE WHEN day=? THEN fee ELSE 0 END),0), COALESCE(SUM(CASE WHEN fee IS NULL THEN reserved ELSE 0 END),0) FROM fees', (day,)).fetchone()
+        carry = self.db.execute('SELECT amount FROM carry WHERE day=?', (day,)).fetchone()
+        return settled + (carry[0] if carry else 0), pending
+
+    def pending(self, limit=256):
+        return [row[0] for row in self.db.execute('SELECT signature FROM fees WHERE fee IS NULL ORDER BY rowid LIMIT ?', (limit,))]
+
+    def reserve(self, signature, bound):
+        if type(bound) is not int or not 0 < bound <= self.cap or not isinstance(signature, str) or not signature:
+            raise BudgetError('invalid fee reservation')
+        with self.write():
+            if self.db.execute('SELECT 1 FROM fault').fetchone():
+                raise BudgetError('fee journal fault: owner reconciliation required')
+            row = self.db.execute('SELECT 1 FROM fees WHERE signature=?', (signature,)).fetchone()
+            if row:
+                return False  # never create a new spend or resend from a prior process
+            if sum(self.totals()) + bound > self.cap:
+                raise BudgetError('spent or reserved the most for today')
+            self.db.execute('INSERT INTO fees(signature,reserved) VALUES (?,?)', (signature, bound))
+        return True
+
+    def settle(self, signature, fee, block_time):
+        if type(fee) is not int or fee < 0 or type(block_time) is not int or block_time < 0:
+            raise BudgetError('invalid finalized fee metadata')
+        day = datetime.fromtimestamp(block_time, timezone.utc).date().isoformat()
+        if day > self.today():
+            raise BudgetError('finalized fee timestamp in future')
+        exceeded = False
+        with self.write():
+            row = self.db.execute('SELECT reserved, fee, day FROM fees WHERE signature=?', (signature,)).fetchone()
+            if not row:
+                raise BudgetError('unreserved signature')
+            if row[1] is not None:
+                if row[1:] != (fee, day):
+                    raise BudgetError('inconsistent finalized fee metadata')
+                return
+            if fee > row[0]:
+                self.db.execute('INSERT INTO fault VALUES (?)', ('finalized fee exceeded reservation',))
+                exceeded = True
+            self.db.execute('UPDATE fees SET fee=?, day=? WHERE signature=?', (fee, day, signature))
+        if exceeded:
+            raise BudgetError('finalized fee exceeded reservation: owner reconciliation required')
+
+    def close(self):
+        self.db.close()

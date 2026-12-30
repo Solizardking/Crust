@@ -21,6 +21,7 @@ import urllib.request
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent.parent / "m27")]
+from fees import Fees, BudgetError
 import positions                                                                                                    # noqa: E402
 from solders.hash import Hash                                                                                       # noqa: E402
 from solders.keypair import Keypair                                                                                 # noqa: E402
@@ -99,11 +100,31 @@ class Link:
 
 
 class Operator:
-    def __init__(self, link, names):
+    def __init__(self, link, names, fees):
         self.link, self.names, self.feed = link, names, Pubkey.from_string(names["feed"])
         traders = [(Public(names[side]), Public(names[f"{side}_book"]), None) for side in ("long", "short")] + [(link.payer, Public(names["keeper"]), None)]
         self.desk = positions.Desk(link, Pubkey.from_string(names["program"]), Pubkey.from_string(names["market"]), Pubkey.from_string(names["mint"]), traders)
-        self.spent, self.day = 0, None
+        self.fees = fees
+
+    @property
+    def spent(self):
+        return sum(self.fees.totals())  # settled fees plus all unresolved reservations
+
+    def reconcile(self, limit=256):
+        signatures = self.fees.pending(limit)
+        if not signatures:
+            return
+        statuses = self.link.rpc("getSignatureStatuses", signatures, {"searchTransactionHistory": True})["value"]
+        if len(statuses) != len(signatures):
+            raise BudgetError("invalid fee status response")
+        for sig, status in zip(signatures, statuses):
+            if not isinstance(status, dict) or status.get("confirmationStatus") != "finalized":
+                continue
+            tx = self.link.rpc("getTransaction", sig, {"commitment": "finalized", "encoding": "json", "maxSupportedTransactionVersion": 0})
+            if isinstance(tx, dict) and isinstance(tx.get("meta"), dict) and tx.get("blockTime") is not None:
+                if tx.get("transaction", {}).get("signatures", [None])[0] != sig:
+                    raise BudgetError("finalized transaction identity mismatch")
+                self.fees.settle(sig, tx["meta"].get("fee"), tx["blockTime"])
 
     def check(self):
         if self.link.rpc("getGenesisHash") != GENESIS:
@@ -123,7 +144,9 @@ class Operator:
         confirmed = 0
         for poll in range(CONFIRM_POLLS):
             statuses = self.link.rpc("getSignatureStatuses", signatures, {"searchTransactionHistory": False})["value"]
-            confirmed = sum(isinstance(s, dict) and s.get("confirmationStatus") in ("confirmed", "finalized") for s in statuses)
+            if len(statuses) != len(signatures):
+                raise BudgetError("invalid confirmation response")
+            confirmed = sum(isinstance(s, dict) and s.get("confirmationStatus") in ("confirmed", "finalized") and "err" in s and s["err"] is None for s in statuses)
             if confirmed == len(signatures):
                 break
             if poll + 1 < CONFIRM_POLLS:
@@ -131,25 +154,34 @@ class Operator:
         return confirmed
 
     def send(self, counts):
-        """One transaction for the known lag, then single cranks closely behind it. Counts spend only for confirmed transactions."""
+        """Reserve every exact signed transaction before submission; settle finalized fees separately."""
         latest = Hash.from_string(self.link.rpc("getLatestBlockhash", {"commitment": "confirmed"})["value"]["blockhash"])
         signatures = []
         for number, count in enumerate(counts):
             budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(60_000 + 70_000 * count - number)]    # the number makes each one another transaction
             message = Message.new_with_blockhash([*budget, *[self.desk.crank_instruction(self.feed, 2)] * count], self.link.payer.pubkey(), latest)
             tx = Transaction([self.link.payer], message, latest)
-            sig = self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True})
-            signatures.append(sig if isinstance(sig, str) else str(tx.signatures[0]))
+            sig = str(tx.signatures[0])
+            quoted = self.link.rpc("getFeeForMessage", base64.b64encode(bytes(message)).decode(), {"commitment": "confirmed"})["value"]
+            if type(quoted) is not int or quoted < 0:
+                raise BudgetError("fee quote unavailable")
+            bound = max(FEE, quoted)
+            if self.link.balance() < FLOOR + self.fees.totals()[1] + bound:
+                raise BudgetError("insufficient unreserved test SOL")
+            if not self.fees.reserve(sig, bound):
+                continue
+            result = self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True})
+            if result != sig:
+                raise BudgetError("RPC returned unexpected signature; reservation retained")
+            signatures.append(sig)
             time.sleep(GAP)
         confirmed = self.confirm(signatures)
-        self.spent += FEE * confirmed
+        self.reconcile()
         return confirmed
 
     def round(self):
         """Cranks until a trade would pass. Returns what a trade got before and after, and why it stopped early, if it did."""
-        today = time.strftime("%Y-%m-%d", time.gmtime())
-        if today != self.day:
-            self.day, self.spent = today, 0
+        self.reconcile()
         before = self.would_pass()
         turn = 0
         for _ in range(MAX_ITERATIONS):
@@ -196,9 +228,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--rounds", type=int, help="stop after so many")
+    parser.add_argument("--initial-reserved-today", type=int, help="owner-reconciled conservative carry-in for existing wallet without journal")
     args = parser.parse_args()
+    existing = (args.data / "wallet.json").exists()
+    journal = args.data / "fees.sqlite3"
+    if existing and not journal.exists() and args.initial_reserved_today is None:
+        parser.error("existing wallet has no fee journal; stop old keeper and reconcile prior fees before migration")
     link = Link(wallet(args.data))
-    operator, say = Operator(link, json.loads((HERE / "market.json").read_text())), lambda **what: print(json.dumps(what), flush=True)
+    if link.rpc("getGenesisHash") != GENESIS:
+        raise SystemExit("this is not Devnet")
+    fees = Fees(journal, GENESIS + ":" + str(link.payer.pubkey()), MOST_A_DAY, initialize=not existing or args.initial_reserved_today is not None, carry_in=args.initial_reserved_today or 0)
+    operator, say = Operator(link, json.loads((HERE / "market.json").read_text()), fees), lambda **what: print(json.dumps(what), flush=True)
     say(wallet=str(link.payer.pubkey()), market=operator.names["market"])
     state = {"wallet": str(link.payer.pubkey()), "tick": time.time(), "rounds": 0, "open_after": 0, "errors": 0}
     serve(state, int(os.environ.get("PORT", "8080")))
@@ -208,10 +248,10 @@ def main():
         begun, state["tick"] = time.monotonic(), time.time()
         try:
             before, after, why = operator.round()
-            state.update(rounds=state["rounds"] + 1, open_after=state["open_after"] + (after is None), last={"before": before, "after": after, "why": why}, spent_today=operator.spent)
+            state.update(rounds=state["rounds"] + 1, open_after=state["open_after"] + (after is None), last={"before": before, "after": after, "why": why}, spent_today=operator.spent, settled_today=operator.fees.totals()[0], pending_reserved=operator.fees.totals()[1])
             wait = EVERY if why is None and after is None else 60
         except (OSError, Refused, ValueError, KeyError, struct.error) as error:
-            state.update(errors=state["errors"] + 1, last_error=f"{type(error).__name__}: {str(error)[:200]}")
+            state.update(errors=state["errors"] + 1, last_error=f"{type(error).__name__}: {str(error)[:200]}", spent_today=operator.spent, settled_today=operator.fees.totals()[0], pending_reserved=operator.fees.totals()[1])
             wait = min(300, 2 * wait)
         if time.monotonic() - told > 300 or state["rounds"] <= 3 or wait > EVERY:
             told = time.monotonic()
