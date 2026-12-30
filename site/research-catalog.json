@@ -1937,11 +1937,14 @@
     {
       "contributor": "yellowsew",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1243",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1284",
+        "https://github.com/Solizardking/Crust/issues/1243#issuecomment-8236602304"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PERF-REMATCH-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Round 4.20 independent Finance competitor replay"
     },
     {
@@ -3096,5 +3099,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T22:10:07Z"
+  "snapshot": "2026-12-30T22:26:47Z"
 }
