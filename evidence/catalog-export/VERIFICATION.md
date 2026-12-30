@@ -15,7 +15,7 @@
 - [x] Synthetic fixtures only; no live records, network access, market signals, financial calculations, API integration, signing, deployment, or trading code.
 - [x] Limitations documented in `README.md`; AI assistance disclosed in `AI-DISCLOSURE.md`.
 - [ ] Independent human review — pending; see `INDEPENDENT-REVIEW.md`.
-- [ ] Contributor DCO sign-off — pending; no `Signed-off-by` attestation is claimed by this verification record.
+- [x] Contributor DCO sign-off — recorded in the contribution commit using `git commit -s`; the commit trailer identifies the contributor as Abbas Shiri.
 
 ## Commands and results
 
@@ -30,7 +30,7 @@
 | `python -m unittest tests.test_evidence_set tests.test_evidence_catalog -v` | 12 tests passed; 3 dependency-gated tests skipped because Lean and `z3-solver` are not installed in this environment. |
 | `python -m compileall -q scripts/catalog_evidence_export.py tests/test_catalog_evidence_export.py` | Passed. |
 
-The golden payload is **2,195 bytes** with SHA-256 `8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864`. The committed `expected/manifest.json` records the same digest and byte count. The focused and related regression suites were run after the final code and golden-output test changes; no full repository test-suite pass is claimed.
+The golden payload is **2,195 bytes** with SHA-256 `8a25fd146c0fef1731b8a3864824e9bbf913f1dd4c5a8fb0a941a7540c8b5864`. The committed `expected/manifest.json` records the same digest and byte count. The focused and related regression suites were run after the final code and golden-output test changes. The contribution commit carries the DCO sign-off trailer; no full repository test-suite pass is claimed.
 
 ## Source pin checks
 
