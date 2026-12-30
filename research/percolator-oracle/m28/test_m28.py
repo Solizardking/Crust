@@ -1,0 +1,158 @@
+"""The answers of Pyth's server here are built from the signed prices that M27 recorded. No network and no key are needed."""
+import hashlib
+import io
+import json
+import os
+from pathlib import Path
+import struct
+import sys
+import unittest
+from unittest import mock
+import urllib.error
+
+HERE = Path(__file__).resolve().parent
+sys.path[:0] = [str(HERE), str(HERE.parent / "m23"), str(HERE.parents[2] / "sdk" / "python"), str(HERE.parents[2])]
+import evidence                                                                                                     # noqa: E402
+import sources                                                                                                   # noqa: E402
+import hermes                                                                                                       # noqa: E402
+from evidence import Refused                                                                                        # noqa: E402
+
+PRICES = json.loads((HERE.parent / "m27" / "rehearsal.json").read_text())["signed_prices"]
+FIRST, SECOND = PRICES["first"], PRICES["second"]
+SIGNERS = hermes.known_signers()
+
+
+def blob(parts, head=b"PNAU\1\0\0\0", count=1):
+    write, post = bytes.fromhex(parts["write_encoded_vaa"]), bytes.fromhex(parts["post_update"])
+    size = struct.unpack_from("<I", post, 8)[0]
+    path = post[16 + size:-1]
+    return head + struct.pack(">H", len(write) - 16) + write[16:] + bytes([count]) + struct.pack(">H", size) + post[12:12 + size] + bytes([len(path) // 20]) + path
+
+
+def answer(data):
+    return json.dumps({"binary": {"encoding": "hex", "data": [data.hex()]}}).encode()
+
+
+TEXTS = {name: (HERE / f"{name}.json").read_bytes() for name in ("chainlink-devnet", "pyth-mainnet")}
+RECORDS = {name: json.loads(text) for name, text in TEXTS.items()}
+REPLAY, SOAK = (json.loads((HERE / name).read_text()) for name in ("sources.json", "soak-mainnet.json"))
+
+
+class Sources(unittest.TestCase):
+    def test_the_records_are_the_ones_that_were_replayed(self):
+        self.assertEqual({name: hashlib.sha256(text).hexdigest() for name, text in TEXTS.items()}, {name: source["record_sha256"] for name, source in REPLAY["sources"].items()})
+        build = json.loads((HERE.parent / "m27" / "build.json").read_text())["v3"]
+        self.assertEqual((REPLAY["elf"], SOAK["elf"]), (build, build))
+
+    def test_the_ages_from_the_raw_accounts(self):
+        for name, record in RECORDS.items():
+            reads, before = list(sources.reads(record)), (0, 0)
+            for slot, now, data in reads:
+                self.assertEqual(data[:8].hex(), {"chainlink-devnet": "60b3454280814975", "pyth-mainnet": "22f123639d7ef4cd"}[name])
+                self.assertTrue(before[0] <= slot and before[1] <= sources.published(data))
+                before = slot, sources.published(data)
+            while reads[0][1] - sources.published(reads[0][2]) > 30:
+                reads.pop(0)
+            ages = [now - sources.published(data) for _, now, data in reads]
+            self.assertGreaterEqual(min(ages), 0)
+            for run in REPLAY["sources"][name]["runs"]:
+                self.assertEqual((run["reads"], run["age_seconds"]), (len(reads), {"least": min(ages), "most": max(ages)}))
+                self.assertLessEqual(run["answers"]["open"], len(reads))
+
+    def test_open_time(self):
+        chainlink, pyth = ({run["operator_every_seconds"]: run for run in REPLAY["sources"][name]["runs"]} for name in RECORDS)
+        self.assertEqual({every: run["answers"] for every, run in chainlink.items() if every <= 20}, {every: {"open": len(RECORDS["chainlink-devnet"]["rows"])} for every in (2, 8, 20)})
+        self.assertEqual(set(chainlink[40]["answers"]), {"27", "open"})            # the pause of M27 is still there
+        self.assertLess(max(run["open_percent"] for run in pyth.values()), 60)
+        for run in [*chainlink.values(), *pyth.values(), {**SOAK, "reads": SOAK["asked"]}]:
+            self.assertEqual(sum(run["answers"].values()), run["reads"])
+            self.assertEqual(run["open_percent"], round(100 * run["answers"]["open"] / run["reads"], 1))
+
+    def test_every_wrong_account_was_refused(self):
+        answers = {row["name"]: row["answer"] for row in REPLAY["refusals"]}
+        passed = {"the report when it is 30 seconds old", "trade when it is 30 seconds old"}
+        self.assertEqual({name for name, answer in answers.items() if answer is None}, passed)
+        self.assertEqual(len(answers), 14)
+
+
+class M28(unittest.TestCase):
+    def check(self, parts, now, **more):
+        return hermes.checked(hermes.unpack(answer(blob(parts))), *SIGNERS, now, **more)
+
+    def test_an_answer_becomes_the_bytes_that_the_programs_took(self):
+        for parts in (FIRST, SECOND):
+            found = self.check(parts, parts["publish_time"] + 3)
+            self.assertEqual([found[k] for k in ("write_encoded_vaa", "post_update", "publish_time")], [parts[k] for k in ("write_encoded_vaa", "post_update", "publish_time")])
+            self.assertGreaterEqual(len(found["signers"]), 3)
+
+    def test_age_and_order(self):
+        at = FIRST["publish_time"]
+        self.check(FIRST, at + 10, after=at - 1)
+        self.check(FIRST, at - 5)
+        for now, after in ((at + 11, 0), (at - 6, 0), (at, at), (at, at + 1)):
+            with self.assertRaises(Refused):
+                self.check(FIRST, now, after=after)
+
+    def test_every_changed_byte_is_refused(self):
+        data = blob(FIRST)
+        for at in range(len(data)):
+            if at == 5:                                                 # the minor version, which may grow
+                continue
+            changed = bytearray(data)
+            changed[at] ^= 1
+            with self.subTest(at), self.assertRaises(Refused):
+                hermes.checked(hermes.unpack(answer(bytes(changed))), *SIGNERS, FIRST["publish_time"])
+
+    def test_every_cut_and_every_addition_is_refused(self):
+        data = blob(FIRST)
+        for wrong in [data[:n] for n in range(len(data))] + [data + b"\0", blob(FIRST, count=0), blob(FIRST, count=2)]:
+            with self.assertRaises(Refused):
+                hermes.checked(hermes.unpack(answer(wrong)), *SIGNERS, FIRST["publish_time"])
+        for body in (b"", b"[]", b"{}", b"null", b'{"binary":{"encoding":"base64","data":["AA=="]}}', b'{"binary":{"encoding":"hex","data":[]}}', b'{"binary":{"encoding":"hex","data":["zz"]}}', b"\xff"):
+            with self.subTest(body), self.assertRaises(Refused):
+                hermes.unpack(body)
+
+    def test_a_mix_of_two_prices_is_refused(self):
+        with self.assertRaises(Refused):
+            self.check({**FIRST, "post_update": SECOND["post_update"]}, SECOND["publish_time"])
+
+    def test_it_waits_for_a_new_price(self):
+        now = [SECOND["publish_time"] + 1.0]
+        answers = [answer(blob(FIRST)), OSError(), urllib.error.HTTPError(hermes.URL, 429, "", {}, None), answer(blob(SECOND))]
+
+        def read():
+            found = answers.pop(0)
+            if isinstance(found, Exception):
+                raise found
+            return found
+        waited = []
+        sleep = lambda seconds: (waited.append(seconds), now.__setitem__(0, now[0] + seconds))
+        found = hermes.newest(*SIGNERS, after=FIRST["publish_time"], max_age=20, read=read, clock=lambda: now[0], sleep=sleep)
+        self.assertEqual((found["publish_time"], waited), (SECOND["publish_time"], [1, 1, 10]))
+        with self.assertRaises(Refused):
+            hermes.newest(*SIGNERS, read=lambda: answer(blob(FIRST)), clock=lambda: now[0], sleep=sleep)
+
+    def test_a_refused_key_stops_at_once(self):
+        for code in (401, 403):
+            def read():
+                raise urllib.error.HTTPError(hermes.URL, code, "", {}, None)
+            with self.assertRaises(SystemExit):
+                hermes.newest(*SIGNERS, read=read, sleep=self.fail)
+
+    def test_the_key_goes_into_one_header_for_one_host(self):
+        seen = []
+        opened = lambda request, timeout: (seen.append(request), io.BytesIO(b"{}"))[1]
+        with mock.patch.dict(os.environ, {"PYTH_API_KEY": "not-a-real-key"}):
+            hermes.fetch(opened)
+        with mock.patch.dict(os.environ, {"PYTH_API_KEY": ""}):
+            hermes.fetch(opened)
+        self.assertEqual([r.get_header("Authorization") for r in seen], ["Bearer not-a-real-key", None])
+        self.assertEqual({r.host for r in seen}, {"hermes.pyth.network"})
+        self.assertNotIn("not-a-real-key", seen[0].full_url)
+        self.assertIsNone(hermes.NoRedirect().redirect_request(seen[0], None, 302, "", {}, "https://example.com"))
+        with self.assertRaises(Refused):
+            hermes.fetch(lambda request, timeout: io.BytesIO(bytes(hermes.MAX_BYTES + 1)))
+
+
+if __name__ == "__main__":
+    unittest.main()
