@@ -2,7 +2,7 @@ name: Preview checks
 on:
   pull_request:
   push:
-    branches: [main, "bounty/**"]
+    branches: [main]
 permissions:
   contents: read
 jobs:
