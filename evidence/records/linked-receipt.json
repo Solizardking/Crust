@@ -1,0 +1,56 @@
+{
+  "schema": "solana-evidence/v1",
+  "project": "crust",
+  "source_commit": "0820da8b9695d999d46316b991aecb183effa914",
+  "question": "Do Agave 4.5.2, Crust's own bank and LiteSVM agree with the specification on the faster AMM, and did the test market refuse every old price?",
+  "evidence": [
+    {
+      "kind": "local_replay",
+      "status": "local_checked",
+      "network": "local",
+      "scope": "500 calls in three runtimes and 12 recorded market calls, compared with the integer model and the 30 second rule.",
+      "command": "python3 research/linked-receipt/check.py",
+      "artifacts": [
+        {
+          "path": "research/linked-receipt/receipt.json",
+          "sha256": "422f38fafd1287e8c04f04009fc61e6b425fda232515e12087bba408619dac3a"
+        },
+        {
+          "path": "research/linked-receipt/check.py",
+          "sha256": "a3f535be66c6273eb3ca225f7841b65c13c3708b6965ce96536003a064fd4871"
+        },
+        {
+          "path": "benchmarks/amm-arena/oracle.py",
+          "sha256": "6fa635ff014b1104466f89c08ed6f1ac2308f0de90d5cea4667228dd56bb73a2"
+        }
+      ]
+    },
+    {
+      "kind": "artifact_correspondence",
+      "status": "local_checked",
+      "network": "none",
+      "scope": "The same receipt checked in Lean with the specification of the path theorems. Two theorems say what a passed check means.",
+      "command": "lean --run research/linked-receipt/LinkedReceipt.lean . research/linked-receipt/receipt.json",
+      "artifacts": [
+        {
+          "path": "research/linked-receipt/LinkedReceipt.lean",
+          "sha256": "6cc72c5e105810d50718e081fe07af6be4a75513f710b019d35c6b9e757b761d"
+        },
+        {
+          "path": "research/linked-receipt/receipt.json",
+          "sha256": "422f38fafd1287e8c04f04009fc61e6b425fda232515e12087bba408619dac3a"
+        },
+        {
+          "path": "native/ArenaFast.lean",
+          "sha256": "deb9ec07f23018270f0e3d65ab40d5199a4af8e13384fcdf9e258a22b9b56e48"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Made-up pools and a private test market. No network, no signature check, no whole block and no consensus.",
+    "The market calls were recorded once and are not run again by the check.",
+    "Nobody else has reviewed or repeated this."
+  ],
+  "authorization": false
+}

@@ -5,6 +5,7 @@ on:
       - 'compiler/**'
       - 'crustcli/**'
       - 'native/**'
+      - 'research/linked-receipt/**'
       - 'sdk/ctc1/**'
       - 'sdk/ctc1-rs/**'
       - 'docs/ctc1-rust-quickstart.md'
@@ -120,4 +121,5 @@ jobs:
           lean -DwarningAsError=true native/X402Settlement.lean | tee -a "$RUNNER_TEMP/payment-model.log"
           lean -DwarningAsError=true -o "$RUNNER_TEMP/ArenaFast.olean" native/ArenaFast.lean
           LEAN_PATH="$RUNNER_TEMP" lean -DwarningAsError=true native/ArenaFastPaths.lean
+          LEAN_PATH="$RUNNER_TEMP" lean -DwarningAsError=true --run research/linked-receipt/LinkedReceipt.lean . research/linked-receipt/receipt.json
           if grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/payment-model.log"; then exit 1; fi
