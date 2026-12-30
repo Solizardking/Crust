@@ -966,9 +966,11 @@ dependencies = [
  "solana-pubkey 4.4.0",
  "solana-rent",
  "solana-runtime",
+ "solana-stake-interface",
  "solana-svm",
  "solana-svm-timings",
  "solana-transaction",
+ "solana-vote-interface",
 ]
 
 [[package]]
