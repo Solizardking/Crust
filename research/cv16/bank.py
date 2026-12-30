@@ -38,13 +38,13 @@ class Bank(FrozenBank):
         return super().execute(tx)
 
     def _run(self, work, ins, signers, writable):
-        """One instruction. All instructions share the units of the transaction, and a fault takes what is left of them."""
+        """One instruction. All instructions share the units of the transaction, and most faults take what is left of them."""
         try:
             units, error = self._one(work, ins, signers, writable)
             if units > self.left:           # only a System instruction: a program stops at the limit by itself
                 raise sbpf.Fault("ComputationalBudgetExceeded", "no units for a System instruction")
         except sbpf.Fault as fault:
-            units, error = self.left, fault.error
+            units, error = self.left if fault.units is None else fault.units, fault.error
         self.left -= units
         return units, error
 

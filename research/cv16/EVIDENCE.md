@@ -88,3 +88,16 @@ Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 
 Until now the CV-16 bank gave every instruction its own 200,000 units. Agave shares them across the transaction, and now this bank does too.
 
 Not covered: memory faults, other failing syscalls, calls nested too deep, calls to outside the code, Compute Budget instructions, and everything listed above for syscalls. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.
+
+### Memory faults on Linux x86-64 (Dec 30, 2026)
+Author's run, not independently reviewed. Rust 1.99.1, Agave 4.5.2, solana-sbpf 0.27.0, solana-syscalls 4.5.2.
+
+- `memory_reference.py`: 946 transactions, 721 of them failed, and 4,809 accounts agree with Agave's bank on the exact error, fee, compute units, account contents and total lamports. 26 of them have an answer written by hand.
+- Places: both sides of every edge of five kinds of accounts, their reserve, the read-only data, the stack, the heap and the input, each with a load, a store, a copy from it and a fill, of 1 and 8 bytes. Then 250 random programs of up to 8 accesses, 2 runs each.
+- 162 more transactions stop here with `Unsupported`, because they write to the input around the account data. They were not compared.
+- 23 altered rules, one at a time, are all noticed. An unaltered copy changes nothing.
+- The results of faults, returned errors, ordinary instructions, calls and syscalls have not changed.
+
+The comparison found one gap: Agave puts the address of each account after the program's address in the input, and this interpreter did not. Now it does. The frozen CV-14 interpreter still does not.
+
+Not covered: changes of lamports, owner or length by a program, Compute Budget instructions, and everything listed above for syscalls. Programs are samples. No signatures, consensus or voting. ARM64 has not run this part. Hosted CI has not run.

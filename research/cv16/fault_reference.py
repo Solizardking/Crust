@@ -133,13 +133,18 @@ def summary(blocks, expected, results):
     return {"transactions": len(outcomes), "failed": sum(o.status == "failed" for o in outcomes), "facts_sha256": m4.facts_sha256(results), "cases": named}
 
 
-def replay(runner):
-    genesis, elfs, blocks, expected = fixtures()
+def agree(runner, genesis, elfs, blocks, expected):
+    """Compares both banks. Returns how many accounts, and the summary. Stops at the first difference."""
     chain, results = local(genesis, elfs, blocks, expected)
     count, end, facts = m4.check(blocks, genesis, results, m4.agave(runner, m4.request(genesis, elfs, blocks, chain)))
     mine = summary(blocks, expected, results)
     if facts != mine["facts_sha256"] or end != chain.bank.accounts:
         raise AssertionError("the final accounts differ")
+    return count, mine
+
+
+def replay(runner):
+    count, mine = agree(runner, *fixtures())
     return {"schema": "crust/cv16-fault-reference/v1", "reference": "Agave 4.5.2", "reference_executable_sha256": sha256(Path(runner).read_bytes()).hexdigest(),
             "random_programs": RANDOM_PROGRAMS, "account_comparisons": count, "differences": 0, **mine,
             "signatures_checked": False, "full_runtime_execution": False, "voting": False}
