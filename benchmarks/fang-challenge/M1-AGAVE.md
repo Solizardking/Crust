@@ -35,6 +35,6 @@ python3 -B agave_receipt.py --upstream rattlesnake --corpus /dev/shm/fang-m1/sma
 
 ## Next
 
-The second half of M1 is Crust itself: read the packed blocks, check every signature, run the 1,050,000 swaps in order, and come to the same 60 state hashes. The rows and the planted mistakes above are what it has to match. CV-17 is qualified against Agave 4.5.2, so it does not count for 4.5.1 before it has been checked against that version.
+The second half of M1 is Crust itself, now in [M1-CRUST.md](M1-CRUST.md): read the packed blocks, check every signature, run the 1,050,000 swaps in order, and come to the same 60 state hashes. The rows and the planted mistakes above are what it has to match. CV-17 is qualified against Agave 4.5.2, so it does not count for 4.5.1 before it has been checked against that version.
 
 The blocks, the generator and the replay program are by Bastian Milan and the Rattlesnake authors, Apache-2.0. None of their files is copied here, and they have no part in this.
