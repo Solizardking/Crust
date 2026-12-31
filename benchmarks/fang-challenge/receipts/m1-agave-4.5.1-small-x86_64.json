@@ -1,0 +1,62 @@
+{
+ "schema": "crust/fang-m1-agave-reference/v1",
+ "scope": "stock Agave 4.5.1 from the pinned upstream replay program, on the pinned synthetic 60 blocks. No Crust code and no Fang code ran",
+ "upstream_commit": "1e53a939a419572d0c8eb5ca5b59030195f664b6",
+ "corpus_artifacts_byte_identical": 7,
+ "blocks_same_state_hash_and_cu": 60,
+ "transactions": 1050000,
+ "failed_transactions": 0,
+ "compute_units": 852864580,
+ "accounts_as_the_formula_says": 57850,
+ "rows_sha256": "2695726b1c1cff1156609e4ec544302c09d06c38101e75eff35cf8017f96dd44",
+ "program_sha256": "b6c0dbfc53bde99fc0c4ea8374f47c43151e2f440ee83b8ad744d8dfec5b50ed",
+ "refused_mistakes": {
+  "signature": "slot 484398602: the chain of hashes is broken",
+  "transaction": "slot 484398602: signatures: SignatureFailure",
+  "entry": "slot 484398602: the chain of hashes is broken",
+  "order": "slot 484398602: the chain of hashes is broken",
+  "certificate": "slot 484398602: marker: InvalidRewardCerts(BlsCertVerify(VerifySig(VerificationFailed)))",
+  "bankhash": "slot 484398602: bank hash: the footer says EztkdsfvHVkXKpuN38XyPD6d3ambdGfS2wkAuGChySvU, here EvzLzNwqPfFov8nPXdGXVHMPnaCpvKZXT5SHQ4tiFeG8",
+  "account": "slot 484398597: bank hash: the footer says 4N73QuLfUTvqjAuBbEc6pJutbVjnBEcSB5kMJBXMjJjt, here 7aka1Ei5EeQfHEfYXrJcGmxkewWzKHeAW9ysa44i4Nas",
+  "forged signature that every hash fits": "slot 484398599: signatures: SignatureFailure"
+ },
+ "host": {
+  "architecture": "x86_64",
+  "processors": 4,
+  "kind": "shared cloud VM",
+  "agave_threads": 3,
+  "signature_threads": 3
+ },
+ "rounds": [
+  {
+   "milliseconds": 38009.896,
+   "most_memory_mb": 1875
+  },
+  {
+   "milliseconds": 31240.772,
+   "most_memory_mb": 1672
+  },
+  {
+   "milliseconds": 31565.587,
+   "most_memory_mb": 1679
+  },
+  {
+   "milliseconds": 33656.07,
+   "most_memory_mb": 1871
+  },
+  {
+   "milliseconds": 34150.877,
+   "most_memory_mb": 1682
+  }
+ ],
+ "median_milliseconds": 33656.07,
+ "spread_milliseconds": [
+  31240.772,
+  38009.896
+ ],
+ "crust_executed": false,
+ "fang_executed": false,
+ "comparable": false,
+ "network_used": false,
+ "consensus_or_voting": false
+}
