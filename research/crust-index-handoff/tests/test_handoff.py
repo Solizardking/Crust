@@ -10,6 +10,8 @@ import json
 from pathlib import Path
 import random
 import shutil
+import signal
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -126,10 +128,9 @@ class Journal(Case):
         handoff = self.play(chain())
         size, last = handoff.path.stat().st_size, handoff.envelope()
         for record in chain():
-            if record["kind"] == "write" and record["slot"] == 13 or record["kind"] == "block" and record["slot"] == 13:
-                self.refuses(handoff, record, "already decided")
-            else:
-                self.assertFalse(handoff.accept(record), record)
+            self.assertFalse(handoff.accept(record), record)            # also of slot 13, which lost
+            if record.get("slot") == 13:
+                self.refuses(handoff, {**record, "write_version": 99} if record["kind"] == "write" else {**record, "blockhash": name("x")}, "already decided")
         self.assertEqual((size, last), (handoff.path.stat().st_size, handoff.envelope()))
 
     def test_every_open_record_twice_in_a_row(self):
@@ -289,6 +290,94 @@ class Crash(Case):
         while run(self.tmp / f"stop{stop}", stop):
             stop += 1
         self.assertGreater(stop, 60)
+
+    def test_a_killed_process(self):
+        """SIGKILL in the middle of whatever it does. The next one gets the folder at once, says everything again and ends up the same."""
+        want = self.play(chain(), "want").envelopes
+        code = ("import sys; sys.path.insert(0, sys.argv[1]); import test_handoff as t, handoff as h\n"
+                "made = h.Handoff(sys.argv[2], segment=3000)\nprint('open', flush=True)\n"
+                "for record in t.chain(): made.accept(record); print('one', flush=True)\n")
+        inside = 0
+        for seed in range(12):
+            dice, folder = random.Random(seed), self.tmp / f"kill{seed}"
+            child = subprocess.Popen([sys.executable, "-B", "-c", code, str(Path(__file__).parent), str(folder)], stdout=subprocess.PIPE)
+            for _ in range(dice.randrange(1, len(chain()))):
+                child.stdout.readline()
+            with self.assertRaises(h.Busy):
+                h.Handoff(folder)
+            try:
+                child.wait(dice.random() * 0.02)
+            except subprocess.TimeoutExpired:
+                child.send_signal(signal.SIGKILL)
+            inside += child.wait() == -signal.SIGKILL
+            child.stdout.close()
+            handoff = h.Handoff(folder, segment=3000)
+            old = handoff.records
+            taken = [handoff.accept(record) for record in chain()]
+            self.assertEqual(sum(taken), len(chain()) - old, seed)
+            self.assertEqual(handoff.envelopes, want, seed)
+            handoff.close()
+        self.assertGreater(inside, 5)
+
+    def test_one_writer(self):
+        handoff = self.play(chain())
+        with self.assertRaises(h.Busy):
+            h.Handoff(handoff.folder)
+        handoff.close()
+        h.Handoff(handoff.folder).close()
+
+    def test_a_disk_that_does_not_take_it(self):
+        handoff, records = self.open(), chain()
+        for record in records[:6]:
+            handoff.accept(record)
+        before, tip, real = handoff.path.read_bytes(), handoff.tip, h.os.fsync
+
+        def full(_):
+            raise OSError(28, "No space left on device")
+        h.os.fsync = full
+        try:
+            with self.assertRaises(OSError):
+                handoff.accept(records[6])
+        finally:
+            h.os.fsync = real
+        self.assertEqual((before, tip), (handoff.path.read_bytes(), handoff.tip))
+        for record in records[6:]:
+            self.assertTrue(handoff.accept(record))
+        self.assertEqual(handoff.envelopes, self.play(chain(), "want").envelopes)
+
+    def test_a_journal_in_many_files(self):
+        want = self.play(chain(), "want").envelopes
+        folder = self.tmp / "many"
+        handoff = h.Handoff(folder, segment=1500)
+        for record in chain():
+            handoff.accept(record)
+        self.assertEqual(handoff.envelopes, want)
+        handoff.close()
+        files = sorted(folder.glob("source*.jsonl"))
+        self.assertGreater(len(files), 4)
+        again = h.Handoff(folder, segment=1500)
+        self.assertEqual(again.envelopes, want)
+        again.close()
+        last = folder / f"source.{len(files) - 1}.jsonl"
+        for path in files:                                  # each one missing, or swapped with its neighbour, or without its last byte
+            raw = path.read_bytes()
+            path.unlink()
+            with self.assertRaises(h.Damaged):
+                h.Handoff(folder)
+            if path != last:
+                path.write_bytes(raw[:-1])
+                with self.assertRaises(h.Damaged):
+                    h.Handoff(folder)
+            path.write_bytes(raw)
+        one, two = folder / "source.1.jsonl", folder / "source.2.jsonl"
+        a, b = one.read_bytes(), two.read_bytes()
+        one.write_bytes(b)
+        two.write_bytes(a)
+        with self.assertRaises(h.Damaged):
+            h.Handoff(folder)
+        one.write_bytes(a)
+        two.write_bytes(b)
+        h.Handoff(folder).close()
 
     def test_a_line_that_was_cut_short(self):
         want, whole = self.play(chain(), "want").envelopes, chain()

@@ -11,13 +11,15 @@ Nothing here uses a network. That a source calls a slot rooted is its word: no v
 from __future__ import annotations
 
 import base64
+from collections import Counter
 from dataclasses import dataclass, field
+import fcntl
 import hashlib
 import json
 import os
 from pathlib import Path
 import sys
-from typing import Any
+from typing import Any, Iterator
 
 ROOT = Path(__file__).resolve().parents[2]
 for _path in (ROOT, ROOT / "sdk" / "python", ROOT / "research" / "crust-indexer", ROOT / "research" / "crust-das"):
@@ -35,6 +37,7 @@ from indexer import ChainIndexStore, IndexedBlock, IndexedTx, compute_merkle_roo
 JOURNAL_SCHEMA = "crust/index-source/v1"
 ENVELOPE_SCHEMA = "crust/index-envelope/v1"
 START = "0" * 64
+SEGMENT = 64 << 20          # bytes after which the journal goes on in another file
 TRUST = "local_agave_snapshot"
 
 _ACCOUNT = {"pubkey", "owner", "lamports", "executable", "rent_epoch", "data_b64", "write_version"}
@@ -57,6 +60,10 @@ class Damaged(RuntimeError):
     """The files on disk are not what this journal made."""
 
 
+class Busy(RuntimeError):
+    """Another process, or another `Handoff` in this one, has this folder open."""
+
+
 def _digest(value: Any) -> str:
     return sha256_hex(canonical_json_bytes(value))
 
@@ -72,16 +79,37 @@ class _Block:
 
 
 @dataclass
+class _Done:
+    """What later records of a decided slot are held against. The rest of a rooted slot is in the two indexes."""
+
+    blockhash: str | None                   # None: a slot that was passed by before its block came
+    record: str | None                      # the hash of the block record, and of each write
+    writes: Counter[str]
+    transactions: int | None
+
+    @classmethod
+    def of(cls, record: dict[str, Any] | None, writes: list[dict[str, Any]]) -> _Done:
+        held = Counter(map(_digest, writes))
+        if record is None:
+            return cls(None, None, held, None)
+        return cls(record["blockhash"], _digest(record), held, None if record["transactions"] is None else len(record["transactions"]))
+
+
+@dataclass
 class _State:
     """All that the journal says so far. `step` is the only thing that changes it, and it does no input or output."""
 
     session: dict[str, Any] | None = None
     sessions: list[str] = field(default_factory=list)
-    startup: dict[str, dict[str, Any]] = field(default_factory=dict)
+    startup: dict[str, dict[str, Any]] = field(default_factory=dict)          # until the start is complete
+    started: dict[str, str] = field(default_factory=dict)                       # after it: the hash of each record
     snapshot: dict[str, Any] | None = None
     writes: dict[int, list[dict[str, Any]]] = field(default_factory=dict)      # of slots without their block yet
     pending: dict[int, _Block] = field(default_factory=dict)                    # blocks that are not rooted yet
-    rooted: dict[int, _Block] = field(default_factory=dict)
+    rooted: dict[int, _Done] = field(default_factory=dict)
+    lost: dict[int, _Done] = field(default_factory=dict)                        # slots that will not be rooted
+    blockhashes: set[str] = field(default_factory=set)                          # of rooted slots
+    signatures: dict[str, int] = field(default_factory=dict)                    # of rooted transactions, with their slot
     abandoned: dict[int, str] = field(default_factory=dict)
     last: tuple[int, str] | None = None                                         # the newest rooted slot, or the snapshot's
     gaps: list[dict[str, Any]] = field(default_factory=list)
@@ -92,61 +120,99 @@ class _State:
 class Handoff:
     """A folder with the journal and the two indexes that are made from it."""
 
-    def __init__(self, folder: str | Path) -> None:
-        self.folder = Path(folder)
+    def __init__(self, folder: str | Path, segment: int = SEGMENT) -> None:
+        self.folder, self.segment = Path(folder), segment
         self.folder.mkdir(parents=True, exist_ok=True)
-        self.path = self.folder / "source.jsonl"
+        self._lock = (self.folder / "lock").open("ab")          # the system lets go of it when the process ends, however it ends
+        try:
+            fcntl.flock(self._lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except OSError as why:
+            self._lock.close()
+            raise Busy(f"{self.folder} is open elsewhere") from why
+        try:
+            self._load()
+        except BaseException:
+            self.close()
+            raise
+
+    def _load(self) -> None:
         self.chain: ChainIndexStore | None = None
         self.assets: DasIndexStore | None = None
         self.state = _State()
         self.records, self.tip = 0, START
         self._events = self._seals = 0              # how many of the two an index has been given, counted from the journal's start
-        self._old_events: list[tuple[int, str, Any]] = []
-        self._old_seals: list[str] = []
+        self._old_events: Iterator[tuple[int, str, Any]] = iter(())
+        self._old_event: tuple[int, str, Any] | None = None
+        self._old_seals: list[Any] = []
         self.envelopes: list[dict[str, Any]] = []
         for record in self._read():
             self._apply(record)
-        if len(self._old_events) > self._events or len(self._old_seals) > self._seals:
+        if self._old_event or len(self._old_seals) > self._seals:
             raise Damaged("the account index holds more than the journal")
 
     def close(self) -> None:
         for store in (self.chain, self.assets):
             if store is not None:
                 store.close()
+        self._lock.close()
 
     # -- the journal
 
-    def _read(self) -> list[dict[str, Any]]:
-        if not self.path.exists():
-            return []
-        raw, out = self.path.read_bytes(), []
-        whole = raw.rfind(b"\n") + 1
-        if whole != len(raw):                       # the last write was cut short; it was never acted on
-            os.truncate(self.path, whole)
-        previous = START
-        for number, line in enumerate(raw[:whole].splitlines()):
-            try:
-                entry = json.loads(line)
-                record, name = entry["record"], entry["hash"]
-            except (ValueError, KeyError, TypeError) as why:
-                raise Damaged(f"journal line {number + 1}: {why}") from why
-            if set(entry) != {"record", "hash"} or canonical_json_bytes(entry) != line or name != _digest([previous, record]):
-                raise Damaged(f"journal line {number + 1} does not follow from the one before")
-            previous = name
-            out.append(record)
-        return out
+    def _file(self, number: int) -> Path:
+        return self.folder / ("source.jsonl" if number == 0 else f"source.{number}.jsonl")
+
+    @property
+    def path(self) -> Path:
+        return self._file(self.last_file)
+
+    def _read(self) -> Iterator[dict[str, Any]]:
+        """One line at a time. The chain of hashes goes on from file to file, so none can be missing, swapped or cut short unseen."""
+        files = len(list(self.folder.glob("source*.jsonl")))
+        self.last_file = max(files - 1, 0)
+        if not all(self._file(at).exists() for at in range(files)):
+            raise Damaged("a file of the journal is missing")
+        previous, number = START, 0
+        for at in range(files):
+            with self._file(at).open("rb") as file:
+                for line in file:
+                    if not line.endswith(b"\n"):    # the last write was cut short; it was never acted on
+                        if at != self.last_file:
+                            raise Damaged(f"journal file {at} ends inside a line")
+                        os.truncate(self._file(at), file.tell() - len(line))
+                        break
+                    number += 1
+                    try:
+                        entry = json.loads(line)
+                        record, name = entry["record"], entry["hash"]
+                    except (ValueError, KeyError, TypeError) as why:
+                        raise Damaged(f"journal line {number}: {why}") from why
+                    if set(entry) != {"record", "hash"} or canonical_json_bytes(entry) + b"\n" != line or name != _digest([previous, record]):
+                        raise Damaged(f"journal line {number} does not follow from the one before")
+                    previous = name
+                    yield record
 
     def _write(self, record: dict[str, Any]) -> None:
         line = canonical_json_bytes({"record": record, "hash": _digest([self.tip, record])}) + b"\n"
-        with self.path.open("ab") as file:
+        path = self.path
+        if path.exists() and path.stat().st_size >= self.segment:
+            path = self._file(self.last_file + 1)
+        new = not path.exists()
+        with path.open("ab") as file:
             at = file.tell()
             try:
                 file.write(line)
                 file.flush()
                 os.fsync(file.fileno())
+                if new:                             # or the file itself may be gone after a power cut
+                    folder = os.open(self.folder, os.O_RDONLY)
+                    try:
+                        os.fsync(folder)
+                    finally:
+                        os.close(folder)
             except OSError:
-                os.truncate(self.path, at)
+                os.truncate(path, at)
                 raise
+        self.last_file += new and path != self._file(0)
 
     def accept(self, record: dict[str, Any]) -> bool:
         """Check the record, write it down, then act on it. False: this very record was there already."""
@@ -172,14 +238,14 @@ class Handoff:
         if kind == "startup_complete":
             return s.snapshot == record
         if kind == "startup_account":
-            return s.startup.get(record["pubkey"]) == record
+            return s.startup.get(record["pubkey"]) == record or s.started.get(record["pubkey"]) == _digest(record)
         slot = record["slot"]
-        held = s.rooted.get(slot) or s.pending.get(slot)
+        done, held = s.rooted.get(slot) or s.lost.get(slot), s.pending.get(slot)
         if kind == "write":
-            return record in (held.writes if held else s.writes.get(slot, []))
+            return _digest(record) in done.writes if done else record in (held.writes if held else s.writes.get(slot, []))
         if kind == "block":
-            return held is not None and held.record == record
-        return (record["status"] == "rooted" and slot in s.rooted and s.rooted[slot].record["blockhash"] == record["blockhash"]) or (
+            return done.record == _digest(record) if done else held is not None and held.record == record
+        return (record["status"] == "rooted" and slot in s.rooted and done.blockhash == record["blockhash"]) or (
             record["status"] == "abandoned" and s.abandoned.get(slot) == record["blockhash"])
 
     def _judge(self, record: dict[str, Any]) -> None:
@@ -192,7 +258,7 @@ class Handoff:
             for name in ("genesis", "commitment", "scope"):
                 if record[name] != s.session[name]:
                     raise Refused(f"another {name} than this index was made with")
-            if s.snapshot is None and s.startup:
+            if s.startup:
                 raise Refused("the source started again before its accounts were complete; start a new index")
             return
         if s.session is None:
@@ -218,7 +284,7 @@ class Handoff:
 
     def _judge_slot(self, record: dict[str, Any]) -> None:
         s, kind, slot = self.state, record["kind"], record["slot"]
-        if s.startup and not s.snapshot:
+        if s.startup:
             raise Refused("the accounts at the start are not complete yet")
         if slot in s.rooted or slot in s.abandoned or (s.last and slot <= s.last[0]):
             raise Refused(f"slot {slot} is already decided, and this says something else")
@@ -243,10 +309,11 @@ class Handoff:
             if record["status"] == "abandoned":
                 return
             block = s.pending[slot].record
-            inside = {t["signature"] for t in block["transactions"] or ()}
-            for other in s.rooted.values():             # both were open when they came
-                if other.record["blockhash"] == block["blockhash"] or any(t["signature"] in inside for t in other.record["transactions"] or ()):
-                    raise Refused(f"slot {slot} repeats what the rooted slot {other.record['slot']} has")
+            if block["blockhash"] in s.blockhashes:     # both were open when they came
+                raise Refused(f"slot {slot} has the blockhash of another rooted slot")
+            for t in block["transactions"] or ():
+                if t["signature"] in s.signatures:
+                    raise Refused(f"slot {slot} repeats a transaction of the rooted slot {s.signatures[t['signature']]}")
             if block["parent_slot"] is None:
                 open_ = sorted(n for n in {*s.pending, *s.writes} if n < slot)
                 if open_:
@@ -279,6 +346,8 @@ class Handoff:
             s.snapshot, s.last = record, (record["slot"], record["blockhash"])
             for account in sorted(s.startup.values(), key=lambda a: a["pubkey"]):
                 self._event(account, record["slot"], record["blockhash"], record["blockhash"], None)
+            s.started = {key: _digest(account) for key, account in s.startup.items()}
+            s.startup.clear()
             self._seal(record["slot"])
         elif kind == "gap":
             self._gap(record["from_slot"], record["to_slot"], record["reason"])
@@ -287,8 +356,7 @@ class Handoff:
         elif kind == "block":
             s.pending[record["slot"]] = _Block(record, s.writes.pop(record["slot"], []))
         elif record["status"] == "abandoned":
-            del s.pending[record["slot"]]
-            s.abandoned[record["slot"]] = record["blockhash"]
+            self._lose(record["slot"])
         else:
             self._root(record["slot"])
 
@@ -297,17 +365,23 @@ class Handoff:
                                      source_sha256=session["source_sha256"])
         # crustDAS calls an index complete for its declared accounts. Which those are stands only in the envelope, see `asset_policy`.
         self.assets = DasIndexStore(self.folder / "assets.sqlite", self.folder / "assets.jsonl", genesis_hash=session["genesis"], trust_level=TRUST)
-        self._old_events = self.assets.event_log.iter_records()
-        self._old_seals = [c.index_root for c in self.assets.checkpoints()]
+        self._old_events = iter(self.assets.event_log.iter_records())
+        self._old_event = next(self._old_events, None)
+        self._old_seals = self.assets.checkpoints()
+
+    def _lose(self, slot: int) -> None:
+        s = self.state
+        block = s.pending.pop(slot, None)
+        if block:
+            s.abandoned[slot] = block.record["blockhash"]
+        s.lost[slot] = _Done.of(block.record, block.writes) if block else _Done.of(None, s.writes.pop(slot))
 
     def _root(self, slot: int) -> None:
         s = self.state
         block = s.pending.pop(slot)
         record = block.record
         for other in [n for n in {*s.pending, *s.writes} if n < slot]:       # a sibling that lost
-            if other in s.pending:
-                s.abandoned[other] = s.pending.pop(other).record["blockhash"]
-            s.writes.pop(other, None)
+            self._lose(other)
         # A parent that was never seen, or none named and slots left out, or a source that was away: something may be missing.
         if s.last is None:
             first, why = 0, "the source gave no accounts to start from"
@@ -327,15 +401,20 @@ class Handoff:
             self.chain.ingest_block(chain_block(s.session["genesis"], record))
         for write in block.writes:
             self._event(write, slot, record["blockhash"], record["previous_blockhash"] or record["blockhash"], write["transaction"])
-        s.rooted[slot], s.last = block, (slot, record["blockhash"])
+        inside = record["transactions"]
+        s.rooted[slot] = _Done.of(record, block.writes)
+        s.last = slot, record["blockhash"]
+        s.blockhashes.add(record["blockhash"])
+        s.signatures.update((t["signature"], slot) for t in inside or ())
         self._seal(slot)
 
     def _give(self, kind: str, body: dict[str, Any], put) -> None:
         """Hand one record to the account index, or see that it has exactly this one from before the restart."""
-        if self._events < len(self._old_events):
-            _, old_kind, old = self._old_events[self._events]
+        if self._old_event:
+            _, old_kind, old = self._old_event
             if old_kind != kind or {k: old.to_dict()[k] for k in body} != body:
                 raise Damaged(f"record {self._events} of the account index is not the journal's")
+            self._old_event = next(self._old_events, None)
         else:
             put()
         self._events += 1
@@ -357,7 +436,7 @@ class Handoff:
 
     def _seal(self, slot: int) -> None:
         if self._seals < len(self._old_seals):
-            sealed = self.assets.checkpoints()[self._seals]
+            sealed = self._old_seals[self._seals]
         else:
             sealed = self.assets.seal_checkpoint(slot)
         if sealed.slot != slot:
@@ -374,7 +453,7 @@ class Handoff:
         if len(kept) != len(rows):                  # after a restart the block index is ahead of an old envelope
             from indexer import compute_merkle_root
             root = compute_merkle_root([leaf for _, leaf in kept])
-        with_blocks = [n for n, b in s.rooted.items() if b.record["transactions"] is not None]
+        with_blocks = [n for n, b in s.rooted.items() if b.transactions is not None]
         if [n for n, _ in kept] != sorted(with_blocks):
             raise Damaged("the block index does not hold the journal's blocks")
         body = {
@@ -388,7 +467,7 @@ class Handoff:
             },
             "slot": sealed.slot,
             "chain": {"schema": "crust/chain-index/v1", "dataset_root": root, "blocks": len(kept),
-                      "transactions": sum(len(s.rooted[n].record["transactions"]) for n in with_blocks),
+                      "transactions": sum(s.rooted[n].transactions for n in with_blocks),
                       "slots_without_transactions": sorted(set(s.rooted) - set(with_blocks)),
                       "blocks_without_parent": s.unlinked},
             "assets": {"schema": sealed.schema_version, "index_root": sealed.index_root, "primary_root": sealed.primary_root,

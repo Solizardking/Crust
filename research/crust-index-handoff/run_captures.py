@@ -97,7 +97,7 @@ def state(folder: Path) -> dict[str, Any]:
     reference = reference_fold(handoff.assets.event_log.iter_records(), genesis_hash=envelope["genesis"], checkpoint_slot=envelope["slot"],
                                prev_checkpoint_root=envelope["assets"]["prev_checkpoint_root"])
     need("the second way to compute the account index", reference["index_root"] == envelope["assets"]["index_root"])
-    writes = [w for b in handoff.state.rooted.values() for w in b.writes]
+    writes = [record for record in sources.cv_state_01(evidence) if record["kind"] == "write"]
     client, policy = CrustDasClient(handler=DasRpcHandler(handoff.assets)), asset_policy(envelope, envelope["checkpoint_id"], whole_chain=False)
     for key in handoff.state.session["scope"]:
         answer = client.query_verified("getAsset", {"id": key}, policy)
