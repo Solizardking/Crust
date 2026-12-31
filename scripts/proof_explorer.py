@@ -275,7 +275,7 @@ def from_files(book):
         yield passport(
             "file", key, title, kind, {"verification": "Compiler", "perps": "Percolator", "amm": "AMM", "validator": "Validator",
                                        "lean-client": "Client", "agent-kit": "Agent Kit"}[track],
-            (scope[0].upper() + scope[1:]).removesuffix("; kernel check not run") + ".",   # that is a status, below "Lean accepted it in the author's run." if lean and runs else "Read the file for its results.",
+            (scope[0].upper() + scope[1:]).removesuffix("; kernel check not run") + ".", "Lean accepted it in the author's run." if lean and runs else "Read the file for its results.",
             "webski101" if key == "lean-client-journal" else "Solizardking", commit, [evidence(path, sha(raw), commit, len(raw))],
             status(schema_valid=("not_applicable", "Source text, not a receipt.") if not data else
                    ("unknown", f"It says {schema}. This build has no strict reader for that."),
