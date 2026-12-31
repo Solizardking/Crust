@@ -55,7 +55,7 @@ const first = run.steps[0], GENESIS = "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkr
   const key = Buffer.from((n => { let v = 0n; for (const c of n) v = v * 58n + BigInt("123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz".indexOf(c)); return v.toString(16).padStart(64, "0"); })(issuer), "hex").toString("hex");
   const mine = first.account.slice(0, 68) + key + first.account.slice(132);
   for (const [account, words] of [[mine, /This is an original/], [first.account, /This is a copy/], [mine + "00", /can’t confirm/], [run.steps[8].account, /differ/]]) {
-    p = await open({account}); await p.page.fill("#address", CORE); await p.page.click("#check button"); await p.page.waitForSelector("#found h3"); assert.match(await p.verdict(), words); await p.page.close();
+    p = await open({account}); await p.page.fill("#address", CORE); await p.page.click("#check button"); await p.page.waitForSelector("#found h3"); assert.match(await p.verdict(), words); assert.doesNotMatch(await p.page.innerText("#found"), /null|undefined/); await p.page.close();
   }
   p = await open({gone: 1}); await p.page.fill("#address", CORE); await p.page.click("#check button"); await p.page.waitForSelector("#found .bad"); assert.match(await p.verdict(), /no account/);
 

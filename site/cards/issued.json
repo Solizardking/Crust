@@ -5,5 +5,7 @@
  "networks": {
   "devnet": {"genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG", "issuer": "7vsKD3dfdSxcFmbkDc4Jc8DsP4oAZdVdCfgKrcBRD5x6"}
  },
- "events": []
+ "events": [
+  {"event": "issue", "network": "devnet", "card": "50f2efae638aec22e58ff77b703af1629523de262a72abd9765c7b72954363e7", "asset": "GTZ9xgfPsyYDtduXro8VBrr1XUms9hKMpiFyCpUivB6C", "signature": "5f5w1ByDWC3ibhEr2v1BidpJVi9H569o2dzeSetMVaKDU2MpD9KDK7rLHwoPU2eTv919ogn7EKrNZPr58Z9QH6bv", "slot": 539262707, "day": "2026-12-31"}
+ ]
 }

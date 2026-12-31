@@ -1,6 +1,6 @@
 # Passport cards: what is proved, tested and trusted
 
-**Status: made and tested locally. Not minted on any public network.**
+**Status: the first card is on Devnet, at [`GTZ9xgfPsyYDtduXro8VBrr1XUms9hKMpiFyCpUivB6C`](https://explorer.solana.com/address/GTZ9xgfPsyYDtduXro8VBrr1XUms9hKMpiFyCpUivB6C?cluster=devnet).** Crust's test wallet minted it on 2026-12-31 for 0.0024 test SOL. It isn't locked, so that wallet can still change its name and address. [The receipt](evidence/devnet-mint.json) has the transaction and the account. There is none on Mainnet.
 
 A card puts a proof passport into a Metaplex Core asset. [How to use it](../../docs/passport-cards.md).
 

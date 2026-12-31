@@ -244,6 +244,33 @@ class Network(unittest.TestCase):
                 self.assertNotRegex(path.read_text(), r"\b(sorry|admit|native_decide|unsafe|axiom)\b")
 
 
+class Issued(unittest.TestCase):
+    def test_the_published_list_agrees_with_the_receipt(self):
+        issued = json.loads((ROOT / "site/cards/issued.json").read_text())
+        got = json.loads((LAB / "evidence/devnet-mint.json").read_text())
+        cards = json.loads((ROOT / "site/cards/index.json").read_text())["cards"]
+        seen = set()
+        for e in issued["events"]:
+            self.assertEqual(e["event"], "issue")
+            self.assertIn(e["card"], [c["card"] for c in cards.values()])
+            self.assertNotIn((e["network"], e["card"]), seen)
+            seen.add((e["network"], e["card"]))
+        first = issued["events"][0]
+        self.assertEqual({k: first[k] for k in ("network", "card", "asset", "signature", "slot", "day")}, {k: got[k] for k in ("network", "card", "asset", "signature", "slot", "day")})
+        self.assertEqual(cards[got["passport"]]["card"], got["card"])
+        self.assertEqual(hashlib.sha256(bytes.fromhex(got["read"]["account"])).hexdigest(), got["read"]["sha256"])
+
+    @unittest.skipUnless(shutil.which("node"), "needs Node")
+    def test_the_minted_account_is_an_original(self):
+        got = json.loads((LAB / "evidence/devnet-mint.json").read_text())
+        issuer = json.loads((ROOT / "site/cards/issued.json").read_text())["networks"]["devnet"]["issuer"]
+        art = json.loads((ROOT / "site/cards/index.json").read_text())["cards"][got["passport"]]["art"]
+        read = lambda name: base64.b64encode((ROOT / "site/cards" / name).read_bytes()).decode()
+        ask = {"account": got["read"]["account"], "owner": got["read"]["owner"], "issuer": issuer, "json": read(got["card"] + ".json"), "art": read(art + ".svg")}
+        both = subprocess.run(["node", str(LAB / "judge.mjs")], input=json.dumps([ask, ask | {"issuer": "1" * 32}]), capture_output=True, text=True, check=True).stdout
+        self.assertEqual([x["verdict"] for x in json.loads(both)], ["original", "copy"])
+
+
 class Page(unittest.TestCase):
     def test_the_cards_are_served_and_the_mint_page_reaches_only_devnet(self):
         for path in ("/mint", "/card.js", "/mint.js", "/cards/index.json", "/cards/issued.json", f"/cards/{RUN['card']}.json", f"/cards/{RUN['art']}.svg"):
