@@ -22,7 +22,7 @@ from solana_spl_types import (  # type: ignore  # noqa: E402
     pubkey_to_base58,
 )
 
-from .decoders import DecodedMint, DecodedTokenAccount, decode_spl_account
+from .decoders import DecodeError, DecodedMint, DecodedTokenAccount, decode_spl_account
 from .merkle import SortedMerkleTree, compute_checkpoint_root
 from .schema import (
     AccountChangeEvent,
@@ -91,11 +91,15 @@ def reference_fold(
             asset_kind = "tombstone"
             decoded_dict = None
         elif obj.owner in (SPL_TOKEN_PROGRAM_ID, SPL_TOKEN_2022_PROGRAM_ID):
-            dec = decode_spl_account(obj.pubkey, obj.owner, obj.raw_data, strict_extensions=False)
-            if obj.owner == SPL_TOKEN_PROGRAM_ID:
-                cross_check_legacy_with_spl_types(obj.pubkey, obj.raw_data, dec)
-            asset_kind = "spl_mint" if isinstance(dec, DecodedMint) else "spl_token_account"
-            decoded_dict = dec.to_dict()
+            try:
+                dec = decode_spl_account(obj.pubkey, obj.owner, obj.raw_data, strict_extensions=False)
+            except DecodeError:
+                asset_kind, decoded_dict = "unsupported_layout", None
+            else:
+                if obj.owner == SPL_TOKEN_PROGRAM_ID:
+                    cross_check_legacy_with_spl_types(obj.pubkey, obj.raw_data, dec)
+                asset_kind = "spl_mint" if isinstance(dec, DecodedMint) else "spl_token_account"
+                decoded_dict = dec.to_dict()
         else:
             asset_kind = "other_program"
             decoded_dict = None

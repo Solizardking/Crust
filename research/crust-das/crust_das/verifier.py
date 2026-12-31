@@ -1,28 +1,37 @@
-"""Standalone offline verifier for crust/das-query/v1 receipts.
+"""Standalone offline verifier for crust/das-query/v2 receipts.
 
 CRITICAL TRUST RULE:
-The verifier MUST receive its trusted checkpoint (genesis_hash, slot, index_root)
-and trust policy from an INDEPENDENTLY SUPPLIED source — NEVER trusting the root
-inside the receipt alone.
+The verifier MUST receive its trusted checkpoint (genesis_hash, slot, index_root), and what is known
+about it (trust level, complete or not), from an INDEPENDENTLY SUPPLIED source, NEVER from the receipt.
+
+It believes no field of the answer. It proves the committed rows, decodes the accounts' bytes, computes
+the whole answer again, and compares.
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+import base64
+from dataclasses import dataclass, field
 import json
 from typing import Any
 
+from .decoders import classify_account
 from .merkle import (
     compute_checkpoint_root,
     verify_membership,
     verify_nonmembership,
     verify_prefix_range,
 )
+from .projection import PRIMARY_FIELDS, asset_status, das_asset, index_entry, is_token_account, token_account_view
+from .query import Query, RpcError, page_result, parse_query, query_of_receipt
 from .schema import (
     RECEIPT_SCHEMA_VERSION,
     SCHEMA_VERSION,
     TRUST_RANK,
     VALID_TRUST_LEVELS,
+    Checkpoint,
     canonical_json_bytes,
+    commitment_label,
+    receipt_claims,
     sha256_hex,
     validate_hash_b58,
     validate_sha256_hex,
@@ -31,7 +40,12 @@ from .schema import (
 
 @dataclass(frozen=True)
 class TrustedCheckpointPolicy:
-    """Independently supplied checkpoint and trust policy for offline receipt verification."""
+    """Independently supplied checkpoint and trust policy for offline receipt verification.
+
+    `checkpoint_trust_level` and `checkpoint_complete` say what the supplier of the checkpoint knows about
+    it. The index root does not commit to them, so a receipt cannot be asked: without them a receipt that
+    needs them is refused.
+    """
 
     genesis_hash: str
     expected_cluster: str
@@ -41,12 +55,32 @@ class TrustedCheckpointPolicy:
     max_slot_lag: int = 1000
     current_reference_slot: int | None = None
     require_complete_coverage: bool = True
+    checkpoint_trust_level: str | None = None
+    checkpoint_complete: bool | None = None
 
     def __post_init__(self) -> None:
         validate_hash_b58(self.genesis_hash, "genesis_hash")
         validate_sha256_hex(self.index_root, "index_root")
         if self.min_trust_level not in VALID_TRUST_LEVELS:
             raise ValueError(f"invalid min_trust_level: {self.min_trust_level!r}")
+        if self.checkpoint_trust_level is not None and self.checkpoint_trust_level not in VALID_TRUST_LEVELS:
+            raise ValueError(f"invalid checkpoint_trust_level: {self.checkpoint_trust_level!r}")
+        for name in ("checkpoint_slot", "max_slot_lag"):
+            if type(getattr(self, name)) is not int or getattr(self, name) < 0:
+                raise ValueError(f"{name} must be a non-negative integer")
+
+    @classmethod
+    def for_checkpoint(cls, checkpoint: Checkpoint, cluster: str, **options: Any) -> "TrustedCheckpointPolicy":
+        """A policy from a checkpoint that the caller sealed or got from somebody they trust."""
+        return cls(
+            genesis_hash=checkpoint.genesis_hash,
+            expected_cluster=cluster,
+            checkpoint_slot=checkpoint.slot,
+            index_root=checkpoint.index_root,
+            checkpoint_trust_level=checkpoint.trust_level,
+            checkpoint_complete=checkpoint.complete_domain and checkpoint.gap_count == 0,
+            **options,
+        )
 
 
 @dataclass(frozen=True)
@@ -54,14 +88,118 @@ class VerificationResult:
     ok: bool
     reason: str
     verified_claims: dict[str, bool]
+    asset_status: dict[str, str] = field(default_factory=dict)  # for getAsset(s): why each one is there or null
+
+
+class _Refused(Exception):
+    """A receipt does not hold."""
+
+
+class _Rows:
+    """The committed rows that a receipt proves. Each one must be used by the answer."""
+
+    def __init__(self, evidence: Any, primary_root: str) -> None:
+        if not isinstance(evidence, dict):
+            raise _Refused("missing rows object")
+        self.evidence, self.root, self.proved = evidence, primary_root, {}
+
+    def get(self, pubkey: str) -> dict[str, Any] | None:
+        if pubkey not in self.proved:
+            self.proved[pubkey] = self._prove(pubkey)
+        return self.proved[pubkey]
+
+    def _prove(self, pubkey: str) -> dict[str, Any] | None:
+        given = self.evidence.get(pubkey)
+        if not isinstance(given, dict) or set(given) != {"proof", "data_b64"} or not isinstance(given["proof"], dict):
+            raise _Refused(f"no evidence for the row of {pubkey}")
+        proof, data_b64, key = given["proof"], given["data_b64"], pubkey.encode("utf-8")
+        if proof.get("kind") == "nonmembership":
+            ok, msg = verify_nonmembership(proof, self.root, key)
+            if not ok:
+                raise _Refused(f"nonmembership proof of {pubkey} failed: {msg}")
+            if data_b64 is not None:
+                raise _Refused(f"{pubkey} is absent but has bytes")
+            return None
+        ok, msg = verify_membership(proof, self.root, key)
+        if not ok:
+            raise _Refused(f"membership proof of {pubkey} failed: {msg}")
+        leaf = bytes.fromhex(proof["inclusion"]["value_hex"])
+        row = json.loads(leaf)
+        if not isinstance(row, dict) or set(row) != set(PRIMARY_FIELDS) or canonical_json_bytes(row) != leaf:
+            raise _Refused(f"the row of {pubkey} is not a canonical primary record")
+        if row["pubkey"] != pubkey or not isinstance(data_b64, str):
+            raise _Refused(f"the row or the bytes of {pubkey} are not its own")
+        data = base64.b64decode(data_b64.encode("ascii"), validate=True)
+        if sha256_hex(data) != row["data_sha256"]:
+            raise _Refused(f"the bytes of {pubkey} do not have the committed hash")
+        kind, decoded, _ = classify_account(pubkey, row["owner"], data, row["is_tombstone"])
+        if row["is_tombstone"] is not (row["lamports"] == 0 and not data):
+            raise _Refused(f"{pubkey} is wrongly marked as closed or open")
+        if kind != row["asset_kind"] or canonical_json_bytes(decoded) != canonical_json_bytes(row["decoded"]):
+            raise _Refused(f"the committed fields of {pubkey} are not what its bytes say")
+        return row
+
+
+def _answer(query: Query, receipt: dict[str, Any], policy: TrustedCheckpointPolicy) -> tuple[Any, dict[str, str]]:
+    """Compute the answer from what the receipt proves. Raises _Refused."""
+    rows = _Rows(receipt.get("rows"), receipt["primary_root"])
+    proof, proof_type = receipt.get("proof"), receipt.get("proof_type")
+    if not isinstance(proof, dict):
+        raise _Refused("missing proof object")
+
+    def asset(pubkey: str) -> dict[str, Any] | None:
+        row = rows.get(pubkey)
+        return das_asset(row, rows.get(row["decoded"]["mint"]) if is_token_account(row) else None)
+
+    statuses: dict[str, str] = {}
+    if query.index is None:
+        ids = query.params.get("ids") or [query.params["id"]]
+        assets = [asset(one) for one in ids]
+        statuses = {one: asset_status(rows.get(one)) for one in ids}
+        if query.method == "getAsset":
+            expected = "primary_nonmembership" if rows.get(ids[0]) is None else "primary_membership"
+            answer: Any = assets[0]
+        else:
+            expected, answer = "primary_batch", assets
+        if proof != {"kind": "rows"}:
+            raise _Refused("unexpected proof object")
+    else:
+        expected = f"{query.index}_prefix_range"
+        root = receipt["owner_index_root" if query.index == "owner" else "mint_index_root"]
+        ok, msg = verify_prefix_range(proof, root, query.prefix, query.params["offset"], query.params["limit"])
+        if not ok:
+            raise _Refused(f"{expected} proof failed: {msg}")
+        items = []
+        for one in proof["inclusions"]:
+            leaf = bytes.fromhex(one["value_hex"])
+            address = json.loads(leaf)["address"]
+            row = rows.get(address)
+            if not is_token_account(row) or canonical_json_bytes(index_entry(row)) != leaf:
+                raise _Refused(f"the index entry of {address} is not what its committed row says")
+            if bytes.fromhex(one["key_hex"]) != query.prefix + address.encode("utf-8") or row["decoded"][query.index] != query.key:
+                raise _Refused(f"{address} is indexed under a key that is not its {query.index}")
+            items.append(asset(address) if query.method == "getAssetsByOwner" else token_account_view(row))
+        answer = page_result(query, proof["total_matching"], items, slot=policy.checkpoint_slot, index_root=policy.index_root)
+    if proof_type != expected:
+        raise _Refused(f"unexpected proof_type for {query.method}: {proof_type!r}")
+    unused = sorted(set(rows.evidence) - set(rows.proved))
+    if unused:
+        raise _Refused(f"evidence for rows that the answer does not use: {unused[:3]}")
+    return answer, statuses
 
 
 def verify_receipt(
     receipt: dict[str, Any],
     result_payload: Any,
     policy: TrustedCheckpointPolicy,
+    *,
+    request: tuple[str, dict[str, Any]] | None = None,
 ) -> VerificationResult:
-    """Verify a crust/das-query/v1 receipt offline against an independently supplied policy."""
+    """Verify a crust/das-query/v2 receipt offline against an independently supplied policy.
+
+    `request` is the (method, params) that the caller asked. Without it nobody checks that the receipt
+    answers that question, and `request_match_verified` is false.
+    """
     def fail(msg: str) -> VerificationResult:
         return VerificationResult(ok=False, reason=msg, verified_claims={"verified": False})
 
@@ -80,14 +218,20 @@ def verify_receipt(
 
     # 2. Trust level policy check
     src_trust = receipt.get("source_trust_level")
-    if src_trust not in TRUST_RANK:
+    if not isinstance(src_trust, str) or src_trust not in TRUST_RANK:
         return fail(f"unknown source_trust_level: {src_trust!r}")
+    if policy.checkpoint_trust_level is None:
+        return fail("the policy does not say what the checkpoint's trust level is")
+    if src_trust != policy.checkpoint_trust_level:
+        return fail(f"receipt claims source_trust_level {src_trust}, the checkpoint has {policy.checkpoint_trust_level}")
+    if receipt.get("commitment") != commitment_label(src_trust):
+        return fail("receipt claims another commitment than its trust level allows")
     if TRUST_RANK[src_trust] < TRUST_RANK[policy.min_trust_level]:
         return fail(f"source_trust_level {src_trust} below required {policy.min_trust_level}")
 
     # 3. Checkpoint slot & freshness check
     cp_slot = receipt.get("checkpoint_slot")
-    if not isinstance(cp_slot, int) or cp_slot != policy.checkpoint_slot:
+    if type(cp_slot) is not int or cp_slot != policy.checkpoint_slot:
         return fail(f"checkpoint_slot mismatch: receipt {cp_slot} != policy {policy.checkpoint_slot}")
     if policy.current_reference_slot is not None:
         if policy.current_reference_slot < cp_slot:
@@ -103,8 +247,15 @@ def verify_receipt(
         return fail("missing coverage object")
     gap_count = cov.get("gap_count")
     complete_domain = cov.get("complete_domain")
-    if not isinstance(gap_count, int) or not isinstance(complete_domain, bool):
+    if type(gap_count) is not int or gap_count < 0 or not isinstance(complete_domain, bool) or not isinstance(cov.get("gaps"), list):
         return fail("malformed coverage fields")
+    if len(cov["gaps"]) != gap_count:
+        return fail("coverage lists another number of gaps than gap_count")
+    complete = complete_domain and gap_count == 0
+    if complete and policy.checkpoint_complete is not True:
+        return fail("receipt claims complete coverage, which the policy does not say of the checkpoint")
+    if receipt.get("claims") != receipt_claims(complete):
+        return fail("receipt claims more or less than this kind of receipt can")
     if policy.require_complete_coverage and (gap_count > 0 or not complete_domain):
         return fail(f"incomplete coverage refused: complete_domain={complete_domain}, gap_count={gap_count}")
 
@@ -129,135 +280,29 @@ def verify_receipt(
             f"receipt index_root {recomputed_index_root} does not match independently trusted root {policy.index_root}"
         )
 
-    # 6. Verify request_hash binding to (method, normalized_params, cursor)
-    method = receipt.get("method")
-    norm_params = receipt.get("normalized_params")
-    cursor = receipt.get("cursor")
-    if not isinstance(method, str) or not isinstance(norm_params, dict):
-        return fail("missing method or normalized_params")
-    expected_req_hash = sha256_hex(
-        canonical_json_bytes({"method": method, "params": norm_params, "cursor": cursor})
-    )
-    if receipt.get("request_hash") != expected_req_hash:
-        return fail("request_hash mismatch (tampered method, filter, params, or cursor)")
+    # 6. The request: canonical, bound by request_hash, and the one that was asked
+    try:
+        query = query_of_receipt(receipt, slot=cp_slot, index_root=recomputed_index_root)
+        if receipt.get("request_hash") != query.request_hash:
+            return fail("request_hash mismatch (tampered method, filter, params, or cursor)")
+        if request is not None:
+            asked = parse_query(request[0], dict(request[1]), slot=cp_slot, index_root=recomputed_index_root)
+            if asked != query:
+                return fail("the receipt answers another request than the one that was asked")
+    except RpcError as exc:
+        return fail(f"invalid request in the receipt: {exc.message}")
 
-    # 7. Verify result_digest binding to actual returned DAS result
-    actual_result_digest = sha256_hex(canonical_json_bytes(result_payload))
-    if receipt.get("result_digest") != actual_result_digest:
-        return fail("result_digest mismatch (returned result does not match receipt)")
-
-    # 8. Verify method-specific Merkle proof against committed root
-    proof_type = receipt.get("proof_type")
-    proof = receipt.get("proof")
-    if not isinstance(proof, dict):
-        return fail("missing proof object")
-
-    primary_root = receipt["primary_root"]
-    owner_root = receipt["owner_index_root"]
-    mint_root = receipt["mint_index_root"]
-
-    if method == "getAsset":
-        asset_id = norm_params.get("id")
-        if not isinstance(asset_id, str):
-            return fail("getAsset missing id in normalized_params")
-        key = asset_id.encode("utf-8")
-        if proof_type == "primary_membership":
-            ok, msg = verify_membership(proof, primary_root, key)
-            if not ok:
-                return fail(f"primary membership proof failed: {msg}")
-            if not isinstance(result_payload, dict) or result_payload.get("id") != asset_id:
-                return fail("getAsset result id does not match proved key")
-        elif proof_type == "primary_nonmembership":
-            ok, msg = verify_nonmembership(proof, primary_root, key)
-            if not ok:
-                return fail(f"primary nonmembership proof failed: {msg}")
-            if result_payload is not None:
-                return fail("getAsset nonmembership proof requires null result")
-        else:
-            return fail(f"unexpected proof_type for getAsset: {proof_type!r}")
-
-    elif method in ("getAssets", "getAssetBatch"):
-        ids = norm_params.get("ids")
-        if not isinstance(ids, list) or not isinstance(result_payload, list) or len(ids) != len(result_payload):
-            return fail("getAssets ids/result length mismatch")
-        if proof_type != "primary_batch":
-            return fail(f"unexpected proof_type for getAssets: {proof_type!r}")
-        item_proofs = proof.get("items")
-        if not isinstance(item_proofs, list) or len(item_proofs) != len(ids):
-            return fail("getAssets batch proof count mismatch")
-        for idx, (aid, res_item, ip) in enumerate(zip(ids, result_payload, item_proofs)):
-            key = aid.encode("utf-8")
-            if ip.get("kind") == "membership":
-                ok, msg = verify_membership(ip, primary_root, key)
-                if not ok:
-                    return fail(f"getAssets[{idx}] membership failed: {msg}")
-                if res_item is not None and res_item.get("id") != aid:
-                    return fail(f"getAssets[{idx}] result id mismatch")
-            elif ip.get("kind") == "nonmembership":
-                ok, msg = verify_nonmembership(ip, primary_root, key)
-                if not ok:
-                    return fail(f"getAssets[{idx}] nonmembership failed: {msg}")
-                if res_item is not None:
-                    return fail(f"getAssets[{idx}] nonmembership must have null result")
-            else:
-                return fail(f"getAssets[{idx}] invalid proof kind")
-
-    elif method == "getAssetsByOwner":
-        owner = norm_params.get("ownerAddress")
-        limit = norm_params.get("limit")
-        offset = norm_params.get("offset", 0)
-        if not isinstance(owner, str) or not isinstance(limit, int) or not isinstance(offset, int):
-            return fail("malformed getAssetsByOwner params")
-        if proof_type != "owner_prefix_range":
-            return fail(f"unexpected proof_type for getAssetsByOwner: {proof_type!r}")
-        prefix = (owner + "\x00").encode("utf-8")
-        ok, msg = verify_prefix_range(proof, owner_root, prefix, offset, limit)
-        if not ok:
-            return fail(f"owner prefix range proof failed: {msg}")
-        items = result_payload.get("items") if isinstance(result_payload, dict) else None
-        if not isinstance(items, list) or len(items) != len(proof["inclusions"]):
-            return fail("getAssetsByOwner returned item count does not match proved inclusions")
-        if result_payload.get("total") != proof["total_matching"]:
-            return fail("getAssetsByOwner total does not match proved total_matching")
-        for res_item, inc in zip(items, proof["inclusions"]):
-            entry = json.loads(bytes.fromhex(inc["value_hex"]).decode("utf-8"))
-            if res_item.get("id") != entry["address"]:
-                return fail("getAssetsByOwner item id does not match proved secondary index entry")
-
-    elif method == "getTokenAccounts":
-        owner = norm_params.get("ownerAddress")
-        mint = norm_params.get("mintAddress")
-        limit = norm_params.get("limit")
-        offset = norm_params.get("offset", 0)
-        if not isinstance(limit, int) or not isinstance(offset, int):
-            return fail("malformed getTokenAccounts pagination params")
-        if proof_type == "owner_prefix_range":
-            if not isinstance(owner, str):
-                return fail("owner_prefix_range requires ownerAddress")
-            prefix = (owner + "\x00").encode("utf-8")
-            ok, msg = verify_prefix_range(proof, owner_root, prefix, offset, limit)
-        elif proof_type == "mint_prefix_range":
-            if not isinstance(mint, str):
-                return fail("mint_prefix_range requires mintAddress")
-            prefix = (mint + "\x00").encode("utf-8")
-            ok, msg = verify_prefix_range(proof, mint_root, prefix, offset, limit)
-        else:
-            return fail(f"unexpected proof_type for getTokenAccounts: {proof_type!r}")
-        if not ok:
-            return fail(f"getTokenAccounts range proof failed: {msg}")
-        accts = result_payload.get("token_accounts") if isinstance(result_payload, dict) else None
-        if not isinstance(accts, list) or len(accts) != len(proof["inclusions"]):
-            return fail("getTokenAccounts count does not match proved inclusions")
-        if result_payload.get("total") != proof["total_matching"]:
-            return fail("getTokenAccounts total does not match proved total_matching")
-        for res_acct, inc in zip(accts, proof["inclusions"]):
-            entry = json.loads(bytes.fromhex(inc["value_hex"]).decode("utf-8"))
-            if res_acct.get("address") != entry["address"] or res_acct.get("mint") != entry["mint"]:
-                return fail("getTokenAccounts entry does not match proved leaf")
-            if res_acct.get("owner") != entry["owner"]:
-                return fail("getTokenAccounts owner does not match proved leaf")
-    else:
-        return fail(f"unsupported receipt method: {method!r}")
+    # 7. The answer, computed again from the proved rows
+    try:
+        answer, statuses = _answer(query, receipt, policy)
+        if canonical_json_bytes(answer) != canonical_json_bytes(result_payload):
+            return fail("the returned result is not what the proved rows say")
+        if receipt.get("result_digest") != sha256_hex(canonical_json_bytes(answer)):
+            return fail("result_digest mismatch (returned result does not match receipt)")
+    except _Refused as exc:
+        return fail(str(exc))
+    except Exception as exc:  # malformed evidence of any kind is refused
+        return fail(f"malformed receipt: {type(exc).__name__}: {exc}")
 
     return VerificationResult(
         ok=True,
@@ -265,7 +310,10 @@ def verify_receipt(
         verified_claims={
             "verified": True,
             "index_inclusion_verified": True,
-            "query_completeness_verified": bool(complete_domain and gap_count == 0),
+            "answer_recomputed_from_account_bytes": True,
+            "request_match_verified": request is not None,
+            "query_completeness_verified": complete,
             "consensus_finality_verified": False,
         },
+        asset_status=statuses,
     )

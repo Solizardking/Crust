@@ -2,7 +2,7 @@
 
 Offline-first, stdlib-only reference implementation for SPL Token legacy and
 SPL Token-2022 mints and token accounts with deterministic Merkle commitments,
-proof-carrying query receipts (crust/das-query/v1), and a Lean 4.36.0 model.
+proof-carrying query receipts (crust/das-query/v2), and a Lean 4.36.0 model.
 """
 
 __all__ = [

@@ -1,4 +1,5 @@
 import CrustDas.Model
+import CrustDas.TreeSize
 
 #print axioms CrustDas.parse_mint_length_exact
 #print axioms CrustDas.parse_account_length_exact
@@ -14,3 +15,5 @@ import CrustDas.Model
 #print axioms CrustDas.merkle_nonmembership_sound
 #print axioms CrustDas.range_query_sound_and_complete
 #print axioms CrustDas.pagination_no_gaps_no_duplicates
+#print axioms CrustDas.TreeSize.last_leaf_fixes_size
+#print axioms CrustDas.TreeSize.wrong_size_refused

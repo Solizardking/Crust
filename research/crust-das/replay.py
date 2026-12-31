@@ -74,6 +74,8 @@ def replay_fixture(fixture_path: Path) -> dict:
                 expected_cluster="localnet",
                 checkpoint_slot=cp1.slot,
                 index_root=cp1.index_root,
+                checkpoint_trust_level=trust,
+                checkpoint_complete=complete,
                 min_trust_level=trust,
                 require_complete_coverage=True,
             )
@@ -150,7 +152,7 @@ def main() -> None:
         "replays": replays,
         "lean": lean_info,
     }
-    out_path = ROOT / "receipt.json"
+    out_path = ROOT / "receipt-v2.json"  # receipt.json is the record of the first version
     out_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Wrote {out_path}")
     print(f"  synthetic_lifecycle index_root: {replays['synthetic_lifecycle']['index_root']}")
