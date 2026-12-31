@@ -1,0 +1,90 @@
+{
+  "files": {
+    "native_stake_deactivate.json": {
+      "bytes": 1250,
+      "sha256": "620be4b82565e9e32466c31bc6813465138ff151bc85fa22840425f7c29340ba"
+    },
+    "native_stake_delegate.json": {
+      "bytes": 1176,
+      "sha256": "0ecb7ea486f790319c82e24f9ae605b55f07c62e0977c351df03562829750610"
+    },
+    "native_stake_withdraw.json": {
+      "bytes": 1234,
+      "sha256": "a18752b8d1cd42d0ebbbc4804f975f98c123953266d6f43aae9d323691bb0047"
+    },
+    "percolator_m30_fresh.json": {
+      "bytes": 537,
+      "sha256": "8aa207c1a102f223dfa7c35a6d43104a81458cd38c9f22d85325649b4007fc6d"
+    },
+    "privacy_membership_bundle.json": {
+      "bytes": 2366,
+      "sha256": "acb0abb95707d1c2c36190b803d689d2de7fc27a9d58bf73717b578ab9a26ec8"
+    },
+    "sample_request_delegate.json": {
+      "bytes": 599,
+      "sha256": "3fd63424bc9f6de8d1a2311bb803da0b824c04039b619568ac9b9b3308f5b5e4"
+    },
+    "trusted_manifest.json": {
+      "bytes": 1184,
+      "sha256": "eb14a79bc42f3484696c9444b2f0ad0ef0e0cae3239724e9741cfa78af7d20ee"
+    }
+  },
+  "referenced_agave_fixture": {
+    "checkpoint_slot": 19,
+    "index_root": "3a643c173a57784741416f5c23abd25d023c5a9932894ac25b3480b2d9fc9a87",
+    "relative_path": "../crust-das/fixtures/local_agave_fixture.json",
+    "sha256": "b6d257097d9b0129758aff01543282a2784aa34d3f6b8491b4c0a81e261e8796"
+  },
+  "schema_version": "crust/defai-connect-fixtures/v1",
+  "upstream_pins": {
+    "crust_das": {
+      "branch": "research/crust-das-m0",
+      "pr": "#1370",
+      "sha": "b1cfba5b2a2977e31908e99c020035eca6b97666"
+    },
+    "crust_main": {
+      "ref": "main",
+      "sha": "a29d065e5a0bc01d59aac9da5b3140abcb6e2c10"
+    },
+    "crust_privacy": {
+      "branch": "research/crust-privacy-r0-r3",
+      "pr": "#1371",
+      "sha": "5c551abc539297548418d2888c0538a62ef1b44c"
+    },
+    "defai_01": {
+      "branch": "defai-01-native-stake-lifecycle",
+      "pr": "#817",
+      "sha": "5c317bd73a"
+    },
+    "defai_02": {
+      "branch": "research/defai-02-stake-accounting",
+      "pr": "#865",
+      "sha": "a3f49902ec"
+    },
+    "defai_04": {
+      "merge_sha": "47bde00455",
+      "pr": "#971",
+      "status": "merged"
+    },
+    "defai_05": {
+      "merge_sha": "76ff76c2a2",
+      "pr": "#1000",
+      "status": "merged"
+    },
+    "defai_06": {
+      "branch": "defai-06-readonly-mcp-conformance",
+      "pr": "#925",
+      "sha": "9ec8cfd1f3"
+    },
+    "defai_07": {
+      "branch": "defai-07-rebase-evidence",
+      "pr": "#990",
+      "sha": "fbf8b1668c"
+    },
+    "percolator_m30": {
+      "branch": "research/m30-source-identity-freshness-policy",
+      "pr": "#1351",
+      "sha": "17ee57231a455346efb5660eee365844c4a7b72d"
+    }
+  }
+}
