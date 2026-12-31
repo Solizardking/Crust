@@ -117,5 +117,5 @@ antt check --no-cache research/gov-04-reproducibility/antt/GovernanceDecision.an
 
 ## 5. License & AI Disclosure
 
-- **License:** MIT (matching the repository root `LICENSE`).
+- **License:** Apache-2.0 (matching the repository root `LICENSE`).
 - **AI Disclosure:** Prepared with AI assistance by `@mahofmahof` after explicit maintainer activation on issue #826. All Lean 4.36.0 / `leanchecker`, Crust compiler/interpreter, real AnTT (`anthropics/rattle@3237c1496`) `--no-cache` kernel checks, and SHA-256 checksums were executed and verified locally offline.
