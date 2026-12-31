@@ -1,0 +1,44 @@
+{
+  "additional": {
+    "cases": {
+      "display_spread": 12,
+      "median_three": 56,
+      "observation_fresh": 28
+    },
+    "comparisons": 192,
+    "sha256": {
+      "interpreter": "1ccba23c94f9403c200851e1272392d00cbbd52fc8d3e3e0e1ad3bb2bd4e293c",
+      "python": "1ccba23c94f9403c200851e1272392d00cbbd52fc8d3e3e0e1ad3bb2bd4e293c",
+      "reference": "1ccba23c94f9403c200851e1272392d00cbbd52fc8d3e3e0e1ad3bb2bd4e293c"
+    }
+  },
+  "compiler_sha256": "0fb974b9d9339192c8e77e047fe4e3333621eabea07a8c055ef4a4222c5187b5",
+  "compiler_tree": "4467c37ea2eedf34245cd89f1fc4f0cf65f2201b",
+  "generated_python_sha256": "d4e6819ae2408367253a77317f78b30cea9f29f7c43e1d3be15c4b09e56f978b",
+  "inputs_sha256": {
+    "observation.crust": "4fe7f8fb31d7d3a2fd54c38fb634449f4473738fc0053feb2529eb7993f3f422",
+    "receipt.json": "27952edae4c4c86e0e3f0fcaa8d1189cef0ff0a19c49791597c99ecd2db55c5d",
+    "replay.py": "bae45123ab1638ea2bc6ea2937cfedb932477a429b838aa5d862a6244acb8189"
+  },
+  "ir_json_sha256": "37f59637bbcd5021992b51f032d48fc3ef43ff876a5a9d8ace907b52be1d29be",
+  "not_run": [
+    "sBPF execution",
+    "formal proofs",
+    "validator runtime"
+  ],
+  "original": {
+    "cases": {
+      "display_spread": 1024,
+      "median_three": 4096,
+      "observation_fresh": 1024
+    },
+    "comparisons": 12288,
+    "sha256": {
+      "interpreter": "c225580b4ad67dd46765dbcc7c7bd3889caed5afe335ae9e3084830c41c4c789",
+      "python": "c225580b4ad67dd46765dbcc7c7bd3889caed5afe335ae9e3084830c41c4c789",
+      "reference": "c225580b4ad67dd46765dbcc7c7bd3889caed5afe335ae9e3084830c41c4c789"
+    }
+  },
+  "revision": "2acc24336b513ec2db0075030740ed82ff66ad36",
+  "schema": "po-conf-01/host/v1"
+}
