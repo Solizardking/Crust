@@ -1,0 +1,242 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "epoch_stakes_verifier",
+  "network": "both",
+  "source_sha256": "bddaa17f5b0a601a37c62f354422adb78465f7ede9c3fa062bd4d46ab7d0601a",
+  "elf_sha256": "2d39a703b53b4f4937a52c463db5d6c8687a86d50fc63d30fe6c6cadc3c57262",
+  "elf_bytes": 4128,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 169,
+    "queries": 2590,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "open_snapshot",
+      "rule": "ensure v.seen == 0",
+      "line": 79,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "ensure v.cum_stake == 0",
+      "line": 80,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "ensure v.finalized == 0",
+      "line": 81,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always expected_count >= 1 && expected_count <= 65535 (v: SnapshotVerifier)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always total_stake >= 1 (v: SnapshotVerifier)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always raw_len >= 24 + 40 * expected_count (v: SnapshotVerifier)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always padding_nonzero == 0 (v: SnapshotVerifier)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always seen <= expected_count (v: SnapshotVerifier)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always cum_stake <= total_stake (v: SnapshotVerifier)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always ag_slow_set <= 1 && super_set <= 1 && ag_fast_set <= 1 (v: SnapshotVerifier)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_snapshot",
+      "rule": "always finalized <= 1 (v: SnapshotVerifier)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "ensure v.seen == old(v.seen) + 1",
+      "line": 111,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "ensure v.cum_stake == old(v.cum_stake) + stake",
+      "line": 112,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "ensure v.total_stake == old(v.total_stake)",
+      "line": 113,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always expected_count >= 1 && expected_count <= 65535 (v: SnapshotVerifier)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always total_stake >= 1 (v: SnapshotVerifier)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always raw_len >= 24 + 40 * expected_count (v: SnapshotVerifier)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always padding_nonzero == 0 (v: SnapshotVerifier)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always seen <= expected_count (v: SnapshotVerifier)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always cum_stake <= total_stake (v: SnapshotVerifier)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always ag_slow_set <= 1 && super_set <= 1 && ag_fast_set <= 1 (v: SnapshotVerifier)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "check_entry",
+      "rule": "always finalized <= 1 (v: SnapshotVerifier)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "ensure v.finalized == 1",
+      "line": 132,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "ensure v.cum_stake == v.total_stake",
+      "line": 133,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "ensure v.seen == v.expected_count",
+      "line": 134,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always expected_count >= 1 && expected_count <= 65535 (v: SnapshotVerifier)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always total_stake >= 1 (v: SnapshotVerifier)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always raw_len >= 24 + 40 * expected_count (v: SnapshotVerifier)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always padding_nonzero == 0 (v: SnapshotVerifier)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always seen <= expected_count (v: SnapshotVerifier)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always cum_stake <= total_stake (v: SnapshotVerifier)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always ag_slow_set <= 1 && super_set <= 1 && ag_fast_set <= 1 (v: SnapshotVerifier)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_snapshot",
+      "rule": "always finalized <= 1 (v: SnapshotVerifier)",
+      "line": 39,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 16.1
+}
