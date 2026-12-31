@@ -2248,13 +2248,15 @@
       "title": "Provider documentation review crosswalk"
     },
     {
-      "contributor": null,
+      "contributor": "deliremzi80",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1202",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1202#issuecomment-8239872136"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-LIFE-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Test-only local market lifecycle evidence checklist"
     },
     {
@@ -2268,13 +2270,15 @@
       "title": "Independent ARM64 Percolator runtime replay"
     },
     {
-      "contributor": null,
+      "contributor": "Jarvis-184",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1198",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1198#issuecomment-8239871483"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-PERSIST-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Localnet persistence and restart receipt format"
     },
     {
@@ -2290,13 +2294,15 @@
       "title": "Independent persistent-state evidence review"
     },
     {
-      "contributor": null,
+      "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1203",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-READY-01",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Independent Devnet readiness dossier"
     },
     {
@@ -3114,5 +3120,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-31T00:33:29Z"
+  "snapshot": "2026-12-31T00:54:00Z"
 }

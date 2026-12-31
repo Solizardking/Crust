@@ -1,7 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
- "ledger_updated_at": "2026-12-31T00:33:29Z",
- "directory_snapshot": "2026-12-31T00:33:29Z",
+ "ledger_updated_at": "2026-12-31T00:54:00Z",
+ "directory_snapshot": "2026-12-31T00:54:00Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
   "fallback_snapshot": "/contributors.json",
@@ -1162,6 +1162,18 @@
       "author": "deliremzi80",
       "author_matches_contributor": true
      }
+    },
+    {
+     "slot_id": "PO-LIFE-01",
+     "title": "Test-only local market lifecycle evidence checklist",
+     "status": "active",
+     "track": "Oracle",
+     "issue": "https://github.com/Solizardking/Crust/issues/1202",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": [
+      "https://github.com/Solizardking/Crust/issues/1202#issuecomment-8239872136"
+     ]
     }
    ],
    "community_entries": []
@@ -1756,6 +1768,18 @@
      }
     },
     {
+     "slot_id": "PO-READY-01",
+     "title": "Independent Devnet readiness dossier",
+     "status": "active",
+     "track": "Oracle",
+     "issue": "https://github.com/Solizardking/Crust/issues/1203",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": [
+      "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910"
+     ]
+    },
+    {
      "slot_id": "R17-04",
      "title": "Round 17: neutral offline Crust receipt reproducibility",
      "status": "accepted",
@@ -2009,6 +2033,18 @@
       "author": "Jarvis-184",
       "author_matches_contributor": true
      }
+    },
+    {
+     "slot_id": "PO-PERSIST-01",
+     "title": "Localnet persistence and restart receipt format",
+     "status": "active",
+     "track": "Oracle",
+     "issue": "https://github.com/Solizardking/Crust/issues/1198",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": [
+      "https://github.com/Solizardking/Crust/issues/1198#issuecomment-8239871483"
+     ]
     }
    ],
    "community_entries": []

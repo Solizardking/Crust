@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-31T00:33:29Z",
+  "snapshot": "2026-12-31T00:54:00Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -797,6 +797,16 @@
             "https://github.com/Solizardking/Crust/pull/903#issuecomment-8198564708",
             "https://github.com/Solizardking/Crust/issues/884#issuecomment-8129722621"
           ]
+        },
+        {
+          "slot_id": "PO-LIFE-01",
+          "title": "Test-only local market lifecycle evidence checklist",
+          "issue": "https://github.com/Solizardking/Crust/issues/1202",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1202#issuecomment-8239872136"
+          ]
         }
       ],
       "community_entries": []
@@ -1209,6 +1219,16 @@
             "https://github.com/Solizardking/Crust/pull/1158#issuecomment-8195194241",
             "https://github.com/Solizardking/Crust/issues/1121#issuecomment-8194286056"
           ]
+        },
+        {
+          "slot_id": "PO-READY-01",
+          "title": "Independent Devnet readiness dossier",
+          "issue": "https://github.com/Solizardking/Crust/issues/1203",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910"
+          ]
         }
       ],
       "community_entries": []
@@ -1352,6 +1372,16 @@
           "references": [
             "https://github.com/Solizardking/Crust/pull/1194",
             "https://github.com/Solizardking/Crust/issues/1128#issuecomment-8204187054"
+          ]
+        },
+        {
+          "slot_id": "PO-PERSIST-01",
+          "title": "Localnet persistence and restart receipt format",
+          "issue": "https://github.com/Solizardking/Crust/issues/1198",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1198#issuecomment-8239871483"
           ]
         }
       ],
