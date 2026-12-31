@@ -14,13 +14,17 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import os
 import shutil
 import subprocess
 
 from studio import verification_jobs, verification_mcp
+from studio.caller import require_local, strict_object
 
 ROOT = Path(__file__).resolve().parents[1]
 SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+STANDARD_AXIOMS = frozenset({"propext", "Classical.choice", "Quot.sound"})
+LOCAL_ONLY = frozenset({"crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact"})
 FORBIDDEN_LEAN_TOKENS = re.compile(r"(sorry|admit|native_decide)")
 MAX_RECEIPT_CHARS = 32_768
 LEAN_TIMEOUT_SECONDS = 25
@@ -33,6 +37,7 @@ TARGETS = {
         "kind": "sbpf_elf_and_z3_receipt",
         "program_name": "hello",
         "source_path": "native/examples/hello.crust",
+        "compile_target": "sbpf-hello",
         "receipt_path": "verify/receipts/program-proofs.json",
         "compiler_pin": "crust-native-sbpf (main@a29d065e)",
         "z3_pin": "z3-solver (repo pinned)",
@@ -48,6 +53,7 @@ TARGETS = {
         "kind": "sbpf_elf_and_z3_receipt",
         "program_name": "counter",
         "source_path": "native/examples/counter.crust",
+        "compile_target": "sbpf-counter",
         "receipt_path": "verify/receipts/program-proofs.json",
         "compiler_pin": "crust-native-sbpf (main@a29d065e)",
         "z3_pin": "z3-solver (repo pinned)",
@@ -63,6 +69,7 @@ TARGETS = {
         "kind": "sbpf_elf_and_z3_receipt",
         "program_name": "checked-debit",
         "source_path": "native/examples/checked_debit.crust",
+        "compile_target": "sbpf-canary",
         "receipt_path": "verify/receipts/program-proofs.json",
         "compiler_pin": "crust-native-sbpf (main@a29d065e)",
         "z3_pin": "z3-solver (repo pinned)",
@@ -76,14 +83,15 @@ TARGETS = {
         "target_id": "sbpf-finance",
         "language": "crust",
         "kind": "sbpf_elf_and_z3_receipt",
-        "program_name": "finance",
-        "source_path": "native/examples/finance.crust",
+        "program_name": "finance-full",
+        "source_path": "native/examples/finance_amm.crust",
+        "compile_target": "sbpf-finance-full",
         "receipt_path": "verify/receipts/finance-proofs.json",
         "compiler_pin": "crust-native-sbpf (main@a29d065e)",
         "z3_pin": "z3-solver (repo pinned)",
         "agave_pin": "agave 4.5.2 (local replay)",
         "artifact_profile": "sBPF v0 ELF",
-        "proof_scope": "Compiled finance opcode Z3 verification against verify/finance_spec.py.",
+        "proof_scope": "Compiled finance opcodes 3-8 checked with Z3 against verify/finance_spec.py. This is not the smaller Devnet program named finance.",
         "assumptions": ["sBPF semantics model", "Z3 solver soundness"],
         "not_run": ["Economic / market risk audit"],
     },
@@ -144,15 +152,7 @@ def parse_json_no_duplicate_keys(raw: str) -> dict:
     if type(raw) is not str or not 2 <= len(raw) <= MAX_RECEIPT_CHARS:
         raise ValueError(f"receipt_json must be a string of 2-{MAX_RECEIPT_CHARS} chars.")
 
-    def _no_dups(pairs):
-        out = {}
-        for k, v in pairs:
-            if k in out:
-                raise ValueError(f"Duplicate JSON key refused: {k!r}")
-            out[k] = v
-        return out
-
-    parsed = json.loads(raw, object_pairs_hook=_no_dups)
+    parsed = json.loads(raw, object_pairs_hook=strict_object)
     if type(parsed) is not dict:
         raise ValueError("Receipt JSON must be an object.")
     return parsed
@@ -214,7 +214,7 @@ def tools(make_tool) -> list[dict]:
         ),
         make_tool(
             "crust_verify_receipt",
-            "Strictly verify a proof receipt JSON (refusing duplicate keys and self-supplied hash attestations) by re-checking against pinned repository targets.",
+            "Compare the hash in a receipt JSON with the pinned target and with a fresh build. A match identifies the bytes; it proves nothing about them.",
             {
                 "receipt_json": {
                     "type": "string",
@@ -234,7 +234,7 @@ def tools(make_tool) -> list[dict]:
                 },
                 "run_kernel": {
                     "type": "boolean",
-                    "description": "If true, run local Lean kernel with bounded timeout (returns unknown if Lean is unavailable or times out).",
+                    "description": "Local Studio only: run Lean on the pinned file with a time limit (unknown if Lean is missing or too slow).",
                 },
             },
             ["target_id"],
@@ -245,7 +245,7 @@ def tools(make_tool) -> list[dict]:
             {
                 "program_id_or_target": {
                     "type": "string",
-                    "description": "Known target ID (e.g. sbpf-hello) or Devnet program name (hello, counter, checked-debit, finance).",
+                    "description": "Known target ID (e.g. sbpf-hello) or Devnet program name (hello, counter, checked-debit).",
                 },
                 "observed_elf_sha256": {
                     "type": "string",
@@ -256,31 +256,28 @@ def tools(make_tool) -> list[dict]:
         ),
         make_tool(
             "crust_verify_prepare",
-            "Prepare a local prototype verification job for a curated target under the hardened sandbox contract (never executes arbitrary code or deploys).",
+            "Local Studio only: record a verification job for a curated target. No worker is connected yet, so nothing is run or checked.",
             {
-                "principal": {"type": "string", "description": "Caller principal identifier for tenant isolation and quota."},
                 "target_id": {"type": "string", "enum": sorted(TARGETS), "description": "Curated target ID."},
                 "check_kind": {"type": "string", "enum": ["receipt_reproof", "lean_kernel", "elf_abi_check"], "description": "Bounded check kind."},
             },
-            ["principal", "target_id"],
+            ["target_id"],
         ),
         make_tool(
             "crust_verify_job_status",
-            "Read status of a tenant-scoped local verification prototype job.",
+            "Local Studio only: read one of your verification jobs. A queued job has checked nothing.",
             {
-                "principal": {"type": "string", "description": "Caller principal identifier."},
                 "job_id": {"type": "string", "description": "Verification job ID (vj_...)."},
             },
-            ["principal", "job_id"],
+            ["job_id"],
         ),
         make_tool(
             "crust_verify_artifact",
-            "Read a content-addressed artifact from a tenant-scoped local verification prototype job.",
+            "Local Studio only: read the recorded request of one of your verification jobs. It is not a proof.",
             {
-                "principal": {"type": "string", "description": "Caller principal identifier."},
                 "artifact_id": {"type": "string", "description": "Content-addressed artifact ID (sha256:...)."},
             },
-            ["principal", "artifact_id"],
+            ["artifact_id"],
         ),
     ]
 
@@ -298,6 +295,14 @@ def verification_targets(args: dict) -> dict:
         "targets": rows,
         "note": "Internal target IDs only. Never accepts caller filesystem paths, URLs, or shell commands.",
     }
+
+
+def pinned_build(target_id: str) -> str:
+    """The hash of one catalog program, built now from its pinned source."""
+    from studio.playground import _emit_sbpf
+    t = TARGETS[target_id]
+    source = (ROOT / t["source_path"]).read_text(encoding="utf-8")
+    return hashlib.sha256(_emit_sbpf(source, t["compile_target"])).hexdigest()
 
 
 def program_evidence(args: dict) -> dict:
@@ -361,31 +366,35 @@ def verify_receipt(args: dict) -> dict:
                 "self_attestation_accepted": False,
             }
         expected_elf = rec["record"]["elf_sha256"]
-        # Re-compile from pinned .crust source to confirm exact ELF correspondence where supported
-        recompiled_sha = None
+        # Build the pinned source again, in the compiler's own process.
+        from studio import sandbox
         try:
-            from studio import toolchain
-            devnet_key = t["program_name"]
-            if devnet_key in toolchain.DEVNET_PROGRAMS:
-                elf_bytes, _ = toolchain._build(devnet_key)
-                recompiled_sha = hashlib.sha256(elf_bytes).hexdigest()
-        except Exception:
-            recompiled_sha = None
-
-        matches_receipt = (supplied_elf == expected_elf)
-        matches_recompile = (recompiled_sha is None) or (supplied_elf == recompiled_sha)
-        if matches_receipt and matches_recompile:
+            recompiled_sha, rebuild = sandbox.run("pinned_build", tid), "done"
+        except (ValueError, RuntimeError, OSError):
+            recompiled_sha, rebuild = None, "failed"
+        if supplied_elf == expected_elf and rebuild == "failed":
             return {
                 "schema": "crust/verify-receipt/v1",
-                "status": "verified_scoped",
-                "verified": True,
+                "status": "unknown",
+                "verified": False,
+                "target_id": tid,
+                "rebuild": rebuild,
+                "reason": "The hash is the pinned one, but the fresh build gave no result. Nothing is concluded.",
+                "self_attestation_accepted": False,
+            }
+        if supplied_elf == expected_elf and recompiled_sha == expected_elf:
+            return {
+                "schema": "crust/verify-receipt/v1",
+                "status": "hash_match",
+                "verified": False,
                 "target_id": tid,
                 "elf_sha256": expected_elf,
+                "rebuild": rebuild,
                 "recompiled_elf_sha256": recompiled_sha,
                 "receipt_sha256": rec["receipt_sha256"],
                 "proof_scope": t["proof_scope"],
                 "self_attestation_accepted": False,
-                "note": "Matched pinned receipt and fresh local .crust compile; scoped check only, not an audit.",
+                "note": "The hash names the pinned program, and a fresh build gave the same bytes. The recorded proof was not run again here.",
             }
         return {
             "schema": "crust/verify-receipt/v1",
@@ -421,12 +430,12 @@ def verify_receipt(args: dict) -> dict:
     if supplied_src == src[1]:
         return {
             "schema": "crust/verify-receipt/v1",
-            "status": "verified_scoped",
-            "verified": True,
+            "status": "hash_match",
+            "verified": False,
             "target_id": tid,
             "source_sha256": src[1],
             "self_attestation_accepted": False,
-            "note": "Source digest matches pinned Lean file; run crust_lean_check_receipt with run_kernel=true for kernel verification.",
+            "note": "The hash names the pinned Lean file. No proof was checked.",
         }
     return {
         "schema": "crust/verify-receipt/v1",
@@ -439,13 +448,15 @@ def verify_receipt(args: dict) -> dict:
     }
 
 
-def lean_check_receipt(args: dict) -> dict:
+def lean_check_receipt(args: dict, caller=None) -> dict:
     tid = args.get("target_id")
     run_kernel = args.get("run_kernel", False)
     if type(tid) is not str or tid not in TARGETS or TARGETS[tid]["language"] != "lean4":
         raise ValueError("Unknown curated Lean target_id.")
     if type(run_kernel) is not bool:
         raise ValueError("run_kernel must be a boolean.")
+    if run_kernel:
+        require_local(caller, "The Lean kernel check")
 
     t = TARGETS[tid]
     src = _read_repo_file(t["source_path"])
@@ -498,6 +509,7 @@ def lean_check_receipt(args: dict) -> dict:
         proc = subprocess.run(
             [lean_bin, str(ROOT / t["source_path"])],
             cwd=str(ROOT),
+            env={k: os.environ[k] for k in ("PATH", "HOME", "ELAN_HOME", "LANG") if k in os.environ},
             capture_output=True,
             text=True,
             timeout=LEAN_TIMEOUT_SECONDS,
@@ -509,20 +521,25 @@ def lean_check_receipt(args: dict) -> dict:
             "target_id": tid,
             "source_sha256": src[1],
             "status": "unknown",
-            "kernel_executed": True,
+            "kernel_executed": False,
             "reason": f"Lean kernel timed out after {LEAN_TIMEOUT_SECONDS}s.",
         }
 
-    axioms = [line.strip() for line in proc.stdout.splitlines() if "depends on axioms:" in line]
+    axioms = sorted({a.strip() for group in re.findall(r"depends on axioms: \[(.*?)\]", proc.stdout, re.S) for a in group.split(",")})
+    shown = bool(axioms) or "does not depend on any axioms" in proc.stdout
+    extra = sorted(set(axioms) - STANDARD_AXIOMS)
+    status = ("failed" if proc.returncode else "refused" if extra else
+              "verified_scoped" if shown else "accepted_axioms_not_shown")
     return {
         "schema": "crust/lean-check-receipt/v1",
         "target_id": tid,
         "source_path": t["source_path"],
         "source_sha256": src[1],
-        "status": "verified_scoped" if proc.returncode == 0 else "disproved",
+        "status": status,
         "kernel_executed": True,
         "exit_code": proc.returncode,
         "axioms_reported": axioms,
+        "axioms_not_standard": extra,
         "stderr_excerpt": proc.stderr[:400] if proc.stderr else "",
         "model_vs_elf": "Lean kernel checked the abstract Lean source; this does not by itself prove compiled sBPF ELF equivalence.",
     }
@@ -540,7 +557,6 @@ def verify_solana_program(args: dict) -> dict:
         "hello": "sbpf-hello",
         "counter": "sbpf-counter",
         "checked-debit": "sbpf-canary",
-        "finance": "sbpf-finance",
     }
     tid = alias_map.get(key, key)
     if tid not in TARGETS or TARGETS[tid]["language"] != "crust":
@@ -569,7 +585,7 @@ def verify_solana_program(args: dict) -> dict:
 
 
 
-def call(name: str, args: dict) -> dict:
+def call(name: str, args: dict, caller=None) -> dict:
     if name == "crust_verification_targets":
         return verification_targets(args)
     if name == "crust_program_evidence":
@@ -577,29 +593,29 @@ def call(name: str, args: dict) -> dict:
     if name == "crust_verify_receipt":
         return verify_receipt(args)
     if name == "crust_lean_check_receipt":
-        return lean_check_receipt(args)
+        return lean_check_receipt(args, caller)
     if name == "crust_verify_solana_program":
         return verify_solana_program(args)
     if name == "crust_verify_prepare":
         return verification_jobs.DEFAULT_MANAGER.prepare_job(
-            principal=args["principal"],
+            caller,
             target_id=args["target_id"],
             check_kind=args.get("check_kind", "receipt_reproof"),
         )
     if name == "crust_verify_job_status":
         try:
             return verification_jobs.DEFAULT_MANAGER.get_job(
-                principal=args["principal"],
+                caller,
                 job_id=args["job_id"],
             )
         except KeyError as exc:
-            return {"schema": "crust/verification-job/v1", "status": "not_found", "error": str(exc)}
+            return {"schema": "crust/verification-job/v2", "status": "not_found", "error": exc.args[0]}
     if name == "crust_verify_artifact":
         try:
             return verification_jobs.DEFAULT_MANAGER.get_artifact(
-                principal=args["principal"],
+                caller,
                 artifact_id=args["artifact_id"],
             )
         except KeyError as exc:
-            return {"schema": "crust/verification-artifact/v1", "status": "not_found", "error": str(exc)}
+            return {"schema": "crust/verification-artifact/v2", "status": "not_found", "error": exc.args[0]}
     raise ValueError(f"Unknown formal_verify_mcp tool: {name}")

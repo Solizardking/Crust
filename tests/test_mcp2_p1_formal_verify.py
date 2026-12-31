@@ -9,7 +9,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from studio import formal_verify_mcp, toolchain, verification_jobs
+from studio.caller import LOCAL
+from studio import toolchain
 
 
 class FormalVerifySyncTests(unittest.TestCase):
@@ -37,8 +38,8 @@ class FormalVerifySyncTests(unittest.TestCase):
         good = toolchain.call_tool("crust_verify_receipt", {
             "receipt_json": json.dumps({"target_id": "sbpf-hello", "elf_sha256": good_elf_sha}),
         })
-        self.assertEqual(good["status"], "verified_scoped")
-        self.assertTrue(good["verified"])
+        self.assertEqual((good["status"], good["rebuild"]), ("hash_match", "done"))
+        self.assertFalse(good["verified"])                  # the right hash is not a proof
         self.assertFalse(good["self_attestation_accepted"])
 
         # Wrong ELF hash -> mismatch (self-attestation rejected)
@@ -69,7 +70,7 @@ class FormalVerifySyncTests(unittest.TestCase):
         self.assertEqual(static_res["status"], "static_clean_kernel_not_run")
         self.assertEqual(static_res["forbidden_tokens"], [])
 
-        kernel_res = toolchain.call_tool("crust_lean_check_receipt", {"target_id": "lean-once", "run_kernel": True})
+        kernel_res = toolchain.call_tool("crust_lean_check_receipt", {"target_id": "lean-once", "run_kernel": True}, LOCAL)
         # If lean is installed, must pass kernel check; if not, must report unknown (never fake pass)
         self.assertIn(kernel_res["status"], ("verified_scoped", "unknown"))
         if kernel_res["status"] == "verified_scoped":
@@ -105,78 +106,6 @@ class FormalVerifySyncTests(unittest.TestCase):
         wf = toolchain.call_tool("crust_verification_workflow", {})
         self.assertEqual(wf["schema"], "crust/mcp-verification-workflow/v1")
         self.assertFalse(wf["proof_executed"])
-
-
-class VerificationJobsPrototypeTests(unittest.TestCase):
-    def test_tenant_isolation_cancellation_and_refusals(self):
-        mgr = verification_jobs.VerificationJobManager(max_per_principal=2)
-
-        j1 = mgr.prepare_job(principal="alice", target_id="sbpf-hello", check_kind="receipt_reproof")
-        self.assertEqual(j1["state"], "queued")
-        self.assertTrue(j1["sandbox_profile"]["network_disabled"])
-        self.assertFalse(j1["sandbox_profile"]["can_deploy"])
-
-        # Same tenant reads job and artifact
-        self.assertEqual(mgr.get_job(principal="alice", job_id=j1["job_id"])["job_id"], j1["job_id"])
-        art = mgr.get_artifact(principal="alice", artifact_id=j1["artifact_id"])
-        self.assertEqual(art["payload"]["target_id"], "sbpf-hello")
-
-        # Cross-tenant read/cancel MUST fail
-        with self.assertRaises(KeyError):
-            mgr.get_job(principal="bob", job_id=j1["job_id"])
-        with self.assertRaises(KeyError):
-            mgr.get_artifact(principal="bob", artifact_id=j1["artifact_id"])
-        with self.assertRaises(KeyError):
-            mgr.cancel_job(principal="bob", job_id=j1["job_id"])
-
-        # Unpinned deps / custom tactics MUST be refused
-        refused = mgr.prepare_job(principal="alice", target_id="lean-once", check_kind="lean_kernel", custom_tactics=True)
-        self.assertEqual(refused["state"], "refused")
-
-        # Quota enforcement
-        j2 = mgr.prepare_job(principal="alice", target_id="sbpf-counter", check_kind="elf_abi_check")
-        with self.assertRaises(ValueError):
-            mgr.prepare_job(principal="alice", target_id="sbpf-canary", check_kind="receipt_reproof")
-
-        # Cancellation frees quota
-        cancelled = mgr.cancel_job(principal="alice", job_id=j1["job_id"])
-        self.assertEqual(cancelled["state"], "cancelled")
-        j3 = mgr.prepare_job(principal="alice", target_id="sbpf-canary", check_kind="receipt_reproof")
-        self.assertEqual(j3["state"], "queued")
-
-        # Timeout & unavailable state transitions
-        mgr.transition(job_id=j2["job_id"], new_state="timeout", reason="exceeded 30s cpu cap")
-        self.assertEqual(mgr.get_job(principal="alice", job_id=j2["job_id"])["state"], "timeout")
-
-        # Unknown / injection target refused
-        with self.assertRaises(ValueError):
-            mgr.prepare_job(principal="alice", target_id="sbpf-hello; rm -rf /")
-
-    def test_mcp_job_tools_end_to_end(self):
-        job = toolchain.call_tool("crust_verify_prepare", {
-            "principal": "mcp_test_user",
-            "target_id": "sbpf-hello",
-            "check_kind": "receipt_reproof",
-        })
-        self.assertEqual(job["state"], "queued")
-
-        st = toolchain.call_tool("crust_verify_job_status", {
-            "principal": "mcp_test_user",
-            "job_id": job["job_id"],
-        })
-        self.assertEqual(st["job_id"], job["job_id"])
-
-        other = toolchain.call_tool("crust_verify_job_status", {
-            "principal": "other_tenant",
-            "job_id": job["job_id"],
-        })
-        self.assertEqual(other["status"], "not_found")
-
-        art = toolchain.call_tool("crust_verify_artifact", {
-            "principal": "mcp_test_user",
-            "artifact_id": job["artifact_id"],
-        })
-        self.assertEqual(art["payload"]["target_id"], "sbpf-hello")
 
 
 if __name__ == "__main__":

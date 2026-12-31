@@ -97,7 +97,7 @@ class MCPOAuthTests(unittest.TestCase):
             self.assertEqual(status, 200)
             self.assertIn("result", result)
             if method == "tools/list":
-                self.assertEqual(result["result"]["tools"], hub.MCP_TOOLS)
+                self.assertEqual(result["result"]["tools"], [t for t in hub.MCP_TOOLS if t["name"] not in hub.LOCAL_ONLY])
             if method == "tools/call":
                 self.assertFalse(result["result"]["isError"])
 

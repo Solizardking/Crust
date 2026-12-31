@@ -805,6 +805,7 @@ MCP_TOOLS = [
 ]
 MCP_TOOLS += toolchain.TOOLS
 _TOOL_NAMES = {t["name"] for t in MCP_TOOLS}
+LOCAL_ONLY = toolchain.formal_verify_mcp.LOCAL_ONLY
 
 
 MCP_WRITE_TOOLS = ("crust_hub_register_bot", "crust_hub_publish_receipt", "crust_faucet_claim")
@@ -835,8 +836,10 @@ def _rpc_result(rid, result):
     return {"jsonrpc": "2.0", "id": rid, "result": result}
 
 
-def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
+def mcp_handle(message, fetcher=None, token=None, client: str = "local", caller=None):
     """Handle one JSON-RPC message. Returns (http_status, payload_or_None).
+
+    ``caller`` comes from the HTTP layer. Only a local caller is offered the local-only tools.
 
     Rate-limit errors carry error.data.retry_after so the HTTP layer can add
     a Retry-After header.
@@ -849,6 +852,7 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
             rid = None
         return 400, _rpc_error(rid, -32600, "Invalid JSON-RPC request.")
     method = message["method"]
+    local = caller is not None and caller.local
     has_id = "id" in message
     rid = message.get("id")
     if has_id and type(rid) not in (str, int, type(None)):
@@ -877,7 +881,7 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
     if method == "ping":
         return 200, _rpc_result(rid, {})
     if method == "tools/list":
-        return 200, _rpc_result(rid, {"tools": copy.deepcopy(MCP_TOOLS)})
+        return 200, _rpc_result(rid, {"tools": copy.deepcopy([t for t in MCP_TOOLS if local or t["name"] not in LOCAL_ONLY])})
     if method == "tools/call":
         name = params.get("name")
         args = params.get("arguments", {})
@@ -889,7 +893,7 @@ def mcp_handle(message, fetcher=None, token=None, client: str = "local"):
             if name in toolchain.TOOL_NAMES:
                 if name in toolchain.METERED:
                     _TOOL_LIMITER.check(client)
-                output = toolchain.call_tool(name, args)
+                output = toolchain.call_tool(name, args, caller)
                 return 200, _rpc_result(rid, {
                     "content": [{"type": "text", "text": json.dumps(output, ensure_ascii=True, sort_keys=True)}],
                     "structuredContent": output, "isError": False})
