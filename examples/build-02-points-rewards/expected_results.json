@@ -1,0 +1,40 @@
+{
+  "spec": "BUILD-02 Points and Rewards Calculator (synthetic exact-integer fixtures)",
+  "schema": "build02-expected-results/v2",
+  "rules": {
+    "bps_denom": 10000,
+    "floor_formula": "(amount * rate_bps) // 10000",
+    "half_up_formula": "(amount * rate_bps + 5000) // 10000",
+    "tier_thresholds": {"bronze": "<1000", "silver": "1000..4999", "gold": ">=5000"},
+    "conservation": "points + lifetime_redeemed == lifetime_earned"
+  },
+  "cases": [
+    {"id": "open_min_cap", "cap": 1, "op": "open", "expect_ok": true, "expected_points": 0, "expected_lifetime_earned": 0, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "open_zero_cap_rejected", "cap": 0, "op": "open", "expect_ok": false},
+    {"id": "zero_amount_floor", "cap": 10000, "op": "earn_floor", "amount": 0, "rate_bps": 250, "expect_ok": true, "expected_delta": 0, "expected_points": 0, "expected_lifetime_earned": 0, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "exact_division_floor", "cap": 10000, "op": "earn_floor", "amount": 400, "rate_bps": 250, "expect_ok": true, "expected_delta": 10, "expected_points": 10, "expected_lifetime_earned": 10, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "half_up_below_threshold", "cap": 10000, "op": "earn_half_up", "amount": 4999, "rate_bps": 1, "expect_ok": true, "expected_delta": 0, "expected_points": 0, "expected_lifetime_earned": 0, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "half_up_at_threshold", "cap": 10000, "op": "earn_half_up", "amount": 5000, "rate_bps": 1, "expect_ok": true, "expected_delta": 1, "expected_points": 1, "expected_lifetime_earned": 1, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "half_up_above_threshold", "cap": 10000, "op": "earn_half_up", "amount": 5001, "rate_bps": 1, "expect_ok": true, "expected_delta": 1, "expected_points": 1, "expected_lifetime_earned": 1, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "floor_at_half_threshold", "cap": 10000, "op": "earn_floor", "amount": 5000, "rate_bps": 1, "expect_ok": true, "expected_delta": 0, "expected_points": 0, "expected_lifetime_earned": 0, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "tier_bronze_max_boundary", "cap": 10000, "op": "earn_floor", "amount": 999, "rate_bps": 10000, "expect_ok": true, "expected_delta": 999, "expected_points": 999, "expected_lifetime_earned": 999, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "tier_silver_boundary", "cap": 10000, "op": "earn_floor", "amount": 1000, "rate_bps": 10000, "expect_ok": true, "expected_delta": 1000, "expected_points": 1000, "expected_lifetime_earned": 1000, "expected_lifetime_redeemed": 0, "expected_tier": 1},
+    {"id": "tier_silver_max_boundary", "cap": 10000, "op": "earn_floor", "amount": 4999, "rate_bps": 10000, "expect_ok": true, "expected_delta": 4999, "expected_points": 4999, "expected_lifetime_earned": 4999, "expected_lifetime_redeemed": 0, "expected_tier": 1},
+    {"id": "tier_gold_boundary", "cap": 10000, "op": "earn_floor", "amount": 5000, "rate_bps": 10000, "expect_ok": true, "expected_delta": 5000, "expected_points": 5000, "expected_lifetime_earned": 5000, "expected_lifetime_redeemed": 0, "expected_tier": 2},
+    {"id": "earn_exact_cap_boundary", "cap": 500, "preload_points": 450, "op": "earn_floor", "amount": 50, "rate_bps": 10000, "expect_ok": true, "expected_delta": 50, "expected_points": 500, "expected_lifetime_earned": 500, "expected_lifetime_redeemed": 0, "expected_tier": 0},
+    {"id": "earn_floor_over_cap_rejected", "cap": 500, "preload_points": 450, "op": "earn_floor", "amount": 51, "rate_bps": 10000, "expect_ok": false},
+    {"id": "earn_half_up_over_cap_rejected", "cap": 500, "preload_points": 500, "op": "earn_half_up", "amount": 5000, "rate_bps": 1, "expect_ok": false},
+    {"id": "redeem_exact_balance_keeps_gold_tier", "cap": 10000, "preload_points": 5000, "op": "redeem", "cost": 5000, "expect_ok": true, "expected_delta": 5000, "expected_points": 0, "expected_lifetime_earned": 5000, "expected_lifetime_redeemed": 5000, "expected_tier": 2},
+    {"id": "redeem_one_over_balance_rejected", "cap": 10000, "preload_points": 100, "op": "redeem", "cost": 101, "expect_ok": false},
+    {"id": "redeem_zero_cost_rejected", "cap": 10000, "preload_points": 100, "op": "redeem", "cost": 0, "expect_ok": false},
+    {"id": "redeem_negative_cost_rejected", "cap": 10000, "preload_points": 100, "op": "redeem", "cost": -1, "expect_ok": false},
+    {"id": "rate_bps_zero_rejected", "cap": 10000, "op": "earn_floor", "amount": 100, "rate_bps": 0, "expect_ok": false},
+    {"id": "rate_bps_over_max_rejected", "cap": 10000, "op": "earn_half_up", "amount": 100, "rate_bps": 10001, "expect_ok": false},
+    {"id": "overflow_adjacent_mul_floor_rejected", "cap": 10000, "op": "earn_floor", "amount": 18446744073709551615, "rate_bps": 2, "expect_ok": false},
+    {"id": "overflow_adjacent_half_up_rejected", "cap": 10000, "op": "earn_half_up", "amount": 18446744073709546616, "rate_bps": 1, "expect_ok": false},
+    {"id": "negative_amount_rejected", "cap": 10000, "op": "earn_floor", "amount": -5, "rate_bps": 100, "expect_ok": false},
+    {"id": "unauthorized_earn_floor_rejected", "cap": 10000, "owner": "bob", "op": "earn_floor", "amount": 100, "rate_bps": 10000, "expect_ok": false},
+    {"id": "unauthorized_earn_half_up_rejected", "cap": 10000, "owner": "bob", "op": "earn_half_up", "amount": 100, "rate_bps": 10000, "expect_ok": false},
+    {"id": "unauthorized_redeem_rejected", "cap": 10000, "preload_points": 100, "owner": "bob", "op": "redeem", "cost": 10, "expect_ok": false}
+  ]
+}

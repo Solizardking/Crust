@@ -1,0 +1,113 @@
+// BUILD-02: Fictional Points and Rewards Calculator (original native Crust program).
+// Scope: strictly local, fictional loyalty points ledger.
+// No real funds, wallets, signing, broadcasts, live APIs, or deployment.
+//
+// Arithmetic rules:
+// - Exact unsigned integer math only (u64, no floating point).
+// - Earning uses explicit floor rounding via exact integer division:
+//     raw_points = amount * rate_bps / 10000
+//   and explicit half-up bonus rounding in earn_half_up:
+//     half_up_points = (amount * rate_bps + 5000) / 10000
+// - Overflow guards require caller inputs to stay within u64 bounds before multiplying/adding.
+// - Nonnegative bounded totals: points <= cap holds across every instruction.
+// - Tier thresholds (lifetime_earned):
+//     0: < 1000   (Bronze)
+//     1: 1000..4999 (Silver)
+//     2: >= 5000  (Gold)
+program points_rewards;
+
+account PointsLedger {
+    owner: key,
+    cap: u64,
+    points: u64,
+    lifetime_earned: u64,
+    lifetime_redeemed: u64,
+    tier: u64,
+
+    always cap > 0;
+    always points <= cap;
+    always owner == old(owner);
+    always lifetime_earned >= old(lifetime_earned);
+    always lifetime_redeemed >= old(lifetime_redeemed);
+    always lifetime_redeemed <= lifetime_earned;
+    always points + lifetime_redeemed == lifetime_earned;
+    always tier <= 2;
+    always (lifetime_earned >= 5000 && tier == 2)
+        || (lifetime_earned >= 1000 && lifetime_earned < 5000 && tier == 1)
+        || (lifetime_earned < 1000 && tier == 0);
+}
+
+instruction open(ledger: new PointsLedger, owner: signer, cap: u64) {
+    require cap > 0;
+    ledger.owner = owner;
+    ledger.cap = cap;
+    ensure ledger.cap == cap;
+    ensure ledger.points == 0;
+    ensure ledger.lifetime_earned == 0;
+    ensure ledger.lifetime_redeemed == 0;
+    ensure ledger.tier == 0;
+}
+
+instruction earn_floor(ledger: mut PointsLedger, owner: signer, amount: u64, rate_bps: u64) {
+    require owner == ledger.owner;
+    require rate_bps > 0;
+    require rate_bps <= 10000;
+    require amount <= U64_MAX / rate_bps;
+    let earned: u64 = (amount * rate_bps) / 10000;
+    require earned <= ledger.cap - ledger.points;
+    require earned <= U64_MAX - ledger.lifetime_earned;
+    ledger.points = ledger.points + earned;
+    ledger.lifetime_earned = ledger.lifetime_earned + earned;
+    if ledger.lifetime_earned >= 5000 {
+        ledger.tier = 2;
+    } else if ledger.lifetime_earned >= 1000 {
+        ledger.tier = 1;
+    } else {
+        ledger.tier = 0;
+    }
+    ensure earned * 10000 <= amount * rate_bps;
+    ensure (earned + 1) * 10000 > amount * rate_bps;
+    ensure ledger.points == old(ledger.points) + earned;
+    ensure ledger.lifetime_earned == old(ledger.lifetime_earned) + earned;
+    ensure ledger.lifetime_redeemed == old(ledger.lifetime_redeemed);
+    ensure ledger.cap == old(ledger.cap);
+}
+
+instruction earn_half_up(ledger: mut PointsLedger, owner: signer, amount: u64, rate_bps: u64) {
+    require owner == ledger.owner;
+    require rate_bps > 0;
+    require rate_bps <= 10000;
+    require amount <= (U64_MAX - 5000) / rate_bps;
+    let earned: u64 = (amount * rate_bps + 5000) / 10000;
+    require earned <= ledger.cap - ledger.points;
+    require earned <= U64_MAX - ledger.lifetime_earned;
+    ledger.points = ledger.points + earned;
+    ledger.lifetime_earned = ledger.lifetime_earned + earned;
+    if ledger.lifetime_earned >= 5000 {
+        ledger.tier = 2;
+    } else if ledger.lifetime_earned >= 1000 {
+        ledger.tier = 1;
+    } else {
+        ledger.tier = 0;
+    }
+    ensure earned * 10000 <= amount * rate_bps + 5000;
+    ensure (earned + 1) * 10000 > amount * rate_bps + 5000;
+    ensure ledger.points == old(ledger.points) + earned;
+    ensure ledger.lifetime_earned == old(ledger.lifetime_earned) + earned;
+    ensure ledger.lifetime_redeemed == old(ledger.lifetime_redeemed);
+    ensure ledger.cap == old(ledger.cap);
+}
+
+instruction redeem(ledger: mut PointsLedger, owner: signer, cost: u64) {
+    require owner == ledger.owner;
+    require cost > 0;
+    require cost <= ledger.points;
+    require cost <= U64_MAX - ledger.lifetime_redeemed;
+    ledger.points = ledger.points - cost;
+    ledger.lifetime_redeemed = ledger.lifetime_redeemed + cost;
+    ensure ledger.points == old(ledger.points) - cost;
+    ensure ledger.lifetime_redeemed == old(ledger.lifetime_redeemed) + cost;
+    ensure ledger.lifetime_earned == old(ledger.lifetime_earned);
+    ensure ledger.tier == old(ledger.tier);
+    ensure ledger.cap == old(ledger.cap);
+}

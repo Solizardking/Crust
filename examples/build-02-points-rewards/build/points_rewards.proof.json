@@ -1,0 +1,360 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "points_rewards",
+  "network": "both",
+  "source_sha256": "98f393a6ade6f850db33099e005163b238dd9ebe034613d5796fcc843a4eee7d",
+  "elf_sha256": "dc64dba86afca2fb663a99ea8212d9dec89d3e7f416a707f618c6796fc3d6d59",
+  "elf_bytes": 3248,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 121,
+    "queries": 2429
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.cap == cap",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.points == 0",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.lifetime_earned == 0",
+      "line": 46,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.lifetime_redeemed == 0",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.tier == 0",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always cap > 0 (ledger: PointsLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always points <= cap (ledger: PointsLedger)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always lifetime_redeemed <= lifetime_earned (ledger: PointsLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always points + lifetime_redeemed == lifetime_earned (ledger: PointsLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always tier <= 2 (ledger: PointsLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always (lifetime_earned >= 5000 && tier == 2) || (lifetime_earned >= 1000 && lifetime_earned < 5000 && tier == 1) || (lifetime_earned < 1000 && tier == 0) (ledger: PointsLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "ensure earned * 10000 <= amount * rate_bps",
+      "line": 68,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "ensure (earned + 1) * 10000 > amount * rate_bps",
+      "line": 69,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "ensure ledger.points == old(ledger.points) + earned",
+      "line": 70,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "ensure ledger.lifetime_earned == old(ledger.lifetime_earned) + earned",
+      "line": 71,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "ensure ledger.lifetime_redeemed == old(ledger.lifetime_redeemed)",
+      "line": 72,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "ensure ledger.cap == old(ledger.cap)",
+      "line": 73,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always cap > 0 (ledger: PointsLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always points <= cap (ledger: PointsLedger)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always owner == old(owner) (ledger: PointsLedger)",
+      "line": 29,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always lifetime_earned >= old(lifetime_earned) (ledger: PointsLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always lifetime_redeemed >= old(lifetime_redeemed) (ledger: PointsLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always lifetime_redeemed <= lifetime_earned (ledger: PointsLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always points + lifetime_redeemed == lifetime_earned (ledger: PointsLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always tier <= 2 (ledger: PointsLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_floor",
+      "rule": "always (lifetime_earned >= 5000 && tier == 2) || (lifetime_earned >= 1000 && lifetime_earned < 5000 && tier == 1) || (lifetime_earned < 1000 && tier == 0) (ledger: PointsLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "ensure earned * 10000 <= amount * rate_bps + 5000",
+      "line": 93,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "ensure (earned + 1) * 10000 > amount * rate_bps + 5000",
+      "line": 94,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "ensure ledger.points == old(ledger.points) + earned",
+      "line": 95,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "ensure ledger.lifetime_earned == old(ledger.lifetime_earned) + earned",
+      "line": 96,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "ensure ledger.lifetime_redeemed == old(ledger.lifetime_redeemed)",
+      "line": 97,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "ensure ledger.cap == old(ledger.cap)",
+      "line": 98,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always cap > 0 (ledger: PointsLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always points <= cap (ledger: PointsLedger)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always owner == old(owner) (ledger: PointsLedger)",
+      "line": 29,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always lifetime_earned >= old(lifetime_earned) (ledger: PointsLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always lifetime_redeemed >= old(lifetime_redeemed) (ledger: PointsLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always lifetime_redeemed <= lifetime_earned (ledger: PointsLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always points + lifetime_redeemed == lifetime_earned (ledger: PointsLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always tier <= 2 (ledger: PointsLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "earn_half_up",
+      "rule": "always (lifetime_earned >= 5000 && tier == 2) || (lifetime_earned >= 1000 && lifetime_earned < 5000 && tier == 1) || (lifetime_earned < 1000 && tier == 0) (ledger: PointsLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "ensure ledger.points == old(ledger.points) - cost",
+      "line": 108,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "ensure ledger.lifetime_redeemed == old(ledger.lifetime_redeemed) + cost",
+      "line": 109,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "ensure ledger.lifetime_earned == old(ledger.lifetime_earned)",
+      "line": 110,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "ensure ledger.tier == old(ledger.tier)",
+      "line": 111,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "ensure ledger.cap == old(ledger.cap)",
+      "line": 112,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always cap > 0 (ledger: PointsLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always points <= cap (ledger: PointsLedger)",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always owner == old(owner) (ledger: PointsLedger)",
+      "line": 29,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always lifetime_earned >= old(lifetime_earned) (ledger: PointsLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always lifetime_redeemed >= old(lifetime_redeemed) (ledger: PointsLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always lifetime_redeemed <= lifetime_earned (ledger: PointsLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always points + lifetime_redeemed == lifetime_earned (ledger: PointsLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always tier <= 2 (ledger: PointsLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "redeem",
+      "rule": "always (lifetime_earned >= 5000 && tier == 2) || (lifetime_earned >= 1000 && lifetime_earned < 5000 && tier == 1) || (lifetime_earned < 1000 && tier == 0) (ledger: PointsLedger)",
+      "line": 35,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 28.3
+}
