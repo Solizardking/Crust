@@ -1,0 +1,189 @@
+{
+  "schema": "crust/cv17-lean-differential/v1",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "seeds": [
+    1,
+    2,
+    3
+  ],
+  "count_per_seed_arg": 3000,
+  "total_built_accounts": 18138,
+  "named_boundary_cases_per_seed": 46,
+  "header_guard_cases": 4,
+  "total_mismatches": 0,
+  "aggregate_results": {
+    "stake": {
+      "accepted_match": 8010,
+      "refused_match": 1081
+    },
+    "vote": {
+      "accepted_match": 6956,
+      "refused_match": 2091
+    }
+  },
+  "header_guard_results": {
+    "vote: wrong owner": "refused_match: not a supported owned nonexecutable vote account",
+    "vote: executable vote": "refused_match: not a supported owned nonexecutable vote account",
+    "stake: wrong owner": "refused_match: not a supported stake account",
+    "stake: executable stake": "refused_match: not a supported stake account"
+  },
+  "per_seed": [
+    {
+      "seed": 1,
+      "accounts": 6046,
+      "accounts_sha256": "6a1d16e43dfa99af4f608f0d096c6c47c061854fd1a135dd51660394f5c688b2",
+      "results": {
+        "stake": {
+          "accepted_match": 2672,
+          "refused_match": 388
+        },
+        "vote": {
+          "accepted_match": 2302,
+          "refused_match": 684
+        }
+      },
+      "refusal_reasons": {
+        "stake": {
+          "not a supported stake account": 5,
+          "only delegated StakeStateV2 supported": 372,
+          "unrecognized stake flags": 11
+        },
+        "vote": {
+          "invalid credit history": 43,
+          "invalid option discriminant": 5,
+          "missing or noncanonical voter epochs": 13,
+          "not a supported owned nonexecutable vote account": 6,
+          "only VoteStateV4 supported": 315,
+          "unordered credit epochs": 55,
+          "unordered vote slots": 119,
+          "unsupported collection size": 49,
+          "unsupported commission": 3,
+          "unsupported confirmation count": 76
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "seed": 2,
+      "accounts": 6046,
+      "accounts_sha256": "60111937ecf652a7535647e2a4ad9b0711e5d41dc937e77c8c52d38274cddbe1",
+      "results": {
+        "stake": {
+          "accepted_match": 2665,
+          "refused_match": 343
+        },
+        "vote": {
+          "accepted_match": 2338,
+          "refused_match": 700
+        }
+      },
+      "refusal_reasons": {
+        "stake": {
+          "not a supported stake account": 5,
+          "only delegated StakeStateV2 supported": 329,
+          "unrecognized stake flags": 9
+        },
+        "vote": {
+          "invalid credit history": 42,
+          "invalid option discriminant": 6,
+          "missing or noncanonical voter epochs": 14,
+          "not a supported owned nonexecutable vote account": 6,
+          "only VoteStateV4 supported": 325,
+          "unordered credit epochs": 42,
+          "unordered vote slots": 124,
+          "unsupported collection size": 57,
+          "unsupported commission": 7,
+          "unsupported confirmation count": 77
+        }
+      },
+      "mismatches": []
+    },
+    {
+      "seed": 3,
+      "accounts": 6046,
+      "accounts_sha256": "bb52afdde36b9b52b7d007f2e0210b8babadfdc2ca031154e3e7150129faac33",
+      "results": {
+        "stake": {
+          "accepted_match": 2673,
+          "refused_match": 350
+        },
+        "vote": {
+          "accepted_match": 2316,
+          "refused_match": 707
+        }
+      },
+      "refusal_reasons": {
+        "stake": {
+          "not a supported stake account": 5,
+          "only delegated StakeStateV2 supported": 334,
+          "unrecognized stake flags": 11
+        },
+        "vote": {
+          "invalid credit history": 51,
+          "invalid option discriminant": 7,
+          "missing or noncanonical voter epochs": 11,
+          "not a supported owned nonexecutable vote account": 6,
+          "only VoteStateV4 supported": 330,
+          "unordered credit epochs": 46,
+          "unordered vote slots": 110,
+          "unsupported collection size": 48,
+          "unsupported commission": 9,
+          "unsupported confirmation count": 89
+        }
+      },
+      "mismatches": []
+    }
+  ],
+  "boundaries_seed_1": {
+    "vote: no votes": "accepted_match",
+    "vote: 31 votes": "accepted_match",
+    "vote: 64 credit rows": "accepted_match",
+    "vote: one voter": "accepted_match",
+    "vote: 64 voters": "accepted_match",
+    "vote: random bytes after the state": "accepted_match",
+    "vote: 10,000 basis points": "accepted_match",
+    "vote: 10,001 basis points": "refused_match: unsupported commission",
+    "vote: 65,535 basis points": "refused_match: unsupported commission",
+    "vote: votes in falling order": "refused_match: unordered vote slots",
+    "vote: voters in falling order": "refused_match: missing or noncanonical voter epochs",
+    "vote: one epoch twice": "refused_match: missing or noncanonical voter epochs",
+    "vote: no voter": "refused_match: missing or noncanonical voter epochs",
+    "vote: falling credits": "refused_match: invalid credit history",
+    "vote: zero confirmations": "refused_match: unsupported confirmation count",
+    "vote: 31 confirmations": "accepted_match",
+    "vote: 32 confirmations": "refused_match: unsupported confirmation count",
+    "vote: 32 votes": "refused_match: unsupported collection size",
+    "vote: a flag of 2": "refused_match: invalid option discriminant",
+    "vote: more votes than bytes": "refused_match: unsupported collection size",
+    "vote: more voters than bytes": "refused_match: unsupported collection size",
+    "vote: version 0": "refused_match: only VoteStateV4 supported",
+    "vote: version 1": "refused_match: only VoteStateV4 supported",
+    "vote: version 2": "refused_match: only VoteStateV4 supported",
+    "vote: version 4": "refused_match: only VoteStateV4 supported",
+    "vote: version 2147483648": "refused_match: only VoteStateV4 supported",
+    "vote: 0 bytes": "refused_match: not a supported owned nonexecutable vote account",
+    "vote: 3 bytes": "refused_match: not a supported owned nonexecutable vote account",
+    "vote: 4 bytes": "refused_match: not a supported owned nonexecutable vote account",
+    "vote: 200 bytes": "refused_match: not a supported owned nonexecutable vote account",
+    "vote: 1000 bytes": "refused_match: not a supported owned nonexecutable vote account",
+    "vote: 3761 bytes": "refused_match: not a supported owned nonexecutable vote account",
+    "stake: flags 0": "accepted_match",
+    "stake: flags 1": "accepted_match",
+    "stake: flags 2": "refused_match: unrecognized stake flags",
+    "stake: flags 255": "refused_match: unrecognized stake flags",
+    "stake: random bytes after the state": "accepted_match",
+    "stake: version 0": "refused_match: only delegated StakeStateV2 supported",
+    "stake: version 1": "refused_match: only delegated StakeStateV2 supported",
+    "stake: version 3": "refused_match: only delegated StakeStateV2 supported",
+    "stake: version 2147483648": "refused_match: only delegated StakeStateV2 supported",
+    "stake: 0 bytes": "refused_match: not a supported stake account",
+    "stake: 4 bytes": "refused_match: not a supported stake account",
+    "stake: 196 bytes": "refused_match: not a supported stake account",
+    "stake: 197 bytes": "refused_match: not a supported stake account",
+    "stake: 199 bytes": "refused_match: not a supported stake account"
+  },
+  "real_accounts": false,
+  "effective_stake_computed": false,
+  "stake_set_authenticated": false,
+  "voting": false
+}
