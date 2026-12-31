@@ -1,0 +1,13 @@
+{
+  "schema": "crust/firecrust/offline-redirect/v1",
+  "requested_url": "https://example.org/old-guide",
+  "redirect_chain": [
+    {
+      "from": "https://example.org/old-guide",
+      "status": 301,
+      "to": "https://docs.example.org/guide/article.html"
+    }
+  ],
+  "final_url": "https://docs.example.org/guide/article.html",
+  "fixture_file": "article.html"
+}

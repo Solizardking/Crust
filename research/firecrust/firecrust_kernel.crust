@@ -1,0 +1,157 @@
+// FireCrust checked core kernel (F0/F1/F2).
+// Pure u64/bool functions compiled to checked Rust via compiler/codegen_rust.py
+// and verified against FireCrustProof.lean in Lean 4.36.0.
+//
+// Scope:
+//   - Byte-range and source-span invariants (no out-of-bounds or inverted spans)
+//   - UTF-8 byte boundary validation
+//   - Bounded input/output byte accounting (overflow-safe)
+//   - Crawler scheduler budget enforcement (pages, depth, bytes, concurrency)
+//   - Fail-closed receipt status classification
+//
+// Status codes (receipt_status):
+//   0 = refused
+//   1 = partial
+//   2 = verified
+//   3 = unknown
+
+// ---- overflow-safe arithmetic ----------------------------------------------
+
+fn add_fits(a: u64, b: u64) -> bool {
+    b <= U64_MAX - a
+}
+
+fn sat_add(a: u64, b: u64) -> u64 {
+    if add_fits(a, b) { a + b } else { U64_MAX }
+}
+
+// ---- byte-range and span invariants ----------------------------------------
+
+// A source span [start, end) is valid within a decoded buffer of length doc_len
+// iff start <= end and end <= doc_len.
+fn span_valid(start: u64, end: u64, doc_len: u64) -> bool {
+    start <= end && end <= doc_len
+}
+
+// Length of a valid span, or 0 if inverted.
+fn span_len(start: u64, end: u64) -> u64 {
+    if start <= end { end - start } else { 0 }
+}
+
+// Two spans are canonically ordered and non-overlapping iff prev_end <= next_start.
+fn spans_disjoint_ordered(prev_start: u64, prev_end: u64, next_start: u64, next_end: u64, doc_len: u64) -> bool {
+    span_valid(prev_start, prev_end, doc_len)
+        && span_valid(next_start, next_end, doc_len)
+        && prev_end <= next_start
+}
+
+// ---- UTF-8 boundary guards -------------------------------------------------
+
+// True iff byte b is a UTF-8 continuation byte (0x80..=0xBF, i.e. 128..=191).
+fn utf8_is_cont(b: u64) -> bool {
+    128 <= b && b <= 191
+}
+
+// Expected UTF-8 sequence length for a leading byte (1..4), or 0 if invalid/continuation.
+fn utf8_seq_len(b: u64) -> u64 {
+    if b <= 127 {
+        1
+    } else if 194 <= b && b <= 223 {
+        2
+    } else if 224 <= b && b <= 239 {
+        3
+    } else if 240 <= b && b <= 244 {
+        4
+    } else {
+        0
+    }
+}
+
+// True iff offset pos is a valid UTF-8 character boundary in a buffer of length doc_len,
+// given the byte at pos (ignored when pos == doc_len).
+fn utf8_boundary_ok(pos: u64, doc_len: u64, byte_at_pos: u64) -> bool {
+    if pos > doc_len {
+        false
+    } else if pos == doc_len {
+        true
+    } else {
+        !utf8_is_cont(byte_at_pos)
+    }
+}
+
+// ---- bounded input/output accounting ---------------------------------------
+
+// Check whether adding delta bytes to used stays within max_bytes without u64 overflow.
+// Returns: 0 = ok, 1 = overflow, 2 = over_limit.
+fn budget_check(used: u64, delta: u64, max_bytes: u64) -> u64 {
+    if !add_fits(used, delta) {
+        1
+    } else if used + delta > max_bytes {
+        2
+    } else {
+        0
+    }
+}
+
+// Accumulate output bytes only if within max_bytes; returns new total (capped/unchanged on refusal).
+fn output_step(used: u64, delta: u64, max_bytes: u64) -> u64 {
+    if budget_check(used, delta, max_bytes) == 0 {
+        used + delta
+    } else {
+        used
+    }
+}
+
+// ---- crawler scheduler budgets ---------------------------------------------
+
+// A crawl request may be scheduled iff:
+//   - pages_started < max_pages (retries count toward pages_started)
+//   - depth <= max_depth
+//   - in_flight < max_concurrency
+//   - total_bytes <= max_total_bytes
+fn crawl_can_schedule(
+    pages_started: u64,
+    max_pages: u64,
+    depth: u64,
+    max_depth: u64,
+    in_flight: u64,
+    max_concurrency: u64,
+    total_bytes: u64,
+    max_total_bytes: u64
+) -> bool {
+    pages_started < max_pages
+        && depth <= max_depth
+        && in_flight < max_concurrency
+        && total_bytes <= max_total_bytes
+}
+
+// Advance pages_started by 1 (counting retries) if allowed; never exceeds max_pages.
+fn crawl_record_start(pages_started: u64, max_pages: u64) -> u64 {
+    if pages_started < max_pages {
+        pages_started + 1
+    } else {
+        pages_started
+    }
+}
+
+// ---- fail-closed receipt status classification -----------------------------
+
+// Receipt status cannot silently upgrade refused/truncated/unchecked results to verified.
+// Returns: 0 = refused, 1 = partial, 2 = verified, 3 = unknown.
+fn classify_receipt_status(
+    policy_allowed: bool,
+    input_ok: bool,
+    output_truncated: bool,
+    spans_ok: bool,
+    hashes_verified: bool
+) -> u64 {
+    if !policy_allowed || !input_ok {
+        0
+    } else if output_truncated || !spans_ok {
+        1
+    } else if hashes_verified {
+        2
+    } else {
+        3
+    }
+}

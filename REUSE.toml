@@ -137,3 +137,10 @@ path = "evidence/defai05-offline-devnet-studio/**"
 precedence = "override"
 SPDX-FileCopyrightText = "2026 wondxpt"
 SPDX-License-Identifier = "Apache-2.0"
+
+# FireCrust clean-room web extraction engine, kernel, proofs, fixtures, and scripts.
+[[annotations]]
+path = "research/firecrust/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd"
+SPDX-License-Identifier = "Apache-2.0"
