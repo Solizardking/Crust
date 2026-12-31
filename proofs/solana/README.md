@@ -31,6 +31,35 @@ the authority for evidence levels and exact checked revisions. Open or draft
 PRs must never be displayed as accepted evidence simply because they appear
 here.
 
+## Proof Passport
+
+The existing [portable Proof Passport exporter](../../verify/proof_passport.py)
+([#881](https://github.com/Solizardking/Crust/pull/881)) accepts a source file,
+its ELF and a recorded `crust/program-proof/v1` receipt. It checks their
+byte identities and exports a portable `crust/proof-passport/draft-1` metadata
+record. From the repository root, with already-reviewed local artifacts:
+
+```sh
+python3 -m verify.proof_passport SOURCE.crust PROGRAM.so RECEIPT.json > passport.json
+python3 -m unittest tests.test_proof_passport
+```
+
+Replace the uppercase names with the local files for a single recorded program.
+This exporter is offline: it does not replay proofs, attest authorship or
+authenticate a deployment. Preserve its explicit `independent_replay: not_run`
+and `proof_verified_by_passport: false` fields. Recorded statuses are not new
+verdicts.
+
+When a passport is associated with an existing catalog record, retain the
+catalog ID, exact repository revision, original receipt path and digest, and
+the separately recorded checks. Associate it only when the receipt SHA-256
+matches that record's pinned receipt. The catalog, not a self-authored
+passport, determines the evidence level. Lean-only proofs and other receipt
+formats remain linked as evidence; do not manufacture program-proof passports
+for them. Any future dashboard or Studio passport viewer should be read-only,
+display these limitations prominently, and treat unsupported or unmatched
+passports as unassociated metadata.
+
 ## Record checklist
 
 Each future Solana proof record should identify:
