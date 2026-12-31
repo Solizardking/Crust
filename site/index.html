@@ -6,6 +6,7 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <title>Crust: Solana programs you can check</title>
+<link rel="stylesheet" href="/routes.css">
 <meta name="description" content="Crust is a language for Solana programs whose rules you can check. Write a program and its rules in one file, and Crust proves the rules on the compiled bytes.">
 <meta property="og:title" content="Write in Crust. Check what it does.">
 <meta property="og:description" content="Write a Solana program and its rules in one file. Crust proves the rules on the compiled bytes, or shows an input that breaks them.">
@@ -32,6 +33,18 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/" aria-current="page">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://amm.crust.trade/">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
 <header><div class="bar">
   <a class="brand" href="/" aria-label="Crust home"><svg class="logo-lockup" viewBox="0 0 324 60" height="22" width="119" role="img" aria-label="Crust"><title>Crust</title><defs><linearGradient id="cl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="54"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><g transform="translate(0 3)" fill="url(#cl)"><path d="M0 14L14 0H34L48 14Z"/><path d="M0 34L14 20H34L48 34Z"/><path d="M0 54L14 40H34L48 54Z"/></g><g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M44 6H16L6 16V44L16 54H44" transform="translate(72 0)"/><path d="M6 54V16L16 6H28L38 16V24L28 32H6M24 32L38 54" transform="translate(124 0)"/><path d="M6 6V44L16 54H28L38 44V6" transform="translate(176 0)"/><path d="M38 22V16L28 6H16L6 16V22L16 30H28L38 38V44L28 54H16L6 44V38" transform="translate(228 0)"/><path d="M0 6H44M22 6V54" transform="translate(280 0)"/></g></svg></a>
   <nav aria-label="Primary">
@@ -525,7 +538,7 @@ Crust is ready.
     <a class="card" href="https://launch.crust.trade"><span class="chip st-preview">Developer preview</span><strong>Launchpad</strong><span>Test tokens on a bonding curve written in Crust. Devnet only; no mainnet promises.</span><code>launch.crust.trade</code></a>
     <a class="card" href="/perps"><span class="chip st-research">Devnet test</span><strong>Perps</strong><span>Our SOL/USD Percolator test market, live, next to what a real SOL perp costs at Imperial. Test tokens only.</span><code>crust.trade/perps</code></a>
     <a class="card" href="https://percolator.crust.trade"><span class="chip st-research">Research</span><strong>Percolator</strong><span>Vault withdrawal research: recorded replays in a local VM. Nothing to trade.</span><code>percolator.crust.trade</code></a>
-    <a class="card" href="https://anton.crust.trade"><span class="chip st-research">Research</span><strong>Anton</strong><span>An agent that tries to prove rules in Lean 4. The hosted preview still shows simulated results.</span><code>anton.crust.trade</code></a>
+    <div class="card"><span class="chip st-off">Unavailable</span><strong>Anton</strong><span>An agent that tries to prove rules in Lean 4. Its preview did not answer on December 31, 2026.</span><code>anton.crust.trade</code></div>
     <div class="card"><span class="chip st-research">Research</span><strong>Crustium</strong><span>Nano research notes in the repository. No hosted service is linked.</span><code>research/crustium</code></div>
     <a class="card" href="https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO" target="_blank" rel="noopener noreferrer"><span class="chip st-live">Live</span><strong>Crust Bot on Grok</strong><span>The hosted bot. Nothing to download.</span><code>x.ai/bot</code></a>
     <a class="card" href="/start"><span class="chip st-live">Live</span><strong>Start here</strong><span>Your first checked Solana program.</span><code>crust.trade/start</code></a>
@@ -555,7 +568,7 @@ Crust is ready.
     <div><strong>Crust</strong><p>A language for Solana programs whose rules you can check.</p></div>
     <div><span class="label">Build</span><ul><li><a href="/start">Start here</a></li><li><a href="#install">Install</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/write-a-program.md">Write a program</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/sdk/README.md">SDK</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/language.md">Language guide</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">All docs</a></li></ul></div>
     <div><span class="label">Evidence</span><ul><li><a href="#devnet">Devnet programs</a></li><li><a href="evidence.html">Evidence and research</a></li><li><a href="/research.html">Research library</a></li><li><a href="/c">Crust-C research</a></li><li><a href="/anything">Crust Anything</a></li><li><a href="compiler.html">Recorded playground</a></li></ul></div>
-    <div><span class="label">Apps</span><ul><li><a href="https://studio.crust.trade">Studio</a></li><li><a href="https://launch.crust.trade">Launchpad</a></li><li><a href="/competition">Beat this curve</a></li><li><a href="https://bounty.crust.trade">Bounties</a></li><li><a href="https://anton.crust.trade">Anton</a></li><li><a href="https://percolator.crust.trade">Percolator</a></li><li><a href="https://benchmarks.crust.trade">Live benchmarks</a></li></ul></div>
+    <div><span class="label">Apps</span><ul><li><a href="https://studio.crust.trade">Studio</a></li><li><a href="https://launch.crust.trade">Launchpad</a></li><li><a href="/competition">Beat this curve</a></li><li><a href="https://bounty.crust.trade">Bounties</a></li><li><a href="https://percolator.crust.trade">Percolator</a></li><li><a href="https://benchmarks.crust.trade">Live benchmarks</a></li></ul></div>
     <div><span class="label">Project</span><ul><li><a href="https://github.com/Solizardking/Crust">GitHub</a></li><li><a href="https://discord.gg/GHHR4vXNk">Discord</a></li><li><a href="https://x.com/crustlanguage">X</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/SECURITY.md">Report a security issue</a></li><li><a href="/contributors.html">Contributors</a></li><li><a href="brand.html">Brand</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/LICENSE">License</a></li></ul></div>
   </div>
   <p class="legal">© 2026 Solana Clawd. The Crust language and tools are <a href="https://github.com/Solizardking/Crust/blob/main/LICENSING.md">open source under Apache 2.0</a>. This site, Crust and the Crust logo are not licensed for reuse. Crust is independent of the Solana Foundation and Solana Labs.</p>

@@ -1,23 +1,23 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Crust Devnet Program Explorer</title>
+<link rel="stylesheet" href="/routes.css">
+<link rel="canonical" href="https://crust.trade/devnet-programs.html">
 <style>body{background:#090a10;color:#f1f5f9;font:16px system-ui;margin:0;padding:24px}main{max-width:860px;margin:auto}h1{font-size:clamp(30px,5vw,52px);margin:12px 0}strong,.brand{color:#14f195}p{line-height:1.5;color:#bbc4d0}input{box-sizing:border-box;width:100%;padding:14px;color:white;background:#161923;border:1px solid #52556a;border-radius:10px;font:inherit}article{padding:20px;margin:16px 0;border:1px solid #9945ff;border-radius:12px;background:#14161e}code{overflow-wrap:anywhere}a{color:#14f195}small{color:#bbb}button{font:inherit}</style>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://amm.crust.trade/">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html" aria-current="page">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
 <main><div class="brand">CRUST / DEVNET</div><h1>Program Explorer</h1>
 <p>Browse explicitly published deployment evidence. This preview does not scan the chain or establish source-language identity. A reported deployment is not a current-byte verification.</p>
 <label for="search">Search public catalog</label><input id="search" placeholder="Program name, status, public evidence...">
 <div id="records" aria-live="polite"></div><small>Read-only static catalog. No wallet or RPC connection. Not a security audit.</small>
-</main><script>
-"use strict";
-// Empty until publishers opt in and public evidence is reviewed.
-const records = [];
-const box=document.getElementById("records");
-const search=document.getElementById("search");
-function render(){
-  const query=search.value.trim().toLowerCase();
-  const matches=records.filter(r=>[r.name,r.status,r.evidence].join(" ").toLowerCase().includes(query));
-  box.replaceChildren();
-  if(!matches.length){const p=document.createElement("p");p.textContent=records.length?"No matching entries.":"No published entries yet. The catalog is ready for opt-in receipts.";box.append(p);return;}
-  for(const r of matches){const item=document.createElement("article");const title=document.createElement("h2");title.textContent=r.name;const status=document.createElement("p");status.textContent=r.status;const evidence=document.createElement("code");evidence.textContent=r.evidence;item.append(title,status,evidence);box.append(item);}
-}
-search.addEventListener("input",render);render();
-</script></html>
+</main><script src="devnet-programs.js"></script></html>

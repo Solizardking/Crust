@@ -1,0 +1,15 @@
+/* The All pages menu. Written into each page by tools/site_routes.py. */
+.routes{all:unset;display:block;position:relative;z-index:30;background:#000;border-bottom:1px solid #27272a;font:14px/1.5 Inter,system-ui,sans-serif;color:#a1a1aa;text-align:left}
+.routes details{display:block;margin:0;padding:0;border:0;background:none}
+.routes summary{display:flex;align-items:center;gap:8px;width:max-content;min-height:40px;margin:0;padding:0 16px;font:inherit;color:#d4d4d8;cursor:pointer;list-style:none}
+.routes summary::-webkit-details-marker{display:none}
+.routes summary::before{content:"";width:12px;height:8px;border-block:2px solid #14F195;box-sizing:border-box}
+.routes summary:hover{color:#fff}
+.routes summary:focus-visible,.routes a:focus-visible{outline:2px solid #14F195;outline-offset:-2px}
+.routes-all{display:grid;grid-template-columns:repeat(auto-fit,minmax(132px,1fr));gap:20px;padding:12px 16px 24px}
+.routes-all div{min-width:0;margin:0;padding:0;border:0;background:none}
+.routes-all b{display:block;margin:0 0 4px;font:600 13px/1.5 inherit;color:#c4a1ff}
+.routes-all a{display:block;margin:0;padding:6px 0;border:0;background:none;color:#d4d4d8;font:inherit;text-decoration:none;overflow-wrap:anywhere}
+.routes-all a:hover{color:#fff;text-decoration:underline}
+.routes-all a[aria-current]{color:#14F195}
+.routes-all small{margin-left:6px;color:#a1a1aa;font:inherit;font-size:12px;letter-spacing:0}
