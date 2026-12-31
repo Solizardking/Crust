@@ -144,6 +144,14 @@ class CV17SyscallBank(Bank):
     """
     _v3_one = staticmethod(one_with(v3_interpreter(cv17_syscall_table())))
 
+    def begin(self, units, count):
+        self.return_data = None
+        return super().begin(units, count)
+
+    def _run(self, work, ins, signers, writable):
+        self.return_data = None
+        return super()._run(work, ins, signers, writable)
+
     def one(self, work, ins, signers, writable, left, above=None):
         return self._v3_one(self, work, ins, signers, writable, left, above)
 

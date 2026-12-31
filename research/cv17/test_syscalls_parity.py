@@ -134,6 +134,43 @@ class SyscallsParityTests(unittest.TestCase):
         out_big = bank.execute(Transaction(payer, (Instruction(p_big, (), b""),)))
         self.assertEqual((out_big.status, out_big.error), ("failed", "InstructionError(0, ProgramFailedToComplete)"))
 
+    def test_return_data_cleared_between_transactions_and_top_level_instructions(self):
+        prog_set_fail = ref.file([[
+            *_store_bytes_to_stack(-32, b"secret"),
+            _mov_reg(1, 10), _add_imm(1, -32),
+            _mov_imm(2, 6),
+            _call_sys("sol_set_return_data"),
+            _mov_imm(0, 1),
+            _exit(),
+        ]])
+        prog_set_ok = ref.file([[
+            *_store_bytes_to_stack(-32, b"secret"),
+            _mov_reg(1, 10), _add_imm(1, -32),
+            _mov_imm(2, 6),
+            _call_sys("sol_set_return_data"),
+            _mov_imm(0, 0),
+            _exit(),
+        ]])
+        prog_get = ref.file([[
+            _mov_reg(1, 10), _add_imm(1, -128),
+            _mov_imm(2, 16),
+            _mov_reg(3, 10), _add_imm(3, -96),
+            _call_sys("sol_get_return_data"),
+            _exit(),
+        ]])
+        payer, p_fail, p_ok, p_get = name("rd-iso-payer"), name("rd-iso-fail"), name("rd-iso-ok"), name("rd-iso-get")
+        bank = Bank({payer: Account(5 * SOL)}, m4.CONFIG, {p_fail: prog_set_fail, p_ok: prog_set_ok, p_get: prog_get})
+
+        # Failed tx 1 sets return_data; tx 2 must see 0 bytes (exit 0 -> processed).
+        out1 = bank.execute(Transaction(payer, (Instruction(p_fail, (), b""),)))
+        self.assertEqual((out1.status, out1.error), ("failed", "InstructionError(0, Custom(1))"))
+        out2 = bank.execute(Transaction(payer, (Instruction(p_get, (), b""),)))
+        self.assertEqual((out2.status, out2.error), ("processed", None))
+
+        # Two sibling top-level instructions in one tx: instruction 1 must not see instruction 0's return_data.
+        out3 = bank.execute(Transaction(payer, (Instruction(p_ok, (), b""), Instruction(p_get, (), b""))))
+        self.assertEqual((out3.status, out3.error), ("processed", None))
+
     def test_compute_budget_1222_reconciliation(self):
         """Covers #1222 edge cases (limit(0), u32 max clamp, trailing bytes, snapshot restore with sysvars)."""
         lim = lambda u, tail=b"": Instruction(COMPUTE_BUDGET, (), b"\x02" + struct.pack("<I", u) + tail)
