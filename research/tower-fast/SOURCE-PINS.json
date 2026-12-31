@@ -1,0 +1,18 @@
+{
+ "schema": "crust/tower-fast-pins/v1",
+ "agave": {
+  "repository": "https://github.com/anza-xyz/agave",
+  "version": "4.5.2",
+  "commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+  "license": "Apache-2.0",
+  "used_as": "read to state the rules; no code copied, built or run",
+  "files": {
+   "core/src/consensus.rs": "a19ad857ffc06393a464bfdd8d4bee4a087a76e5878e8f2a9a2cc3f63bfa6d83",
+   "core/src/consensus/tower_vote_state.rs": "23335fae278805f7e141430e2cfc8816c0affed2c27449febcc00dfd075b0cd0",
+   "core/src/cluster_info_vote_listener.rs": "610e79fb45f4eb462fc9d59e27d3ecb0606763d728f29c8ea6ab00bee806a7d1",
+   "core/src/consensus/vote_stake_tracker.rs": "40ca2a7972c31f04f18228fa92d071049417748663ac3cca2446fe371a770ec1",
+   "runtime/src/commitment.rs": "f75429cb93facd9b063602115e73be1726eeb5b6d0a3b541ff7cabde59693c13"
+  }
+ },
+ "lean": "leanprover/lean4:v4.36.0"
+}

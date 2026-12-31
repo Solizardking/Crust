@@ -1,0 +1,140 @@
+{
+ "schema": "crust/tower-fast-simulation/v1",
+ "partitions": [
+  [
+   8,
+   1,
+   0
+  ],
+  [
+   14,
+   2,
+   0
+  ],
+  [
+   10,
+   1,
+   300
+  ],
+  [
+   14,
+   3,
+   0
+  ],
+  [
+   12,
+   1,
+   300
+  ]
+ ],
+ "partition_and_heal": [
+  {
+   "rule": "agave",
+   "faulty_limit_pct": 0,
+   "runs": 12,
+   "votes": 11391,
+   "side_blocks": 462,
+   "fast_blocks": 227,
+   "two_thirds_blocks": 249,
+   "runs_with_fast_conflict": 0,
+   "runs_with_two_thirds_conflict": 0,
+   "runs_confirming_after_last_heal": 11
+  },
+  {
+   "rule": "agave",
+   "faulty_limit_pct": 4.66,
+   "runs": 12,
+   "votes": 11944,
+   "side_blocks": 543,
+   "fast_blocks": 232,
+   "two_thirds_blocks": 265,
+   "runs_with_fast_conflict": 0,
+   "runs_with_two_thirds_conflict": 0,
+   "runs_confirming_after_last_heal": 12
+  },
+  {
+   "rule": "agave",
+   "faulty_limit_pct": 18,
+   "runs": 12,
+   "votes": 14471,
+   "side_blocks": 540,
+   "fast_blocks": 266,
+   "two_thirds_blocks": 308,
+   "runs_with_fast_conflict": 0,
+   "runs_with_two_thirds_conflict": 0,
+   "runs_confirming_after_last_heal": 12
+  }
+ ],
+ "hostile": [
+  {
+   "rule": "agave",
+   "faulty_limit_pct": 4.66,
+   "runs": 10000,
+   "votes": 236547,
+   "fast_blocks": 19554,
+   "two_thirds_blocks": 22194,
+   "runs_with_fast_conflict": 0,
+   "runs_with_two_thirds_conflict": 0
+  },
+  {
+   "rule": "agave",
+   "faulty_limit_pct": 18,
+   "runs": 10000,
+   "votes": 368728,
+   "fast_blocks": 21131,
+   "two_thirds_blocks": 24153,
+   "runs_with_fast_conflict": 0,
+   "runs_with_two_thirds_conflict": 572
+  },
+  {
+   "rule": "no-switch",
+   "faulty_limit_pct": 18,
+   "runs": 10000,
+   "votes": 531592,
+   "fast_blocks": 38640,
+   "two_thirds_blocks": 44128,
+   "runs_with_fast_conflict": 7981,
+   "runs_with_two_thirds_conflict": 8694
+  },
+  {
+   "rule": "no-lockout",
+   "faulty_limit_pct": 18,
+   "runs": 10000,
+   "votes": 379060,
+   "fast_blocks": 23255,
+   "two_thirds_blocks": 26009,
+   "runs_with_fast_conflict": 692,
+   "runs_with_two_thirds_conflict": 1120
+  },
+  {
+   "rule": "no-side",
+   "faulty_limit_pct": 18,
+   "runs": 10000,
+   "votes": 369818,
+   "fast_blocks": 20911,
+   "two_thirds_blocks": 23929,
+   "runs_with_fast_conflict": 118,
+   "runs_with_two_thirds_conflict": 703
+  },
+  {
+   "rule": "count-descendants",
+   "faulty_limit_pct": 18,
+   "runs": 10000,
+   "votes": 369600,
+   "fast_blocks": 28713,
+   "two_thirds_blocks": 30959,
+   "runs_with_fast_conflict": 105,
+   "runs_with_two_thirds_conflict": 761
+  },
+  {
+   "rule": "agave",
+   "faulty_limit_pct": 30,
+   "runs": 10000,
+   "votes": 469982,
+   "fast_blocks": 23598,
+   "two_thirds_blocks": 27173,
+   "runs_with_fast_conflict": 1051,
+   "runs_with_two_thirds_conflict": 1981
+  }
+ ]
+}
