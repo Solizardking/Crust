@@ -1,8 +1,8 @@
 """Compact single-assembly 14-op Finance sBPF compiler (Grand Prix 4.20).
 
-Stage 2: Compact AMM opcode emitters (Add/Remove Liquidity, Swap, Pump Curve,
-Fee Schedule), shared internal helpers (sm.share, pump.cost, proto.rate),
-inline Claim small-share fast path, and Fee Schedule 1^n=1 identity.
+Stage 3 (final): Unified dispatch + compact AMM emitters + 128-bit muldiv
+fast paths (ALU32 MOV32 zero-extension, 64x32->96-bit sq.x32 shortcut,
+direct ratio.wide in cs.w1/cs.w2, cs.z0, and max(a,x)/d ordering in any.big).
 """
 from .sbpf_finance_wide import (
     Asm, elf, IX, OUT, SMALL_BITS, CHUNK,
@@ -24,7 +24,6 @@ def _scale_fast(asm, a, d):
     op(MOVI, 0, i=-1); op(DIV, 0, d); op(MUL, d, 0); op(MUL, a, 0)
     op(STX, 10, d, V); op(STX, 10, a, AN)
     op(LDXW, 2, 10, V); op(LDXW, 3, 10, V + 4)
-    _load(asm, 8, 0xffffffff)
 
 def emit_small_share_inline(asm, x, out, lt_d=False):
     op = asm.op
@@ -131,19 +130,19 @@ def emit_muldiv_fn_compact(asm):
     op(MOVI, 0, i=0); op(EXIT)
 
     asm.label("cs.small")
-    op(MOV, 0, 8); op(ORI, 0, i=1); op(MOVI, 4, i=-1); op(DIV, 4, 0)
+    jmp(JEQI, 8, 0, "cs.z0", 0); op(MOVI, 4, i=-1); op(DIV, 4, 8)
     jmp(JGT, 3, 4, "cs.w1")
     op(MUL, 3, 8); op(DIV, 3, 2); jmp(JLT, 3, 5, "cs.fail"); op(STX, 1, 3, OUT + 8)
     jmp(JGT, 9, 4, "cs.w2")
     op(MUL, 9, 8); op(DIV, 9, 2); op(STX, 1, 9, OUT + 16)
     op(MOVI, 0, i=0); op(EXIT)
     asm.label("cs.w2")
-    op(MOV, 6, 8); op(MOV, 7, 9); op(MOV, 8, 2); asm.call("ratio"); op(STX, 1, 0, OUT + 16)
+    op(MOV, 6, 8); op(MOV, 7, 9); op(MOV, 8, 2); asm.call("ratio.wide"); op(STX, 1, 0, OUT + 16)
     op(MOVI, 0, i=0); op(EXIT)
     asm.label("cs.w1")
     op(STX, 10, 5, MINA)
     jmp(JGT, 9, 4, "cs.long")
-    op(MOV, 6, 8); op(MOV, 7, 3); op(MOV, 8, 2); asm.call("ratio")
+    op(MOV, 6, 8); op(MOV, 7, 3); op(MOV, 8, 2); asm.call("ratio.wide")
     op(LDX, 5, 10, MINA); jmp(JLT, 0, 5, "cs.fail"); op(STX, 1, 0, OUT + 8)
     op(MUL, 9, 6); op(DIV, 9, 8); op(STX, 1, 9, OUT + 16)
     op(MOVI, 0, i=0); op(EXIT)
@@ -163,12 +162,13 @@ def emit_muldiv_fn_compact(asm):
     op(LDXW, 5, 10, X); op(LDXW, 4, 10, X + 4)
     op(LDXW, 0, 10, AN); op(LDXW, 9, 10, AN + 4)
     op(MOV, 6, 0); op(MUL, 6, 5)
-    op(MOV, 7, 6); op(RSHI, 7, i=32); op(AND, 6, 8)
+    op(MOV, 7, 6); op(RSHI, 7, i=32); op(0xbc, 6, 6)
     op(MUL, 5, 9); op(ADD, 5, 7)
+    jmp(JEQI, 4, 0, "sq.x32", 0)
     op(MUL, 0, 4); op(MUL, 9, 4)
     op(MOV, 7, 5); op(RSHI, 7, i=32); op(ADD, 9, 7)
-    op(AND, 5, 8); op(ADD, 0, 5)
-    op(MOV, 4, 0); op(AND, 4, 8)
+    op(0xbc, 5, 5); op(ADD, 0, 5)
+    op(0xbc, 4, 0)
     op(RSHI, 0, i=32); op(ADD, 9, 0)
     op(MOV, 7, 9); op(DIV, 7, 3); op(MOD, 9, 3); op(LSHI, 9, i=32); op(OR, 9, 4)
     op(MOV, 5, 7); op(MUL, 5, 2); jmp(JGT, 5, 9, f1); op(SUB, 9, 5)
@@ -191,6 +191,8 @@ def emit_muldiv_fn_compact(asm):
     asm.label("sq.exit")
     op(EXIT)
 
+    asm.label("sq.x32")
+    op(MOV, 9, 5); op(MOVI, 7, i=0); jmp(JA, 0, 0, d0)
     asm.label(f1)
     op(SUB, 9, 5); op(LDX, 5, 10, V)
     op(ADDI, 7, i=-1); op(ADD, 9, 5); jmp(JGT, 5, 9, d0)
@@ -231,6 +233,9 @@ def emit_muldiv_fn_compact(asm):
     op(MUL, 0, 7); op(ADD, 0, 6); jmp(JGT, 6, 0, "any.fail")
     op(MOVI, 3, i=1); op(EXIT)
     asm.label("any.big")
+    jmp(JGE, 6, 7, "any.big.go")
+    op(MOV, 0, 6); op(MOV, 6, 7); op(MOV, 7, 0)
+    asm.label("any.big.go")
     op(MOV, 0, 6); op(DIV, 0, 8)
     op(MOVI, 4, i=-1); op(DIV, 4, 7)
     jmp(JGT, 0, 4, "any.fail")
@@ -630,6 +635,8 @@ def emit_claim_opt(k):
     a.label("cs.eq2")
     op(STX, 1, 8, OUT + 16)
     op(MOVI, 0, i=0); op(EXIT)
+    a.label("cs.z0")
+    op(ST, 1, 0, OUT + 8, 0)
     a.label("cs.z2")
     op(ST, 1, 0, OUT + 16, 0)
     op(MOVI, 0, i=0); op(EXIT)
