@@ -17,11 +17,11 @@ import crust_mistakes
 from crust_receipt import HERE, NOT_CHECKED, ROOT
 from verify_upstream import PIN_PATH, require, sha256_file, verify
 
-SOURCES = ("Cargo.lock", "Cargo.toml", "src/bank.rs", "src/corpus.rs", "src/main.rs", "src/state.rs", "src/vm.rs")
+SOURCES = ("Cargo.lock", "Cargo.toml", "src/bank.rs", "src/corpus.rs", "src/main.rs", "src/sig.rs", "src/state.rs", "src/vm.rs")
 
 
-def once(binary, corpus, out, jobs, blocks=None):
-    more = ["--blocks", str(blocks)] if blocks else []
+def once(binary, corpus, out, jobs, blocks=None, plain=False):
+    more = ["--plain-signatures"] * plain + (["--blocks", str(blocks)] if blocks else [])
     ran = subprocess.run([binary, corpus, "--jobs", str(jobs), "--out", out, *more], capture_output=True, text=True)
     found = json.loads(out.read_text())
     out.unlink()
@@ -29,11 +29,11 @@ def once(binary, corpus, out, jobs, blocks=None):
     return found
 
 
-def refusal(binary):
+def refusal(binary, plain):
     """What stands in for the Python replay when the planted mistakes are tried."""
     def of(folder):
         try:
-            found = once(binary, folder, folder.with_suffix(".json"), 1, 1)["result"]
+            found = once(binary, folder, folder.with_suffix(".json"), 1, 1, plain)["result"]
         finally:
             crust_mistakes.shutil.rmtree(folder)
         if "refused" in found:
@@ -49,28 +49,36 @@ def receipt(binary, upstream, corpus, agave, scratch, rounds):
     checked = verify(upstream, corpus, agave, "small")
     require(checked["candidate_rows_sha256"] == reference["rows_sha256"], "not the rows of the recorded Agave run")
     rows = [line.split() for line in agave.read_text("utf-8").splitlines()]
-    crust_mistakes._refusal = refusal(binary)
+    crust_mistakes._refusal = refusal(binary, True)
+    plain = crust_mistakes.run(corpus, scratch)
+    crust_mistakes._refusal = refusal(binary, False)
     mistakes = crust_mistakes.run(corpus, scratch)
+    require(mistakes == plain, "another reason with the other way to check signatures")
     require(mistakes.pop("nothing changed", "") is None and len(mistakes) >= 13 and all(mistakes.values()), "a mistake that was accepted")
 
     runs, first = [], None
-    for jobs in [os.cpu_count()] * rounds + [1]:
-        found = once(binary, corpus, scratch / "run.json", jobs)
+    every = os.cpu_count()
+    # Each way in turn, so that a slow minute of the machine hits both
+    for jobs, plain in [(every, False), (every, True)] * rounds + [(1, False)]:
+        found = once(binary, corpus, scratch / "run.json", jobs, plain=plain)
+        require(found["eight_lanes"] != plain and found["signatures_asked_again"] == 0, "signatures that were not checked in the way that was asked for")
         first = first or found["result"]
-        require(found["result"] == first, "a run with another result")                  # hashes, units and counts, whatever the number of threads
+        require(found["result"] == first, "a run with another result")                  # whatever the number of threads and the way to check signatures
         steps, before = {}, 0
         for what, at in found["seconds_until"]:
             steps[what], before = round(at - before, 3), at
-        runs.append({"threads": jobs, "seconds": round(found["seconds"], 3), "steps": steps})
+        runs.append({"threads": jobs, "signatures": "one by one, ed25519-dalek" if plain else "eight lanes", "seconds": round(found["seconds"], 3), "steps": steps})
         print(runs[-1], flush=True)
     blocks = first["blocks"]
     require([[str(b["slot"]), b["bank_hash"], str(b["units"])] for b in blocks] == rows and len(rows) == pin["blocks"], "another slot, bank hash or number of units than Agave")
     require(all(b["bank_hash"] == b["footer_bank_hash"] and b["units"] == b["recorded_units"] and b["blockhash_matches"] for b in blocks), "a block disagrees with the corpus")
     require(sum(b["swaps"] for b in blocks) == pin["transactions"] == sum(b["signatures"] for b in blocks), "another number of swaps")
     require(sum(b["units"] for b in blocks) == pin["expected_total_cu"] and first["accounts_in_books"] == pin["accounts"], "other totals")
-    many = [r["seconds"] for r in runs[:-1]]
+    def spread(kind):
+        found = [r["seconds"] for r in runs if r["threads"] == every and r["signatures"].startswith(kind)]
+        return {"median": statistics.median(found), "least": min(found), "most": max(found)}
     return {
-        "schema": "crust/fang-fast-replay/v1",
+        "schema": "crust/fang-fast-replay/v2",
         "scope": "Crust's compiled reader, interpreter and bank rules on the pinned synthetic 60 blocks, compared with stock Agave 4.5.1",
         "status": "author-reported; no independent review yet",
         "upstream_commit": checked["upstream_commit"], "corpus_artifacts_byte_identical": checked["verified_corpus_artifacts"],
@@ -82,7 +90,7 @@ def receipt(binary, upstream, corpus, agave, scratch, rounds):
                    "binary_sha256": sha256_file(binary), "sources_sha256": {f"benchmarks/fang-challenge/fast/{n}": sha256_file(HERE / "fast" / n) for n in SOURCES},
                    "base_commit": subprocess.run(["git", "-C", str(ROOT), "rev-parse", "HEAD"], capture_output=True, text=True, check=True).stdout.strip()},
         "host": {"architecture": platform.machine(), "processors": os.cpu_count(), "kind": "shared cloud VM"},
-        "all_runs": runs, "seconds_with_all_threads": {"median": statistics.median(many), "least": min(many), "most": max(many)},
+        "all_runs": runs, "seconds_with_all_threads": {"eight lanes": spread("eight"), "one by one": spread("one")},
         "timed": "the whole program: reading the files, every check, all swaps and all hashes",
         "timing_is_a_benchmark": False, "comparable": False,
         "crust_executed": True, "fang_executed": False, "network_used": False, "consensus_or_voting": False,

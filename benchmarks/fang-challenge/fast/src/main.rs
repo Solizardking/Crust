@@ -1,19 +1,20 @@
 //! Crust replays the blocks of a Fang window in compiled code: every signature, every swap in order, and the hash of the bank after each block.
 //!
-//!     crust-fang-replay CORPUS [--jobs N] [--blocks N] [--out FILE]
+//!     crust-fang-replay CORPUS [--jobs N] [--blocks N] [--out FILE] [--plain-signatures]
+//!
+//! `--plain-signatures` leaves all signatures to `ed25519-dalek`, one after another. The answers are the same.
 //!
 //! What the blocks and `slots.idx` claim about a hash or a number of units is compared, never used. No keys, no network. The program needs
 //! the whole window before it starts, so it is no validator.
 mod bank;
 mod corpus;
+mod sig;
 mod state;
 mod vm;
 
 use blst::min_pk::{AggregatePublicKey, PublicKey, Signature as Aggregate};
-use corpus::{no, text, Key, R};
-use ed25519_dalek::{Signature, VerifyingKey};
+use corpus::{no, text, R};
 use serde_json::json;
-use std::collections::HashMap;
 use std::path::PathBuf;
 use std::sync::atomic::{AtomicBool, AtomicUsize, Ordering};
 use std::sync::Mutex;
@@ -46,27 +47,6 @@ fn each<S, T: Send>(count: usize, jobs: usize, start: impl Fn() -> S + Sync, wor
     Ok(all)
 }
 
-/// Every signature of every transaction, with the strict rule of Agave. A key that comes back is only unpacked once.
-fn check_signatures(block: &corpus::Block, keys: &mut HashMap<Key, VerifyingKey>) -> R<()> {
-    for tx in &block.transactions {
-        let message = &block.raw[tx.message.clone()];
-        for n in 0..tx.signers {
-            let raw = tx.key(&block.raw, n);
-            let key = match keys.get(raw) {
-                Some(key) => *key,
-                None => {
-                    let key = VerifyingKey::from_bytes(raw).map_err(|_| "a wrong signature")?;
-                    keys.insert(*raw, key);
-                    key
-                }
-            };
-            let signature = Signature::from_bytes(block.raw[tx.signatures + 64 * n..][..64].try_into().unwrap());
-            key.verify_strict(message, &signature).map_err(|_| "a wrong signature")?;
-        }
-    }
-    Ok(())
-}
-
 const DST: &[u8] = b"BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_";
 
 /// `keys` are those of all voters; one that is no good key is only a problem for a certificate that names it.
@@ -83,9 +63,10 @@ struct Options {
     jobs: usize,
     blocks: usize,
     out: Option<PathBuf>,
+    plain: bool,
 }
 
-fn replay(o: &Options, times: &mut Vec<(&'static str, f64)>) -> R<serde_json::Value> {
+fn replay(o: &Options, times: &mut Vec<(&'static str, f64)>, again: &mut u64) -> R<serde_json::Value> {
     let begin = Instant::now();
     let mut mark = |what| times.push((what, begin.elapsed().as_secs_f64()));
     let (before, table, window) = std::thread::scope(|s| {
@@ -104,11 +85,13 @@ fn replay(o: &Options, times: &mut Vec<(&'static str, f64)>) -> R<serde_json::Va
     let mut chain = state::Chain::new(&table, before)?;
     mark("state read");
 
-    let blocks = each(rows.len(), o.jobs, || (window.unpacker(), HashMap::new()), |(unpacker, keys), n| {
+    let blocks = each(rows.len(), o.jobs, || (window.unpacker(), sig::Checker::new(!o.plain)), |(unpacker, signatures), n| {
         let block = corpus::read(window.raw(&rows[n], unpacker.as_mut().map_err(|e| e.clone())?)?)?;
-        check_signatures(&block, keys)?;
-        Ok(block)
+        signatures.check(&block)?;
+        Ok((block, std::mem::take(&mut signatures.asked_again)))
     })?;
+    let (blocks, asked_again): (Vec<_>, Vec<_>) = blocks.into_iter().unzip();
+    *again = asked_again.iter().sum();
     mark("signatures checked");
 
     let feet = blocks.iter().map(|b| state::Footer::read(&b.raw[b.footer.clone()])).collect::<R<Vec<_>>>()?;
@@ -168,7 +151,7 @@ fn replay(o: &Options, times: &mut Vec<(&'static str, f64)>) -> R<serde_json::Va
 }
 
 fn main() {
-    let mut o = Options { corpus: PathBuf::new(), jobs: 4, blocks: usize::MAX, out: None };
+    let mut o = Options { corpus: PathBuf::new(), jobs: 4, blocks: usize::MAX, out: None, plain: false };
     let mut words = std::env::args().skip(1);
     while let Some(word) = words.next() {
         let mut value = || words.next().unwrap_or_else(|| panic!("{word} needs a value"));
@@ -176,17 +159,18 @@ fn main() {
             "--jobs" => o.jobs = value().parse::<usize>().expect("a number").clamp(1, 256),
             "--blocks" => o.blocks = value().parse().expect("a number"),
             "--out" => o.out = Some(value().into()),
+            "--plain-signatures" => o.plain = true,
             _ => o.corpus = word.into(),
         }
     }
     let begin = Instant::now();
-    let mut times = vec![];
-    let found = replay(&o, &mut times);
+    let (mut times, mut again) = (vec![], 0);
+    let found = replay(&o, &mut times, &mut again);
     let seconds = begin.elapsed().as_secs_f64();
     let result = found.unwrap_or_else(|why| json!({"refused": why, "all_agree": false}));
     let good = result["all_agree"] == true;
     if let Some(out) = &o.out {
-        let all = json!({"result": result, "jobs": o.jobs, "seconds": seconds, "seconds_until": times.iter().map(|(what, at)| json!([what, at])).collect::<Vec<_>>()});
+        let all = json!({"result": result, "jobs": o.jobs, "eight_lanes": !o.plain && sig::can(), "signatures_asked_again": again, "seconds": seconds, "seconds_until": times.iter().map(|(what, at)| json!([what, at])).collect::<Vec<_>>()});
         std::fs::write(out, serde_json::to_string_pretty(&all).unwrap() + "\n").expect("the file of --out");
     }
     for (what, at) in &times {
