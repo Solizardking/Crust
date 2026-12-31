@@ -63,6 +63,11 @@ observed run and not part of the model.
 after it. #1353's validator checks the shape and the passport's own digest, so it accepts a well-formed passport with invented results.
 `passports.py check` compiles and runs everything again and accepts only what comes out the same.
 
+`strict.py` is for a page or a client, which cannot run anything. It accepts only the programs, sources, claims and limits that it lists, and
+refuses a missing or unknown field, a typed hash such as `aaaa…`, a wrong confidence flag, a price older than 30 seconds, and steps that do not
+follow from one another. All 45 passports pass. Both samples of #1353 are refused; their policy hashes are 64 times one letter. What it cannot
+see is listed in `test_strict.py`: compute units, slots, account digests and the like need `passports.py check`.
+
 Prices are `reference_only`. A step is `verified_scoped` only if the model covers it, and its cluster is always `localnet`. No passport is published.
 
 ## Run it
@@ -77,6 +82,14 @@ M27_ELF=PATH/TO/percolator_prog.so python -m unittest research/percolator-oracle
 
 ```bash
 python research/percolator-oracle/m30/passport/passports.py check PATH/TO/percolator_prog.so research/percolator-oracle/m30/passport/passports.json
+```
+
+```bash
+python research/percolator-oracle/m30/passport/strict.py research/percolator-oracle/m30/passport/passports.json
+```
+
+```bash
+(cd research/percolator-oracle/m30 && python -m unittest test_strict -v)
 ```
 
 Without `M27_ELF`, 4 of the 11 tests are skipped. `gate/prove.py` repeats the proof. The Agave runs need the program in `research/cv14/m4/agave`.
