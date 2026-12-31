@@ -1,0 +1,38 @@
+{
+ "elf_sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+ "other_sha256": "39c68662d4bd8702cf1a81a3412dba6c36795a4fb250fb10608cdd81cd5ab283",
+ "bytes_that_differ": {
+  ".text": 6991,
+  ".data.rel.ro": 4,
+  ".rel.dyn": 4
+ },
+ "sections_that_are_the_same": [
+  ".rodata",
+  ".dynamic",
+  ".dynsym",
+  ".dynstr",
+  ".shstrtab"
+ ],
+ "code": {
+  "instructions": 179498,
+  "different": 2346,
+  "different_besides_call_targets": 1585,
+  "regions": [
+   {
+    "first": 77008,
+    "last": 77440,
+    "instructions_without_a_twin_in_the_other_file": 0
+   },
+   {
+    "first": 144707,
+    "last": 145395,
+    "instructions_without_a_twin_in_the_other_file": 2
+   },
+   {
+    "first": 178262,
+    "last": 179496,
+    "instructions_without_a_twin_in_the_other_file": 0
+   }
+  ]
+ }
+}

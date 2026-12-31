@@ -1,0 +1,36 @@
+{
+  "schema": "crust/percolator-oracle-m24-model/v1",
+  "runtime": "Solders LiteSVM 0.29.0",
+  "elf_sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+  "random": {
+    "runs": 600,
+    "cranks": 36000,
+    "results": {
+      "15": 33,
+      "22": 1,
+      "26": 10600,
+      "27": 2406,
+      "28": 2890,
+      "29": 1412,
+      "IllegalOwner": 1487,
+      "InvalidAccountData": 1064,
+      "None": 16107
+    },
+    "accepted": {
+      "new price": 5785,
+      "same price again": 1056,
+      "own average": 9266
+    },
+    "beside_the_m22_gate": {
+      "both take the price": 3235,
+      "neither takes a new price": 30215,
+      "only the wrapper takes the price (gate: 1)": 578,
+      "only the wrapper takes the price (gate: 6006)": 1972
+    }
+  },
+  "starting_accounts": {
+    "market": "eNpjMDMMcw5yDRBgYGQAAUUCwJMAYKARYCRCjRFYIXaVclDaBkr3rOxlRjYXXRdMfuJ142wQ/Z63O/+WzuslsgtjHaZevGWpxavfd+HY8T38Pr9OHGrYmkup/2D2oQOY/YQAE5T2IAAYwT5lxKEbHXBBaQF17DSxgAUH/wUzaujD6BQ0Prp9DvI4UgkSYBg+gFK/MBEwd7CFFSzyjNDEFQcYUFqIwOQHW2FCyN+4zGOkU3pngjkAnYYrbDi2pA7Zjej8UTAKhjYQWHrlxTByN82rHMbRJEMaAAD9EHcv",
+    "portfolio": "eNrt2rENRWAUhuHDXUBsYATNXUAkNypRGEcsYAuzmEt0mps/OuR56q94T3/iW4/N0PZF5HH4JXQJVUIWZaQ28XDZtfm8rdPyud8ZunTp0qVLly5db+0CAAAAAACAs3/vPjvRokwP"
+  },
+  "agave_transactions_repeated": 27
+}

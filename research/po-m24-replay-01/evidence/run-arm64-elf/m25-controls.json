@@ -1,0 +1,102 @@
+{
+ "schema": "crust/po-m24-replay-01-m25-controls/v1",
+ "stored_receipt_sha256": "4d7b639630a16258bbf9647fe7c1228e96f8ad45cfc8f7aca839104da9b0c3f4",
+ "controls": [
+  {
+   "name": "as stored, 2203 seconds old",
+   "code": 6004,
+   "reason": "candidate refused by M22 policy",
+   "status": "NO-GO"
+  },
+  {
+   "name": "30 seconds old",
+   "code": 0,
+   "reason": "candidate passes shape/freshness; independent signer and runtime evidence still pending",
+   "status": "NO-GO"
+  },
+  {
+   "name": "31 seconds old",
+   "code": 6004,
+   "reason": "candidate refused by M22 policy",
+   "status": "NO-GO"
+  },
+  {
+   "name": "published now",
+   "code": 0,
+   "reason": "candidate passes shape/freshness; independent signer and runtime evidence still pending",
+   "status": "NO-GO"
+  },
+  {
+   "name": "published one second in the future",
+   "code": 6003,
+   "reason": "candidate refused by M22 policy",
+   "status": "NO-GO"
+  },
+  {
+   "name": "other owner of the price",
+   "code": 1,
+   "reason": "candidate refused by M22 policy",
+   "status": "NO-GO"
+  },
+  {
+   "name": "other feed",
+   "code": 1,
+   "reason": "candidate refused by M22 policy",
+   "status": "NO-GO"
+  },
+  {
+   "name": "no publish time",
+   "code": 6002,
+   "reason": "candidate refused by M22 policy",
+   "status": "NO-GO"
+  },
+  {
+   "name": "partly verified",
+   "code": null,
+   "reason": "receiver layout or full verification marker refused",
+   "status": "NO-GO"
+  },
+  {
+   "name": "one byte missing",
+   "code": null,
+   "reason": "receiver layout or full verification marker refused",
+   "status": "NO-GO"
+  },
+  {
+   "name": "price account missing",
+   "code": null,
+   "reason": "malformed RPC account response: ValueError",
+   "status": "NO-GO"
+  },
+  {
+   "name": "clock of another slot",
+   "code": null,
+   "reason": "Clock/context slot mismatch",
+   "status": "NO-GO"
+  },
+  {
+   "name": "clock with another owner",
+   "code": null,
+   "reason": "invalid Clock sysvar",
+   "status": "NO-GO"
+  },
+  {
+   "name": "clock too short",
+   "code": null,
+   "reason": "invalid Clock sysvar",
+   "status": "NO-GO"
+  },
+  {
+   "name": "receiver program not executable",
+   "code": null,
+   "reason": "missing official program account",
+   "status": "NO-GO"
+  },
+  {
+   "name": "other cluster",
+   "code": null,
+   "reason": "wrong cluster",
+   "status": "NO-GO"
+  }
+ ]
+}

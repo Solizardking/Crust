@@ -1,0 +1,32 @@
+$ /home/runner/work/Crust/Crust/venv/bin/python -B -m unittest discover -v -s research/percolator-oracle/m24 -p test_*.py
+test_a_changed_receipt_is_noticed (test_m24.M24.test_a_changed_receipt_is_noticed) ... ok
+test_a_changed_rule_is_noticed (test_m24.M24.test_a_changed_rule_is_noticed) ... ok
+test_an_old_price_is_refused_only_inside_the_window (test_m24.M24.test_an_old_price_is_refused_only_inside_the_window) ... ok
+test_each_kind_of_answer_was_seen (test_m24.M24.test_each_kind_of_answer_was_seen) ... ok
+test_every_byte_of_the_market_has_a_name_or_never_changes (test_m24.M24.test_every_byte_of_the_market_has_a_name_or_never_changes) ... ok
+test_nothing_personal_is_in_the_receipt (test_m24.M24.test_nothing_personal_is_in_the_receipt) ... ok
+test_the_agave_run_follows_the_model (test_m24.M24.test_the_agave_run_follows_the_model) ... ok
+test_the_callers_slot_does_not_matter (test_m24.M24.test_the_callers_slot_does_not_matter) ... ok
+test_the_market_is_the_one_of_m14 (test_m24.M24.test_the_market_is_the_one_of_m14) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.136s
+
+OK
+exit code 0
+$ /home/runner/work/Crust/Crust/venv/bin/python -B -m unittest discover -v -s research/percolator-oracle/m25 -p test_*.py
+test_age_boundary (test_preflight.TestPreflight.test_age_boundary) ... ok
+test_fresh_only_candidate (test_preflight.TestPreflight.test_fresh_only_candidate) ... ok
+test_missing_receiver (test_preflight.TestPreflight.test_missing_receiver) ... ok
+test_missing_source (test_preflight.TestPreflight.test_missing_source) ... ok
+test_partial (test_preflight.TestPreflight.test_partial) ... ok
+test_real_devnet_receipt (test_preflight.TestPreflight.test_real_devnet_receipt) ... ok
+test_wrong_clock (test_preflight.TestPreflight.test_wrong_clock) ... ok
+test_wrong_cluster (test_preflight.TestPreflight.test_wrong_cluster) ... ok
+test_wrong_owner (test_preflight.TestPreflight.test_wrong_owner) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.001s
+
+OK
+exit code 0

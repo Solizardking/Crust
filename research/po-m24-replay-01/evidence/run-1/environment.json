@@ -1,0 +1,35 @@
+{
+ "machine": {
+  "machine": "aarch64",
+  "system": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-1020-azure",
+  "processors": 4,
+  "cpu": "Neoverse-N2",
+  "python": "3.13.18"
+ },
+ "network": {
+  "interfaces": [
+   "lo"
+  ],
+  "connection_to_the_outside": "Network is unreachable"
+ },
+ "sources": {
+  "m24": {
+   "commit": "46bb4254517437f31db1a5b63e71b71bcbe3d624",
+   "tree": "efa85bb1e9645a96c5697d8bfab32d47cd184416",
+   "changed_files": []
+  },
+  "m25": {
+   "commit": "44ec00f36bb37a9479d26bc5172546cb5dd97895",
+   "tree": "8cdf5c8cd29c04bb17219b59ac25fc68cae908fe",
+   "changed_files": []
+  }
+ },
+ "solders": "0.29.0",
+ "validator_sha256": "5bec1e000e5a5a263f1cc02df828a89aa6c588fbaa9b226ad9facdbde5fbb1fd",
+ "elf_sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+ "genesis_bytes": 2936756,
+ "genesis_sha256": "e08a7ce11aff0dad3f2d76362b119848cb05f9fca87702c3f09a761a4f0353fe",
+ "elf_copies_in_genesis": 1,
+ "seconds": 97
+}

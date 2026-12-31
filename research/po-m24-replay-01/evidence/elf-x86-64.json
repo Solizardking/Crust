@@ -1,0 +1,34 @@
+{
+ "machine": {
+  "machine": "x86_64",
+  "system": "Ubuntu 24.04.5 LTS",
+  "kernel": "7.0.0-1020-azure",
+  "processors": 4,
+  "cpu": "AMD EPYC 9V45 96-Core Processor",
+  "python": "3.12.3"
+ },
+ "wrapper": {
+  "source": "https://github.com/aeyakovenko/percolator-prog.git",
+  "commit": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+  "tree": "4bfac07e13145e5acba0a8ae79abeceb32abed12"
+ },
+ "cargo_lock_sha256": "bb321765510bfc99ba793f7de118baa23d628f41747348509a615e28c629371f",
+ "cargo_lock_unchanged": true,
+ "cargo_build_sbf": [
+  "cargo-build-sbf 4.6.0",
+  "Default platform-tools: v1.58",
+  "Default Rust: 1.95.0"
+ ],
+ "platform_tools_rustc": [
+  "rustc 1.89.0-dev",
+  "binary: rustc",
+  "commit-hash: unknown",
+  "commit-date: unknown",
+  "host: x86_64-unknown-linux-gnu",
+  "release: 1.89.0-dev",
+  "LLVM version: 20.1.7"
+ ],
+ "platform_tools_rustc_sha256": "d95c95b68e321ad76634e1fd26b0a7c20ccdbae9ad9ca733f3ae2f2b4a0b6002",
+ "elf_bytes": 1456680,
+ "elf_sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c"
+}
