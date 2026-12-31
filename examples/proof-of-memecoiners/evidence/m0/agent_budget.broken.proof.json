@@ -1,0 +1,102 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "agent_budget",
+  "network": "both",
+  "source_sha256": "5f6aa4febe89da96f693fb3acd2366a373d9867879bf561d706d7a62259bf5e0",
+  "elf_sha256": "eff15fa1251334acbf0f235267fe4b6b4ea27a0db73c53899088022b192d9508",
+  "elf_bytes": 1680,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "z3": "4.15.4"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 80,
+    "queries": 1297
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure budget.spent == 0",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always spent <= limit (budget: Budget)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "ensure budget.spent == old(budget.spent) + amount",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "ensure budget.limit == old(budget.limit)",
+      "line": 29,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always spent <= limit (budget: Budget)",
+      "line": 13,
+      "status": "broken",
+      "reason": "there is an input that breaks it",
+      "example": {
+        "values": {
+          "amount": 1
+        },
+        "before": {
+          "budget.owner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "budget.agent": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "budget.limit": 0,
+          "budget.spent": 0
+        },
+        "after": {
+          "budget.owner": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "budget.agent": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "budget.limit": 0,
+          "budget.spent": 1
+        }
+      }
+    },
+    {
+      "instruction": "spend",
+      "rule": "always owner == old(owner) (budget: Budget)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_limit",
+      "rule": "ensure budget.spent == old(budget.spent)",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_limit",
+      "rule": "always spent <= limit (budget: Budget)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_limit",
+      "rule": "always owner == old(owner) (budget: Budget)",
+      "line": 14,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "not proved",
+  "seconds": 3.3
+}

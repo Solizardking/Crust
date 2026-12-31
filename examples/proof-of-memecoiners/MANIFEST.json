@@ -1,0 +1,275 @@
+{
+ "broken": {
+  "agent_budget-no_limit_check": {
+   "breaks": [
+    "spend",
+    "always spent <= limit (budget: Budget)"
+   ],
+   "change": "The check that a spend fits under the limit was removed.",
+   "program": "agent_budget",
+   "receipt": "evidence/broken/agent_budget-no_limit_check.proof.json",
+   "source": "evidence/broken/agent_budget-no_limit_check.crust"
+  },
+  "launch_curve-double_creator_fee": {
+   "breaks": [
+    "buy",
+    "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)"
+   ],
+   "change": "The creator's fee in buy was counted twice.",
+   "program": "launch_curve",
+   "receipt": "evidence/broken/launch_curve-double_creator_fee.proof.json",
+   "source": "evidence/broken/launch_curve-double_creator_fee.crust"
+  },
+  "launch_curve-no_minimum": {
+   "breaks": [
+    "buy",
+    "ensure to.amount >= old(to.amount) + minimum"
+   ],
+   "change": "The buyer's minimum in buy was ignored.",
+   "program": "launch_curve",
+   "receipt": "evidence/broken/launch_curve-no_minimum.proof.json",
+   "source": "evidence/broken/launch_curve-no_minimum.crust"
+  },
+  "token_escrow-no_party_check": {
+   "breaks": [
+    "release",
+    "ensure to.owner == old(deal.seller)"
+   ],
+   "change": "The check on buyer and seller in release was removed.",
+   "program": "token_escrow",
+   "receipt": "evidence/broken/token_escrow-no_party_check.proof.json",
+   "source": "evidence/broken/token_escrow-no_party_check.crust"
+  }
+ },
+ "files": {
+  "evidence/broken/agent_budget-no_limit_check.crust": {
+   "bytes": 1111,
+   "sha256": "5f6aa4febe89da96f693fb3acd2366a373d9867879bf561d706d7a62259bf5e0"
+  },
+  "evidence/broken/agent_budget-no_limit_check.proof.json": {
+   "bytes": 3206,
+   "sha256": "f53e836d7c0a23d12cef4e3cf8810b87c53be4ba5c9f4fc01c95f01bf3921c15"
+  },
+  "evidence/broken/launch_curve-double_creator_fee.crust": {
+   "bytes": 4762,
+   "sha256": "984d31135eedf34431ae3e008252f70f7c0c5a9788a36f18c2af69eeda323c60"
+  },
+  "evidence/broken/launch_curve-double_creator_fee.proof.json": {
+   "bytes": 9193,
+   "sha256": "de8ca7f4959421caf356ae9079f71a4c9c0782b7824f16b9a693ed5d14b389c1"
+  },
+  "evidence/broken/launch_curve-no_minimum.crust": {
+   "bytes": 4738,
+   "sha256": "9b0d2d6f93786b27c058b8880fd2b3745774e5d51e4980ccd10c1a895e8e369a"
+  },
+  "evidence/broken/launch_curve-no_minimum.proof.json": {
+   "bytes": 9184,
+   "sha256": "762e49269db94017b5ae6657d12ae3a1a3fde1e96180c6b4de70d4dd421121e2"
+  },
+  "evidence/broken/token_escrow-no_party_check.crust": {
+   "bytes": 1558,
+   "sha256": "1b7ac1e50e793622231f05a11371ca1399148bfc8a632949b1519b807037e09f"
+  },
+  "evidence/broken/token_escrow-no_party_check.proof.json": {
+   "bytes": 3581,
+   "sha256": "5ab2f61f514ec344d250a18b4406899a3ab7e6d3bf9094620c76400b2c6b856b"
+  },
+  "evidence/gaps/agent_budget-any_signer.crust": {
+   "bytes": 1092,
+   "sha256": "e6e28b1def4c9d839711bd7231163bdc35bb4715c3e039f354de4e473af4422d"
+  },
+  "evidence/gaps/agent_budget-any_signer.proof.json": {
+   "bytes": 2511,
+   "sha256": "f8105f9853ea5050cc3243d9f0e2724313cfb276fbcd4fae56d9a25cea8fdd96"
+  },
+  "evidence/gaps/token_escrow-any_buyer.crust": {
+   "bytes": 1593,
+   "sha256": "a0f7e93ba7166fc138fadcb1062e3c46352ce4d23abdecfe3c6e0fa224516719"
+  },
+  "evidence/gaps/token_escrow-any_buyer.proof.json": {
+   "bytes": 2499,
+   "sha256": "25f6e0ddf47a65de33d5dcb6331501bde4e394f73b3c2a916964faeead5c4f6c"
+  },
+  "evidence/lean/AgentBudget.lean": {
+   "bytes": 1496,
+   "sha256": "9d4e46e4a904e99fee7b6b0eedba83d1a6889378f983996fe18c807d9d4fe0db"
+  },
+  "evidence/lean/AgentBudgetAudit.lean": {
+   "bytes": 1970,
+   "sha256": "3f71960ac6e6dd069651db01a3addd5674bb8c56d889b5d5a366235f1534ab10"
+  },
+  "evidence/lean/FalseClaim.lean": {
+   "bytes": 1494,
+   "sha256": "f959c6474b1ade3b1dbc6161eaaee1ea352ff36f9a70b6f33cdf26ff9776b0b2"
+  },
+  "evidence/lean/audit.txt": {
+   "bytes": 191,
+   "sha256": "bcca54c5d8ca269c761ae4c9865ad15b963b877ba2196706679f083f8c7f4a3d"
+  },
+  "evidence/lean/false_claim.txt": {
+   "bytes": 170,
+   "sha256": "2d736265b1c031c9a0f53a3f8856c9303aa6fd3684f3c37f9fd82ce3bfbb8b52"
+  },
+  "evidence/m0/agent_budget.broken.crust": {
+   "bytes": 1111,
+   "sha256": "5f6aa4febe89da96f693fb3acd2366a373d9867879bf561d706d7a62259bf5e0"
+  },
+  "evidence/m0/agent_budget.broken.proof.json": {
+   "bytes": 3206,
+   "sha256": "32c8182217717ba9c440b8e45d64565c8cc3f0ddbc585cd93020167ce2922c15"
+  },
+  "evidence/m0/agent_budget.idl.json": {
+   "bytes": 2786,
+   "sha256": "1aa7dc6a24cee277074340646d67165e3f8df8ebe28e92ca13b62d86020bbe17"
+  },
+  "evidence/m0/agent_budget.proof.json": {
+   "bytes": 2511,
+   "sha256": "35f498ec7f4a86d76a452f294d185cfe9fefc2c7f335079cd395c25c430328ac"
+  },
+  "evidence/m0/agent_budget.so": {
+   "bytes": 1744,
+   "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a"
+  },
+  "evidence/m0/launch_curve.idl.json": {
+   "bytes": 5930,
+   "sha256": "78b714c7a38fdf3f47ebceac1bc62341c9dd70c2138bc85c7a035971be104683"
+  },
+  "evidence/m0/launch_curve.proof.json": {
+   "bytes": 7662,
+   "sha256": "818c37e6b6aac0935c77912ed2c3c45448ed8423e798d1d66505fbd2d85e2080"
+  },
+  "evidence/m0/launch_curve.so": {
+   "bytes": 17048,
+   "sha256": "1ed8c0f72946df2f5ccd2a260b47e4f81ead73adb482b070ac0dca237398ab05"
+  },
+  "evidence/m0/token_escrow.idl.json": {
+   "bytes": 4104,
+   "sha256": "811254c014d83d2ba7c7501389fd6e49f50fdd9cc022dc7e4402b9b301ae5dc4"
+  },
+  "evidence/m0/token_escrow.proof.json": {
+   "bytes": 2499,
+   "sha256": "a48a1902fdeb9c822a29c8d64747c0db1540fe6cd56e5e40de58f466ae61003a"
+  },
+  "evidence/m0/token_escrow.so": {
+   "bytes": 9880,
+   "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6"
+  },
+  "evidence/replay/agent_budget.proof.json": {
+   "bytes": 2511,
+   "sha256": "4940965ff04800480ebfa0334ba063d9f26f7f6e084412c65f7d2ebe72fbc57e"
+  },
+  "evidence/replay/launch_curve.proof.json": {
+   "bytes": 7663,
+   "sha256": "dfeffa16a381537ba24f9c07a7f109dfabcb1037aab3ab3534bd1952db3df5ed"
+  },
+  "evidence/replay/token_escrow.proof.json": {
+   "bytes": 2499,
+   "sha256": "e62ab351492199e9bbeb270336746ac643bd59890659eed0785d02155e7e91af"
+  },
+  "evidence/sources/agent_budget.crust": {
+   "bytes": 1162,
+   "sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a"
+  },
+  "evidence/sources/launch_curve.crust": {
+   "bytes": 4756,
+   "sha256": "ac88dcac55be8afbab80cfc894756d630a635978e279780183e2714868c55486"
+  },
+  "evidence/sources/token_escrow.crust": {
+   "bytes": 1616,
+   "sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64"
+  }
+ },
+ "gaps": {
+  "agent_budget-any_signer": {
+   "change": "The checks on who may spend and who may set the limit were removed.",
+   "meaning": "It still proves 9 of 9, because no declared rule says who may call. The real program has both checks.",
+   "program": "agent_budget",
+   "receipt": "evidence/gaps/agent_budget-any_signer.proof.json",
+   "source": "evidence/gaps/agent_budget-any_signer.crust"
+  },
+  "token_escrow-any_buyer": {
+   "change": "The check that the deal's own buyer signs a release was removed.",
+   "meaning": "It still proves 8 of 8, because no declared rule says who may release. The real program has the check.",
+   "program": "token_escrow",
+   "receipt": "evidence/gaps/token_escrow-any_buyer.proof.json",
+   "source": "evidence/gaps/token_escrow-any_buyer.crust"
+  }
+ },
+ "origin": {
+  "ai_disclosure": "The service, the tests and this evidence were made with AI agents.",
+  "first_run": "Owner's AI agent, x86-64 Linux, Python 3.12.16.",
+  "license": "Apache-2.0",
+  "not_run": [
+   "macOS or ARM64",
+   "LiteSVM or an Agave VM",
+   "a run by another person"
+  ],
+  "replay": "A second AI agent working for the same owner, x86-64 Linux, Python 3.12.3, fresh Z3 install."
+ },
+ "programs": {
+  "agent_budget": {
+   "about": "A spending limit for an AI agent. It keeps a record and moves no money.",
+   "elf": "evidence/m0/agent_budget.so",
+   "lean": {
+    "audit": "evidence/lean/AgentBudgetAudit.lean",
+    "audit_output": "evidence/lean/audit.txt",
+    "axioms": {
+     "a_refused_call_changes_nothing": [
+      "propext"
+     ],
+     "spent_never_passes_the_limit": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    "checker": "Lean 4.36.0",
+    "false_claim": "evidence/lean/FalseClaim.lean",
+    "false_claim_output": "evidence/lean/false_claim.txt",
+    "model": "evidence/lean/AgentBudget.lean",
+    "scope": "Two theorems about a hand-written model. Nobody has proved that the model matches the source or the compiled bytes."
+   },
+   "not_covered": [
+    "That whatever pays the agent asks this program first.",
+    "Who may spend or set the limit. The program checks the signer, but no declared rule asks for it."
+   ],
+   "program": "agent_budget",
+   "receipt": "evidence/m0/agent_budget.proof.json",
+   "replay": "evidence/replay/agent_budget.proof.json",
+   "source": "evidence/sources/agent_budget.crust",
+   "title": "Agent budget"
+  },
+  "launch_curve": {
+   "about": "A bonding curve that holds the supply and buys tokens back at its own price.",
+   "elf": "evidence/m0/launch_curve.so",
+   "not_covered": [
+    "The mint's authorities and supply. The program cannot read them, so an app must check them first.",
+    "Whether any token is worth buying."
+   ],
+   "program": "launch_curve",
+   "receipt": "evidence/m0/launch_curve.proof.json",
+   "replay": "evidence/replay/launch_curve.proof.json",
+   "source": "evidence/sources/launch_curve.crust",
+   "title": "Launch curve"
+  },
+  "token_escrow": {
+   "about": "A buyer pays into a vault. The buyer releases the tokens, or the seller refunds them.",
+   "elf": "evidence/m0/token_escrow.so",
+   "not_covered": [
+    "Who may release or refund. The program checks the signer, but no declared rule asks for it."
+   ],
+   "program": "token_escrow",
+   "receipt": "evidence/m0/token_escrow.proof.json",
+   "replay": "evidence/replay/token_escrow.proof.json",
+   "source": "evidence/sources/token_escrow.crust",
+   "title": "Token escrow"
+  }
+ },
+ "recorded": "2026-12-31",
+ "schema": "crust/proof-of-memecoiners-manifest/v2",
+ "source_commit": "69e50b904809702a056ae5f2b307ee19c3cb7bc8",
+ "toolchain": {
+  "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+  "crust": "0.1.0",
+  "z3": "4.15.4"
+ }
+}

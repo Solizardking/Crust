@@ -1,0 +1,104 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "token_escrow",
+  "network": "both",
+  "source_sha256": "1b7ac1e50e793622231f05a11371ca1399148bfc8a632949b1519b807037e09f",
+  "elf_sha256": "a09c2feb936e79d4ff9be6ae75861116e5e7dea04645c628eb9406b2ad2546bb",
+  "elf_bytes": 9672,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "z3": "4.15.4"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 325,
+    "queries": 15378
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure vault.amount == old(vault.amount) + amount",
+      "line": 22,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure pays.amount == old(pays.amount) - amount",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure to.amount == old(to.amount) + old(deal.amount)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure to.owner == old(deal.seller)",
+      "line": 31,
+      "status": "broken",
+      "reason": "there is an input that breaks it",
+      "example": {
+        "values": {},
+        "before": {
+          "deal.lamports": 0,
+          "deal.buyer": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "deal.seller": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "deal.vault": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "deal.amount": 0,
+          "buyer.lamports": 0,
+          "seller.lamports": 0,
+          "vault.amount": 0,
+          "to.amount": 0
+        },
+        "after": {
+          "deal.lamports": 0,
+          "deal.buyer": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "deal.seller": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "deal.vault": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "deal.amount": 0,
+          "buyer.lamports": 0,
+          "seller.lamports": 0,
+          "vault.amount": 0,
+          "to.amount": 0
+        }
+      }
+    },
+    {
+      "instruction": "release",
+      "rule": "always buyer == old(buyer) && seller == old(seller) && vault == old(vault) (deal: Deal)",
+      "line": 11,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure to.amount == old(to.amount) + old(deal.amount)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure to.owner == old(deal.buyer)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always buyer == old(buyer) && seller == old(seller) && vault == old(vault) (deal: Deal)",
+      "line": 11,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "not proved",
+  "seconds": 14.4
+}

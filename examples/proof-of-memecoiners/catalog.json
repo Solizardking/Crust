@@ -1,0 +1,137 @@
+{
+ "schema": "crust/proof-of-memecoiners-manifest/v2",
+ "recorded": "2026-12-31",
+ "source_commit": "69e50b904809702a056ae5f2b307ee19c3cb7bc8",
+ "toolchain": {
+  "crust": "0.1.0",
+  "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+  "z3": "4.15.4"
+ },
+ "origin": {
+  "first_run": "Owner's AI agent, x86-64 Linux, Python 3.12.16.",
+  "replay": "A second AI agent working for the same owner, x86-64 Linux, Python 3.12.3, fresh Z3 install.",
+  "not_run": [
+   "macOS or ARM64",
+   "LiteSVM or an Agave VM",
+   "a run by another person"
+  ],
+  "license": "Apache-2.0",
+  "ai_disclosure": "The service, the tests and this evidence were made with AI agents."
+ },
+ "programs": {
+  "agent_budget": {
+   "program": "agent_budget",
+   "title": "Agent budget",
+   "about": "A spending limit for an AI agent. It keeps a record and moves no money.",
+   "not_covered": [
+    "That whatever pays the agent asks this program first.",
+    "Who may spend or set the limit. The program checks the signer, but no declared rule asks for it."
+   ],
+   "receipt": "evidence/m0/agent_budget.proof.json",
+   "replay": "evidence/replay/agent_budget.proof.json",
+   "elf": "evidence/m0/agent_budget.so",
+   "source": "evidence/sources/agent_budget.crust",
+   "lean": {
+    "model": "evidence/lean/AgentBudget.lean",
+    "audit": "evidence/lean/AgentBudgetAudit.lean",
+    "audit_output": "evidence/lean/audit.txt",
+    "false_claim": "evidence/lean/FalseClaim.lean",
+    "false_claim_output": "evidence/lean/false_claim.txt",
+    "checker": "Lean 4.36.0",
+    "axioms": {
+     "a_refused_call_changes_nothing": [
+      "propext"
+     ],
+     "spent_never_passes_the_limit": [
+      "propext",
+      "Quot.sound"
+     ]
+    },
+    "scope": "Two theorems about a hand-written model. Nobody has proved that the model matches the source or the compiled bytes."
+   }
+  },
+  "token_escrow": {
+   "program": "token_escrow",
+   "title": "Token escrow",
+   "about": "A buyer pays into a vault. The buyer releases the tokens, or the seller refunds them.",
+   "not_covered": [
+    "Who may release or refund. The program checks the signer, but no declared rule asks for it."
+   ],
+   "receipt": "evidence/m0/token_escrow.proof.json",
+   "replay": "evidence/replay/token_escrow.proof.json",
+   "elf": "evidence/m0/token_escrow.so",
+   "source": "evidence/sources/token_escrow.crust"
+  },
+  "launch_curve": {
+   "program": "launch_curve",
+   "title": "Launch curve",
+   "about": "A bonding curve that holds the supply and buys tokens back at its own price.",
+   "not_covered": [
+    "The mint's authorities and supply. The program cannot read them, so an app must check them first.",
+    "Whether any token is worth buying."
+   ],
+   "receipt": "evidence/m0/launch_curve.proof.json",
+   "replay": "evidence/replay/launch_curve.proof.json",
+   "elf": "evidence/m0/launch_curve.so",
+   "source": "evidence/sources/launch_curve.crust"
+  }
+ },
+ "broken": {
+  "agent_budget-no_limit_check": {
+   "program": "agent_budget",
+   "change": "The check that a spend fits under the limit was removed.",
+   "breaks": [
+    "spend",
+    "always spent <= limit (budget: Budget)"
+   ],
+   "receipt": "evidence/broken/agent_budget-no_limit_check.proof.json",
+   "source": "evidence/broken/agent_budget-no_limit_check.crust"
+  },
+  "token_escrow-no_party_check": {
+   "program": "token_escrow",
+   "change": "The check on buyer and seller in release was removed.",
+   "breaks": [
+    "release",
+    "ensure to.owner == old(deal.seller)"
+   ],
+   "receipt": "evidence/broken/token_escrow-no_party_check.proof.json",
+   "source": "evidence/broken/token_escrow-no_party_check.crust"
+  },
+  "launch_curve-no_minimum": {
+   "program": "launch_curve",
+   "change": "The buyer's minimum in buy was ignored.",
+   "breaks": [
+    "buy",
+    "ensure to.amount >= old(to.amount) + minimum"
+   ],
+   "receipt": "evidence/broken/launch_curve-no_minimum.proof.json",
+   "source": "evidence/broken/launch_curve-no_minimum.crust"
+  },
+  "launch_curve-double_creator_fee": {
+   "program": "launch_curve",
+   "change": "The creator's fee in buy was counted twice.",
+   "breaks": [
+    "buy",
+    "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)"
+   ],
+   "receipt": "evidence/broken/launch_curve-double_creator_fee.proof.json",
+   "source": "evidence/broken/launch_curve-double_creator_fee.crust"
+  }
+ },
+ "gaps": {
+  "agent_budget-any_signer": {
+   "program": "agent_budget",
+   "change": "The checks on who may spend and who may set the limit were removed.",
+   "meaning": "It still proves 9 of 9, because no declared rule says who may call. The real program has both checks.",
+   "receipt": "evidence/gaps/agent_budget-any_signer.proof.json",
+   "source": "evidence/gaps/agent_budget-any_signer.crust"
+  },
+  "token_escrow-any_buyer": {
+   "program": "token_escrow",
+   "change": "The check that the deal's own buyer signs a release was removed.",
+   "meaning": "It still proves 8 of 8, because no declared rule says who may release. The real program has the check.",
+   "receipt": "evidence/gaps/token_escrow-any_buyer.proof.json",
+   "source": "evidence/gaps/token_escrow-any_buyer.crust"
+  }
+ }
+}
