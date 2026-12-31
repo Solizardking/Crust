@@ -1,0 +1,79 @@
+{
+  "schema": "0tx.solanabench.pins.v1",
+  "benchmark": {
+    "name": "Mycelium SolanaBench v0.1.0 (Anza 10K)",
+    "repo": "https://github.com/useMycelium/mycelium-benchmarks",
+    "tag": "v0.1.0",
+    "commit": "d02fb48c52324bcb1117da4df01ad3aaf433ea6c",
+    "license_note": "No root LICENSE at v0.1.0; only benchmarks/solana/Rootbit-LICENSE.txt (MIT). No Mycelium files are redistributed in this package; scripts/fetch.sh retrieves them directly from GitHub and verifies SHA-256.",
+    "seed": 20261221,
+    "vector_count": 10000,
+    "vector_sha256": "779e21bd98b610939f002b5b1ceee0db81a9e57c8c226489d901f98aaa79208e",
+    "published_csv_uncompressed_sha256": "e6eb61a98c331be5e9d11793421cb6916db4299a898993a1e8727f46cf7d8069",
+    "published_build_json_sha256": "d51007b7f3ab376148552342f846ce86652b6e7b2e9c79c57b5a7b841c4bd9b5",
+    "release_assets": {
+      "anza-10000-sbpf.zip": {
+        "url": "https://github.com/useMycelium/mycelium-benchmarks/releases/download/v0.1.0/anza-10000-sbpf.zip",
+        "sha256": "b1399ae50ed9f5cf15ca4c4122dd085bb95ca50640f6168cbd3e35b003445e31"
+      },
+      "anza-10000.csv.gz": {
+        "url": "https://github.com/useMycelium/mycelium-benchmarks/releases/download/v0.1.0/anza-10000.csv.gz",
+        "sha256": "8fbb8be8606c4f1d312781e2cd25d187d08edf9e1847e713821aedac543ef369"
+      },
+      "SHA256SUMS": {
+        "url": "https://github.com/useMycelium/mycelium-benchmarks/releases/download/v0.1.0/SHA256SUMS",
+        "sha256": "e67d6000e29e3fcc3a6d786e5584088cc10f8d6b0a9ced15ac33158ba0d1f4c4"
+      }
+    },
+    "repo_files": {
+      "benchmarks/solana/package.json": "f9a2bf3c5c51df921476abedbaf714ca77400fe57d7999a1b41abb671f8a1f2f",
+      "benchmarks/solana/package-lock.json": "29559041290937830c971c974e7d11539461b0adaf6987aefb7cb11da217d20c",
+      "results/v0.1.0/anza-10000/build.json": "d51007b7f3ab376148552342f846ce86652b6e7b2e9c79c57b5a7b841c4bd9b5",
+      "results/v0.1.0/anza-10000/results.json": "25e2072b407c60694a879cf75b463e7c02d2666f244a87abc7abf4e68878217d"
+    }
+  },
+  "runtime": {
+    "node": "v24.24.0",
+    "litesvm": "1.6.4",
+    "solana_kit": "8.7.0"
+  },
+  "compilers": {
+    "rootbit": {
+      "repo": "https://github.com/SrMessiSOL/rootbit",
+      "commit": "8092811ec5bd1f22700fc9d43f4455c65f3aeee0",
+      "mode": "Published ELFs from Mycelium v0.1.0 anza-10000-sbpf.zip (not rebuilt)"
+    },
+    "rattlec": {
+      "repo": "https://github.com/RattleSolana/rattlec",
+      "commit": "109dccc01e11351735b1d96b33fba8f4c6960118",
+      "mode": "Published ELFs from Mycelium v0.1.0 anza-10000-sbpf.zip (not rebuilt)"
+    },
+    "anza_rust": {
+      "profile": "Anza platform-tools v1.57 / sbpfv3-solana-solana (opt-level=3, lto=fat, codegen-units=1, panic=abort, llvm-objcopy --strip-sections)",
+      "mode": "Published ELFs from Mycelium v0.1.0 anza-10000-sbpf.zip (not rebuilt)"
+    },
+    "crust": {
+      "repo": "https://github.com/Solizardking/Crust",
+      "pr": 773,
+      "commit": "566109af104b81d76e9ea4697ddf41fdb96b1768",
+      "commit_timestamp_utc": "2026-12-26T19:11:02Z",
+      "prior_commits_tested": [
+        "d387cb872811fc1bc178e92153eb35033fb0fd0f",
+        "7ba30229a898acfd93208bfafddbf9c9e0211b68"
+      ],
+      "python": "3.13.8 (verified byte-identical under 3.11.11)",
+      "entry": "compiler.program_sbpf.compile_program"
+    },
+    "lean_svm": {
+      "repo": "https://github.com/aeyakovenko/lean-svm",
+      "commit": "f2dc7945dbd2af8a30c18a4a1fa6e33911d49995",
+      "pinned_by": "https://github.com/aeyakovenko/percolator-lean@8504f03c9fceba94c1f2bf6dcb0d2b74b3236329",
+      "upstream_head_checked": "02bb45002ee24293727a4b9943bfa484c2bbb131",
+      "lean_toolchain": "leanprover/lean4:v4.36.0",
+      "profiles": [
+        "certify (--certify: certified pre-peephole ELF, no unverified peephole)",
+        "default (standard build including unverified peephole pass)"
+      ]
+    }
+  }
+}

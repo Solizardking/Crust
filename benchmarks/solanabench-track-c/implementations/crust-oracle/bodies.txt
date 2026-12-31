@@ -1,0 +1,48 @@
+sum	state.result = x + y;
+multiply	state.result = x * y;
+divide	state.result = x / y;
+remainder	state.result = x % y;
+distance	if x >= y { state.result = x - y; } else { state.result = y - x; }
+ceil_div	state.result = 1 + (x - 1) / y;
+and_mask	state.result = x & y;
+or_mask	state.result = x | y;
+toggle	state.result = x ^ y;
+select_bits	state.result = (x & z) | (y & ~z);
+update_mask	state.result = (v & ~y) | (x & y);
+low12	state.result = x % 4096;
+minimum	if x <= y { state.result = x; } else { state.result = y; }
+maximum	if x >= y { state.result = x; } else { state.result = y; }
+cap_sum	if z < x + y { state.result = z; } else { state.result = x + y; }
+floor_sub	if x >= v { state.result = 0; } else { state.result = v - x; }
+above_limit	if z < x + y { state.result = 1; } else { state.result = 0; }
+equal	if x == y { state.result = 1; } else { state.result = 0; }
+amm_out	state.result = x * y / (x + z);
+fee_floor	state.result = x * y / 10000;
+fee_ceil	state.result = 1 + (x * y - 1) / 10000;
+after_fee	state.result = x - x * y / 10000;
+impact_bps	state.result = 10000 * x / (y + x);
+gross_up	state.result = 1 + (x * 10000 - 1) / y;
+share_floor	state.result = x * y / z;
+share_ceil	state.result = 1 + (x * y - 1) / z;
+vesting	if y < z { state.result = x * y / z; } else { state.result = x; }
+residual	state.result = x % y;
+credit	state.result = x + v;
+interest	state.result = v * (10000 + y) / 10000;
+mean3	state.result = (x + y + z) / 3;
+weighted_mean	state.result = (x * y + v * z) / (y + z);
+norm2	state.result = x * x + y * y + z * z;
+moving_average	state.result = (x + 3 * v) / 4;
+midpoint	state.result = (x + y) / 2;
+squared_difference	if x >= y { state.result = (x - y) * (x - y); } else { state.result = (y - x) * (y - x); }
+utilization	state.result = 10000 * x / (z + y);
+healthy	if 10000 * z <= x * y { state.result = 1; } else { state.result = 0; }
+shortfall	if v >= x + y { state.result = 0; } else { state.result = x + y - v; }
+haircut	state.result = x * (10000 - y) / 10000;
+coverage_bps	state.result = 10000 * v / x;
+escrow	if v < x { state.result = 0; } else { state.result = x; }
+priority_fee	state.result = 1 + (x * y - 1) / 1000000;
+cu_headroom	if x >= y { state.result = 0; } else { state.result = y - x; }
+fits_budget	if z >= x + y { state.result = 1; } else { state.result = 0; }
+epoch_index	state.result = v / y;
+slot_in_epoch	state.result = v % y;
+padded_bytes	state.result = ((x - 1) / 8 + 1) * 8;

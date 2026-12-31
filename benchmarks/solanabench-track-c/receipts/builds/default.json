@@ -1,0 +1,299 @@
+{
+  "suite": "lean-matched",
+  "module": "SolanaBenchMatched",
+  "profile": "default",
+  "lean_svm_commit": "f2dc7945dbd2af8a30c18a4a1fa6e33911d49995",
+  "lean": "Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "source_sha256": "b657b557933eebc4aa6f16c63b5b7fbd0cec09348ea1e74014b04c5aa3ec58f8",
+  "ops": [
+    {
+      "name": "sum",
+      "entry": "SolanaBenchMatched.sumEntry",
+      "sha256": "3378188ee4fc10a719848e3fa28d09d8cde830d2c39f08c0862f8ef8a6cda66f",
+      "bytes": 904
+    },
+    {
+      "name": "multiply",
+      "entry": "SolanaBenchMatched.multiplyEntry",
+      "sha256": "bcd012af1b43aad4d7aeaf34839ba418fe40304a4dae2d05e7dd9fcc625a3be5",
+      "bytes": 904
+    },
+    {
+      "name": "divide",
+      "entry": "SolanaBenchMatched.divideEntry",
+      "sha256": "ea329c87ca590227c48cd29fca9f09eb1812a4c411463ee939ceb4f3a14c056e",
+      "bytes": 928
+    },
+    {
+      "name": "remainder",
+      "entry": "SolanaBenchMatched.remainderEntry",
+      "sha256": "d5ca6c3a7190f20974d309ef0161e65eb2924ba70d425ab55489485fd0d1bce8",
+      "bytes": 944
+    },
+    {
+      "name": "distance",
+      "entry": "SolanaBenchMatched.distanceEntry",
+      "sha256": "7199f81112d9f90540d8470f3deba46c652edf60bfdb436d974edfd9c7a9776b",
+      "bytes": 944
+    },
+    {
+      "name": "ceil_div",
+      "entry": "SolanaBenchMatched.ceilDivEntry",
+      "sha256": "1d28a18d72570dcecf8584db2bb79f2f020b15683e49f536516de2e4200da283",
+      "bytes": 944
+    },
+    {
+      "name": "and_mask",
+      "entry": "SolanaBenchMatched.andMaskEntry",
+      "sha256": "f91b756c2517a927da8e4385b1988d96cf203585e3c7fa8d3e8459e222db8f38",
+      "bytes": 904
+    },
+    {
+      "name": "or_mask",
+      "entry": "SolanaBenchMatched.orMaskEntry",
+      "sha256": "3c900fcc9ba6b284a6a02852cfefa5cbac3ca305882733c25e43139a16e546ed",
+      "bytes": 904
+    },
+    {
+      "name": "toggle",
+      "entry": "SolanaBenchMatched.toggleEntry",
+      "sha256": "5c84f5a706574fe3a85f2b44ff88e272f395f65279bc57614628f943558223af",
+      "bytes": 904
+    },
+    {
+      "name": "select_bits",
+      "entry": "SolanaBenchMatched.selectBitsEntry",
+      "sha256": "da9619b90626afd878a90666c5854681ea995d31276ea61645ae68d01f76c096",
+      "bytes": 928
+    },
+    {
+      "name": "update_mask",
+      "entry": "SolanaBenchMatched.updateMaskEntry",
+      "sha256": "9ca54fd025e2cef6906eea65220d9ddbfa22321f3ca4b8ba4cbd3a98efd485f7",
+      "bytes": 920
+    },
+    {
+      "name": "low12",
+      "entry": "SolanaBenchMatched.low12Entry",
+      "sha256": "6a1cfbd331defbd6b76de0cfeff5a84418a3713e54cc78672e4a6f98f7ac2926",
+      "bytes": 904
+    },
+    {
+      "name": "minimum",
+      "entry": "SolanaBenchMatched.minimumEntry",
+      "sha256": "14ae341955325376b4dd6e3c81936abb33d3ccc6ba83c17d57eaf5861d605890",
+      "bytes": 912
+    },
+    {
+      "name": "maximum",
+      "entry": "SolanaBenchMatched.maximumEntry",
+      "sha256": "936360711c050b9319d44d0b7b3e960408acbc36503e5f33f1e397c440cf4ca6",
+      "bytes": 912
+    },
+    {
+      "name": "cap_sum",
+      "entry": "SolanaBenchMatched.capSumEntry",
+      "sha256": "9c3649e53d1bd8c1a4d648fbc6c6d43f357d16ab952c23562564312e1cd24eb7",
+      "bytes": 920
+    },
+    {
+      "name": "floor_sub",
+      "entry": "SolanaBenchMatched.floorSubEntry",
+      "sha256": "6ecdd77a631281caab183aba5ffb8a08d20235daeb9d234f89ca9450a97adf48",
+      "bytes": 936
+    },
+    {
+      "name": "above_limit",
+      "entry": "SolanaBenchMatched.aboveLimitEntry",
+      "sha256": "3c01d8d67cc6948729e2f7b828b31555310a0e6ee134c85bdef826c40618b080",
+      "bytes": 936
+    },
+    {
+      "name": "equal",
+      "entry": "SolanaBenchMatched.equalEntry",
+      "sha256": "fb4c7dd5f68d16cc281040d070e93ba61085a16fb26bdc6c74e9b56134948014",
+      "bytes": 928
+    },
+    {
+      "name": "amm_out",
+      "entry": "SolanaBenchMatched.ammOutEntry",
+      "sha256": "0567a32b380e3dccb0fef35fbe5897b084f440b1ca40007e85b805dcf5e08447",
+      "bytes": 944
+    },
+    {
+      "name": "fee_floor",
+      "entry": "SolanaBenchMatched.feeFloorEntry",
+      "sha256": "fb219a857dcdc5b6ae9dd7600f837d4f351eca796e3edc7d953b006fedc039d5",
+      "bytes": 912
+    },
+    {
+      "name": "fee_ceil",
+      "entry": "SolanaBenchMatched.feeCeilEntry",
+      "sha256": "6ab005df4f1d07ffc5c48228c126f58f8a99987b7037ad611d286cb9bd7ba01f",
+      "bytes": 920
+    },
+    {
+      "name": "after_fee",
+      "entry": "SolanaBenchMatched.afterFeeEntry",
+      "sha256": "9589529e04445f0ac78d67b9d41c910f3ecbb21c5245d3dbd6e95213507f4244",
+      "bytes": 920
+    },
+    {
+      "name": "impact_bps",
+      "entry": "SolanaBenchMatched.impactBpsEntry",
+      "sha256": "f1aae96dabe531ebbeb6785da4bbb754a9525b19beea3ada025816f78087c4bc",
+      "bytes": 952
+    },
+    {
+      "name": "gross_up",
+      "entry": "SolanaBenchMatched.grossUpEntry",
+      "sha256": "804d3e296d876c73f3866764d46adfac9346c80a7bd6570feb8a266cbd836a9c",
+      "bytes": 952
+    },
+    {
+      "name": "share_floor",
+      "entry": "SolanaBenchMatched.shareFloorEntry",
+      "sha256": "f24e7ec4c87dc63eb9bdc2f12b3c348b8917e5cf20f8044b27263cde12e95b08",
+      "bytes": 936
+    },
+    {
+      "name": "share_ceil",
+      "entry": "SolanaBenchMatched.shareCeilEntry",
+      "sha256": "9c2d3b24bf777fc890f700e9ca0533f66c78d421b28676cca95164911e19806e",
+      "bytes": 952
+    },
+    {
+      "name": "vesting",
+      "entry": "SolanaBenchMatched.vestingEntry",
+      "sha256": "fd89790e97ddabe0f72dbc9af1547453c5f1ade4c356230a837d5df52382947c",
+      "bytes": 960
+    },
+    {
+      "name": "residual",
+      "entry": "SolanaBenchMatched.residualEntry",
+      "sha256": "516e6b5feb80c186d919e119057ab4d278a50cd5f3d6ef78f51e16595265ae31",
+      "bytes": 952
+    },
+    {
+      "name": "credit",
+      "entry": "SolanaBenchMatched.creditEntry",
+      "sha256": "e991b8ade4672642604071ea6eb850353494ba54d79247f789cfd19dc2b4ab14",
+      "bytes": 904
+    },
+    {
+      "name": "interest",
+      "entry": "SolanaBenchMatched.interestEntry",
+      "sha256": "ce131287de0c3c121c5c3b27670cbfbba2d5c5d3620b5e76572aaf045bb260f7",
+      "bytes": 928
+    },
+    {
+      "name": "mean3",
+      "entry": "SolanaBenchMatched.mean3Entry",
+      "sha256": "c19213e2221ef851bb1946ad3cf7080e784d8d71ee3e22de8c61b3cc9b6ed2ae",
+      "bytes": 920
+    },
+    {
+      "name": "weighted_mean",
+      "entry": "SolanaBenchMatched.weightedMeanEntry",
+      "sha256": "16c507db689397b995b14e1f27389b88eb9fa1e08a34f034cdc9f20015c60480",
+      "bytes": 960
+    },
+    {
+      "name": "norm2",
+      "entry": "SolanaBenchMatched.norm2Entry",
+      "sha256": "304dda7c5d27295ff191d0cd652479ddec0b473bd349f13d60f84c84b90b7451",
+      "bytes": 936
+    },
+    {
+      "name": "moving_average",
+      "entry": "SolanaBenchMatched.movingAverageEntry",
+      "sha256": "9f3948c5745dae0cc07469d53677e9b210a9a35ce0308c725043f76f433e1f49",
+      "bytes": 920
+    },
+    {
+      "name": "midpoint",
+      "entry": "SolanaBenchMatched.midpointEntry",
+      "sha256": "09e77aef16f3af60769ceddebb46fa015a6f8f59038cf5bcc91187531a064e8b",
+      "bytes": 912
+    },
+    {
+      "name": "squared_difference",
+      "entry": "SolanaBenchMatched.squaredDifferenceEntry",
+      "sha256": "f0b741ad5b3c9f447853ac1731df703fb8a509a7f47a9e0e79a3352e1c9fc85c",
+      "bytes": 960
+    },
+    {
+      "name": "utilization",
+      "entry": "SolanaBenchMatched.utilizationEntry",
+      "sha256": "d1917e0a0da66f57b3351321022fd90555b5120428a76b16f4d3f9820d92e221",
+      "bytes": 944
+    },
+    {
+      "name": "healthy",
+      "entry": "SolanaBenchMatched.healthyEntry",
+      "sha256": "4fe6a0852d4a7b76702461a596923ad4e2205a10c59ab6a75f7310976485f4e3",
+      "bytes": 944
+    },
+    {
+      "name": "shortfall",
+      "entry": "SolanaBenchMatched.shortfallEntry",
+      "sha256": "21acced57f5b661ba1e9cb5170f84e45273a2884d694a6249fb1f7763083e0a0",
+      "bytes": 936
+    },
+    {
+      "name": "haircut",
+      "entry": "SolanaBenchMatched.haircutEntry",
+      "sha256": "3504a9ad953198e107b6341cd02a05d0765658d8f5cf86b7683cda7333be2289",
+      "bytes": 936
+    },
+    {
+      "name": "coverage_bps",
+      "entry": "SolanaBenchMatched.coverageBpsEntry",
+      "sha256": "3b31f6c1e51270be4edc57eeb92c04172b70d41ef337aad259b926d03494bf54",
+      "bytes": 936
+    },
+    {
+      "name": "escrow",
+      "entry": "SolanaBenchMatched.escrowEntry",
+      "sha256": "b8649fafbdab562941d399630805334f0eebb955d9023e1f09323e137f733396",
+      "bytes": 920
+    },
+    {
+      "name": "priority_fee",
+      "entry": "SolanaBenchMatched.priorityFeeEntry",
+      "sha256": "1c3f1947b9aa482c5ef10a8e6f537a115e0ff165ac29a3c362e916803dd148fc",
+      "bytes": 920
+    },
+    {
+      "name": "cu_headroom",
+      "entry": "SolanaBenchMatched.cuHeadroomEntry",
+      "sha256": "ce37b67222c2b14f5fec00c3f6bb1fde64464cbfe5bef1978a7b770273310173",
+      "bytes": 936
+    },
+    {
+      "name": "fits_budget",
+      "entry": "SolanaBenchMatched.fitsBudgetEntry",
+      "sha256": "c95b478f7e43599cd991279b5326863d42b11cf1df137ff6b99713c496a7e154",
+      "bytes": 936
+    },
+    {
+      "name": "epoch_index",
+      "entry": "SolanaBenchMatched.epochIndexEntry",
+      "sha256": "dc8747a3e9646af3fef4e8ad9a03c21c6267fdfd777016630819c7685f12c6b3",
+      "bytes": 928
+    },
+    {
+      "name": "slot_in_epoch",
+      "entry": "SolanaBenchMatched.slotInEpochEntry",
+      "sha256": "cc9fb286f5def80eb726ec66d6fb72b2ffa4c99a4f69ad4d73514f14fb03ff16",
+      "bytes": 936
+    },
+    {
+      "name": "padded_bytes",
+      "entry": "SolanaBenchMatched.paddedBytesEntry",
+      "sha256": "3c159a25a9f32614694819414a2e5573634ad448d81275e569cc4f522e105e90",
+      "bytes": 920
+    }
+  ],
+  "unsupported": []
+}
