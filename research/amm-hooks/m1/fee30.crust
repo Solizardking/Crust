@@ -1,0 +1,5 @@
+// Fixed 30 bps scalar fee; no caller-selectable fee or account authorization.
+// The native wide-expression target writes a scalar result, not token balances.
+fn fee30(amount: u64) -> u64 {
+    muldiv(amount, 30, 10000)
+}
