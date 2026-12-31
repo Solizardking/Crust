@@ -1,0 +1,348 @@
+{
+  "artifacts": {
+    "client_abi_json": {
+      "bytes": 4486,
+      "path": "artifacts/client/abi.json",
+      "sha256": "14646da4471aa97d6524186733d3bde491011317c51353b8459107b832ef5686"
+    },
+    "client_cpi_src_lib_rs": {
+      "bytes": 2864,
+      "path": "artifacts/client/cpi/src/lib.rs",
+      "sha256": "98a7134e2529af0a00d8ac35cfe718f2a89e030ce94f6d93b6ae80bfe9b827af"
+    },
+    "client_rust_src_lib_rs": {
+      "bytes": 2577,
+      "path": "artifacts/client/rust/src/lib.rs",
+      "sha256": "2903c0771e35ad5f0849f79d053e589dcb196f9edf6ab37023f4342c14bf0d92"
+    },
+    "client_ts_client_ts": {
+      "bytes": 7351,
+      "path": "artifacts/client/ts/client.ts",
+      "sha256": "28e64f77ce73314594900929b6164dda16b00b19eee4e17bad0eee7f7634fa00"
+    },
+    "idl_json": {
+      "bytes": 2786,
+      "path": "artifacts/agent_budget.idl.json",
+      "sha256": "1aa7dc6a24cee277074340646d67165e3f8df8ebe28e92ca13b62d86020bbe17"
+    },
+    "lean_model_source": {
+      "bytes": 1496,
+      "path": "artifacts/AgentBudget.lean",
+      "sha256": "9d4e46e4a904e99fee7b6b0eedba83d1a6889378f983996fe18c807d9d4fe0db"
+    },
+    "model_proof": {
+      "bytes": 713,
+      "path": "artifacts/model_proof.json",
+      "sha256": "1b8fdfeb1cc833cabc38c22ba9bd9a5cd53cc5c8b7a365f1441ce8c0ba897f52"
+    },
+    "program_so": {
+      "bytes": 1744,
+      "path": "artifacts/agent_budget.so",
+      "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a"
+    },
+    "proof_receipt": {
+      "path": "artifacts/agent_budget.proof.json",
+      "sha256": "8d3b30c662956a6219be59a7fabf62099b4f87a1b42fe9faf8a6ea7f4a52bc6e"
+    },
+    "replay_fixtures": {
+      "bytes": 2650,
+      "path": "artifacts/agent_budget_fixtures.json",
+      "sha256": "7b07bfe64f68efbd2bc1bdeb2818aae4a99a23c496c263e65b4dc14a15bf6adf"
+    },
+    "runtime_replay": {
+      "bytes": 3713,
+      "path": "artifacts/runtime_replay.json",
+      "sha256": "52d301729f0caf723c4304e51a430f55957f0193136ae73d49f76f365c077dee"
+    },
+    "source_crust": {
+      "bytes": 1162,
+      "path": "artifacts/agent_budget.crust",
+      "sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a"
+    },
+    "spec_md": {
+      "bytes": 2582,
+      "path": "SPEC.md",
+      "sha256": "73bf3169cc3659ca3c438487d4f853863296f253544b3b65a895d5167ad06cc1"
+    }
+  },
+  "content_sha256": "2809a7ca359eec4000c0245299d0449edd801d0cf1b20b6f27622bf401a86d74",
+  "environment_evidence": {
+    "machine": "x86_64",
+    "network_mode": "off",
+    "platform": "Linux",
+    "python_version": "3.12.15",
+    "reused_existing_registration": false,
+    "runner_id": "worker-primary-1",
+    "stage_timings_seconds": {
+      "build_and_bytecode_check": 1.1668,
+      "client_gen": 0.0683,
+      "model_checked": 0.8131,
+      "reference_replayed": 0.0479,
+      "source_pinned": 0.0002
+    },
+    "wall_seconds": 2.1073
+  },
+  "event_chain_head_sha256": "0a79447dd8b7a41dad3d607f8d123ae7b43e51d4826ca4d0caf950abcd10984e",
+  "evidence_vocabulary_schema": "crust/lean-client-evidence/v1",
+  "executable_proof": {
+    "bytes_status": "proved",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "elf_bytes": 1744,
+    "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+    "network": "both",
+    "paths": 81,
+    "program": "agent_budget",
+    "proved_count": 10,
+    "queries": 1320,
+    "schema": "crust/program-proof/v1",
+    "scope": "compiled sBPF bytes against source semantics and written rules; says nothing about Lean model or deployment",
+    "status": "kernel_checked",
+    "total_count": 10,
+    "verdict": "passed",
+    "z3_version": "5.5.0"
+  },
+  "gates": {
+    "bytecode_checked": {
+      "evidence_status": "kernel_checked",
+      "verdict": "passed"
+    },
+    "independent_review": {
+      "evidence_status": "independently_matched",
+      "verdict": "passed"
+    },
+    "model_checked": {
+      "evidence_status": "kernel_checked",
+      "verdict": "passed"
+    },
+    "reference_replayed": {
+      "evidence_status": "locally_replayed",
+      "verdict": "passed"
+    },
+    "source_pinned": {
+      "evidence_status": "observed",
+      "verdict": "passed"
+    }
+  },
+  "human_approval": null,
+  "independent_review": {
+    "executable_rechecked": true,
+    "model_rechecked": true,
+    "replay_rechecked": true,
+    "runner_id": "verifier-independent-1",
+    "status": "independently_matched",
+    "verdict": "passed",
+    "verification_mode": "full_recheck"
+  },
+  "job_id": "agent_budget_reference_m0",
+  "job_sha256": "527f7cd855a2755721e553466ed5f977eaf5a59678d277e072664031ef0e368e",
+  "limits": [
+    "Executable Z3 proof checks compiled sBPF instructions against source semantics and written rules only; it is not a human security audit.",
+    "Hand-written Lean 4 model theorems prove properties of the model only and do not imply equivalence to the compiled sBPF binary.",
+    "LiteSVM local replay runs offline with sigverify=False and does not prove consensus, whole-bank parity, or live Devnet/Mainnet state.",
+    "Offline byte verification alone is not proof replay; independent review requires a distinct runner physically re-running all checkers.",
+    "Mainnet and Devnet deployment, transaction signing, and fund transfers remain disabled and require explicit human owner authority."
+  ],
+  "model_proof": {
+    "implies_program_equivalence": false,
+    "lean_version": "Lean (version 4.37.1, x86_64-unknown-linux-gnu, commit 6be762c4573d467cf3159beda61a8e74cc269a36, Release)",
+    "proved_count": 2,
+    "reason": null,
+    "scope": "hand-written Lean model only; says nothing about compiled sBPF bytes",
+    "status": "kernel_checked",
+    "theorems": {
+      "a_refused_call_changes_nothing": {
+        "axioms": [
+          "propext"
+        ],
+        "reason": null,
+        "verdict": "proved"
+      },
+      "spent_never_passes_the_limit": {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "reason": null,
+        "verdict": "proved"
+      }
+    },
+    "total_count": 2,
+    "verdict": "passed"
+  },
+  "policy_sha256": "4ddefe68cd3bb07dc1506429963de94aef806faa099cc0745169abcdfc902101",
+  "refusal_grounds": [],
+  "release_candidate": true,
+  "runtime_replay": {
+    "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+    "engine": "solders.litesvm.LiteSVM (offline, sigverify=False)",
+    "passed_count": 9,
+    "reason": null,
+    "replay_digest": "9fd3d6aab901d8359e98edf361fbb7666f221fd50f5326fcba69af333fd74bb9",
+    "status": "locally_replayed",
+    "steps": [
+      {
+        "actual_ok": true,
+        "compute_units": 217,
+        "error": null,
+        "error_code": null,
+        "expect_ok": true,
+        "id": "open_budget",
+        "instruction": "open",
+        "matched": true,
+        "reason": null,
+        "signer_role": "owner",
+        "state_after": {
+          "limit": 100,
+          "spent": 0
+        }
+      },
+      {
+        "actual_ok": true,
+        "compute_units": 73,
+        "error": null,
+        "error_code": null,
+        "expect_ok": true,
+        "id": "spend_60_allowed",
+        "instruction": "spend",
+        "matched": true,
+        "reason": null,
+        "signer_role": "agent",
+        "state_after": {
+          "limit": 100,
+          "spent": 60
+        }
+      },
+      {
+        "actual_ok": false,
+        "compute_units": 68,
+        "error": "required: amount <= budget.limit - budget.spent",
+        "error_code": 6002,
+        "expect_ok": false,
+        "id": "spend_50_over_limit_refused",
+        "instruction": "spend",
+        "matched": true,
+        "reason": null,
+        "signer_role": "agent",
+        "state_after": {
+          "limit": 100,
+          "spent": 60
+        }
+      },
+      {
+        "actual_ok": false,
+        "compute_units": 62,
+        "error": "required: amount > 0",
+        "error_code": 6001,
+        "expect_ok": false,
+        "id": "spend_zero_refused",
+        "instruction": "spend",
+        "matched": true,
+        "reason": null,
+        "signer_role": "agent",
+        "state_after": {
+          "limit": 100,
+          "spent": 60
+        }
+      },
+      {
+        "actual_ok": false,
+        "compute_units": 66,
+        "error": "required: owner == budget.owner",
+        "error_code": 6003,
+        "expect_ok": false,
+        "id": "agent_raises_own_limit_refused",
+        "instruction": "set_limit",
+        "matched": true,
+        "reason": null,
+        "signer_role": "agent",
+        "state_after": {
+          "limit": 100,
+          "spent": 60
+        }
+      },
+      {
+        "actual_ok": false,
+        "compute_units": 78,
+        "error": "required: limit >= budget.spent",
+        "error_code": 6004,
+        "expect_ok": false,
+        "id": "owner_lowers_below_spent_refused",
+        "instruction": "set_limit",
+        "matched": true,
+        "reason": null,
+        "signer_role": "owner",
+        "state_after": {
+          "limit": 100,
+          "spent": 60
+        }
+      },
+      {
+        "actual_ok": true,
+        "compute_units": 73,
+        "error": null,
+        "error_code": null,
+        "expect_ok": true,
+        "id": "spend_40_exact_limit_allowed",
+        "instruction": "spend",
+        "matched": true,
+        "reason": null,
+        "signer_role": "agent",
+        "state_after": {
+          "limit": 100,
+          "spent": 100
+        }
+      },
+      {
+        "actual_ok": true,
+        "compute_units": 80,
+        "error": null,
+        "error_code": null,
+        "expect_ok": true,
+        "id": "owner_raises_limit_150_allowed",
+        "instruction": "set_limit",
+        "matched": true,
+        "reason": null,
+        "signer_role": "owner",
+        "state_after": {
+          "limit": 150,
+          "spent": 100
+        }
+      },
+      {
+        "actual_ok": true,
+        "compute_units": 73,
+        "error": null,
+        "error_code": null,
+        "expect_ok": true,
+        "id": "spend_25_after_raise_allowed",
+        "instruction": "spend",
+        "matched": true,
+        "reason": null,
+        "signer_role": "agent",
+        "state_after": {
+          "limit": 150,
+          "spent": 125
+        }
+      }
+    ],
+    "total_count": 9,
+    "verdict": "passed"
+  },
+  "schema": "crust/factory-passport/v1",
+  "source": {
+    "commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+    "network_target": "both",
+    "program_path": "examples/programs/agent_budget.crust",
+    "program_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
+    "repository": "Solizardking/Crust",
+    "tree_sha": "94d10be30e81ba6851836846829edcc4fe452ea9"
+  },
+  "spec_sha256": "73bf3169cc3659ca3c438487d4f853863296f253544b3b65a895d5167ad06cc1",
+  "state": "RELEASE_CANDIDATE",
+  "verification_commands": [
+    "python3 research/software-factory/cli.py verify <bundle_dir>/receipt.json --repo-root .",
+    "python3 crust program examples/programs/agent_budget.crust --receipt <bundle_dir>/artifacts/agent_budget.proof.json",
+    "python3 -m verify.evidence_set check examples/evidence-set/agent_budget.json"
+  ]
+}

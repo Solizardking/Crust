@@ -1,0 +1,61 @@
+{
+  "deliverables": [
+    "program",
+    "idl",
+    "client",
+    "proof_receipt",
+    "model_receipt",
+    "runtime_receipt"
+  ],
+  "fixtures": {
+    "path": "research/software-factory/fixtures/agent_budget_fixtures.json",
+    "sha256": "7b07bfe64f68efbd2bc1bdeb2818aae4a99a23c496c263e65b4dc14a15bf6adf"
+  },
+  "gates": [
+    "source_pinned",
+    "bytecode_checked",
+    "model_checked",
+    "reference_replayed",
+    "independent_review"
+  ],
+  "job_id": "agent_budget_reference_m0",
+  "lean_model": {
+    "allowed_axioms": [
+      "propext",
+      "Classical.choice",
+      "Quot.sound"
+    ],
+    "path": "examples/evidence-set/AgentBudget.lean",
+    "sha256": "9d4e46e4a904e99fee7b6b0eedba83d1a6889378f983996fe18c807d9d4fe0db",
+    "theorems": [
+      "a_refused_call_changes_nothing",
+      "spent_never_passes_the_limit"
+    ]
+  },
+  "mode": "offline",
+  "policy": {
+    "allow_broadcast": false,
+    "allow_sign": false,
+    "max_cpu_seconds": 120,
+    "max_log_bytes": 262144,
+    "network": "off"
+  },
+  "schema": "crust/factory-job/v1",
+  "source": {
+    "commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+    "network_target": "both",
+    "program_path": "examples/programs/agent_budget.crust",
+    "program_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
+    "repository": "Solizardking/Crust",
+    "tree_sha": "94d10be30e81ba6851836846829edcc4fe452ea9"
+  },
+  "spec_path": "research/software-factory/fixtures/SPEC.md",
+  "spec_sha256": "73bf3169cc3659ca3c438487d4f853863296f253544b3b65a895d5167ad06cc1",
+  "template": "agent-budget",
+  "toolchain": {
+    "agave_commit": null,
+    "crust_commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+    "lean_version": "4.37.1",
+    "z3_version": "5.5.0"
+  }
+}
