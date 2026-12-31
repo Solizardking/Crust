@@ -154,6 +154,7 @@ def benchmarks() -> dict:
                    "Rootbit has the smaller binary on both finance and the AMM.",
                    "Local measurement only: not network fees, a leaderboard result or a proof."],
         "live": "https://benchmarks.crust.trade",
+        "recorded_rows_only": True,
         "receipts": "https://github.com/Solizardking/Crust/tree/main/native/receipts",
     }
 
@@ -287,10 +288,11 @@ TOOLS = [
     _tool("crust_devnet_programs", "List the six Crust programs on Solana devnet with addresses and build hashes."),
     _tool("crust_devnet_compare", "Build one listed program now, read it from Solana devnet, and compare every byte.",
           {"program": {"type": "string", "enum": list(DEVNET_PROGRAMS)}}, ("program",), open_world=True),
-    _tool("crust_benchmarks", "Read the recorded compute-unit and size comparisons, including the ones Crust loses."),
+    _tool("crust_benchmarks", "Read historical compute-unit and size comparisons plus the latest benchmark receipt and workflow freshness. Never present a stale receipt as current.", open_world=True),
     _tool("crust_compiler_info", "Describe Crust compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability, and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF). Not a general-purpose SVM compiler; includes Crustium research-prototype status."),
     _tool("crust_launch_discovery", "Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example. Devnet / TEST ONLY / no real funds; mainnet NO-GO. Live public listing when reachable, otherwise a labeled snapshot. No signing, broadcasting, wallet or deployment.", open_world=True),
     _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
+    _tool("crust_market_overview", "Read fixed Devnet AMM pool and Percolator status plus separately labeled external Imperial perp data. Freshness checked, no wallet, trades or signing; no mainnet readiness.", open_world=True),
     _tool("crust_oracle_status", "Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price).", {}),
     _tool("crust_observer_status", "Read-only health and lag status from fixed https://observer.crust.trade endpoints (RPC observer, not consensus).", {}),
     _tool("crust_validator_capabilities", "Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control).", {}),
@@ -307,7 +309,7 @@ from studio import amm_tools, discovery_preview, evidence_mcp
 TOOLS += amm_tools.tools(_tool)
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile",
-                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build"})
+                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview"})
 
 
 def call_tool(name: str, args: dict) -> dict:
@@ -347,6 +349,9 @@ def call_tool(name: str, args: dict) -> dict:
         return discovery_preview.compiler_info()
     if name == "crust_launch_discovery":
         return discovery_preview.launch_discovery()
+    if name == "crust_market_overview":
+        from studio import market_overview
+        return market_overview.status()
     if name == "crust_oracle_status":
         return evidence_mcp.oracle_status()
     if name == "crust_observer_status":
@@ -373,7 +378,10 @@ def call_tool(name: str, args: dict) -> dict:
         return devnet_programs()
     if name == "crust_devnet_compare":
         return devnet_compare(args["program"])
-    return benchmarks()
+    if name == "crust_benchmarks":
+        from studio import benchmark_status
+        return benchmarks() | {"loop_status": benchmark_status.status()}
+    raise ValueError("Unknown tool.")
 
 
 def site_programs() -> str:

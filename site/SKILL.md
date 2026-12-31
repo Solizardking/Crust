@@ -63,7 +63,7 @@ For clients that take JSON:
 | `crust_compile` | Returns the ELF as base64, with its size and SHA-256 |
 | `crust_devnet_programs` | Lists the six Crust programs on Solana devnet |
 | `crust_devnet_compare` | Builds one of them now and compares every byte with devnet |
-| `crust_benchmarks` | Returns recorded compute-unit results, including the ones Crust loses |
+| `crust_benchmarks` | Recorded compute-unit results (including losses) plus latest receipt and workflow freshness; recorded rows are not live metrics. |
 | `crust_compute_profile` | Compile a fixed hosted example and report static instruction bounds and artifact hash; not measured CU or proof |
 
 Tools that start with `crust_hub_` are a public bot directory and self-reported receipts. Two of them write: `crust_hub_register_bot` and `crust_hub_publish_receipt`. Ask the user before you call those.
@@ -203,6 +203,7 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_compiler_info` | Describes compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF); not a general-purpose SVM compiler; includes Crustium research-prototype status |
 | `crust_launch_discovery` | Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example: devnet / TEST ONLY / no real funds, mainnet NO-GO; live public listing or labeled snapshot; no signing, wallet or deployment |
 | `crust_oracle_status` | Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price). |
+| `crust_market_overview` | Read-only Devnet AMM/Percolator observations and independent Imperial comparison; stale prices withheld; no wallet, trading or mainnet readiness. |
 | `crust_observer_status` | Read-only status from fixed `https://observer.crust.trade` endpoints (RPC observer, not consensus). |
 | `crust_validator_capabilities` | Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control). |
 | `crust_launchpad_status` | Read-only Launchpad evidence separating live devnet site, research `.crust` artifact, and prior mainnet curve (NO-GO mainnet). |
