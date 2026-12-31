@@ -50,6 +50,7 @@ from runner import (  # noqa: E402
     redact_secrets,
     run_approved_tool,
     run_factory_job,
+    run_litesvm_replay,
 )
 from verify import VerificationError, verify_bundle  # noqa: E402
 
@@ -406,3 +407,48 @@ def test_m0_cli_end_to_end(tmp_path: Path) -> None:
     ):
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         assert proc.returncode == 0, f"cmd failed: {cmd}\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
+
+
+def test_litesvm_replay_checks_expect_state_on_refused_steps(tmp_path: Path) -> None:
+    if str(REPO_ROOT) not in sys.path:
+        sys.path.insert(0, str(REPO_ROOT))
+    from compiler.program import idl, parse_program
+    from compiler.program_sbpf import compile_program
+
+    src = (REPO_ROOT / "examples" / "programs" / "agent_budget.crust").read_text(encoding="utf-8")
+    build = compile_program(src)
+    elf_path = tmp_path / "agent_budget.so"
+    idl_path = tmp_path / "agent_budget.idl.json"
+    elf_path.write_bytes(build.elf)
+    idl_path.write_text(json.dumps(idl(parse_program(src))), encoding="utf-8")
+
+    valid_fixtures_path = SF_DIR / "fixtures" / "agent_budget_fixtures.json"
+    ok_res = run_litesvm_replay(
+        repo_root=REPO_ROOT,
+        elf_path=elf_path,
+        idl_path=idl_path,
+        fixtures_path=valid_fixtures_path,
+        program_name="agent_budget",
+    )
+    assert ok_res["verdict"] == "passed", ok_res
+    assert ok_res["passed_count"] == ok_res["total_count"] == 9
+
+    fixtures = json.loads(valid_fixtures_path.read_text(encoding="utf-8"))
+    for step in fixtures["steps"]:
+        if step["id"] == "spend_50_over_limit_refused":
+            step["expect_state"] = {"limit": 100, "spent": 999}
+            break
+    fixtures_path = tmp_path / "bad_state_fixtures.json"
+    fixtures_path.write_text(json.dumps(fixtures), encoding="utf-8")
+
+    res = run_litesvm_replay(
+        repo_root=REPO_ROOT,
+        elf_path=elf_path,
+        idl_path=idl_path,
+        fixtures_path=fixtures_path,
+        program_name="agent_budget",
+    )
+    assert res["verdict"] == "failed", res
+    refused = next(s for s in res["steps"] if s["id"] == "spend_50_over_limit_refused")
+    assert refused["matched"] is False
+    assert "expected state" in (refused["reason"] or "")
