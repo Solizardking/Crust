@@ -1,6 +1,8 @@
 # Crust Solana Software Factory (M0 + M1 Research Prototype)
 
 > **Product identity:** Crust, the Solana Software Factory — an offline, evidence-first proof-to-artifact pipeline. "Software factory" is our product identity only, not an endorsement or partnership claim with the Solana Foundation.
+>
+> **Security status (important):** Factory workers are **trusted-input-only** until OS-level network isolation and bounded streaming log capture are reviewed and merged. No deployment-readiness claims are made for untrusted multi-tenant inputs.
 
 ## What M0 + M1 Implement
 
@@ -58,6 +60,9 @@ PYTHONPATH=sdk/python:. pytest -v research/software-factory/tests/test_factory.p
 - **Model proofs vs. program equivalence:** `AgentBudget.lean` proves properties of a hand-written Lean 4 model only (`implies_program_equivalence: false`). It does not prove equivalence to `agent_budget.so`.
 - **Executable Z3 proof:** checks compiled sBPF instructions against the `.crust` source semantics and written rules; it is an automated check, not a human security audit.
 - **LiteSVM replay:** runs offline with `sigverify(False)`; it does not prove consensus, whole-bank parity, or live Devnet/Mainnet state.
-- **Cross-architecture replay:** reproduced locally on Linux `x86_64`; ARM64/Mac cross-architecture comparison is pending an owner Mac run.
+- **OS-level network isolation (fail-closed):** Linux workers run inside a fresh user+network namespace (`unshare -rn --`, fallback `bwrap --unshare-net`); macOS workers use `sandbox-exec` with `(deny network*)`. When OS isolation cannot be established, jobs fail closed to `blocked` (`unisolated`) and never silently degrade to env-var-only isolation. Streaming subprocess logs are capped in memory at `max_log_bytes` during capture with runaway termination and secret redaction.
+- **Cross-architecture replay:**
+  - **Locally reproduced (Linux `x86_64`):** `agent_budget.so` 1,744 B (`2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a`), 10/10 Z3 obligations, 2/2 Lean 4 theorems, 9/9 LiteSVM fixtures (`replay_digest: 9fd3d6aab901d8359e98edf361fbb7666f221fd50f5326fcba69af333fd74bb9`).
+  - **Owner-reported (macOS `arm64`, merge `0b15f3b9`):** 11/11 pytest passed, 13/13 `SHA256SUMS` OK, fresh `agent_budget.so` 1,744 B (`2afa1771...`, byte-identical to `x86_64`), matching LiteSVM replay digest, promoted by `verifier-mac-arm64` to `RELEASE_CANDIDATE`.
 - **CI status:** GitHub Actions is currently billing-locked; all tests and reference builds were executed locally.
 - **No live writes:** `policy.network` is locked to `"off"`, `allow_sign` and `allow_broadcast` are locked to `false`. Signing and deployment remain human-only actions.

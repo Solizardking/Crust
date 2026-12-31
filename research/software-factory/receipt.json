@@ -65,24 +65,33 @@
       "sha256": "73bf3169cc3659ca3c438487d4f853863296f253544b3b65a895d5167ad06cc1"
     }
   },
-  "content_sha256": "2809a7ca359eec4000c0245299d0449edd801d0cf1b20b6f27622bf401a86d74",
+  "content_sha256": "5aeeaa5d6f8b7c4835c412245d9f2158c2f073824f2913047599ac50f39cd79c",
   "environment_evidence": {
+    "backend": "local_os_sandbox",
+    "log_streaming_bounded": true,
     "machine": "x86_64",
+    "network_isolation": {
+      "enforced": true,
+      "mechanism": "linux_unshare_netns",
+      "reason": null,
+      "sandbox_binary": "/usr/bin/unshare",
+      "status": "enforced"
+    },
     "network_mode": "off",
     "platform": "Linux",
     "python_version": "3.12.15",
     "reused_existing_registration": false,
     "runner_id": "worker-primary-1",
     "stage_timings_seconds": {
-      "build_and_bytecode_check": 1.1668,
-      "client_gen": 0.0683,
-      "model_checked": 0.8131,
-      "reference_replayed": 0.0479,
+      "build_and_bytecode_check": 1.0662,
+      "client_gen": 0.1142,
+      "model_checked": 10.3768,
+      "reference_replayed": 0.0446,
       "source_pinned": 0.0002
     },
-    "wall_seconds": 2.1073
+    "wall_seconds": 11.6492
   },
-  "event_chain_head_sha256": "0a79447dd8b7a41dad3d607f8d123ae7b43e51d4826ca4d0caf950abcd10984e",
+  "event_chain_head_sha256": "97ed03db68348a0375cdc75404c740c03cc1b47cbc451ec591982dc82c7420c6",
   "evidence_vocabulary_schema": "crust/lean-client-evidence/v1",
   "executable_proof": {
     "bytes_status": "proved",
@@ -134,7 +143,7 @@
     "verification_mode": "full_recheck"
   },
   "job_id": "agent_budget_reference_m0",
-  "job_sha256": "527f7cd855a2755721e553466ed5f977eaf5a59678d277e072664031ef0e368e",
+  "job_sha256": "e7b3db712bdc9adcb156fa652d7cfa438ba54959cddbb6b32f6707fa146bea73",
   "limits": [
     "Executable Z3 proof checks compiled sBPF instructions against source semantics and written rules only; it is not a human security audit.",
     "Hand-written Lean 4 model theorems prove properties of the model only and do not imply equivalence to the compiled sBPF binary.",
@@ -331,12 +340,12 @@
   },
   "schema": "crust/factory-passport/v1",
   "source": {
-    "commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+    "commit": "0b15f3b9ca80030b63015c71ed477c0dd6a65350",
     "network_target": "both",
     "program_path": "examples/programs/agent_budget.crust",
     "program_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
     "repository": "Solizardking/Crust",
-    "tree_sha": "94d10be30e81ba6851836846829edcc4fe452ea9"
+    "tree_sha": "9785115883650715da486cbc6537a1d99bfd3f03"
   },
   "spec_sha256": "73bf3169cc3659ca3c438487d4f853863296f253544b3b65a895d5167ad06cc1",
   "state": "RELEASE_CANDIDATE",

@@ -42,19 +42,19 @@
   },
   "schema": "crust/factory-job/v1",
   "source": {
-    "commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+    "commit": "0b15f3b9ca80030b63015c71ed477c0dd6a65350",
     "network_target": "both",
     "program_path": "examples/programs/agent_budget.crust",
     "program_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
     "repository": "Solizardking/Crust",
-    "tree_sha": "94d10be30e81ba6851836846829edcc4fe452ea9"
+    "tree_sha": "9785115883650715da486cbc6537a1d99bfd3f03"
   },
   "spec_path": "research/software-factory/fixtures/SPEC.md",
   "spec_sha256": "73bf3169cc3659ca3c438487d4f853863296f253544b3b65a895d5167ad06cc1",
   "template": "agent-budget",
   "toolchain": {
     "agave_commit": null,
-    "crust_commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+    "crust_commit": "0b15f3b9ca80030b63015c71ed477c0dd6a65350",
     "lean_version": "4.37.1",
     "z3_version": "5.5.0"
   }

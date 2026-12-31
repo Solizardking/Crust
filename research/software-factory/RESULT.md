@@ -3,9 +3,9 @@
 - **Schema:** `crust/factory-passport/v1` (vocabulary: `crust/lean-client-evidence/v1`)
 - **State:** `RELEASE_CANDIDATE`
 - **Release candidate:** `True`
-- **Job SHA-256:** `527f7cd855a2755721e553466ed5f977eaf5a59678d277e072664031ef0e368e`
-- **Passport content SHA-256:** `2809a7ca359eec4000c0245299d0449edd801d0cf1b20b6f27622bf401a86d74`
-- **Event chain head SHA-256:** `0a79447dd8b7a41dad3d607f8d123ae7b43e51d4826ca4d0caf950abcd10984e`
+- **Job SHA-256:** `e7b3db712bdc9adcb156fa652d7cfa438ba54959cddbb6b32f6707fa146bea73`
+- **Passport content SHA-256:** `5aeeaa5d6f8b7c4835c412245d9f2158c2f073824f2913047599ac50f39cd79c`
+- **Event chain head SHA-256:** `97ed03db68348a0375cdc75404c740c03cc1b47cbc451ec591982dc82c7420c6`
 
 ## Gate Summary
 
