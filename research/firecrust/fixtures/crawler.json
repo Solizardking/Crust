@@ -1,0 +1,15 @@
+{
+  "pages": {
+    "https://docs.example.org/": "<html><body><h1>Crust Crawler</h1><p>Offline fixture.</p><a href=\"/guide\">Guide</a><a href=\"/guide#top\">Duplicate</a><a href=\"/blocked\">Blocked</a><a href=\"https://other.example.org/\">Outside scope</a></body></html>",
+    "https://docs.example.org/guide": "<html><body><h1>Guide</h1><p>Verified extraction example.</p><a href=\"/\">Home</a></body></html>",
+    "https://docs.example.org/blocked": "<html><body>Must not be extracted.</body></html>"
+  },
+  "robots": {
+    "https://docs.example.org": [
+      [
+        "disallow",
+        "/blocked"
+      ]
+    ]
+  }
+}
