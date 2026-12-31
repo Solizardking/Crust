@@ -1,0 +1,95 @@
+[
+  {
+    "abi_version": "percolator-m27-v3",
+    "checked_claims": [
+      "devnet_program_dump_matches_m27_elf_sha256",
+      "freshness_30s_enforced"
+    ],
+    "cluster": "devnet",
+    "commitment": "finalized",
+    "digest_sha256": "2a106228321906fcf343913ef31a5bda2991651ea16c985872e65d3d7e625ff4",
+    "evidence_limits": [
+      "chainlink_devnet_confidence_unavailable",
+      "single_source_not_multi_provider_quorum",
+      "sampled_round_open_is_not_continuous_uptime"
+    ],
+    "evidence_links": [
+      "research/percolator-oracle/m28/SHA256SUMS",
+      "research/percolator-oracle/m30/SourcePolicy.lean"
+    ],
+    "is_blanket_certification": false,
+    "kind": "oracle_observation",
+    "market_id": "2TrkqjTDqkVNbaCiBrh1AfAqYq5mKG3VuonJnVofBuAj",
+    "payload": {
+      "freshness_cap_secs": 30,
+      "sampled_open": true,
+      "ui_badge": "REFERENCE_ONLY"
+    },
+    "policy_id": "crust/m30-source-policy/v1",
+    "policy_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+    "program_id": "65Rem2L4QbPGGZQMw1BYeBYZ4JS9t2P9btsnQq7zwXHC",
+    "require_confidence": true,
+    "schema": "crust/percolator-proof-passport/v1",
+    "slot": 538884985,
+    "source_identities": [
+      {
+        "confidence_available": false,
+        "feed": "99B2bTijsU6f1GCT73HmdR7HCFFjGMBcPZY6jZ96ynrR",
+        "provider": "chainlink-devnet",
+        "store": "HEvSKofvBgfaexv23kMabbYqxasxU3mQ4ibBMEmJWHny",
+        "upgrade_authority_third_party": true
+      }
+    ],
+    "status": "reference_only",
+    "timestamp_utc": "2026-12-31T02:48:00Z"
+  },
+  {
+    "abi_version": "percolator-m27-v3",
+    "checked_claims": [
+      "exact_m27_elf_litesvm_replay",
+      "spl_token_conservation_2000000000",
+      "stale_31s_zero_state_diff",
+      "lean_4_36_0_conservation_7_theorems"
+    ],
+    "cluster": "localnet",
+    "commitment": "local-litesvm",
+    "digest_sha256": "24902ab53ff234b116e2edf72bd6de99ccf1c7f41b87cda3fbf4a81efcafa601",
+    "evidence_limits": [
+      "local_synthetic_tokens_only",
+      "two_party_lifecycle_not_full_multi_party_adl",
+      "mainnet_no_go"
+    ],
+    "evidence_links": [
+      "research/percolator-oracle/m31/lifecycle_replay.py",
+      "research/percolator-oracle/m31/RiskConservation.lean"
+    ],
+    "is_blanket_certification": false,
+    "kind": "market_transition",
+    "market_id": "localnet-litesvm-m31-fixture",
+    "payload": {
+      "final_accounts_sha256": "9117cd30a7e811a3a6ca23ca96551c0f87d7b849ce6f69451d38efb27487c8d3",
+      "pnl_transferred": 17847930,
+      "steps_executed": 65,
+      "total_tokens_conserved": true
+    },
+    "policy_id": "crust/m31-risk-conservation/v1",
+    "policy_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+    "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+    "require_confidence": true,
+    "schema": "crust/percolator-proof-passport/v1",
+    "slot": 141,
+    "source_identities": [
+      {
+        "confidence_available": true,
+        "feed": "local-sol-usd",
+        "provider": "local-litesvm-fixture",
+        "store": "local-receiver",
+        "upgrade_authority_third_party": false
+      }
+    ],
+    "status": "verified_scoped",
+    "timestamp_utc": "2026-12-31T02:58:00Z"
+  }
+]
