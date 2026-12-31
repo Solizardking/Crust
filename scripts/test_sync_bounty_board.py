@@ -129,6 +129,10 @@ class PayoutScheduleCohortTests(unittest.TestCase):
         self.assertIn("**2 accepted slots with a \x602026-12-30\x60 payout date (0.50 SOL equivalent)**", text)
         self.assertIn("**1 accepted slots with a \x602026-12-31\x60 payout date (0.25 SOL equivalent)**", text)
         self.assertIn("currently 1 accepted", text)
+        self.assertIn("remain unpaid and retain their original payout commitments", text)
+        self.assertIn("Any unpaid award past its recorded payout date is overdue", text)
+        self.assertIn("No revised payment date has been confirmed", text)
+        self.assertNotIn("settled on their original schedule", text)
 
     def test_real_ledger_cohorts_honor_payout_due(self):
         import json
