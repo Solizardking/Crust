@@ -47,7 +47,7 @@ LARGE_BODY_ROUTES = {
     "/api/github/webhook", "/api/compile-native", "/api/prove-program", "/api/e2b/run",
     "/api/e2b/computer/push", "/api/e2b/interpreter", "/api/pipeline",
     "/api/sbpf/disassemble", "/api/clawd/prove", "/api/solana/multisig-proposal",
-    "/api/pq/attest", "/mcp", "/api/proof-studio/check-receipt",
+    "/api/pq/attest", "/mcp", "/api/proof-studio/check-receipt", "/api/factory/verify-receipt",
 }
 MAX_LARGE_BODY = 524288
 STATIC = {
@@ -58,6 +58,8 @@ STATIC = {
     "/web3_client.js": ("web3_client.js", "text/javascript; charset=utf-8"),
     "/proof_studio.js": ("proof_studio.js", "text/javascript; charset=utf-8"),
     "/proof_studio.css": ("proof_studio.css", "text/css; charset=utf-8"),
+    "/factory_workspace.js": ("factory_workspace.js", "text/javascript; charset=utf-8"),
+    "/factory_workspace.css": ("factory_workspace.css", "text/css; charset=utf-8"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/fonts/inter.woff2": ("../site/fonts/inter.woff2", "font/woff2"),
     "/fonts/jetbrains-mono.woff2": ("../site/fonts/jetbrains-mono.woff2", "font/woff2"),
@@ -72,6 +74,7 @@ PAGES = {
 POSTS = {
     "/api/proof-studio/run",
     "/api/proof-studio/check-receipt",
+    "/api/factory/verify-receipt",
     "/api/payment",
     "/api/check",
     "/api/run",
@@ -423,6 +426,9 @@ class LocalHandler(BaseHTTPRequestHandler):
         if path == "/api/proof-studio/starters":
             from studio import proof_studio
             return self.json(200, proof_studio.starters())
+        if path == "/api/factory/overview":
+            from studio import factory_workspace
+            return self.json(200, factory_workspace.overview())
         if path == "/api/lab":
             return self.json(200, lab.payload())
         if path == "/api/benchmarks":

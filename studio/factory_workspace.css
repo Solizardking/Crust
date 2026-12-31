@@ -1,0 +1,18 @@
+/* Crust Software Factory Workspace Preview (M2) — matches Crust palette & respects reduced motion */
+.fw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1rem; margin-top: 1rem; }
+.fw-card { background: #0e0e14; border: 1px solid #262638; border-radius: 10px; padding: 1rem 1.15rem; }
+.fw-card h3 { margin: 0 0 0.5rem; font-size: 0.98rem; color: #f4f4f8; }
+.fw-banner { border-left: 3px solid #9945FF; background: rgba(153, 69, 255, 0.08); padding: 0.7rem 0.9rem; border-radius: 6px; margin-bottom: 1rem; font-size: 0.88rem; }
+.fw-pill { display: inline-block; padding: 0.16rem 0.5rem; border-radius: 999px; font-family: "JetBrains Mono", monospace; font-size: 0.75rem; border: 1px solid #303048; margin: 0.15rem 0.25rem 0.15rem 0; }
+.fw-pill-pass { border-color: #14F195; color: #14F195; }
+.fw-pill-nogo { border-color: #f59e0b; color: #fbbf24; }
+.fw-pill-purple { border-color: #9945FF; color: #c49bff; }
+.fw-timeline { display: flex; flex-wrap: wrap; gap: 0.35rem; list-style: none; padding: 0; margin: 0.5rem 0 0; }
+.fw-timeline li { padding: 0.25rem 0.55rem; border-radius: 6px; font-family: "JetBrains Mono", monospace; font-size: 0.74rem; border: 1px solid #2a2a3e; color: #a0a0b8; }
+.fw-timeline li.fw-done { border-color: #14F195; color: #14F195; }
+.fw-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; margin-top: 0.5rem; }
+.fw-table th, .fw-table td { text-align: left; padding: 0.35rem 0.45rem; border-bottom: 1px solid #1e1e2e; }
+.fw-verify-box { width: 100%; min-height: 90px; font-family: "JetBrains Mono", monospace; font-size: 0.78rem; background: #09090d; color: #e5e5f0; border: 1px solid #2d2d44; border-radius: 6px; padding: 0.5rem; }
+@media (prefers-reduced-motion: reduce) {
+  .fw-card, .fw-pill, .fw-timeline li { transition: none !important; animation: none !important; }
+}

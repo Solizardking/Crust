@@ -454,6 +454,12 @@ def dispatch_extended(path: str, body: dict) -> dict | None:
             raise ValueError("Send exactly {receipt}.")
         return sandbox.run("proof_studio_receipt", body["receipt"], wall_seconds=60)
 
+    if path == "/api/factory/verify-receipt":
+        from studio import factory_workspace
+        if set(body) != {"receipt"}:
+            raise ValueError("Send exactly {receipt}.")
+        return factory_workspace.verify_receipt_payload(body["receipt"])
+
     if path == "/api/generate":
         tpl = body.get("template_id")
         if not isinstance(tpl, str):
