@@ -149,6 +149,11 @@ def verify_bundle(
             f"self-declared independence refused: verifier_runner_id {verifier_runner_id!r} == original {orig_runner!r}"
         )
 
+    net_iso = passport.get("environment_evidence", {}).get("network_isolation")
+    if not isinstance(net_iso, dict) or net_iso.get("enforced") is not True:
+        raise VerificationError(
+            f"cannot independently certify unisolated bundle (network_isolation={net_iso!r})"
+        )
     if passport["state"] in ("refused", "failed", "unresolved", "unsupported", "cancelled", "blocked", "superseded"):
         raise VerificationError(
             f"cannot independently certify bundle in non-passing state {passport['state']!r}: {passport['refusal_grounds']}"

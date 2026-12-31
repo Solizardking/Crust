@@ -13,10 +13,12 @@ import os
 import platform
 import re
 import shutil
+import signal
 import stat
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 from dataclasses import dataclass
 from pathlib import Path
@@ -25,6 +27,7 @@ from typing import Any
 from controller import (
     FactoryJournal,
     FactoryValidationError,
+    IsolationUnavailableError,
     Lease,
     canonical_pretty,
     compute_passport_content_sha256,
@@ -68,9 +71,28 @@ _REDACT_PATTERNS = (
     re.compile(r"(fc-[A-Za-z0-9_-]{16,})"),
     re.compile(r"(AKIA[0-9A-Z]{16})"),
     re.compile(r"(Bearer\s+[A-Za-z0-9._-]{16,})", re.IGNORECASE),
+    re.compile(r"(e2b_[A-Za-z0-9_-]{16,})"),
 )
 
 _AXIOM_LINE_RE = re.compile(r"^'([^']+)' depends on axioms: \[(.*)\]$")
+
+
+@dataclass(frozen=True)
+class NetworkIsolationSpec:
+    enforced: bool
+    mechanism: str
+    prefix_argv: tuple[str, ...]
+    sandbox_binary: str | None
+    reason: str | None = None
+
+    def to_receipt_dict(self) -> dict[str, Any]:
+        return {
+            "enforced": self.enforced,
+            "mechanism": self.mechanism,
+            "sandbox_binary": self.sandbox_binary,
+            "status": "enforced" if self.enforced else "blocked",
+            "reason": self.reason,
+        }
 
 
 @dataclass(frozen=True)
@@ -82,6 +104,10 @@ class ToolResult:
     timed_out: bool
     truncated: bool
     elapsed_seconds: float
+    dropped_bytes: int = 0
+    runaway_killed: bool = False
+    isolation_mechanism: str = "unisolated"
+    isolation_enforced: bool = False
 
 
 def redact_secrets(text: str) -> str:
@@ -92,8 +118,121 @@ def redact_secrets(text: str) -> str:
     return out
 
 
+def probe_network_isolation(
+    *,
+    platform_name: str | None = None,
+    which_fn: Any = None,
+    probe_exec: bool = True,
+) -> NetworkIsolationSpec:
+    """Detect and verify OS-level network isolation (fail closed if unavailable).
+
+    - Linux: `unshare -rn --` (fresh user+net namespace, loopback down), fallback `bwrap --unshare-net`.
+    - macOS: `sandbox-exec -p "(version 1) (allow default) (deny network*)" --`.
+    - Never silently degrades to env-var-only.
+    """
+    plat = (platform_name or sys.platform).lower()
+    which = which_fn or shutil.which
+
+    def _verify_prefix(prefix: tuple[str, ...]) -> tuple[bool, str | None]:
+        if not probe_exec:
+            return True, None
+        try:
+            p = subprocess.run(
+                [*prefix, sys.executable, "-c", "import sys; sys.exit(0)"],
+                shell=False,
+                capture_output=True,
+                timeout=10,
+                check=False,
+            )
+            if p.returncode == 0:
+                return True, None
+            msg = (p.stderr or p.stdout).decode("utf-8", errors="replace").strip()[:200]
+            return False, f"probe rc={p.returncode}: {msg}"
+        except Exception as exc:
+            return False, str(exc)
+
+    if plat.startswith("linux"):
+        unshare_bin = which("unshare")
+        if unshare_bin:
+            prefix = (unshare_bin, "-rn", "--")
+            ok, err = _verify_prefix(prefix)
+            if ok:
+                return NetworkIsolationSpec(
+                    enforced=True,
+                    mechanism="linux_unshare_netns",
+                    prefix_argv=prefix,
+                    sandbox_binary=unshare_bin,
+                )
+            unshare_err = err
+        else:
+            unshare_err = "unshare binary not found"
+
+        bwrap_bin = which("bwrap")
+        if bwrap_bin:
+            prefix = (bwrap_bin, "--bind", "/", "/", "--dev", "/dev", "--proc", "/proc", "--unshare-net", "--")
+            ok, err = _verify_prefix(prefix)
+            if ok:
+                return NetworkIsolationSpec(
+                    enforced=True,
+                    mechanism="linux_bwrap_netns",
+                    prefix_argv=prefix,
+                    sandbox_binary=bwrap_bin,
+                )
+            bwrap_err = err
+        else:
+            bwrap_err = "bwrap binary not found"
+
+        return NetworkIsolationSpec(
+            enforced=False,
+            mechanism="unisolated",
+            prefix_argv=(),
+            sandbox_binary=None,
+            reason=f"Linux network namespace unavailable (unshare: {unshare_err}; bwrap: {bwrap_err})",
+        )
+
+    if plat == "darwin":
+        sb_bin = which("sandbox-exec") or ("/usr/bin/sandbox-exec" if Path("/usr/bin/sandbox-exec").is_file() else None)
+        if sb_bin:
+            profile = "(version 1) (allow default) (deny network*)"
+            prefix = (sb_bin, "-p", profile, "--")
+            ok, err = _verify_prefix(prefix)
+            if ok:
+                return NetworkIsolationSpec(
+                    enforced=True,
+                    mechanism="macos_sandbox_exec_deny_network",
+                    prefix_argv=prefix,
+                    sandbox_binary=sb_bin,
+                )
+            return NetworkIsolationSpec(
+                enforced=False,
+                mechanism="unisolated",
+                prefix_argv=(),
+                sandbox_binary=None,
+                reason=f"macOS sandbox-exec probe failed: {err}",
+            )
+        return NetworkIsolationSpec(
+            enforced=False,
+            mechanism="unisolated",
+            prefix_argv=(),
+            sandbox_binary=None,
+            reason="macOS sandbox-exec binary not found",
+        )
+
+    return NetworkIsolationSpec(
+        enforced=False,
+        mechanism="unisolated",
+        prefix_argv=(),
+        sandbox_binary=None,
+        reason=f"unsupported platform for OS network isolation: {plat!r}",
+    )
+
+
 def build_sanitized_env(repo_root: Path) -> dict[str, str]:
-    """Construct a minimal, network-disabled, secret-free environment for worker subprocesses."""
+    """Construct a minimal, secret-free environment for worker subprocesses.
+
+    Note: env vars alone do NOT enforce network isolation; OS-level sandboxing
+    via probe_network_isolation() is required by run_approved_tool().
+    """
     safe_path = os.environ.get("PATH", "/usr/local/bin:/usr/bin:/bin")
     elan_bin = "/home/box/.elan/bin"
     if elan_bin not in safe_path.split(":") and Path(elan_bin).is_dir():
@@ -122,6 +261,58 @@ def build_sanitized_env(repo_root: Path) -> dict[str, str]:
     return env
 
 
+def _stream_pipe_bounded(
+    pipe: Any,
+    *,
+    max_log_bytes: int,
+    runaway_limit_bytes: int,
+    kill_fn: Any,
+    state: dict[str, Any],
+) -> None:
+    """Incrementally read a subprocess pipe in 4KB chunks, capping memory at max_log_bytes.
+
+    Stops buffering once max_log_bytes is reached, counts dropped bytes, applies redaction
+    to the bounded buffer, and triggers kill_fn if output exceeds runaway_limit_bytes.
+    """
+    buf = bytearray()
+    dropped = 0
+    truncated = False
+    runaway = False
+    chunk_size = 4096
+    try:
+        while True:
+            chunk = pipe.read(chunk_size)
+            if not chunk:
+                break
+            remaining = max_log_bytes - len(buf)
+            if remaining > 0:
+                take = chunk[:remaining]
+                buf.extend(take)
+                excess = len(chunk) - len(take)
+                if excess > 0:
+                    dropped += excess
+                    truncated = True
+            else:
+                dropped += len(chunk)
+                truncated = True
+            if len(buf) + dropped > runaway_limit_bytes:
+                runaway = True
+                kill_fn()
+                break
+    finally:
+        try:
+            pipe.close()
+        except Exception:
+            pass
+    text = redact_secrets(buf.decode("utf-8", errors="replace"))
+    if truncated:
+        text += "\n[TRUNCATED]\n"
+    state["text"] = text
+    state["truncated"] = truncated
+    state["dropped_bytes"] = dropped
+    state["runaway_killed"] = runaway
+
+
 def run_approved_tool(
     argv: list[str],
     *,
@@ -129,8 +320,15 @@ def run_approved_tool(
     env: dict[str, str],
     timeout_seconds: int,
     max_log_bytes: int,
+    isolation: NetworkIsolationSpec | None = None,
+    require_network_isolation: bool = True,
+    runaway_multiplier: int = 4,
 ) -> ToolResult:
-    """Run an approved local tool executable without a shell, enforcing timeout and bounded logs."""
+    """Run an approved local tool inside an OS-level network sandbox with bounded streaming logs.
+
+    Fails closed (IsolationUnavailableError) if OS-level network isolation is unavailable;
+    never silently degrades to env-var-only isolation.
+    """
     if not argv or not isinstance(argv, list) or not all(isinstance(a, str) for a in argv):
         raise FactoryValidationError("argv must be a non-empty list of strings")
 
@@ -139,48 +337,82 @@ def run_approved_tool(
     if base not in APPROVED_TOOL_BASENAMES and not re.fullmatch(r"python3(?:\.\d+)?", base):
         raise FactoryValidationError(f"unapproved executable {base!r}; only {sorted(APPROVED_TOOL_BASENAMES)} allowed")
 
+    iso = isolation if isolation is not None else probe_network_isolation()
+    if require_network_isolation and not iso.enforced:
+        raise IsolationUnavailableError(
+            f"OS-level network isolation unavailable ({iso.mechanism}): {iso.reason}; refusing to run unisolated"
+        )
+
+    exec_argv = [*iso.prefix_argv, *argv] if iso.enforced else list(argv)
+    runaway_limit = max(max_log_bytes * runaway_multiplier, max_log_bytes + 4096)
+
     start = time.monotonic()
+    proc = subprocess.Popen(
+        exec_argv,
+        cwd=str(cwd),
+        env=env,
+        shell=False,
+        stdout=subprocess.PIPE,
+        stderr=subprocess.PIPE,
+        start_new_session=True,
+    )
+
+    kill_lock = threading.Lock()
+    def _kill_proc() -> None:
+        with kill_lock:
+            if proc.poll() is None:
+                try:
+                    os.killpg(proc.pid, signal.SIGKILL)
+                except OSError:
+                    try:
+                        proc.kill()
+                    except OSError:
+                        pass
+
+    out_state: dict[str, Any] = {"text": "", "truncated": False, "dropped_bytes": 0, "runaway_killed": False}
+    err_state: dict[str, Any] = {"text": "", "truncated": False, "dropped_bytes": 0, "runaway_killed": False}
+    t_out = threading.Thread(
+        target=_stream_pipe_bounded,
+        args=(proc.stdout,),
+        kwargs={"max_log_bytes": max_log_bytes, "runaway_limit_bytes": runaway_limit, "kill_fn": _kill_proc, "state": out_state},
+        daemon=True,
+    )
+    t_err = threading.Thread(
+        target=_stream_pipe_bounded,
+        args=(proc.stderr,),
+        kwargs={"max_log_bytes": max_log_bytes, "runaway_limit_bytes": runaway_limit, "kill_fn": _kill_proc, "state": err_state},
+        daemon=True,
+    )
+    t_out.start()
+    t_err.start()
+
     timed_out = False
     try:
-        proc = subprocess.run(
-            argv,
-            cwd=str(cwd),
-            env=env,
-            shell=False,
-            capture_output=True,
-            timeout=timeout_seconds,
-            check=False,
-        )
-        rc = proc.returncode
-        raw_out = proc.stdout
-        raw_err = proc.stderr
-    except subprocess.TimeoutExpired as exc:
+        proc.wait(timeout=timeout_seconds)
+    except subprocess.TimeoutExpired:
         timed_out = True
-        rc = -9
-        raw_out = exc.stdout if isinstance(exc.stdout, bytes) else (exc.stdout or "").encode("utf-8")
-        raw_err = exc.stderr if isinstance(exc.stderr, bytes) else (exc.stderr or "").encode("utf-8")
+        _kill_proc()
+        proc.wait(timeout=5)
 
+    t_out.join(timeout=5)
+    t_err.join(timeout=5)
     elapsed = round(time.monotonic() - start, 4)
-    truncated = False
-    if len(raw_out) > max_log_bytes:
-        raw_out = raw_out[:max_log_bytes] + b"\n[TRUNCATED]\n"
-        truncated = True
-    if len(raw_err) > max_log_bytes:
-        raw_err = raw_err[:max_log_bytes] + b"\n[TRUNCATED]\n"
-        truncated = True
+    runaway_killed = bool(out_state["runaway_killed"] or err_state["runaway_killed"])
+    rc = -9 if (timed_out or runaway_killed) else int(proc.returncode if proc.returncode is not None else -1)
 
-    out_text = redact_secrets(raw_out.decode("utf-8", errors="replace"))
-    err_text = redact_secrets(raw_err.decode("utf-8", errors="replace"))
     return ToolResult(
         command=argv,
         returncode=rc,
-        stdout=out_text,
-        stderr=err_text,
+        stdout=out_state["text"],
+        stderr=err_state["text"],
         timed_out=timed_out,
-        truncated=truncated,
+        truncated=bool(out_state["truncated"] or err_state["truncated"]),
         elapsed_seconds=elapsed,
+        dropped_bytes=int(out_state["dropped_bytes"]) + int(err_state["dropped_bytes"]),
+        runaway_killed=runaway_killed,
+        isolation_mechanism=iso.mechanism,
+        isolation_enforced=iso.enforced,
     )
-
 
 def _find_lean_binary() -> str | None:
     found = shutil.which("lean")
@@ -594,6 +826,7 @@ def run_factory_job(
     runner_id: str = "worker-primary-1",
     journal_path: Path | None = None,
     lease_ttl_seconds: float = 120.0,
+    isolation_probe: Any = None,
 ) -> dict[str, Any]:
     """Execute one offline M0/M1 factory job end-to-end inside an isolated staging sandbox."""
     manifest_raw = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -616,6 +849,7 @@ def run_factory_job(
     lease: Lease = journal.acquire_lease(job_id, worker_id=runner_id, ttl_seconds=lease_ttl_seconds)
 
     start_wall = time.monotonic()
+    isolation = isolation_probe() if isolation_probe is not None else probe_network_isolation()
     env = build_sanitized_env(repo_root)
     max_cpu = int(manifest["policy"]["max_cpu_seconds"])
     max_log = int(manifest["policy"]["max_log_bytes"])
@@ -675,6 +909,69 @@ def run_factory_job(
             journal.append_transition(
                 job_id, "BUILD_QUEUED", runner_id=runner_id, scope="retry", artifact_hashes={}, lease=lease
             )
+
+        if not isolation.enforced:
+            refusal_grounds.append(
+                f"OS-level network isolation unavailable ({isolation.mechanism}): {isolation.reason}"
+            )
+            for gname in list(gates.keys()):
+                gates[gname] = {"verdict": "blocked", "evidence_status": "blocked"}
+            journal.append_transition(
+                job_id,
+                "blocked",
+                runner_id=runner_id,
+                scope="network_isolation",
+                artifact_hashes={},
+                note="; ".join(refusal_grounds),
+                lease=lease,
+            )
+            job_row = journal.get_job(job_id)
+            passport = {
+                "schema": "crust/factory-passport/v1",
+                "evidence_vocabulary_schema": "crust/lean-client-evidence/v1",
+                "job_id": job_id,
+                "job_sha256": job_sha,
+                "policy_sha256": policy_sha,
+                "state": job_row["state"],
+                "release_candidate": False,
+                "source": manifest["source"],
+                "spec_sha256": manifest["spec_sha256"],
+                "artifacts": {},
+                "gates": gates,
+                "executable_proof": executable_proof,
+                "model_proof": model_proof,
+                "runtime_replay": runtime_replay,
+                "independent_review": independent_review,
+                "human_approval": None,
+                "event_chain_head_sha256": job_row["event_chain_head"],
+                "refusal_grounds": refusal_grounds,
+                "verification_commands": [],
+                "limits": [
+                    "Blocked fail-closed because OS-level network isolation could not be established.",
+                    "Env-var-only isolation is never accepted.",
+                ],
+                "content_sha256": "",
+                "environment_evidence": {
+                    "backend": "local_os_sandbox",
+                    "runner_id": runner_id,
+                    "platform": platform.system(),
+                    "machine": platform.machine(),
+                    "python_version": platform.python_version(),
+                    "wall_seconds": round(time.monotonic() - start_wall, 4),
+                    "stage_timings_seconds": stage_timings,
+                    "network_mode": "off",
+                    "network_isolation": isolation.to_receipt_dict(),
+                    "reused_existing_registration": existed,
+                },
+            }
+            passport["content_sha256"] = compute_passport_content_sha256(passport)
+            validate_passport(passport)
+            (out_dir / "receipt.json").write_text(canonical_pretty(passport), encoding="utf-8")
+            (out_dir / "RESULT.md").write_text(render_result_md(passport), encoding="utf-8")
+            (out_dir / "SHA256SUMS").write_text(
+                _collect_sha256sums(out_dir, ["factory.json", "receipt.json", "RESULT.md"]), encoding="utf-8"
+            )
+            return passport
 
         t0 = time.monotonic()
         src = manifest["source"]
@@ -1112,7 +1409,10 @@ def run_factory_job(
                 "python_version": platform.python_version(),
                 "wall_seconds": round(time.monotonic() - start_wall, 4),
                 "stage_timings_seconds": stage_timings,
+                "backend": "local_os_sandbox",
                 "network_mode": "off",
+                "network_isolation": isolation.to_receipt_dict(),
+                "log_streaming_bounded": True,
                 "reused_existing_registration": existed,
             },
         }

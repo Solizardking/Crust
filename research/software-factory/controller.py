@@ -133,6 +133,10 @@ class LeaseError(RuntimeError):
     """Raised when a worker cannot acquire, renew, or commit under a valid lease."""
 
 
+class IsolationUnavailableError(RuntimeError):
+    """Raised when OS-level network isolation cannot be established (fail closed)."""
+
+
 def canonical_bytes(value: Any) -> bytes:
     return json.dumps(value, sort_keys=True, separators=(",", ":"), ensure_ascii=True).encode("utf-8")
 
@@ -430,6 +434,11 @@ def validate_passport(passport: Any) -> dict[str, Any]:
         if passport["refusal_grounds"]:
             raise FactoryValidationError(
                 "silent elevation rejected: release_candidate=true with non-empty refusal_grounds"
+            )
+        net_iso = env.get("network_isolation") if isinstance(env, dict) else None
+        if not isinstance(net_iso, dict) or net_iso.get("enforced") is not True:
+            raise FactoryValidationError(
+                "silent elevation rejected: release_candidate=true requires environment_evidence.network_isolation.enforced=true"
             )
 
     # Anti-elevation 4: human approval must be hash-bound and non-agent-generated

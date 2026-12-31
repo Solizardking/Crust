@@ -36,6 +36,7 @@ from controller import (  # noqa: E402
     DuplicateJobError,
     FactoryJournal,
     FactoryValidationError,
+    IsolationUnavailableError,
     LeaseError,
     StateTransitionError,
     canonical_pretty,
@@ -46,7 +47,9 @@ from controller import (  # noqa: E402
     validate_passport,
 )
 from runner import (  # noqa: E402
+    NetworkIsolationSpec,
     build_sanitized_env,
+    probe_network_isolation,
     redact_secrets,
     run_approved_tool,
     run_factory_job,
@@ -352,7 +355,7 @@ def test_m1_lease_crash_recovery_and_duplicate_job_id(tmp_path: Path) -> None:
 def test_m1_bounded_logs_and_subprocess_timeout() -> None:
     env = build_sanitized_env(REPO_ROOT)
     big = run_approved_tool(
-        [sys.executable, "-c", "print('A' * 20000)"],
+        [sys.executable, "-c", "print('A' * 10000)"],
         cwd=REPO_ROOT,
         env=env,
         timeout_seconds=10,
@@ -360,6 +363,7 @@ def test_m1_bounded_logs_and_subprocess_timeout() -> None:
     )
     assert big.returncode == 0
     assert big.truncated is True
+    assert big.dropped_bytes > 0
     assert "[TRUNCATED]" in big.stdout
 
     slow = run_approved_tool(
@@ -406,3 +410,138 @@ def test_m0_cli_end_to_end(tmp_path: Path) -> None:
     ):
         proc = subprocess.run(cmd, capture_output=True, text=True, check=False)
         assert proc.returncode == 0, f"cmd failed: {cmd}\nSTDOUT: {proc.stdout}\nSTDERR: {proc.stderr}"
+
+
+def test_security_netns_blocks_outbound_tcp_udp_dns_and_loopback() -> None:
+    import socket
+    iso = probe_network_isolation()
+    assert iso.enforced is True, f"OS network isolation must be available on test host: {iso}"
+    env = build_sanitized_env(REPO_ROOT)
+
+    # Start a real listening TCP server on host 127.0.0.1 to prove sandboxed child cannot reach host loopback
+    srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    srv.bind(("127.0.0.1", 0))
+    srv.listen(1)
+    host_port = srv.getsockname()[1]
+    try:
+        probe_code = f"""
+import json, socket
+results = {{}}
+for name, fn in (
+    ("tcp_public", lambda: socket.create_connection(("1.1.1.1", 53), timeout=1)),
+    ("tcp_loopback", lambda: socket.create_connection(("127.0.0.1", {host_port}), timeout=1)),
+    ("udp_public", lambda: (lambda s: (s.settimeout(1), s.sendto(b"hi", ("1.1.1.1", 53))))(socket.socket(socket.AF_INET, socket.SOCK_DGRAM))),
+    ("dns_lookup", lambda: socket.getaddrinfo("example.com", 80)),
+):
+    try:
+        fn()
+        results[name] = "REACHABLE"
+    except OSError as exc:
+        results[name] = f"BLOCKED:{{type(exc).__name__}}:{{exc.errno}}"
+print(json.dumps(results))
+"""
+        res = run_approved_tool(
+            [sys.executable, "-c", probe_code],
+            cwd=REPO_ROOT,
+            env=env,
+            timeout_seconds=15,
+            max_log_bytes=8192,
+            isolation=iso,
+        )
+        assert res.returncode == 0, f"probe failed: {res.stderr}"
+        assert res.isolation_enforced is True
+        parsed = json.loads(res.stdout.strip())
+        for k in ("tcp_public", "tcp_loopback", "udp_public", "dns_lookup"):
+            assert parsed[k].startswith("BLOCKED:"), f"{k} was NOT blocked inside sandbox: {parsed[k]}"
+    finally:
+        srv.close()
+
+
+def test_security_bounded_streaming_logs_cap_memory_and_kill_runaway() -> None:
+    import resource
+    env = build_sanitized_env(REPO_ROOT)
+    rss_before_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+
+    # Emit far more than max_log_bytes (attempting ~64 MB of stdout)
+    res = run_approved_tool(
+        [sys.executable, "-c", "import sys; chunk = b'X' * 65536\nfor _ in range(1024): sys.stdout.buffer.write(chunk); sys.stdout.buffer.flush()"],
+        cwd=REPO_ROOT,
+        env=env,
+        timeout_seconds=15,
+        max_log_bytes=4096,
+    )
+    rss_after_kb = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss
+    assert res.truncated is True
+    assert res.dropped_bytes > 0
+    assert res.runaway_killed is True
+    assert len(res.stdout.encode("utf-8")) <= 4096 + 64
+    assert (rss_after_kb - rss_before_kb) < 16384, f"RSS grew by {rss_after_kb - rss_before_kb} KB"
+
+    # Secret split across 4096-byte chunk boundary is still redacted
+    secret_script = "import sys; sys.stdout.write('A' * 4088 + 'ghp_1234567890abcdefghijklmnop' + 'Z' * 20)"
+    res2 = run_approved_tool(
+        [sys.executable, "-c", secret_script],
+        cwd=REPO_ROOT,
+        env=env,
+        timeout_seconds=10,
+        max_log_bytes=8192,
+    )
+    assert res2.returncode == 0
+    assert "ghp_1234567890abcdefghijklmnop" not in res2.stdout
+    assert "[REDACTED]" in res2.stdout
+
+
+def test_security_env_var_only_rejected_and_fail_closed_when_unisolated(tmp_path: Path) -> None:
+    env = build_sanitized_env(REPO_ROOT)
+    assert env["CRUST_NETWORK"] == "off"
+    unisolated = NetworkIsolationSpec(
+        enforced=False,
+        mechanism="unisolated",
+        prefix_argv=(),
+        sandbox_binary=None,
+        reason="simulated host without unshare/bwrap/sandbox-exec",
+    )
+
+    # Env-var-only path MUST be rejected fail closed
+    with pytest.raises(IsolationUnavailableError, match="refusing to run unisolated"):
+        run_approved_tool(
+            [sys.executable, "-c", "print(1)"],
+            cwd=REPO_ROOT,
+            env=env,
+            timeout_seconds=10,
+            max_log_bytes=4096,
+            isolation=unisolated,
+        )
+
+    # Probe with missing binaries returns unisolated
+    probed_none = probe_network_isolation(platform_name="linux", which_fn=lambda _name: None)
+    assert probed_none.enforced is False and probed_none.mechanism == "unisolated"
+
+    # Factory job fails closed to state=blocked when isolation is unavailable
+    manifest = _make_valid_manifest("unisolated_job")
+    mpath = tmp_path / "factory.json"
+    mpath.write_text(canonical_pretty(manifest), encoding="utf-8")
+    passport = run_factory_job(
+        mpath,
+        repo_root=REPO_ROOT,
+        out_dir=tmp_path / "run_blocked",
+        runner_id="worker-uniso",
+        isolation_probe=lambda: unisolated,
+    )
+    assert passport["state"] == "blocked"
+    assert passport["release_candidate"] is False
+    assert passport["environment_evidence"]["network_isolation"]["enforced"] is False
+    assert passport["environment_evidence"]["network_isolation"]["status"] == "blocked"
+
+    # validate_passport rejects RELEASE_CANDIDATE if network_isolation.enforced is False
+    m_ok = _make_valid_manifest("uniso_rc_check")
+    m_ok_path = tmp_path / "factory_ok.json"
+    m_ok_path.write_text(canonical_pretty(m_ok), encoding="utf-8")
+    run_dir = tmp_path / "run_ok"
+    run_factory_job(m_ok_path, repo_root=REPO_ROOT, out_dir=run_dir, runner_id="w-ok")
+    verify_bundle(run_dir / "receipt.json", repo_root=REPO_ROOT, verifier_runner_id="v-ok", promote=True)
+    rc_passport = json.loads((run_dir / "receipt.json").read_text(encoding="utf-8"))
+    assert rc_passport["release_candidate"] is True
+    rc_passport["environment_evidence"]["network_isolation"]["enforced"] = False
+    with pytest.raises(FactoryValidationError, match="network_isolation.enforced=true"):
+        validate_passport(rc_passport)
