@@ -74,6 +74,10 @@ cargo build --release --locked --manifest-path research/cv17/loader/Cargo.toml
 python -m research.cv17.loader_reference --loader research/cv17/loader/target/release/crust-cv17-loader
 ```
 
+## The hash of the whole bank
+
+Crust computes the bank hash of all 68 blocks of a private Agave 4.5.2 node, and all are the same: [WHOLE-BANK.md](WHOLE-BANK.md).
+
 ## What is still trusted
 
 - The server, for which blocks are final and for the balances before each transaction. Signatures are the observer's job and are not checked here.
