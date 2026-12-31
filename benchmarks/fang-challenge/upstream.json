@@ -1,0 +1,62 @@
+{
+  "schema": "crust/fang-upstream-pin/v1",
+  "repository": "https://github.com/BastianMIllan/rattlesnake",
+  "commit": "1e53a939a419572d0c8eb5ca5b59030195f664b6",
+  "license": "Apache-2.0",
+  "source_blob_sha1": {
+    "LICENSE": "16fe87b06e802f094b3fbb0894b137bca2b16ef1",
+    "NOTICE": "48002fe2fc1824d803067df41c4880a069a5309b",
+    "research/nasdaq-day/README.md": "e8afd597418e0bbf3457bbc9b0c5f5db5622244a",
+    "research/nasdaq-day/day.sh": "026ee31b67d846d6db84ac5ddee9091b45815573",
+    "research/nasdaq-day/build.sh": "58b168208c36f4d2c827328032392a7931df6838",
+    "research/nasdaq-day/results/hashes.txt": "8c221421cbde8a069856b1a83e94a70f432af1c8",
+    "research/nasdaq-day/results/small.sha256": "ebadcaadf85c7b30f3db3e6877429a41596cc022",
+    "research/nasdaq-day/results/day.sha256": "4ecf450862311e154893b75a608d8186772aa5dc",
+    "research/nasdaq-day/tools/report.py": "41f62ffe8f62326ee9d51496f4b9c3476e486b77",
+    "research/nasdaq-day/tools/sources.sh": "355ba2702060c2b967759f695444149b53ba04a7",
+    "research/nasdaq-day/generator/Cargo.toml": "18850835d533b9373bd4045d1c350f57cc036c32",
+    "research/nasdaq-day/generator/src/main.rs": "ea3f61bc0410135c476c7b5d6ae82bbec9135c3f",
+    "research/nasdaq-day/tools/hashes.py": "a3c1770af9f13889fb860aece5f29d88845edf7f",
+    "research/nasdaq-day/results/small-agave.txt": "09a17c119435e0816a8f7536b669c2934bd7b735",
+    "research/nasdaq-day/results/day-agave.txt": "ab80a45a7bca512bcc2abb9a986e2f798b9f0340"
+  },
+  "profiles": {
+    "small": {
+      "transactions": 1050000,
+      "blocks": 60,
+      "accounts": 57850,
+      "artifacts": {
+        "accounts.bin": "6408b6a1fc0d0dcc4d5bcdaffeb2e2893b2698229955e51ece643a2988f41c08",
+        "accounts.idx": "f1dc5b5f6d7f58d9c08413406bdcace79800b1851e48d1f725e32d132bb9b789",
+        "blocks.bin": "d050de8abe4bdc702516c17f89bc9322462623cb0026e83347407dce6d3f3fc1",
+        "blocks.dict": "4bf7ab85716a52a4facfea38e87cf6c992423b09ce68b04b5ddf6cbf2e243eb5",
+        "books.txt": "724ee184e1ba766dd324a576675e7bbf81fe6cc4a3508fbe34441176f6c78ac1",
+        "slots.idx": "9ecd1ba95d749044d49a6aca4927d454fef2ddcc61c82f3e764594b2fc70aa95",
+        "window.json": "5e8d82a267cae2e0e5c12c22cd6f7a1faea40f51b59b2b3d1e6448e07d0142af"
+      },
+      "expected_total_cu": 852864580
+    },
+    "day": {
+      "transactions": 44018916,
+      "blocks": 2516,
+      "accounts": 57850,
+      "artifacts": {
+        "accounts.bin": "6408b6a1fc0d0dcc4d5bcdaffeb2e2893b2698229955e51ece643a2988f41c08",
+        "accounts.idx": "f1dc5b5f6d7f58d9c08413406bdcace79800b1851e48d1f725e32d132bb9b789",
+        "blocks.bin": "babcf902b579620ce08b3975db5976370d1b1c27ea7950c769bd46917060148e",
+        "blocks.dict": "4bf7ab85716a52a4facfea38e87cf6c992423b09ce68b04b5ddf6cbf2e243eb5",
+        "books.txt": "d4e357fdbe92f280cfeae1f79ef944539817d2c923fa39f53298538767d4a3d8",
+        "slots.idx": "5ceef344d9e5c5783604356e984f0857b528398b4b09d71e60eb9e760e2aee9a",
+        "window.json": "4b16f6236032103d7486ac12dd1a033dfbbda233d9bfdef8da9f4d19a7fb62f1"
+      },
+      "expected_total_cu": 35781674146,
+      "reported_reference_seconds": {
+        "fang_cpu_only": 54.86,
+        "fang_gpu_signature_median": 40.11,
+        "agave": 174.71,
+        "fang_gpu_including_cleanup_median": 41.3
+      },
+      "reported_reference_host": "AMD Ryzen 9 7950X3D 16 cores / 32 threads, RTX 4070 SUPER, Ubuntu 24.04 under WSL2"
+    }
+  }
+}
