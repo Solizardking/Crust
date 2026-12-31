@@ -118,10 +118,10 @@ class AppendOnlyEventLog:
 
     def iter_records(self) -> list[tuple[int, str, AccountChangeEvent | GapMarker]]:
         """Read and verify all records from the append-only log."""
-        self._verify_and_scan()
         out: list[tuple[int, str, AccountChangeEvent | GapMarker]] = []
-        if not self.path.exists():
+        if not self.path.exists():  # nothing written yet
             return out
+        self._verify_and_scan()
         with self.path.open("rb") as f:
             for raw_line in f:
                 rec = json.loads(raw_line.decode("utf-8"))
