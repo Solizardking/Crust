@@ -1,7 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
- "ledger_updated_at": "2026-12-31T06:07:18Z",
- "directory_snapshot": "2026-12-31T06:07:18Z",
+ "ledger_updated_at": "2026-12-31T13:02:15Z",
+ "directory_snapshot": "2026-12-31T13:02:15Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
   "fallback_snapshot": "/contributors.json",
@@ -1548,6 +1548,23 @@
       "github": "open",
       "author": "flowval",
       "author_matches_contributor": true
+     }
+    },
+    {
+     "slot_id": "CV-LEAN-01",
+     "title": "Lean 4.36.0 model of CV-17 vote and stake inventory decoders",
+     "status": "active",
+     "track": "Validator",
+     "issue": "https://github.com/Solizardking/Crust/issues/1357",
+     "accepted_at": null,
+     "evidence": "implementation_pr",
+     "references": [
+      "https://github.com/Solizardking/Crust/pull/1363",
+      "https://github.com/Solizardking/Crust/issues/1357#issuecomment-8247118722"
+     ],
+     "pr": {
+      "url": "https://github.com/Solizardking/Crust/pull/1363",
+      "github": "unknown"
      }
     }
    ],

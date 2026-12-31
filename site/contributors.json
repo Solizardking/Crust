@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-31T06:07:18Z",
+  "snapshot": "2026-12-31T13:02:15Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1056,6 +1056,17 @@
           "references": [
             "https://github.com/Solizardking/Crust/pull/1176",
             "https://github.com/Solizardking/Crust/issues/407#issuecomment-8077698156"
+          ]
+        },
+        {
+          "slot_id": "CV-LEAN-01",
+          "title": "Lean 4.36.0 model of CV-17 vote and stake inventory decoders",
+          "issue": "https://github.com/Solizardking/Crust/issues/1357",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/pull/1363",
+            "https://github.com/Solizardking/Crust/issues/1357#issuecomment-8247118722"
           ]
         }
       ],

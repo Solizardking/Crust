@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-31T06:07:18Z",
+  "updated_at": "2026-12-31T13:02:15Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -3867,6 +3867,28 @@
         "url": "https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237894067"
       },
       "linked_prs": []
+    },
+    "1357": {
+      "title": "[Bounty] CV-LEAN-01: Lean 4.36.0 model of the CV-17 vote and stake inventory decoders, with refusal and strictness proofs (0.25 SOL)",
+      "url": "https://github.com/Solizardking/Crust/issues/1357",
+      "state": "open",
+      "labels": [],
+      "comments": 6,
+      "updated_at": "2026-12-31T07:03:20Z",
+      "last_comment": {
+        "author": "flowval",
+        "created_at": "2026-12-31T07:03:20Z",
+        "url": "https://github.com/Solizardking/Crust/issues/1357#issuecomment-8247118722"
+      },
+      "linked_prs": [
+        {
+          "number": 1363,
+          "title": "research(cv17): Lean 4.36.0 VoteStateV4 & StakeStateV2 decoder proofs (CV-LEAN-01)",
+          "state": "open",
+          "url": "https://github.com/Solizardking/Crust/pull/1363",
+          "author": "flowval"
+        }
+      ]
     }
   },
   "slots": [
@@ -9603,6 +9625,32 @@
       "claim_require_star_and_fork": true,
       "pr_url": "https://github.com/Solizardking/Crust/pull/1325",
       "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/1242#issuecomment-8239436905"
+    },
+    {
+      "slot_id": "CV-LEAN-01",
+      "issue": 1357,
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1357",
+      "title": "Lean 4.36.0 model of CV-17 vote and stake inventory decoders",
+      "scope": "New files only under research/cv17/lean/. Model the bounded VoteStateV4 and delegated StakeStateV2 inventory decoders in Lean 4.36.0, prove the accepted-account guarantees, determinism, documented refusals and safe reads; compare exact fields and refusal reasons across the pinned 18,138 generated accounts plus named boundaries, rerun existing tests unchanged, and disclose optional Agave reference coverage. Local fixtures only; no stake authentication, vote execution, consensus, voting, deployment or funds.",
+      "contributor": "flowval",
+      "contributor_id": 107187688,
+      "contributor_x": null,
+      "status": "active",
+      "stage": "report_submitted",
+      "reward_sol": 0.25,
+      "reward_usdc_equivalent": false,
+      "reward_label": "0.25 SOL",
+      "deadline": null,
+      "activated_at": "2026-12-31T12:57:17Z",
+      "accepted_at": null,
+      "tx_signature": null,
+      "paid_at": null,
+      "paid_asset": null,
+      "paid_amount": null,
+      "note": "Reconciliation of the existing owner-approved invitation in #1357, 0.25 SOL, unpaid and not escrowed; no deadline, work is paid after owner review and acceptance, and earned rewards do not expire. Invited contributor confirmed scope, sole preference, star self-attestation and Lean 4.36.0 on ARM64 in https://github.com/Solizardking/Crust/issues/1357#issuecomment-8246452229. Public fork and zero prior active canonical slots verified. Draft submission #1363 is already open at a16ef42106b79d04a1f67b3c2de5efddfaf1f993; independent review and acceptance remain pending. No new award beyond the already announced slot, no payout, no voting or public-network execution.",
+      "claim_require_star_and_fork": true,
+      "pr_url": "https://github.com/Solizardking/Crust/pull/1363",
+      "report_comment_url": "https://github.com/Solizardking/Crust/issues/1357#issuecomment-8247118722"
     }
   ],
   "sync_source": "github:Solizardking/Crust"
