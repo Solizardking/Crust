@@ -342,7 +342,7 @@ def payout_schedule_lines(ledger: dict) -> list[str]:
 
     An accepted slot's payout date is its explicit ``payout_due`` when set,
     otherwise its ``deadline``. The early 2026-12-30 and
-    2026-12-31 commitments are preserved on their original schedule, while the
+    2026-12-31 outstanding commitments retain their recorded dates, while the
     universal claim portal opens only on owner approval; 100 is a milestone
     accepted. Nothing here changes slot data.
     """
@@ -369,7 +369,7 @@ def payout_schedule_lines(ledger: dict) -> list[str]:
         "",
         f"- **Original Dec 30 / Dec 31 commitments preserved:** the **{n30} accepted slots with a `2026-12-30` payout date "
         f"({fmt_sol(sol30)} equivalent)** and the **{n31} accepted slots with a `2026-12-31` payout date "
-        f"({fmt_sol(sol31)} equivalent)** keep their original payout commitments and are settled on their original schedule. "
+        f"({fmt_sol(sol31)} equivalent)** remain unpaid and retain their original payout commitments. Any unpaid award past its recorded payout date is overdue. No revised payment date has been confirmed. "
         "A slot's payout date is its `payout_due` when recorded, otherwise its deadline; each slot keeps its own deadline.",
         f"- **Universal claim portal ([https://crust.trade/claim](https://crust.trade/claim)):** opens for all remaining accepted bounties "
         f"({later_label} cohort and newer; currently {len(later)} accepted) only when explicitly opened by the owner. Progress toward the milestone of "
