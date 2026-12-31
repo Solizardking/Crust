@@ -1,0 +1,55 @@
+--- /workspace/crust-percolator-qual-2026-12-30/percolator-prog-patched/src/v16_program.rs	2026-12-30 17:14:06.138955221 -0500
++++ /tmp/percolator-prog-m31-stale/src/v16_program.rs	2026-12-31 01:15:35.859889779 -0500
+@@ -6528,6 +6528,16 @@
+         Ok(())
+     }
+ 
++    /// M31 stale-market reduce-only predicate: true iff `delta` strictly reduces `|pos|`
++    /// without opening from zero or flipping the sign of `pos`.
++    fn is_strict_reduce_no_flip(pos: i128, delta: i128) -> bool {
++        if pos == 0 || delta == 0 || delta == i128::MIN {
++            return false;
++        }
++        ((pos > 0 && delta < 0) || (pos < 0 && delta > 0))
++            && delta.unsigned_abs() <= pos.unsigned_abs()
++    }
++
+     fn reject_permissionless_resolve_matured_live_view(
+         cfg: &WrapperConfigV16,
+         group: &state::MarketViewMutV16<'_>,
+@@ -8704,9 +8714,6 @@
+             expect_portfolio_view_account_key(&account_b, account_b_ai.key)?;
+             expect_portfolio_view_owner(&account_a, account_a_owner_key)?;
+             expect_portfolio_view_owner(&account_b, account_b_owner_key)?;
+-            require_current_price_view(&cfg, &group, asset_index_usize)?;
+-            require_current_prices_for_positions_view(&cfg, &group, &account_a)?;
+-            require_current_prices_for_positions_view(&cfg, &group, &account_b)?;
+             let size_abs = if size_q == i128::MIN || size_q == 0 {
+                 return Err(PercolatorError::InvalidInstruction.into());
+             } else {
+@@ -8716,6 +8723,13 @@
+                 signed_position_for_asset_view(&group, &account_a, asset_index as usize)?;
+             let account_b_position =
+                 signed_position_for_asset_view(&group, &account_b, asset_index as usize)?;
++            let both_strict_reduce_no_flip = is_strict_reduce_no_flip(account_a_position, size_q)
++                && is_strict_reduce_no_flip(account_b_position, -size_q);
++            if !both_strict_reduce_no_flip {
++                require_current_price_view(&cfg, &group, asset_index_usize)?;
++                require_current_prices_for_positions_view(&cfg, &group, &account_a)?;
++                require_current_prices_for_positions_view(&cfg, &group, &account_b)?;
++            }
+             let reduces_existing = trade_delta_reduces_existing(account_a_position, size_q)
+                 || trade_delta_reduces_existing(account_b_position, -size_q);
+             accrue_zero_move_funding_before_position_change_for_profile_view(
+@@ -12372,9 +12386,8 @@
+                 if group.header.mode == 0 && permissionless_resolve_matured_now_view(cfg, group) {
+                     return Err(V16Error::LockActive);
+                 }
+-                if require_current_prices_for_positions_view(cfg, group, portfolio).is_err() {
+-                    return Err(V16Error::LockActive);
+-                }
++                // M31 stale-market policy: RebalanceReduce strictly reduces |position| without
++                // flipping sign or adding exposure, so it remains permitted while stale (>30s).
+                 accrue_zero_move_funding_before_position_change_view(
+                     cfg,
+                     group,
