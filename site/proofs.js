@@ -64,19 +64,19 @@
   const block = (title, ...kids) => el("section", {}, el("h2", {}, title), ...kids);
 
   function file(p, e) {
-    const here = e.url.startsWith("https://github.com/Solizardking/Crust/"), url = "/api/proofs/receipt/" + e.sha256, said = el("p", { role: "status" });
+    const here = e.served, url = "/api/proofs/receipt/" + e.sha256, said = el("p", { role: "status" });
     async function check() {
       said.textContent = "Reading the file.";
       try {
         const r = await fetch(url);
-        if (!r.ok) throw new Error(r.status === 404 ? "This server doesn’t have these exact bytes any more. The GitHub link still does." : "The server didn’t send the file. Try again in a minute.");
+        if (!r.ok) throw new Error(r.status === 404 ? "This server doesn’t have these exact bytes. Use the GitHub link." : "The server didn’t send the file. Try again in a minute.");
         const sum = Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", await r.arrayBuffer())), b => b.toString(16).padStart(2, "0")).join("");
         said.textContent = sum === e.sha256 ? "✓ Your browser hashed the file and got the same SHA-256. That identifies the file. It doesn’t rerun the proof." : "✕ The hash is different: " + sum;
       } catch (err) { said.textContent = err instanceof TypeError ? "The server can’t be reached." : err.message; }
     }
     return el("div", { class: "file" }, el("p", {}, link(e.url, e.path), e.bytes ? ` · ${e.bytes.toLocaleString("en-US")} bytes` : ""), hash(e.sha256),
       here ? el("div", { class: "acts" }, el("button", { class: "btn small", type: "button", on: check }, "Check the hash here"),
-        el("a", { class: "btn small", href: url, download: e.path.split("/").pop() }, "Download")) : null, said);
+        el("a", { class: "btn small", href: url, download: e.path.split("/").pop() }, "Download")) : el("p", { class: "fine" }, "Not available here. The link goes to the exact version in its own repository."), said);
   }
 
   function detail(p) {
@@ -100,7 +100,10 @@
         ["On " + (d ? NETWORK[d.cluster] : ""), d && `${d.address}, read at slot ${d.slot.toLocaleString("en-US")} on ${day(d.at)}`],
         ["Same bytes in", twins.length ? el("span", {}, twins.flatMap((x, i) => [i ? ", " : "", el("a", { href: "#" + x.id }, x.title)])) : null]])),
       p.evidence.length ? block("Evidence", p.evidence.map(e => file(p, e))) : block("Evidence", el("p", { class: "fine" }, "The record pins no receipt file. Follow the source link.")),
-      p.runs.length || p.checks.length ? block("Reruns", el("ul", { class: "plain" },
+      p.replay ? block("The pinned replay", el("p", {}, `${p.replay.by} on ${p.replay.platform}, ${day(p.replay.at)}. ${p.replay.scope}`),
+        p.replay.withdrawn ? el("p", {}, "Withdrawn: " + p.replay.withdrawn) : null,
+        file(p, { path: `Review by ${p.replay.by}.json`, url: p.replay.review_url, sha256: p.replay.review_sha256, bytes: p.replay.bytes, served: true })) : null,
+      p.runs.length || p.checks.length ? block("What people reported", p.checks.length ? el("p", { class: "fine" }, "Linked comments. A comment is not proof that a rerun took place, so it changes no status.") : null, el("ul", { class: "plain" },
         p.checks.map(c => el("li", {}, `${c.by}: ${c.found} `, link(c.url, "Read it"))), p.runs.map(r => el("li", {}, `${r.by}, ${day(r.at)}, ${r.tool}: ${r.found}`)))) : null,
       p.commands.length ? block("Do it yourself", el("p", { class: "fine" }, "In a checkout of the repository. A hash check identifies a file; only rerunning the checker repeats a proof."), p.commands.map(command)) : null,
       block("Link and compare", kv([["Passport ID", hash(p.id)]]), el("div", { class: "pick" }, el("label", {}, "Compare with", pick),

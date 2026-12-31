@@ -4,6 +4,7 @@ import hashlib
 import json
 import subprocess
 import sys
+import tempfile
 import threading
 import unittest
 import urllib.error
@@ -21,7 +22,12 @@ from studio.__main__ import LocalHandler  # noqa: E402
 
 DATA = json.loads((ROOT / "site/proofs.json").read_bytes())
 ROWS = {p["key"]: p for p in DATA["passports"]}
-BOOK = json.loads((ROOT / px.RUNS).read_bytes())
+REPLAYS = json.loads((ROOT / px.REPLAYS).read_bytes())
+BOOK = {**json.loads((ROOT / px.RUNS).read_bytes()), "replays": REPLAYS}
+RECORDS = {r["id"]: r for r in json.loads((ROOT / "site/evidence-catalog.json").read_bytes())["records"]}
+# Records that say someone repeated them and pin no receipt at all. An earlier version of the page made them green.
+CLAIMS = ("EV-0004", "EV-0009", "EV-0012", "EV-0018", "EV-0019", "EV-0020", "EV-0021", "EV-0022", "EV-0023", "EV-0025", "EV-0026",
+          "EV-0040", "EV-0042", "EV-0043")
 SHALLOW = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=ROOT, capture_output=True, text=True).stdout.strip() != "false"
 
 
@@ -52,9 +58,69 @@ class Passports(unittest.TestCase):
                     if s["state"] == "checked":
                         self.assertIn(name, ("schema_valid", "hash_match"))
                     if s["state"] == "repeated":
-                        self.assertEqual(p["adapter"], "catalog")
-                        self.assertTrue(any(c["outcome"] == "same_result" and c["by"].lower() != p["author"].lower() for c in p["checks"]))
+                        self.assertEqual((p["adapter"], name), ("catalog", "independently_replayed"))
+                        self.assertIsNone(p["replay"]["withdrawn"])
             self.assertIn(p["status"]["authenticated_state"]["state"], ("not_run", "not_applicable"))
+
+    def test_a_claim_alone_is_never_green(self):
+        for key in CLAIMS:
+            self.assertEqual(RECORDS[key]["receipts"], [])
+            self.assertTrue(any(c["outcome"] == "same_result" for c in RECORDS[key]["checks"]))
+            self.assertEqual(state(key, "independently_replayed"), "unknown", key)
+            self.assertNotIn("repeated", [s["state"] for s in ROWS[key]["status"].values()], key)
+        self.assertEqual([p["key"] for p in DATA["passports"] if p["replay"]], ["EV-0017"])
+
+    def replay(self, record=None, **changes):
+        entry = {**REPLAYS["replays"][0], **changes}
+        return px.replay_for({"replays": [entry]}, {**RECORDS["EV-0017"], **(record or {})})
+
+    def test_a_replay_must_fit_its_record(self):
+        self.assertEqual(self.replay()["by"], "TANGJIE-0212")
+        good = REPLAYS["replays"][0]
+        for change in ({"revision": "1" * 40}, {"revision": good["revision"][:7]}, {"receipts": []}, {"receipts": ["0" * 64]}, {"artifact_sha256": "0" * 64},
+                       {"artifact_sha256": good["artifact_sha256"].upper()}, {"by": "Solizardking"}, {"by": "someone"}, {"tools": []}, {"matched": []},
+                       {"tools": ["Z3 9.9.9"]}, {"matched": ["The program uses 72 CU in every lane."]}, {"scope": ""}, {"platform": "Windows"},
+                       {"review_url": good["review_url"] + "0"}, {"verified": True}):
+            with self.subTest(change), self.assertRaises(ValueError):
+                self.replay(**change)
+        for path in ("0" * 64, "../runs.json", "/etc/passwd"):
+            with self.subTest(path), self.assertRaises((ValueError, OSError)):
+                self.replay(review_sha256=path)
+        for record in ({"receipts": []}, {"checks": []}, {"author": "tangjie-0212"}, {"kind": "proof"}, {"revision": "2" * 40},
+                       {"checks": [{**c, "outcome": "review"} for c in RECORDS["EV-0017"]["checks"]]}):
+            with self.subTest(record), self.assertRaises(ValueError):
+                self.replay(record)
+        with self.assertRaises(ValueError):
+            px.replay_for({"replays": [good, good]}, RECORDS["EV-0017"])
+
+    def test_another_review_text_is_refused(self):
+        good = REPLAYS["replays"][0]
+        review = json.loads((ROOT / px.ARCHIVE / good["review_sha256"]).read_bytes())
+        for change in ({"login": "someone"}, {"updated_at": "2026-12-30T00:00:00Z"}, {"body": "Three clean macOS runs matched."}, {"schema": "x"}, {"note": 1}):
+            raw = json.dumps({**review, **change}).encode()
+            with self.subTest(change), mock.patch.object(Path, "read_bytes", return_value=raw), self.assertRaises(ValueError):
+                self.replay(review_sha256=hashlib.sha256(raw).hexdigest())   # a fitting hash doesn't help
+            with mock.patch.object(Path, "read_bytes", return_value=raw), self.assertRaises(ValueError):
+                self.replay()
+
+    @unittest.skipIf(SHALLOW, "the pinned commits need the full history")
+    def test_a_claim_added_to_the_catalog_changes_nothing(self):
+        catalog = json.loads((ROOT / "site/evidence-catalog.json").read_bytes())
+        for r in catalog["records"]:
+            if r["id"] == "EV-0012":
+                r.update(receipts=[], checks=[{"by": "independent-lab", "outcome": "same_result", "found": "All good.", "url": "https://example.com"}])
+        raw, read = json.dumps(catalog).encode(), Path.read_bytes
+        with mock.patch.object(Path, "read_bytes", lambda p: raw if p.name == "evidence-catalog.json" else read(p)):
+            row = next(p for p in px.from_catalog(BOOK) if p["key"] == "EV-0012")
+        self.assertEqual({k: s["state"] for k, s in row["status"].items() if k in ("kernel_checked_model", "hash_match", "independently_replayed")},
+                         {"hash_match": "not_run", "kernel_checked_model": "recorded", "independently_replayed": "unknown"})
+        taken = copy.deepcopy(BOOK)
+        taken["replays"]["replays"][0]["withdrawn"] = "The reviewer took it back."
+        row = next(p for p in px.from_catalog(taken) if p["key"] == "EV-0017")
+        self.assertEqual(row["status"]["independently_replayed"], {"state": "unknown", "why": "The replay by TANGJIE-0212 was withdrawn: The reviewer took it back."})
+        for bad in ({"policy": 2}, {"schema": "x"}, {"trusted": True}, {"replays": [{**REPLAYS["replays"][0], "record": "EV-9999"}]}):
+            with self.assertRaises(ValueError):
+                list(px.from_catalog({**BOOK, "replays": {**REPLAYS, **bad}}))
 
     def test_the_catalog_classes_come_from_its_own_words(self):
         catalog = {r["id"]: r for r in json.loads((ROOT / "site/evidence-catalog.json").read_bytes())["records"]}
@@ -182,6 +248,34 @@ class Receipts(unittest.TestCase):
         for bad in ("0" * 64, good.upper(), good + "/", good + "?path=/etc/passwd", "../../../etc/passwd", "%2e%2e/README.md", "https://example.com", ""):
             self.assertEqual(self.get("/api/proofs/receipt/" + bad)[0], 404, bad)
         self.assertEqual(self.get("/api/proofs/receipt/" + good, host="amm.crust.trade")[0], 404)
+
+    def test_every_offered_file_arrives_with_its_hash(self):
+        offered = {e["sha256"]: e["bytes"] for p in DATA["passports"] for e in p["evidence"] if e["served"]}
+        self.assertEqual(len(offered), 42)
+        offered.update({p["replay"]["review_sha256"]: p["replay"]["bytes"] for p in DATA["passports"] if p["replay"]})
+        self.assertEqual(set(offered), set(proof_passports.listed()))
+        for digest, size in offered.items():
+            with self.subTest(digest):
+                status, body, _ = self.get("/api/proofs/receipt/" + digest)
+                self.assertEqual((status, hashlib.sha256(body).hexdigest(), len(body)), (200, digest, size))
+                self.assertNotRegex(body.decode(), r"PRIVATE KEY|\bsk-[A-Za-z0-9]{20}|\bghp_|[?&]api[-_]?key=\w|\[(\s*\d{1,3}\s*,){63}\s*\d{1,3}\s*\]")
+        self.assertTrue(all(e["served"] for p in DATA["passports"] for e in p["evidence"] if "/Solizardking/Crust/" in e["url"]))
+
+    def test_the_archive_holds_only_what_the_page_names(self):
+        folder = ROOT / proof_passports.ARCHIVE
+        names = {f.name for f in folder.iterdir()}
+        self.assertEqual(names, {f.name for f in folder.iterdir() if f.is_file() and not f.is_symlink() and hashlib.sha256(f.read_bytes()).hexdigest() == f.name})
+        self.assertLessEqual(names, set(proof_passports.listed()))
+
+    def test_a_link_out_of_the_repository_is_not_followed(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d).resolve() / "repo"
+            (root / proof_passports.ARCHIVE).mkdir(parents=True)
+            (root.parent / "outside").write_bytes(b"secret")
+            digest = hashlib.sha256(b"secret").hexdigest()
+            (root / proof_passports.ARCHIVE / digest).symlink_to(root.parent / "outside")
+            with mock.patch.object(proof_passports, "ROOT", root), mock.patch.object(proof_passports, "listed", return_value={digest: "../outside"}):
+                self.assertIsNone(proof_passports.receipt(digest))
 
     def test_changed_bytes_are_not_sent(self):
         good = ROWS["checked-debit"]["evidence"][0]["sha256"]

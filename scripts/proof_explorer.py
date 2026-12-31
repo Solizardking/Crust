@@ -3,6 +3,7 @@
 
     python3 scripts/proof_explorer.py            write it (needs the git history, for the pinned commits)
     python3 scripts/proof_explorer.py --check    fail if it is stale
+    python3 scripts/proof_explorer.py --live     also compare the pinned reviews with GitHub as it is now
 
 A passport is a view on evidence that is already in this repository. It adds no evidence and no verdict. Nobody writes
 a status: each one is worked out here, from the bytes, a receipt's own words, a named rerun, or a dated chain reading.
@@ -18,11 +19,13 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from studio.verification_mcp import ARTIFACTS  # noqa: E402
+from studio.proof_passports import ARCHIVE, MOST  # noqa: E402
 from verify import evidence_set  # noqa: E402
 
 SCHEMA = "crust/proof-explorer/v1"
 OUT = ROOT / "site/proofs.json"
 RUNS = "evidence/passports/runs.json"
+REPLAYS = "evidence/passports/replays.json"
 SETS = ("examples/evidence-set/agent_budget.json",)
 REPO = "Solizardking/Crust"
 SHA, COMMIT = re.compile(r"[0-9a-f]{64}"), re.compile(r"[0-9a-f]{40}")
@@ -30,8 +33,8 @@ SHA, COMMIT = re.compile(r"[0-9a-f]{64}"), re.compile(r"[0-9a-f]{40}")
 # The states. Only the first two are ever green on the page.
 STATES = {
     "checked": "This build worked it out from the bytes.",
-    "repeated": "Someone other than the author did it again, with the same result.",
-    "recorded": "The author's own run says so. Nobody else has repeated it.",
+    "repeated": "Someone other than the author did it again, and what they wrote names the commit, the receipt and the program by hash.",
+    "recorded": "The author's own run says so. If someone else says they repeated it, no pinned evidence shows it.",
     "observed": "Read once, on the date shown. It may have changed since.",
     "refuted": "It was checked and it is false.",
     "unknown": "The evidence doesn't say.",
@@ -112,7 +115,19 @@ def read_json(raw):
 
 
 def evidence(path, raw_sha, commit, size=None, repository=REPO):
-    return {"path": path, "sha256": raw_sha, "bytes": size, "url": f"https://github.com/{repository}/blob/{commit}/{path}"}
+    """`served` is True if this site has the exact bytes: the file itself, or its copy in the archive if it has changed."""
+    return {"path": path, "sha256": raw_sha, "bytes": size, "url": f"https://github.com/{repository}/blob/{commit}/{path}",
+            "served": repository == REPO and size is not None and size <= MOST}
+
+
+def moved(rows):
+    """The files that the site serves and that have changed since their commit: SHA-256 -> bytes, from the git history."""
+    out = {}
+    for e in (e for p in rows for e in p["evidence"] if e["served"]):
+        now = ROOT / e["path"]
+        if not now.is_file() or now.is_symlink() or sha(now.read_bytes()) != e["sha256"]:
+            out[e["sha256"]] = git("show", f"{e['url'].split('/')[6]}:{e['path']}").stdout
+    return out
 
 
 def status(**known):
@@ -124,7 +139,7 @@ def status(**known):
 
 
 def passport(adapter, key, title, kind, track, claim, result, author, revision, files, state, limits, *, network=None, artifact=None,
-             source=None, obligations=(), assumptions=(), tool=None, commands=(), checks=(), runs=(), deployment=None, as_of=None):
+             source=None, replay=None, obligations=(), assumptions=(), tool=None, commands=(), checks=(), runs=(), deployment=None, as_of=None):
     if not files and adapter != "catalog":
         raise ValueError(f"{key}: no evidence")
     # The ID covers what the evidence is, not who has checked it since. A link stays good when someone repeats it.
@@ -134,7 +149,7 @@ def passport(adapter, key, title, kind, track, claim, result, author, revision, 
             "title": title, "kind": kind, "track": track, "network": network, "as_of": as_of, "author": author, "claim": claim,
             "result": result, "revision": revision, "source": source, "artifact": artifact, "status": state,
             "obligations": list(obligations), "assumptions": list(assumptions), "tool": tool or {}, "evidence": files,
-            "commands": list(commands), "checks": list(checks), "runs": list(runs), "deployment": deployment,
+            "commands": list(commands), "checks": list(checks), "runs": list(runs), "replay": replay, "deployment": deployment,
             "not_shown": [*limits, *ALWAYS]}
 
 
@@ -151,6 +166,44 @@ def runs_for(book, raw_sha, key):
     """Reruns by the author, only while the evidence still has the bytes that they were about."""
     return [{k: r[k] for k in ("at", "by", "command", "found", "tool")} for r in book["runs"]
             if r["evidence_sha256"] == raw_sha and r["key"] == key]
+
+
+REPLAY = {"record", "revision", "receipts", "artifact_sha256", "by", "review_url", "review_sha256", "tools", "platform", "matched", "scope", "withdrawn"}
+REVIEW = {"schema", "id", "url", "login", "created_at", "updated_at", "body"}
+
+
+def replay_for(data, r):
+    """The replay of one catalog record that policy 1 accepts, or None.
+
+    A name and an outcome in the catalog are a claim. This needs what the reviewer wrote, kept here by its hash: from
+    their own account, never edited, and naming the full commit, every pinned receipt and the program. An entry that
+    doesn't fit its record stops the build, so nothing goes green by a mistake.
+    """
+    found = [x for x in data["replays"] if x["record"] == r["id"]]
+    if not found:
+        return None
+    x, why = found[0], f"{REPLAYS}: {r['id']}"
+    if len(found) != 1 or set(x) != REPLAY:
+        raise ValueError(f"{why}: wrong fields")
+    if r["id"] in LEAN | BYTES or r["kind"] in ("proof", "counterexample"):
+        raise ValueError(f"{why}: a proof also needs its theorem and axioms pinned, which policy 1 has no place for")
+    if not x["receipts"] or x["revision"] != r["revision"] or sorted(x["receipts"]) != sorted(y["sha256"] for y in r["receipts"]):
+        raise ValueError(f"{why}: it is about another commit or other receipts")
+    if not all(SHA.fullmatch(h) for h in (*x["receipts"], x["artifact_sha256"], x["review_sha256"])) or not COMMIT.fullmatch(x["revision"]):
+        raise ValueError(f"{why}: not a hash")
+    if x["by"].lower() == r["author"].lower() or not any(
+            (c["by"], c["url"], c["outcome"]) == (x["by"], x["review_url"], "same_result") for c in r["checks"]):
+        raise ValueError(f"{why}: the record has no such check by someone else")
+    raw = (ROOT / ARCHIVE / x["review_sha256"]).read_bytes()
+    review = read_json(raw)
+    if sha(raw) != x["review_sha256"] or set(review) != REVIEW or review["schema"] != "crust/github-comment/v1":
+        raise ValueError(f"{why}: the review isn't the pinned one")
+    if (review["login"], review["url"]) != (x["by"], x["review_url"]) or review["created_at"] != review["updated_at"]:
+        raise ValueError(f"{why}: another account wrote the review, or it was edited")
+    needs = [x["revision"], *x["receipts"], x["artifact_sha256"], x["platform"], *x["tools"], *x["matched"]]
+    if not x["tools"] or not x["matched"] or not x["scope"] or not all(n and n in review["body"] for n in needs):
+        raise ValueError(f"{why}: the review doesn't say all of that")
+    return {**x, "at": review["created_at"], "bytes": len(raw)}
 
 
 def reading(book, name, elf_sha):
@@ -295,6 +348,11 @@ def from_catalog(book):
     data = read_json((ROOT / "site/evidence-catalog.json").read_bytes())
     if data.get("schema") != "crust/evidence-catalog/v1":
         raise ValueError("evidence-catalog.json: unknown format")
+    replays = book["replays"]
+    if set(replays) != {"schema", "policy", "replays"} or (replays["schema"], replays["policy"]) != ("crust/passport-replays/v1", 1):
+        raise ValueError(f"{REPLAYS}: unknown format")
+    if {x["record"] for x in replays["replays"]} - {r["id"] for r in data["records"]}:
+        raise ValueError(f"{REPLAYS}: no such record")
     for r in data["records"]:
         key, proof, local = r["id"], r["kind"] in ("proof", "counterexample"), r["repository"] == REPO
         files, matched = [], []
@@ -307,9 +365,17 @@ def from_catalog(book):
             files.append(evidence(x["path"], x["sha256"], r["revision"], len(shown.stdout) if ok else None, r["repository"]))
         again = [c for c in r["checks"] if c["by"].lower() != r["author"].lower()]
         who = ", ".join(sorted({c["by"] for c in again}))
-        full = any(c["outcome"] == "same_result" for c in again)
-        said = "repeated" if full else "recorded"
-        by = f"The record says so. Repeated by {who}." if full else "The record says so."
+        claimed = ", ".join(sorted({c["by"] for c in again if c["outcome"] == "same_result"}))
+        replay = replay_for(replays, r)
+        said, by = "recorded", "The record says so." + (f" {claimed} says it repeated, but nothing pins what was run." if claimed else "")
+        if replay and replay["withdrawn"]:
+            second = ("unknown", f"The replay by {replay['by']} was withdrawn: {replay['withdrawn']}")
+        elif replay:
+            second = ("repeated", f"By {replay['by']} on {replay['platform']}. Their review names the commit, the receipt and the program by hash.")
+        elif claimed:
+            second = ("unknown", f"{claimed} says so in a linked comment. It doesn't pin the commit, the receipt and the program, so it doesn't count here.")
+        else:
+            second = ("unknown", f"{who} reviewed it or repeated a part.") if again else ("not_run", "Only the author has run it.")
         unsure = ("unknown", "The record doesn't say which kind of proof it is.") if proof else ("not_applicable", "It isn't a proof.")
         kernel = ("refuted", "Lean showed that the rule is false.") if key == "EV-0002" else (said, by) if key in LEAN else \
             ("not_applicable", "The proof is on the compiled bytes.") if key in BYTES else unsure
@@ -323,11 +389,10 @@ def from_catalog(book):
                    ("not_run", "The record pins no receipt file.") if not files else ("unknown", "The file is in another repository."),
                    kernel_checked_model=kernel, executable_checked=exact,
                    runtime_replayed=(said, by) if key in VM else ("unknown", "Read the result for what ran."),
-                   independently_replayed=("repeated", f"By {who}.") if full else
-                   ("unknown", f"{who} reviewed it or repeated a part.") if again else ("not_run", "Only the author has run it."),
+                   independently_replayed=second,
                    authenticated_state=NO_CHAIN),
             [r["limit"]], source={"path": r["source"].split("/", 7)[-1], "url": r["source"], "sha256": None},
-            checks=r["checks"], commands=[f"git show {r['revision']}:{f['path']} | sha256sum" for f in files] if local else [])
+            checks=r["checks"], replay=replay, commands=[f"git show {r['revision']}:{f['path']} | sha256sum" for f in files] if local else [])
 
 
 ADAPTERS = (from_sets, from_programs, from_finance, from_files, from_catalog)
@@ -339,6 +404,7 @@ def build():
     book = read_json((ROOT / RUNS).read_bytes())
     if book.get("schema") != "crust/passport-runs/v1":
         raise ValueError(f"{RUNS}: unknown format")
+    book["replays"] = read_json((ROOT / REPLAYS).read_bytes())
     rows = [p for adapter in ADAPTERS for p in adapter(book)]
     if len({p["id"] for p in rows}) != len(rows) or set(REVOKED) - {p["id"] for p in rows}:
         raise ValueError("two passports share an ID, or a revoked one is missing")
@@ -346,21 +412,46 @@ def build():
             "revoked": REVOKED, "note": "A passport is a reading aid. It is not an audit, a certificate or a signature."}
 
 
-def encoded():
-    return json.dumps(build(), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace('{"id":', '\n{"id":') + "\n"
+def archived(data):
+    """What the archive must hold, and nothing else: moved files and pinned reviews. SHA-256 -> bytes."""
+    reviews = [p["replay"]["review_sha256"] for p in data["passports"] if p["replay"]]
+    return {**moved(data["passports"]), **{h: (ROOT / ARCHIVE / h).read_bytes() for h in reviews}}
+
+
+def live(data, repo):
+    for x in (p["replay"] for p in data["passports"] if p["replay"]):
+        got = subprocess.run(["gh", "api", f"repos/{repo}/issues/comments/{x['review_url'].rsplit('-', 1)[1]}"], capture_output=True)
+        if got.returncode:
+            sys.exit(f"{x['record']}: the review couldn't be read. {got.stderr.decode().strip()[:200]}")
+        now, kept = json.loads(got.stdout), read_json((ROOT / ARCHIVE / x["review_sha256"]).read_bytes())
+        if [now.get(k) for k in ("id", "html_url", "updated_at", "body")] != [kept[k] for k in ("id", "url", "updated_at", "body")] or now["user"]["login"] != kept["login"]:
+            sys.exit(f"{x['record']}: GitHub doesn't have that review as it is pinned here")
+        print(f"{x['record']}: the review by {x['by']} is the same on GitHub")
+
+
+def encoded(data=None):
+    return json.dumps(data or build(), ensure_ascii=False, separators=(",", ":"), allow_nan=False).replace('{"id":', '\n{"id":') + "\n"
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--check", action="store_true")
-    text = encoded()
-    if parser.parse_args().check:
+    parser.add_argument("--live", nargs="?", const=REPO, metavar="OWNER/NAME")
+    args, data = parser.parse_args(), build()
+    text, keep, folder = encoded(data), archived(data), ROOT / ARCHIVE
+    if args.live:
+        live(data, args.live)
+    if args.check:
         if not OUT.exists() or OUT.read_text(encoding="utf-8") != text:
             sys.exit("site/proofs.json is stale. Run python3 scripts/proof_explorer.py")
-        print("site/proofs.json is up to date")
+        if {f.name: f.read_bytes() for f in folder.iterdir()} != keep:
+            sys.exit(f"{ARCHIVE} is stale. Run python3 scripts/proof_explorer.py")
+        print(f"site/proofs.json and the {len(keep)} archived files are up to date")
     else:
+        for name, raw in keep.items():
+            (folder / name).write_bytes(raw)
         OUT.write_text(text, encoding="utf-8")
-        print(f"wrote {OUT.relative_to(ROOT)}: {text.count(chr(10) + '{')} passports, {len(text):,} bytes")
+        print(f"wrote {OUT.relative_to(ROOT)}: {text.count(chr(10) + '{')} passports, {len(text):,} bytes, {len(keep)} archived files")
 
 
 if __name__ == "__main__":

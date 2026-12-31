@@ -31,13 +31,31 @@ There is no score and no `verified: true`. Each passport has eight checks, and e
 | State | Meaning |
 |---|---|
 | `checked` | This build worked it out from the bytes |
-| `repeated` | Someone other than the author did it again, with the same result |
-| `recorded` | The author's own run says so. Never green |
+| `repeated` | Someone other than the author did it again, and their own words name the commit, the receipt and the program by hash |
+| `recorded` | The author's own run says so. Never green, also when someone says they repeated it |
 | `observed` | Read once, on a date |
 | `refuted` | Checked, and false |
 | `unknown`, `not_run`, `not_applicable` | Not stated, not done, or makes no sense here |
 
 Nobody can write a state into a source file. A changed receipt, an unknown format, a repeated key or a check that has no reason stops the build.
+
+## What makes a rerun green
+
+A name and `same_result` in the evidence catalog are a claim, so they change no status. `evidence/passports/replays.json` holds the replays that count, under policy 1. An entry must have all of this, or the build stops:
+
+- The same commit and the same receipt hashes as its record.
+- A review by another account, which the record links to. A copy of the comment is in the archive under its SHA-256, and it was never edited.
+- The review itself names the full commit, every receipt hash, the program's hash, the tools with their versions, the platform, and each matched result.
+
+Policy 1 has no place for a theorem and its axioms, so it accepts no Lean or byte proof. A withdrawn entry keeps its review and stops being green.
+
+One replay passes today: EV-0017, by TANGJIE-0212 on macOS. The linked comments for the other records stay on the page as reports. To compare the copy with GitHub:
+
+```bash
+python3 scripts/proof_explorer.py --live
+```
+
+The policy trusts GitHub for who wrote a comment and when. It doesn't show that the person told the truth, so only rerunning it yourself does that.
 
 ## IDs
 
@@ -45,10 +63,10 @@ The ID is a SHA-256 over the adapter, the name, the commit, the evidence hashes 
 
 ## Receipts
 
-`GET /api/proofs/receipt/<sha256>` sends the original bytes of a file that the page lists. It takes no path or URL, and it sends nothing if the file no longer has that hash. The page can hash the download in your browser. That identifies the file; it doesn't rerun a proof.
+`GET /api/proofs/receipt/<sha256>` sends the original bytes of a file that the page lists. It takes no path or URL. If a file has changed since its commit, the exact old bytes come from `evidence/passports/archive`, where each file is named by its SHA-256. The script fills that folder from the git history and `--check` refuses anything extra in it, so the server needs no history. A file in another repository has a link and no download. The page can hash the download in your browser. That identifies the file; it doesn't rerun a proof.
 
 ## Not here yet
 
 - Drafts have no passport until they are merged. They are listed as waiting, without a status.
 - A command that makes and rechecks a passport offline, submissions, and the pages for other products.
-- Every rerun so far, except those in the evidence catalog, is by the author.
+- A policy for repeated proofs, with the theorem, its axioms and the checker's version. Until then no proof is shown as repeated.
