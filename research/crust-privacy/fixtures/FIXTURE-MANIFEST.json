@@ -1,0 +1,10 @@
+{
+  "files": {
+    "synthetic_vectors.json": {
+      "bytes": 12945,
+      "sha256": "87ae3b40c1f1caa4e18a8d24683f45250d0101d69b45307751427bb63675fbc8"
+    }
+  },
+  "policy": "Synthetic fictional vectors only. Zero real keys, zero Helius example keys/program IDs.",
+  "schema_version": "crust/privacy-fixture-manifest/v1"
+}

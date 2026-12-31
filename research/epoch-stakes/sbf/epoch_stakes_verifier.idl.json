@@ -1,0 +1,298 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "epoch_stakes_verifier",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open_snapshot",
+      "discriminator": [
+        40,
+        146,
+        134,
+        77,
+        162,
+        196,
+        95,
+        140
+      ],
+      "accounts": [
+        {
+          "name": "v",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "epoch",
+          "type": "u64"
+        },
+        {
+          "name": "total_stake",
+          "type": "u64"
+        },
+        {
+          "name": "expected_count",
+          "type": "u64"
+        },
+        {
+          "name": "raw_len",
+          "type": "u64"
+        },
+        {
+          "name": "padding_nonzero",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "check_entry",
+      "discriminator": [
+        7,
+        73,
+        3,
+        72,
+        132,
+        16,
+        7,
+        36
+      ],
+      "accounts": [
+        {
+          "name": "v",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "stake",
+          "type": "u64"
+        },
+        {
+          "name": "key_lt_prev",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "finalize_snapshot",
+      "discriminator": [
+        164,
+        5,
+        101,
+        146,
+        139,
+        235,
+        67,
+        48
+      ],
+      "accounts": [
+        {
+          "name": "v",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "claimed_slow_idx",
+          "type": "u64"
+        },
+        {
+          "name": "claimed_super_idx",
+          "type": "u64"
+        },
+        {
+          "name": "claimed_fast_idx",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "SnapshotVerifier",
+      "discriminator": [
+        149,
+        182,
+        169,
+        152,
+        84,
+        206,
+        178,
+        156
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "SnapshotVerifier",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "epoch",
+            "type": "u64"
+          },
+          {
+            "name": "total_stake",
+            "type": "u64"
+          },
+          {
+            "name": "expected_count",
+            "type": "u64"
+          },
+          {
+            "name": "raw_len",
+            "type": "u64"
+          },
+          {
+            "name": "padding_nonzero",
+            "type": "u64"
+          },
+          {
+            "name": "seen",
+            "type": "u64"
+          },
+          {
+            "name": "cum_stake",
+            "type": "u64"
+          },
+          {
+            "name": "last_stake",
+            "type": "u64"
+          },
+          {
+            "name": "ag_slow_target",
+            "type": "u64"
+          },
+          {
+            "name": "super_target",
+            "type": "u64"
+          },
+          {
+            "name": "ag_fast_target",
+            "type": "u64"
+          },
+          {
+            "name": "ag_slow_idx",
+            "type": "u64"
+          },
+          {
+            "name": "super_idx",
+            "type": "u64"
+          },
+          {
+            "name": "ag_fast_idx",
+            "type": "u64"
+          },
+          {
+            "name": "ag_slow_set",
+            "type": "u64"
+          },
+          {
+            "name": "super_set",
+            "type": "u64"
+          },
+          {
+            "name": "ag_fast_set",
+            "type": "u64"
+          },
+          {
+            "name": "finalized",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: expected_count >= 1 && expected_count <= 65535"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: total_stake >= 1"
+    },
+    {
+      "code": 6002,
+      "name": "Require6002",
+      "msg": "required: raw_len >= used_bytes(expected_count)"
+    },
+    {
+      "code": 6003,
+      "name": "Require6003",
+      "msg": "required: padding_nonzero == 0"
+    },
+    {
+      "code": 6004,
+      "name": "Require6004",
+      "msg": "required: v.finalized == 0"
+    },
+    {
+      "code": 6005,
+      "name": "Require6005",
+      "msg": "required: v.seen < v.expected_count"
+    },
+    {
+      "code": 6006,
+      "name": "Require6006",
+      "msg": "required: stake > 0"
+    },
+    {
+      "code": 6007,
+      "name": "Require6007",
+      "msg": "required: key_lt_prev <= 1"
+    },
+    {
+      "code": 6008,
+      "name": "Require6008",
+      "msg": "required: v.seen == 0 || stake < v.last_stake || (stake == v.last_stake && key_lt_prev == 1)"
+    },
+    {
+      "code": 6009,
+      "name": "Require6009",
+      "msg": "required: stake <= v.total_stake - v.cum_stake"
+    },
+    {
+      "code": 6010,
+      "name": "Require6010",
+      "msg": "required: v.finalized == 0"
+    },
+    {
+      "code": 6011,
+      "name": "Require6011",
+      "msg": "required: v.seen == v.expected_count"
+    },
+    {
+      "code": 6012,
+      "name": "Require6012",
+      "msg": "required: v.cum_stake == v.total_stake"
+    },
+    {
+      "code": 6013,
+      "name": "Require6013",
+      "msg": "required: v.ag_slow_set == 1 && v.super_set == 1 && v.ag_fast_set == 1"
+    },
+    {
+      "code": 6014,
+      "name": "Require6014",
+      "msg": "required: claimed_slow_idx == v.ag_slow_idx"
+    },
+    {
+      "code": 6015,
+      "name": "Require6015",
+      "msg": "required: claimed_super_idx == v.super_idx"
+    },
+    {
+      "code": 6016,
+      "name": "Require6016",
+      "msg": "required: claimed_fast_idx == v.ag_fast_idx"
+    }
+  ]
+}

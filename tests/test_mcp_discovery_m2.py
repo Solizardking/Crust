@@ -58,6 +58,12 @@ class RegistryTests(Base):
         EVIDENCE_TOOLS = {
             "crust_oracle_status", "crust_observer_status", "crust_validator_capabilities",
             "crust_launchpad_status", "crust_developer_leaderboard", "crust_market_overview",
+            "crust_stack_evidence", "crust_perps_evidence", "crust_verification_catalog",
+            "crust_artifact_integrity", "crust_program_proof_lookup", "crust_verification_workflow",
+            "crust_capabilities", "crust_stack_status", "crust_epoch_stakes_evidence", "crust_ecosystem_discovery",
+            "crust_verification_targets", "crust_program_evidence", "crust_verify_receipt", "crust_lean_check_receipt",
+            "crust_verify_solana_program", "crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact",
+            "crust_index_status", "crust_index_get_block", "crust_index_get_transaction", "crust_index_get_program_activity", "crust_index_verify_query", "crust_index_get_checkpoint",
         }
         self.assertEqual(names - M1_AND_EARLIER, {"crust_compiler_info", "crust_launch_discovery", "crust_amm_pool", "crust_amm_quote", "crust_amm_build"} | EVIDENCE_TOOLS)
         specs = {t["name"]: t for t in toolchain.TOOLS}

@@ -1,4 +1,5 @@
 import CrustEpochStakes.Model
+import CrustEpochStakes.Refinement
 
 #print axioms CrustEpochStakes.canonical_nodup_keys
 #print axioms CrustEpochStakes.canonical_nodup
@@ -23,3 +24,8 @@ import CrustEpochStakes.Model
 #print axioms CrustEpochStakes.rollover_refuses_empty
 #print axioms CrustEpochStakes.rollover_consecutive_rotates
 #print axioms CrustEpochStakes.rollover_skipped_zeroes_previous
+#print axioms CrustEpochStakes.sbf_agSlowTarget_eq
+#print axioms CrustEpochStakes.sbf_superTarget_eq
+#print axioms CrustEpochStakes.sbf_agFastTarget_eq
+#print axioms CrustEpochStakes.sbfRunEntries_invariants
+#print axioms CrustEpochStakes.sbf_accepted_refines_model

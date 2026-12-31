@@ -101,6 +101,15 @@ class MCPOAuthTests(unittest.TestCase):
             if method == "tools/call":
                 self.assertFalse(result["result"]["isError"])
 
+    def test_new_verification_tools_require_oauth(self):
+        body = {"jsonrpc": "2.0", "id": 42, "method": "tools/call",
+                "params": {"name": "crust_verification_catalog", "arguments": {}}}
+        self.assertEqual(self.request(body=body)[0], 401)
+        status, obj, _ = self.request(token=self.token(), body=body)
+        self.assertEqual(status, 200)
+        self.assertFalse(obj["result"]["isError"])
+        self.assertFalse(obj["result"]["structuredContent"]["proof_executed"])
+
     def test_concurrent_stateless(self):
         token = self.token()
         with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:

@@ -1,0 +1,6 @@
+[package]
+name = "crust-epoch-stakes-diff"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Clean-room Rust differential verifier for Crust Epoch-Stakes ABI (zero upstream code copied)"

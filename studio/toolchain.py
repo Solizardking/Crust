@@ -307,15 +307,32 @@ TOOLS += farm_preview.tools()
 TOOLS += imp_preview.tools()
 from studio import amm_tools, discovery_preview, evidence_mcp
 TOOLS += amm_tools.tools(_tool)
+from studio import verification_mcp
+VERIFICATION_TOOLS = frozenset(t["name"] for t in verification_mcp.tools(_tool))
+TOOLS += verification_mcp.tools(_tool)
+from studio import mcp2_catalog
+TOOLS += mcp2_catalog.tools(_tool)
+from studio import formal_verify_mcp
+TOOLS += formal_verify_mcp.tools(_tool)
+from studio import indexer_mcp
+TOOLS += indexer_mcp.tools(_tool)
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile",
-                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview"})
+                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview", "crust_perps_evidence"})
 
 
 def call_tool(name: str, args: dict) -> dict:
     spec = next(t for t in TOOLS if t["name"] == name)["inputSchema"]
     if set(args) - set(spec["properties"]) or set(spec["required"]) - set(args):
         raise ValueError("Unexpected or missing arguments for " + name + ".")
+    if name in VERIFICATION_TOOLS:
+        return verification_mcp.call(name, args)
+    if name in ("crust_capabilities", "crust_stack_status", "crust_epoch_stakes_evidence", "crust_ecosystem_discovery"):
+        return mcp2_catalog.call(name, args)
+    if name in ("crust_verification_targets", "crust_program_evidence", "crust_verify_receipt", "crust_lean_check_receipt", "crust_verify_solana_program", "crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact"):
+        return formal_verify_mcp.call(name, args)
+    if name.startswith("crust_index_"):
+        return indexer_mcp.call(name, args)
     if name == "crust_evidence":
         from studio import research_registry
         return research_registry.evidence(args)
