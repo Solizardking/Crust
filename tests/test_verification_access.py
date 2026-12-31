@@ -133,7 +133,7 @@ class LocalTests(Server):
         status, job = self.ask("POST", JOBS, {"target_id": "sbpf-hello"}, **self.own())
         self.assertEqual((status, job["state"]), (201, "queued"))
         self.assertFalse(any(job["verification_layers"].values()))
-        self.assertFalse(job["worker"]["connected"] or job["worker_requirements"]["enforced_now"])
+        self.assertFalse(job["worker"]["connected"])
         self.assertNotIn("principal", job)
         seen = self.tool("crust_verify_job_status", {"job_id": job["job_id"]})["structuredContent"]
         self.assertEqual(seen, job)

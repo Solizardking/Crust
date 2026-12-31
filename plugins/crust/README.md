@@ -54,9 +54,9 @@
   | `crust_verify_receipt` | Compare the hash in a receipt JSON with the pinned target and with a fresh build. A match identifies the bytes; it proves nothing about them. |
   | `crust_lean_check_receipt` | Inspect and optionally run the Lean 4 kernel over a curated pinned Lean target, rejecting sorry/admit/native_decide and reporting #print axioms. |
   | `crust_verify_solana_program` | Check a known catalog Solana program against its pinned ELF receipt; unknown targets or ELFs return unsupported with local verification workflow. |
-  | `crust_verify_prepare` | Local Studio only: record a verification job for a curated target. No worker is connected yet, so nothing is run or checked. |
+  | `crust_verify_prepare` | Local Studio only: record a verification job for a curated target. It runs only where the owner started Studio with --verify-worker; until then nothing is checked. |
   | `crust_verify_job_status` | Local Studio only: read one of your verification jobs. A queued job has checked nothing. |
-  | `crust_verify_artifact` | Local Studio only: read the recorded request of one of your verification jobs. It is not a proof. |
+  | `crust_verify_artifact` | Local Studio only: read the recorded request or the run manifest of one of your verification jobs. Neither is a proof by itself. |
   | `crust_index_status` | Read-only status, covered slot range, dataset Merkle root, excluded simulation count, and honest limitations for the Crust Lean Indexer. |
   | `crust_index_get_block` | Fetch an indexed block by slot with Merkle inclusion witness, distinguishing indexed vs slot_skip_gap vs outside_covered_range. |
   | `crust_index_get_transaction` | Fetch an indexed transaction by 64-byte lowercase hex signature with block inclusion witness, or report excluded simulation refusal / missing. |

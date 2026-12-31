@@ -254,7 +254,7 @@ def tools(make_tool) -> list[dict]:
         ),
         make_tool(
             "crust_verify_prepare",
-            "Local Studio only: record a verification job for a curated target. No worker is connected yet, so nothing is run or checked.",
+            "Local Studio only: record a verification job for a curated target. It runs only where the owner started Studio with --verify-worker; until then nothing is checked.",
             {
                 "target_id": {"type": "string", "enum": sorted(TARGETS), "description": "Curated target ID."},
                 "check_kind": {"type": "string", "enum": ["receipt_reproof", "lean_kernel", "elf_abi_check"], "description": "Bounded check kind."},
@@ -271,7 +271,7 @@ def tools(make_tool) -> list[dict]:
         ),
         make_tool(
             "crust_verify_artifact",
-            "Local Studio only: read the recorded request of one of your verification jobs. It is not a proof.",
+            "Local Studio only: read the recorded request or the run manifest of one of your verification jobs. Neither is a proof by itself.",
             {
                 "artifact_id": {"type": "string", "description": "Content-addressed artifact ID (sha256:...)."},
             },

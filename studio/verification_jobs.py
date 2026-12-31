@@ -1,8 +1,8 @@
 """Verification jobs of a local Studio: a bounded list in memory.
 
-**No worker runs these jobs yet.** A job is a recorded request, and none of its checks count as done.
-``WORKER_REQUIREMENTS`` says what a worker must enforce before one may be connected; it is not a
-description of something that is enforced today.
+A job is a recorded request, and none of its checks count as done. Jobs run only where the owner started
+Studio with ``--verify-worker``: one at a time, in ``studio.isolated``. A layer becomes true only from the
+result of such a run, and the manifest says exactly what was run and which walls were tried.
 
 The caller comes from the server (``studio.caller``), never from a request.
 """
@@ -23,23 +23,10 @@ TRANSITIONS = {
     "running": frozenset({"verified_scoped", "disproved", "refused", "timeout", "unavailable", "cancelled"}),
 }
 VALID_STATES = frozenset(TRANSITIONS).union(*TRANSITIONS.values())
-WORKER = {"connected": False, "note": "No worker is connected. Nothing has been checked by this job."}
+NO_WORKER = {"connected": False, "note": "No worker is connected. Nothing has been checked by this job."}
 
-WORKER_REQUIREMENTS = {
-    "enforced_now": False,
-    "network": "none",
-    "read_only_root": True,
-    "host_mounts": "none",
-    "secrets": "none",
-    "max_cpu_seconds": 30,
-    "max_memory_mb": 512,
-    "max_wall_seconds": 45,
-    "max_output_bytes": 262_144,
-    "note": "Requirements for a future worker, not a sandbox that exists. Lean tactics can run any code; "
-            "a text filter is not a sandbox.",
-}
 LAYERS = ("source_identity", "theorem_statement", "lean_kernel", "lowering_refinement",
-          "elf_correspondence", "runtime_parity", "deployment_readback")
+          "elf_correspondence", "elf_proof", "runtime_parity", "deployment_readback")
 
 MAX_ACTIVE, MAX_JOBS = 10, 200          # one caller's open jobs; all jobs that are kept
 RETENTION_SECONDS = 3600
@@ -65,7 +52,9 @@ class VerificationJobManager:
     def __init__(self, max_active: int = MAX_ACTIVE, max_jobs: int = MAX_JOBS, clock=time.monotonic):
         self._lock = threading.Lock()
         self._max_active, self._max_jobs, self._clock = max_active, max_jobs, clock
-        self._jobs: dict[str, dict] = {}         # id -> {"owner", "made", "job", "artifact"}
+        self._jobs: dict[str, dict] = {}         # id -> {"owner", "made", "job", "artifacts", "stop"}
+        self._runner = None                      # runner(target_id, check_kind, stop) -> result
+        self._work = threading.Condition(self._lock)
 
     @staticmethod
     def _owner(caller: Caller) -> str:
@@ -74,7 +63,60 @@ class VerificationJobManager:
     def _expire(self) -> None:
         old = self._clock() - RETENTION_SECONDS
         for job_id in [k for k, row in self._jobs.items() if row["made"] < old]:
-            del self._jobs[job_id]
+            self._jobs.pop(job_id)["stop"].set()
+
+    def connect(self, runner) -> None:
+        """Run the queued jobs one after another, each at most once. Only the server's start-up calls this."""
+        with self._lock:
+            if self._runner is not None:
+                raise RuntimeError("A worker is already connected.")
+            self._runner = runner
+        threading.Thread(target=self._serve, name="verification-worker", daemon=True).start()
+
+    def _serve(self) -> None:
+        while True:
+            with self._work:
+                row = next((r for r in self._jobs.values() if r["job"]["state"] == "queued"), None)
+                if row is None:
+                    self._work.wait()
+                    continue
+                job = row["job"]
+                job["worker"]["note"] = "Running. Nothing has been checked yet."
+                self._move(job, "running", "Running in the isolated worker.")
+            self._finish(row, *self._run(job["target_id"], job["check_kind"], row["stop"]))
+
+    def _run(self, target_id, check_kind, stop):
+        from studio.isolated import TooMuch, Unavailable
+        try:
+            result = self._runner(target_id, check_kind, stop)
+            state, reason, layers = result["state"], result["reason"], set(result["layers"])
+            if state not in TRANSITIONS["running"] or state == "cancelled" or type(reason) is not str or not layers <= set(LAYERS):
+                raise ValueError
+            return state, reason, layers, result
+        except TooMuch as exc:
+            return "timeout", str(exc), set(), None
+        except Unavailable as exc:
+            return "unavailable", str(exc), set(), None
+        except Exception:                                   # no detail: it may name a path of this machine
+            return "unavailable", "The worker failed. Nothing is concluded.", set(), None
+
+    def _finish(self, row, state, reason, layers, result) -> None:
+        with self._lock:
+            job = row["job"]
+            if job["state"] != "running":                   # cancelled meanwhile: its result does not count
+                return
+            if result is not None:
+                payload = {"schema": "crust/verification-manifest/v1", "target_id": job["target_id"],
+                           "check_kind": job["check_kind"], "result": result}
+                manifest = {"schema": "crust/verification-artifact/v2", "kind": "manifest", "is_proof": False,
+                            "artifact_id": "sha256:" + _canonical_sha256(payload), "retention_seconds": RETENTION_SECONDS,
+                            "created_at": _now_iso(), "payload": payload,
+                            "note": "This Studio's own record of what it ran. The hash names it; it does not make it true."}
+                row["artifacts"].append(manifest)
+                job["manifest_artifact_id"] = manifest["artifact_id"]
+            job["verification_layers"].update(dict.fromkeys(layers if state == "verified_scoped" else (), True))
+            job["worker"].pop("note", None)
+            self._move(job, state, reason)
 
     def _find(self, caller: Caller, job_id) -> dict:
         owner = self._owner(caller)
@@ -94,9 +136,9 @@ class VerificationJobManager:
             raise ValueError("Unsupported check_kind.")
         if target_id not in CHECKS[check_kind]:
             raise ValueError(f"{check_kind} does not apply to {target_id}.")
-        payload = {"target_id": target_id, "check_kind": check_kind,
-                   "worker_requirements_sha256": _canonical_sha256(WORKER_REQUIREMENTS)}
+        payload = {"target_id": target_id, "check_kind": check_kind}
         artifact_id = "sha256:" + _canonical_sha256(payload)
+        worker = dict(NO_WORKER) if self._runner is None else {"connected": True, "note": "Waiting for the isolated worker. Nothing has been checked yet."}
         now, job_id = _now_iso(), f"vj_{uuid.uuid4().hex}"
         job = {
             "schema": "crust/verification-job/v2",
@@ -104,12 +146,12 @@ class VerificationJobManager:
             "target_id": target_id,
             "check_kind": check_kind,
             "state": "queued",
-            "reason": WORKER["note"],
+            "reason": worker["note"],
             "created_at": now,
             "updated_at": now,
-            "worker": dict(WORKER),
-            "worker_requirements": dict(WORKER_REQUIREMENTS),
+            "worker": worker,
             "request_artifact_id": artifact_id,
+            "manifest_artifact_id": None,
             "verification_layers": dict.fromkeys(LAYERS, False),
         }
         artifact = {"schema": "crust/verification-artifact/v2", "artifact_id": artifact_id, "kind": "request",
@@ -121,7 +163,9 @@ class VerificationJobManager:
                 raise ValueError(f"Too many open jobs ({self._max_active}). Cancel one first.")
             if len(self._jobs) >= self._max_jobs:
                 raise ValueError("The job list is full. Try again later.")
-            self._jobs[job_id] = {"owner": owner, "made": self._clock(), "job": job, "artifact": artifact}
+            self._jobs[job_id] = {"owner": owner, "made": self._clock(), "job": job,
+                                  "artifacts": [artifact], "stop": threading.Event()}
+            self._work.notify()
             return copy.deepcopy(job)
 
     def get_job(self, caller: Caller, *, job_id: str) -> dict:
@@ -137,9 +181,11 @@ class VerificationJobManager:
     def cancel_job(self, caller: Caller, *, job_id: str) -> dict:
         """Cancelling a job that has ended changes nothing."""
         with self._lock:
-            job = self._find(caller, job_id)["job"]
+            row = self._find(caller, job_id)
+            job = row["job"]
             if job["state"] in TRANSITIONS:
                 self._move(job, "cancelled", "Cancelled by its caller.")
+                row["stop"].set()
             return copy.deepcopy(job)
 
     @staticmethod
@@ -155,11 +201,12 @@ class VerificationJobManager:
         with self._lock:
             self._expire()
             for row in self._jobs.values():
-                if row["owner"] == owner and row["artifact"]["artifact_id"] == artifact_id:
-                    return copy.deepcopy(row["artifact"])
+                for artifact in row["artifacts"] if row["owner"] == owner else ():
+                    if artifact["artifact_id"] == artifact_id:
+                        return copy.deepcopy(artifact)
         raise KeyError("Artifact not found.")
 
 
 DEFAULT_MANAGER = VerificationJobManager()
 
-__all__ = ["DEFAULT_MANAGER", "NotAllowed", "VerificationJobManager", "WORKER", "WORKER_REQUIREMENTS"]
+__all__ = ["DEFAULT_MANAGER", "NO_WORKER", "NotAllowed", "VerificationJobManager"]
