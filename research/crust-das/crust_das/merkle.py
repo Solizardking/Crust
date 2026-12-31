@@ -158,8 +158,8 @@ class SortedMerkleTree:
         inclusions = [self.inclusion_proof_at(i) for i in range(page_lo, page_hi)]
         prefix_left_boundary = self.inclusion_proof_at(lo - 1) if lo > 0 else None
         prefix_right_boundary = self.inclusion_proof_at(hi) if hi < len(self.keys) else None
-        page_left_boundary = self.inclusion_proof_at(page_lo - 1) if page_lo > lo else prefix_left_boundary
-        page_right_boundary = self.inclusion_proof_at(page_hi) if page_hi < hi else prefix_right_boundary
+        # When the range reaches the end of the tree, the last leaf shows that nothing comes after it.
+        last_leaf = self.inclusion_proof_at(len(self.keys) - 1) if self.keys and hi == len(self.keys) else None
 
         return {
             "kind": "prefix_range",
@@ -175,15 +175,26 @@ class SortedMerkleTree:
             "inclusions": inclusions,
             "prefix_left_boundary": prefix_left_boundary,
             "prefix_right_boundary": prefix_right_boundary,
-            "page_left_boundary": page_left_boundary,
-            "page_right_boundary": page_right_boundary,
+            "last_leaf": last_leaf,
         }
 
 
+def _is_index(value: Any) -> bool:
+    return type(value) is int and 0 <= value < 2**63
+
+
 def verify_inclusion(proof: dict[str, Any], expected_root_hex: str) -> tuple[bool, str]:
+    """Check one leaf, its index and, for the last leaf, the size of the tree.
+
+    The root does not commit to the size. It follows from the paths: a node is hashed with itself exactly
+    when it is the last of a level with an odd count, and two different nodes never have the same hash,
+    because keys are unique. So the path of leaf `tree_size - 1` fits no other size.
+    """
     try:
-        index = int(proof["index"])
-        tree_size = int(proof["tree_size"])
+        index = proof["index"]
+        tree_size = proof["tree_size"]
+        if not _is_index(index) or not _is_index(tree_size):
+            return False, "index and tree_size must be non-negative integers"
         if index < 0 or tree_size <= 0 or index >= tree_size:
             return False, "invalid index or tree_size"
         key = bytes.fromhex(proof["key_hex"])
@@ -200,11 +211,16 @@ def verify_inclusion(proof: dict[str, Any], expected_root_hex: str) -> tuple[boo
         if len(siblings) != expected_height:
             return False, f"unexpected sibling path length {len(siblings)} != {expected_height}"
         idx = index
+        level_size = tree_size
         for step in siblings:
             sib = bytes.fromhex(step["hash"])
             if len(sib) != 32:
                 return False, "sibling hash not 32 bytes"
             side = step["side"]
+            alone = idx % 2 == 0 and idx + 1 == level_size
+            if (sib == cur) != alone:
+                return False, "path does not fit the claimed tree_size"
+            level_size = (level_size + 1) // 2
             if idx % 2 == 0:
                 if side != "right":
                     return False, "sibling side mismatch for even index"
@@ -244,13 +260,13 @@ def verify_nonmembership(proof: dict[str, Any], expected_root_hex: str, expected
     tree_size = proof.get("tree_size")
     left = proof.get("left_neighbor")
     right = proof.get("right_neighbor")
-    if tree_size == 0:
+    if _is_index(tree_size) and tree_size == 0:
         if left is not None or right is not None:
             return False, "empty tree must not have neighbors"
         if expected_root_hex != hash_empty().hex():
             return False, "empty tree root mismatch"
         return True, "ok"
-    if not isinstance(tree_size, int) or tree_size < 0:
+    if not _is_index(tree_size):
         return False, "invalid tree_size"
     if left is None and right is None:
         return False, "non-empty tree nonmembership requires at least one boundary neighbor"
@@ -302,8 +318,8 @@ def verify_prefix_range(
     page_hi = proof.get("page_hi_index")
     total_matching = proof.get("total_matching")
     inclusions = proof.get("inclusions")
-    if not all(isinstance(x, int) for x in (tree_size, lo, hi, page_lo, page_hi, total_matching)):
-        return False, "non-integer range indices"
+    if not all(_is_index(x) for x in (tree_size, lo, hi, page_lo, page_hi, total_matching, expected_start_offset, expected_limit)):
+        return False, "range indices must be non-negative integers"
     if not isinstance(inclusions, list):
         return False, "inclusions must be list"
     if tree_size == 0:
@@ -355,6 +371,16 @@ def verify_prefix_range(
     if hi == tree_size:
         if right_b is not None:
             return False, "unexpected prefix_right_boundary when hi == tree_size"
+        last = proof.get("last_leaf")
+        if not isinstance(last, dict):
+            return False, "missing last_leaf when hi == tree_size"
+        ok, msg = verify_inclusion(last, expected_root_hex)
+        if not ok:
+            return False, f"last_leaf invalid: {msg}"
+        if last["index"] != tree_size - 1 or last["tree_size"] != tree_size:
+            return False, "last_leaf is not the last leaf of the tree"
+        if lo < hi and not bytes.fromhex(last["key_hex"]).startswith(expected_prefix):
+            return False, "last_leaf does not match the prefix"
     else:
         if right_b is None:
             return False, "missing prefix_right_boundary when hi < tree_size"

@@ -8,24 +8,19 @@ import sqlite3
 import threading
 from typing import Any
 
-from .decoders import (
-    DecodeError,
-    DecodedMint,
-    DecodedTokenAccount,
-    decode_spl_account,
-)
+from .decoders import classify_account
+from .audit import index_items
 from .event_log import AppendOnlyEventLog
 from .merkle import (
     SortedMerkleTree,
     compute_checkpoint_root,
 )
+from .projection import PRIMARY_FIELDS, index_entry
 from .schema import (
     AccountChangeEvent,
     Checkpoint,
     GapMarker,
     SCHEMA_VERSION,
-    SPL_TOKEN_2022_PROGRAM_ID,
-    SPL_TOKEN_PROGRAM_ID,
     SchemaError,
     VALID_TRUST_LEVELS,
     canonical_json_bytes,
@@ -47,24 +42,15 @@ class CrashInjectedError(RuntimeError):
     """Raised intentionally in crash-injection tests before atomic SQLite commit."""
 
 
-def _primary_record_bytes(row: dict[str, Any]) -> bytes:
-    """Canonical committed primary record for Merkle leaf hashing."""
-    return canonical_json_bytes(
-        {
-            "pubkey": row["pubkey"],
-            "owner": row["owner"],
-            "slot": row["slot"],
-            "session_id": row["session_id"],
-            "write_version": row["write_version"],
-            "lamports": int(row["lamports"]),
-            "executable": bool(row["executable"]),
-            "rent_epoch": int(row["rent_epoch"]),
-            "data_sha256": row["data_sha256"],
-            "is_tombstone": bool(row["is_tombstone"]),
-            "asset_kind": row["asset_kind"],
-            "decoded": row["decoded"],
-        }
-    )
+def _primary_record(row: dict[str, Any]) -> dict[str, Any]:
+    """The committed primary record, whose canonical JSON is the Merkle leaf."""
+    exact = {
+        "lamports": int(row["lamports"]),
+        "executable": bool(row["executable"]),
+        "rent_epoch": int(row["rent_epoch"]),
+        "is_tombstone": bool(row["is_tombstone"]),
+    }
+    return {name: exact.get(name, row[name]) for name in PRIMARY_FIELDS}
 
 
 def _owner_index_key(owner: str, asset_id: str) -> bytes:
@@ -104,6 +90,7 @@ class DasIndexStore:
         self._conn.execute("PRAGMA journal_mode=WAL;")
         self._conn.execute("PRAGMA synchronous=FULL;")
         self._init_schema()
+        self._catch_up()
 
     def close(self) -> None:
         self._conn.close()
@@ -139,6 +126,11 @@ class DasIndexStore:
                 write_version INTEGER NOT NULL,
                 payload_digest TEXT NOT NULL,
                 PRIMARY KEY (pubkey, slot, session_id, write_version)
+            );
+            CREATE TABLE IF NOT EXISTS rooted_blocks (
+                slot INTEGER PRIMARY KEY,
+                blockhash TEXT NOT NULL UNIQUE,
+                parent_blockhash TEXT             -- NULL: the source did not record it
             );
             CREATE TABLE IF NOT EXISTS staged_unrooted (
                 seq INTEGER PRIMARY KEY,
@@ -183,22 +175,109 @@ class DasIndexStore:
             );
             """
         )
-        self._conn.execute(
-            "INSERT OR IGNORE INTO meta(k, v) VALUES ('genesis_hash', ?), ('cluster', ?), ('trust_level', ?), ('complete_domain', ?)",
-            (self.genesis_hash, self.cluster, self.trust_level, "1" if self.complete_domain else "0"),
+        identity = {
+            "genesis_hash": self.genesis_hash,
+            "cluster": self.cluster,
+            "trust_level": self.trust_level,
+            "complete_domain": "1" if self.complete_domain else "0",
+        }
+        self._conn.executemany(
+            "INSERT OR IGNORE INTO meta(k, v) VALUES (?, ?)", [*identity.items(), ("journal_applied", "0")]
         )
         self._conn.commit()
+        stored = dict(self._conn.execute("SELECT k, v FROM meta").fetchall())
+        for name, value in identity.items():
+            if stored[name] != value:
+                self._conn.close()
+                raise IndexConflictError(f"this index was made with {name}={stored[name]!r}, not {value!r}")
 
-    def _decode_for_index(self, ev: AccountChangeEvent) -> tuple[str, dict[str, Any] | None]:
-        if ev.effective_tombstone:
-            return "tombstone", None
-        if ev.owner in (SPL_TOKEN_PROGRAM_ID, SPL_TOKEN_2022_PROGRAM_ID):
-            decoded = decode_spl_account(ev.pubkey, ev.owner, ev.raw_data, strict_extensions=False)
-            if isinstance(decoded, DecodedMint):
-                return "spl_mint", decoded.to_dict()
-            if isinstance(decoded, DecodedTokenAccount):
-                return "spl_token_account", decoded.to_dict()
-        return "other_program", None
+    def _applied(self) -> int:
+        return int(self._conn.execute("SELECT v FROM meta WHERE k='journal_applied'").fetchone()["v"])
+
+    def _catch_up(self) -> None:
+        """Apply the journal records that a crash kept out of the index: a record is written before its commit."""
+        applied, written = self._applied(), self.event_log.offset
+        if applied > written:
+            self._conn.close()
+            raise IndexConflictError(f"the index holds {applied} journal records, the journal only {written}")
+        if applied < written:
+            for seq, _kind, record in self.event_log.iter_records()[applied:]:
+                self._apply(record, seq)
+
+    def _apply(self, record: AccountChangeEvent | GapMarker, seq: int | None, *, crash: bool = False) -> Any:
+        """One transaction: check the record, change the index, write the journal, commit.
+
+        `seq` is the record's place when it already stands in the journal. A record that is refused
+        never reaches the journal, so the journal always replays.
+        """
+        with self._lock:
+            cur = self._conn.cursor()
+            try:
+                cur.execute("BEGIN IMMEDIATE")
+                if isinstance(record, GapMarker):
+                    outcome: Any = record
+                    cur.execute(
+                        "INSERT INTO gaps(from_slot, to_slot, reason, detected_at_seq) VALUES (?,?,?,?)",
+                        (record.from_slot, record.to_slot, record.reason, record.detected_at_seq),
+                    )
+                elif not record.rooted:
+                    outcome = False
+                    cur.execute(
+                        "INSERT INTO staged_unrooted(seq, slot, blockhash, event_json) VALUES (?,?,?,?)",
+                        (self.event_log.offset if seq is None else seq, record.slot, record.blockhash,
+                         json.dumps(record.to_dict(), sort_keys=True)),
+                    )
+                else:
+                    self._check_block_in_tx(cur, record)
+                    outcome = self._apply_rooted_event_in_tx(cur, record)
+                    if outcome:
+                        self._rebuild_secondary_indices_in_tx(cur)
+                if seq is None:
+                    if isinstance(record, GapMarker):
+                        self.event_log.append_gap(record.from_slot, record.to_slot, record.reason)
+                    else:
+                        self.event_log.append_event(record)
+                cur.execute(
+                    "UPDATE meta SET v=? WHERE k='journal_applied'",
+                    (str(self.event_log.offset if seq is None else seq + 1),),
+                )
+                if crash:
+                    raise CrashInjectedError("simulated crash before SQLite commit")
+                self._conn.commit()
+                return outcome
+            except Exception:
+                self._conn.rollback()
+                raise
+
+    def _check_block_in_tx(self, cur: sqlite3.Cursor, ev: AccountChangeEvent) -> None:
+        """One slot has one rooted block, and a block comes after its parent.
+
+        A source that has no parent hash repeats the block's own (the captured local-Agave fixture does).
+        Such a block is kept as not linked, see `unlinked_slots`.
+        """
+        block = (ev.slot, ev.blockhash, ev.parent_blockhash if ev.parent_blockhash != ev.blockhash else None)
+        known = cur.execute(
+            "SELECT slot, blockhash, parent_blockhash FROM rooted_blocks WHERE slot=? OR blockhash=?", block[:2]
+        ).fetchall()
+        if any(tuple(one) != block for one in known):
+            raise IndexConflictError(f"two rooted blocks: {block} and {[tuple(one) for one in known]}")
+        parent = cur.execute("SELECT slot FROM rooted_blocks WHERE blockhash=?", (block[2],)).fetchone()
+        if parent is not None and parent["slot"] >= ev.slot:
+            raise IndexConflictError(f"slot {ev.slot} has its parent in the later slot {parent['slot']}")
+        between = cur.execute(
+            "SELECT slot FROM rooted_blocks WHERE slot>? AND slot<? LIMIT 1", (parent["slot"], ev.slot)
+        ).fetchone() if parent is not None else None
+        if between is not None:
+            raise IndexConflictError(f"slot {ev.slot} skips the rooted slot {between['slot']}: another fork")
+        over = cur.execute(
+            "SELECT child.slot FROM rooted_blocks child LEFT JOIN rooted_blocks parent ON parent.blockhash = child.parent_blockhash"
+            " WHERE (child.slot > ? AND parent.slot < ?) OR (child.parent_blockhash = ? AND child.slot <= ?) LIMIT 1",
+            (ev.slot, ev.slot, ev.blockhash, ev.slot),
+        ).fetchone()
+        if over is not None:
+            raise IndexConflictError(f"slot {ev.slot} is not on the chain of the rooted slot {over['slot']}")
+        if not known:
+            cur.execute("INSERT INTO rooted_blocks(slot, blockhash, parent_blockhash) VALUES (?,?,?)", block)
 
     def _apply_rooted_event_in_tx(self, cur: sqlite3.Cursor, ev: AccountChangeEvent) -> bool:
         """Apply a single rooted event inside an open SQLite transaction. Returns True if state changed."""
@@ -218,8 +297,8 @@ class DasIndexStore:
                 f"conflicting update at same (pubkey={ev.pubkey}, slot={ev.slot}, session={ev.session_id}, wv={ev.write_version})"
             )
 
-        # Validate decoding BEFORE mutating any table so malformed payloads fail atomically
-        asset_kind, decoded_dict = self._decode_for_index(ev)
+        # An account of a token program that is no mint and no token account is kept without fields
+        asset_kind, decoded_dict, _reason = classify_account(ev.pubkey, ev.owner, ev.raw_data, ev.effective_tombstone)
 
         cur.execute(
             "INSERT INTO seen_events(pubkey, slot, session_id, write_version, payload_digest) VALUES (?,?,?,?,?)",
@@ -232,6 +311,11 @@ class DasIndexStore:
         ).fetchone()
         if existing is not None:
             existing_order = (existing["slot"], existing["session_id"], existing["write_version"])
+            if existing["slot"] == ev.slot and existing["session_id"] != ev.session_id:
+                # write_version counts within one run of the source, so nothing says which write came last
+                raise IndexConflictError(
+                    f"two sessions wrote {ev.pubkey} in slot {ev.slot}: {existing['session_id']} and {ev.session_id}"
+                )
             if ev.order_key() < existing_order:
                 # Stale out-of-order arrival: recorded in seen_events, does not overwrite newer state
                 return False
@@ -295,21 +379,9 @@ class DasIndexStore:
             owner = dec["owner"]
             mint = dec["mint"]
             acct_pk = r["pubkey"]
-            entry = {
-                "address": acct_pk,
-                "mint": mint,
-                "owner": owner,
-                "amount": dec["amount"],
-                "public_amount": dec["public_amount"],
-                "delegate": dec["delegate"],
-                "delegated_amount": dec["delegated_amount"],
-                "frozen": dec["frozen"],
-                "close_authority": dec["close_authority"],
-                "token_program": dec["token_program"],
-                "confidential_balance_unavailable": dec["confidential_balance_unavailable"],
-                "slot": r["slot"],
-            }
-            entry_json = json.dumps(entry, sort_keys=True, separators=(",", ":"))
+            entry_json = canonical_json_bytes(
+                index_entry({"pubkey": acct_pk, "slot": r["slot"], "decoded": dec})
+            ).decode("utf-8")
             cur.execute(
                 "INSERT INTO idx_owner_assets(owner, asset_id, entry_json) VALUES (?,?,?)",
                 (owner, acct_pk, entry_json),
@@ -326,34 +398,16 @@ class DasIndexStore:
         append_to_log: bool = True,
         inject_crash_before_commit: bool = False,
     ) -> bool:
-        """Ingest one event. Unrooted events are staged; rooted events apply atomically."""
+        """Ingest one event. Unrooted events are staged; rooted events apply atomically.
+
+        With append_to_log=False the event is applied to the index only, for tests: it is then in no journal.
+        """
         if ev.genesis_hash != self.genesis_hash:
             raise IndexConflictError(
                 f"cross-cluster event rejected: {ev.genesis_hash} != {self.genesis_hash}"
             )
-        seq = self.event_log.append_event(ev) if append_to_log else self.event_log.offset
-        cur = self._conn.cursor()
-        try:
-            cur.execute("BEGIN IMMEDIATE")
-            if not ev.rooted:
-                cur.execute(
-                    "INSERT OR REPLACE INTO staged_unrooted(seq, slot, blockhash, event_json) VALUES (?,?,?,?)",
-                    (seq, ev.slot, ev.blockhash, json.dumps(ev.to_dict(), sort_keys=True)),
-                )
-                if inject_crash_before_commit:
-                    raise CrashInjectedError("simulated crash before SQLite commit")
-                self._conn.commit()
-                return False
-            changed = self._apply_rooted_event_in_tx(cur, ev)
-            if changed:
-                self._rebuild_secondary_indices_in_tx(cur)
-            if inject_crash_before_commit:
-                raise CrashInjectedError("simulated crash before SQLite commit")
-            self._conn.commit()
-            return changed
-        except Exception:
-            self._conn.rollback()
-            raise
+        seq = None if append_to_log else self.event_log.offset - 1
+        return self._apply(ev, seq, crash=inject_crash_before_commit)
 
     def discard_unrooted_fork(self, blockhash: str) -> int:
         """Drop staged unrooted events belonging to an abandoned fork blockhash."""
@@ -365,25 +419,25 @@ class DasIndexStore:
         return deleted
 
     def record_gap(self, from_slot: int, to_slot: int, reason: str, *, append_to_log: bool = True) -> GapMarker:
-        if append_to_log:
-            gap = self.event_log.append_gap(from_slot, to_slot, reason)
-        else:
-            gap = GapMarker(from_slot=from_slot, to_slot=to_slot, reason=reason, detected_at_seq=self.event_log.offset)
-        cur = self._conn.cursor()
-        cur.execute("BEGIN IMMEDIATE")
-        cur.execute(
-            "INSERT INTO gaps(from_slot, to_slot, reason, detected_at_seq) VALUES (?,?,?,?)",
-            (gap.from_slot, gap.to_slot, gap.reason, gap.detected_at_seq),
-        )
-        self._conn.commit()
-        return gap
+        gap = GapMarker(from_slot=from_slot, to_slot=to_slot, reason=reason, detected_at_seq=self.event_log.offset)
+        return self._apply(gap, None if append_to_log else self.event_log.offset - 1)
+
+    def primary_rows(self) -> list[tuple[dict[str, Any], str]]:
+        """Every account of the index with its bytes in base64: what `audit_checkpoint` needs."""
+        return [
+            (_primary_record({**dict(r), "decoded": json.loads(r["decoded_json"]) if r["decoded_json"] else None}), r["data_b64"])
+            for r in self._conn.execute("SELECT * FROM accounts ORDER BY pubkey ASC").fetchall()
+        ]
+
+    def _check_indexes(self, rows: list[dict[str, Any]], owner_items: list[tuple[bytes, bytes]], mint_items: list[tuple[bytes, bytes]]) -> None:
+        """The tables are kept together with the accounts. No root is made over tables that somebody or something else changed."""
+        for index, items in (("owner", owner_items), ("mint", mint_items)):
+            if items != index_items(rows, index):
+                raise IndexConflictError(f"the {index} index is not what the accounts say; rebuild it from the log")
 
     def build_trees(self) -> tuple[SortedMerkleTree, SortedMerkleTree, SortedMerkleTree]:
-        primary_items: list[tuple[bytes, bytes]] = []
-        for r in self._conn.execute("SELECT * FROM accounts ORDER BY pubkey ASC").fetchall():
-            d = dict(r)
-            d["decoded"] = json.loads(d["decoded_json"]) if d["decoded_json"] else None
-            primary_items.append((r["pubkey"].encode("utf-8"), _primary_record_bytes(d)))
+        rows = [row for row, _ in self.primary_rows()]
+        primary_items = [(row["pubkey"].encode("utf-8"), canonical_json_bytes(row)) for row in rows]
 
         owner_items: list[tuple[bytes, bytes]] = []
         for r in self._conn.execute(
@@ -397,6 +451,7 @@ class DasIndexStore:
         ).fetchall():
             mint_items.append((_mint_index_key(r["mint"], r["account_pubkey"]), r["entry_json"].encode("utf-8")))
 
+        self._check_indexes(rows, owner_items, mint_items)
         return (
             SortedMerkleTree(primary_items),
             SortedMerkleTree(owner_items),
@@ -411,9 +466,13 @@ class DasIndexStore:
         ).fetchone()
         prev_root = prev_row["index_root"] if prev_row else ZERO_ROOT
 
+        newest = int(self._conn.execute("SELECT COALESCE(MAX(slot), 0) AS ms FROM accounts").fetchone()["ms"])
         if slot is None:
-            max_slot_row = self._conn.execute("SELECT MAX(slot) AS ms FROM accounts").fetchone()
-            slot = int(max_slot_row["ms"]) if max_slot_row and max_slot_row["ms"] is not None else 0
+            slot = max(newest, prev_row["slot"] if prev_row else 0)
+        if slot < newest:
+            raise IndexConflictError(f"cannot seal slot {slot}: the index already holds accounts of slot {newest}")
+        if prev_row and slot < prev_row["slot"]:
+            raise IndexConflictError(f"cannot seal slot {slot} after slot {prev_row['slot']}")
 
         gap_count = int(self._conn.execute("SELECT COUNT(*) AS c FROM gaps").fetchone()["c"])
         min_slot_row = self._conn.execute("SELECT MIN(slot) AS ms FROM accounts").fetchone()
@@ -495,6 +554,11 @@ class DasIndexStore:
             gap_count=r["gap_count"],
         )
 
+    def unlinked_slots(self) -> list[int]:
+        """Slots whose block has no recorded parent: nothing shows that they are on one chain."""
+        rows = self._conn.execute("SELECT slot FROM rooted_blocks WHERE parent_blockhash IS NULL ORDER BY slot").fetchall()
+        return [r["slot"] for r in rows]
+
     def list_gaps(self) -> list[dict[str, Any]]:
         return [
             {
@@ -534,17 +598,12 @@ class DasIndexStore:
         """Wipe materialized tables and deterministically replay the entire append-only raw event log."""
         cur = self._conn.cursor()
         cur.execute("BEGIN IMMEDIATE")
-        for tbl in ("accounts", "seen_events", "staged_unrooted", "idx_owner_assets", "idx_mint_accounts", "gaps", "checkpoints"):
+        for tbl in ("accounts", "seen_events", "rooted_blocks", "staged_unrooted", "idx_owner_assets", "idx_mint_accounts", "gaps", "checkpoints"):
             cur.execute(f"DELETE FROM {tbl}")
+        cur.execute("UPDATE meta SET v='0' WHERE k='journal_applied'")
         self._conn.commit()
 
-        for seq, kind, obj in self.event_log.iter_records():
-            if kind == "event":
-                assert isinstance(obj, AccountChangeEvent)
-                self.ingest_event(obj, append_to_log=False)
-            else:
-                assert isinstance(obj, GapMarker)
-                self.record_gap(obj.from_slot, obj.to_slot, obj.reason, append_to_log=False)
+        self._catch_up()
         return self.seal_checkpoint()
 
     def snapshot_state_dict(self) -> dict[str, Any]:

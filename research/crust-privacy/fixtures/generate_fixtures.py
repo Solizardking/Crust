@@ -71,6 +71,8 @@ def generate() -> dict:
         max_slot_lag=100,
         current_reference_slot=cp.slot + 5,
         require_complete_coverage=True,
+        checkpoint_trust_level=trust,
+        checkpoint_complete=True,
     )
 
     policy = TrustedPolicySpec(
@@ -151,6 +153,8 @@ def generate() -> dict:
             "max_slot_lag": trusted_cp.max_slot_lag,
             "current_reference_slot": trusted_cp.current_reference_slot,
             "require_complete_coverage": trusted_cp.require_complete_coverage,
+            "checkpoint_trust_level": trusted_cp.checkpoint_trust_level,
+            "checkpoint_complete": trusted_cp.checkpoint_complete,
         },
         "trusted_policy": policy.canonical_dict(),
         "das_evidence_bundle": {
@@ -178,6 +182,7 @@ def generate() -> dict:
     vec_path = fdir / "synthetic_vectors.json"
     vec_bytes = (json.dumps(vectors, indent=2, sort_keys=True) + "\n").encode("utf-8")
     vec_path.write_bytes(vec_bytes)
+    old_bytes = (fdir / "synthetic_vectors-das-v1.json").read_bytes()
 
     manifest = {
         "schema_version": "crust/privacy-fixture-manifest/v1",
@@ -186,7 +191,12 @@ def generate() -> dict:
             "synthetic_vectors.json": {
                 "bytes": len(vec_bytes),
                 "sha256": sha256_hex(vec_bytes),
-            }
+            },
+            # The first vectors, with a crustDAS v1 receipt. They are kept to show that v1 is now refused.
+            "synthetic_vectors-das-v1.json": {
+                "bytes": len(old_bytes),
+                "sha256": sha256_hex(old_bytes),
+            },
         },
     }
     (fdir / "FIXTURE-MANIFEST.json").write_text(

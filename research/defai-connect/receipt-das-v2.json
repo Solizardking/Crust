@@ -1,0 +1,217 @@
+{
+  "benchmarks": {
+    "envelope_verification_accepted": {
+      "max_ms": 6.844,
+      "min_ms": 2.75,
+      "n": 200,
+      "p50_ms": 3.564,
+      "p95_ms": 3.734,
+      "p99_ms": 6.823
+    },
+    "envelope_verification_refused_tampered": {
+      "max_ms": 2.562,
+      "min_ms": 2.15,
+      "n": 200,
+      "p50_ms": 2.199,
+      "p95_ms": 2.262,
+      "p99_ms": 2.379
+    },
+    "peak_python_traced_memory_bytes": 94523,
+    "plan_generation_accepted": {
+      "max_ms": 106.725,
+      "min_ms": 59.279,
+      "n": 25,
+      "p50_ms": 86.25,
+      "p95_ms": 99.975,
+      "p99_ms": 106.725
+    },
+    "plan_generation_refused_stale_price": {
+      "max_ms": 103.627,
+      "min_ms": 38.935,
+      "n": 25,
+      "p50_ms": 78.766,
+      "p95_ms": 99.847,
+      "p99_ms": 103.627
+    },
+    "sample_envelope_bytes": 11474,
+    "sample_envelope_digest": "0719b7497f19990547fa36bc48dffad6cfc6809b47622f9e905b81b6ecb847bc",
+    "sample_preview_digest": "4c9ba4994ef06e09c1adb8f096cae9ed87bd81a22dad72de15f4233d10961cc9"
+  },
+  "fixtures": {
+    "native_stake_deactivate.json": {
+      "bytes": 1250,
+      "sha256": "620be4b82565e9e32466c31bc6813465138ff151bc85fa22840425f7c29340ba",
+      "verified": true
+    },
+    "native_stake_delegate.json": {
+      "bytes": 1176,
+      "sha256": "0ecb7ea486f790319c82e24f9ae605b55f07c62e0977c351df03562829750610",
+      "verified": true
+    },
+    "native_stake_withdraw.json": {
+      "bytes": 1234,
+      "sha256": "a18752b8d1cd42d0ebbbc4804f975f98c123953266d6f43aae9d323691bb0047",
+      "verified": true
+    },
+    "percolator_m30_fresh.json": {
+      "bytes": 537,
+      "sha256": "8aa207c1a102f223dfa7c35a6d43104a81458cd38c9f22d85325649b4007fc6d",
+      "verified": true
+    },
+    "privacy_membership_bundle.json": {
+      "bytes": 2366,
+      "sha256": "0069f2e377b2700b9a0d903412434536410959f1e7dd0115cc74177d7e75d5ad",
+      "verified": true
+    },
+    "sample_request_delegate.json": {
+      "bytes": 599,
+      "sha256": "3fd63424bc9f6de8d1a2311bb803da0b824c04039b619568ac9b9b3308f5b5e4",
+      "verified": true
+    },
+    "trusted_manifest.json": {
+      "bytes": 1184,
+      "sha256": "eb14a79bc42f3484696c9444b2f0ad0ef0e0cae3239724e9741cfa78af7d20ee",
+      "verified": true
+    }
+  },
+  "lean": {
+    "axiom_check_ms": 341.05,
+    "build_ms": 1547.43,
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "theorem_count": 11,
+    "theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "theorem": "DefaiConnect.stake_conservation_preserved"
+      },
+      {
+        "axioms": [],
+        "theorem": "DefaiConnect.refusal_preserves_state"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorem": "DefaiConnect.replay_epoch_rejected"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorem": "DefaiConnect.zero_amount_rejected"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "theorem": "DefaiConnect.position_sum_mismatch_rejected"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "theorem": "DefaiConnect.stale_or_spoofed_price_rejected"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorem": "DefaiConnect.duplicate_oracle_identity_rejected"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "theorem": "DefaiConnect.cross_cluster_rejected"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "theorem": "DefaiConnect.approval_binding_sound"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorem": "DefaiConnect.floor_reward_dust_conservation"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "theorem": "DefaiConnect.verification_dimensions_conjunctive"
+      }
+    ]
+  },
+  "machine": "x86_64",
+  "not_run_on_this_host": [
+    "Mac ARM64 Agave 4.5.2 local validator capture & replay (owner-only)",
+    "Devnet live rehearsal / wallet signing / transaction broadcast (requires separate owner approval)",
+    "Mainnet execution / custody / production oracle licensing"
+  ],
+  "platform": "Linux-6.18.44-fc-v5796-x86_64-with-glibc2.39",
+  "python_version": "3.13.18",
+  "schema_version": "crust/defai-connect-replay-receipt/v1",
+  "upstream_pins": {
+    "crust_das": {
+      "branch": "research/crust-das-m0",
+      "pr": "#1370",
+      "sha": "b1cfba5b2a2977e31908e99c020035eca6b97666"
+    },
+    "crust_main": {
+      "ref": "main",
+      "sha": "a29d065e5a0bc01d59aac9da5b3140abcb6e2c10"
+    },
+    "crust_privacy": {
+      "branch": "research/crust-privacy-r0-r3",
+      "pr": "#1371",
+      "sha": "5c551abc539297548418d2888c0538a62ef1b44c"
+    },
+    "defai_01": {
+      "branch": "defai-01-native-stake-lifecycle",
+      "pr": "#817",
+      "sha": "5c317bd73a"
+    },
+    "defai_02": {
+      "branch": "research/defai-02-stake-accounting",
+      "pr": "#865",
+      "sha": "a3f49902ec"
+    },
+    "defai_04": {
+      "merge_sha": "47bde00455",
+      "pr": "#971",
+      "status": "merged"
+    },
+    "defai_05": {
+      "merge_sha": "76ff76c2a2",
+      "pr": "#1000",
+      "status": "merged"
+    },
+    "defai_06": {
+      "branch": "defai-06-readonly-mcp-conformance",
+      "pr": "#925",
+      "sha": "9ec8cfd1f3"
+    },
+    "defai_07": {
+      "branch": "defai-07-rebase-evidence",
+      "pr": "#990",
+      "sha": "fbf8b1668c"
+    },
+    "percolator_m30": {
+      "branch": "research/m30-source-identity-freshness-policy",
+      "pr": "#1351",
+      "sha": "17ee57231a455346efb5660eee365844c4a7b72d"
+    }
+  }
+}

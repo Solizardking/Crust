@@ -266,7 +266,8 @@ def verify_privacy_receipt(
             das_vr = verify_das_receipt(das_receipt, das_result, trusted_checkpoint)
             if not das_vr.ok:
                 return fail("ERR_DAS_VERIFY_FAILED", f"crustDAS receipt failed offline verification: {das_vr.reason}", st)
-            if isinstance(das_result, dict) and das_result.get("id") != asset_id:
+            # A receipt can also prove that an asset is absent; its answer is then null.
+            if not isinstance(das_result, dict) or das_result.get("id") != asset_id:
                 return fail("ERR_ASSET_MISMATCH", "crustDAS result id does not match receipt asset_id", st)
 
     elif st == "bounded_balance_threshold":

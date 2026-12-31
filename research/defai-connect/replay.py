@@ -223,7 +223,7 @@ def main() -> None:
             "Mainnet execution / custody / production oracle licensing",
         ],
     }
-    (ROOT / "receipt.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    (ROOT / "receipt-das-v2.json").write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     n_files = write_sha256sums()
     print(f"Replay OK: {lean_info['theorem_count']} Lean theorems, {n_files} files hashed in SHA256SUMS")
     print(json.dumps(benchmarks, indent=2))

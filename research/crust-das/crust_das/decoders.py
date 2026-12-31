@@ -22,6 +22,7 @@ from .schema import (
 
 MINT_BASE_LEN = 82
 ACCOUNT_BASE_LEN = 165
+MULTISIG_LEN = 355
 ACCOUNT_TYPE_OFFSET = 165
 TLV_START_OFFSET = 166
 
@@ -123,16 +124,30 @@ SUPPORTED_ACCOUNT_EXTENSIONS = frozenset({
 })
 
 
+# Every other known extension belongs to a mint (`ExtensionType::get_account_type`).
+ACCOUNT_SIDE_EXTENSIONS = frozenset({
+    EXT_TRANSFER_FEE_AMOUNT,
+    EXT_CONFIDENTIAL_TRANSFER_ACCOUNT,
+    EXT_IMMUTABLE_OWNER,
+    EXT_MEMO_TRANSFER,
+    EXT_CPI_GUARD,
+    EXT_NON_TRANSFERABLE_ACCOUNT,
+    EXT_TRANSFER_HOOK_ACCOUNT,
+    EXT_CONFIDENTIAL_TRANSFER_FEE_AMOUNT,
+    EXT_PAUSABLE_ACCOUNT,
+})
+
+
 class DecodeError(ValueError):
     """Raised when an account byte layout is truncated, oversized, noncanonical, or invalid."""
 
 
 def _unpack_coption_pubkey(buf: bytes, offset: int, field_name: str) -> str | None:
+    # With tag 0 the 32 bytes after it have no meaning: SPL Token writes only the tag when an authority or
+    # a delegate is removed, so the old key stays there (`pack_coption_key` in spl-token-interface).
     tag = struct.unpack_from("<I", buf, offset)[0]
     raw = buf[offset + 4 : offset + 36]
     if tag == 0:
-        if raw != b"\x00" * 32:
-            raise DecodeError(f"non-canonical COption<Pubkey> {field_name}: tag=0 with non-zero payload")
         return None
     if tag == 1:
         return pubkey_to_base58(raw)
@@ -143,8 +158,6 @@ def _unpack_coption_u64(buf: bytes, offset: int, field_name: str) -> int | None:
     tag = struct.unpack_from("<I", buf, offset)[0]
     val = struct.unpack_from("<Q", buf, offset + 4)[0]
     if tag == 0:
-        if val != 0:
-            raise DecodeError(f"non-canonical COption<u64> {field_name}: tag=0 with non-zero payload {val}")
         return None
     if tag == 1:
         return val
@@ -281,8 +294,6 @@ def _decode_account_base(pubkey: str, program: str, data: bytes) -> dict[str, An
         raise DecodeError("uninitialized token account rejected")
     is_native = _unpack_coption_u64(data, 109, "is_native")
     delegated_amount = struct.unpack_from("<Q", data, 121)[0]
-    if delegate is None and delegated_amount != 0:
-        raise DecodeError("non-canonical token account: delegated_amount != 0 with no delegate")
     close_authority = _unpack_coption_pubkey(data, 129, "close_authority")
     return {
         "pubkey": pubkey,
@@ -477,6 +488,8 @@ def decode_spl_account(
         if len(data) == ACCOUNT_BASE_LEN:
             base = _decode_account_base(pubkey, program_owner, data)
             return DecodedTokenAccount(amount=base["public_amount"], **base)
+        if len(data) == MULTISIG_LEN:
+            raise DecodeError(f"length {MULTISIG_LEN} is a multisig, never a mint or a token account")
         if len(data) < TLV_START_OFFSET:
             raise DecodeError(
                 f"invalid Token-2022 account length {len(data)} (cannot be between {MINT_BASE_LEN} and {ACCOUNT_BASE_LEN})"
@@ -487,6 +500,10 @@ def decode_spl_account(
             raise DecodeError(f"invalid Token-2022 AccountType byte at offset 165: {acct_type}")
 
         tlv_entries = _parse_tlv_entries(data[TLV_START_OFFSET:])
+        for ext_type, _payload in tlv_entries:
+            on_account = ext_type in ACCOUNT_SIDE_EXTENSIONS
+            if ext_type in EXTENSION_NAMES and on_account is not (acct_type == ACCOUNT_TYPE_ACCOUNT):
+                raise DecodeError(f"extension {EXTENSION_NAMES[ext_type]} is on the wrong kind of account")
         extensions: dict[str, Any] = {}
         unsupported: list[dict[str, Any]] = []
         confidential = False
@@ -562,3 +579,20 @@ def decode_spl_account(
         )
 
     raise DecodeError(f"unsupported program owner for SPL/Token-2022 decoder: {program_owner}")
+
+
+def classify_account(pubkey: str, owner: str, data: bytes, is_tombstone: bool) -> tuple[str, dict[str, Any] | None, str | None]:
+    """What an account is: (asset_kind, decoded fields, reason why there are none).
+
+    A token program also owns accounts that are neither mint nor token account, such as multisigs and
+    accounts that are not initialized yet. They are kept as `unsupported_layout` with no fields.
+    """
+    if is_tombstone:
+        return "tombstone", None, None
+    if owner not in (SPL_TOKEN_PROGRAM_ID, SPL_TOKEN_2022_PROGRAM_ID):
+        return "other_program", None, None
+    try:
+        decoded = decode_spl_account(pubkey, owner, data, strict_extensions=False)
+    except DecodeError as exc:
+        return "unsupported_layout", None, str(exc)
+    return ("spl_mint" if isinstance(decoded, DecodedMint) else "spl_token_account"), decoded.to_dict(), None

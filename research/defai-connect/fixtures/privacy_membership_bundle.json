@@ -18,17 +18,17 @@
     "policy_digest": "c6e083595bd99a5f6e6cdbecc15f2b8ae9703e95bbdd7638b97bae1ce3e384fc",
     "policy_id": "defai-connect-c1-policy",
     "policy_version": "1.0.0",
-    "proof_bytes_hex": "d7baac398c4f9ea93b530d1c7d9a55f0709fd6d6f25006c9c7dbc11c6c218a63",
-    "proof_id": "5615926644e4b8052783f35291aef3c8",
+    "proof_bytes_hex": "1f414b36cce62fe431c03740e1984c0719f7c53473d77a111335fab00b48e4a7",
+    "proof_id": "3d90bb0bfbcda35e63dce05e4bde5607",
     "proof_system": "non_production_reference_model_v1",
     "public_inputs": {
       "asset_id": "B38EqjpKqaptxAjvyd3kaxHYUAFyKQntGwJX2wNizXUY",
       "complete_domain": true,
       "das_method": "getAsset",
-      "das_receipt_digest": "9aa2b578bea507d2655239e29b1f784d6a200dabc33408c50f8381c0fd1017fd",
+      "das_receipt_digest": "470677fe1c38a323a73cb23c70069646f62e25d91162cfddd16388ac5486fa5d",
       "membership_verified": true
     },
-    "receipt_digest": "314efb9e8f2ef8b777ebbb6916a1e76b7e4aa068782df4f619cdedbf20bd93ed",
+    "receipt_digest": "be7bf9a7e41d451c80795aad2f6514fd329ef9511ff3e9701316d9c6797105cf",
     "result": {
       "admitted": true,
       "code": "OK_ADMITTED",
@@ -36,7 +36,7 @@
     },
     "schema_version": "crust/privacy-receipt/v1",
     "statement_type": "scoped_asset_membership",
-    "verifier_digest": "fc17baf333035acbaa404a304688d6291c364f986b6ef671c0dc9d0907f2af7a"
+    "verifier_digest": "bf07dd066bc8e22c99dff862ba70132aba6dbfd3709f6ecc420f9d66bfc8cc86"
   },
   "trusted_policy": {
     "allowed_actions": [

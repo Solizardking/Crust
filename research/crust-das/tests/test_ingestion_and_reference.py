@@ -118,8 +118,8 @@ class TestIngestionAndReference(unittest.TestCase):
                 extra_tomb = AccountChangeEvent(
                     genesis_hash=genesis,
                     slot=200,
-                    blockhash=events[0].blockhash,
-                    parent_blockhash=events[0].parent_blockhash,
+                    blockhash=fx["accounts"]["acct_alice_1"],  # any 32 bytes that no other block has
+                    parent_blockhash=events[-1].blockhash,
                     session_id="crash-session",
                     write_version=1,
                     pubkey=fx["accounts"]["acct_bob_1"],

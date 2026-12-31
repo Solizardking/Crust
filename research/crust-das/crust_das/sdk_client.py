@@ -130,7 +130,7 @@ class CrustDasClient:
         bundle = resp["result"]
         data = bundle["result"]
         receipt = bundle["receipt"]
-        vres: VerificationResult = verify_receipt(receipt, data, policy)
+        vres: VerificationResult = verify_receipt(receipt, data, policy, request=(method, params))
         if not vres.ok:
             return DasQueryResponse(
                 data=data if allow_unverified_fallback else None,

@@ -91,6 +91,8 @@ class TrustedConnectManifest:
     require_complete_coverage: bool = True
 
     def to_das_policy(self) -> TrustedCheckpointPolicy:
+        """Whoever issues the manifest answers for `das_index_root`: that it is of the trust level named here
+        and, if complete coverage is required, that it is complete. The root itself commits to neither."""
         return TrustedCheckpointPolicy(
             genesis_hash=self.genesis_hash,
             expected_cluster=self.expected_cluster,
@@ -100,6 +102,8 @@ class TrustedConnectManifest:
             max_slot_lag=self.max_slot_drift,
             current_reference_slot=self.runtime_slot,
             require_complete_coverage=self.require_complete_coverage,
+            checkpoint_trust_level=self.das_min_trust_level,
+            checkpoint_complete=self.require_complete_coverage,
         )
 
 

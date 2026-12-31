@@ -1,0 +1,51 @@
+{
+  "accounts": {
+    "captured and fixture": 24,
+    "mutated": 200000,
+    "well-formed": 200000
+  },
+  "corpus_sha256": "449f3910f19b7b1aaf351038f61254f6676646a2026571d734ed44a7c49130aa",
+  "crates": {
+    "spl-token-2022-interface": "4.0.0",
+    "spl-token-interface": "3.0.0"
+  },
+  "machine": "x86_64",
+  "parts": {
+    "captured and fixture": {
+      "counts": {
+        "same": 24
+      },
+      "decoder_refuses_because": {}
+    },
+    "mutated": {
+      "counts": {
+        "both refuse": 87439,
+        "decoder lists an extension that SPL does not know": 1592,
+        "only the decoder refuses": 26166,
+        "same": 84803
+      },
+      "decoder_refuses_because": {
+        "MemoTransfer must be 1 boolean byte": 69,
+        "TokenMetadata spoofed mint identity": 431,
+        "TokenMetadata trailing bytes": 4,
+        "basis points > 10000": 12,
+        "duplicate Token-2022 extension": 5700,
+        "non-zero trailing bytes after Uninitialized": 17444,
+        "truncated TLV header": 2506
+      }
+    },
+    "well-formed": {
+      "counts": {
+        "both refuse": 128,
+        "only the decoder refuses": 458,
+        "same": 199414
+      },
+      "decoder_refuses_because": {
+        "TokenMetadata spoofed mint identity": 458
+      }
+    }
+  },
+  "schema": "crust/das-spl-compare/v1",
+  "seed": 1,
+  "wrong": 0
+}

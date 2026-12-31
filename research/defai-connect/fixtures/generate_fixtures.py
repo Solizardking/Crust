@@ -71,6 +71,8 @@ def main() -> None:
                 max_slot_lag=1000,
                 current_reference_slot=cp.slot + 10,
                 require_complete_coverage=True,
+                checkpoint_trust_level=trust,
+                checkpoint_complete=True,
             )
             das_resp = client.query_verified("getAsset", {"id": sample_mint}, das_policy)
             assert das_resp.verified, f"Agave fixture verification failed: {das_resp.verification_reason}"

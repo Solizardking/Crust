@@ -5,36 +5,33 @@ Supports DAS-0 + DAS-1 methods:
 - getAssets (and compat alias getAssetBatch)
 - getAssetsByOwner
 - getTokenAccounts
-- getCrustAssetEvidence (Crust proof-carrying receipt extension: crust/das-query/v1)
+- getCrustAssetEvidence (Crust proof-carrying receipt extension: crust/das-query/v2)
 
 All other pinned OpenRPC methods return explicit structured unsupported errors.
 No signing, no writes, no external RPC calls, no Helius dependency, no secrets in logs.
 """
 from __future__ import annotations
 
-import base64
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import time
 from typing import Any
 
 from .index_store import DasIndexStore
+from .projection import das_asset, is_token_account, token_account_view
+from .query import RpcError, page_result, parse_query
 from .schema import (
     Checkpoint,
     QueryReceipt,
     RECEIPT_SCHEMA_VERSION,
-    SPL_TOKEN_2022_PROGRAM_ID,
-    SchemaError,
     canonical_json_bytes,
+    commitment_label,
+    receipt_claims,
     sha256_hex,
-    validate_pubkey,
 )
 
 MAX_REQUEST_BYTES = 65_536
 MAX_RPC_BATCH = 16
-MAX_IDS_PER_BATCH = 100
-MAX_PAGE_LIMIT = 100
-DEFAULT_PAGE_LIMIT = 50
 
 UNSUPPORTED_OPENRPC_METHODS: dict[str, str] = {
     "getAssetProof": "DAS-3 (Bubblegum compressed NFT Merkle proofs)",
@@ -57,20 +54,6 @@ TOOLCHAIN_HASHES = {
 }
 
 
-class RpcError(Exception):
-    def __init__(self, code: int, message: str, data: dict[str, Any] | None = None) -> None:
-        super().__init__(message)
-        self.code = code
-        self.message = message
-        self.data = data
-
-    def to_dict(self) -> dict[str, Any]:
-        out: dict[str, Any] = {"code": self.code, "message": self.message}
-        if self.data is not None:
-            out["data"] = self.data
-        return out
-
-
 class TokenBucketLimiter:
     """Simple in-memory rate limiter for local RPC harness."""
 
@@ -89,116 +72,6 @@ class TokenBucketLimiter:
             self.tokens -= 1.0
             return True
         return False
-
-
-def encode_cursor(slot: int, index_root: str, offset: int, filter_hash: str) -> str:
-    payload = canonical_json_bytes(
-        {"v": 1, "slot": slot, "root": index_root, "offset": offset, "filter_hash": filter_hash}
-    )
-    return base64.urlsafe_b64encode(payload).decode("ascii").rstrip("=")
-
-
-def decode_cursor(cursor: str, expected_slot: int, expected_root: str, expected_filter_hash: str) -> int:
-    if not isinstance(cursor, str) or not cursor or len(cursor) > 512:
-        raise RpcError(-32602, "Invalid cursor format")
-    pad = "=" * ((4 - len(cursor) % 4) % 4)
-    try:
-        raw = base64.urlsafe_b64decode((cursor + pad).encode("ascii"))
-        obj = json.loads(raw.decode("utf-8"))
-    except Exception as exc:
-        raise RpcError(-32602, f"Malformed cursor: {exc}") from exc
-    if not isinstance(obj, dict) or obj.get("v") != 1:
-        raise RpcError(-32602, "Unsupported cursor version")
-    if obj.get("slot") != expected_slot or obj.get("root") != expected_root:
-        raise RpcError(
-            -32053,
-            "Cursor belongs to a different checkpoint snapshot",
-            {"cursor_slot": obj.get("slot"), "current_slot": expected_slot},
-        )
-    if obj.get("filter_hash") != expected_filter_hash:
-        raise RpcError(-32602, "Cursor does not match query filter")
-    offset = obj.get("offset")
-    if isinstance(offset, bool) or not isinstance(offset, int) or offset < 0:
-        raise RpcError(-32602, "Invalid cursor offset")
-    return offset
-
-
-def _build_das_asset(row: dict[str, Any], mint_row: dict[str, Any] | None = None) -> dict[str, Any] | None:
-    """Project a committed primary account row to a wire-compatible Metaplex DAS Asset."""
-    if row["is_tombstone"]:
-        return None
-    dec = row["decoded"]
-    if dec is None:
-        return None
-
-    if row["asset_kind"] == "spl_mint":
-        t_meta = dec.get("extensions", {}).get("TokenMetadata")
-        content = None
-        if isinstance(t_meta, dict):
-            content = {
-                "json_uri": t_meta.get("uri", ""),
-                "metadata": {
-                    "name": t_meta.get("name", ""),
-                    "symbol": t_meta.get("symbol", ""),
-                },
-            }
-        return {
-            "interface": "FungibleToken",
-            "id": row["pubkey"],
-            "burnt": False,
-            "mutable": dec["mint_authority"] is not None,
-            "content": content,
-            "ownership": None,
-            "token_info": {
-                "supply": dec["supply"],
-                "decimals": dec["decimals"],
-                "token_program": dec["token_program"],
-                "mint_authority": dec["mint_authority"],
-                "freeze_authority": dec["freeze_authority"],
-            },
-            "mint_extensions": dec["extensions"] if dec["extensions"] else None,
-            "unknown_plugins": dec["unsupported_extensions"] if dec["unsupported_extensions"] else None,
-        }
-
-    if row["asset_kind"] == "spl_token_account":
-        token_info: dict[str, Any] | None = None
-        if mint_row and not mint_row["is_tombstone"] and mint_row["decoded"]:
-            mdec = mint_row["decoded"]
-            token_info = {
-                "supply": mdec["supply"],
-                "decimals": mdec["decimals"],
-                "token_program": mdec["token_program"],
-                "mint_authority": mdec["mint_authority"],
-                "freeze_authority": mdec["freeze_authority"],
-                "balance": dec["amount"],
-                "associated_token_address": row["pubkey"],
-            }
-        else:
-            token_info = {
-                "supply": 0,
-                "decimals": 0,
-                "token_program": dec["token_program"],
-                "balance": dec["amount"],
-                "associated_token_address": row["pubkey"],
-            }
-        return {
-            "interface": "FungibleToken",
-            "id": row["pubkey"],
-            "burnt": False,
-            "mutable": False,
-            "ownership": {
-                "frozen": dec["frozen"],
-                "delegated": dec["delegate"] is not None,
-                "delegate": dec["delegate"],
-                "ownership_model": "token",
-                "owner": dec["owner"],
-            },
-            "token_info": token_info,
-            "mint_extensions": dec["extensions"] if dec["extensions"] else None,
-            "unknown_plugins": dec["unsupported_extensions"] if dec["unsupported_extensions"] else None,
-        }
-
-    return None
 
 
 class DasRpcHandler:
@@ -234,33 +107,6 @@ class DasRpcHandler:
             )
         return cp
 
-    def _normalize_pagination(
-        self,
-        params: dict[str, Any],
-        cp: Checkpoint,
-        filter_hash: str,
-    ) -> tuple[int, int, str | None]:
-        if params.get("before") is not None or params.get("after") is not None:
-            raise RpcError(-32602, "before/after keyset pagination is not supported in DAS-1; use cursor or page")
-        limit = params.get("limit")
-        if limit is None:
-            limit = DEFAULT_PAGE_LIMIT
-        if isinstance(limit, bool) or not isinstance(limit, int) or limit < 1 or limit > MAX_PAGE_LIMIT:
-            raise RpcError(-32602, f"limit must be an integer in 1..{MAX_PAGE_LIMIT}")
-
-        cursor = params.get("cursor")
-        page = params.get("page")
-        if cursor is not None and page is not None:
-            raise RpcError(-32602, "cannot specify both cursor and page")
-        if cursor is not None:
-            offset = decode_cursor(cursor, cp.slot, cp.index_root, filter_hash)
-            return limit, offset, cursor
-        if page is not None:
-            if isinstance(page, bool) or not isinstance(page, int) or page < 1 or page > 10_000:
-                raise RpcError(-32602, "page must be an integer >= 1 and <= 10000")
-            return limit, (page - 1) * limit, None
-        return limit, 0, None
-
     def _extract_params_obj(self, raw_params: Any) -> dict[str, Any]:
         if isinstance(raw_params, dict):
             return raw_params
@@ -279,188 +125,52 @@ class DasRpcHandler:
         if primary_tree.root_hex != cp.primary_root or owner_tree.root_hex != cp.owner_index_root or mint_tree.root_hex != cp.mint_index_root:
             raise RpcError(-32054, "Materialized index has unsealed writes; seal checkpoint before querying")
 
-        if method == "getAsset":
-            allowed = {"id", "options"}
-            if set(params.keys()) - allowed:
-                raise RpcError(-32602, f"unexpected params for getAsset: {sorted(set(params.keys()) - allowed)}")
-            try:
-                asset_id = validate_pubkey(params.get("id"), "id")
-            except SchemaError as exc:
-                raise RpcError(-32602, str(exc)) from exc
-            row = self.store.get_account_row(asset_id)
-            key = asset_id.encode("utf-8")
+        query = parse_query(method, params, slot=cp.slot, index_root=cp.index_root)
+        rows: dict[str, Any] = {}
+
+        def committed(pubkey: str) -> dict[str, Any] | None:
+            """The row of an account; what proves it goes into the receipt."""
+            row, key = self.store.get_account_row(pubkey), pubkey.encode("utf-8")
             if row is None:
-                result: Any = None
-                proof_type = "primary_nonmembership"
-                proof = primary_tree.prove_nonmembership(key)
+                rows[pubkey] = {"proof": primary_tree.prove_nonmembership(key), "data_b64": None}
             else:
-                mint_row = None
-                if row["asset_kind"] == "spl_token_account" and row["decoded"]:
-                    mint_row = self.store.get_account_row(row["decoded"]["mint"])
-                result = _build_das_asset(row, mint_row)
-                proof_type = "primary_membership"
-                proof = primary_tree.prove_membership(key)
-            norm_params: dict[str, Any] = {"id": asset_id}
-            cursor_used = None
+                rows[pubkey] = {"proof": primary_tree.prove_membership(key), "data_b64": row["data_b64"]}
+            return row
 
-        elif method in ("getAssets", "getAssetBatch"):
-            allowed = {"ids", "options"}
-            if set(params.keys()) - allowed:
-                raise RpcError(-32602, f"unexpected params for {method}")
-            ids = params.get("ids")
-            if not isinstance(ids, list) or len(ids) == 0 or len(ids) > MAX_IDS_PER_BATCH:
-                raise RpcError(-32602, f"ids must be a non-empty list of length <= {MAX_IDS_PER_BATCH}")
-            norm_ids: list[str] = []
-            for idx, aid in enumerate(ids):
-                try:
-                    norm_ids.append(validate_pubkey(aid, f"ids[{idx}]"))
-                except SchemaError as exc:
-                    raise RpcError(-32602, str(exc)) from exc
-            results: list[Any] = []
-            item_proofs: list[dict[str, Any]] = []
-            for aid in norm_ids:
-                row = self.store.get_account_row(aid)
-                key = aid.encode("utf-8")
-                if row is None:
-                    results.append(None)
-                    item_proofs.append(primary_tree.prove_nonmembership(key))
-                else:
-                    mint_row = None
-                    if row["asset_kind"] == "spl_token_account" and row["decoded"]:
-                        mint_row = self.store.get_account_row(row["decoded"]["mint"])
-                    results.append(_build_das_asset(row, mint_row))
-                    item_proofs.append(primary_tree.prove_membership(key))
-            result = results
-            proof_type = "primary_batch"
-            proof = {"items": item_proofs}
-            norm_params = {"ids": norm_ids}
-            cursor_used = None
+        def asset(pubkey: str) -> dict[str, Any] | None:
+            row = committed(pubkey)
+            return das_asset(row, committed(row["decoded"]["mint"]) if is_token_account(row) else None)
 
-        elif method == "getAssetsByOwner":
-            allowed = {"ownerAddress", "limit", "page", "cursor", "before", "after", "sortBy", "options"}
-            if set(params.keys()) - allowed:
-                raise RpcError(-32602, f"unexpected params for getAssetsByOwner: {sorted(set(params.keys()) - allowed)}")
-            try:
-                owner = validate_pubkey(params.get("ownerAddress"), "ownerAddress")
-            except SchemaError as exc:
-                raise RpcError(-32602, str(exc)) from exc
-            sort_by = params.get("sortBy")
-            if sort_by is not None:
-                if not isinstance(sort_by, dict) or sort_by.get("sortBy") not in ("id", "none", None):
-                    raise RpcError(-32602, "DAS-1 supports canonical sortBy=id ascending only")
-                if sort_by.get("sortDirection") not in ("asc", None):
-                    raise RpcError(-32602, "DAS-1 supports sortDirection=asc only")
-            filter_hash = sha256_hex(canonical_json_bytes({"method": "getAssetsByOwner", "ownerAddress": owner}))
-            limit, offset, cursor_used = self._normalize_pagination(params, cp, filter_hash)
-            prefix = (owner + "\x00").encode("utf-8")
-            proof = owner_tree.prove_prefix_range(prefix, offset, limit)
-            proof_type = "owner_prefix_range"
-            items: list[dict[str, Any]] = []
-            for inc in proof["inclusions"]:
-                entry = json.loads(bytes.fromhex(inc["value_hex"]).decode("utf-8"))
-                row = self.store.get_account_row(entry["address"])
-                mint_row = self.store.get_account_row(entry["mint"])
-                assert row is not None
-                asset = _build_das_asset(row, mint_row)
-                assert asset is not None
-                items.append(asset)
-            next_cursor = (
-                encode_cursor(cp.slot, cp.index_root, offset + len(items), filter_hash)
-                if (offset + len(items)) < proof["total_matching"]
-                else None
-            )
-            result = {
-                "total": proof["total_matching"],
-                "limit": limit,
-                "page": (offset // limit) + 1 if cursor_used is None else None,
-                "cursor": next_cursor,
-                "items": items,
-            }
-            norm_params = {"ownerAddress": owner, "limit": limit, "offset": offset}
-
-        elif method == "getTokenAccounts":
-            allowed = {"ownerAddress", "mintAddress", "limit", "page", "cursor", "before", "after", "options"}
-            if set(params.keys()) - allowed:
-                raise RpcError(-32602, f"unexpected params for getTokenAccounts: {sorted(set(params.keys()) - allowed)}")
-            owner_raw = params.get("ownerAddress")
-            mint_raw = params.get("mintAddress")
-            if owner_raw is None and mint_raw is None:
-                raise RpcError(-32602, "getTokenAccounts requires at least one of ownerAddress or mintAddress")
-            if owner_raw is not None and mint_raw is not None:
-                raise RpcError(
-                    -32051,
-                    "Composite ownerAddress+mintAddress filter is deferred to DAS-2 (no composite secondary index in DAS-1)",
-                )
-            if owner_raw is not None:
-                try:
-                    owner = validate_pubkey(owner_raw, "ownerAddress")
-                except SchemaError as exc:
-                    raise RpcError(-32602, str(exc)) from exc
-                filter_hash = sha256_hex(canonical_json_bytes({"method": "getTokenAccounts", "ownerAddress": owner}))
-                limit, offset, cursor_used = self._normalize_pagination(params, cp, filter_hash)
-                prefix = (owner + "\x00").encode("utf-8")
-                proof = owner_tree.prove_prefix_range(prefix, offset, limit)
-                proof_type = "owner_prefix_range"
-                norm_params = {"ownerAddress": owner, "mintAddress": None, "limit": limit, "offset": offset}
+        if query.index is None:
+            ids = query.params.get("ids") or [query.params["id"]]
+            assets = [asset(one) for one in ids]
+            proof: dict[str, Any] = {"kind": "rows"}
+            if method == "getAsset":
+                result: Any = assets[0]
+                proof_type = "primary_membership" if rows[ids[0]]["data_b64"] is not None else "primary_nonmembership"
             else:
-                try:
-                    mint = validate_pubkey(mint_raw, "mintAddress")
-                except SchemaError as exc:
-                    raise RpcError(-32602, str(exc)) from exc
-                filter_hash = sha256_hex(canonical_json_bytes({"method": "getTokenAccounts", "mintAddress": mint}))
-                limit, offset, cursor_used = self._normalize_pagination(params, cp, filter_hash)
-                prefix = (mint + "\x00").encode("utf-8")
-                proof = mint_tree.prove_prefix_range(prefix, offset, limit)
-                proof_type = "mint_prefix_range"
-                norm_params = {"ownerAddress": None, "mintAddress": mint, "limit": limit, "offset": offset}
-
-            accts: list[dict[str, Any]] = []
-            for inc in proof["inclusions"]:
-                entry = json.loads(bytes.fromhex(inc["value_hex"]).decode("utf-8"))
-                row = self.store.get_account_row(entry["address"])
-                ext = row["decoded"]["extensions"] if (row and row["decoded"]) else None
-                accts.append(
-                    {
-                        "address": entry["address"],
-                        "mint": entry["mint"],
-                        "owner": entry["owner"],
-                        "amount": entry["amount"],
-                        "delegated_amount": entry["delegated_amount"],
-                        "frozen": entry["frozen"],
-                        "delegate": entry["delegate"],
-                        "close_authority": entry["close_authority"],
-                        "extensions": ext if ext else None,
-                    }
-                )
-            next_cursor = (
-                encode_cursor(cp.slot, cp.index_root, offset + len(accts), filter_hash)
-                if (offset + len(accts)) < proof["total_matching"]
-                else None
-            )
-            result = {
-                "total": proof["total_matching"],
-                "limit": limit,
-                "page": (offset // limit) + 1 if cursor_used is None else None,
-                "cursor": next_cursor,
-                "token_accounts": accts,
-            }
+                result, proof_type = assets, "primary_batch"
         else:
-            raise RpcError(-32601, f"Method not found: {method}")
+            tree = owner_tree if query.index == "owner" else mint_tree
+            proof = tree.prove_prefix_range(query.prefix, query.params["offset"], query.params["limit"])
+            proof_type = f"{query.index}_prefix_range"
+            found = [json.loads(bytes.fromhex(one["value_hex"]))["address"] for one in proof["inclusions"]]
+            if method == "getAssetsByOwner":
+                items = [asset(one) for one in found]
+            else:
+                items = [token_account_view(committed(one)) for one in found]
+            result = page_result(query, proof["total_matching"], items, slot=cp.slot, index_root=cp.index_root)
 
-        req_hash = sha256_hex(
-            canonical_json_bytes({"method": method, "params": norm_params, "cursor": cursor_used})
-        )
-        res_digest = sha256_hex(canonical_json_bytes(result))
         receipt = QueryReceipt(
             schema_version=RECEIPT_SCHEMA_VERSION,
-            request_hash=req_hash,
+            request_hash=query.request_hash,
             method=method,
-            normalized_params=norm_params,
-            cursor=cursor_used,
+            normalized_params=query.params,
+            cursor=query.cursor,
             genesis_hash=cp.genesis_hash,
             cluster=self.store.cluster,
             checkpoint_slot=cp.slot,
-            commitment="finalized" if cp.trust_level != "rpc_observed_unauthenticated" else "observed_unverified",
+            commitment=commitment_label(cp.trust_level),
             source_trust_level=cp.trust_level,
             coverage={
                 "complete_domain": cp.complete_domain,
@@ -475,20 +185,17 @@ class DasRpcHandler:
             prev_checkpoint_root=cp.prev_checkpoint_root,
             proof_type=proof_type,
             proof=proof,
-            result_digest=res_digest,
+            result_digest=sha256_hex(canonical_json_bytes(result)),
             toolchain_hashes=dict(TOOLCHAIN_HASHES),
             freshness={"checkpoint_slot": cp.slot, "journal_offset": cp.journal_offset},
-            claims={
-                "index_inclusion": True,
-                "query_completeness": bool(cp.complete_domain and cp.gap_count == 0),
-                "source_authenticated_by_consensus": False,
-                "solana_bank_hash_bound": False,
-            },
+            claims=receipt_claims(cp.complete_domain and cp.gap_count == 0),
             limitations=[
                 "index_root is a Crust index commitment, not a Solana bank hash or consensus finality proof.",
                 "DAS-1 covers SPL Token legacy and selected SPL Token-2022 mints/accounts only.",
                 "Confidential transfer balances are never fabricated (amount is null when confidential extension present).",
+                "toolchain_hashes, freshness.journal_offset and coverage.earliest_complete_slot are the server's own words; no proof covers them.",
             ],
+            rows=rows,
         )
         return result, receipt
 

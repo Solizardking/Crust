@@ -1,0 +1,258 @@
+{
+  "das_evidence_bundle": {
+    "asset": {
+      "burnt": false,
+      "content": null,
+      "id": "D3TYE9dvRtozPMcoRjKt8wT639hWs2RfcBfEKbXFautL",
+      "interface": "FungibleToken",
+      "mint_extensions": null,
+      "mutable": true,
+      "ownership": null,
+      "token_info": {
+        "decimals": 6,
+        "freeze_authority": "Do7UkPe5N2L9GHvcJkpwHzKgMNMJpaxhCMKxYssYzSXK",
+        "mint_authority": "HpYm6aq79veYcpVW627aKJak1G1CHDfVyDsdtJCzpK78",
+        "supply": 18446744073709551615,
+        "token_program": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+      },
+      "unknown_plugins": null
+    },
+    "receipt": {
+      "checkpoint_slot": 104,
+      "claims": {
+        "index_inclusion": true,
+        "query_completeness": true,
+        "solana_bank_hash_bound": false,
+        "source_authenticated_by_consensus": false
+      },
+      "cluster": "localnet",
+      "commitment": "finalized",
+      "coverage": {
+        "complete_domain": true,
+        "earliest_complete_slot": 101,
+        "gap_count": 0,
+        "gaps": []
+      },
+      "cursor": null,
+      "freshness": {
+        "checkpoint_slot": 104,
+        "journal_offset": 12
+      },
+      "genesis_hash": "2eTJj7enmziHyQnC7HZxW48PUjKYvcWZ6JvZqtNMic8d",
+      "index_root": "18795492db44f74adfae908ed08ac7d854a25bb906f3a1129594ab11acf35a8d",
+      "limitations": [
+        "index_root is a Crust index commitment, not a Solana bank hash or consensus finality proof.",
+        "DAS-1 covers SPL Token legacy and selected SPL Token-2022 mints/accounts only.",
+        "Confidential transfer balances are never fabricated (amount is null when confidential extension present)."
+      ],
+      "method": "getAsset",
+      "mint_index_root": "dd26f6bb5aabd8a3a01a0fb00bcadb8c2881880efbe68830196559d51427b6c9",
+      "normalized_params": {
+        "id": "D3TYE9dvRtozPMcoRjKt8wT639hWs2RfcBfEKbXFautL"
+      },
+      "owner_index_root": "7f8f87095ac977189513b6d699455092f795164375398c4c634c29caad1fa99d",
+      "prev_checkpoint_root": "0000000000000000000000000000000000000000000000000000000000000000",
+      "primary_root": "553e0e3ad4b9dda7176eaee2f345d2e26d971e3b5b40506fbc68dc3e8fcdbbd5",
+      "proof": {
+        "inclusion": {
+          "index": 2,
+          "key_hex": "443354594539647652746f7a504d636f526a4b74387754363339685773325266634266454b6258466175744c",
+          "leaf_hash": "98640f702f05a95e46a5c1ea0f0994b6618af646853037f9731799123bd3a126",
+          "siblings": [
+            {
+              "hash": "9d9537ab2928cdc6ed965211812131636c450f8207bc93378fff67fb263bbfec",
+              "side": "right"
+            },
+            {
+              "hash": "41fcf12ed54c262e0ca506190d44efc8c3ba4aa39e2f8cad5e12e148b42073a2",
+              "side": "left"
+            },
+            {
+              "hash": "7802172c2b4a895c106b68e628a60eded9682ea0d14ed15b36aefee3df790d25",
+              "side": "right"
+            }
+          ],
+          "tree_size": 7,
+          "value_hex": "7b2261737365745f6b696e64223a2273706c5f6d696e74222c22646174615f736861323536223a2233333137623830333966373730643639383334383338346639336530333663336264643133623165373034633736373565373061353234626165383534643139222c226465636f646564223a7b22636f6e666964656e7469616c5f657874656e73696f6e735f70726573656e74223a66616c73652c22646563696d616c73223a362c22657874656e73696f6e73223a7b7d2c22667265657a655f617574686f72697479223a22446f37556b5065354e324c39474876634a6b7077487a4b674d4e4d4a70617868434d4b78597373597a53584b222c2269735f696e697469616c697a6564223a747275652c226b696e64223a226d696e74222c226d696e745f617574686f72697479223a224870596d366171373976655963705657363237614b4a616b314731434844665679447364744a437a704b3738222c227075626b6579223a22443354594539647652746f7a504d636f526a4b74387754363339685773325266634266454b6258466175744c222c22737570706c79223a31383434363734343037333730393535313631352c22746f6b656e5f70726f6772616d223a22546f6b656e6b65675166655a79694e77414a624e62474b5046584357754276663953733632335651354441222c22756e737570706f727465645f657874656e73696f6e73223a5b5d7d2c2265786563757461626c65223a66616c73652c2269735f746f6d6273746f6e65223a66616c73652c226c616d706f727473223a323033393238302c226f776e6572223a22546f6b656e6b65675166655a79694e77414a624e62474b5046584357754276663953733632335651354441222c227075626b6579223a22443354594539647652746f7a504d636f526a4b74387754363339685773325266634266454b6258466175744c222c2272656e745f65706f6368223a302c2273657373696f6e5f6964223a2273796e7468657469632d73657373696f6e2d31222c22736c6f74223a3130312c2277726974655f76657273696f6e223a327d"
+        },
+        "kind": "membership",
+        "root": "553e0e3ad4b9dda7176eaee2f345d2e26d971e3b5b40506fbc68dc3e8fcdbbd5",
+        "tree_size": 7
+      },
+      "proof_type": "primary_membership",
+      "request_hash": "90696f3748a40547a7d9c43baef0b7bd91b20c4818a14f99b02cfcd7b4eb57c6",
+      "result_digest": "edc716bf140f63238bffda627c5a9e88b0538534a1d77d0990371a69912c69b0",
+      "schema_version": "crust/das-query/v1",
+      "source_trust_level": "fixture_replay",
+      "toolchain_hashes": {
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
+        "spec_commit": "13b853f52a7236896e3adfdcff3f02810555788e",
+        "spec_openrpc_sha256": "d34024c7834e5c913e77e9d79846072841803da8373eec3b0e0ec8ceb784213a"
+      }
+    }
+  },
+  "das_fixture_sha256": "a0dcfa273b4bff7aa91d94d216d23293b93ae114f2ec061ac65ec9350abbf616",
+  "das_fixture_source": "research/crust-das/fixtures/synthetic_lifecycle.json",
+  "expires_at": 1798726200,
+  "fixture_policy": "SYNTHETIC_ONLY_FICTIONAL_WALLETS_AND_AMOUNTS",
+  "now_ts": 1798725600,
+  "receipts": {
+    "bounded_balance_threshold": {
+      "challenge": "chal-synthetic-threshold-002",
+      "checkpoint": {
+        "checkpoint_slot": 104,
+        "cluster": "localnet",
+        "genesis_hash": "2eTJj7enmziHyQnC7HZxW48PUjKYvcWZ6JvZqtNMic8d",
+        "index_root": "18795492db44f74adfae908ed08ac7d854a25bb906f3a1129594ab11acf35a8d",
+        "source_trust_level": "fixture_replay"
+      },
+      "expires_at": 1798726200,
+      "issued_at": 1798725600,
+      "limitations": [
+        "NON_PRODUCTION_REFERENCE_MODEL: Not a zero-knowledge proof system; SHA-256 model commitments are not hiding.",
+        "NO_CONSENSUS_FINALITY: crustDAS index_root is a Crust index commitment, not a Solana consensus state root.",
+        "SYNTHETIC_FIXTURES_ONLY: Fictional wallets and amounts only; no live signing, custody, or transactions."
+      ],
+      "policy_digest": "b42fb1a8e70a9109f4922fdabd037cf2ada990bc41b5ee15c4862e59f2dce81c",
+      "policy_id": "policy.synthetic.payroll-preview",
+      "policy_version": "2026-12-31.v1",
+      "proof_bytes_hex": "6724122d49d80804758b370e706fee2b27174f8323c746fb1d66ad0cd8ae8296",
+      "proof_id": "e9deea0c5c52459735d63444d81edf82",
+      "proof_system": "non_production_reference_model_v1",
+      "public_inputs": {
+        "asset_id": "FictionalMintUSDC11111111111111111111111111",
+        "commitment": "63e5d1615693128544d9b7f507ae01d22d3bd891c8e34a2e88c93f4e298ff913",
+        "max_bound": 10000000,
+        "min_threshold": 1000000,
+        "predicate_satisfied": true
+      },
+      "receipt_digest": "0bbb14e50a518d5eeaf7c227f14c4bd4e4069af73eefefe97fc3cb70ff84f16a",
+      "result": {
+        "admitted": true,
+        "code": "OK_ADMITTED",
+        "reason": "model commitment satisfies bounded balance threshold"
+      },
+      "schema_version": "crust/privacy-receipt/v1",
+      "statement_type": "bounded_balance_threshold",
+      "verifier_digest": "fc17baf333035acbaa404a304688d6291c364f986b6ef671c0dc9d0907f2af7a"
+    },
+    "policy_authorization": {
+      "challenge": "chal-synthetic-policy-003",
+      "checkpoint": {
+        "checkpoint_slot": 104,
+        "cluster": "localnet",
+        "genesis_hash": "2eTJj7enmziHyQnC7HZxW48PUjKYvcWZ6JvZqtNMic8d",
+        "index_root": "18795492db44f74adfae908ed08ac7d854a25bb906f3a1129594ab11acf35a8d",
+        "source_trust_level": "fixture_replay"
+      },
+      "expires_at": 1798726200,
+      "issued_at": 1798725600,
+      "limitations": [
+        "NON_PRODUCTION_REFERENCE_MODEL: Not a zero-knowledge proof system; SHA-256 model commitments are not hiding.",
+        "NO_CONSENSUS_FINALITY: crustDAS index_root is a Crust index commitment, not a Solana consensus state root.",
+        "SYNTHETIC_FIXTURES_ONLY: Fictional wallets and amounts only; no live signing, custody, or transactions."
+      ],
+      "policy_digest": "b42fb1a8e70a9109f4922fdabd037cf2ada990bc41b5ee15c4862e59f2dce81c",
+      "policy_id": "policy.synthetic.payroll-preview",
+      "policy_version": "2026-12-31.v1",
+      "proof_bytes_hex": "ceb0656e586c776f1d808b5ddb896f9c74d9247ce2e7627d45b01fc6b59de84d",
+      "proof_id": "7996e450765202bd7ab587845db4a1c8",
+      "proof_system": "non_production_reference_model_v1",
+      "public_inputs": {
+        "action": "preview_disbursement",
+        "asset_id": "FictionalMintUSDC11111111111111111111111111",
+        "audience": "fictional.compliance.desk",
+        "authorized": true,
+        "purpose": "Synthetic payroll reserve threshold preview",
+        "requested_amount": 750000,
+        "subject": "agent.fictional.treasury"
+      },
+      "receipt_digest": "e2fca9d8cb82d38767ce1220ed97ff8eea45d79c4bc731d2372808f3f4311ef6",
+      "result": {
+        "admitted": true,
+        "code": "OK_ADMITTED",
+        "reason": "policy authorization satisfied"
+      },
+      "schema_version": "crust/privacy-receipt/v1",
+      "statement_type": "policy_authorization",
+      "verifier_digest": "fc17baf333035acbaa404a304688d6291c364f986b6ef671c0dc9d0907f2af7a"
+    },
+    "scoped_asset_membership": {
+      "challenge": "chal-synthetic-membership-001",
+      "checkpoint": {
+        "checkpoint_slot": 104,
+        "cluster": "localnet",
+        "genesis_hash": "2eTJj7enmziHyQnC7HZxW48PUjKYvcWZ6JvZqtNMic8d",
+        "index_root": "18795492db44f74adfae908ed08ac7d854a25bb906f3a1129594ab11acf35a8d",
+        "source_trust_level": "fixture_replay"
+      },
+      "expires_at": 1798726200,
+      "issued_at": 1798725600,
+      "limitations": [
+        "NON_PRODUCTION_REFERENCE_MODEL: Not a zero-knowledge proof system; SHA-256 model commitments are not hiding.",
+        "NO_CONSENSUS_FINALITY: crustDAS index_root is a Crust index commitment, not a Solana consensus state root.",
+        "SYNTHETIC_FIXTURES_ONLY: Fictional wallets and amounts only; no live signing, custody, or transactions."
+      ],
+      "policy_digest": "b42fb1a8e70a9109f4922fdabd037cf2ada990bc41b5ee15c4862e59f2dce81c",
+      "policy_id": "policy.synthetic.payroll-preview",
+      "policy_version": "2026-12-31.v1",
+      "proof_bytes_hex": "b2131a731768e521982095859d203188a76230578200f898926ca0c8aacf19ad",
+      "proof_id": "e9c3be11dc1b391d5f930d42229f4098",
+      "proof_system": "non_production_reference_model_v1",
+      "public_inputs": {
+        "asset_id": "D3TYE9dvRtozPMcoRjKt8wT639hWs2RfcBfEKbXFautL",
+        "complete_domain": true,
+        "das_method": "getAsset",
+        "das_receipt_digest": "135255bc8e6fe30feae8fcc78b71b01b08317a0ca2a28eee0c1305afe70d4557",
+        "membership_verified": true
+      },
+      "receipt_digest": "18b913dab4f6eb5df910502e14726f7d5245afb38505f4749bb16ef4b7a23d80",
+      "result": {
+        "admitted": true,
+        "code": "OK_ADMITTED",
+        "reason": "scoped asset membership verified against crustDAS checkpoint"
+      },
+      "schema_version": "crust/privacy-receipt/v1",
+      "statement_type": "scoped_asset_membership",
+      "verifier_digest": "fc17baf333035acbaa404a304688d6291c364f986b6ef671c0dc9d0907f2af7a"
+    }
+  },
+  "schema_version": "crust/privacy-synthetic-vectors/v1",
+  "synthetic_commitment_check": {
+    "asset_id": "FictionalMintUSDC11111111111111111111111111",
+    "commitment": "63e5d1615693128544d9b7f507ae01d22d3bd891c8e34a2e88c93f4e298ff913",
+    "note": "Public commitment only; synthetic witness values stay out of public receipts."
+  },
+  "trusted_checkpoint": {
+    "checkpoint_slot": 104,
+    "current_reference_slot": 109,
+    "expected_cluster": "localnet",
+    "genesis_hash": "2eTJj7enmziHyQnC7HZxW48PUjKYvcWZ6JvZqtNMic8d",
+    "index_root": "18795492db44f74adfae908ed08ac7d854a25bb906f3a1129594ab11acf35a8d",
+    "max_slot_lag": 100,
+    "min_trust_level": "fixture_replay",
+    "require_complete_coverage": true
+  },
+  "trusted_policy": {
+    "allowed_actions": [
+      "preview_disbursement",
+      "prove_threshold",
+      "verify_membership"
+    ],
+    "allowed_assets": [
+      "D3TYE9dvRtozPMcoRjKt8wT639hWs2RfcBfEKbXFautL",
+      "FZzQffBgwRMhy9DGhNKugeCDZ6utJKVpB7PsEgc8uau2",
+      "FictionalMintUSDC11111111111111111111111111"
+    ],
+    "allowed_subjects": [
+      "agent.fictional.auditor",
+      "agent.fictional.treasury"
+    ],
+    "budget_limit": 5000000,
+    "max_ttl_seconds": 3600,
+    "policy_id": "policy.synthetic.payroll-preview",
+    "policy_version": "2026-12-31.v1",
+    "require_owner_approval": true,
+    "schema_version": "crust/privacy-policy/v1"
+  }
+}
