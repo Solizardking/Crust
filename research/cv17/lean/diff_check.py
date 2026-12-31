@@ -167,7 +167,8 @@ def run_batch(rows, binary: Path, decoders, address_fn, unsupported_exc):
 
     counts = {"vote": Counter(), "stake": Counter()}
     refusal_counts = {"vote": Counter(), "stake": Counter()}
-    mismatches = []
+    mismatch_count = 0
+    mismatch_samples = []
     boundaries = {}
 
     for (name, kind, owner, executable, data), line in zip(rows, out_lines):
@@ -191,8 +192,9 @@ def run_batch(rows, binary: Path, decoders, address_fn, unsupported_exc):
                 outcome = "accepted_match"
             else:
                 outcome = "field_mismatch"
-                if len(mismatches) < 10:
-                    mismatches.append(
+                mismatch_count += 1
+                if len(mismatch_samples) < 10:
+                    mismatch_samples.append(
                         {
                             "name": name,
                             "kind": kind,
@@ -206,8 +208,9 @@ def run_batch(rows, binary: Path, decoders, address_fn, unsupported_exc):
                 refusal_counts[kind][py_reason] += 1
             else:
                 outcome = "refusal_reason_mismatch"
-                if len(mismatches) < 10:
-                    mismatches.append(
+                mismatch_count += 1
+                if len(mismatch_samples) < 10:
+                    mismatch_samples.append(
                         {
                             "name": name,
                             "kind": kind,
@@ -219,8 +222,9 @@ def run_batch(rows, binary: Path, decoders, address_fn, unsupported_exc):
                     )
         else:
             outcome = f"status_mismatch:py={py_status},lean={lean_status}"
-            if len(mismatches) < 10:
-                mismatches.append(
+            mismatch_count += 1
+            if len(mismatch_samples) < 10:
+                mismatch_samples.append(
                     {
                         "name": name,
                         "kind": kind,
@@ -237,7 +241,7 @@ def run_batch(rows, binary: Path, decoders, address_fn, unsupported_exc):
                 outcome if py_status == "accepted" else f"{outcome}: {py_reason}"
             )
 
-    return counts, refusal_counts, boundaries, mismatches
+    return counts, refusal_counts, boundaries, mismatch_count, mismatch_samples
 
 
 def main() -> int:
@@ -268,11 +272,11 @@ def main() -> int:
             (name, kind, DECODERS[kind][1], False, data)
             for name, kind, data in raw_rows
         ]
-        counts, refusal_counts, boundaries, mismatches = run_batch(
+        counts, refusal_counts, boundaries, seed_mismatch_count, seed_mismatch_samples = run_batch(
             batch_rows, args.binary, DECODERS, address, UnsupportedVoteState
         )
         total_accounts += len(raw_rows)
-        total_mismatches += len(mismatches)
+        total_mismatches += seed_mismatch_count
         for kind in ("vote", "stake"):
             aggregate[kind].update(counts[kind])
         if seed == args.seeds[0]:
@@ -289,7 +293,8 @@ def main() -> int:
                     k: dict(sorted(refusal_counts[k].items()))
                     for k in ("stake", "vote")
                 },
-                "mismatches": mismatches,
+                "mismatch_count": seed_mismatch_count,
+                "mismatches": seed_mismatch_samples,
             }
         )
 
@@ -300,10 +305,10 @@ def main() -> int:
         ("wrong owner", "stake", "11111111111111111111111111111111", False, bytes(200)),
         ("executable stake", "stake", DECODERS["stake"][1], True, bytes(200)),
     ]
-    hdr_counts, _, hdr_boundaries, hdr_mismatches = run_batch(
+    hdr_counts, _, hdr_boundaries, hdr_mismatch_count, _ = run_batch(
         header_rows, args.binary, DECODERS, address, UnsupportedVoteState
     )
-    total_mismatches += len(hdr_mismatches)
+    total_mismatches += hdr_mismatch_count
 
     receipt = {
         "schema": "crust/cv17-lean-differential/v1",

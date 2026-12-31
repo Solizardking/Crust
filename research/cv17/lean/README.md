@@ -89,8 +89,10 @@ All 13 theorems in `Cv17Lean/Proofs.lean` were checked by `lake build` on Lean 4
 | `Cv17Lean.decodeStake_deterministic` | Identical inputs produce identical `decodeStake` results. | `[propext, Classical.choice, Quot.sound]` |
 | `Cv17Lean.decodeVote_refusal_documented` | Every `decodeVote` error string is one of the 11 documented refusal reasons. | `[propext, Classical.choice, Quot.sound]` |
 | `Cv17Lean.decodeStake_refusal_documented` | Every `decodeStake` error string is one of the 4 documented refusal reasons. | `[propext, Classical.choice, Quot.sound]` |
-| `Cv17Lean.decodeVote_no_oob_reads` | Accepted `decodeVote` never reads past `acc.data.size`. | `[propext, Classical.choice, Quot.sound]` |
-| `Cv17Lean.decodeStake_no_oob_reads` | Accepted `decodeStake` never reads past `acc.data.size`. | `[propext, Classical.choice, Quot.sound]` |
+| `Cv17Lean.decodeVote_no_oob_reads` | **Successful-parse bounds theorem:** when `decodeVote acc = .ok st`, `st.decodedBytes ≤ acc.data.size` (all reads stayed within the buffer). | `[propext, Classical.choice, Quot.sound]` |
+| `Cv17Lean.decodeStake_no_oob_reads` | **Successful-parse bounds theorem:** when `decodeStake acc = .ok st`, `st.decodedBytes ≤ acc.data.size` (`197 ≤ 200`). | `[propext, Classical.choice, Quot.sound]` |
+
+> **Scope note on bounds theorems:** `decodeVote_no_oob_reads` and `decodeStake_no_oob_reads` (and the `decodedBytes ≤ acc.data.size` conjuncts of the master invariant theorems) specifically quantify over **accepted** (`Except.ok`) parses. Every individual buffer read in both decoders goes through `Reader.take`, where `reader_take_in_bounds` proves that any successful `take` satisfies `r.pos + n ≤ r.data.size` (and any call with `r.pos + n > r.data.size` returns `.error "truncated vote state"` without slicing past the end of `data`).
 
 ## Differential Check Results
 
@@ -98,7 +100,7 @@ Full output is recorded in `differential-receipt.json`:
 
 - **Total built accounts checked:** `18,138` (`6,046` per seed across seeds `1, 2, 3`, including all `46` named boundary cases per seed)
 - **Additional header guard cases checked:** `4` (wrong owner & `executable=True` for vote and stake)
-- **Total mismatches:** `0` (`18,142 / 18,142` exact status, refusal-reason, and full decoded-field matches)
+- **Total mismatches (uncapped counter):** `0` (`18,142 / 18,142` exact status, refusal-reason, and full decoded-field matches; `diff_check.py` tracks the uncapped `mismatch_count` per batch and sums it into `total_mismatches`, while capping diagnostic `mismatches` samples at 10 per batch)
 
 | Seed | Accounts | `accounts_sha256` | Vote Accepted / Refused Match | Stake Accepted / Refused Match | Mismatches |
 | --- | ---: | --- | ---: | ---: | ---: |
