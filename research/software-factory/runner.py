@@ -424,7 +424,7 @@ def run_litesvm_replay(
             if not res.error or needle not in res.error:
                 step_ok = False
                 step_reason = f"expected error containing {needle!r}, got {res.error!r}"
-        elif state_after != step["expect_state"]:
+        if step_ok and state_after != step["expect_state"]:
             step_ok = False
             step_reason = f"expected state {step['expect_state']}, got {state_after}"
 
