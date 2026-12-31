@@ -1,0 +1,6 @@
+// Exact quotient/remainder decomposition, with checked wide remainder product.
+fn fee(amount: u64, bps: u64) -> u64 {
+    let quotient = amount / 10000;
+    let remainder = amount % 10000;
+    quotient * bps + muldiv(remainder, bps, 10000)
+}

@@ -1,0 +1,55 @@
+{
+  "schema": "crust/svm-note-evidence/v1",
+  "note_id": "SVMN-0336",
+  "source_commit": "c6cca119e4ade44472b2cafcabd8febe999e191e",
+  "toolchain": {
+    "compiler": "exact Crust base commit; sbpf-wide-expr",
+    "prover": "not_run",
+    "vm": "Solders 0.29.0 LiteSVM"
+  },
+  "claims": [
+    {
+      "claim": "Both variants match unbounded integer reference across 12100 paired cases; wide-bps means 82.9833 to 51 CU, everyday means 33 to 51 CU.",
+      "scope": "local compiled VM replay only"
+    }
+  ],
+  "artifacts": [
+    {
+      "path": "research/math-lab/README.md",
+      "sha256": "5fd8d923aca289f71746e213cfbd1509d0f481c175cc49859fade2705ffc7879"
+    },
+    {
+      "path": "research/math-lab/fee_baseline.crust",
+      "sha256": "431f6b3f535481c341e715852cf8286310dd6f28b84ea65b8a45155b2def862d"
+    },
+    {
+      "path": "research/math-lab/fee_split.crust",
+      "sha256": "009e5e2996675fc1f34ee1bfef59a151dafc8031a5737935fb4ded8e02b19082"
+    },
+    {
+      "path": "research/math-lab/receipt.json",
+      "sha256": "c6bc140ff7e8962834109d528d60e448f0e3ba89c4b7d32b232187be7cc70df2"
+    },
+    {
+      "path": "research/math-lab/replay.py",
+      "sha256": "a05c5b8c302479780c4183ba16ca3b5ead254e3392d943e526231c3c1e21826c"
+    }
+  ],
+  "reproduction": {
+    "commands": [
+      "PYTHONPATH=.:sdk/python python3 research/math-lab/replay.py"
+    ],
+    "corpus": "deterministic paired synthetic cases",
+    "seed": 20261231,
+    "status": "passed",
+    "passed": 12100,
+    "total": 12100
+  },
+  "independent_review": {
+    "status": "pending",
+    "reviewer": null
+  },
+  "limitations": [
+    "No Lean kernel or exact-executable refinement proof; no independently reproduced run; no deployed or market execution; no implementation of upstream OpenAI algorithm."
+  ]
+}
