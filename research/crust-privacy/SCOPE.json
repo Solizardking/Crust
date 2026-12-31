@@ -1,0 +1,36 @@
+{
+  "schema_version": "crust/privacy-scope/v1",
+  "directory": "research/crust-privacy",
+  "status": "offline_research_reference_model",
+  "affiliation_disclaimer": "Independent Crust research. Not an official Helius or Solana Foundation product; no partnership implied.",
+  "milestones_in_scope": {
+    "R0": "Reference pin manifest, trust model, threat model (including metadata leakage and default confidential vs custom policy ring comparison), scope and fixture policy.",
+    "R1": "Offline proof-carrying attestations over synthetic fixtures: scoped asset membership (reusing crustDAS evidence), bounded balance threshold (model commitment), policy/authorization statement, minimal-disclosure public receipt, standalone offline verifier.",
+    "R2": "Lean 4.36.0 formal model with explicit CryptoAssumptions hypotheses (no custom axioms, no sorry, no native_decide), axiom audit, and full negative-control test suite.",
+    "R3": "Local-only read/verify agent tools: list_proof_types, preview_disclosure, verify_receipt, preview_policy_action, with prompt-injection, replay, resource-bound, and secret-redaction guards."
+  },
+  "milestones_deferred_out_of_scope": {
+    "R4": "Local privacy-ring compatibility research on disposable offline loopback lab (deferred until R0–R3 review).",
+    "R5": "Read-only synthetic financial application previews (payroll/expense, wallet disclosure, collateral eligibility with Percolator oracle) (deferred).",
+    "R6": "Release qualification gates: independent cryptography/security audit, exact source-to-executable correspondence, verified proof-system parameters, Linux x86-64 + ARM64 deterministic replay, separate owner authorization for Devnet/Mainnet (deferred)."
+  },
+  "explicit_non_goals": [
+    "anonymity_guarantees",
+    "production_custody",
+    "live_transactions",
+    "signing_or_broadcasting",
+    "consensus_finality",
+    "mainnet_or_devnet_deployment",
+    "post_quantum_security",
+    "production_zero_knowledge_proof_system",
+    "hosted_helius_rpc_or_indexer_dependency"
+  ],
+  "fixture_policy": {
+    "synthetic_only": true,
+    "real_wallets_forbidden": true,
+    "real_balances_forbidden": true,
+    "upstream_example_keys_forbidden": true,
+    "upstream_example_program_ids_forbidden": true,
+    "secret_material_in_public_receipts_forbidden": true
+  }
+}

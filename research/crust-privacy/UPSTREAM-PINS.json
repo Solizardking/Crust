@@ -1,0 +1,111 @@
+{
+  "schema_version": "crust/privacy-upstream-pins/v1",
+  "recorded_at_utc": "2026-12-31T14:25:00Z",
+  "policy": "References only. No upstream code copied. No Helius RPC/API calls. Never use upstream example proving keys or example program IDs.",
+  "internal_crust_refs": {
+    "repository": "https://github.com/Solizardking/Crust",
+    "license": "Apache-2.0",
+    "main_commit": "a29d065e5a0bc01d59aac9da5b3140abcb6e2c10",
+    "crust_das_pr_1370": {
+      "branch": "research/crust-das-m0",
+      "commit": "b1cfba5b2a2977e31908e99c020035eca6b97666",
+      "url": "https://github.com/Solizardking/Crust/pull/1370",
+      "independently_reproduced": {
+        "python_tests": "17/17",
+        "lean_theorems": "14/14",
+        "lean_toolchain": "leanprover/lean4:v4.36.0",
+        "notes": "index_root is a Crust index commitment, NOT a Solana consensus root."
+      }
+    },
+    "private_perps_pilot": {
+      "branch": "clawd/private-perps-dark-proof-pilot",
+      "commit": "138635aa165c6e350269c092db3ea09df0f65067",
+      "merged_prs": [
+        {
+          "number": 107,
+          "title": "Private perps: stateful order admission (nonce consumption and opening margin)"
+        },
+        {
+          "number": 279,
+          "title": "Tier 1: admission.crust refines OrderAdmission.lean (#108)"
+        },
+        {
+          "number": 289,
+          "title": "private-perps: #108 Tier 3, the replay adapter refines OrderAdmission.step"
+        }
+      ],
+      "notes": "Model proofs only; do not establish deployed confidentiality or cryptographic security."
+    },
+    "reused_boundaries": [
+      "research/crust-das/crust_das/verifier.py (TrustedCheckpointPolicy, verify_receipt)",
+      "research/crust-das/crust_das/index_store.py (getCrustAssetEvidence, completeness semantics)",
+      "research/agent-kit/journal.py (transactional SQLite WAL journal, refusal-preserves-state pattern)",
+      "research/agent-kit/manifest_validator.py (strict u64 and canonical JSON validation)"
+    ]
+  },
+  "upstream_references": [
+    {
+      "name": "helius-labs/privacy-rings",
+      "url": "https://github.com/helius-labs/privacy-rings",
+      "commit": "718cdda468f89066dcb30ae2fc1051f7fb584961",
+      "commit_date_utc": "2026-12-24T18:24:59Z",
+      "license": "Apache-2.0",
+      "usage": "Protocol specification reference only; no code copied; no hosted RPC called.",
+      "pinned_files": {
+        "README.md": {
+          "sha256": "2e4d99490c832e81a0f7e1b33b64fe917d5f6403cff8aea8d38f6dc679324222"
+        },
+        "docs/spec.md": {
+          "sha256": "2c3c4e83bbffdf77ea10ecbaf4e93651df21b377835c5682c60752b60d7b51bd"
+        },
+        "LICENSE": {
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      },
+      "observed_upstream_versions": {
+        "rust_toolchain": "1.98.1 (per README)",
+        "go_toolchain": "1.27.3 (per README)",
+        "gnark": "0.16.3",
+        "gnark_crypto": "0.21.0"
+      }
+    },
+    {
+      "name": "helius-labs/custom-privacy-rings",
+      "url": "https://github.com/helius-labs/custom-privacy-rings",
+      "commit": "e4ec7af58c9ddd3b296f254380f56d2cf8c0e2f0",
+      "commit_date_utc": "2026-12-02T17:33:02Z",
+      "license": "Apache-2.0",
+      "usage": "Custom policy ring architecture and trust-limit reference only; no code copied.",
+      "pinned_files": {
+        "README.md": {
+          "sha256": "76fecbecd8461d712fe87b298dd2f3c9be7c24747202c6d12133bd052f2b8f0e"
+        },
+        "LICENSE": {
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      },
+      "observed_upstream_versions": {
+        "custom_ring_circuits": "24 circuits registered beside SPP circuits (per README)",
+        "ts_sdk_package": "@heliuslabs/zolana-custom-rings (reference only, not installed)"
+      }
+    },
+    {
+      "name": "helius-labs/privacy-ring-examples",
+      "url": "https://github.com/helius-labs/privacy-ring-examples",
+      "commit": "ef8115409ed115cb2f76b2ede4c11f05913dc071",
+      "commit_date_utc": "2026-12-16T19:58:28Z",
+      "license": "NONE_DECLARED_UNAUDITED",
+      "usage": "Negative/safety reference only. Explicitly labeled NOT FOR PRODUCTION, UNAUDITED, with INSECURE deterministic test proving keys. Never use its keys or example program IDs.",
+      "pinned_files": {
+        "README.md": {
+          "sha256": "95fc83b5f3105ae58d3b9e584e45799a382a94b6586bf29372ea80bce4ff4399"
+        }
+      },
+      "observed_upstream_versions": {
+        "rust_sdk": "0.11.0 (per README)",
+        "ts_sdk": "@heliuslabs/spr@0.10.0-alpha (per README)",
+        "localnet_cli": "cli-v0.10.0 (per README)"
+      }
+    }
+  ]
+}

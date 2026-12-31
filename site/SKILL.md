@@ -208,6 +208,30 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_validator_capabilities` | Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control). |
 | `crust_launchpad_status` | Read-only Launchpad evidence separating live devnet site, research `.crust` artifact, and prior mainnet curve (NO-GO mainnet). |
 | `crust_developer_leaderboard` | Read-only public GitHub developer leaderboard from `bounty.crust.trade` with dated snapshot fallback. |
+| `crust_stack_evidence` | Stack inventory and bundled evidence hashes; distinguishes Devnet tests, local replay and no-go voting. |
+| `crust_perps_evidence` | Fresh Devnet Percolator and separate external comparison, with scoped recorded receipts. |
+| `crust_verification_catalog` | Fixed repository proof and replay artifact discovery, optional component filter. No proof executed. |
+| `crust_artifact_integrity` | Compare a supplied digest with a fixed artifact ID. Digest match is not verification. |
+| `crust_program_proof_lookup` | Find recorded proof scope and results by exact ELF SHA-256; no checker runs. |
+| `crust_verification_workflow` | Local source-rule, exact-ELF/ABI and Lean workflows; existing Studio proof routes, no new remote proof execution. |
+| `crust_capabilities` | Versioned MCP 2.0 capability manifest with explicit deployed/local_only/draft/degraded statuses, source pins, and non-claims. |
+| `crust_stack_status` | Unified bounded public stack evidence snapshot with repository artifact digests, observation timestamps, and stale/unknown guards. |
+| `crust_epoch_stakes_evidence` | Read-only Crust Stake (epoch-stakes S0-S3 & draft S5/S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO. |
+| `crust_ecosystem_discovery` | Read-only discovery for SDK, Proof Studio, Agent Kit, crustDAS, privacy rings (non-ZK), DeFAI connect, PQ verifier, Firecrust, Lean Indexer, and Launchpad. |
+| `crust_verification_targets` | List curated formal verification targets, pinned compiler/Lean/Z3/Agave versions, artifact profiles, and proof scopes. Internal target IDs only. |
+| `crust_program_evidence` | Return catalog program evidence: exact source/receipt SHA-256, ABI/IDL profile, compiler pin, proof outcome, scope, assumptions, and not-run checks. |
+| `crust_verify_receipt` | Strictly verify a proof receipt JSON (refusing duplicate keys and self-supplied hash attestations) by re-checking against pinned repository targets. |
+| `crust_lean_check_receipt` | Inspect and optionally run the Lean 4 kernel over a curated pinned Lean target, rejecting sorry/admit/native_decide and reporting #print axioms. |
+| `crust_verify_solana_program` | Check a known catalog Solana program against its pinned ELF receipt; unknown targets or ELFs return unsupported with local verification workflow. |
+| `crust_verify_prepare` | Prepare a local prototype verification job for a curated target under the hardened sandbox contract (never executes arbitrary code or deploys). |
+| `crust_verify_job_status` | Read status of a tenant-scoped local verification prototype job. |
+| `crust_verify_artifact` | Read a content-addressed artifact from a tenant-scoped local verification prototype job. |
+| `crust_index_status` | Read-only status, covered slot range, dataset Merkle root, excluded simulation count, and honest limitations for the Crust Lean Indexer. |
+| `crust_index_get_block` | Fetch an indexed block by slot with Merkle inclusion witness, distinguishing indexed vs slot_skip_gap vs outside_covered_range. |
+| `crust_index_get_transaction` | Fetch an indexed transaction by 64-byte lowercase hex signature with block inclusion witness, or report excluded simulation refusal / missing. |
+| `crust_index_get_program_activity` | Bounded paginated program activity query with cursor bound to dataset_root and query scope. |
+| `crust_index_verify_query` | Independently verify a crust/chain-index/v1 Merkle inclusion proof against a dataset root (membership only, not consensus). |
+| `crust_index_get_checkpoint` | Return the latest durable monotonic SQLite WAL checkpoint and dataset root for the covered range. |
 | `crust_amm_pool` | Reads the AMM pool on Solana Devnet: reserves, price, addresses and, for a wallet, its balances. Test tokens only, not audited |
 | `crust_amm_quote` | Quotes a swap there: result, fee, price impact and least result at the slippage |
 | `crust_amm_build` | Builds an unsigned Devnet transaction for test tokens, a swap, an add or a remove. The caller's own wallet signs and sends it; the server never does |

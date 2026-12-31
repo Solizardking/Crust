@@ -1,0 +1,31 @@
+import CrustEpochStakes.Model
+import CrustEpochStakes.Refinement
+
+#print axioms CrustEpochStakes.canonical_nodup_keys
+#print axioms CrustEpochStakes.canonical_nodup
+#print axioms CrustEpochStakes.canonical_perm_unique
+#print axioms CrustEpochStakes.subset_exact_sum_complete
+#print axioms CrustEpochStakes.bound_canonical_set_unique
+#print axioms CrustEpochStakes.agSlow_iff_target
+#print axioms CrustEpochStakes.supermajority_iff_target
+#print axioms CrustEpochStakes.agFast_iff_target
+#print axioms CrustEpochStakes.agFast_implies_supermajority
+#print axioms CrustEpochStakes.supermajority_implies_agSlow
+#print axioms CrustEpochStakes.target_ordering
+#print axioms CrustEpochStakes.prefixSum_mono
+#print axioms CrustEpochStakes.findFirstCrossAux_mono
+#print axioms CrustEpochStakes.header_in_bounds
+#print axioms CrustEpochStakes.stake_read_in_bounds
+#print axioms CrustEpochStakes.address_read_in_bounds
+#print axioms CrustEpochStakes.bitmapWeightedSum_le_total
+#print axioms CrustEpochStakes.domain_replay_refused
+#print axioms CrustEpochStakes.bitmap_quorum_equiv
+#print axioms CrustEpochStakes.rollover_refuses_stale_or_duplicate
+#print axioms CrustEpochStakes.rollover_refuses_empty
+#print axioms CrustEpochStakes.rollover_consecutive_rotates
+#print axioms CrustEpochStakes.rollover_skipped_zeroes_previous
+#print axioms CrustEpochStakes.sbf_agSlowTarget_eq
+#print axioms CrustEpochStakes.sbf_superTarget_eq
+#print axioms CrustEpochStakes.sbf_agFastTarget_eq
+#print axioms CrustEpochStakes.sbfRunEntries_invariants
+#print axioms CrustEpochStakes.sbf_accepted_refines_model

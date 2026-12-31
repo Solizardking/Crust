@@ -1,0 +1,78 @@
+{
+  "schema_version": "crust/privacy-coverage-status/v1",
+  "generated_at_utc": "2026-12-31T14:35:00Z",
+  "branch": "research/crust-privacy-r0-r3",
+  "stacked_on": {
+    "branch": "research/crust-das-m0",
+    "commit": "b1cfba5b2a2977e31908e99c020035eca6b97666",
+    "pr": "https://github.com/Solizardking/Crust/pull/1370",
+    "main_base": "a29d065e5a0bc01d59aac9da5b3140abcb6e2c10"
+  },
+  "milestones": {
+    "R0_reference_and_threat_model": {
+      "status": "delivered",
+      "artifacts": [
+        "TRUST-MODEL.md",
+        "THREAT-MODEL.md",
+        "SCOPE.json",
+        "UPSTREAM-PINS.json",
+        "README.md"
+      ]
+    },
+    "R1_offline_proof_carrying_attestations": {
+      "status": "delivered_reference_model",
+      "proof_system": "non_production_reference_model_v1",
+      "statements_supported": [
+        "scoped_asset_membership",
+        "bounded_balance_threshold",
+        "policy_authorization"
+      ],
+      "not_zero_knowledge": true
+    },
+    "R2_lean_verification_and_defensive_tests": {
+      "status": "delivered",
+      "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+      "lean_theorems_passed": 12,
+      "lean_theorems_total": 12,
+      "sorry_count": 0,
+      "native_decide_count": 0,
+      "custom_axioms_count": 0,
+      "python_tests_passed": 18,
+      "python_tests_total": 18
+    },
+    "R3_local_only_agent_tools": {
+      "status": "delivered",
+      "tools": [
+        "list_proof_types",
+        "preview_disclosure",
+        "verify_receipt",
+        "preview_policy_action"
+      ],
+      "local_only": true,
+      "signing_capable": false
+    },
+    "R4_local_privacy_ring_compatibility": {
+      "status": "deferred_out_of_scope"
+    },
+    "R5_financial_application_previews": {
+      "status": "deferred_out_of_scope"
+    },
+    "R6_release_qualification_gates": {
+      "status": "deferred_out_of_scope"
+    }
+  },
+  "evidence_hashes": {
+    "verifier_py_sha256": "fc17baf333035acbaa404a304688d6291c364f986b6ef671c0dc9d0907f2af7a",
+    "synthetic_vectors_json_sha256": "87ae3b40c1f1caa4e18a8d24683f45250d0101d69b45307751427bb63675fbc8",
+    "receipt_digests": {
+      "scoped_asset_membership": "18b913dab4f6eb5df910502e14726f7d5245afb38505f4749bb16ef4b7a23d80",
+      "bounded_balance_threshold": "0bbb14e50a518d5eeaf7c227f14c4bd4e4069af73eefefe97fc3cb70ff84f16a",
+      "policy_authorization": "e2fca9d8cb82d38767ce1220ed97ff8eea45d79c4bc731d2372808f3f4311ef6"
+    }
+  },
+  "not_run": [
+    "macOS ARM64 deterministic replay (must be run on owner's Mac)",
+    "Real ZK proof system (Groth16 / Bulletproofs / ElGamal) parameter & soundness verification (deferred to R4/R6)",
+    "Live Devnet/Mainnet execution, signing, custody, or RPC finality checks (explicitly out of scope)"
+  ]
+}

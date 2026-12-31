@@ -1,0 +1,21 @@
+{
+  "cluster": "localnet",
+  "genesis_hash": "3aJ72aeRKAsAkJFo1Fy5W1HbvyUdSqat2WuNRRKa5ueE",
+  "pair": "SOL/USD",
+  "quality_label": "REFERENCE_ONLY",
+  "schema_version": "crust/percolator-m30-price/v1",
+  "sources": [
+    {
+      "confidence_bps": 12,
+      "price_micro_usd": 145000000,
+      "published_ts": 1798727695,
+      "source_id": "pyth_devnet_reference"
+    },
+    {
+      "confidence_bps": 15,
+      "price_micro_usd": 145400000,
+      "published_ts": 1798727692,
+      "source_id": "chainlink_devnet_reference"
+    }
+  ]
+}

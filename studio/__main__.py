@@ -34,7 +34,7 @@ from studio.playground import check_faucet_limits, crust_reference, studio_healt
 from studio.sandbox import SandboxBusy
 from studio.service import dispatch, examples
 from studio.workbench import load_benchmarks
-from studio import gateway, hub, lab, mcp_oauth, site_agent, site_app
+from studio import gateway, hub, indexer_mcp, lab, mcp_oauth, site_agent, site_app, verification_jobs
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -366,6 +366,69 @@ class LocalHandler(BaseHTTPRequestHandler):
     def json(self, status, payload, extra_headers=None):
         self.reply(status, json.dumps(payload, ensure_ascii=True).encode(), "application/json", extra_headers)
 
+
+    def _verification_jobs_http(self, method: str, path: str):
+        if self._public_mode():
+            return self.json(403, {"error": "Verification job prototype is local-only; public unauthenticated compute is disabled."})
+        principal = (self.headers.get("X-Crust-Principal") or "").strip()
+        if not principal:
+            return self.json(401, {"error": "X-Crust-Principal header required for tenant isolation."})
+        try:
+            if method == "GET" and path == "/api/v1/verification/jobs":
+                return self.json(200, {"schema": "crust/verification-jobs-list/v1", "jobs": verification_jobs.DEFAULT_MANAGER.list_jobs(principal=principal)})
+            if method == "GET" and path.startswith("/api/v1/verification/jobs/"):
+                job_id = path.split("/api/v1/verification/jobs/", 1)[1]
+                return self.json(200, verification_jobs.DEFAULT_MANAGER.get_job(principal=principal, job_id=job_id))
+            if method == "POST" and path == "/api/v1/verification/jobs":
+                length = int(self.headers.get("Content-Length") or "0")
+                if length <= 0 or length > 8192:
+                    return self.json(400, {"error": "Invalid request body length."})
+                body = json.loads(self.rfile.read(length).decode("utf-8"))
+                if type(body) is not dict:
+                    return self.json(400, {"error": "JSON object required."})
+                job = verification_jobs.DEFAULT_MANAGER.prepare_job(
+                    principal=principal,
+                    target_id=body.get("target_id", ""),
+                    check_kind=body.get("check_kind", "receipt_reproof"),
+                    unpinned_deps=bool(body.get("unpinned_deps", False)),
+                    custom_tactics=bool(body.get("custom_tactics", False)),
+                )
+                return self.json(201 if job["state"] == "queued" else 400, job)
+            if method == "DELETE" and path.startswith("/api/v1/verification/jobs/"):
+                job_id = path.split("/api/v1/verification/jobs/", 1)[1]
+                return self.json(200, verification_jobs.DEFAULT_MANAGER.cancel_job(principal=principal, job_id=job_id))
+        except KeyError as exc:
+            return self.json(404, {"error": str(exc)})
+        except (ValueError, json.JSONDecodeError) as exc:
+            return self.json(400, {"error": str(exc)})
+        return self.json(405, {"error": "Method not allowed."})
+
+
+    def _index_http_get(self, path: str, query_str: str):
+        try:
+            if path == "/api/v1/index/status":
+                return self.json(200, indexer_mcp.call("crust_index_status", {}))
+            if path.startswith("/api/v1/index/blocks/"):
+                slot_str = path.split("/api/v1/index/blocks/", 1)[1]
+                if not slot_str.isdigit():
+                    return self.json(400, {"error": "slot must be a non-negative integer."})
+                return self.json(200, indexer_mcp.call("crust_index_get_block", {"slot": int(slot_str)}))
+            if path.startswith("/api/v1/index/transactions/"):
+                sig = path.split("/api/v1/index/transactions/", 1)[1]
+                return self.json(200, indexer_mcp.call("crust_index_get_transaction", {"signature": sig}))
+            if path.startswith("/api/v1/index/programs/") and path.endswith("/activity"):
+                prog = path[len("/api/v1/index/programs/"):-len("/activity")]
+                qs = parse_qs(query_str)
+                args = {"program_id": prog}
+                if "limit" in qs and qs["limit"][0].isdigit():
+                    args["limit"] = int(qs["limit"][0])
+                if "cursor" in qs:
+                    args["cursor"] = qs["cursor"][0]
+                return self.json(200, indexer_mcp.call("crust_index_get_program_activity", args))
+        except ValueError as exc:
+            return self.json(400, {"error": str(exc)})
+        return self.json(404, {"error": "Unknown index route."})
+
     def do_GET(self):
         if not self.allowed():
             return self.json(403, {"error": "Localhost host required."})
@@ -376,6 +439,10 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.json(200, mcp_oauth.metadata())
         if path == "/mcp" and site in ("studio", "landing", "mcp"):
             return self._mcp_get(site)
+        if path == "/api/v1/verification/jobs" or path.startswith("/api/v1/verification/jobs/"):
+            return self._verification_jobs_http("GET", path)
+        if path.startswith("/api/v1/index/"):
+            return self._index_http_get(path, parsed_req.query)
         if site != "studio" and path == "/api/health":
             return self.json(200, {"status": "ok", "service": f"crust-{site}"})
         if site in ("benchmarks", "landing", "mcp", "studio") and path == "/api/benchmark-status":
@@ -383,6 +450,16 @@ class LocalHandler(BaseHTTPRequestHandler):
             try:
                 site_app.READ_LIMIT.check(self._client())
                 return self.json(200, benchmark_status.status())
+            except Exception as exc:
+                return self._site_error(exc)
+        if site in ("landing", "mcp", "studio") and path in ("/api/verification-catalog", "/api/stack-evidence"):
+            from studio import verification_mcp
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                if parsed_req.query:
+                    return self.json(422, {"error": "This endpoint accepts no query parameters."})
+                return self.json(200, verification_mcp.catalog() if path == "/api/verification-catalog"
+                                 else verification_mcp.stack_evidence())
             except Exception as exc:
                 return self._site_error(exc)
         if site in ("landing", "mcp", "benchmarks", "studio") and path == "/api/market-overview":
@@ -508,6 +585,8 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self._site_post(path)
         if site in ("install", "benchmarks", "amm") or (site in ("landing", "mcp") and path != "/mcp"):
             return self.json(404, {"error": "Unknown route."})
+        if path == "/api/v1/verification/jobs":
+            return self._verification_jobs_http("POST", path)
         is_webhook = path == "/api/github/webhook"
         is_hub = path in hub.POST_ROUTES
         # Hub/MCP writes come from installed bots (no browser Origin header). A

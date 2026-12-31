@@ -20,8 +20,61 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 export const ROOT = path.resolve(HERE, "..");
 const require = createRequire(path.join(HERE, "bounty-payout", "package.json"));
 const web3 = require("@solana/web3.js");
-const spl = require("@solana/spl-token");
+const { TransactionInstruction } = web3;
 const { PublicKey, SystemProgram, Transaction, LAMPORTS_PER_SOL } = web3;
+
+// SPL Token helpers, implemented directly on @solana/web3.js.
+//
+// These replace @solana/spl-token, whose @solana/buffer-layout-utils dependency
+// pulls in bigint-buffer (GHSA-3gc7-fjrx-p6mg, no patched release). The account
+// metas, program ids and instruction data below match @solana/spl-token 0.4.15
+// byte for byte for the calls this script makes.
+const TOKEN_PROGRAM_ID = new PublicKey("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA");
+const ASSOCIATED_TOKEN_PROGRAM_ID = new PublicKey("ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL");
+
+// Same derivation as spl-token's getAssociatedTokenAddressSync(mint, owner, true).
+export function getAssociatedTokenAddressSync(mint, owner) {
+  const [address] = PublicKey.findProgramAddressSync(
+    [owner.toBuffer(), TOKEN_PROGRAM_ID.toBuffer(), mint.toBuffer()],
+    ASSOCIATED_TOKEN_PROGRAM_ID
+  );
+  return address;
+}
+
+// Same instruction as spl-token's createAssociatedTokenAccountIdempotentInstruction.
+export function createAssociatedTokenAccountIdempotentInstruction(payer, associatedToken, owner, mint) {
+  return new TransactionInstruction({
+    keys: [
+      { pubkey: payer, isSigner: true, isWritable: true },
+      { pubkey: associatedToken, isSigner: false, isWritable: true },
+      { pubkey: owner, isSigner: false, isWritable: false },
+      { pubkey: mint, isSigner: false, isWritable: false },
+      { pubkey: SystemProgram.programId, isSigner: false, isWritable: false },
+      { pubkey: TOKEN_PROGRAM_ID, isSigner: false, isWritable: false },
+    ],
+    programId: ASSOCIATED_TOKEN_PROGRAM_ID,
+    data: Buffer.from([1]),
+  });
+}
+
+// Same instruction as spl-token's createTransferCheckedInstruction (single owner signer).
+export function createTransferCheckedInstruction(source, mint, destination, owner, amount, decimals) {
+  const units = BigInt(amount);
+  const data = Buffer.alloc(10);
+  data.writeUInt8(12, 0); // TokenInstruction.TransferChecked
+  data.writeBigUInt64LE(units, 1);
+  data.writeUInt8(decimals, 9);
+  return new TransactionInstruction({
+    keys: [
+      { pubkey: source, isSigner: false, isWritable: true },
+      { pubkey: mint, isSigner: false, isWritable: false },
+      { pubkey: destination, isSigner: false, isWritable: true },
+      { pubkey: owner, isSigner: true, isWritable: false },
+    ],
+    programId: TOKEN_PROGRAM_ID,
+    data,
+  });
+}
 
 export const MAINNET_USDC_MINT = "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v";
 export const USDC_DECIMALS = 6;
@@ -244,7 +297,7 @@ export async function runPayout(opts, deps = {}) {
       });
     }
   } else {
-    const recipientAta = spl.getAssociatedTokenAddressSync(usdcMint, recipient, true);
+    const recipientAta = getAssociatedTokenAddressSync(usdcMint, recipient, true);
     plan.usdc_mint = usdcMint.toBase58();
     plan.recipient_ata = recipientAta.toBase58();
     const recAta = await safeRpc(() => connection.getAccountInfo(recipientAta), "getAccountInfo(recipient ATA)");
@@ -252,12 +305,12 @@ export async function runPayout(opts, deps = {}) {
     plan.checks.recipient_ata_exists = ataExists;
     if (!recAta.ok) plan.checks.recipient_ata_error = recAta.error;
     if (payerPubkey) {
-      const payerAta = spl.getAssociatedTokenAddressSync(usdcMint, payerPubkey, true);
+      const payerAta = getAssociatedTokenAddressSync(usdcMint, payerPubkey, true);
       plan.payer_ata = payerAta.toBase58();
       if (ataExists === false) {
-        plan.instructions.push(describeIx(spl.createAssociatedTokenAccountIdempotentInstruction(payerPubkey, recipientAta, recipient, usdcMint)));
+        plan.instructions.push(describeIx(createAssociatedTokenAccountIdempotentInstruction(payerPubkey, recipientAta, recipient, usdcMint)));
       }
-      plan.instructions.push(describeIx(spl.createTransferCheckedInstruction(payerAta, usdcMint, recipientAta, payerPubkey, units, USDC_DECIMALS)));
+      plan.instructions.push(describeIx(createTransferCheckedInstruction(payerAta, usdcMint, recipientAta, payerPubkey, units, USDC_DECIMALS)));
       const bal = await safeRpc(() => connection.getTokenAccountBalance(payerAta), "getTokenAccountBalance(payer ATA)");
       if (bal.ok) {
         plan.checks.payer_usdc_base_units = bal.value.value.amount;
@@ -288,10 +341,10 @@ export async function runPayout(opts, deps = {}) {
   if (asset === "SOL") {
     tx.add(SystemProgram.transfer({ fromPubkey: payer.publicKey, toPubkey: recipient, lamports: units }));
   } else {
-    const recipientAta = spl.getAssociatedTokenAddressSync(usdcMint, recipient, true);
-    const payerAta = spl.getAssociatedTokenAddressSync(usdcMint, payer.publicKey, true);
-    if (plan.checks.recipient_ata_exists === false) tx.add(spl.createAssociatedTokenAccountIdempotentInstruction(payer.publicKey, recipientAta, recipient, usdcMint));
-    tx.add(spl.createTransferCheckedInstruction(payerAta, usdcMint, recipientAta, payer.publicKey, units, USDC_DECIMALS));
+    const recipientAta = getAssociatedTokenAddressSync(usdcMint, recipient, true);
+    const payerAta = getAssociatedTokenAddressSync(usdcMint, payer.publicKey, true);
+    if (plan.checks.recipient_ata_exists === false) tx.add(createAssociatedTokenAccountIdempotentInstruction(payer.publicKey, recipientAta, recipient, usdcMint));
+    tx.add(createTransferCheckedInstruction(payerAta, usdcMint, recipientAta, payer.publicKey, units, USDC_DECIMALS));
   }
   const sig = await web3.sendAndConfirmTransaction(connection, tx, [payer], { commitment: "confirmed" });
 

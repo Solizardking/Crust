@@ -315,6 +315,19 @@ class HostRoutingTests(unittest.TestCase):
                 self.assertEqual(self.call("install.crust.trade", path)[0], 404)
                 self.assertEqual(self.call("crust.trade", path, "POST", {})[0], 404)
 
+    def test_public_verification_routes(self):
+        for path, schema in (("/api/verification-catalog", "crust/mcp-verification-catalog/v1"),
+                             ("/api/stack-evidence", "crust/mcp-stack-evidence/v1")):
+            for host in ("crust.trade", "mcp.crust.trade", "studio.crust.trade"):
+                status, body, _ = self.call(host, path)
+                self.assertEqual(status, 200)
+                value = json.loads(body)
+                self.assertEqual(value["schema"], schema)
+                self.assertFalse(value["proof_executed"])
+            self.assertEqual(self.call("crust.trade", path + "?path=/etc/passwd")[0], 422)
+            self.assertEqual(self.call("crust.trade", path, "POST", {})[0], 404)
+            self.assertEqual(self.call("install.crust.trade", path)[0], 404)
+
     def test_mcp_on_the_website(self):
         ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
         self.assertEqual(self.call("crust.trade", "/mcp", "POST", ping)[0], 401)
