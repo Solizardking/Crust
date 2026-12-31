@@ -1,4 +1,5 @@
 """The answers of Pyth's server here are built from the signed prices that M27 recorded. No network and no key are needed."""
+import base64
 import hashlib
 import io
 import json
@@ -241,13 +242,40 @@ class Keeper(unittest.TestCase):
         self.assertEqual(first, keeper.wallet(self.folder))
         self.assertEqual((self.folder / "wallet.json").stat().st_mode & 0o777, 0o600)
 
-    def test_a_round_sends_single_cranks_and_a_long_pause_takes_full_ones(self):
-        operator, sent, _ = self.make(self.folder)
+    def cranks(self, sent):
+        return [len(keeper.Transaction.from_bytes(base64.b64decode(raw)).message.instructions) - 2 for raw in sent]
+
+    def test_an_open_market_gets_copies_that_finish_in_one_step(self):
+        operator, sent, _ = self.make(self.folder, lag=60)
         self.assertEqual(operator.round(), (None, None, None))
-        self.assertEqual((len(sent), len(set(sent)), operator.spent), (5, 5, 25_000))
-        operator, sent, _ = self.make(self.folder, lag=4_000)
+        self.assertEqual((self.cranks(sent), len(set(sent)), operator.spent), ([18] * 7, 7, 35_000))
+        self.assertLessEqual(max(len(base64.b64decode(raw)) for raw in sent), 1232)
+
+    def test_a_copy_never_has_too_few_cranks_when_it_arrives_in_time(self):
+        for lag in range(0, 133):
+            cranks = keeper.whole_refresh(lag)[0]
+            self.assertGreaterEqual(4 * cranks, lag + keeper.AHEAD)
+            self.assertLess(4 * cranks, lag + keeper.AHEAD + 4)
+        self.assertIsNone(keeper.whole_refresh(133))
+        self.assertEqual(keeper.whole_refresh(-1), keeper.whole_refresh(0))
+
+    def test_when_all_copies_came_too_early_it_tries_again(self):
+        slots = [10**6 - 60]
+        def answers(signatures, poll):
+            slots[0] += 60 * (poll == 2)
+            return [{"confirmationStatus": "confirmed", "err": {"InstructionError": [2, {"Custom": 22}]}} for _ in signatures]
+        operator, sent, _ = self.make(self.folder, lag=60, statuses=answers, priced_at=lambda: slots[0])
+        self.assertEqual(operator.round(), (None, None, None))
+        self.assertEqual((len(sent), operator.spent), (14, 14 * keeper.FEE))                  # a refused transaction costs its fee too
+
+    def test_a_closed_market_gets_single_cranks_and_a_long_pause_takes_full_ones(self):
+        closed = lambda sent: None if sent else keeper.positions.LOCKED
+        operator, sent, _ = self.make(self.folder, passes=closed)
+        self.assertEqual(operator.round(), (keeper.positions.LOCKED, None, None))
+        self.assertEqual((self.cranks(sent), len(set(sent)), operator.spent), ([1] * 5, 5, 25_000))
+        operator, sent, _ = self.make(self.folder, lag=4_000, passes=closed)
         operator.round()
-        self.assertEqual(len(sent), 8 + 5)
+        self.assertEqual(self.cranks(sent), [20] * 8 + [1] * 5)
 
     def test_it_stops_at_the_cap_and_with_an_empty_wallet(self):
         operator, sent, _ = self.make(self.folder)

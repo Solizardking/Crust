@@ -30,6 +30,7 @@ from solders.transaction import Transaction                                     
 
 DEVNET, GENESIS = "https://api.devnet.solana.com", "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
 EVERY, SINGLES, GAP, TURNS, CRANKS_IN_ONE = 15, 5, .3, 5, 20
+AHEAD, TRIES, MOST_IN_ONE = 12, 7, 36                                        # slots that a refresh may need to arrive, copies of it, cranks that fit into one
 MAX_ITERATIONS, CONFIRM_POLLS, CONFIRM_WAIT = 12, 10, 1.0
 FEE, FLOOR, MOST_A_DAY = 5_000, 5_000_000, 400_000_000                     # lamports: of a transaction, that stay in the wallet, of a day
 
@@ -131,11 +132,11 @@ class Operator:
         return confirmed
 
     def send(self, counts):
-        """One transaction for the known lag, then single cranks closely behind it. Counts spend only for confirmed transactions."""
+        """One transaction for each count. Counts spend only for confirmed transactions."""
         latest = Hash.from_string(self.link.rpc("getLatestBlockhash", {"commitment": "confirmed"})["value"]["blockhash"])
         signatures = []
         for number, count in enumerate(counts):
-            budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(60_000 + 70_000 * count - number)]    # the number makes each one another transaction
+            budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(min(1_400_000, 60_000 + 70_000 * count) - number)]    # the number makes each one another transaction
             message = Message.new_with_blockhash([*budget, *[self.desk.crank_instruction(self.feed, 2)] * count], self.link.payer.pubkey(), latest)
             tx = Transaction([self.link.payer], message, latest)
             sig = self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True})
@@ -150,31 +151,46 @@ class Operator:
         today = time.strftime("%Y-%m-%d", time.gmtime())
         if today != self.day:
             self.day, self.spent = today, 0
-        before = self.would_pass()
+        before = now = self.would_pass()
         turn = 0
         for _ in range(MAX_ITERATIONS):
             if turn >= TURNS:
                 return before, self.would_pass(), None
-            priced_before = self.desk.priced_at()
+            if turn:
+                now = self.would_pass()
+            balance, priced_before = self.link.balance(), self.desk.priced_at()
             lag = self.link.rpc("getSlot", {"commitment": "confirmed"}) - priced_before
             if lag >= positions.EXIT_SLOTS:
-                return before, self.would_pass(), "exit window matured"
-            if turn and lag <= 40 and self.would_pass() not in (positions.STALE, positions.LOCKED):
-                return before, self.would_pass(), None
+                return before, now, "exit window matured"
+            if turn and lag <= 40 and now not in (positions.STALE, positions.LOCKED):
+                return before, now, None
             full, rest = divmod(max(lag, 0) // 4, CRANKS_IN_ONE)             # after a pause the market walks through every slot that it missed
             counts = [CRANKS_IN_ONE] * min(full, 8) if full > 1 else [CRANKS_IN_ONE] * full + [rest] * (rest > 0) + [1] * SINGLES
+            whole = whole_refresh(lag) if now is None else None
+            counts = whole or counts                                         # an open market stays open meanwhile
             if self.spent + FEE * len(counts) > MOST_A_DAY:
                 return before, self.would_pass(), "spent the most for today"
-            if self.link.balance() < FLOOR + FEE * len(counts):
+            if balance < FLOOR + FEE * len(counts):
                 return before, self.would_pass(), "the wallet needs test SOL"
             confirmed = self.send(counts)
             if confirmed == 0:
                 return before, self.would_pass(), "transactions did not confirm"
             priced_after = self.desk.priced_at()
-            if priced_after <= priced_before and (full > 1 or lag > 40 or self.would_pass() in (positions.STALE, positions.LOCKED)):
+            if not whole and priced_after <= priced_before and (full > 1 or lag > 40 or self.would_pass() in (positions.STALE, positions.LOCKED)):
                 return before, self.would_pass(), "no progress"
-            turn += len(counts) != counts.count(CRANKS_IN_ONE)               # the way back from a pause does not count
+            turn += bool(whole) or len(counts) != counts.count(CRANKS_IN_ONE)    # the way back from a pause does not count
         return before, self.would_pass(), "max iterations reached"
+
+
+def whole_refresh(lag):
+    """Copies of one transaction that takes an open market to the newest price in one step, or None if it is too far behind.
+
+    The first crank of a refresh stops trades until the last one has caught up, at four slots a crank. Too few cranks leave the market
+    closed. Too many fail as a whole (NO_PROGRESS) and change nothing. So each copy has too many until the network has moved on to
+    the four slots where the number is exact. That copy works, and the later ones fail again.
+    """
+    cranks = (max(lag, 0) + AHEAD + 3) // 4
+    return [cranks] * TRIES if cranks <= MOST_IN_ONE else None
 
 
 def serve(state, port):

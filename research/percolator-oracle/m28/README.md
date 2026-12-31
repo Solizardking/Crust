@@ -63,6 +63,30 @@ The program refused another owner, a copy at another address, another kind of ac
 
 It has run on Railway since Dec 30, 2026, 22:23 UTC, as `percolator-devnet-keeper` in the project `crust-landing`, from commit `a49c0c0a`, with no public address. Its wallet is `8WmanrF7WhxgmchRc18smXyC5cEYneqe2hnkNN2ZdsiN`. Measured from another machine after it had caught up, a trade would have passed in 41 of 41 checks over 100 seconds, and shortly after in 10 of 13 over 30 seconds; the other 3 fell into a round. That is a first look, not a long run. It used about 0.19 test SOL a day, so its 1.25 test SOL last about a week.
 
+### Why the market still closed for 7% of the time
+
+The status page looked 240 times in the hour before 00:29 UTC on Dec 31, 2026, and found the market open in 93.75%. All 15 refusals were error 21, none was about an old price (the oldest was 17 seconds), and all came at the start of a refresh. The operator had no error and kept 493 of 495 rounds.
+
+The cause is the way it refreshes. The first crank stops trades, and they start again when the last one has caught up, at four slots a crank. The operator counted the cranks before it sent them, so the first transaction always came a few slots short, and the market stayed closed until the single cranks behind it had landed. The program itself gives the way out:
+
+| Cranks in one transaction | What the program does (25 tries each) |
+|---|---|
+| 1 to 3 too few | takes them and refuses trades (error 21) |
+| exactly enough | a trade passes at once, at the new price |
+| 1 to 3 too many | refuses the whole transaction (error 22). Nothing changes, and the market stays open |
+
+So the operator now sends seven copies with slightly too many cranks. They fail until the network has moved on to the four slots where the number is exact, and that copy does the whole refresh in one step. A closed market is still opened the old way. The 30 seconds, the daily limit, the program and the operator's rights are the same.
+
+[`keeper/keeper_replay.py`](keeper/keeper_replay.py) runs the real operator code against the real program file, with a model of the network:
+
+| Model of the network | The service that runs now | `main` before this change | Now |
+|---|---:|---:|---:|
+| every transaction lands after 1 to 3.5 slots | 93.25% | 93.08% | **100%** |
+| 5% come 1 to 8 seconds late, 2% get lost | 75.79% | 80.50% | **98.88%** |
+| 20% come late, 10% get lost | 41.54% | 28.05% | **89.55%** |
+
+**This is a model, not a measurement of Devnet.** Its first row is close to what the status page saw, which is why we trust the comparison. Fees rise in it from about 0.17 to 0.20 test SOL a day, half of the limit. **The service on Railway still runs the old way** until the owner decides.
+
 ## The operator on Devnet
 
 [`devnet.py`](devnet.py) deploys, sets up the market and runs the operator. It refuses mainnet and stops when 4 test SOL are spent. The local and Devnet tries showed two things that no replay had shown:
