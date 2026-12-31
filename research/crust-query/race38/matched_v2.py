@@ -28,6 +28,8 @@ import tempfile
 from datetime import datetime, timezone
 from pathlib import Path
 from statistics import geometric_mean, median
+import math
+import random
 
 HERE = Path(__file__).resolve().parent
 LIMIT = 120
@@ -59,6 +61,41 @@ def cq_build(repo, out, log):
         raise SystemExit("CQ build failed; see " + str(log))
     return dict(command="python3 research/crust-query/full/build.py --out <OUT>", cwd="CQ_REPO", wall_s=round(wall / 1e9, 4),
                 cpu_s=round((usage.ru_utime + usage.ru_stime), 4), max_rss_mib=round(usage.ru_maxrss / 1024, 1))
+
+
+def answer(cmd, case, checks):
+    """Parity digest. The pinned harness checks.answer() calls case.stdin.encode(),
+    which crashes on the cases whose stdin is a Path (the input file, already passed
+    as an argument). Feed that file on stdin exactly as the timed run does, so the
+    parity check covers all 38 cases instead of dying on the second one."""
+    data = Path(case.stdin).read_bytes() if isinstance(case.stdin, Path) else case.stdin.encode()
+    proc = sp.run(['prlimit', '--cpu=240:240', f'--data={16 << 30}', *cmd, *case.args],
+                  input=data, capture_output=True, env=checks.ENV, timeout=1440)
+    if checks.stopped(proc.returncode):
+        return 'stopped'
+    if proc.returncode:
+        return f'exit {proc.returncode}'
+    return hashlib.sha256(proc.stdout).hexdigest()
+
+
+def dispersion(values):
+    """Median-centred spread of one case's repeat samples, so a loss or win can be
+    read against run-to-run noise instead of the median alone."""
+    med = median(values)
+    return dict(min=round(min(values), 6), max=round(max(values), 6),
+                mad=round(median(abs(v - med) for v in values), 6),
+                spread_ratio=round(max(values) / min(values), 4) if min(values) > 0 else None)
+
+
+def ratio_ci(cases_summary, cases, other, mode='cpu', draws=10000, seed=20261231):
+    """Deterministic bootstrap over cases for the geometric-mean CQ-vs-other ratio.
+    Resamples whole cases (the unit the geometric mean averages over), not samples."""
+    logs = [math.log(max(cases_summary[k][f'costs_{mode}_s'][other], 0.01) /
+                     max(cases_summary[k][f'costs_{mode}_s']['cq'], 0.01)) for k in cases]
+    rng = random.Random(seed)
+    means = sorted(math.exp(sum(rng.choice(logs) for _ in logs) / len(logs)) for _ in range(draws))
+    return dict(draws=draws, seed=seed, ci95=[round(means[int(0.025 * draws)], 4),
+                                              round(means[int(0.975 * draws) - 1], 4)])
 
 
 def serialise(receipt):
@@ -140,7 +177,7 @@ def main():
         programs["cq"], _ = build_cq(work / "check-cq")
         with checks.one_cpu():
             cases = checks.filters(work)
-            answers = {key: {n: checks.answer(programs[n], case) for n in names} for key, case in cases.items()}
+            answers = {key: {n: answer(programs[n], case, checks) for n in names} for key, case in cases.items()}
             want = {key: (EMPTY if key == "defs" else answers[key]["jq"]) for key in cases}
             if any(len(value) != 64 for value in want.values()):
                 raise SystemExit("jq failed a reference filter")
@@ -210,7 +247,13 @@ def main():
     cases_summary = {}
     for key in cases:
         entry = dict(costs_cpu_s={n: round(costs(rows, key, n), 6) for n in names},
-                     costs_wall_s={n: round(costs(rows, key, n, median_wall), 6) for n in names})
+                     costs_wall_s={n: round(costs(rows, key, n, median_wall), 6) for n in names},
+                     dispersion_cpu_s={n: dispersion([r["seconds"] for r in rows[n]["runs"][key]]) for n in names},
+                     dispersion_wall_s={n: dispersion([r["wall_seconds"] for r in rows[n]["runs"][key]]) for n in names},
+                     cq_vs_kjq_cpu_ratio=round(costs(rows, key, "kjq") / costs(rows, key, "cq"), 4)
+                     if costs(rows, key, "cq") > 0 else None,
+                     cq_vs_jq_cpu_ratio=round(costs(rows, key, "jq") / costs(rows, key, "cq"), 4)
+                     if costs(rows, key, "cq") > 0 else None)
         for mode in ("cpu", "wall"):
             entry[f"cq_loses_to_{mode}"] = [n for n in ("kjq", "jq")
                                             if entry[f"costs_{mode}_s"]["cq"] > entry[f"costs_{mode}_s"][n]]
@@ -302,6 +345,12 @@ def main():
             cq_wins_vs_jq=[k for k, v in cases_summary.items() if v["costs_cpu_s"]["cq"] < v["costs_cpu_s"]["jq"]],
             cq_wins_wall_vs_kjq=[k for k, v in cases_summary.items() if v["costs_wall_s"]["cq"] < v["costs_wall_s"]["kjq"]],
             cq_wins_wall_vs_jq=[k for k, v in cases_summary.items() if v["costs_wall_s"]["cq"] < v["costs_wall_s"]["jq"]],
+            cq_loss_margins_vs_kjq={k: cases_summary[k]["cq_vs_kjq_cpu_ratio"]
+                                    for k in cases_summary if "kjq" in cases_summary[k]["cq_loses_to_cpu"]},
+            ratio_ci95_cpu=dict(kjq=ratio_ci(cases_summary, cases, "kjq"),
+                                jq=ratio_ci(cases_summary, cases, "jq")),
+            ratio_ci95_wall=dict(kjq=ratio_ci(cases_summary, cases, "kjq", "wall"),
+                                 jq=ratio_ci(cases_summary, cases, "jq", "wall")),
         ),
         cases=cases_summary,
         # One [cpu_s, wall_s] sample per repeat: the scaled reading of that timed run, as in enter.py receipts.

@@ -1,0 +1,711 @@
+{
+  "schema": "crust/cq-race38-matched-v2/v1",
+  "date": "2026-12-31",
+  "scope": "matched same-machine comparison of CQ, kjq 0.2.0 and jq 1.8.2 on Kova v0.3.0's 38-case harness; output parity is checked on all 38 cases before timing; wrong or refused answers (jq on defs) are charged the slowest correct median for their case; no run reached the 120 s cap; samples hold [cpu_s, wall_s] per repeat; jq's own unit tests not run; local measurements only, not a cross-machine ranking",
+  "harness": {"repo":"https://github.com/kovalang-org/kova","commit":"63de13906e5e139070f46ab55ae739548c575c3f","blobs":{"sources_json_git_blob":"0ed4777831b69ef20b298076a41d373929df5a4c","builds_py_git_blob":"45b17e464774568f7cfd56086877166ff43a1ee1","checks_py_git_blob":"9f6b750c14b228053fe0501355a66ea3316b9706"}},
+  "pins": {"schema":"crust/cq-race38-repins/v1","status":"not_run","kova":{"repo":"https://github.com/kovalang-org/kova","tag":"v0.3.0","commit":"63de13906e5e139070f46ab55ae739548c575c3f","sources_json_git_blob":"0ed4777831b69ef20b298076a41d373929df5a4c","builds_py_git_blob":"45b17e464774568f7cfd56086877166ff43a1ee1","checks_py_git_blob":"9f6b750c14b228053fe0501355a66ea3316b9706"},"kjq":{"repo":"https://github.com/kovalang-org/kjq","tag":"v0.2.0","commit":"b1b6c7a372fe1db983377f1563d92520aab245d1"},"jq":{"repo":"https://github.com/jqlang/jq","tag":"jq-1.8.2","commit":"34f7186b86743a083a589741b6cea95293524108","archive":"https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz","archive_sha256":"71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"},"cq":{"commit":"b6840c4b48e4a7d543bb826dfcbcbc66f98d2444"},"scope":"New comparison pins only; no new executable or timing result. Historical receipts remain unchanged."},
+  "driver": {"path":"research/crust-query/race38/matched_v2.py","sha256":"11215db4b34081a56ae5bd7496609c1fefa5590037a32eb7058b2850bd92e5ed"},
+  "machine": {
+    "started": "2026-12-31T15:38:22.079261+00:00",
+    "finished": "2026-12-31T16:37:29.285930+00:00",
+    "hostname": "htch-runtime",
+    "cpu": "AMD EPYC 9D25 126-Core Processor",
+    "cpus": 4,
+    "kernel": "7.0.0-58-generic",
+    "memory": "MemTotal:        8189768 kB",
+    "system": {
+      "NAME": "Ubuntu",
+      "ID": "ubuntu",
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo",
+      "IMAGE_ID": "hatch-image",
+      "IMAGE_VERSION": "0.1.46"
+    },
+    "python": "3.12.3",
+    "affinity": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "versions": {
+      "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "make": "GNU Make 4.3",
+      "kova": "kova 0.3.0 (commit 63de13906e5e)"
+    },
+    "kova_sha256": "7e6e88ddb852c2538b9fcb2c1525f989399632e8b132e44294b2e6436e7013d1",
+    "load_avg": [
+      {
+        "load": [
+          6.32958984375,
+          4.306640625,
+          3.4931640625
+        ],
+        "memory": {
+          "time": 9223.816522109,
+          "free_2m": {
+            "DMA": 7,
+            "DMA32": 13,
+            "Normal": 7
+          },
+          "compact_stall": 0,
+          "compact_fail": 0,
+          "thp_fault_alloc": 220,
+          "thp_fault_fallback": 717259
+        }
+      },
+      {
+        "load": [
+          5.6748046875,
+          3.74072265625,
+          3.41259765625
+        ],
+        "memory": {
+          "time": 9772.208679946,
+          "free_2m": {
+            "DMA": 7,
+            "DMA32": 61,
+            "Normal": 13
+          },
+          "compact_stall": 0,
+          "compact_fail": 0,
+          "thp_fault_alloc": 468,
+          "thp_fault_fallback": 765348
+        }
+      },
+      {
+        "load": [
+          3.85400390625,
+          3.84765625,
+          3.3798828125
+        ],
+        "memory": {
+          "time": 10348.840955472,
+          "free_2m": {
+            "DMA": 7,
+            "DMA32": 0,
+            "Normal": 2
+          },
+          "compact_stall": 0,
+          "compact_fail": 0,
+          "thp_fault_alloc": 468,
+          "thp_fault_fallback": 809220
+        }
+      },
+      {
+        "load": [
+          1.25244140625,
+          3.021484375,
+          3.076171875
+        ],
+        "memory": {
+          "time": 10924.305732116,
+          "free_2m": {
+            "DMA": 7,
+            "DMA32": 661,
+            "Normal": 1195
+          },
+          "compact_stall": 0,
+          "compact_fail": 0,
+          "thp_fault_alloc": 778,
+          "thp_fault_fallback": 851278
+        }
+      },
+      {
+        "load": [
+          0.42626953125,
+          2.2958984375,
+          2.7880859375
+        ],
+        "memory": {
+          "time": 11524.334600386,
+          "free_2m": {
+            "DMA": 7,
+            "DMA32": 163,
+            "Normal": 10
+          },
+          "compact_stall": 0,
+          "compact_fail": 0,
+          "thp_fault_alloc": 1805,
+          "thp_fault_fallback": 922047
+        }
+      },
+      {
+        "load": [
+          0.748046875,
+          1.98583984375,
+          2.6328125
+        ],
+        "memory": {
+          "time": 12115.720294519,
+          "free_2m": {
+            "DMA": 7,
+            "DMA32": 1,
+            "Normal": 0
+          },
+          "compact_stall": 0,
+          "compact_fail": 0,
+          "thp_fault_alloc": 2020,
+          "thp_fault_fallback": 971230
+        }
+      }
+    ]
+  },
+  "binaries": {"cq":{"sha256":"d9f4c6b3bd0eed000dd26c5cc8a74993a0b41717f28f0b6903747d8b17a215f8","bytes":234832,"executable":"cq"},"jq":{"sha256":"fe690af876168d26c2320b84e468563537710a913987918c0f362746bdfca409","bytes":2790048,"executable":"jq"},"kjq":{"sha256":"8feca9e3c7d7e1568c62d9525c18be8330c3ee028a34c6ee395cf49af5732307","bytes":1590928,"executable":"kjq"}},
+  "builds": {
+    "cq": {
+      "command": "python3 research/crust-query/full/build.py --out <OUT>",
+      "cwd": "CQ_REPO at b6840c4b48e4a7d543bb826dfcbcbc66f98d2444",
+      "release_flags": "-std=c11 -D_POSIX_C_SOURCE=200809L -O3 -Wno-unused-parameter",
+      "per_repeat": [
+        {
+          "wall_s": 43.6885,
+          "cpu_s": 10.5774,
+          "max_rss_mib": 167.6
+        },
+        {
+          "wall_s": 49.5197,
+          "cpu_s": 9.8611,
+          "max_rss_mib": 167.8
+        },
+        {
+          "wall_s": 39.712,
+          "cpu_s": 9.8456,
+          "max_rss_mib": 167.6
+        },
+        {
+          "wall_s": 49.1881,
+          "cpu_s": 10.302,
+          "max_rss_mib": 167.5
+        },
+        {
+          "wall_s": 49.7033,
+          "cpu_s": 10.6559,
+          "max_rss_mib": 167.4
+        }
+      ],
+      "median_wall_s": 49.1881,
+      "median_cpu_s": 10.302
+    },
+    "jq": {
+      "command": "make",
+      "configure": "./configure --with-oniguruma=builtin --disable-docs --disable-shared",
+      "per_repeat": [
+        {
+          "wall_ns": 177.8996,
+          "cpu_us": 33.2762,
+          "max_rss_kib": 87168
+        },
+        {
+          "wall_ns": 172.0029,
+          "cpu_us": 33.4474,
+          "max_rss_kib": 87064
+        },
+        {
+          "wall_ns": 180.8978,
+          "cpu_us": 33.0524,
+          "max_rss_kib": 87260
+        },
+        {
+          "wall_ns": 185.3919,
+          "cpu_us": 33.4953,
+          "max_rss_kib": 87392
+        },
+        {
+          "wall_ns": 177.1113,
+          "cpu_us": 32.8525,
+          "max_rss_kib": 87364
+        }
+      ],
+      "median_wall_s": 177.8996,
+      "median_cpu_s": 33.2762
+    },
+    "kjq": {
+      "command": "kova build --release cmd/kjq",
+      "configure": null,
+      "per_repeat": [
+        {
+          "wall_ns": 6.8067,
+          "cpu_us": 0.962,
+          "max_rss_kib": 93996
+        },
+        {
+          "wall_ns": 5.7054,
+          "cpu_us": 0.9246,
+          "max_rss_kib": 93088
+        },
+        {
+          "wall_ns": 6.1997,
+          "cpu_us": 0.8904,
+          "max_rss_kib": 94440
+        },
+        {
+          "wall_ns": 6.9183,
+          "cpu_us": 1.0986,
+          "max_rss_kib": 109304
+        },
+        {
+          "wall_ns": 5.1908,
+          "cpu_us": 0.9352,
+          "max_rss_kib": 97140
+        }
+      ],
+      "median_wall_s": 6.1997,
+      "median_cpu_s": 0.9352
+    }
+  },
+  "repeats": 5,
+  "cases_total": 38,
+  "parity": {"correct":{"cq":38,"jq":37,"kjq":38},"wrong":{"cq":{},"jq":{"defs":"exit 3"},"kjq":{}},"jq_own_tests":"not run: the matched race corpus is the 38 cases"},
+  "summary": {
+    "cpu_clock_note": "this VM reports wait4 CPU time in 0.01 s steps and some short samples read 0; per-case values are raw, and geometric means replace a zero CPU reading with one 0.01 s tick",
+    "geometric_mean_costs_cpu_s": {
+      "cq": 0.10112,
+      "jq": 0.792741,
+      "kjq": 0.136371
+    },
+    "geometric_mean_costs_wall_s": {
+      "cq": 0.477978,
+      "jq": 3.57161,
+      "kjq": 0.605967
+    },
+    "cq_vs_kjq_cpu": 1.3486,
+    "cq_vs_jq_cpu": 7.8396,
+    "cq_vs_kjq_wall": 1.2678,
+    "cq_vs_jq_wall": 7.4723,
+    "paired_37_raw_cpu_s": {
+      "cases": 37,
+      "cq": 0.10238,
+      "jq": 0.848557,
+      "kjq": 0.139633,
+      "cq_vs_jq": 8.2883,
+      "cq_vs_kjq": 1.3639
+    },
+    "paired_37_raw_wall_s": {
+      "cases": 37,
+      "cq": 0.483799,
+      "jq": 3.817053,
+      "kjq": 0.617492,
+      "cq_vs_jq": 7.8897,
+      "cq_vs_kjq": 1.2763
+    },
+    "cq_losses_vs_kjq": [
+      "empty",
+      "bf-fib",
+      "defs",
+      "upto",
+      "reduce-update",
+      "kv",
+      "repeat",
+      "last",
+      "tree-flatten",
+      "to-fromjson",
+      "ack",
+      "zq-tiny"
+    ],
+    "cq_losses_vs_jq": [],
+    "cq_losses_wall_vs_kjq": [
+      "empty",
+      "bf-fib",
+      "defs",
+      "upto",
+      "reduce-update",
+      "kv",
+      "last",
+      "tree-flatten",
+      "to-fromjson",
+      "ack",
+      "range-prop",
+      "zq-tiny"
+    ],
+    "cq_losses_wall_vs_jq": [],
+    "cq_wins_vs_kjq": [
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "from",
+      "pyramid",
+      "tree-contains",
+      "tree-update",
+      "tree-paths",
+      "range-prop",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_wins_vs_jq": [
+      "empty",
+      "bf-fib",
+      "upto",
+      "reduce-update",
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "last",
+      "pyramid",
+      "tree-contains",
+      "tree-flatten",
+      "tree-update",
+      "tree-paths",
+      "to-fromjson",
+      "ack",
+      "range-prop",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-tiny",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_wins_wall_vs_kjq": [
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "pyramid",
+      "tree-contains",
+      "tree-update",
+      "tree-paths",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_wins_wall_vs_jq": [
+      "empty",
+      "bf-fib",
+      "upto",
+      "reduce-update",
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "last",
+      "pyramid",
+      "tree-contains",
+      "tree-flatten",
+      "tree-update",
+      "tree-paths",
+      "to-fromjson",
+      "ack",
+      "range-prop",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-tiny",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_loss_margins_vs_kjq": {
+      "empty": 0.7337,
+      "bf-fib": 0.9087,
+      "defs": 0.8895,
+      "upto": 0.0058,
+      "reduce-update": 0.4662,
+      "kv": 0.9578,
+      "repeat": 0.9073,
+      "last": 0.6379,
+      "tree-flatten": 0.4397,
+      "to-fromjson": 0.6911,
+      "ack": 0.8797,
+      "zq-tiny": 0.762
+    },
+    "ratio_ci95_cpu": {
+      "kjq": {
+        "draws": 10000,
+        "seed": 20261231,
+        "ci95": [
+          0.9859,
+          1.9259
+        ]
+      },
+      "jq": {
+        "draws": 10000,
+        "seed": 20261231,
+        "ci95": [
+          5.7618,
+          10.7738
+        ]
+      }
+    },
+    "ratio_ci95_wall": {
+      "kjq": {
+        "draws": 10000,
+        "seed": 20261231,
+        "ci95": [
+          0.8236,
+          1.845
+        ]
+      },
+      "jq": {
+        "draws": 10000,
+        "seed": 20261231,
+        "ci95": [
+          5.5211,
+          10.2447
+        ]
+      }
+    }
+  },
+  "cases": {
+    "empty": {"costs_cpu_s":{"cq":0.387732,"jq":1.766429,"kjq":0.284473},"costs_wall_s":{"cq":2.293041,"jq":9.759677,"kjq":1.898064},"dispersion_cpu_s":{"cq":{"min":0.351137,"max":0.401395,"mad":0.013663,"spread_ratio":1.1431},"jq":{"min":1.676426,"max":1.938415,"mad":0.090003,"spread_ratio":1.1563},"kjq":{"min":0.262118,"max":0.316351,"mad":0.013267,"spread_ratio":1.2069}},"dispersion_wall_s":{"cq":{"min":1.382334,"max":2.599097,"mad":0.101553,"spread_ratio":1.8802},"jq":{"min":6.377155,"max":11.222303,"mad":0.39544,"spread_ratio":1.7598},"kjq":{"min":1.714522,"max":2.190972,"mad":0.007634,"spread_ratio":1.2779}},"cq_vs_kjq_cpu_ratio":0.7337,"cq_vs_jq_cpu_ratio":4.5558,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "bf-fib": {"costs_cpu_s":{"cq":0.216147,"jq":1.425322,"kjq":0.196407},"costs_wall_s":{"cq":1.186902,"jq":5.796398,"kjq":0.529385},"dispersion_cpu_s":{"cq":{"min":0.19921,"max":0.241136,"mad":0.01047,"spread_ratio":1.2105},"jq":{"min":1.372464,"max":1.567661,"mad":0.052858,"spread_ratio":1.1422},"kjq":{"min":0.179666,"max":0.23858,"mad":0.011554,"spread_ratio":1.3279}},"dispersion_wall_s":{"cq":{"min":0.584223,"max":1.412031,"mad":0.225128,"spread_ratio":2.4169},"jq":{"min":4.79749,"max":7.576851,"mad":0.998908,"spread_ratio":1.5793},"kjq":{"min":0.495924,"max":1.286815,"mad":0.033461,"spread_ratio":2.5948}},"cq_vs_kjq_cpu_ratio":0.9087,"cq_vs_jq_cpu_ratio":6.5942,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "defs": {"costs_cpu_s":{"cq":0.063943,"jq":0.063943,"kjq":0.056877},"costs_wall_s":{"cq":0.305412,"jq":0.305412,"kjq":0.30182},"dispersion_cpu_s":{"cq":{"min":0.057377,"max":0.072729,"mad":0.005366,"spread_ratio":1.2676},"jq":{"min":0.019789,"max":0.029077,"mad":0.000477,"spread_ratio":1.4694},"kjq":{"min":0.050924,"max":0.100701,"mad":0.005953,"spread_ratio":1.9775}},"dispersion_wall_s":{"cq":{"min":0.118727,"max":0.385869,"mad":0.076457,"spread_ratio":3.2501},"jq":{"min":0.021715,"max":0.115293,"mad":0.013461,"spread_ratio":5.3094},"kjq":{"min":0.199027,"max":0.417704,"mad":0.069175,"spread_ratio":2.0987}},"cq_vs_kjq_cpu_ratio":0.8895,"cq_vs_jq_cpu_ratio":1.0,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "upto": {"costs_cpu_s":{"cq":0.616402,"jq":0.760584,"kjq":0.003547},"costs_wall_s":{"cq":2.78757,"jq":4.101714,"kjq":0.006709},"dispersion_cpu_s":{"cq":{"min":0.527793,"max":0.809897,"mad":0.086103,"spread_ratio":1.5345},"jq":{"min":0.681978,"max":0.810676,"mad":0.00518,"spread_ratio":1.1887},"kjq":{"min":0.003174,"max":0.005082,"mad":0.000128,"spread_ratio":1.6011}},"dispersion_wall_s":{"cq":{"min":1.406931,"max":4.412939,"mad":0.887968,"spread_ratio":3.1366},"jq":{"min":2.118092,"max":4.321902,"mad":0.220188,"spread_ratio":2.0405},"kjq":{"min":0.003342,"max":0.011275,"mad":0.001163,"spread_ratio":3.3736}},"cq_vs_kjq_cpu_ratio":0.0058,"cq_vs_jq_cpu_ratio":1.2339,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "reduce-update": {"costs_cpu_s":{"cq":0.02129,"jq":1.41712,"kjq":0.009925},"costs_wall_s":{"cq":0.082799,"jq":7.691745,"kjq":0.08119},"dispersion_cpu_s":{"cq":{"min":0.017185,"max":0.032042,"mad":0.003547,"spread_ratio":1.8645},"jq":{"min":1.387709,"max":1.555303,"mad":0.029411,"spread_ratio":1.1208},"kjq":{"min":0.009228,"max":0.014511,"mad":0.00042,"spread_ratio":1.5725}},"dispersion_wall_s":{"cq":{"min":0.02154,"max":0.190393,"mad":0.01634,"spread_ratio":8.8389},"jq":{"min":3.980124,"max":8.114123,"mad":0.422379,"spread_ratio":2.0387},"kjq":{"min":0.009942,"max":0.101702,"mad":0.020513,"spread_ratio":10.2293}},"cq_vs_kjq_cpu_ratio":0.4662,"cq_vs_jq_cpu_ratio":66.5627,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "reverse": {"costs_cpu_s":{"cq":0.052391,"jq":0.907943,"kjq":0.077946},"costs_wall_s":{"cq":0.198265,"jq":2.808923,"kjq":0.304278},"dispersion_cpu_s":{"cq":{"min":0.051957,"max":0.080953,"mad":0.000434,"spread_ratio":1.5581},"jq":{"min":0.755336,"max":0.994776,"mad":0.086833,"spread_ratio":1.317},"kjq":{"min":0.073868,"max":0.100325,"mad":0.004078,"spread_ratio":1.3582}},"dispersion_wall_s":{"cq":{"min":0.121441,"max":0.291893,"mad":0.027931,"spread_ratio":2.4036},"jq":{"min":2.096573,"max":5.30034,"mad":0.71235,"spread_ratio":2.5281},"kjq":{"min":0.204903,"max":0.523757,"mad":0.099376,"spread_ratio":2.5561}},"cq_vs_kjq_cpu_ratio":1.4878,"cq_vs_jq_cpu_ratio":17.3301,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "sort": {"costs_cpu_s":{"cq":0.146405,"jq":0.808296,"kjq":0.256939},"costs_wall_s":{"cq":0.407551,"jq":2.698614,"kjq":1.177824},"dispersion_cpu_s":{"cq":{"min":0.144762,"max":0.208556,"mad":0.000934,"spread_ratio":1.4407},"jq":{"min":0.790419,"max":0.930106,"mad":0.017877,"spread_ratio":1.1767},"kjq":{"min":0.23707,"max":0.316898,"mad":0.019869,"spread_ratio":1.3367}},"dispersion_wall_s":{"cq":{"min":0.329154,"max":1.113741,"mad":0.078397,"spread_ratio":3.3837},"jq":{"min":2.284091,"max":5.001918,"mad":0.414523,"spread_ratio":2.1899},"kjq":{"min":0.695142,"max":1.376899,"mad":0.199075,"spread_ratio":1.9807}},"cq_vs_kjq_cpu_ratio":1.755,"cq_vs_jq_cpu_ratio":5.521,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "group-by": {"costs_cpu_s":{"cq":0.270496,"jq":3.160256,"kjq":0.470904},"costs_wall_s":{"cq":0.804045,"jq":11.679908,"kjq":1.392498},"dispersion_cpu_s":{"cq":{"min":0.258517,"max":0.286104,"mad":0.010242,"spread_ratio":1.1067},"jq":{"min":2.809359,"max":3.607267,"mad":0.263259,"spread_ratio":1.284},"kjq":{"min":0.438395,"max":0.560348,"mad":0.032509,"spread_ratio":1.2782}},"dispersion_wall_s":{"cq":{"min":0.629743,"max":1.312,"mad":0.174302,"spread_ratio":2.0834},"jq":{"min":9.708951,"max":13.118197,"mad":1.438289,"spread_ratio":1.3511},"kjq":{"min":1.184685,"max":2.291259,"mad":0.207813,"spread_ratio":1.9341}},"cq_vs_kjq_cpu_ratio":1.7409,"cq_vs_jq_cpu_ratio":11.6832,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "min-max": {"costs_cpu_s":{"cq":0.050656,"jq":0.35899,"kjq":0.071886},"costs_wall_s":{"cq":0.210593,"jq":1.188707,"kjq":0.291338},"dispersion_cpu_s":{"cq":{"min":0.048992,"max":0.064369,"mad":0.001664,"spread_ratio":1.3139},"jq":{"min":0.341714,"max":0.379385,"mad":0.017276,"spread_ratio":1.1102},"kjq":{"min":0.042532,"max":0.096504,"mad":0.003053,"spread_ratio":2.269}},"dispersion_wall_s":{"cq":{"min":0.112228,"max":0.301943,"mad":0.087104,"spread_ratio":2.6905},"jq":{"min":0.913583,"max":1.907102,"mad":0.275124,"spread_ratio":2.0875},"kjq":{"min":0.103718,"max":0.676648,"mad":0.095613,"spread_ratio":6.5239}},"cq_vs_kjq_cpu_ratio":1.4191,"cq_vs_jq_cpu_ratio":7.0868,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "add": {"costs_cpu_s":{"cq":0.193825,"jq":0.964657,"kjq":0.316314},"costs_wall_s":{"cq":0.588359,"jq":5.031537,"kjq":0.912014},"dispersion_cpu_s":{"cq":{"min":0.190495,"max":0.248305,"mad":0.00333,"spread_ratio":1.3035},"jq":{"min":0.883386,"max":1.022211,"mad":0.042774,"spread_ratio":1.1572},"kjq":{"min":0.308185,"max":0.347962,"mad":0.00188,"spread_ratio":1.1291}},"dispersion_wall_s":{"cq":{"min":0.503647,"max":1.2948,"mad":0.078656,"spread_ratio":2.5708},"jq":{"min":2.385957,"max":5.797943,"mad":0.766406,"spread_ratio":2.43},"kjq":{"min":0.820217,"max":1.814851,"mad":0.091797,"spread_ratio":2.2126}},"cq_vs_kjq_cpu_ratio":1.632,"cq_vs_jq_cpu_ratio":4.9769,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "kv": {"costs_cpu_s":{"cq":0.101628,"jq":0.213109,"kjq":0.097339},"costs_wall_s":{"cq":0.61658,"jq":0.860999,"kjq":0.298636},"dispersion_cpu_s":{"cq":{"min":0.098609,"max":0.132134,"mad":0.003019,"spread_ratio":1.34},"jq":{"min":0.204868,"max":0.262259,"mad":0.008241,"spread_ratio":1.2801},"kjq":{"min":0.068404,"max":0.133564,"mad":0.004927,"spread_ratio":1.9526}},"dispersion_wall_s":{"cq":{"min":0.289153,"max":0.7039,"mad":0.08732,"spread_ratio":2.4343},"jq":{"min":0.584391,"max":1.389243,"mad":0.276607,"spread_ratio":2.3772},"kjq":{"min":0.227634,"max":0.696906,"mad":0.071002,"spread_ratio":3.0615}},"cq_vs_kjq_cpu_ratio":0.9578,"cq_vs_jq_cpu_ratio":2.097,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "kv-update": {"costs_cpu_s":{"cq":0.106002,"jq":0.736349,"kjq":0.129558},"costs_wall_s":{"cq":0.583981,"jq":3.751036,"kjq":0.634782},"dispersion_cpu_s":{"cq":{"min":0.100638,"max":0.149303,"mad":0.002283,"spread_ratio":1.4836},"jq":{"min":0.60787,"max":0.794247,"mad":0.057898,"spread_ratio":1.3066},"kjq":{"min":0.112817,"max":0.149471,"mad":0.013511,"spread_ratio":1.3249}},"dispersion_wall_s":{"cq":{"min":0.287737,"max":0.890124,"mad":0.292141,"spread_ratio":3.0935},"jq":{"min":1.619234,"max":4.502087,"mad":0.751051,"spread_ratio":2.7804},"kjq":{"min":0.302961,"max":0.789162,"mad":0.154381,"spread_ratio":2.6048}},"cq_vs_kjq_cpu_ratio":1.2222,"cq_vs_jq_cpu_ratio":6.9466,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "kv-entries": {"costs_cpu_s":{"cq":0.212913,"jq":1.457577,"kjq":0.237903},"costs_wall_s":{"cq":0.679374,"jq":4.372741,"kjq":1.386851},"dispersion_cpu_s":{"cq":{"min":0.185407,"max":0.258672,"mad":0.025015,"spread_ratio":1.3952},"jq":{"min":1.294238,"max":1.510863,"mad":0.053286,"spread_ratio":1.1674},"kjq":{"min":0.220567,"max":0.30059,"mad":0.016658,"spread_ratio":1.3628}},"dispersion_wall_s":{"cq":{"min":0.507677,"max":1.300812,"mad":0.171697,"spread_ratio":2.5623},"jq":{"min":3.419495,"max":8.127956,"mad":0.953246,"spread_ratio":2.3769},"kjq":{"min":0.607313,"max":1.905174,"mad":0.518323,"spread_ratio":3.1371}},"cq_vs_kjq_cpu_ratio":1.1174,"cq_vs_jq_cpu_ratio":6.8459,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "ex-implode": {"costs_cpu_s":{"cq":0.164166,"jq":1.380833,"kjq":0.252851},"costs_wall_s":{"cq":0.885387,"jq":7.003216,"kjq":1.302337},"dispersion_cpu_s":{"cq":{"min":0.16142,"max":0.184527,"mad":0.002746,"spread_ratio":1.1431},"jq":{"min":1.298874,"max":1.423307,"mad":0.042474,"spread_ratio":1.0958},"kjq":{"min":0.239881,"max":0.284228,"mad":0.010035,"spread_ratio":1.1849}},"dispersion_wall_s":{"cq":{"min":0.52425,"max":0.902764,"mad":0.017377,"spread_ratio":1.722},"jq":{"min":3.707141,"max":7.989155,"mad":0.805333,"spread_ratio":2.1551},"kjq":{"min":0.765654,"max":1.511104,"mad":0.086086,"spread_ratio":1.9736}},"cq_vs_kjq_cpu_ratio":1.5402,"cq_vs_jq_cpu_ratio":8.4112,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "reduce": {"costs_cpu_s":{"cq":0.327887,"jq":1.046346,"kjq":0.455752},"costs_wall_s":{"cq":1.773266,"jq":5.526927,"kjq":2.401281},"dispersion_cpu_s":{"cq":{"min":0.318659,"max":0.457805,"mad":0.009228,"spread_ratio":1.4367},"jq":{"min":1.037897,"max":1.161822,"mad":0.008449,"spread_ratio":1.1194},"kjq":{"min":0.417796,"max":0.476258,"mad":0.020506,"spread_ratio":1.1399}},"dispersion_wall_s":{"cq":{"min":0.876632,"max":2.727899,"mad":0.074382,"spread_ratio":3.1118},"jq":{"min":2.81242,"max":6.300412,"mad":0.773485,"spread_ratio":2.2402},"kjq":{"min":1.298132,"max":2.670817,"mad":0.188882,"spread_ratio":2.0574}},"cq_vs_kjq_cpu_ratio":1.39,"cq_vs_jq_cpu_ratio":3.1912,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "try-catch": {"costs_cpu_s":{"cq":0.065781,"jq":0.376057,"kjq":0.170604},"costs_wall_s":{"cq":0.376158,"jq":1.920344,"kjq":0.896064},"dispersion_cpu_s":{"cq":{"min":0.063763,"max":0.066777,"mad":0.000924,"spread_ratio":1.0473},"jq":{"min":0.363243,"max":0.455993,"mad":0.012051,"spread_ratio":1.2553},"kjq":{"min":0.165885,"max":0.174057,"mad":0.000382,"spread_ratio":1.0493}},"dispersion_wall_s":{"cq":{"min":0.129158,"max":0.379866,"mad":0.003708,"spread_ratio":2.9411},"jq":{"min":1.077957,"max":2.006366,"mad":0.086022,"spread_ratio":1.8613},"kjq":{"min":0.484915,"max":0.974303,"mad":0.078239,"spread_ratio":2.0092}},"cq_vs_kjq_cpu_ratio":2.5935,"cq_vs_jq_cpu_ratio":5.7168,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "repeat": {"costs_cpu_s":{"cq":0.177664,"jq":0.932298,"kjq":0.161188},"costs_wall_s":{"cq":0.846264,"jq":4.980613,"kjq":0.887578},"dispersion_cpu_s":{"cq":{"min":0.171049,"max":0.202425,"mad":0.006615,"spread_ratio":1.1834},"jq":{"min":0.891268,"max":1.045225,"mad":0.033202,"spread_ratio":1.1727},"kjq":{"min":0.159357,"max":0.175389,"mad":0.000657,"spread_ratio":1.1006}},"dispersion_wall_s":{"cq":{"min":0.499184,"max":1.086904,"mad":0.179969,"spread_ratio":2.1774},"jq":{"min":2.588248,"max":5.623186,"mad":0.642573,"spread_ratio":2.1726},"kjq":{"min":0.42152,"max":0.994895,"mad":0.107316,"spread_ratio":2.3603}},"cq_vs_kjq_cpu_ratio":0.9073,"cq_vs_jq_cpu_ratio":5.2475,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":[]},
+    "from": {"costs_cpu_s":{"cq":0.152043,"jq":1.049811,"kjq":0.209934},"costs_wall_s":{"cq":0.900051,"jq":5.326339,"kjq":1.094934},"dispersion_cpu_s":{"cq":{"min":0.138127,"max":0.190376,"mad":0.012175,"spread_ratio":1.3783},"jq":{"min":0.984704,"max":1.195762,"mad":0.060198,"spread_ratio":1.2143},"kjq":{"min":0.191927,"max":0.26405,"mad":0.018007,"spread_ratio":1.3758}},"dispersion_wall_s":{"cq":{"min":0.589667,"max":0.928875,"mad":0.028824,"spread_ratio":1.5753},"jq":{"min":2.69767,"max":6.609759,"mad":1.28342,"spread_ratio":2.4502},"kjq":{"min":0.825502,"max":1.398767,"mad":0.157391,"spread_ratio":1.6944}},"cq_vs_kjq_cpu_ratio":1.3808,"cq_vs_jq_cpu_ratio":6.9047,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "last": {"costs_cpu_s":{"cq":0.043617,"jq":0.197107,"kjq":0.027825},"costs_wall_s":{"cq":0.274808,"jq":1.071879,"kjq":0.117533},"dispersion_cpu_s":{"cq":{"min":0.037952,"max":0.049574,"mad":0.004221,"spread_ratio":1.3062},"jq":{"min":0.193318,"max":0.210344,"mad":0.003223,"spread_ratio":1.0881},"kjq":{"min":0.027107,"max":0.032939,"mad":0.000718,"spread_ratio":1.2151}},"dispersion_wall_s":{"cq":{"min":0.102728,"max":0.297964,"mad":0.023156,"spread_ratio":2.9005},"jq":{"min":0.587324,"max":1.100221,"mad":0.028342,"spread_ratio":1.8733},"kjq":{"min":0.116453,"max":0.18892,"mad":0.00108,"spread_ratio":1.6223}},"cq_vs_kjq_cpu_ratio":0.6379,"cq_vs_jq_cpu_ratio":4.519,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "pyramid": {"costs_cpu_s":{"cq":0.16661,"jq":0.524415,"kjq":0.756837},"costs_wall_s":{"cq":0.925128,"jq":2.874417,"kjq":3.873927},"dispersion_cpu_s":{"cq":{"min":0.16351,"max":0.250122,"mad":0.0031,"spread_ratio":1.5297},"jq":{"min":0.496275,"max":0.579286,"mad":0.02814,"spread_ratio":1.1673},"kjq":{"min":0.654956,"max":1.360949,"mad":0.101881,"spread_ratio":2.0779}},"dispersion_wall_s":{"cq":{"min":0.511453,"max":1.399811,"mad":0.32758,"spread_ratio":2.7369},"jq":{"min":1.491476,"max":3.400336,"mad":0.523121,"spread_ratio":2.2798},"kjq":{"min":2.290127,"max":9.586605,"mad":1.583801,"spread_ratio":4.1861}},"cq_vs_kjq_cpu_ratio":4.5426,"cq_vs_jq_cpu_ratio":3.1476,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "tree-contains": {"costs_cpu_s":{"cq":0.013702,"jq":1.115131,"kjq":0.235426},"costs_wall_s":{"cq":0.088332,"jq":5.786208,"kjq":1.218718},"dispersion_cpu_s":{"cq":{"min":0.012531,"max":0.015485,"mad":0.000656,"spread_ratio":1.2357},"jq":{"min":1.097715,"max":1.419292,"mad":0.017416,"spread_ratio":1.293},"kjq":{"min":0.228632,"max":0.253916,"mad":0.006794,"spread_ratio":1.1106}},"dispersion_wall_s":{"cq":{"min":0.077238,"max":0.092241,"mad":0.003909,"spread_ratio":1.1942},"jq":{"min":3.322108,"max":7.122997,"mad":1.33679,"spread_ratio":2.1441},"kjq":{"min":0.618061,"max":1.80634,"mad":0.198533,"spread_ratio":2.9226}},"cq_vs_kjq_cpu_ratio":17.1819,"cq_vs_jq_cpu_ratio":81.3845,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "tree-flatten": {"costs_cpu_s":{"cq":0.016446,"jq":0.451786,"kjq":0.007231},"costs_wall_s":{"cq":0.089916,"jq":1.387848,"kjq":0.012015},"dispersion_cpu_s":{"cq":{"min":0.015542,"max":0.030189,"mad":0.000904,"spread_ratio":1.9424},"jq":{"min":0.437966,"max":0.520535,"mad":0.013476,"spread_ratio":1.1885},"kjq":{"min":0.004338,"max":0.018375,"mad":0.002893,"spread_ratio":4.2358}},"dispersion_wall_s":{"cq":{"min":0.030678,"max":0.097272,"mad":0.007356,"spread_ratio":3.1707},"jq":{"min":1.184305,"max":2.78602,"mad":0.203542,"spread_ratio":2.3525},"kjq":{"min":0.004569,"max":0.096889,"mad":0.004576,"spread_ratio":21.2041}},"cq_vs_kjq_cpu_ratio":0.4397,"cq_vs_jq_cpu_ratio":27.4709,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "tree-update": {"costs_cpu_s":{"cq":0.049696,"jq":1.44526,"kjq":0.361425},"costs_wall_s":{"cq":0.213381,"jq":4.700231,"kjq":1.175685},"dispersion_cpu_s":{"cq":{"min":0.0352,"max":0.073371,"mad":0.014496,"spread_ratio":2.0844},"jq":{"min":1.318237,"max":1.534196,"mad":0.068805,"spread_ratio":1.1638},"kjq":{"min":0.309189,"max":0.406911,"mad":0.045486,"spread_ratio":1.3161}},"dispersion_wall_s":{"cq":{"min":0.116953,"max":0.219982,"mad":0.006601,"spread_ratio":1.881},"jq":{"min":3.617882,"max":8.004828,"mad":1.082348,"spread_ratio":2.2126},"kjq":{"min":1.007064,"max":1.912894,"mad":0.168621,"spread_ratio":1.8995}},"cq_vs_kjq_cpu_ratio":7.2727,"cq_vs_jq_cpu_ratio":29.082,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "tree-paths": {"costs_cpu_s":{"cq":0.121802,"jq":0.477615,"kjq":0.242439},"costs_wall_s":{"cq":0.313791,"jq":1.606942,"kjq":1.088763},"dispersion_cpu_s":{"cq":{"min":0.098295,"max":0.176469,"mad":0.023507,"spread_ratio":1.7953},"jq":{"min":0.421832,"max":0.573003,"mad":0.055783,"spread_ratio":1.3584},"kjq":{"min":0.232937,"max":0.414236,"mad":0.009502,"spread_ratio":1.7783}},"dispersion_wall_s":{"cq":{"min":0.285643,"max":0.907051,"mad":0.028148,"spread_ratio":3.1755},"jq":{"min":1.307127,"max":3.017905,"mad":0.299815,"spread_ratio":2.3088},"kjq":{"min":0.692476,"max":1.302825,"mad":0.214062,"spread_ratio":1.8814}},"cq_vs_kjq_cpu_ratio":1.9904,"cq_vs_jq_cpu_ratio":3.9212,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "to-fromjson": {"costs_cpu_s":{"cq":0.021789,"jq":0.453126,"kjq":0.015059},"costs_wall_s":{"cq":0.093448,"jq":2.291205,"kjq":0.086691},"dispersion_cpu_s":{"cq":{"min":0.021086,"max":0.031516,"mad":0.000703,"spread_ratio":1.4946},"jq":{"min":0.440136,"max":0.517974,"mad":0.01299,"spread_ratio":1.1768},"kjq":{"min":0.011624,"max":0.037481,"mad":0.003435,"spread_ratio":3.2244}},"dispersion_wall_s":{"cq":{"min":0.081967,"max":0.105833,"mad":0.011355,"spread_ratio":1.2912},"jq":{"min":1.388457,"max":2.408195,"mad":0.11699,"spread_ratio":1.7344},"kjq":{"min":0.019199,"max":0.200472,"mad":0.006038,"spread_ratio":10.4417}},"cq_vs_kjq_cpu_ratio":0.6911,"cq_vs_jq_cpu_ratio":20.7961,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "ack": {"costs_cpu_s":{"cq":0.209249,"jq":0.788833,"kjq":0.184068},"costs_wall_s":{"cq":1.101006,"jq":4.006146,"kjq":0.989798},"dispersion_cpu_s":{"cq":{"min":0.206662,"max":0.290685,"mad":0.000957,"spread_ratio":1.4066},"jq":{"min":0.705421,"max":0.938253,"mad":0.032942,"spread_ratio":1.3301},"kjq":{"min":0.181282,"max":0.185949,"mad":0.00184,"spread_ratio":1.0257}},"dispersion_wall_s":{"cq":{"min":0.606692,"max":1.200514,"mad":0.099509,"spread_ratio":1.9788},"jq":{"min":2.091207,"max":4.99816,"mad":0.992014,"spread_ratio":2.3901},"kjq":{"min":0.490469,"max":1.098021,"mad":0.108223,"spread_ratio":2.2387}},"cq_vs_kjq_cpu_ratio":0.8797,"cq_vs_jq_cpu_ratio":3.7698,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "range-prop": {"costs_cpu_s":{"cq":0.109254,"jq":0.35554,"kjq":0.12226},"costs_wall_s":{"cq":0.678158,"jq":1.889184,"kjq":0.676852},"dispersion_cpu_s":{"cq":{"min":0.105507,"max":0.149881,"mad":0.003747,"spread_ratio":1.4206},"jq":{"min":0.347014,"max":0.372945,"mad":0.005316,"spread_ratio":1.0747},"kjq":{"min":0.1204,"max":0.190603,"mad":0.00186,"spread_ratio":1.5831}},"dispersion_wall_s":{"cq":{"min":0.291914,"max":0.863654,"mad":0.157859,"spread_ratio":2.9586},"jq":{"min":0.923204,"max":2.100771,"mad":0.211587,"spread_ratio":2.2755},"kjq":{"min":0.389612,"max":1.020672,"mad":0.173627,"spread_ratio":2.6197}},"cq_vs_kjq_cpu_ratio":1.119,"cq_vs_jq_cpu_ratio":3.2543,"cq_loses_to_cpu":[],"cq_loses_to_wall":["kjq"]},
+    "cumsum": {"costs_cpu_s":{"cq":0.113414,"jq":0.4352,"kjq":0.173502},"costs_wall_s":{"cq":0.59784,"jq":2.293135,"kjq":0.733075},"dispersion_cpu_s":{"cq":{"min":0.111991,"max":0.114922,"mad":0.000731,"spread_ratio":1.0262},"jq":{"min":0.420875,"max":0.472714,"mad":0.014325,"spread_ratio":1.1232},"kjq":{"min":0.147199,"max":0.245397,"mad":0.026303,"spread_ratio":1.6671}},"dispersion_wall_s":{"cq":{"min":0.303677,"max":0.687627,"mad":0.089787,"spread_ratio":2.2643},"jq":{"min":1.117797,"max":2.582702,"mad":0.289567,"spread_ratio":2.3105},"kjq":{"min":0.401206,"max":1.295855,"mad":0.331869,"spread_ratio":3.2299}},"cq_vs_kjq_cpu_ratio":1.5298,"cq_vs_jq_cpu_ratio":3.8373,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "cumsum-xy": {"costs_cpu_s":{"cq":0.162861,"jq":0.674054,"kjq":0.264637},"costs_wall_s":{"cq":0.816867,"jq":3.526411,"kjq":1.304354},"dispersion_cpu_s":{"cq":{"min":0.160671,"max":0.213471,"mad":0.00219,"spread_ratio":1.3286},"jq":{"min":0.607195,"max":0.905207,"mad":0.017046,"spread_ratio":1.4908},"kjq":{"min":0.247093,"max":0.282267,"mad":0.010476,"spread_ratio":1.1424}},"dispersion_wall_s":{"cq":{"min":0.425098,"max":1.129515,"mad":0.312348,"spread_ratio":2.6571},"jq":{"min":1.702309,"max":3.783312,"mad":0.256901,"spread_ratio":2.2225},"kjq":{"min":0.715573,"max":1.466687,"mad":0.162333,"spread_ratio":2.0497}},"cq_vs_kjq_cpu_ratio":1.6249,"cq_vs_jq_cpu_ratio":4.1388,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "str-slice": {"costs_cpu_s":{"cq":0.01464,"jq":1.102267,"kjq":0.199187},"costs_wall_s":{"cq":0.092172,"jq":5.423776,"kjq":1.011721},"dispersion_cpu_s":{"cq":{"min":0.014458,"max":0.019463,"mad":0.000182,"spread_ratio":1.3462},"jq":{"min":1.061103,"max":1.234855,"mad":0.003919,"spread_ratio":1.1637},"kjq":{"min":0.161654,"max":0.266971,"mad":0.009388,"spread_ratio":1.6515}},"dispersion_wall_s":{"cq":{"min":0.01469,"max":0.099432,"mad":0.00726,"spread_ratio":6.7686},"jq":{"min":3.02497,"max":6.294675,"mad":0.870898,"spread_ratio":2.0809},"kjq":{"min":0.478801,"max":1.392197,"mad":0.380476,"spread_ratio":2.9077}},"cq_vs_kjq_cpu_ratio":13.6057,"cq_vs_jq_cpu_ratio":75.2915,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-tiny": {"costs_cpu_s":{"cq":0.078037,"jq":0.340587,"kjq":0.059465},"costs_wall_s":{"cq":0.420849,"jq":1.80215,"kjq":0.388087},"dispersion_cpu_s":{"cq":{"min":0.076451,"max":0.080145,"mad":0.001291,"spread_ratio":1.0483},"jq":{"min":0.322305,"max":0.374848,"mad":0.016948,"spread_ratio":1.163},"kjq":{"min":0.056167,"max":0.063782,"mad":0.001686,"spread_ratio":1.1356}},"dispersion_wall_s":{"cq":{"min":0.280856,"max":0.48755,"mad":0.066701,"spread_ratio":1.7359},"jq":{"min":0.914195,"max":2.373501,"mad":0.57135,"spread_ratio":2.5963},"kjq":{"min":0.196659,"max":0.418507,"mad":0.030419,"spread_ratio":2.1281}},"cq_vs_kjq_cpu_ratio":0.762,"cq_vs_jq_cpu_ratio":4.3644,"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "zq-id": {"costs_cpu_s":{"cq":0.206197,"jq":2.482011,"kjq":0.326024},"costs_wall_s":{"cq":1.091105,"jq":12.701121,"kjq":1.779358},"dispersion_cpu_s":{"cq":{"min":0.200788,"max":0.29913,"mad":0.005409,"spread_ratio":1.4898},"jq":{"min":2.401461,"max":2.916249,"mad":0.075233,"spread_ratio":1.2144},"kjq":{"min":0.316586,"max":0.40023,"mad":0.009438,"spread_ratio":1.2642}},"dispersion_wall_s":{"cq":{"min":0.516257,"max":1.583649,"mad":0.057876,"spread_ratio":3.0676},"jq":{"min":8.896295,"max":14.20297,"mad":0.769827,"spread_ratio":1.5965},"kjq":{"min":1.009699,"max":2.399847,"mad":0.116112,"spread_ratio":2.3768}},"cq_vs_kjq_cpu_ratio":1.5811,"cq_vs_jq_cpu_ratio":12.0371,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-complex": {"costs_cpu_s":{"cq":0.557204,"jq":6.658946,"kjq":1.548996},"costs_wall_s":{"cq":1.613089,"jq":22.571438,"kjq":6.904602},"dispersion_cpu_s":{"cq":{"min":0.553817,"max":0.567387,"mad":0.002309,"spread_ratio":1.0245},"jq":{"min":6.116375,"max":7.410717,"mad":0.089472,"spread_ratio":1.2116},"kjq":{"min":1.389674,"max":1.874509,"mad":0.111407,"spread_ratio":1.3489}},"dispersion_wall_s":{"cq":{"min":1.416649,"max":2.994906,"mad":0.19644,"spread_ratio":2.1141},"jq":{"min":17.488841,"max":38.603609,"mad":1.425117,"spread_ratio":2.2073},"kjq":{"min":4.637725,"max":10.335966,"mad":2.223145,"spread_ratio":2.2287}},"cq_vs_kjq_cpu_ratio":2.7799,"cq_vs_jq_cpu_ratio":11.9506,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-select": {"costs_cpu_s":{"cq":0.243693,"jq":2.885177,"kjq":0.474086},"costs_wall_s":{"cq":1.194698,"jq":8.507806,"kjq":1.335942},"dispersion_cpu_s":{"cq":{"min":0.237787,"max":0.256327,"mad":0.005816,"spread_ratio":1.078},"jq":{"min":2.682001,"max":3.01593,"mad":0.130753,"spread_ratio":1.1245},"kjq":{"min":0.444359,"max":0.521192,"mad":0.029727,"spread_ratio":1.1729}},"dispersion_wall_s":{"cq":{"min":0.588421,"max":1.397583,"mad":0.202885,"spread_ratio":2.3751},"jq":{"min":7.932352,"max":9.388453,"mad":0.465238,"spread_ratio":1.1836},"kjq":{"min":1.19662,"max":3.119004,"mad":0.139322,"spread_ratio":2.6065}},"cq_vs_kjq_cpu_ratio":1.9454,"cq_vs_jq_cpu_ratio":11.8394,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-select-wide": {"costs_cpu_s":{"cq":0.230503,"jq":3.12867,"kjq":0.371246},"costs_wall_s":{"cq":0.998196,"jq":13.189748,"kjq":1.571387},"dispersion_cpu_s":{"cq":{"min":0.227046,"max":0.392186,"mad":0.003457,"spread_ratio":1.7273},"jq":{"min":3.095346,"max":3.235,"mad":0.033324,"spread_ratio":1.0451},"kjq":{"min":0.334055,"max":0.426182,"mad":0.037191,"spread_ratio":1.2758}},"dispersion_wall_s":{"cq":{"min":0.617426,"max":2.020944,"mad":0.311801,"spread_ratio":3.2732},"jq":{"min":9.963578,"max":16.921555,"mad":3.22617,"spread_ratio":1.6983},"kjq":{"min":0.922085,"max":2.268916,"mad":0.345643,"spread_ratio":2.4606}},"cq_vs_kjq_cpu_ratio":1.6106,"cq_vs_jq_cpu_ratio":13.5732,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "blood-levels": {"costs_cpu_s":{"cq":0.033306,"jq":0.35168,"kjq":0.050189},"costs_wall_s":{"cq":0.192912,"jq":1.815979,"kjq":0.295038},"dispersion_cpu_s":{"cq":{"min":0.033258,"max":0.057139,"mad":4.8e-05,"spread_ratio":1.7181},"jq":{"min":0.347722,"max":0.469417,"mad":0.003958,"spread_ratio":1.35},"kjq":{"min":0.041903,"max":0.087014,"mad":0.008286,"spread_ratio":2.0766}},"dispersion_wall_s":{"cq":{"min":0.095796,"max":0.368328,"mad":0.09292,"spread_ratio":3.8449},"jq":{"min":1.081965,"max":2.425873,"mad":0.609894,"spread_ratio":2.2421},"kjq":{"min":0.106244,"max":0.510331,"mad":0.178228,"spread_ratio":4.8034}},"cq_vs_kjq_cpu_ratio":1.5069,"cq_vs_jq_cpu_ratio":10.5591,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "blood-select": {"costs_cpu_s":{"cq":0.044974,"jq":0.468166,"kjq":0.071766},"costs_wall_s":{"cq":0.278637,"jq":2.217887,"kjq":0.381371},"dispersion_cpu_s":{"cq":{"min":0.043823,"max":0.072867,"mad":0.001151,"spread_ratio":1.6628},"jq":{"min":0.421064,"max":0.568957,"mad":0.047102,"spread_ratio":1.3512},"kjq":{"min":0.065789,"max":0.083742,"mad":0.002962,"spread_ratio":1.2729}},"dispersion_wall_s":{"cq":{"min":0.111582,"max":0.460746,"mad":0.059472,"spread_ratio":4.1292},"jq":{"min":1.587777,"max":3.010469,"mad":0.616194,"spread_ratio":1.896},"kjq":{"min":0.223772,"max":0.399903,"mad":0.018531,"spread_ratio":1.7871}},"cq_vs_kjq_cpu_ratio":1.5957,"cq_vs_jq_cpu_ratio":10.4097,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "blood-array": {"costs_cpu_s":{"cq":0.048225,"jq":0.701203,"kjq":0.148353},"costs_wall_s":{"cq":0.191716,"jq":3.825693,"kjq":0.638602},"dispersion_cpu_s":{"cq":{"min":0.035441,"max":0.063386,"mad":0.010248,"spread_ratio":1.7885},"jq":{"min":0.671074,"max":0.938168,"mad":0.030129,"spread_ratio":1.398},"kjq":{"min":0.105862,"max":0.183473,"mad":0.025106,"spread_ratio":1.7331}},"dispersion_wall_s":{"cq":{"min":0.126637,"max":0.292904,"mad":0.000802,"spread_ratio":2.3129},"jq":{"min":2.013428,"max":4.994231,"mad":0.105042,"spread_ratio":2.4805},"kjq":{"min":0.572908,"max":0.792538,"mad":0.065694,"spread_ratio":1.3834}},"cq_vs_kjq_cpu_ratio":3.0763,"cq_vs_jq_cpu_ratio":14.5402,"cq_loses_to_cpu":[],"cq_loses_to_wall":[]}
+  },
+  "samples": {
+    "empty": {"cq":[[0.401107,1.382334],[0.351137,2.204701],[0.401395,2.599097],[0.387732,2.394595],[0.367993,2.293041]],"jq":[[1.938415,11.222303],[1.676426,9.566737],[1.87203,6.377155],[1.753303,10.155117],[1.766429,9.759677]],"kjq":[[0.316351,2.190972],[0.262118,1.714522],[0.287573,1.898064],[0.271206,1.890429],[0.284473,1.89946]]},
+    "bf-fib": {"cq":[[0.205677,0.584223],[0.216147,1.186902],[0.241136,1.412031],[0.19921,0.720569],[0.226277,1.286444]],"jq":[[1.500318,4.79749],[1.372464,7.271159],[1.391279,7.576851],[1.567661,4.994093],[1.425322,5.796398]],"kjq":[[0.206126,0.529385],[0.179666,0.924681],[0.23858,1.286815],[0.196407,0.500429],[0.184853,0.495924]]},
+    "defs": {"cq":[[0.069309,0.27354],[0.057377,0.305412],[0.063943,0.381869],[0.059087,0.118727],[0.072729,0.385869]],"jq":[[0.019789,0.021715],[0.020642,0.101833],[0.020018,0.106175],[0.020495,0.080587],[0.029077,0.115293]],"kjq":[[0.052933,0.199027],[0.050924,0.297356],[0.071723,0.417704],[0.100701,0.370995],[0.056877,0.30182]]},
+    "upto": {"cq":[[0.632126,1.899602],[0.616402,3.390931],[0.527793,2.78757],[0.530299,1.406931],[0.809897,4.412939]],"jq":[[0.757399,2.200035],[0.760584,4.101714],[0.810676,4.321902],[0.681978,2.118092],[0.765764,4.197492]],"kjq":[[0.003675,0.007873],[0.00347,0.00663],[0.003547,0.006709],[0.003174,0.003342],[0.005082,0.011275]]},
+    "reduce-update": {"cq":[[0.024005,0.076772],[0.017185,0.099139],[0.02129,0.02154],[0.017743,0.082799],[0.032042,0.190393]],"jq":[[1.387709,4.093398],[1.528121,8.114123],[1.555303,7.764507],[1.3885,3.980124],[1.41712,7.691745]],"kjq":[[0.01034,0.010756],[0.009228,0.08119],[0.009505,0.009942],[0.014511,0.101702],[0.009925,0.083099]]},
+    "reverse": {"cq":[[0.080953,0.198265],[0.052391,0.226196],[0.060045,0.184243],[0.052331,0.121441],[0.051957,0.291893]],"jq":[[0.79408,2.808923],[0.994776,5.30034],[0.907943,2.494785],[0.755336,2.096573],[0.957688,5.093947]],"kjq":[[0.100325,0.204903],[0.07787,0.483141],[0.073868,0.20756],[0.077946,0.304278],[0.095545,0.523757]]},
+    "sort": {"cq":[[0.146538,0.329154],[0.144762,0.792369],[0.146405,0.401141],[0.145471,0.407551],[0.208556,1.113741]],"jq":[[0.808296,2.379981],[0.8078,4.289401],[0.790419,2.284091],[0.914506,2.698614],[0.930106,5.001918]],"kjq":[[0.316898,1.177824],[0.23707,1.213452],[0.244614,0.695142],[0.279202,0.878269],[0.256939,1.376899]]},
+    "group-by": {"cq":[[0.258517,1.312],[0.286104,1.193718],[0.270496,0.804045],[0.260254,0.629743],[0.271268,0.791755]],"jq":[[3.160256,12.600087],[2.809359,11.679908],[3.607267,10.028687],[3.312845,9.708951],[2.896997,13.118197]],"kjq":[[0.50382,2.291259],[0.560348,1.713641],[0.470904,1.392498],[0.438395,1.184685],[0.443533,1.203679]]},
+    "min-max": {"cq":[[0.060121,0.297697],[0.050656,0.301943],[0.049113,0.112228],[0.048992,0.176984],[0.064369,0.210593]],"jq":[[0.35899,1.907102],[0.379385,1.509344],[0.377254,1.188707],[0.343836,0.913583],[0.341714,0.999083]],"kjq":[[0.068833,0.386951],[0.071886,0.676648],[0.073891,0.198921],[0.042532,0.103718],[0.096504,0.291338]]},
+    "add": {"cq":[[0.248305,1.2948],[0.193825,0.588359],[0.190503,0.509702],[0.200895,0.596184],[0.190495,0.503647]],"jq":[[0.964657,5.031537],[0.975955,5.426633],[0.921883,4.084885],[1.022211,5.797943],[0.883386,2.385957]],"kjq":[[0.308185,1.66877],[0.316314,0.912014],[0.318194,0.905428],[0.347962,1.814851],[0.315767,0.820217]]},
+    "kv": {"cq":[[0.120835,0.61658],[0.101628,0.674215],[0.100297,0.313231],[0.132134,0.7039],[0.098609,0.289153]],"jq":[[0.262259,1.322344],[0.213109,0.860999],[0.204868,0.584391],[0.256331,1.389243],[0.210666,0.601939]],"kjq":[[0.133564,0.696906],[0.09895,0.227634],[0.097339,0.298636],[0.068404,0.391456],[0.092412,0.283696]]},
+    "kv-update": {"cq":[[0.106517,0.583981],[0.106002,0.664921],[0.103719,0.29184],[0.149303,0.890124],[0.100638,0.287737]],"jq":[[0.780436,4.190764],[0.736349,3.751036],[0.60787,1.720108],[0.794247,4.502087],[0.619827,1.619234]],"kjq":[[0.143069,0.789162],[0.129558,0.634782],[0.119071,0.385082],[0.149471,0.788314],[0.112817,0.302961]]},
+    "kv-entries": {"cq":[[0.185407,0.996684],[0.258672,0.6721],[0.212913,0.679374],[0.237928,1.300812],[0.19472,0.507677]],"jq":[[1.457577,7.626143],[1.31733,3.703731],[1.294238,3.419495],[1.484279,8.127956],[1.510863,4.372741]],"kjq":[[0.254561,1.386851],[0.237903,1.393529],[0.220567,0.607313],[0.22886,1.905174],[0.30059,0.813239]]},
+    "ex-implode": {"cq":[[0.164166,0.898306],[0.16142,0.885387],[0.184527,0.52425],[0.167939,0.902764],[0.163367,0.825102]],"jq":[[1.423307,7.295753],[1.30339,7.003216],[1.298874,3.707141],[1.380833,7.989155],[1.381671,6.197883]],"kjq":[[0.242816,1.296886],[0.284228,1.511104],[0.239881,0.765654],[0.252851,1.302337],[0.254084,1.388423]]},
+    "reduce": {"cq":[[0.337152,1.784841],[0.327887,1.698883],[0.318659,0.876632],[0.457805,2.727899],[0.325149,1.773266]],"jq":[[1.037897,3.302213],[1.046346,5.526927],[1.041574,2.81242],[1.161822,6.300412],[1.124309,5.931524]],"kjq":[[0.417796,2.212399],[0.466226,2.479816],[0.421238,1.298132],[0.476258,2.670817],[0.455752,2.401281]]},
+    "try-catch": {"cq":[[0.063763,0.129158],[0.065159,0.379866],[0.066777,0.209364],[0.066705,0.378273],[0.065781,0.376158]],"jq":[[0.363243,1.077957],[0.388108,2.006366],[0.455993,1.214466],[0.376057,1.920344],[0.368933,1.924637]],"kjq":[[0.170604,0.603268],[0.170222,0.896064],[0.17074,0.484915],[0.165885,0.974303],[0.174057,0.900796]]},
+    "repeat": {"cq":[[0.197349,0.666295],[0.202425,1.086904],[0.172539,0.499184],[0.171049,0.846264],[0.177664,0.994905]],"jq":[[0.919193,2.695073],[0.9655,5.623186],[0.891268,2.588248],[1.045225,5.41317],[0.932298,4.980613]],"kjq":[[0.160921,0.423104],[0.161188,0.994895],[0.159357,0.42152],[0.161845,0.887578],[0.175389,0.912773]]},
+    "from": {"cq":[[0.190376,0.589667],[0.164218,0.911909],[0.138127,0.776955],[0.152043,0.928875],[0.15178,0.900051]],"jq":[[0.989613,2.69767],[1.049811,3.287673],[0.984704,5.326339],[1.08011,5.791683],[1.195762,6.609759]],"kjq":[[0.26405,0.825502],[0.196993,1.018857],[0.191927,1.094934],[0.209934,1.252325],[0.239424,1.398767]]},
+    "last": {"cq":[[0.037952,0.102728],[0.043617,0.297964],[0.039396,0.199495],[0.049574,0.286777],[0.045372,0.274808]],"jq":[[0.197107,0.587324],[0.20033,1.099914],[0.194052,1.071879],[0.210344,1.100221],[0.193318,1.005741]],"kjq":[[0.029351,0.117533],[0.032939,0.18892],[0.027433,0.116453],[0.027107,0.118834],[0.027825,0.117]]},
+    "pyramid": {"cq":[[0.16661,0.511453],[0.250122,1.399811],[0.16351,0.597548],[0.165063,0.925128],[0.176076,1.09692]],"jq":[[0.496275,1.491476],[0.519881,2.804787],[0.573316,3.397537],[0.579286,3.400336],[0.524415,2.874417]],"kjq":[[0.734898,2.290127],[0.756837,3.873927],[1.360949,9.586605],[1.104333,5.97292],[0.654956,2.701024]]},
+    "tree-contains": {"cq":[[0.014358,0.083103],[0.013702,0.077238],[0.013116,0.088332],[0.012531,0.092241],[0.015485,0.090657]],"jq":[[1.115131,3.585707],[1.111722,3.322108],[1.097715,5.786208],[1.419292,7.122997],[1.167237,6.528951]],"kjq":[[0.228632,0.618061],[0.235426,1.020185],[0.233401,1.218718],[0.253916,1.389713],[0.24508,1.80634]]},
+    "tree-flatten": {"cq":[[0.030189,0.030678],[0.017351,0.097272],[0.015542,0.031108],[0.016446,0.089916],[0.0156,0.093628]],"jq":[[0.437966,1.184305],[0.43941,1.184392],[0.520535,2.78602],[0.451786,1.387848],[0.465262,2.479924]],"kjq":[[0.015879,0.016307],[0.007231,0.007439],[0.005941,0.012015],[0.004338,0.004569],[0.018375,0.096889]]},
+    "tree-update": {"cq":[[0.067564,0.219982],[0.049696,0.116953],[0.040333,0.213381],[0.073371,0.214193],[0.0352,0.192864]],"jq":[[1.461506,3.988683],[1.318237,3.617882],[1.44526,7.702676],[1.376455,4.700231],[1.534196,8.004828]],"kjq":[[0.403628,1.082536],[0.406911,1.175685],[0.309189,1.67337],[0.312563,1.007064],[0.361425,1.912894]]},
+    "tree-paths": {"cq":[[0.121802,0.313791],[0.103885,0.293948],[0.164059,0.889725],[0.098295,0.285643],[0.176469,0.907051]],"jq":[[0.47029,1.399897],[0.421832,1.307127],[0.56053,3.017905],[0.573003,1.606942],[0.477615,2.488741]],"kjq":[[0.234821,0.692476],[0.414236,1.088763],[0.232937,1.293036],[0.282643,0.798327],[0.242439,1.302825]]},
+    "to-fromjson": {"cq":[[0.021789,0.081967],[0.029685,0.093018],[0.021086,0.105833],[0.031516,0.093448],[0.021543,0.104803]],"jq":[[0.452876,1.388457],[0.494505,1.410531],[0.440136,2.305898],[0.517974,2.291205],[0.453126,2.408195]],"kjq":[[0.011911,0.019199],[0.021809,0.083307],[0.011624,0.086691],[0.015059,0.092729],[0.037481,0.200472]]},
+    "ack": {"cq":[[0.209249,0.606692],[0.290685,0.994855],[0.206662,1.101006],[0.208292,1.107725],[0.209621,1.200514]],"jq":[[0.705421,2.091207],[0.821775,2.235763],[0.770929,4.006146],[0.788833,4.12076],[0.938253,4.99816]],"kjq":[[0.182289,0.51032],[0.181282,0.490469],[0.184068,0.989798],[0.185908,1.098021],[0.185949,1.085248]]},
+    "range-prop": {"cq":[[0.106208,0.291914],[0.105507,0.678158],[0.136606,0.717909],[0.109254,0.520299],[0.149881,0.863654]],"jq":[[0.347014,0.923204],[0.350536,0.997026],[0.360856,1.89388],[0.35554,1.889184],[0.372945,2.100771]],"kjq":[[0.1204,0.389612],[0.126831,0.503226],[0.12226,0.690707],[0.122013,0.676852],[0.190603,1.020672]]},
+    "cumsum": {"cq":[[0.111991,0.371037],[0.112683,0.303677],[0.113414,0.59784],[0.113867,0.687627],[0.114922,0.618205]],"jq":[[0.421286,1.328077],[0.420875,1.117797],[0.468229,2.582702],[0.4352,2.293135],[0.472714,2.490967]],"kjq":[[0.173502,0.494133],[0.149311,0.401206],[0.147199,0.733075],[0.210609,1.102454],[0.245397,1.295855]]},
+    "cumsum-xy": {"cq":[[0.160671,0.425098],[0.175516,0.504519],[0.162861,0.883896],[0.162509,0.816867],[0.213471,1.129515]],"jq":[[0.607195,1.702309],[0.905207,2.592743],[0.6911,3.783312],[0.674054,3.604608],[0.668423,3.526411]],"kjq":[[0.264637,0.768039],[0.254161,0.715573],[0.247093,1.304354],[0.282267,1.406992],[0.273445,1.466687]]},
+    "str-slice": {"cq":[[0.014458,0.01469],[0.019463,0.082657],[0.01464,0.092172],[0.019124,0.099432],[0.014582,0.093992]],"jq":[[1.234855,3.418111],[1.102848,3.02497],[1.061103,5.423776],[1.098348,6.172663],[1.102267,6.294675]],"kjq":[[0.161654,0.478801],[0.199187,0.588016],[0.20754,1.011721],[0.266971,1.392197],[0.189799,1.083508]]},
+    "zq-tiny": {"cq":[[0.076451,0.284938],[0.078037,0.280856],[0.078589,0.48755],[0.076746,0.420849],[0.080145,0.430906]],"jq":[[0.357535,1.089943],[0.322305,0.914195],[0.326535,1.80215],[0.374848,2.373501],[0.340587,1.977169]],"kjq":[[0.061151,0.196659],[0.058954,0.264328],[0.056167,0.388087],[0.059465,0.401413],[0.063782,0.418507]]},
+    "zq-id": {"cq":[[0.202906,1.099575],[0.206197,1.091105],[0.29913,1.583649],[0.200788,0.516257],[0.216177,1.033229]],"jq":[[2.916249,12.912043],[2.438913,11.931294],[2.401461,12.701121],[2.482011,8.896295],[2.557244,14.20297]],"kjq":[[0.316615,1.692913],[0.326024,1.779358],[0.355309,1.895469],[0.316586,1.009699],[0.40023,2.399847]]},
+    "zq-complex": {"cq":[[0.554895,2.91032],[0.553817,1.527608],[0.557204,2.994906],[0.558351,1.613089],[0.567387,1.416649]],"jq":[[6.116375,17.488841],[6.748418,22.571438],[6.621072,21.28005],[7.410717,38.603609],[6.658946,23.996556]],"kjq":[[1.437589,7.587183],[1.633807,6.904602],[1.874509,10.335966],[1.548996,4.681457],[1.389674,4.637725]]},
+    "zq-select": {"cq":[[0.247365,0.704366],[0.237787,1.224751],[0.237877,0.588421],[0.256327,1.397583],[0.243693,1.194698]],"jq":[[2.885177,8.502852],[2.938893,8.507806],[3.01593,7.932352],[2.682001,8.973044],[2.748534,9.388453]],"kjq":[[0.444359,1.199926],[0.474086,2.712674],[0.445936,1.19662],[0.505062,1.335942],[0.521192,3.119004]]},
+    "zq-select-wide": {"cq":[[0.227107,0.617426],[0.392186,2.020944],[0.227046,1.198916],[0.230503,0.686394],[0.358388,0.998196]],"jq":[[3.095346,16.921555],[3.115054,16.920214],[3.235,13.189748],[3.12867,9.963578],[3.165692,10.188509]],"kjq":[[0.334055,1.571387],[0.411683,2.268916],[0.371246,1.91703],[0.336114,0.922085],[0.426182,1.295686]]},
+    "blood-levels": {"cq":[[0.033498,0.193172],[0.057139,0.368328],[0.033306,0.192912],[0.033258,0.099991],[0.033302,0.095796]],"jq":[[0.351303,1.815979],[0.469417,2.425873],[0.388717,2.020765],[0.347722,1.083595],[0.35168,1.081965]],"kjq":[[0.0456,0.295038],[0.087014,0.510331],[0.065428,0.389837],[0.041903,0.106244],[0.050189,0.11681]]},
+    "blood-select": {"cq":[[0.043823,0.278637],[0.044974,0.283304],[0.072867,0.460746],[0.044655,0.111582],[0.048234,0.219165]],"jq":[[0.421064,2.217887],[0.568957,3.010469],[0.534203,2.834081],[0.466429,1.587777],[0.468166,1.605801]],"kjq":[[0.071766,0.399903],[0.072797,0.396926],[0.065789,0.381371],[0.068804,0.223772],[0.083742,0.273907]]},
+    "blood-array": {"cq":[[0.035441,0.191792],[0.050405,0.292904],[0.063386,0.191716],[0.048225,0.126637],[0.037977,0.190914]],"jq":[[0.938168,4.994231],[0.700745,3.88309],[0.7423,3.72065],[0.671074,2.013428],[0.701203,3.825693]],"kjq":[[0.105862,0.590621],[0.146411,0.638602],[0.183473,0.572908],[0.173459,0.761869],[0.148353,0.792538]]}
+  },
+  "build_samples": {
+    "cq": [
+      {
+        "command": "python3 research/crust-query/full/build.py --out <OUT>",
+        "cwd": "CQ_REPO",
+        "wall_s": 43.6885,
+        "cpu_s": 10.5774,
+        "max_rss_mib": 167.6
+      },
+      {
+        "command": "python3 research/crust-query/full/build.py --out <OUT>",
+        "cwd": "CQ_REPO",
+        "wall_s": 49.5197,
+        "cpu_s": 9.8611,
+        "max_rss_mib": 167.8
+      },
+      {
+        "command": "python3 research/crust-query/full/build.py --out <OUT>",
+        "cwd": "CQ_REPO",
+        "wall_s": 39.712,
+        "cpu_s": 9.8456,
+        "max_rss_mib": 167.6
+      },
+      {
+        "command": "python3 research/crust-query/full/build.py --out <OUT>",
+        "cwd": "CQ_REPO",
+        "wall_s": 49.1881,
+        "cpu_s": 10.302,
+        "max_rss_mib": 167.5
+      },
+      {
+        "command": "python3 research/crust-query/full/build.py --out <OUT>",
+        "cwd": "CQ_REPO",
+        "wall_s": 49.7033,
+        "cpu_s": 10.6559,
+        "max_rss_mib": 167.4
+      }
+    ],
+    "jq": [
+      {
+        "user_us": 29329539,
+        "sys_us": 3946653,
+        "cpu_us": 33276192,
+        "max_rss_kib": 87168,
+        "wall_ns": 177899634796
+      },
+      {
+        "user_us": 29230209,
+        "sys_us": 4217211,
+        "cpu_us": 33447420,
+        "max_rss_kib": 87064,
+        "wall_ns": 172002863806
+      },
+      {
+        "user_us": 29086382,
+        "sys_us": 3966014,
+        "cpu_us": 33052396,
+        "max_rss_kib": 87260,
+        "wall_ns": 180897831916
+      },
+      {
+        "user_us": 29438325,
+        "sys_us": 4056937,
+        "cpu_us": 33495262,
+        "max_rss_kib": 87392,
+        "wall_ns": 185391868524
+      },
+      {
+        "user_us": 29032969,
+        "sys_us": 3819506,
+        "cpu_us": 32852475,
+        "max_rss_kib": 87364,
+        "wall_ns": 177111329546
+      }
+    ],
+    "kjq": [
+      {
+        "user_us": 816593,
+        "sys_us": 145439,
+        "cpu_us": 962032,
+        "max_rss_kib": 93996,
+        "wall_ns": 6806703736
+      },
+      {
+        "user_us": 809387,
+        "sys_us": 115259,
+        "cpu_us": 924646,
+        "max_rss_kib": 93088,
+        "wall_ns": 5705360484
+      },
+      {
+        "user_us": 793750,
+        "sys_us": 96656,
+        "cpu_us": 890406,
+        "max_rss_kib": 94440,
+        "wall_ns": 6199740142
+      },
+      {
+        "user_us": 881885,
+        "sys_us": 216746,
+        "cpu_us": 1098631,
+        "max_rss_kib": 109304,
+        "wall_ns": 6918342842
+      },
+      {
+        "user_us": 833313,
+        "sys_us": 101909,
+        "cpu_us": 935222,
+        "max_rss_kib": 97140,
+        "wall_ns": 5190770106
+      }
+    ]
+  }
+}

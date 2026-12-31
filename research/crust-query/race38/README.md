@@ -163,3 +163,35 @@ KOVA_REPO=$PWD/kova python3 matched_v2.py matched-v2-replay.json \
 Limits: jq's own 879 unit tests were not run; the matched corpus is the 38 race cases.
 The sandbox's coarse CPU clock can move a short case by one 0.01 s tick, so read cases
 near a tick (such as `last`, `tree-flatten` and `reduce-update`) together with wall time.
+
+### Second-host corroboration, 5 repeats — 2026-12-31
+
+[matched-v2-replay-20261231.json](matched-v2-replay-20261231.json) is a fresh
+executable replay of the same v2 pins on a second host (4 vCPU AMD EPYC 9D25,
+gcc 13.3.0, Python 3.12.3, Kova 0.3.0), with five repeats instead of three.
+Parity is unchanged: CQ 38/38, kjq 38/38, jq 37/38 (`defs` exits 3). The
+penalised CPU geometric means are CQ 0.10112 s, kjq 0.13637 s and jq
+0.79274 s: CQ is 1.35× faster than kjq and 7.84× faster than jq on CPU time,
+close to the 2026-12-29 ratios (1.36× and 7.34×). CQ wins 26 cases against
+kjq and loses 12 (`empty`, `bf-fib`, `defs`, `upto`, `reduce-update`, `kv`,
+`repeat`, `last`, `tree-flatten`, `to-fromjson`, `ack`, `zq-tiny`); `kv` and
+`repeat` flipped from the earlier run and are near ties (ratios 0.96 and
+0.91). CQ loses no case to jq. The worst loss remains `upto` (ratio 0.006):
+kjq answers it in about 0.004 s of CPU where CQ takes about 0.62 s.
+
+This host was shared: load average stayed between about 0.4 and 6.3 during the
+run, so wall times and build medians in this receipt are inflated and are not
+comparable with the quieter 2026-12-29 host. CPU time is the comparable clock
+here, and the receipt records the load at every repeat boundary. The driver
+now also records per-case dispersion (min, max, MAD, spread ratio), the
+CQ-vs-kjq and CQ-vs-jq margin for every case, and a deterministic bootstrap
+95% interval over cases for the geometric-mean ratios (CPU: 0.99 to 1.93
+against kjq, 5.76 to 10.77 against jq). That interval resamples whole cases,
+so it measures how much the headline ratio depends on which cases are in the
+corpus, not run-to-run timing noise; `upto` alone moves it materially.
+
+The driver also fixes a parity-check crash: the pinned harness
+`checks.answer()` calls `case.stdin.encode()`, which raises on the cases whose
+stdin is a file path. `matched_v2.py` now feeds that file on stdin exactly as
+the timed run does, so a clean checkout reaches all 38 parity checks. The
+pinned harness files themselves are unchanged.
