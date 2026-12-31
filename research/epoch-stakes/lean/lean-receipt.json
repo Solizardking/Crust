@@ -1,0 +1,39 @@
+{
+  "authorization": false,
+  "axioms": [
+    "'CrustEpochStakes.canonical_nodup_keys' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.canonical_nodup' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.canonical_perm_unique' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.subset_exact_sum_complete' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.bound_canonical_set_unique' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.agSlow_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.supermajority_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.agFast_iff_target' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.agFast_implies_supermajority' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.supermajority_implies_agSlow' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.target_ordering' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.prefixSum_mono' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.findFirstCrossAux_mono' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.header_in_bounds' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.stake_read_in_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.address_read_in_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.bitmapWeightedSum_le_total' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.domain_replay_refused' does not depend on any axioms",
+    "'CrustEpochStakes.bitmap_quorum_equiv' depends on axioms: [propext, Classical.choice, Quot.sound]",
+    "'CrustEpochStakes.rollover_refuses_stale_or_duplicate' depends on axioms: [propext]",
+    "'CrustEpochStakes.rollover_refuses_empty' depends on axioms: [propext]",
+    "'CrustEpochStakes.rollover_consecutive_rotates' depends on axioms: [propext, Quot.sound]",
+    "'CrustEpochStakes.rollover_skipped_zeroes_previous' depends on axioms: [propext, Quot.sound]"
+  ],
+  "check_axioms_sha256": "72a1b34d8163eac96a5354f673ae6ae9d940822c3431892bbdcbbebbd44f9648",
+  "explicit_assumptions": [
+    "RuntimeStakeMap: entry stakes come from deterministic runtime sol_get_epoch_stake over trusted finite universe",
+    "SignerAuthentic: authorized voter Ed25519 signatures are verified over domain-separated preimage",
+    "ClockAuthentic: epoch transitions come from authenticated runtime Clock"
+  ],
+  "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "model_sha256": "6781a353280fe19bd55fdc738ff0b36515e5ddfaef6ba3817bf927c086be8c57",
+  "schema": "crust/epoch-stakes-lean-receipt/v1",
+  "theorem_count": 23,
+  "toolchain": "leanprover/lean4:v4.36.0"
+}

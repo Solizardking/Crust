@@ -1,0 +1,51 @@
+{
+  "authorization": false,
+  "disclaimer": "Local host Python decode+verify timing only; NOT comparable to on-chain SBF Update CU.",
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+  "python": "3.13.5",
+  "runs": [
+    {
+      "adapter_cold_us": 151.88,
+      "adapter_median_us": 344.9,
+      "adapter_p95_us": 515.52,
+      "adapter_p99_us": 540.05,
+      "iterations": 40,
+      "n_entries": 10,
+      "payload_bytes": 488,
+      "peak_traced_memory_bytes": 8743,
+      "reference_cold_us": 38.66,
+      "reference_median_us": 197.8,
+      "reference_p95_us": 283.6,
+      "reference_p99_us": 315.04
+    },
+    {
+      "adapter_cold_us": 162.65,
+      "adapter_median_us": 1338.9,
+      "adapter_p95_us": 1533.31,
+      "adapter_p99_us": 1955.85,
+      "iterations": 30,
+      "n_entries": 100,
+      "payload_bytes": 4088,
+      "peak_traced_memory_bytes": 24029,
+      "reference_cold_us": 126.78,
+      "reference_median_us": 1912.87,
+      "reference_p95_us": 2571.13,
+      "reference_p99_us": 2740.58
+    },
+    {
+      "adapter_cold_us": 1015.75,
+      "adapter_median_us": 17711.54,
+      "adapter_p95_us": 22424.04,
+      "adapter_p99_us": 26249.29,
+      "iterations": 15,
+      "n_entries": 1000,
+      "payload_bytes": 40088,
+      "peak_traced_memory_bytes": 172584,
+      "reference_cold_us": 1138.67,
+      "reference_median_us": 23549.74,
+      "reference_p95_us": 28811.74,
+      "reference_p99_us": 34650.55
+    }
+  ],
+  "schema": "crust/epoch-stakes-bench/v1"
+}

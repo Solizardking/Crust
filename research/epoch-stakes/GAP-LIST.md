@@ -1,12 +1,11 @@
-# Prioritized Gap List & Open Gates
+# Prioritized Gap List & Open Gates (Post S0–S3)
 
 | Priority | Area | Current State | Remaining Gate |
 |---|---|---|---|
-| **P0** | **Lean 4.36.0 Kernel Proofs (S2)** | Scheduled for stacked S2/S3 PR | Prove all 6 theorem groups (canonical uniqueness, completeness under trusted runtime map/total, exact threshold math & monotonicity, offset bounds, bitmap + domain-bound replay refusal under signer authenticity, epoch rollover safety) with zero `sorry` and saved `#print axioms` receipt. |
-| **P0** | **10K+ Seed Differential & Upstream Parity (S2)** | Initial S1 differential + negative suite complete | Expand to `>= 10,000` deterministic seeds, full byte-truncation sweep, and direct differential checks against upstream `epoch-stakes-sdk` + `mainnet.json` fixture. |
-| **P1** | **Observer / Lean Client / SDK Shadow Integration (S3)** | Scheduled for stacked S2/S3 PR | Wire read-only shadow comparison (local replay vs. RPC PDA), disagreement alerts, honest local preview, and read-only MCP/SDK tool wrappers. |
-| **P1** | **Offline Validator Vote-Intent & Durable WAL Safety (S3)** | Scheduled for stacked S2/S3 PR | Implement offline unsigned vote-intent vectors (lockouts, root/fork choice, equivocation prevention, duplicate/replay refusal, durable WAL crash/restart recovery). |
-| **P1** | **Native `.crust` -> SBF Executable Correspondence** | Open (currently host/scalar model refinement only) | Prove exact instruction-level refinement between `epoch_stakes.crust` lowering, generated SBF ELF hash, and Lean model. |
-| **P2** | **Whole-Bank Hash & Runtime Account State Parity** | Open (CV-17 covers scoped 168/168 tx & 18,138 vote/stake cases) | Close remaining runtime-owned account, `sol_get_epoch_stake` frozen-snapshot, and bank-state hash gaps against pinned Agave. |
-| **P2** | **Cross-Platform Verification** | Linux `x86_64` executed in this session | Repeat full suite + SBF/Lean receipts on `aarch64` Linux and macOS `arm64`. |
-| **P3** | **Live Devnet / Mainnet Voting (Owner Gate)** | Strictly out of scope (never executed here) | Requires separate owner decision, pinned protocol parity, isolated test-only signing, monitoring/rollback, independent audit, and multi-validator testnet evidence. |
+| **Done (S2)** | **Lean 4.36.0 Kernel Proofs** | **23/23 theorems** kernel-checked (`lean/lean-receipt.json`), zero `sorry`, standard axioms only | Keep assumptions (`RuntimeStakeMap`, `SignerAuthentic`, `ClockAuthentic`) explicit; link to compiled SBF when executable refinement lands. |
+| **Done (S2)** | **10K+ Seed Differential Suite** | 10,000 seeded differential cases + 224 truncations + 465 threshold boundaries + BS-01 replays passing | Extend direct Rust FFI/CLI differential harness against upstream `mainnet.json` across ARM64/macOS. |
+| **Done (S3)** | **Observer / Lean Client Shadow & Offline Vote-Intent WAL** | Implemented & tested in `shadow.py` and `vote_intent.py` | Wire into live read-only Observer daemon (owner-reviewed rollout) and validate against multi-epoch local Agave replay. |
+| **P1 (Open)** | **Native `.crust` -> SBF Executable Correspondence** | Open (`epoch_stakes.crust` is host/scalar model refinement only) | Prove exact instruction-level refinement between `.crust` lowering, SBF ELF hash, and Lean model. |
+| **P1 (Open)** | **Whole-Bank Hash & Runtime `sol_get_epoch_stake` Parity** | Open (CV-17 covers scoped 168/168 tx & 18,138 vote/stake cases) | Close remaining runtime-owned account, frozen epoch-stake snapshot, and bank-state hash gaps against pinned Agave. |
+| **P2 (Open)** | **Cross-Platform Evidence** | Linux `x86_64` executed in this session | Repeat full replay + Lean + SBF receipts on Linux `aarch64` and macOS `arm64`. |
+| **P3 (Owner Gate)** | **Live Devnet / Mainnet Voting** | Strictly out of scope (never executed here) | Separate owner decision, pinned protocol parity, isolated test-only signing key, monitoring/rollback, independent audit, and multi-validator testnet evidence. |
