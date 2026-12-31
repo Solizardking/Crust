@@ -226,6 +226,12 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_verify_prepare` | Prepare a local prototype verification job for a curated target under the hardened sandbox contract (never executes arbitrary code or deploys). |
 | `crust_verify_job_status` | Read status of a tenant-scoped local verification prototype job. |
 | `crust_verify_artifact` | Read a content-addressed artifact from a tenant-scoped local verification prototype job. |
+| `crust_index_status` | Read-only status, covered slot range, dataset Merkle root, excluded simulation count, and honest limitations for the Crust Lean Indexer. |
+| `crust_index_get_block` | Fetch an indexed block by slot with Merkle inclusion witness, distinguishing indexed vs slot_skip_gap vs outside_covered_range. |
+| `crust_index_get_transaction` | Fetch an indexed transaction by 64-byte lowercase hex signature with block inclusion witness, or report excluded simulation refusal / missing. |
+| `crust_index_get_program_activity` | Bounded paginated program activity query with cursor bound to dataset_root and query scope. |
+| `crust_index_verify_query` | Independently verify a crust/chain-index/v1 Merkle inclusion proof against a dataset root (membership only, not consensus). |
+| `crust_index_get_checkpoint` | Return the latest durable monotonic SQLite WAL checkpoint and dataset root for the covered range. |
 | `crust_amm_pool` | Reads the AMM pool on Solana Devnet: reserves, price, addresses and, for a wallet, its balances. Test tokens only, not audited |
 | `crust_amm_quote` | Quotes a swap there: result, fee, price impact and least result at the slippage |
 | `crust_amm_build` | Builds an unsigned Devnet transaction for test tokens, a swap, an add or a remove. The caller's own wallet signs and sends it; the server never does |
