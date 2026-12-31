@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-31T00:54:00Z",
+  "snapshot": "2026-12-31T06:07:18Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1613,6 +1613,16 @@
             "https://github.com/Solizardking/Crust/pull/631",
             "https://github.com/Solizardking/Crust/pull/631#issuecomment-8095923325",
             "https://github.com/Solizardking/Crust/issues/549#issuecomment-8076030245"
+          ]
+        },
+        {
+          "slot_id": "PO-GP-02",
+          "title": "Market session and asset classification glossary",
+          "issue": "https://github.com/Solizardking/Crust/issues/1127",
+          "status": "active",
+          "reward_sol": 0.25,
+          "references": [
+            "https://github.com/Solizardking/Crust/issues/1127#issuecomment-8246001758"
           ]
         }
       ],

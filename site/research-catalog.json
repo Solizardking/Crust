@@ -2199,13 +2199,15 @@
       "title": "Issuer catalog evidence normalization"
     },
     {
-      "contributor": null,
+      "contributor": "miretti67",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1127",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/issues/1127#issuecomment-8246001758"
+      ],
       "reward_sol": 0.25,
       "slot_id": "PO-GP-02",
-      "stage": "open_for_activation",
-      "status": "open",
+      "stage": "activated_pr_pending",
+      "status": "active",
       "title": "Market session and asset classification glossary"
     },
     {
@@ -3120,5 +3122,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-31T00:54:00Z"
+  "snapshot": "2026-12-31T06:07:18Z"
 }
