@@ -1,0 +1,53 @@
+{
+  "schema": "crust/percolator-m30-market/v1",
+  "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "runtime": "LiteSVM (solders 0.29.0)",
+  "random_paths": {
+    "paths": 1200,
+    "stopped_at_a_loss_beyond_the_deposit": 6,
+    "with_funding": 603,
+    "most_compute_units": 284366,
+    "calls": {
+      "liquidate": 458,
+      "market": 6990,
+      "refresh": 23136,
+      "refused": 12615
+    }
+  },
+  "differences": 0,
+  "from_open_to_withdrawal": {
+    "calls": {
+      "refresh": 15,
+      "refused": 14,
+      "liquidate": 3
+    },
+    "liquidated_of_8000000": 1325833,
+    "winner_received": 1324986365,
+    "loser_received": 675013631,
+    "left_in_the_vault": 4,
+    "deposited": 2000000000
+  },
+  "loss_beyond_the_deposit": {
+    "loss_at_the_last_price": 1142267376,
+    "deposit_of_the_loser": 1000000000,
+    "gain_of_the_winner": 1000000000,
+    "open_after": [
+      0,
+      0
+    ]
+  },
+  "only_with_a_new_report": {
+    "left_of_the_deposit": 666838680,
+    "needed": 809106056,
+    "one_slot_after_the_report": "refused",
+    "with_the_next_report": [
+      "refresh",
+      "liquidate"
+    ]
+  },
+  "funding_cap_of_our_devnet_settings": 0,
+  "funding_cap_in_the_funding_tests": 1000,
+  "public_network": false,
+  "real_price": false,
+  "whole_program_proved": false
+}
