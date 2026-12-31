@@ -218,6 +218,14 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_stack_status` | Unified bounded public stack evidence snapshot with repository artifact digests, observation timestamps, and stale/unknown guards. |
 | `crust_epoch_stakes_evidence` | Read-only Crust Stake (epoch-stakes S0-S3 & draft S5/S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO. |
 | `crust_ecosystem_discovery` | Read-only discovery for SDK, Proof Studio, Agent Kit, crustDAS, privacy rings (non-ZK), DeFAI connect, PQ verifier, Firecrust, Lean Indexer, and Launchpad. |
+| `crust_verification_targets` | List curated formal verification targets, pinned compiler/Lean/Z3/Agave versions, artifact profiles, and proof scopes. Internal target IDs only. |
+| `crust_program_evidence` | Return catalog program evidence: exact source/receipt SHA-256, ABI/IDL profile, compiler pin, proof outcome, scope, assumptions, and not-run checks. |
+| `crust_verify_receipt` | Strictly verify a proof receipt JSON (refusing duplicate keys and self-supplied hash attestations) by re-checking against pinned repository targets. |
+| `crust_lean_check_receipt` | Inspect and optionally run the Lean 4 kernel over a curated pinned Lean target, rejecting sorry/admit/native_decide and reporting #print axioms. |
+| `crust_verify_solana_program` | Check a known catalog Solana program against its pinned ELF receipt; unknown targets or ELFs return unsupported with local verification workflow. |
+| `crust_verify_prepare` | Prepare a local prototype verification job for a curated target under the hardened sandbox contract (never executes arbitrary code or deploys). |
+| `crust_verify_job_status` | Read status of a tenant-scoped local verification prototype job. |
+| `crust_verify_artifact` | Read a content-addressed artifact from a tenant-scoped local verification prototype job. |
 | `crust_amm_pool` | Reads the AMM pool on Solana Devnet: reserves, price, addresses and, for a wallet, its balances. Test tokens only, not audited |
 | `crust_amm_quote` | Quotes a swap there: result, fee, price impact and least result at the slippage |
 | `crust_amm_build` | Builds an unsigned Devnet transaction for test tokens, a swap, an add or a remove. The caller's own wallet signs and sends it; the server never does |
