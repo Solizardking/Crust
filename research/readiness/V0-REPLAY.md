@@ -14,18 +14,21 @@
 | Theorems we wrote | 63 | 40 | 38 |
 | Rust build, offline and locked | pass | pass | pass |
 | Results made again | same | same | same, byte for byte |
-| Python tests | 10 of 11 | 7 of 7 | 6 of 6 |
+| Python tests | 10 of 11, then 11 with the missing files | 7 of 7 | 6 of 6 |
 
 ## What the replay found
 
 1. **Two files were missing from #1407.** `m0/lean-audit.log` and `m0/python-tests.log` are in its hash list, but `.gitignore` skips `*.log`, so they were never committed. One test fails in a fresh checkout because of that. This branch adds the original files. They match the listed hashes, and then all 11 tests pass. The commit of #1407 itself is unchanged.
 2. **Two theorem counts were too high.** #1409 said 96 theorems and #1411 said 66. Those numbers include statements that Lean generates by itself. We wrote 40 and 38.
+3. **`leanchecker` 4.36.0 can crash.** With its default threads it stopped with a memory fault in 6 of 24 runs, and passed in the other 18. With one thread it passed 24 of 24. It never refused a proof. The script uses one thread. We haven't looked for the cause.
 
 ## What the proofs cover
 
 - **#1407:** the arithmetic of Votor's certificates, and a checker for real certificate signatures against a given stake table. Not covered: whether that table is the true one, or that a certificate makes a block final.
 - **#1409:** a model of Votor's voting rules, compared with Agave's own code on recorded runs. Not covered: real nodes, networks or timing.
 - **#1411:** a model of classic Tower. A block with votes from 2/3 of the stake never conflicts with another while at most 4.66% misbehaves, and with 80% while at most 18% does. Mainnet no longer uses Tower for consensus.
+
+The script repeats the hashes, the Lean builds, the kernel check and the axiom check. The Rust builds and the Python tests are in each pull request's own instructions.
 
 ## Gates
 
@@ -43,7 +46,7 @@
 
 ## Repeat it
 
-This works on a Mac or on Linux. It makes one new folder, downloads the repository and prints the differences.
+The script is written for a Mac or Linux, and has only been run on Linux. It needs Git, Python 3 and Lean 4.36.0. It makes one new folder, downloads the repository and prints the differences.
 
 ```bash
 sh research/readiness/v0-replay.sh ~/crust-v0
