@@ -119,7 +119,7 @@ async function check(address) {
     const gone = issued.events.some(e => e.event !== "issue" && e.card === at);
     const facts = asset && value.owner === issued.program ? [["Name", asset.name], ["Held by", asset.owner], ["Minted by", asset.authority], ["Metadata", asset.uri], ["Can its minter still change it?", asset.locked ? "No, it is locked." : "Yes. Name and address are not locked."],
       ["Read", `Finalized slot ${context.slot.toLocaleString("en-US")}, through one RPC server`]] : [];
-    $("found").replaceChildren(el("h3", {class: kind}, title), el("p", {}, why), gone ? el("p", {class: "bad"}, "Crust has withdrawn or replaced this card.") : null, el("dl", {class: "kv"}, ...facts.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])),
+    $("found").replaceChildren(el("h3", {class: kind}, title), el("p", {}, why), gone ? el("p", {class: "bad"}, "Crust has withdrawn or replaced this card.") : "", el("dl", {class: "kv"}, ...facts.flatMap(([k, v]) => [el("dt", {}, k), el("dd", {}, v)])),
       found?.reviewed ? el("p", {}, el("a", {href: "/proofs#" + (Object.entries(list.cards).find(([, c]) => c.card === found.digest)?.[0] || "")}, "Open the passport")) : "");
   } catch (error) { $("found").replaceChildren(el("p", {class: "bad"}, error.message)); }
 }

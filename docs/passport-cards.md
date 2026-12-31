@@ -37,6 +37,6 @@ This rebuilds the metadata and the picture from the commitment and compares ever
 
 So a changed file no longer matches its address. The address on the network can still be changed by whoever minted the card, until they lock it. The check page says which it is.
 
-Anyone can mint the same files. An original is one whose minter is the wallet named in [issued.json](../site/cards/issued.json).
+Anyone can mint the same files. An original is one whose minter is the wallet named in [issued.json](../site/cards/issued.json). The first one is `GTZ9xgfPsyYDtduXro8VBrr1XUms9hKMpiFyCpUivB6C` on Devnet: paste it at [crust.trade/mint](https://crust.trade/mint) to check it.
 
 What is proved about this, and what isn't: [research/passport-nft](../research/passport-nft/README.md).
