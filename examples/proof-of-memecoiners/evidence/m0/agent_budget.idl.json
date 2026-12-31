@@ -1,0 +1,170 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "agent_budget",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open",
+      "discriminator": [
+        228,
+        220,
+        155,
+        71,
+        199,
+        189,
+        60,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "budget",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "agent",
+          "type": "pubkey"
+        },
+        {
+          "name": "limit",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "spend",
+      "discriminator": [
+        242,
+        205,
+        255,
+        87,
+        101,
+        217,
+        245,
+        57
+      ],
+      "accounts": [
+        {
+          "name": "budget",
+          "writable": true
+        },
+        {
+          "name": "agent",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "set_limit",
+      "discriminator": [
+        51,
+        224,
+        252,
+        238,
+        154,
+        84,
+        60,
+        174
+      ],
+      "accounts": [
+        {
+          "name": "budget",
+          "writable": true
+        },
+        {
+          "name": "owner",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "limit",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Budget",
+      "discriminator": [
+        35,
+        151,
+        58,
+        65,
+        187,
+        148,
+        119,
+        218
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Budget",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "owner",
+            "type": "pubkey"
+          },
+          {
+            "name": "agent",
+            "type": "pubkey"
+          },
+          {
+            "name": "limit",
+            "type": "u64"
+          },
+          {
+            "name": "spent",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: agent == budget.agent"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: amount > 0"
+    },
+    {
+      "code": 6002,
+      "name": "Require6002",
+      "msg": "required: amount <= budget.limit - budget.spent"
+    },
+    {
+      "code": 6003,
+      "name": "Require6003",
+      "msg": "required: owner == budget.owner"
+    },
+    {
+      "code": 6004,
+      "name": "Require6004",
+      "msg": "required: limit >= budget.spent"
+    }
+  ]
+}

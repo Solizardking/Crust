@@ -1,0 +1,289 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "launch_curve",
+  "network": "both",
+  "source_sha256": "9b0d2d6f93786b27c058b8880fd2b3745774e5d51e4980ccd10c1a895e8e369a",
+  "elf_sha256": "252050c483647a8e0ab94f87514aff82e7aa757de1d707194631e3d0db994fe0",
+  "elf_bytes": 16968,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "z3": "4.15.4"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 510,
+    "queries": 23247,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "create",
+      "rule": "ensure vault.amount == supply()",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "create",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure buyer.lamports == old(buyer.lamports) - amount",
+      "line": 65,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure to.amount >= old(to.amount) + minimum",
+      "line": 66,
+      "status": "broken",
+      "reason": "there is an input that breaks it",
+      "example": {
+        "values": {
+          "amount": 1,
+          "minimum": 35768
+        },
+        "before": {
+          "curve.lamports": 2060161,
+          "curve.creator": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.platform": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.mint": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.vault": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.sol": 0,
+          "curve.left": 1000000000000000,
+          "curve.creator_fees": 0,
+          "curve.platform_fees": 0,
+          "buyer.lamports": 2,
+          "vault.amount": 35767,
+          "to.amount": 0
+        },
+        "after": {
+          "curve.lamports": 2060162,
+          "curve.creator": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.platform": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.mint": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.vault": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "curve.sol": 1,
+          "curve.left": 999999999964234,
+          "curve.creator_fees": 0,
+          "curve.platform_fees": 0,
+          "buyer.lamports": 1,
+          "vault.amount": 1,
+          "to.amount": 35766
+        }
+      }
+    },
+    {
+      "instruction": "buy",
+      "rule": "ensure old(vault.amount) - vault.amount == old(curve.left) - curve.left",
+      "line": 67,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 20,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "buy",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure seller.lamports >= old(seller.lamports) + minimum",
+      "line": 85,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure from.amount == old(from.amount) - amount",
+      "line": 86,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "ensure vault.amount - old(vault.amount) == curve.left - old(curve.left)",
+      "line": 87,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 20,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "sell",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "ensure creator.lamports == old(creator.lamports) + old(curve.creator_fees)",
+      "line": 97,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "ensure curve.sol == old(curve.sol) && curve.platform_fees == old(curve.platform_fees)",
+      "line": 98,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 20,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_creator",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "ensure platform.lamports == old(platform.lamports) + old(curve.platform_fees)",
+      "line": 107,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "ensure curve.sol == old(curve.sol) && curve.creator_fees == old(curve.creator_fees)",
+      "line": 108,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+      "line": 20,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "always left <= supply() (curve: Curve)",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "claim_platform",
+      "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "anyone sends SOL to it",
+      "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (Curve)",
+      "line": 23,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "not proved",
+  "seconds": 97.2
+}

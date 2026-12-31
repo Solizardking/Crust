@@ -1,0 +1,6 @@
+FalseClaim.lean:42:11: error: Type mismatch
+  h
+has type
+  b.spent ≤ b.limit
+but is expected to have type
+  (List.foldl step b []).spent < (List.foldl step b []).limit

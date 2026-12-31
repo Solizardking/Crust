@@ -1,0 +1,84 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "agent_budget",
+  "network": "both",
+  "source_sha256": "e6e28b1def4c9d839711bd7231163bdc35bb4715c3e039f354de4e473af4422d",
+  "elf_sha256": "4edff43663a658019d097aa1f25fd7168339fca55a41921feadc6ae8520b8949",
+  "elf_bytes": 1520,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "z3": "4.15.4"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 65,
+    "queries": 1016
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure budget.spent == 0",
+      "line": 21,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always spent <= limit (budget: Budget)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "ensure budget.spent == old(budget.spent) + amount",
+      "line": 28,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "ensure budget.limit == old(budget.limit)",
+      "line": 29,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always spent <= limit (budget: Budget)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "spend",
+      "rule": "always owner == old(owner) (budget: Budget)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_limit",
+      "rule": "ensure budget.spent == old(budget.spent)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_limit",
+      "rule": "always spent <= limit (budget: Budget)",
+      "line": 13,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_limit",
+      "rule": "always owner == old(owner) (budget: Budget)",
+      "line": 14,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 0.9
+}

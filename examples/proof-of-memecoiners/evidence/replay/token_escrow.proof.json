@@ -1,0 +1,78 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "token_escrow",
+  "network": "both",
+  "source_sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+  "elf_sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
+  "elf_bytes": 9880,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "fac3b9bc63b95ba34c3806d70c8612b57523d33ec5410ffdef5082596f3a94ee",
+    "z3": "4.15.4"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 341,
+    "queries": 16402
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure vault.amount == old(vault.amount) + amount",
+      "line": 22,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure pays.amount == old(pays.amount) - amount",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure to.amount == old(to.amount) + old(deal.amount)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "ensure to.owner == old(deal.seller)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "release",
+      "rule": "always buyer == old(buyer) && seller == old(seller) && vault == old(vault) (deal: Deal)",
+      "line": 11,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure to.amount == old(to.amount) + old(deal.amount)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "ensure to.owner == old(deal.buyer)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "refund",
+      "rule": "always buyer == old(buyer) && seller == old(seller) && vault == old(vault) (deal: Deal)",
+      "line": 11,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 16.0
+}
