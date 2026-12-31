@@ -149,16 +149,26 @@ def cmd_plan(args: argparse.Namespace) -> int:
 
 
 def cmd_run(args: argparse.Namespace) -> int:
-    if not args.local_only:
-        print("error: M0/M1 requires --local-only (offline mode only)", file=sys.stderr)
-        return 2
     repo_root = Path(args.repo_root).resolve()
-    passport = run_factory_job(
-        Path(args.manifest).resolve(),
-        repo_root=repo_root,
-        out_dir=Path(args.out).resolve(),
-        runner_id=args.runner_id,
-    )
+    if args.sandbox == "e2b":
+        from e2b_backend import run_factory_job_e2b
+        passport = run_factory_job_e2b(
+            Path(args.manifest).resolve(),
+            repo_root=repo_root,
+            out_dir=Path(args.out).resolve(),
+            template=args.e2b_template,
+            runner_id=args.runner_id,
+        )
+    else:
+        if not args.local_only:
+            print("error: M0/M1 local mode requires --local-only (offline mode only)", file=sys.stderr)
+            return 2
+        passport = run_factory_job(
+            Path(args.manifest).resolve(),
+            repo_root=repo_root,
+            out_dir=Path(args.out).resolve(),
+            runner_id=args.runner_id,
+        )
     print(
         f"job={passport['job_id']} state={passport['state']} "
         f"release_candidate={passport['release_candidate']} "
@@ -220,6 +230,8 @@ def main(argv: list[str] | None = None) -> int:
     p_run = sub.add_parser("run", help="Run a factory job offline in an isolated sandbox")
     p_run.add_argument("manifest")
     p_run.add_argument("--local-only", action="store_true")
+    p_run.add_argument("--sandbox", choices=("local", "e2b"), default="local")
+    p_run.add_argument("--e2b-template", default="base")
     p_run.add_argument("--out", required=True)
     p_run.add_argument("--runner-id", default="worker-primary-1")
     p_run.add_argument("--repo-root", default=str(_default_repo_root()))
