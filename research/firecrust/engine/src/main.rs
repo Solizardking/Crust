@@ -485,4 +485,230 @@ mod tests {
         assert_eq!(crust_kernel::classify_receipt_status(true, true, false, true, true), Some(2)); // verified
         assert_eq!(crust_kernel::classify_receipt_status(true, true, false, true, false), Some(3)); // unknown
     }
+
+    #[test]
+    fn test_sec_noncanonical_ip_literals_and_ipv6_ranges() {
+        for bad in &[
+            "http://2130706433/",
+            "http://2852039166/",
+            "http://0x7f000001/",
+            "http://0x7f.0.0.1/",
+            "http://0177.0.0.1/",
+            "http://017700000001/",
+            "http://127.1/",
+            "http://10.1/",
+        ] {
+            assert!(
+                validate_and_normalize_url(bad).is_err(),
+                "expected non-canonical IP literal to be refused: {}",
+                bad
+            );
+        }
+
+        for ip_str in &[
+            "0.0.0.0",
+            "0.1.2.3",
+            "127.0.0.1",
+            "10.0.0.1",
+            "172.16.0.1",
+            "192.168.1.1",
+            "169.254.169.254",
+            "100.64.0.1",
+            "198.18.0.1",
+            "::",
+            "::1",
+            "::ffff:127.0.0.1",
+            "::ffff:93.184.216.34",
+            "::127.0.0.1",
+            "::169.254.169.254",
+            "64:ff9b::7f00:1",
+            "64:ff9b::a9fe:a9fe",
+            "64:ff9b:1::1",
+            "fe80::1",
+            "fc00::1",
+            "2002:7f00:1::1",
+        ] {
+            let ip: IpAddr = ip_str.parse().unwrap();
+            assert!(
+                check_ip_allowed(ip, false).is_err(),
+                "expected non-public/reserved IP to be refused: {}",
+                ip_str
+            );
+        }
+    }
+
+    #[test]
+    fn test_sec_dns_pinning_mixed_answers_and_rebinding_refusal() {
+        use crate::policy::{resolve_and_validate_addrs, HostResolver};
+        use crate::transport::fetch_url_raw_with_resolver;
+        use std::net::SocketAddr;
+        use std::sync::atomic::{AtomicUsize, Ordering};
+
+        struct FakeResolver {
+            calls: AtomicUsize,
+            answers: Vec<Vec<SocketAddr>>,
+        }
+        impl HostResolver for FakeResolver {
+            fn resolve_host(&self, _host: &str, _port: u16) -> std::io::Result<Vec<SocketAddr>> {
+                let idx = self.calls.fetch_add(1, Ordering::SeqCst);
+                let list = self.answers.get(idx).or_else(|| self.answers.last()).cloned().unwrap_or_default();
+                Ok(list)
+            }
+        }
+
+        // 1. Mixed public + private answer set MUST be refused
+        let mixed = FakeResolver {
+            calls: AtomicUsize::new(0),
+            answers: vec![vec![
+                "93.184.216.34:80".parse().unwrap(),
+                "127.0.0.1:80".parse().unwrap(),
+            ]],
+        };
+        let pub_pol = NetworkPolicy::default();
+        let u = validate_and_normalize_url("http://mixed.example.test/").unwrap();
+        assert!(resolve_and_validate_addrs(&u, &pub_pol, &mixed).is_err());
+
+        // 2. Single-hop DNS pinning: lookup #1 returns local server, lookup #2 would return 169.254.169.254.
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let stop_srv = stop.clone();
+        let srv = std::thread::spawn(move || {
+            while !stop_srv.load(Ordering::SeqCst) {
+                if let Ok((mut s, _)) = listener.accept() {
+                    let mut buf = [0u8; 1024];
+                    let n = s.read(&mut buf).unwrap_or(0);
+                    let req = String::from_utf8_lossy(&buf[..n]);
+                    let resp = if req.starts_with("GET /ok ") {
+                        let b = "<html><body><h1>Pinned</h1></body></html>";
+                        format!("HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Length: {}\r\nConnection: close\r\n\r\n{}", b.len(), b)
+                    } else if req.starts_with("GET /rebind ") {
+                        format!("HTTP/1.1 302 Found\r\nLocation: http://rebind.example.test:{}/step2\r\nContent-Length: 0\r\nConnection: close\r\n\r\n", port)
+                    } else {
+                        "HTTP/1.1 404 Not Found\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".to_string()
+                    };
+                    let _ = s.write_all(resp.as_bytes());
+                }
+            }
+        });
+
+        let mut test_pol = NetworkPolicy::default();
+        test_pol.allow_loopback_test = true;
+        test_pol.respect_robots = false;
+
+        let pinned_resolver = FakeResolver {
+            calls: AtomicUsize::new(0),
+            answers: vec![
+                vec![format!("127.0.0.1:{}", port).parse().unwrap()],
+                vec![format!("169.254.169.254:{}", port).parse().unwrap()],
+            ],
+        };
+        let ok_resp = fetch_url_raw_with_resolver(
+            &format!("http://pinned.example.test:{}/ok", port),
+            &test_pol,
+            &pinned_resolver,
+        )
+        .unwrap();
+        assert_eq!(ok_resp.status, 200);
+        assert_eq!(pinned_resolver.calls.load(Ordering::SeqCst), 1);
+
+        // 3. Rebinding on redirect hop: hop 2 rebinds to 169.254.169.254 -> REFUSED!
+        let rebind_resolver = FakeResolver {
+            calls: AtomicUsize::new(0),
+            answers: vec![
+                vec![format!("127.0.0.1:{}", port).parse().unwrap()],
+                vec![format!("169.254.169.254:{}", port).parse().unwrap()],
+            ],
+        };
+        let rebind_err = fetch_url_raw_with_resolver(
+            &format!("http://rebind.example.test:{}/rebind", port),
+            &test_pol,
+            &rebind_resolver,
+        );
+        assert!(rebind_err.is_err(), "expected rebind to 169.254.169.254 on hop 2 to be refused");
+        assert!(rebind_err.unwrap_err().contains("169.254.169.254"));
+
+        // 4. Rebinding to 127.0.0.1 under default public-only policy -> REFUSED!
+        let loopback_rebind = FakeResolver {
+            calls: AtomicUsize::new(0),
+            answers: vec![vec!["127.0.0.1:80".parse().unwrap()]],
+        };
+        let pub_err = fetch_url_raw_with_resolver("http://rebind-loopback.example.test/", &pub_pol, &loopback_rebind);
+        assert!(pub_err.is_err());
+
+        stop.store(true, Ordering::SeqCst);
+        let _ = std::net::TcpStream::connect(format!("127.0.0.1:{}", port));
+        let _ = srv.join();
+    }
+
+    #[test]
+    fn test_sec_streaming_caps_oversized_gzip_bomb_and_slow_drip() {
+        use flate2::write::GzEncoder;
+        use flate2::Compression;
+
+        let listener = TcpListener::bind("127.0.0.1:0").unwrap();
+        let port = listener.local_addr().unwrap().port();
+        let stop = std::sync::Arc::new(std::sync::atomic::AtomicBool::new(false));
+        let stop_srv = stop.clone();
+
+        let mut gz = GzEncoder::new(Vec::new(), Compression::best());
+        gz.write_all(&vec![b'A'; 65536]).unwrap();
+        let gz_bomb = gz.finish().unwrap();
+        assert!(gz_bomb.len() < 1024);
+
+        let srv = std::thread::spawn(move || {
+            while !stop_srv.load(std::sync::atomic::Ordering::SeqCst) {
+                if let Ok((mut s, _)) = listener.accept() {
+                    let mut buf = [0u8; 1024];
+                    let n = s.read(&mut buf).unwrap_or(0);
+                    let req = String::from_utf8_lossy(&buf[..n]);
+                    if req.starts_with("GET /oversized ") {
+                        let hdr = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\n\r\n";
+                        let _ = s.write_all(hdr.as_bytes());
+                        let _ = s.write_all(&vec![b'X'; 32768]);
+                    } else if req.starts_with("GET /gzip-bomb ") {
+                        let hdr = format!(
+                            "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nContent-Encoding: gzip\r\nContent-Length: {}\r\nConnection: close\r\n\r\n",
+                            gz_bomb.len()
+                        );
+                        let _ = s.write_all(hdr.as_bytes());
+                        let _ = s.write_all(&gz_bomb);
+                    } else if req.starts_with("GET /slow-drip ") {
+                        let hdr = "HTTP/1.1 200 OK\r\nContent-Type: text/html\r\nConnection: close\r\n\r\n";
+                        let _ = s.write_all(hdr.as_bytes());
+                        for _ in 0..10 {
+                            if s.write_all(b"0123456789abcdef").is_err() {
+                                break;
+                            }
+                            let _ = s.flush();
+                            std::thread::sleep(std::time::Duration::from_millis(120));
+                        }
+                    }
+                }
+            }
+        });
+
+        let mut pol = NetworkPolicy::default();
+        pol.allow_loopback_test = true;
+        pol.respect_robots = false;
+        pol.max_input_bytes = 2048;
+        pol.timeout_ms = 350;
+
+        let e1 = transport::fetch_url_raw(&format!("http://127.0.0.1:{}/oversized", port), &pol);
+        assert!(e1.is_err(), "expected oversized stream to be cut off");
+        assert!(e1.unwrap_err().contains("max_input_bytes"));
+
+        let e2 = transport::fetch_url_raw(&format!("http://127.0.0.1:{}/gzip-bomb", port), &pol);
+        assert!(e2.is_err(), "expected gzip bomb to be cut off at decompressed cap");
+        assert!(e2.unwrap_err().contains("max_input_bytes"));
+
+        let t0 = Instant::now();
+        let e3 = transport::fetch_url_raw(&format!("http://127.0.0.1:{}/slow-drip", port), &pol);
+        assert!(e3.is_err(), "expected slow-drip body to be cut off by timeout");
+        assert!(t0.elapsed().as_millis() < 1000, "slow-drip was not cut off promptly: {:?}", t0.elapsed());
+
+        stop.store(true, std::sync::atomic::Ordering::SeqCst);
+        let _ = std::net::TcpStream::connect(format!("127.0.0.1:{}", port));
+        let _ = srv.join();
+    }
 }
