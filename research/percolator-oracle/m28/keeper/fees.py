@@ -4,7 +4,7 @@ Unknown submissions remain reserved across UTC days until finalized transaction
 metadata is available. No timeout or missing status alone releases a reservation.
 """
 from contextlib import contextmanager
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 import os
 import sqlite3
 
@@ -41,6 +41,7 @@ class Fees:
             self.db.execute('CREATE TABLE IF NOT EXISTS fees (signature TEXT PRIMARY KEY, reserved INTEGER NOT NULL, fee INTEGER, day TEXT)')
             self.db.execute('CREATE TABLE IF NOT EXISTS carry (day TEXT PRIMARY KEY, amount INTEGER NOT NULL)')
             self.db.execute('CREATE TABLE IF NOT EXISTS fault (reason TEXT NOT NULL)')
+            self.db.execute('CREATE TABLE IF NOT EXISTS folded (day TEXT PRIMARY KEY, amount INTEGER NOT NULL, transactions INTEGER NOT NULL)')
             row = self.db.execute('SELECT wallet, cap FROM identity').fetchone()
             if row is None:
                 if not initialize or type(carry_in) is not int or not 0 <= carry_in <= cap:
@@ -73,8 +74,23 @@ class Fees:
     def totals(self, day=None):
         day = day or self.today()
         settled, pending = self.db.execute('SELECT COALESCE(SUM(CASE WHEN day=? THEN fee ELSE 0 END),0), COALESCE(SUM(CASE WHEN fee IS NULL THEN reserved ELSE 0 END),0) FROM fees', (day,)).fetchone()
-        carry = self.db.execute('SELECT amount FROM carry WHERE day=?', (day,)).fetchone()
-        return settled + (carry[0] if carry else 0), pending
+        older = self.db.execute('SELECT (SELECT COALESCE(SUM(amount),0) FROM carry WHERE day=?) + (SELECT COALESCE(SUM(amount),0) FROM folded WHERE day=?)', (day, day)).fetchone()[0]
+        return settled + older, pending
+
+    def carried(self, day, amount):
+        """Whether this journal began with exactly this carry-in. It changes nothing."""
+        return self.db.execute('SELECT day, amount FROM carry').fetchall() == [(day, amount)]
+
+    def fold(self):
+        """Replaces the settled rows of finished days by one sum a day, so that the file stops growing.
+
+        Today and yesterday stay whole. An unresolved reservation is never folded, however old it is.
+        """
+        before = (datetime.now(timezone.utc).date() - timedelta(days=1)).isoformat()
+        with self.write():
+            self.db.execute('INSERT INTO folded SELECT day, SUM(fee), COUNT(*) FROM fees WHERE fee IS NOT NULL AND day<? GROUP BY day '
+                            'ON CONFLICT(day) DO UPDATE SET amount=amount+excluded.amount, transactions=transactions+excluded.transactions', (before,))
+            return self.db.execute('DELETE FROM fees WHERE fee IS NOT NULL AND day<?', (before,)).rowcount
 
     def pending(self, limit=256):
         return [row[0] for row in self.db.execute('SELECT signature FROM fees WHERE fee IS NULL ORDER BY rowid LIMIT ?', (limit,))]
