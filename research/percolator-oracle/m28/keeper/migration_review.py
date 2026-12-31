@@ -33,7 +33,8 @@ def read(path):
     return json.loads(raw), hashlib.sha256(raw).hexdigest()
 
 
-def review(a, b, legacy, day):
+def review(a, b, legacy, day, min_floor=LOWER_BOUND):
+    require(integer(min_floor) and min_floor >= LOWER_BOUND, "floor cannot be below observed lower bound")
     day = date.fromisoformat(day).isoformat()
     require(day == OBSERVED_DAY, "worksheet is only for the observed UTC day; new evidence required")
     require(a["source"] != b["source"], "two independently operated archival RPC exports required")
@@ -72,10 +73,10 @@ def review(a, b, legacy, day):
         else:
             raise ValueError("unresolved legacy submission: no migration")
     amount = sum(row[2] for row in entries.values())
-    require(amount >= LOWER_BOUND, "history below observed counter lower bound")
+    require(amount >= min_floor, "history below observed counter lower bound")
     require(amount <= CAP, "already above daily cap: no migration")
     return {"status": "worksheet_checks_passed_owner_review_required", "utc_day": day,
-            "candidate_carry_in_lamports": amount, "observed_lower_bound_lamports": LOWER_BOUND,
+            "candidate_carry_in_lamports": amount, "observed_lower_bound_lamports": min_floor,
             "finalized_fee_paying_transactions": len(entries),
             "failed_fee_paying_transactions": sum(row[3] is not None for row in entries.values()),
             "legacy_inventory_entries": len(seen), "unknown_reservations": 0,
@@ -89,12 +90,13 @@ def main():
     p.add_argument("--second", required=True)
     p.add_argument("--legacy", required=True)
     p.add_argument("--day", required=True)
+    p.add_argument("--min-floor", type=int, default=LOWER_BOUND, help="minimum observed counter floor in lamports (>= LOWER_BOUND)")
     args = p.parse_args()
     try:
         a, ah = read(args.first)
         b, bh = read(args.second)
         legacy, lh = read(args.legacy)
-        result = review(a, b, legacy, args.day)
+        result = review(a, b, legacy, args.day, min_floor=args.min_floor)
         result["input_sha256"] = [ah, bh, lh]
         print(json.dumps(result, indent=2, sort_keys=True))
     except (ValueError, TypeError, KeyError, OverflowError, OSError) as e:
