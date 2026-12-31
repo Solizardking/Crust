@@ -68,6 +68,21 @@ The test suite checks the total counts, strict field preservation, negative
 controls (refused, different field/type, missing or malformed reply), legacy
 conversion and truncation, collection bounds, and policy separation.
 
+## The comparison with Agave, run later on another machine
+
+The section above says what was missing. It has now run on x86-64, by an agent session other than the one that wrote the decoder, with this
+folder's code unchanged ([receipt](agave-parity-receipt.json)). Every projected field was compared with the reference built from
+`research/cv17/agave`:
+
+| Cases | Number | Different |
+| --- | ---: | ---: |
+| CV17, CV18 and Agave decode | 14966 | 0 |
+| CV17 refuses by its policy, CV18 and Agave decode the same fields | 986 | 0 |
+| All three refuse | 2186 | 0 |
+| Captured accounts, and older layouts | 4 + 4 | 0 |
+
+So the 986 are a stricter rule of CV17 and no difference in reading. CV17 still refuses them; nothing here loosens that. Not run: ARM64.
+
 ## Run the independent comparison
 
 From the repo root in a pinned CV17 Python environment (with the same

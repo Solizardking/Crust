@@ -1,0 +1,264 @@
+{
+ "schema": "crust/cv18-agave-parity/v1",
+ "decoder_commit": "0a0837864267ecc55ddd4704a03143c00b7f1685",
+ "sources_sha256": {
+  "research/cv18/decoder_correspondence.py": "3bfe856402cf625790c76bc4adc212b83ba2ddad9bb3a2ed99492d52b7283a30",
+  "research/cv18/test_decoder_correspondence.py": "9bade87c26d13f430e34a180d2db583fb059cacfee6b7feb08cd7f5d94604be0",
+  "research/cv17/agave/Cargo.lock": "6b5f7db9306d4f081a4bf95a38f8d218c0857be79bed4dc32551a017a12b56ab"
+ },
+ "machine": "x86_64",
+ "generated_totals": {
+  "all refuse": 2186,
+  "agave and CV18 decode the same, CV17 too": 14966,
+  "agave and CV18 decode the same, CV17 refuses by its policy": 986
+ },
+ "generated_cases": 18138,
+ "mismatches": 0,
+ "runs": {
+  "seed-1": {
+   "schema": "crust/cv18-decoder-correspondence/v1",
+   "reference": {
+    "agave": "4.5.2",
+    "vote_interface": "7.4.0",
+    "stake_interface": "5.1.1",
+    "binary_sha256": "581569dfeea10453491925a03d2729c7a0ee3ba4d9d45e19900db7045f664ba0"
+   },
+   "source": "generated fixtures",
+   "seed": 1,
+   "corpus_sha256": "6a1d16e43dfa99af4f608f0d096c6c47c061854fd1a135dd51660394f5c688b2",
+   "cases": 6046,
+   "decoder_outcomes": {
+    "both refuse": 746,
+    "same": 5300
+   },
+   "strict_policy_outcomes": {
+    "CV17 inventory decodes": 4974,
+    "CV17 inventory refuses: invalid credit history": 43,
+    "CV17 inventory refuses: invalid option discriminant": 5,
+    "CV17 inventory refuses: missing or noncanonical voter epochs": 13,
+    "CV17 inventory refuses: not a supported owned nonexecutable vote account": 6,
+    "CV17 inventory refuses: not a supported stake account": 5,
+    "CV17 inventory refuses: only VoteStateV4 supported": 315,
+    "CV17 inventory refuses: only delegated StakeStateV2 supported": 372,
+    "CV17 inventory refuses: unordered credit epochs": 55,
+    "CV17 inventory refuses: unordered vote slots": 119,
+    "CV17 inventory refuses: unrecognized stake flags": 11,
+    "CV17 inventory refuses: unsupported collection size": 49,
+    "CV17 inventory refuses: unsupported commission": 3,
+    "CV17 inventory refuses: unsupported confirmation count": 76
+   },
+   "joint_outcomes": {
+    "both refuse | CV17 inventory refuses: invalid option discriminant": 5,
+    "both refuse | CV17 inventory refuses: not a supported owned nonexecutable vote account": 5,
+    "both refuse | CV17 inventory refuses: not a supported stake account": 3,
+    "both refuse | CV17 inventory refuses: only VoteStateV4 supported": 315,
+    "both refuse | CV17 inventory refuses: only delegated StakeStateV2 supported": 372,
+    "both refuse | CV17 inventory refuses: unsupported collection size": 46,
+    "same | CV17 inventory decodes": 4974,
+    "same | CV17 inventory refuses: invalid credit history": 43,
+    "same | CV17 inventory refuses: missing or noncanonical voter epochs": 13,
+    "same | CV17 inventory refuses: not a supported owned nonexecutable vote account": 1,
+    "same | CV17 inventory refuses: not a supported stake account": 2,
+    "same | CV17 inventory refuses: unordered credit epochs": 55,
+    "same | CV17 inventory refuses: unordered vote slots": 119,
+    "same | CV17 inventory refuses: unrecognized stake flags": 11,
+    "same | CV17 inventory refuses: unsupported collection size": 3,
+    "same | CV17 inventory refuses: unsupported commission": 3,
+    "same | CV17 inventory refuses: unsupported confirmation count": 76
+   },
+   "mismatch_count": 0,
+   "failure_sample": [],
+   "effective_stake_computed": false,
+   "stake_set_authenticated": false,
+   "vote_execution": false,
+   "voting": false,
+   "public_network_used": false
+  },
+  "seed-2": {
+   "schema": "crust/cv18-decoder-correspondence/v1",
+   "reference": {
+    "agave": "4.5.2",
+    "vote_interface": "7.4.0",
+    "stake_interface": "5.1.1",
+    "binary_sha256": "581569dfeea10453491925a03d2729c7a0ee3ba4d9d45e19900db7045f664ba0"
+   },
+   "source": "generated fixtures",
+   "seed": 2,
+   "corpus_sha256": "60111937ecf652a7535647e2a4ad9b0711e5d41dc937e77c8c52d38274cddbe1",
+   "cases": 6046,
+   "decoder_outcomes": {
+    "both refuse": 719,
+    "same": 5327
+   },
+   "strict_policy_outcomes": {
+    "CV17 inventory decodes": 5003,
+    "CV17 inventory refuses: invalid credit history": 42,
+    "CV17 inventory refuses: invalid option discriminant": 6,
+    "CV17 inventory refuses: missing or noncanonical voter epochs": 14,
+    "CV17 inventory refuses: not a supported owned nonexecutable vote account": 6,
+    "CV17 inventory refuses: not a supported stake account": 5,
+    "CV17 inventory refuses: only VoteStateV4 supported": 325,
+    "CV17 inventory refuses: only delegated StakeStateV2 supported": 329,
+    "CV17 inventory refuses: unordered credit epochs": 42,
+    "CV17 inventory refuses: unordered vote slots": 124,
+    "CV17 inventory refuses: unrecognized stake flags": 9,
+    "CV17 inventory refuses: unsupported collection size": 57,
+    "CV17 inventory refuses: unsupported commission": 7,
+    "CV17 inventory refuses: unsupported confirmation count": 77
+   },
+   "joint_outcomes": {
+    "both refuse | CV17 inventory refuses: invalid option discriminant": 6,
+    "both refuse | CV17 inventory refuses: not a supported owned nonexecutable vote account": 5,
+    "both refuse | CV17 inventory refuses: not a supported stake account": 3,
+    "both refuse | CV17 inventory refuses: only VoteStateV4 supported": 325,
+    "both refuse | CV17 inventory refuses: only delegated StakeStateV2 supported": 329,
+    "both refuse | CV17 inventory refuses: unsupported collection size": 51,
+    "same | CV17 inventory decodes": 5003,
+    "same | CV17 inventory refuses: invalid credit history": 42,
+    "same | CV17 inventory refuses: missing or noncanonical voter epochs": 14,
+    "same | CV17 inventory refuses: not a supported owned nonexecutable vote account": 1,
+    "same | CV17 inventory refuses: not a supported stake account": 2,
+    "same | CV17 inventory refuses: unordered credit epochs": 42,
+    "same | CV17 inventory refuses: unordered vote slots": 124,
+    "same | CV17 inventory refuses: unrecognized stake flags": 9,
+    "same | CV17 inventory refuses: unsupported collection size": 6,
+    "same | CV17 inventory refuses: unsupported commission": 7,
+    "same | CV17 inventory refuses: unsupported confirmation count": 77
+   },
+   "mismatch_count": 0,
+   "failure_sample": [],
+   "effective_stake_computed": false,
+   "stake_set_authenticated": false,
+   "vote_execution": false,
+   "voting": false,
+   "public_network_used": false
+  },
+  "seed-3": {
+   "schema": "crust/cv18-decoder-correspondence/v1",
+   "reference": {
+    "agave": "4.5.2",
+    "vote_interface": "7.4.0",
+    "stake_interface": "5.1.1",
+    "binary_sha256": "581569dfeea10453491925a03d2729c7a0ee3ba4d9d45e19900db7045f664ba0"
+   },
+   "source": "generated fixtures",
+   "seed": 3,
+   "corpus_sha256": "bb52afdde36b9b52b7d007f2e0210b8babadfdc2ca031154e3e7150129faac33",
+   "cases": 6046,
+   "decoder_outcomes": {
+    "both refuse": 721,
+    "same": 5325
+   },
+   "strict_policy_outcomes": {
+    "CV17 inventory decodes": 4989,
+    "CV17 inventory refuses: invalid credit history": 51,
+    "CV17 inventory refuses: invalid option discriminant": 7,
+    "CV17 inventory refuses: missing or noncanonical voter epochs": 11,
+    "CV17 inventory refuses: not a supported owned nonexecutable vote account": 6,
+    "CV17 inventory refuses: not a supported stake account": 5,
+    "CV17 inventory refuses: only VoteStateV4 supported": 330,
+    "CV17 inventory refuses: only delegated StakeStateV2 supported": 334,
+    "CV17 inventory refuses: unordered credit epochs": 46,
+    "CV17 inventory refuses: unordered vote slots": 110,
+    "CV17 inventory refuses: unrecognized stake flags": 11,
+    "CV17 inventory refuses: unsupported collection size": 48,
+    "CV17 inventory refuses: unsupported commission": 9,
+    "CV17 inventory refuses: unsupported confirmation count": 89
+   },
+   "joint_outcomes": {
+    "both refuse | CV17 inventory refuses: invalid option discriminant": 7,
+    "both refuse | CV17 inventory refuses: not a supported owned nonexecutable vote account": 4,
+    "both refuse | CV17 inventory refuses: not a supported stake account": 3,
+    "both refuse | CV17 inventory refuses: only VoteStateV4 supported": 330,
+    "both refuse | CV17 inventory refuses: only delegated StakeStateV2 supported": 334,
+    "both refuse | CV17 inventory refuses: unsupported collection size": 43,
+    "same | CV17 inventory decodes": 4989,
+    "same | CV17 inventory refuses: invalid credit history": 51,
+    "same | CV17 inventory refuses: missing or noncanonical voter epochs": 11,
+    "same | CV17 inventory refuses: not a supported owned nonexecutable vote account": 2,
+    "same | CV17 inventory refuses: not a supported stake account": 2,
+    "same | CV17 inventory refuses: unordered credit epochs": 46,
+    "same | CV17 inventory refuses: unordered vote slots": 110,
+    "same | CV17 inventory refuses: unrecognized stake flags": 11,
+    "same | CV17 inventory refuses: unsupported collection size": 5,
+    "same | CV17 inventory refuses: unsupported commission": 9,
+    "same | CV17 inventory refuses: unsupported confirmation count": 89
+   },
+   "mismatch_count": 0,
+   "failure_sample": [],
+   "effective_stake_computed": false,
+   "stake_set_authenticated": false,
+   "vote_execution": false,
+   "voting": false,
+   "public_network_used": false
+  },
+  "captured": {
+   "schema": "crust/cv18-decoder-correspondence/v1",
+   "reference": {
+    "agave": "4.5.2",
+    "vote_interface": "7.4.0",
+    "stake_interface": "5.1.1",
+    "binary_sha256": "581569dfeea10453491925a03d2729c7a0ee3ba4d9d45e19900db7045f664ba0"
+   },
+   "source": "historical local snapshots",
+   "seed": null,
+   "corpus_sha256": "0cd62f2288308438e7b54ef1c1a86a6cf9bea7cb05c286a46185fb3476ada7fe",
+   "cases": 4,
+   "decoder_outcomes": {
+    "same": 4
+   },
+   "strict_policy_outcomes": {
+    "CV17 inventory decodes": 4
+   },
+   "joint_outcomes": {
+    "same | CV17 inventory decodes": 4
+   },
+   "mismatch_count": 0,
+   "failure_sample": [],
+   "effective_stake_computed": false,
+   "stake_set_authenticated": false,
+   "vote_execution": false,
+   "voting": false,
+   "public_network_used": false
+  },
+  "legacy": {
+   "schema": "crust/cv18-decoder-correspondence/v1",
+   "reference": {
+    "agave": "4.5.2",
+    "vote_interface": "7.4.0",
+    "stake_interface": "5.1.1",
+    "binary_sha256": "581569dfeea10453491925a03d2729c7a0ee3ba4d9d45e19900db7045f664ba0"
+   },
+   "source": "legacy wire fixtures",
+   "seed": null,
+   "corpus_sha256": "06ca393cae49e95650362f3a49c77ed038638071f34b66a1ec13ec7f93f4e050",
+   "cases": 4,
+   "decoder_outcomes": {
+    "both refuse": 2,
+    "same": 2
+   },
+   "strict_policy_outcomes": {
+    "CV17 inventory refuses: not a supported owned nonexecutable vote account": 4
+   },
+   "joint_outcomes": {
+    "both refuse | CV17 inventory refuses: not a supported owned nonexecutable vote account": 2,
+    "same | CV17 inventory refuses: not a supported owned nonexecutable vote account": 2
+   },
+   "mismatch_count": 0,
+   "failure_sample": [],
+   "effective_stake_computed": false,
+   "stake_set_authenticated": false,
+   "vote_execution": false,
+   "voting": false,
+   "public_network_used": false
+  }
+ },
+ "not_run": [
+  "ARM64"
+ ],
+ "claims": {
+  "voting": false,
+  "vote_execution": false,
+  "effective_stake": false
+ }
+}
