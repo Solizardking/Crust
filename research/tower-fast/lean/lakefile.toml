@@ -1,0 +1,10 @@
+name = "tower_fast"
+version = "0.1.0"
+defaultTargets = ["TowerFast"]
+
+[[require]]
+name = "crust_afterglow"
+path = "../../afterglow/lean"
+
+[[lean_lib]]
+name = "TowerFast"
