@@ -220,12 +220,12 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_ecosystem_discovery` | Read-only discovery for SDK, Proof Studio, Agent Kit, crustDAS, privacy rings (non-ZK), DeFAI connect, PQ verifier, Firecrust, Lean Indexer, and Launchpad. |
 | `crust_verification_targets` | List curated formal verification targets, pinned compiler/Lean/Z3/Agave versions, artifact profiles, and proof scopes. Internal target IDs only. |
 | `crust_program_evidence` | Return catalog program evidence: exact source/receipt SHA-256, ABI/IDL profile, compiler pin, proof outcome, scope, assumptions, and not-run checks. |
-| `crust_verify_receipt` | Strictly verify a proof receipt JSON (refusing duplicate keys and self-supplied hash attestations) by re-checking against pinned repository targets. |
+| `crust_verify_receipt` | Compare the hash in a receipt JSON with the pinned target and with a fresh build. A match identifies the bytes; it proves nothing about them. |
 | `crust_lean_check_receipt` | Inspect and optionally run the Lean 4 kernel over a curated pinned Lean target, rejecting sorry/admit/native_decide and reporting #print axioms. |
 | `crust_verify_solana_program` | Check a known catalog Solana program against its pinned ELF receipt; unknown targets or ELFs return unsupported with local verification workflow. |
-| `crust_verify_prepare` | Prepare a local prototype verification job for a curated target under the hardened sandbox contract (never executes arbitrary code or deploys). |
-| `crust_verify_job_status` | Read status of a tenant-scoped local verification prototype job. |
-| `crust_verify_artifact` | Read a content-addressed artifact from a tenant-scoped local verification prototype job. |
+| `crust_verify_prepare` | Local Studio only: record a verification job for a curated target. No worker is connected yet, so nothing is run or checked. |
+| `crust_verify_job_status` | Local Studio only: read one of your verification jobs. A queued job has checked nothing. |
+| `crust_verify_artifact` | Local Studio only: read the recorded request of one of your verification jobs. It is not a proof. |
 | `crust_index_status` | Read-only status, covered slot range, dataset Merkle root, excluded simulation count, and honest limitations for the Crust Lean Indexer. |
 | `crust_index_get_block` | Fetch an indexed block by slot with Merkle inclusion witness, distinguishing indexed vs slot_skip_gap vs outside_covered_range. |
 | `crust_index_get_transaction` | Fetch an indexed transaction by 64-byte lowercase hex signature with block inclusion witness, or report excluded simulation refusal / missing. |

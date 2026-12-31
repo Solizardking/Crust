@@ -132,7 +132,12 @@ def _proof_studio_receipt(receipt):
     return check_receipt(receipt)
 
 
-OPERATIONS = {"proof_studio": _proof_studio, "proof_studio_receipt": _proof_studio_receipt,
+def _pinned_build(name):
+    from studio.formal_verify_mcp import pinned_build
+    return pinned_build(name)
+
+
+OPERATIONS = {"pinned_build": _pinned_build, "proof_studio": _proof_studio, "proof_studio_receipt": _proof_studio_receipt,
               "build": _build, "prove": _prove, "pipeline": _pipeline, "check": _check, "tool": _tool}
 
 

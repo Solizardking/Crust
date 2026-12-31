@@ -6,6 +6,7 @@ import re
 import time
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -34,6 +35,7 @@ from studio.playground import check_faucet_limits, crust_reference, studio_healt
 from studio.sandbox import SandboxBusy
 from studio.service import dispatch, examples
 from studio.workbench import load_benchmarks
+from studio.caller import LOCAL, signed_in, strict_object
 from studio import gateway, hub, indexer_mcp, lab, mcp_oauth, site_agent, site_app, verification_jobs
 
 BASE = Path(__file__).resolve().parent
@@ -300,7 +302,9 @@ class LocalHandler(BaseHTTPRequestHandler):
         return self._public_mode()
 
     def _mcp_authorize(self):
+        self._caller = None
         if not self._mcp_oauth_required():
+            self._caller = self._local_caller()
             return True
         if not mcp_oauth.canonical_host(self.headers.get("Host")):
             self.json(421, {"error": "Connect to the registered MCP resource: " + mcp_oauth.RESOURCE})
@@ -309,7 +313,7 @@ class LocalHandler(BaseHTTPRequestHandler):
         parts = auth[0].split() if len(auth) == 1 else []
         if len(parts) == 2 and parts[0].lower() == "bearer":
             try:
-                mcp_oauth.verify(parts[1])
+                self._caller = signed_in(mcp_oauth.verify(parts[1]))
                 return True
             except mcp_oauth.InvalidToken:
                 pass
@@ -328,7 +332,13 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.json(405, {"error": "Send JSON-RPC with POST."}, [("Allow", "POST")])
         return self.send_error(501, "Unsupported method")
 
-    do_DELETE = do_PUT = do_PATCH = do_OPTIONS = do_TRACE = do_CONNECT = _mcp_unsupported_method
+    def do_DELETE(self):
+        path = self.path.split("?", 1)[0]
+        if path.startswith("/api/v1/verification/jobs/"):
+            return self._verification_jobs_http("DELETE", path)
+        return self._mcp_unsupported_method()
+
+    do_PUT = do_PATCH = do_OPTIONS = do_TRACE = do_CONNECT = _mcp_unsupported_method
 
     def _mcp_get(self, site: str):
         """This server has no event stream. Hosted clients authenticate first."""
@@ -367,39 +377,43 @@ class LocalHandler(BaseHTTPRequestHandler):
         self.reply(status, json.dumps(payload, ensure_ascii=True).encode(), "application/json", extra_headers)
 
 
-    def _verification_jobs_http(self, method: str, path: str):
-        if self._public_mode():
-            return self.json(403, {"error": "Verification job prototype is local-only; public unauthenticated compute is disabled."})
-        principal = (self.headers.get("X-Crust-Principal") or "").strip()
-        if not principal:
-            return self.json(401, {"error": "X-Crust-Principal header required for tenant isolation."})
+    def _local_caller(self):
+        """The person at this machine, or None: a Studio bound to another address can be reached from elsewhere."""
         try:
-            if method == "GET" and path == "/api/v1/verification/jobs":
-                return self.json(200, {"schema": "crust/verification-jobs-list/v1", "jobs": verification_jobs.DEFAULT_MANAGER.list_jobs(principal=principal)})
-            if method == "GET" and path.startswith("/api/v1/verification/jobs/"):
-                job_id = path.split("/api/v1/verification/jobs/", 1)[1]
-                return self.json(200, verification_jobs.DEFAULT_MANAGER.get_job(principal=principal, job_id=job_id))
-            if method == "POST" and path == "/api/v1/verification/jobs":
-                length = int(self.headers.get("Content-Length") or "0")
-                if length <= 0 or length > 8192:
+            near = ipaddress.ip_address(self.client_address[0]).is_loopback
+        except (ValueError, TypeError, IndexError):
+            near = False
+        return LOCAL if near and not self._public_mode() else None
+
+    def _verification_jobs_http(self, method: str, path: str):
+        """The job list of a local Studio. The caller is the person at this machine, whatever a header says."""
+        if self._public_mode():
+            return self.json(403, {"error": "Verification jobs run only on a local Studio."})
+        caller = self._local_caller()
+        if caller is None or not self.allowed() or method != "GET" and not self._same_origin_ok():
+            return self.json(403, {"error": "Same-origin localhost request required."})
+        if self.headers.get("X-Crust-Principal") is not None:
+            return self.json(400, {"error": "X-Crust-Principal is refused: the server decides who the caller is."})
+        jobs, base = verification_jobs.DEFAULT_MANAGER, "/api/v1/verification/jobs"
+        job_id = path[len(base) + 1:]
+        try:
+            if method == "GET":
+                return self.json(200, jobs.get_job(caller, job_id=job_id) if job_id else
+                                 {"schema": "crust/verification-jobs-list/v2", "jobs": jobs.list_jobs(caller)})
+            if method == "DELETE" and job_id:
+                return self.json(200, jobs.cancel_job(caller, job_id=job_id))
+            if method == "POST" and not job_id:
+                length = self.headers.get("Content-Length", "")
+                if self.headers.get("Transfer-Encoding") or not length.isascii() or not length.isdecimal() \
+                        or len(length) > 4 or not 1 <= int(length) <= 8192:
                     return self.json(400, {"error": "Invalid request body length."})
-                body = json.loads(self.rfile.read(length).decode("utf-8"))
-                if type(body) is not dict:
-                    return self.json(400, {"error": "JSON object required."})
-                job = verification_jobs.DEFAULT_MANAGER.prepare_job(
-                    principal=principal,
-                    target_id=body.get("target_id", ""),
-                    check_kind=body.get("check_kind", "receipt_reproof"),
-                    unpinned_deps=bool(body.get("unpinned_deps", False)),
-                    custom_tactics=bool(body.get("custom_tactics", False)),
-                )
-                return self.json(201 if job["state"] == "queued" else 400, job)
-            if method == "DELETE" and path.startswith("/api/v1/verification/jobs/"):
-                job_id = path.split("/api/v1/verification/jobs/", 1)[1]
-                return self.json(200, verification_jobs.DEFAULT_MANAGER.cancel_job(principal=principal, job_id=job_id))
+                body = json.loads(self.rfile.read(int(length)), object_pairs_hook=strict_object)
+                if type(body) is not dict or "target_id" not in body or set(body) - {"target_id", "check_kind"}:
+                    return self.json(400, {"error": "Send target_id and, if needed, check_kind. Nothing else."})
+                return self.json(201, jobs.prepare_job(caller, **body))
         except KeyError as exc:
-            return self.json(404, {"error": str(exc)})
-        except (ValueError, json.JSONDecodeError) as exc:
+            return self.json(404, {"error": exc.args[0]})
+        except (ValueError, RecursionError) as exc:
             return self.json(400, {"error": str(exc)})
         return self.json(405, {"error": "Method not allowed."})
 
@@ -614,7 +628,7 @@ class LocalHandler(BaseHTTPRequestHandler):
         raw_bytes = self.rfile.read(length)
         uid, uid_headers = self._user_id()
         try:
-            body = json.loads(raw_bytes)
+            body = json.loads(raw_bytes, object_pairs_hook=strict_object if path == "/mcp" else None)
             # OAuth is the transport credential, never the existing per-bot credential.
             if path == "/mcp" and self._mcp_oauth_required():
                 hub_token = hub.token_from_headers({"X-Crust-Bot-Token": self.headers.get("X-Crust-Bot-Token")})
@@ -821,7 +835,7 @@ class LocalHandler(BaseHTTPRequestHandler):
     def _mcp(self, message, token=None, client="local"):
         started = time.monotonic()
         try:
-            status, payload = hub.mcp_handle(message, token=token, client=client)
+            status, payload = hub.mcp_handle(message, token=token, client=client, caller=self._caller)
         except Exception:
             status, payload = 500, {"jsonrpc": "2.0", "id": None,
                                     "error": {"code": -32603, "message": "Internal error."}}
