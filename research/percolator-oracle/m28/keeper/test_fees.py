@@ -36,6 +36,26 @@ class FeeJournal(unittest.TestCase):
         self.assertTrue(second.reserve('B', 20))
         self.assertEqual(first.totals(), (0, 100))
 
+    def test_atomic_batch_reservation_and_duplicate_rollback(self):
+        first = self.open(initialize=True)
+        with self.assertRaises(BudgetError):
+            first.reserve_batch([('a', 60), ('b', 60)], 1000, 10)
+        self.assertEqual(first.totals(), (0, 0))
+        first.reserve_batch([('a', 40), ('b', 20)], 1000, 10)
+        second = self.open()
+        with self.assertRaises(BudgetError):
+            second.reserve_batch([('c', 10), ('b', 10)], 1000, 10)
+        self.assertEqual(second.pending(), ['a', 'b'])
+        with self.assertRaises(BudgetError):
+            second.reserve_batch([('c', 40)], 109, 10)
+        self.assertEqual(second.totals(), (0, 60))
+
+    def test_carry_day_explicit_and_midnight_refusal(self):
+        with self.assertRaises(BudgetError):
+            self.open(initialize=True, carry_in=60, carry_day='2026-12-29')
+        f = self.open(initialize=True, carry_in=60, carry_day='2026-12-30')
+        self.assertEqual(f.totals(), (60, 0))
+
     def test_late_confirmation_next_day_and_failed_tx_fee(self):
         first = self.open(initialize=True)
         first.reserve('late', 80)
