@@ -262,8 +262,8 @@ class HonestAnswerTests(unittest.TestCase):
             if target["language"] == "crust":
                 recorded = formal_verify_mcp._lookup_recorded_elf(target)["record"]["elf_sha256"]
                 self.assertEqual(sandbox.run("pinned_build", tid), recorded, tid)
-        devnet = toolchain.call_tool("crust_verify_solana_program", {"program_id_or_target": "finance"})
-        self.assertEqual(devnet["status"], "unsupported")       # another binary than the one with the proof
+                devnet = toolchain.call_tool("crust_verify_solana_program", {"program_id_or_target": target["program_name"]})
+                self.assertEqual(devnet["expected_elf_sha256"], toolchain._build(target["program_name"])[1]["build_sha256"])
 
     def test_a_build_that_gave_nothing_concludes_nothing(self):
         right = toolchain.call_tool("crust_program_evidence", {"target_id": "sbpf-hello"})["recorded_receipt"]["record"]["elf_sha256"]

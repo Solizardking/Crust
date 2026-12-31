@@ -83,15 +83,15 @@ TARGETS = {
         "target_id": "sbpf-finance",
         "language": "crust",
         "kind": "sbpf_elf_and_z3_receipt",
-        "program_name": "finance-full",
-        "source_path": "native/examples/finance_amm.crust",
-        "compile_target": "sbpf-finance-full",
-        "receipt_path": "verify/receipts/finance-proofs.json",
+        "program_name": "finance",
+        "source_path": "native/examples/finance.crust",
+        "compile_target": "sbpf-finance",
+        "receipt_path": "verify/receipts/program-proofs.json",
         "compiler_pin": "crust-native-sbpf (main@a29d065e)",
         "z3_pin": "z3-solver (repo pinned)",
         "agave_pin": "agave 4.5.2 (local replay)",
         "artifact_profile": "sBPF v0 ELF",
-        "proof_scope": "Compiled finance opcodes 3-8 checked with Z3 against verify/finance_spec.py. This is not the smaller Devnet program named finance.",
+        "proof_scope": "Compiled finance operations 9 to 14 against the integer reference in verify/programs.py; every other operation is refused.",
         "assumptions": ["sBPF semantics model", "Z3 solver soundness"],
         "not_run": ["Economic / market risk audit"],
     },
@@ -182,8 +182,6 @@ def _lookup_recorded_elf(target: dict) -> dict | None:
         for item in data.get("programs", []):
             if item.get("program") == target["program_name"]:
                 return {"receipt_sha256": receipt_sha, "record": item, "limits": data.get("limits", [])}
-    elif rpath.endswith("finance-proofs.json"):
-        return {"receipt_sha256": receipt_sha, "record": data, "limits": data.get("limits", data.get("scope", []))}
     return None
 
 
@@ -245,7 +243,7 @@ def tools(make_tool) -> list[dict]:
             {
                 "program_id_or_target": {
                     "type": "string",
-                    "description": "Known target ID (e.g. sbpf-hello) or Devnet program name (hello, counter, checked-debit).",
+                    "description": "Known target ID (e.g. sbpf-hello) or Devnet program name (hello, counter, checked-debit, finance).",
                 },
                 "observed_elf_sha256": {
                     "type": "string",
@@ -554,6 +552,7 @@ def verify_solana_program(args: dict) -> dict:
         raise ValueError("observed_elf_sha256 must be 64 lowercase hex characters.")
 
     alias_map = {
+        "finance": "sbpf-finance",
         "hello": "sbpf-hello",
         "counter": "sbpf-counter",
         "checked-debit": "sbpf-canary",
