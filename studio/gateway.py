@@ -112,8 +112,8 @@ def _csp(path: str) -> str:
         connect += " https://bounty.crust.trade"
     if path in STATUS_PAGES:
         connect += " " + STATUS_URL
-    if path == "/amm-swap.html":
-        connect += " https://api.devnet.solana.com"                           # the visitor's browser reads the pool and sends what their wallet signed
+    if path in ("/amm-swap.html", "/mint.html"):
+        connect += " https://api.devnet.solana.com"                           # the visitor's browser reads Devnet and sends what their wallet signed
     img = "'self' data: https://avatars.githubusercontent.com" if path in HALL_OF_FAME_PAGES else "'self' data:"
     frame = "frame-src https://*.e2b.app https://*.e2b.dev; " if path == "/terminal.html" else ""
     return (f"default-src 'none'; {frame}script-src {script}; style-src 'self' 'unsafe-inline'; "

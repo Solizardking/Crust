@@ -21,6 +21,7 @@
   ]},
   {"name": "Verify", "routes": [
    {"title": "Proof Passport Explorer", "url": "https://crust.trade/proofs", "file": "proofs.html"},
+   {"title": "Passport cards", "url": "https://crust.trade/mint", "file": "mint.html", "status": "devnet"},
    {"title": "Evidence", "url": "https://crust.trade/evidence.html", "file": "evidence.html"},
    {"title": "Research library", "url": "https://crust.trade/research.html", "file": "research.html", "bar": false, "why_no_bar": "written by svm-notes/scripts/build_portal.py"},
    {"title": "Crust-C", "url": "https://crust.trade/c", "file": "c.html"},

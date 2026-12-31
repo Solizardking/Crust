@@ -1,0 +1,16 @@
+/* crust.trade/mint. Everything else comes from tokens.css, home.css and proofs.css. */
+.mint{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.mint .face{width:100%;border-radius:20px}
+.steps{display:grid;gap:20px;min-width:0}
+.field{display:grid;gap:6px;font-size:13px;color:var(--muted);min-width:0}
+.field :is(select,input){width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);color:var(--fg);font:15px var(--font)}
+.steps .words{margin:0}.steps .words>:not(summary){margin-top:12px}
+.find.one{grid-template-columns:minmax(0,1fr) auto;align-items:end;padding:0}
+#found{margin-top:20px;display:grid;gap:14px}
+#say.bad,#found .bad{color:var(--bad)}#found .good{color:var(--ok)}#found .copy{color:var(--warn)}
+#found h3{font-size:20px}
+dialog{width:min(92vw,380px);padding:24px;border:1px solid var(--line-strong);border-radius:16px;background:var(--panel);color:var(--fg)}
+dialog::backdrop{background:rgba(0,0,0,.7)}
+#wallet-list{display:grid;gap:8px;margin:16px 0}
+@media(max-width:800px){.mint{grid-template-columns:minmax(0,1fr)}.mint .face{max-width:440px;margin-inline:auto}}
+@media(max-width:620px){.find.one{grid-template-columns:minmax(0,1fr)}}

@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<title>Proof passport cards</title>
+<link rel="stylesheet" href="/routes.css">
+<meta name="description" content="Mint a proof passport as a card on Solana Devnet, or check a card against the bytes on the network.">
+<meta property="og:title" content="Proof passport cards">
+<meta property="og:description" content="Mint a proof passport as a card on Solana Devnet, or check one.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crust.trade/mint">
+<meta property="og:image" content="https://crust.trade/og.png">
+<meta property="og:image:alt" content="Crust. Code without blind trust.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://crust.trade/mint">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="proofs.css">
+<link rel="stylesheet" href="mint.css">
+<script src="mint.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/proofs">Proof Passport Explorer</a><a href="https://crust.trade/mint" aria-current="page">Passport cards <small>devnet</small></a><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://amm.crust.trade/">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
+<header><div class="bar">
+  <a class="brand" href="https://crust.trade/" aria-label="Crust home"><svg class="logo-lockup" viewBox="0 0 324 60" height="22" width="119" role="img" aria-label="Crust"><title>Crust</title><defs><linearGradient id="cl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="54"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><g transform="translate(0 3)" fill="url(#cl)"><path d="M0 14L14 0H34L48 14Z"/><path d="M0 34L14 20H34L48 34Z"/><path d="M0 54L14 40H34L48 54Z"/></g><g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M44 6H16L6 16V44L16 54H44" transform="translate(72 0)"/><path d="M6 54V16L16 6H28L38 16V24L28 32H6M24 32L38 54" transform="translate(124 0)"/><path d="M6 6V44L16 54H28L38 44V6" transform="translate(176 0)"/><path d="M38 22V16L28 6H16L6 16V22L16 30H28L38 38V44L28 54H16L6 44V38" transform="translate(228 0)"/><path d="M0 6H44M22 6V54" transform="translate(280 0)"/></g></svg></a>
+  <nav aria-label="Primary">
+    <a href="/proofs">Proofs</a>
+    <a class="opt" href="/evidence">Evidence</a>
+    <a href="/start">Start</a>
+    <a href="https://github.com/Solizardking/Crust">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<div class="intro">
+  <h1>Put a proof passport <span class="grad">in your wallet.</span></h1>
+  <p class="lede">Pick a passport, or bring a card about your own work. Mint it on Devnet, then check any card against the bytes on the network.</p>
+  <p class="fine">Devnet only, so it costs free test SOL. Nothing is for sale, and a card gives no role, vote or payment.</p>
+</div>
+<section class="mint" aria-label="Mint a card">
+  <img id="art" class="face" alt="" width="1200" height="1200" hidden>
+  <div class="steps">
+    <label class="field">Passport <select id="card"><option value="">Loading</option></select></label>
+    <details class="words"><summary>Use a card about your own work</summary>
+      <p class="fine">Make the two files with <a href="https://github.com/Solizardking/Crust/blob/main/docs/passport-cards.md">the card tool</a>, put them on your own site, then choose both here. They stay in your browser.</p>
+      <label class="field">Metadata and picture <input id="own" type="file" multiple accept=".json,.svg"></label></details>
+    <dl class="kv" id="facts"></dl>
+    <div class="acts"><button class="btn primary" id="go" type="button" disabled>Connect a wallet</button><button class="btn small" id="leave" type="button" hidden>Disconnect</button></div>
+    <p id="say" role="status"></p>
+  </div>
+</section>
+<section class="alt" aria-labelledby="h-check">
+  <div class="head"><h2 id="h-check">Check a card</h2><p>Paste a card’s address. Your browser reads the account from Devnet, hashes the metadata and the picture, and compares them.</p></div>
+  <form id="check" class="find one"><label class="q">Card address <input id="address" autocomplete="off" spellcheck="false" maxlength="44" required></label><button class="btn" type="submit">Check</button></form>
+  <div id="found" role="status"></div>
+</section>
+<section aria-labelledby="h-own">
+  <div class="head"><h2 id="h-own">Make one for your own proof</h2><p>Three steps, on your own computer. A card about your own work says “Not reviewed by Crust” until someone reviews it.</p></div>
+  <ol class="plain">
+    <li>Write down the claim, the evidence and what it does not show. <a href="https://github.com/Solizardking/Crust/blob/main/docs/passport-cards.md">The guide</a> has a file to copy.</li>
+    <li>Run the card tool. It hashes your files and writes the picture and the metadata.</li>
+    <li>Put both files on your site and mint the card here with your own wallet.</li>
+  </ol>
+</section>
+<dialog id="wallets" aria-labelledby="h-wallets"><h2 id="h-wallets">Choose a wallet</h2><div id="wallet-list"></div><form method="dialog"><button class="btn small">Close</button></form></dialog>
+<noscript><p class="fine pad">Minting needs JavaScript. Every card is also in <a href="/cards/index.json">the list of cards</a>.</p></noscript>
+</main>
+
+<footer>
+  <div class="fcols">
+    <div><strong>Crust</strong><p>A language for Solana programs whose rules you can check.</p></div>
+    <div><span class="label">Build</span><ul><li><a href="https://crust.trade/#install">Install</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/language.md">Language guide</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">All docs</a></li></ul></div>
+    <div><span class="label">Evidence</span><ul><li><a href="https://crust.trade/#devnet">Devnet programs</a></li><li><a href="https://crust.trade/proofs">Proof passports</a></li><li><a href="https://crust.trade/evidence.html">Evidence and research</a></li><li><a href="https://crust.trade/compiler.html">Recorded playground</a></li></ul></div>
+    <div><span class="label">Apps</span><ul><li><a href="https://studio.crust.trade">Studio</a></li><li><a href="https://launch.crust.trade">Launchpad</a></li><li><span>Anton (unavailable)</span></li><li><a href="https://percolator.crust.trade">Percolator</a></li><li><a href="https://benchmarks.crust.trade">Live benchmarks</a></li></ul></div>
+    <div><span class="label">Project</span><ul><li><a href="https://github.com/Solizardking/Crust">GitHub</a></li><li><a href="https://discord.gg/GHHR4vXNk">Discord</a></li><li><a href="https://x.com/crustlanguage">X</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/SECURITY.md">Report a security issue</a></li><li><a href="https://crust.trade/brand.html">Brand</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/LICENSE">License</a></li></ul></div>
+  </div>
+  <p class="legal">© 2026 Solana Clawd. The Crust language and tools are <a href="https://github.com/Solizardking/Crust/blob/main/LICENSING.md">open source under Apache 2.0</a>. This site, Crust and the Crust logo are not licensed for reuse. Crust is independent of the Solana Foundation and Solana Labs.</p>
+</footer>
+</body>
+</html>
