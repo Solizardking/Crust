@@ -1,0 +1,59 @@
+// M30 bounded multi-provider oracle source policy helper (.crust).
+// Scope: deterministic integer policy over runtime-verified source observations.
+// The runtime/receiver adapter must supply canonical market/owner/feed bindings
+// and authoritative Solana Clock::unix_timestamp; never caller-supplied identity or time.
+// Theorems about this policy do not establish cryptographic signature verification
+// or economic oracle truth.
+spec source_policy_m30 {
+  chain solana;
+
+  fn singleSourceError(
+    marketMatch: u64,
+    ownerMatch: u64,
+    feedMatch: u64,
+    verified: u64,
+    hasConf: u64,
+    requireConf: u64,
+    lastAccepted: u64,
+    now: u64,
+    published: u64,
+    price: u64,
+    confidence: u64
+  ) -> u64 {
+    if marketMatch == 0 { 7001 }
+    else if ownerMatch == 0 { 7002 }
+    else if feedMatch == 0 { 7003 }
+    else if verified == 0 { 7004 }
+    else if requireConf != 0 && hasConf == 0 { 7005 }
+    else if published == 0 { 7006 }
+    else if published > now { 7007 }
+    else if now - published > 30 { 7008 }
+    else if published <= lastAccepted { 7009 }
+    else if price < 100 { 7010 }
+    else if price > 1000000000000 { 7011 }
+    else if hasConf != 0 && confidence > 1000000000000 { 7012 }
+    else if hasConf != 0 && confidence * 10000 > price * 50 { 7013 }
+    else { 0 }
+  }
+
+  fn quorumError(
+    circuitOpen: u64,
+    classA: u64,
+    classB: u64,
+    errA: u64,
+    errB: u64,
+    priceA: u64,
+    priceB: u64
+  ) -> u64 {
+    if circuitOpen != 0 { 7020 }
+    else if errA != 0 || errB != 0 { 7021 }
+    else if classA == 0 || classB == 0 || classA == classB { 7022 }
+    else if priceA >= priceB && (priceA - priceB) * 10000 > priceB * 100 { 7023 }
+    else if priceB > priceA && (priceB - priceA) * 10000 > priceA * 100 { 7023 }
+    else { 0 }
+  }
+
+  fn canonicalPriceE6(priceA: u64, priceB: u64) -> u64 {
+    ((priceA + priceB) / 2) / 100
+  }
+}
