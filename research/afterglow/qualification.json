@@ -1,0 +1,109 @@
+{
+ "schema": "crust/afterglow/qualification/v1",
+ "run_by": "the author, on one Linux x86_64 machine",
+ "proofs": {
+  "theorems": 63,
+  "axioms_allowed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": 0,
+  "m0_lemmas": 6
+ },
+ "real_certificates": {
+  "captured": 194,
+  "receipts": 127,
+  "slots": [
+   1,
+   127
+  ],
+  "receipts_sha256": "4be8c630a64e1f0b2db9ebfc0dc772d3e62447db6f757d0d44d483cd777402ce",
+  "refused": {
+   "genesis does not fix the stake of this epoch": 67
+  },
+  "fast": 127,
+  "slow": 0,
+  "validators": 1
+ },
+ "made_up_certificates": {
+  "cases": 12000,
+  "different": 0,
+  "seeds": [
+   11,
+   12,
+   13,
+   14
+  ],
+  "exactly_on_the_threshold": 85,
+  "verdicts": {
+   "base": 525,
+   "corrupt": 1890,
+   "empty": 277,
+   "encoding": 862,
+   "ok": 4134,
+   "rank": 717,
+   "short": 567,
+   "signature": 1232,
+   "stake": 1796
+  },
+  "agave_sha256": [
+   "7acb489dbf81cb836e34e4937b65ecafbb5f37b4c9de1eb432e81d974cef93a9",
+   "a21f58d3a3c1bc3d4a426363ffd473c6ac1bfe64d373babf3542ce1f0f0891f0",
+   "ff3bb071dcaabe75bd4367a993546af0a3225c23bee2a77143cfb9ef7fb77913",
+   "f6fdddaf64726415799d1e79650a45bad200af794c1965f6108e8bc01c9cc5c1"
+  ]
+ },
+ "tower": {
+  "runs": 2000,
+  "votes": 240000,
+  "different": 0,
+  "refused_as_stale": 12142,
+  "root_moves": 62508,
+  "agave_sha256": "790f0a844582f166a0dc4aaff45dfb5513b3ed40cf45d83b5970559ee53c3ffd"
+ },
+ "proof_controls": {
+  "fast finality at 60% instead of 80%": {
+   "proof_fails_at": "fast_core"
+  },
+  "faulty stake may be exactly 20%": {
+   "proof_fails_at": "notar_unique"
+  },
+  "notarize-fallback already at 20%": {
+   "proof_fails_at": "finalized_excludes_block"
+  },
+  "skip-fallback already at 20%": {
+   "proof_fails_at": "finalized_excludes_skip"
+  },
+  "finalize certificate at 40%": {
+   "proof_fails_at": "slow_core"
+  },
+  "a validator may finalize and skip": {
+   "proof_fails_at": "finalized_excludes_skip"
+  },
+  "parent ready without skipped slots between": {
+   "proof_fails_at": "strong_descends"
+  },
+  "admission ignores the signature": {
+   "proof_fails_at": "admit_sound"
+  },
+  "admission threshold one short": {
+   "proof_fails_at": "admit_sound"
+  },
+  "signed message without the network": {
+   "proof_fails_at": "message_inj"
+  },
+  "tower deeper than 31": {
+   "proof_fails_at": "step_good"
+  }
+ },
+ "not_run": [
+  "macOS",
+  "Linux ARM64",
+  "hosted CI",
+  "anyone but the author",
+  "more than one validator",
+  "slow finalization on a node"
+ ],
+ "voting_authorized": false
+}

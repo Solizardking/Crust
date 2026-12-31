@@ -1,0 +1,43 @@
+{
+ "crust_base": "966b2f0f688ba5ede825aa9f600234492963b48b",
+ "agave": {
+  "repository": "https://github.com/anza-xyz/agave",
+  "tag": "v4.5.2",
+  "commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+  "node": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)"
+ },
+ "simd": {
+  "repository": "https://github.com/solana-foundation/solana-improvement-documents",
+  "commit": "eeeeb966deb9169b19a81cb03368b981b8d1cb31"
+ },
+ "crates": {
+  "agave-bls-cert-verify": "4.5.2",
+  "agave-votor-messages": "4.5.2",
+  "solana-signer-store": "0.1.0",
+  "solana-bls-signatures": "4.0.2",
+  "blst": "0.3.17",
+  "agave-geyser-plugin-interface": "6.0.0 (capture only)"
+ },
+ "locks": {
+  "agave/Cargo.lock": "fe19c48096e6a128089841a6d7b809aa0d01f052f53221d99e534c31e4b6f82b",
+  "capture/Cargo.lock": "2a2a11e4df9a5174b21cfc9c602dc19766c89732df577e281d319ea506593369"
+ },
+ "toolchains": {
+  "lean": "leanprover/lean4:v4.36.0",
+  "rust": "1.100.1",
+  "rust_capture": "1.99.1"
+ },
+ "genesis_bin": {
+  "sha256": "33574e53a41b9274209ea694a7dbf72b29423fa51b4c0ae60071a990322bcab9",
+  "bytes": 1464148
+ },
+ "starter": {
+  "file": "Crust-Afterglow-M0.tar.gz",
+  "sha256": "10224366de0eb5fb815a95e4caacbaf5509b090d515a97185ff0ec292610389f"
+ },
+ "public_chain": {
+  "account": "42Ym56TQ7AKFThRv5nyoSABq5ZPgE2TLKo8BALZEtoU1",
+  "read": "getAccountInfo, finalized, read only",
+  "verified": false
+ }
+}

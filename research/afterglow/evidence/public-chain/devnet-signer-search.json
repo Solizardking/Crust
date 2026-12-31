@@ -1,0 +1,27 @@
+{
+ "what": "Which of today's keys of the 14 vote accounts that voted in Devnet slots 504148990-504148999 signed the Devnet genesis certificate? Tried for every shred version, in four parts.",
+ "answer": "no subset of these keys",
+ "parts": [
+  {
+   "candidates": 14,
+   "shred_versions_tried": 16384,
+   "solutions": []
+  },
+  {
+   "candidates": 14,
+   "shred_versions_tried": 16384,
+   "solutions": []
+  },
+  {
+   "candidates": 14,
+   "shred_versions_tried": 16384,
+   "solutions": []
+  },
+  {
+   "candidates": 14,
+   "shred_versions_tried": 16384,
+   "solutions": []
+  }
+ ],
+ "meaning": "At least one signer used another key than these. The signature is NOT verified here, and neither is any weight."
+}
