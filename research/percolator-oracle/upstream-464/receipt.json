@@ -1,0 +1,1856 @@
+{
+ "schema": "crust/percolator-upstream-464-ab/v1",
+ "what": "the oracle adapter of percolator-lean before and after its change #464, on the same Core, feeds and clock, in LiteSVM",
+ "upstream": "https://github.com/aeyakovenko/percolator-lean",
+ "lean_svm": "8393f43f591e5caf7a0b4e68725d0d231bc7bc44",
+ "built": {
+  "pinned": {
+   "commit": "a6c7e9d12f5b183a3a4e83139a90475af8ca1416",
+   "tree": "0e97d6dc57daaa067aa40006f6618f0f24803218",
+   "lean": "leanprover/lean4:v4.36.0",
+   "lake_build": {
+    "seconds": 0.3,
+    "processor_seconds": 0.3
+   },
+   "programs": {
+    "oracle_adapter.so": {
+     "bytes": 64976,
+     "sha256": "045b7e752a45d9603f54d25feb020be74d6ebf9ca6a2c79051946a1ae5d2bc91",
+     "upstream_says": {
+      "size": 64976,
+      "sha256": "045b7e752a45d9603f54d25feb020be74d6ebf9ca6a2c79051946a1ae5d2bc91"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 64640 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 328 bytes (spills: 577)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 64976 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 181 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 64976 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/oracle_adapter.so"
+     ],
+     "seconds": 9.8,
+     "processor_seconds": 10.5
+    },
+    "ewma_oracle.so": {
+     "bytes": 51408,
+     "sha256": "d8ef5918266b1dd23fcf4354bf3a56ac2790734668faff38a64bed4443029ecd",
+     "upstream_says": {
+      "size": 51408,
+      "sha256": "d8ef5918266b1dd23fcf4354bf3a56ac2790734668faff38a64bed4443029ecd"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 51072 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 272 bytes (spills: 363)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 51408 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 116 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 51408 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/ewma_oracle.so"
+     ],
+     "seconds": 11.5,
+     "processor_seconds": 12.2
+    },
+    "propamm.so": {
+     "bytes": 19584,
+     "sha256": "14b7c4ad7c496d0c9cfcadc3e1867f7834c814d29ee15f79153c246630a3ffe3",
+     "upstream_says": {
+      "size": 19584,
+      "sha256": "14b7c4ad7c496d0c9cfcadc3e1867f7834c814d29ee15f79153c246630a3ffe3"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 19248 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 432 bytes (spills: 124)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 19584 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 160 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 19584 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/propamm.so"
+     ],
+     "seconds": 2.7,
+     "processor_seconds": 2.9
+    }
+   }
+  },
+  "before": {
+   "commit": "081c049c53398f2cd1d087251e7dd11b7185ed06",
+   "tree": "9976f7631f9d7a59365be5702642128fb86372a5",
+   "lean": "leanprover/lean4:v4.36.0",
+   "lake_build": {
+    "seconds": 65.2,
+    "processor_seconds": 98.9
+   },
+   "programs": {
+    "oracle_adapter.so": {
+     "bytes": 64976,
+     "sha256": "3d9febbb2cc9b8ba5ae161df5826618acc0d233a4b49fe23670e24e5ff2af8b8",
+     "upstream_says": {
+      "size": 64976,
+      "sha256": "3d9febbb2cc9b8ba5ae161df5826618acc0d233a4b49fe23670e24e5ff2af8b8"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 64640 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 328 bytes (spills: 577)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 64976 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 181 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 64976 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/oracle_adapter.so"
+     ],
+     "seconds": 8.7,
+     "processor_seconds": 9.4
+    },
+    "ewma_oracle.so": {
+     "bytes": 51408,
+     "sha256": "6cb95ba64d2fee16747333bb307e0f4e9e9ec4222f7169ca24f13a9aff32de72",
+     "upstream_says": {
+      "size": 51408,
+      "sha256": "6cb95ba64d2fee16747333bb307e0f4e9e9ec4222f7169ca24f13a9aff32de72"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 51072 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 272 bytes (spills: 363)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 51408 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 116 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 51408 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/ewma_oracle.so"
+     ],
+     "seconds": 12.0,
+     "processor_seconds": 13.4
+    },
+    "propamm.so": {
+     "bytes": 19584,
+     "sha256": "14b7c4ad7c496d0c9cfcadc3e1867f7834c814d29ee15f79153c246630a3ffe3",
+     "upstream_says": {
+      "size": 19584,
+      "sha256": "14b7c4ad7c496d0c9cfcadc3e1867f7834c814d29ee15f79153c246630a3ffe3"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 19248 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 432 bytes (spills: 124)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 19584 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 160 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 19584 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/propamm.so"
+     ],
+     "seconds": 2.5,
+     "processor_seconds": 2.7
+    }
+   }
+  },
+  "after": {
+   "commit": "c1b057463c99a0c583624079b466bfd9696281b9",
+   "tree": "abd05362d5f62cec38f9a94a7353508e105026dc",
+   "lean": "leanprover/lean4:v4.36.0",
+   "lake_build": {
+    "seconds": 147.3,
+    "processor_seconds": 236.2
+   },
+   "programs": {
+    "oracle_adapter.so": {
+     "bytes": 63808,
+     "sha256": "28f6d70a0615f1b7c40b27c78c0f0ee31d020332a9cc4991ffc5830afbfc4c3c",
+     "upstream_says": {
+      "size": 63808,
+      "sha256": "28f6d70a0615f1b7c40b27c78c0f0ee31d020332a9cc4991ffc5830afbfc4c3c"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 63472 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 320 bytes (spills: 548)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 63808 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 181 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 63808 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/oracle_adapter.so"
+     ],
+     "seconds": 9.4,
+     "processor_seconds": 10.0
+    },
+    "ewma_oracle.so": {
+     "bytes": 51408,
+     "sha256": "6cb95ba64d2fee16747333bb307e0f4e9e9ec4222f7169ca24f13a9aff32de72",
+     "upstream_says": {
+      "size": 51408,
+      "sha256": "6cb95ba64d2fee16747333bb307e0f4e9e9ec4222f7169ca24f13a9aff32de72"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 51072 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 272 bytes (spills: 363)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 51408 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 116 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 51408 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/ewma_oracle.so"
+     ],
+     "seconds": 10.9,
+     "processor_seconds": 12.4
+    },
+    "propamm.so": {
+     "bytes": 19584,
+     "sha256": "51367094c3264c6ec7f0fd600eb9606c45f37e116e9568625c908ff286d65ddd",
+     "upstream_says": {
+      "size": 19584,
+      "sha256": "51367094c3264c6ec7f0fd600eb9606c45f37e116e9568625c908ff286d65ddd"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 19248 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 432 bytes (spills: 124)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 19584 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 160 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 19584 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/propamm.so"
+     ],
+     "seconds": 2.3,
+     "processor_seconds": 2.5
+    },
+    "percolator.so": {
+     "bytes": 260608,
+     "sha256": "1c5840cd5428aad17eadea6dc330c897bf655125bdcfa628acbbe32855333eca",
+     "upstream_says": {
+      "size": 260608,
+      "sha256": "1c5840cd5428aad17eadea6dc330c897bf655125bdcfa628acbbe32855333eca"
+     },
+     "certify_exit": 0,
+     "certifier_said": [
+      "  .text size   : 260272 bytes",
+      "  .rodata size : 0 bytes",
+      "  stack frame  : 888 bytes (spills: 1906)",
+      "  heap alloc   : 0 bytes (zero-allocation)",
+      "  ELF .so size : 260608 bytes",
+      "  ELF verify   : PASSED (sBPF v3 headers, load segments, and .text roundtrip)",
+      "  translation  : CERTIFIED (lowering certificate accepted)",
+      "  lower cert   : CERTIFIED (certifyLoweredProg = true)",
+      "  opt cert     : CERTIFIED (validateOptProgram = true, 431 verified pass steps)",
+      "  refinement   : CERTIFIED (validateProgramRefinement = true, shipped ELF = certified pre-peephole ELF = 260608 B, 0 unverified peephole rewrites)",
+      "  read-bounds  : NOT CERTIFIED (checkDataLenBounds found no certificate)",
+      "  output       : build/percolator.so"
+     ],
+     "seconds": 594.0,
+     "processor_seconds": 703.6
+    }
+   }
+  }
+ },
+ "tests": {
+  "passed": 13,
+  "failed": 0
+ },
+ "rows": [
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 3890
+  },
+  {
+   "abi": "New",
+   "group": "record of the other one",
+   "case": "cut to 456 bytes: look",
+   "result": "ok",
+   "units": 942
+  },
+  {
+   "abi": "New",
+   "group": "record of the other one",
+   "case": "cut to 456 bytes: crank",
+   "result": "InstructionError(0, Custom(110))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "from the future",
+   "case": "dated 1 s ahead",
+   "result": "ok",
+   "units": 3985
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "from the future",
+   "case": "dated 30 s ahead",
+   "result": "ok",
+   "units": 3985
+  },
+  {
+   "abi": "Old",
+   "group": "from the future",
+   "case": "dated 30 s ahead, 60 s later",
+   "result": "ok",
+   "units": 3879
+  },
+  {
+   "abi": "Old",
+   "group": "from the future",
+   "case": "dated 30 s ahead, 61 s later",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "from the future",
+   "case": "dated 31 s ahead",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "from the future",
+   "case": "dated 3600 s ahead",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "from the future",
+   "case": "dated 1 s ahead",
+   "result": "ok",
+   "units": 3953
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 5383
+  },
+  {
+   "abi": "New",
+   "group": "from the future",
+   "case": "dated 30 s ahead",
+   "result": "ok",
+   "units": 3953
+  },
+  {
+   "abi": "New",
+   "group": "from the future",
+   "case": "dated 30 s ahead, 60 s later",
+   "result": "ok",
+   "units": 3847
+  },
+  {
+   "abi": "New",
+   "group": "from the future",
+   "case": "dated 30 s ahead, 61 s later",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "from the future",
+   "case": "dated 31 s ahead",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "from the future",
+   "case": "dated 3600 s ahead",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 5511
+  },
+  {
+   "abi": "Old",
+   "group": "price in another currency",
+   "case": "300 over 150",
+   "result": "ok",
+   "units": 4981
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 7011
+  },
+  {
+   "abi": "Old",
+   "group": "price in another currency",
+   "case": "a ratio that rounds to 0",
+   "result": "InstructionError(2, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 4011
+  },
+  {
+   "abi": "Old",
+   "group": "price in another currency",
+   "case": "a ratio above the largest price",
+   "result": "InstructionError(2, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2511
+  },
+  {
+   "abi": "Old",
+   "group": "price in another currency",
+   "case": "only the quote is too old",
+   "result": "InstructionError(2, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 4003
+  },
+  {
+   "abi": "New",
+   "group": "price in another currency",
+   "case": "300 over 150",
+   "result": "ok",
+   "units": 4931
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2503
+  },
+  {
+   "abi": "New",
+   "group": "price in another currency",
+   "case": "a ratio that rounds to 0",
+   "result": "InstructionError(2, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 5503
+  },
+  {
+   "abi": "New",
+   "group": "price in another currency",
+   "case": "a ratio above the largest price",
+   "result": "InstructionError(2, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2503
+  },
+  {
+   "abi": "New",
+   "group": "price in another currency",
+   "case": "only the quote is too old",
+   "result": "InstructionError(2, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 3892
+  },
+  {
+   "abi": "New",
+   "group": "record of the other one",
+   "case": "look",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "record of the other one",
+   "case": "crank",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "record of the other one",
+   "case": "init again",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 3883
+  },
+  {
+   "abi": "Old",
+   "group": "record of the other one",
+   "case": "look",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "record of the other one",
+   "case": "crank",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "record of the other one",
+   "case": "init again",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 3892
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "feed with the same bytes at another address",
+   "result": "InstructionError(0, Custom(302))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "feed of another program",
+   "result": "InstructionError(0, IllegalOwner)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "another feed id",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "not fully verified",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "another kind of account",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "market of another adapter",
+   "result": "InstructionError(1, Custom(110))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "signer of another adapter",
+   "result": "InstructionError(1, PrivilegeEscalation)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "adapter of another program",
+   "result": "InstructionError(0, IllegalOwner)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "another account",
+   "case": "init with another signer",
+   "result": "InstructionError(0, InvalidSeeds)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "feed with the same bytes at another address",
+   "result": "InstructionError(0, Custom(302))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "feed of another program",
+   "result": "InstructionError(0, IllegalOwner)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "another feed id",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "not fully verified",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "another kind of account",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "market of another adapter",
+   "result": "InstructionError(1, Custom(110))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "signer of another adapter",
+   "result": "InstructionError(1, PrivilegeEscalation)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "adapter of another program",
+   "result": "InstructionError(0, IllegalOwner)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "another account",
+   "case": "init with another signer",
+   "result": "InstructionError(0, InvalidSeeds)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "plain",
+   "case": "last price 30 s old",
+   "result": "ok",
+   "units": 3879
+  },
+  {
+   "abi": "Old",
+   "group": "plain",
+   "case": "last price 31 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "plain",
+   "case": "last price 60 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "plain",
+   "case": "last price 3000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "plain",
+   "case": "last price 30000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "plain",
+   "case": "60 slots after the last price",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "plain",
+   "case": "last price 30 s old",
+   "result": "ok",
+   "units": 3847
+  },
+  {
+   "abi": "New",
+   "group": "plain",
+   "case": "last price 31 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "plain",
+   "case": "last price 60 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "plain",
+   "case": "last price 3000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "plain",
+   "case": "last price 30000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "plain",
+   "case": "60 slots after the last price",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 8390
+  },
+  {
+   "abi": "Old",
+   "group": "smoothed",
+   "case": "last price 30 s old",
+   "result": "ok",
+   "units": 3887
+  },
+  {
+   "abi": "Old",
+   "group": "smoothed",
+   "case": "last price 31 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "smoothed",
+   "case": "last price 60 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "smoothed",
+   "case": "last price 3000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "smoothed",
+   "case": "last price 30000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "smoothed",
+   "case": "60 slots after the last price",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 5382
+  },
+  {
+   "abi": "New",
+   "group": "smoothed",
+   "case": "last price 30 s old",
+   "result": "ok",
+   "units": 3860
+  },
+  {
+   "abi": "New",
+   "group": "smoothed",
+   "case": "last price 31 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "smoothed",
+   "case": "last price 60 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "smoothed",
+   "case": "last price 3000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "smoothed",
+   "case": "last price 30000 s old",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "smoothed",
+   "case": "60 slots after the last price",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2391
+  },
+  {
+   "abi": "Old",
+   "group": "after hours",
+   "case": "last price 30 s old",
+   "result": "ok",
+   "units": 3870
+  },
+  {
+   "abi": "Old",
+   "group": "after hours",
+   "case": "last price 31 s old",
+   "result": "ok",
+   "units": 3842
+  },
+  {
+   "abi": "Old",
+   "group": "after hours",
+   "case": "last price 60 s old",
+   "result": "ok",
+   "units": 3841
+  },
+  {
+   "abi": "Old",
+   "group": "after hours",
+   "case": "last price 3000 s old",
+   "result": "ok",
+   "units": 3841
+  },
+  {
+   "abi": "Old",
+   "group": "after hours",
+   "case": "last price 30000 s old",
+   "result": "ok",
+   "units": 3841
+  },
+  {
+   "abi": "Old",
+   "group": "after hours",
+   "case": "60 slots after the last price",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2390
+  },
+  {
+   "abi": "Old",
+   "group": "looked at again",
+   "case": "30 looks in 30 s, then one more second",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 6882
+  },
+  {
+   "abi": "New",
+   "group": "looked at again",
+   "case": "30 looks in 30 s, then one more second",
+   "result": "InstructionError(1, Custom(300))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "98 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "98 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "98 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "98 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "98 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "98 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "99 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "99 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "99 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "99 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "99 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "99 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "100 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "100 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "100 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "100 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "100 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "100 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "101 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "101 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "101 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "101 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "101 bytes of data, 464 of account",
+   "result": "ok",
+   "units": 5392
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "101 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "102 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "102 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "102 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "102 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "102 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "102 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "103 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "103 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "103 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "103 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "103 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "length",
+   "case": "103 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "98 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "98 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "98 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "98 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "98 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "98 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "99 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "99 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "99 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "99 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "99 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "99 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "100 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "100 bytes of data, 456 of account",
+   "result": "ok",
+   "units": 6883
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "100 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "100 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "100 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "100 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "101 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "101 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "101 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "101 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "101 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "101 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "102 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "102 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "102 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "102 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "102 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "102 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "103 bytes of data, 455 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "103 bytes of data, 456 of account",
+   "result": "InstructionError(0, InvalidInstructionData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "103 bytes of data, 457 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "103 bytes of data, 463 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "103 bytes of data, 464 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "length",
+   "case": "103 bytes of data, 465 of account",
+   "result": "InstructionError(0, InvalidAccountData)",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2390
+  },
+  {
+   "abi": "Old",
+   "group": "average",
+   "case": "100 prices, share 5000, step 100",
+   "result": "ok",
+   "units": 977
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 9882
+  },
+  {
+   "abi": "New",
+   "group": "average",
+   "case": "100 prices, share 5000, step 100",
+   "result": "ok",
+   "units": 958
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 3890
+  },
+  {
+   "abi": "Old",
+   "group": "average",
+   "case": "100 prices, share 1, step 0",
+   "result": "ok",
+   "units": 964
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2382
+  },
+  {
+   "abi": "New",
+   "group": "average",
+   "case": "100 prices, share 1, step 0",
+   "result": "ok",
+   "units": 945
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2390
+  },
+  {
+   "abi": "Old",
+   "group": "average",
+   "case": "100 prices, share 9999, step 10000",
+   "result": "ok",
+   "units": 977
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 6882
+  },
+  {
+   "abi": "New",
+   "group": "average",
+   "case": "100 prices, share 9999, step 10000",
+   "result": "ok",
+   "units": 958
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2390
+  },
+  {
+   "abi": "Old",
+   "group": "average",
+   "case": "100 prices, share 10000, step 1",
+   "result": "ok",
+   "units": 969
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2382
+  },
+  {
+   "abi": "New",
+   "group": "average",
+   "case": "100 prices, share 10000, step 1",
+   "result": "ok",
+   "units": 950
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2390
+  },
+  {
+   "abi": "Old",
+   "group": "average",
+   "case": "100 prices, share 300, step 5000",
+   "result": "ok",
+   "units": 975
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 5382
+  },
+  {
+   "abi": "New",
+   "group": "average",
+   "case": "100 prices, share 300, step 5000",
+   "result": "ok",
+   "units": 956
+  },
+  {
+   "abi": "Old",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "two limits",
+   "case": "trade at the end of both",
+   "result": "ok",
+   "units": 6122
+  },
+  {
+   "abi": "Old",
+   "group": "two limits",
+   "case": "larger positions one slot later",
+   "result": "InstructionError(0, Custom(106))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "two limits",
+   "case": "closing one slot later",
+   "result": "ok",
+   "units": 5401
+  },
+  {
+   "abi": "New",
+   "group": "units",
+   "case": "init",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "two limits",
+   "case": "trade at the end of both",
+   "result": "ok",
+   "units": 6122
+  },
+  {
+   "abi": "New",
+   "group": "two limits",
+   "case": "larger positions one slot later",
+   "result": "InstructionError(0, Custom(106))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "two limits",
+   "case": "closing one slot later",
+   "result": "ok",
+   "units": 5401
+  },
+  {
+   "abi": "Old",
+   "group": "age limit at init",
+   "case": "0 s",
+   "result": "InstructionError(0, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "Old",
+   "group": "age limit at init",
+   "case": "1 s",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "age limit at init",
+   "case": "30 s",
+   "result": "ok",
+   "units": 3892
+  },
+  {
+   "abi": "Old",
+   "group": "age limit at init",
+   "case": "31 s",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "age limit at init",
+   "case": "9000 s",
+   "result": "ok",
+   "units": 2392
+  },
+  {
+   "abi": "Old",
+   "group": "age limit at init",
+   "case": "9001 s",
+   "result": "InstructionError(0, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "age limit at init",
+   "case": "0 s",
+   "result": "InstructionError(0, Custom(103))",
+   "units": 0
+  },
+  {
+   "abi": "New",
+   "group": "age limit at init",
+   "case": "1 s",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "age limit at init",
+   "case": "30 s",
+   "result": "ok",
+   "units": 8383
+  },
+  {
+   "abi": "New",
+   "group": "age limit at init",
+   "case": "31 s",
+   "result": "ok",
+   "units": 3883
+  },
+  {
+   "abi": "New",
+   "group": "age limit at init",
+   "case": "9000 s",
+   "result": "ok",
+   "units": 2383
+  },
+  {
+   "abi": "New",
+   "group": "age limit at init",
+   "case": "9001 s",
+   "result": "InstructionError(0, Custom(103))",
+   "units": 0
+  }
+ ],
+ "sources_sha256": {
+  "ab.py": "b777dfd2e0dd55fb007fe29d044b124180686a3761d6dc8a38faa8edb867a44e",
+  "ab464_tests.rs": "cc0fe300dd1037ab0792a4726503e2473643a9f23f68e2e3e4be9f24a658cacf"
+ },
+ "machine": {
+  "arch": "x86_64",
+  "system": "Linux",
+  "processors": 4,
+  "cargo": "cargo 1.100.1 (3acc79c0c 2026-11-05)"
+ },
+ "reviewed_by_someone_else": false,
+ "not_run": [
+  "a check of these bytes in Lean's kernel",
+  "read bounds",
+  "ARM64",
+  "Agave itself: LiteSVM only",
+  "Devnet or any other public network",
+  "Chainlink, Switchboard and custom feeds"
+ ]
+}
