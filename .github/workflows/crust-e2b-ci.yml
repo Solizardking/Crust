@@ -3,6 +3,12 @@ name: Crust E2B Sandbox CI
 on:
   pull_request:
     types: [opened, synchronize]
+    paths:
+      - 'crust-e2b-workbench-v2/**'
+      - 'e2b_runtime/**'
+      - 'compiler/**'
+      - 'sdk/**'
+      - '.github/workflows/crust-e2b-ci.yml'
   workflow_dispatch:
     inputs:
       operation:
@@ -19,6 +25,9 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   e2b-sandbox-verify:
     runs-on: ubuntu-latest

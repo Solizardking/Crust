@@ -1,10 +1,25 @@
 name: Anton canary replay
 on:
   pull_request:
+    paths:
+      - 'compiler/**'
+      - 'native/**'
+      - 'verify/**'
+      - 'tests/test_native_anton.py'
+      - '.github/workflows/anton-canary.yml'
   push:
     branches: [main]
+    paths:
+      - 'compiler/**'
+      - 'native/**'
+      - 'verify/**'
+      - 'tests/test_native_anton.py'
+      - '.github/workflows/anton-canary.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   independent-local-runtime:
     runs-on: ubuntu-latest

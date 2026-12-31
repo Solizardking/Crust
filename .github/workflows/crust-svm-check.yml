@@ -15,6 +15,9 @@ permissions:
 defaults:
   run:
     working-directory: crust-svm
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   check:
     runs-on: ubuntu-latest

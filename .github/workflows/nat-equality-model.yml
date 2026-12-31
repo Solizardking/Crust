@@ -7,6 +7,9 @@ on:
     paths: ['conformance/nat_equality/**', '.github/workflows/nat-equality-model.yml']
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   model:
     runs-on: ubuntu-latest

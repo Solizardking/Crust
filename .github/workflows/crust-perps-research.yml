@@ -12,6 +12,9 @@ on:
       - '.github/workflows/crust-perps-research.yml'
 permissions:
   contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   offline-synthetic:
     runs-on: ubuntu-24.04
