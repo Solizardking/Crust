@@ -85,12 +85,15 @@ class ComputeBudgetBank(Cv16Bank):
         super().__init__(accounts, config, programs, sysvars)
         self.programs = frozenset({*self.programs, COMPUTE_BUDGET})
 
+    def _check_runtime_accounts(self, metas):
+        if any(key.endswith("1" * 16) and key != SYSTEM_PROGRAM for key in metas):
+            raise Unsupported("an account of the runtime")
+
     def execute(self, tx):
         metas = [a.address for i in tx.instructions for a in i.accounts]
         if "1nc1nerator11111111111111111111111111111111" in metas:
             raise Unsupported("the incinerator")
-        if any(key.endswith("1" * 16) and key != SYSTEM_PROGRAM for key in metas):
-            raise Unsupported("an account of the runtime")
+        self._check_runtime_accounts(metas)
         limit, priority_fee = parse_budget(tx.instructions)
         self.named = {tx.payer, *metas, *(i.program_id for i in tx.instructions)}
         self.begin(limit, len(tx.instructions))
