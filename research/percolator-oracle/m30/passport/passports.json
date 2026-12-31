@@ -1,0 +1,2327 @@
+[
+ {
+  "abi_version": "crust-m30-two-sources-v1",
+  "checked_claims": [
+   "exact_gate_bytes_run_on_the_recorded_accounts",
+   "separately_written_model_agrees",
+   "z3_proof_is_about_these_gate_bytes",
+   "lean_theorems_are_about_this_source",
+   "both_reports_at_most_30_seconds_old",
+   "both_reports_newer_than_the_last_accepted_ones"
+  ],
+  "cluster": "mainnet-readonly",
+  "commitment": "confirmed",
+  "digest_sha256": "e59b2b9f109b5a756d991cfe59c76cd2791f503b9a0b676b9a730765fc032a14",
+  "evidence_limits": [
+   "gate_is_not_deployed_and_feeds_no_market",
+   "recorded_from_one_rpc_server_without_proof_of_inclusion",
+   "providers_and_their_signers_not_authenticated",
+   "chainlink_states_no_confidence",
+   "account_contents_are_not_proof_of_the_market_price",
+   "syscalls_compiler_and_serialization_not_proved"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/gate/two_sources.crust",
+   "research/percolator-oracle/m30/gate/mainnet.json",
+   "research/percolator-oracle/m30/gate/proof.json",
+   "research/percolator-oracle/m30/gate/lean.json",
+   "research/percolator-oracle/m30/gate/receipt.json",
+   "research/percolator-oracle/m30/gate/agave-receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "oracle_observation",
+  "market_id": "none",
+  "payload": {
+   "compute_units": 529,
+   "price_e6": "61194547",
+   "read": 26,
+   "receipts_sha256": {
+    "agave": "db4c208d0e2159c2e074b3ad30bfa2d3bd38a4e0832b6b7d7b125baea0bb3c2f",
+    "lean": "36667297b443d974638d491eab671b11bbe019dd11cdc59652800888d5879c36",
+    "litesvm": "852aa68975e42685bbd76ca81bc335743db1eb0d92a43a7f0cf4728b39eb3ca4",
+    "proof": "91e9d84d4bdb0099b590f6cbe84bb0ffbec245c9fbf04adb2936b6014e69ee2e"
+   },
+   "recording_sha256": "2e2055852abe1e053ea24c23583a0c42003b922aca331ffe642b572905598b55",
+   "return_data": "33c1a5030000000040c8356b0000000028c8356b000000000100000000000000"
+  },
+  "policy_id": "crust/percolator-m30/two_sources.crust",
+  "policy_sha256": "7d68397195e6ab82054203ae705662041dad150351bdb29bd192b9af7bfa6af3",
+  "program_elf_sha256": "69bf1ef6de4a0afc9ae3eaedcaa6e54431086222ad6c40f656b7a92c409255b4",
+  "program_id": "36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv",
+  "require_confidence": false,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 488039558,
+  "source_identities": [
+   {
+    "account_sha256": "0579330f8c7d4a74d65eb4af7a348622f3d6f8047780a11518dce5f45fb5d014",
+    "age_seconds": 2,
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "pyth",
+    "published_at": 1798686784,
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   },
+   {
+    "account_sha256": "062b378a59268b44ec8bcb771d1b68a463f00713cfc09e4e55b5ede743a2434e",
+    "age_seconds": 26,
+    "confidence_available": false,
+    "feed": "CH31Xns5z3M1cTAbKW34jcxPPciazARpijcHj9rxtemt",
+    "provider": "chainlink",
+    "published_at": 1798686760,
+    "store": "HEvSKofvBgfaexv23kMabbYqxasxU3mQ4ibBMEmJWHny"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2026-12-31T03:13:06Z"
+ },
+ {
+  "abi_version": "crust-m30-two-sources-v1",
+  "checked_claims": [
+   "exact_gate_bytes_run_on_the_recorded_accounts",
+   "separately_written_model_agrees",
+   "z3_proof_is_about_these_gate_bytes",
+   "lean_theorems_are_about_this_source",
+   "both_reports_at_most_30_seconds_old",
+   "both_reports_newer_than_the_last_accepted_ones"
+  ],
+  "cluster": "mainnet-readonly",
+  "commitment": "confirmed",
+  "digest_sha256": "137a5b8641d23439f98c7903b0475dd0d15d62aaa8aef772c390d48d6ac413f7",
+  "evidence_limits": [
+   "gate_is_not_deployed_and_feeds_no_market",
+   "recorded_from_one_rpc_server_without_proof_of_inclusion",
+   "providers_and_their_signers_not_authenticated",
+   "chainlink_states_no_confidence",
+   "account_contents_are_not_proof_of_the_market_price",
+   "syscalls_compiler_and_serialization_not_proved"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/gate/two_sources.crust",
+   "research/percolator-oracle/m30/gate/mainnet.json",
+   "research/percolator-oracle/m30/gate/proof.json",
+   "research/percolator-oracle/m30/gate/lean.json",
+   "research/percolator-oracle/m30/gate/receipt.json",
+   "research/percolator-oracle/m30/gate/agave-receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "oracle_observation",
+  "market_id": "none",
+  "payload": {
+   "compute_units": 530,
+   "price_e6": "61163378",
+   "read": 53,
+   "receipts_sha256": {
+    "agave": "db4c208d0e2159c2e074b3ad30bfa2d3bd38a4e0832b6b7d7b125baea0bb3c2f",
+    "lean": "36667297b443d974638d491eab671b11bbe019dd11cdc59652800888d5879c36",
+    "litesvm": "852aa68975e42685bbd76ca81bc335743db1eb0d92a43a7f0cf4728b39eb3ca4",
+    "proof": "91e9d84d4bdb0099b590f6cbe84bb0ffbec245c9fbf04adb2936b6014e69ee2e"
+   },
+   "recording_sha256": "2e2055852abe1e053ea24c23583a0c42003b922aca331ffe642b572905598b55",
+   "return_data": "7247a50300000000e1c8356b00000000ddc8356b000000000100000000000000"
+  },
+  "policy_id": "crust/percolator-m30/two_sources.crust",
+  "policy_sha256": "7d68397195e6ab82054203ae705662041dad150351bdb29bd192b9af7bfa6af3",
+  "program_elf_sha256": "69bf1ef6de4a0afc9ae3eaedcaa6e54431086222ad6c40f656b7a92c409255b4",
+  "program_id": "36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv",
+  "require_confidence": false,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 488040308,
+  "source_identities": [
+   {
+    "account_sha256": "063d2d05c37ca35ef479470253c677ecf45e5ff12f2b6c599a599b6181950d4b",
+    "age_seconds": 3,
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "pyth",
+    "published_at": 1798686945,
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   },
+   {
+    "account_sha256": "668ef70ea5101cd47a2bde3c431a10c508b7d1c25960b8772139291145c06780",
+    "age_seconds": 7,
+    "confidence_available": false,
+    "feed": "CH31Xns5z3M1cTAbKW34jcxPPciazARpijcHj9rxtemt",
+    "provider": "chainlink",
+    "published_at": 1798686941,
+    "store": "HEvSKofvBgfaexv23kMabbYqxasxU3mQ4ibBMEmJWHny"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2026-12-31T03:15:48Z"
+ },
+ {
+  "abi_version": "crust-m30-two-sources-v1",
+  "checked_claims": [
+   "exact_gate_bytes_run_on_the_recorded_accounts",
+   "separately_written_model_agrees",
+   "z3_proof_is_about_these_gate_bytes",
+   "lean_theorems_are_about_this_source",
+   "both_reports_at_most_30_seconds_old",
+   "both_reports_newer_than_the_last_accepted_ones"
+  ],
+  "cluster": "mainnet-readonly",
+  "commitment": "confirmed",
+  "digest_sha256": "3b2c5065d8dd7de20b6b3e9135afd4a2f29e554d4a702d1c714dd9d4618b9f11",
+  "evidence_limits": [
+   "gate_is_not_deployed_and_feeds_no_market",
+   "recorded_from_one_rpc_server_without_proof_of_inclusion",
+   "providers_and_their_signers_not_authenticated",
+   "chainlink_states_no_confidence",
+   "account_contents_are_not_proof_of_the_market_price",
+   "syscalls_compiler_and_serialization_not_proved"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/gate/two_sources.crust",
+   "research/percolator-oracle/m30/gate/mainnet.json",
+   "research/percolator-oracle/m30/gate/proof.json",
+   "research/percolator-oracle/m30/gate/lean.json",
+   "research/percolator-oracle/m30/gate/receipt.json",
+   "research/percolator-oracle/m30/gate/agave-receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "oracle_observation",
+  "market_id": "none",
+  "payload": {
+   "compute_units": 529,
+   "price_e6": "61259749",
+   "read": 83,
+   "receipts_sha256": {
+    "agave": "db4c208d0e2159c2e074b3ad30bfa2d3bd38a4e0832b6b7d7b125baea0bb3c2f",
+    "lean": "36667297b443d974638d491eab671b11bbe019dd11cdc59652800888d5879c36",
+    "litesvm": "852aa68975e42685bbd76ca81bc335743db1eb0d92a43a7f0cf4728b39eb3ca4",
+    "proof": "91e9d84d4bdb0099b590f6cbe84bb0ffbec245c9fbf04adb2936b6014e69ee2e"
+   },
+   "recording_sha256": "2e2055852abe1e053ea24c23583a0c42003b922aca331ffe642b572905598b55",
+   "return_data": "e5bfa6030000000081c9356b0000000091c9356b000000000100000000000000"
+  },
+  "policy_id": "crust/percolator-m30/two_sources.crust",
+  "policy_sha256": "7d68397195e6ab82054203ae705662041dad150351bdb29bd192b9af7bfa6af3",
+  "program_elf_sha256": "69bf1ef6de4a0afc9ae3eaedcaa6e54431086222ad6c40f656b7a92c409255b4",
+  "program_id": "36VASLSKLFD2KokjXG7V28veZvXEsyHRKefLonPaAKzv",
+  "require_confidence": false,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 488041147,
+  "source_identities": [
+   {
+    "account_sha256": "50eeab2f4aae7e4355a8029ddd9a25cf7a7942421366f660ccae90d60c4fd4c3",
+    "age_seconds": 23,
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "pyth",
+    "published_at": 1798687105,
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   },
+   {
+    "account_sha256": "a3e37dd7094259d940aea6f389e588e6d41111a6a3f3b8c18dbb3d35faa69695",
+    "age_seconds": 7,
+    "confidence_available": false,
+    "feed": "CH31Xns5z3M1cTAbKW34jcxPPciazARpijcHj9rxtemt",
+    "provider": "chainlink",
+    "published_at": 1798687121,
+    "store": "HEvSKofvBgfaexv23kMabbYqxasxU3mQ4ibBMEmJWHny"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2026-12-31T03:18:48Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "a67bbe5e8a759d6af16b681c18662f80431ca1706d20d7f352b52a56d5a766c3",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "accounts_sha256_before": null,
+   "action": "mint",
+   "compute_units": 351,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 0
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "f25d68cd3b7eecebf4b2f225892865e4de37b94a77306ac9d7b0aef2ca69167d",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "8eee63f4ef68bbea3f9d8d040f88eab258aa397943d7526f9c693d9402a2f850",
+   "accounts_sha256_before": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+   "action": "market account",
+   "compute_units": 150,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 1
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "c4b138e5539ba4132b6c10beb24e5e20e86d7d6e15d36acfbed9c18b30d89a03",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "cd3adde3dc09db6dbcb08366f90ece7492aeb1f757981680c6d2f9833252b731",
+   "accounts_sha256_before": "8eee63f4ef68bbea3f9d8d040f88eab258aa397943d7526f9c693d9402a2f850",
+   "action": "init market",
+   "compute_units": 20230,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 2
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "a59a87ee1538d4960d030d1fa7237f8d2283117138536e74d5f07b139f4e757e",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "6642cfa76d37523c9c138d7058806410e96815b03b4e418dce7ac2045f154d46",
+   "accounts_sha256_before": "cd3adde3dc09db6dbcb08366f90ece7492aeb1f757981680c6d2f9833252b731",
+   "action": "feed",
+   "compute_units": 5889,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 3
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "a4724038e18afc5c643dd194f97c29510b4064212e19814ce88b9eac3eaa04d4",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "6642cfa76d37523c9c138d7058806410e96815b03b4e418dce7ac2045f154d46",
+   "accounts_sha256_before": "6642cfa76d37523c9c138d7058806410e96815b03b4e418dce7ac2045f154d46",
+   "action": "vault",
+   "compute_units": 13487,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 4
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "4427eca709c43ba8ae19e87e386b5aac4b24a753d149f66b9dfe608c29c4c12e",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "f819f75427e46ad2640f723b58824e2bedd7f397f1cb58ff2fe46c0f17444abe",
+   "accounts_sha256_before": "6642cfa76d37523c9c138d7058806410e96815b03b4e418dce7ac2045f154d46",
+   "action": "long side: test tokens",
+   "compute_units": 504,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 5
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "3c6901d4874337c0a8c1a63bd3370da05017b7e4469f0401b4da16e232357f2c",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "de3b77ef1dd28b0b59efb08e9ca96d0db9f1d6fee4a6eed8dfe04ea8502b52b0",
+   "accounts_sha256_before": "f819f75427e46ad2640f723b58824e2bedd7f397f1cb58ff2fe46c0f17444abe",
+   "action": "long side: portfolio account",
+   "compute_units": 150,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 6
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "9f42a91c5c857c62c200401eda75a0c9dd5322c4402e8c4d0e131fcfcb14a6be",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "7895948d62c7c974906aeb7031d430da6de4c7a0ab936de88326f3b10579a528",
+   "accounts_sha256_before": "de3b77ef1dd28b0b59efb08e9ca96d0db9f1d6fee4a6eed8dfe04ea8502b52b0",
+   "action": "long side: portfolio",
+   "compute_units": 43394,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 7
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "0ee74013a6688cab1213f30367631d93bc9f628cad814605201a70781c044bfc",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "b452663cb8bf588e0d1267a14f01d6f2bc90e62f556b33e51b13160e255b7239",
+   "accounts_sha256_before": "7895948d62c7c974906aeb7031d430da6de4c7a0ab936de88326f3b10579a528",
+   "action": "long side: deposit",
+   "compute_units": 52913,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 8
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "2ebc866cd72a9415b4364db4942748bfba6833f605d08c9041cd6513ceab5e5b",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "f7c31c887c0d681b7b2593431ad94fd31addae49ee6e22bc7648a2809b03a22d",
+   "accounts_sha256_before": "b452663cb8bf588e0d1267a14f01d6f2bc90e62f556b33e51b13160e255b7239",
+   "action": "short side: test tokens",
+   "compute_units": 504,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 9
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "2f8e386ba819ca3cd82c7cc5039c5d5c8a1dbb9be9f29bde2bc69d3eb8fdc6cd",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "b9740134546e9eb616558711683cb75d9993510a02767492e0b448204cb578c2",
+   "accounts_sha256_before": "f7c31c887c0d681b7b2593431ad94fd31addae49ee6e22bc7648a2809b03a22d",
+   "action": "short side: portfolio account",
+   "compute_units": 150,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 10
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "cdb01f689c2752f06b1cf90acaea261d54c8d70d00d3c8dd92650fef048eda6d",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "f44fadb13fae9ac1b4f44cbd77826d47c3a6466c235f7117230ed4650697e76d",
+   "accounts_sha256_before": "b9740134546e9eb616558711683cb75d9993510a02767492e0b448204cb578c2",
+   "action": "short side: portfolio",
+   "compute_units": 43392,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 11
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "5f50a6a01603816bbaf6dedf7ea4338182fada97801e14fccc3dc245d2591172",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "ded37b05fe0ba74e9080e6c8d271b4e4a3af9d7ea20906538ca67b627d2caa59",
+   "accounts_sha256_before": "f44fadb13fae9ac1b4f44cbd77826d47c3a6466c235f7117230ed4650697e76d",
+   "action": "short side: deposit",
+   "compute_units": 52913,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 12
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "7abcd72405df342637473effa32f14b7b31ce0f191860aea570674b63450bb73",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "1a99b085ad0703fefef12dc9e4bf994ce06d970f5f07c0f8fa559baa3a1f590e",
+   "accounts_sha256_before": "ded37b05fe0ba74e9080e6c8d271b4e4a3af9d7ea20906538ca67b627d2caa59",
+   "action": "keeper: portfolio account",
+   "compute_units": 150,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 13
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "dc4fa4269144b4666de0aacbeaa99c15cf6797a782e7d508bd5e4c37a3ed3fef",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "020ef92ce9ad7ebeef4074d491da3673e6af5dcec1776d90f8aa6b6845840cfa",
+   "accounts_sha256_before": "1a99b085ad0703fefef12dc9e4bf994ce06d970f5f07c0f8fa559baa3a1f590e",
+   "action": "keeper: empty portfolio",
+   "compute_units": 43392,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 14
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "a7b2696630948fb4ad8e542dfd9783e6c3c7bf66abf0267e101313d5b15c56df",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "19c2cce1bdf3ac5732bcd707f39c6737f22ce0d16c54960a4c060f3c0423ec39",
+   "accounts_sha256_before": "020ef92ce9ad7ebeef4074d491da3673e6af5dcec1776d90f8aa6b6845840cfa",
+   "action": "configure the exit",
+   "compute_units": 1984,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 15
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "f07d9159bffb386c056b739e7b8ef752f31bf3342dc1364b2effd782806fd4c3",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "8a906d0dc8f52737a7da7560618cb781cbb2bd2556bdffd02261bd3c58604db0",
+   "accounts_sha256_before": "19c2cce1bdf3ac5732bcd707f39c6737f22ce0d16c54960a4c060f3c0423ec39",
+   "action": "open",
+   "compute_units": 148194,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 16
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 1,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:01Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "21fe87d0a6965a4facfb49aa7e5f5d870249743a7235b19c6ebee7b194193edc",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "25c32b99ebb61100291b547ebe6e5d6a3766e1b80c7642907ea4a21c3539b128",
+   "accounts_sha256_before": "8a906d0dc8f52737a7da7560618cb781cbb2bd2556bdffd02261bd3c58604db0",
+   "action": "crank",
+   "compute_units": 119194,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 17
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 3,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:03Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "b4dd0e029afe83be150e5891f6521bf0135ded9b5352469cccc11e849afa9e8e",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "62436de10d722c957dd45ad4f6b1288f2bc7bf5fbe92270d1fb1081491253149",
+   "accounts_sha256_before": "25c32b99ebb61100291b547ebe6e5d6a3766e1b80c7642907ea4a21c3539b128",
+   "action": "crank",
+   "compute_units": 115387,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 20
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 3,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:03Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "0166c6f7410d7ba494227c168ef0e3b640b6f9d6cb4a2cf507c4b177efbc88a7",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "b6a3145c77000888e797d560fdbdc5fe8ca0287cf547722f981c9a8eabcb7cad",
+   "accounts_sha256_before": "62436de10d722c957dd45ad4f6b1288f2bc7bf5fbe92270d1fb1081491253149",
+   "action": "crank",
+   "compute_units": 118502,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 21
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 4,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:04Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "13a73e092417ebe8071f12ca45d43854a7b515eb79fe1b7e662de65a2372e930",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "9e28c7853b9b91069c96d39a80abdbc47ea9f609f4df26656cf8c3ad8d3f2a08",
+   "accounts_sha256_before": "b6a3145c77000888e797d560fdbdc5fe8ca0287cf547722f981c9a8eabcb7cad",
+   "action": "crank",
+   "compute_units": 122143,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 24
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 4,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:04Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "511e6323d40e8ebab76926ec10e0c74ce2b86c9730d12f1cfe721831999a8fac",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "9fba482e4b862a4c5256bee5284cbfb610ab3e241137a69c8969f2045273cd86",
+   "accounts_sha256_before": "9e28c7853b9b91069c96d39a80abdbc47ea9f609f4df26656cf8c3ad8d3f2a08",
+   "action": "crank",
+   "compute_units": 118503,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 25
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 5,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:05Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "edf282d7b2e12c9d4892d8141a75c785251cd17ea4f3c5b804afea9218b342cd",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "37ce4f6ed568650a1b95cece6ba6363e33f34d7520180eb16a7a11329be1324b",
+   "accounts_sha256_before": "9fba482e4b862a4c5256bee5284cbfb610ab3e241137a69c8969f2045273cd86",
+   "action": "crank",
+   "compute_units": 122140,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 28
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 5,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:05Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "dfcf1b346f6a22c7fc3fe71c68a14b05e4bfb5be8e450a5c1111bdb73b2f0a00",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "649e8ed1d5aceb823644acefdaf387c5b22848dea9e3583c22b480e840fafcab",
+   "accounts_sha256_before": "37ce4f6ed568650a1b95cece6ba6363e33f34d7520180eb16a7a11329be1324b",
+   "action": "crank",
+   "compute_units": 118506,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 29
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 6,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:06Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "9043f9f14717aee7a36024cbe85533a2b182bebff27a18dfd60cc959aac76530",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "8836c9b88ae87c73e8d74b23715fdedc8bf04e43456cf889493b659df9aca0fd",
+   "accounts_sha256_before": "649e8ed1d5aceb823644acefdaf387c5b22848dea9e3583c22b480e840fafcab",
+   "action": "crank",
+   "compute_units": 253598,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 30
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 6,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:06Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "af18d9238f326707aaf91bcdf44b7da78016678e5a3066b3da2e5ecedfe4f4dc",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "16d61405c238b2405c30f6e1e47999a7c859bc098287c8c1847adbb159608b52",
+   "accounts_sha256_before": "8836c9b88ae87c73e8d74b23715fdedc8bf04e43456cf889493b659df9aca0fd",
+   "action": "crank",
+   "compute_units": 122143,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 32
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 6,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:06Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "57e0cea9fcf49f0d7b0aa9493515451fa7092aea6c41381417b99419a14fb285",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "43c9c2321adfcd66571988c6e037d66d6d1fb9f88a3c1365d959f9cee960e4f5",
+   "accounts_sha256_before": "16d61405c238b2405c30f6e1e47999a7c859bc098287c8c1847adbb159608b52",
+   "action": "crank",
+   "compute_units": 117623,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 33
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 7,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:07Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "260b828b4f73b46cc5c1409bf7fb741b6612584a25717f3f87b6e6f68885f1a4",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "ae63f92ffb974805b97ddffd6d7a74578b1b42b8b8c7bca6b4784e32e61c9b8a",
+   "accounts_sha256_before": "43c9c2321adfcd66571988c6e037d66d6d1fb9f88a3c1365d959f9cee960e4f5",
+   "action": "crank",
+   "compute_units": 251370,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 34
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 7,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:07Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "bb9873751fd4544bdad2e20203cfd5e53759f95df24b2576f15f6c0305110c8a",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "6613021ca7bedbda46b18e8cc8fcbd678f36710889f1672faf4465e6701b0efa",
+   "accounts_sha256_before": "ae63f92ffb974805b97ddffd6d7a74578b1b42b8b8c7bca6b4784e32e61c9b8a",
+   "action": "crank",
+   "compute_units": 122318,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 36
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 7,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:07Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "8c1fc603eabff229c9c67de5f12c3840afb7d1f2ef9f6ddd24cc2e7e23ba10a9",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "03e3beaacb3a2396e29e04ec746274fd49acf7a88f1097a8b5330a7a778476f7",
+   "accounts_sha256_before": "6613021ca7bedbda46b18e8cc8fcbd678f36710889f1672faf4465e6701b0efa",
+   "action": "crank",
+   "compute_units": 117621,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 37
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 8,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:08Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "e5ae01d6e67c7ee2300c838526ed87763dfaf8c4407d614dc34b15b2efb1ad9b",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "d96d1c9e376d29ff6937eb4cd694ab7c5ca050568a756950acf89bf9c1c596c5",
+   "accounts_sha256_before": "03e3beaacb3a2396e29e04ec746274fd49acf7a88f1097a8b5330a7a778476f7",
+   "action": "crank",
+   "compute_units": 251372,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 38
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 8,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:08Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "f9ab83f994735a59caad1b911098d92e0ecab6059b220041b3f30a38302b3e20",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "637541cb96c10f97bc47b451623f4cc94b92c68d2c16a55e1d7b741072c5ee3a",
+   "accounts_sha256_before": "d96d1c9e376d29ff6937eb4cd694ab7c5ca050568a756950acf89bf9c1c596c5",
+   "action": "crank",
+   "compute_units": 122320,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 40
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 8,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:08Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "f3b73b845a76c7baecb325466932b6a3d16be87c97eec7dec591a7242c0c67ff",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "557d4b8737c70d48c48d60105f93952e2e3a210a88882392f33dc10d12b5d39d",
+   "accounts_sha256_before": "637541cb96c10f97bc47b451623f4cc94b92c68d2c16a55e1d7b741072c5ee3a",
+   "action": "crank",
+   "compute_units": 117398,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 41
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 9,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:09Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "3e14589291f219a05d691fbcfa42cd48ce194e468d7ffacb48dfedc4f915583c",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "2e1e4b5bad9d17f55edb17001ba0c39d4fb03a7f094bd3c1b3dbe51904d892c0",
+   "accounts_sha256_before": "557d4b8737c70d48c48d60105f93952e2e3a210a88882392f33dc10d12b5d39d",
+   "action": "crank",
+   "compute_units": 122144,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 44
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 9,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:09Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run",
+   "separately_written_model_agrees"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "48edcfd50b384b3a350056a70e72c9203c432dc491c0a09b70f95ea32d158e08",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "aa80f6dc2f8760e53d7c85ae3669459dfc9df9aa10648c82dd0c1240282afd1c",
+   "accounts_sha256_before": "2e1e4b5bad9d17f55edb17001ba0c39d4fb03a7f094bd3c1b3dbe51904d892c0",
+   "action": "crank",
+   "compute_units": 104375,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 45
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 10,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "verified_scoped",
+  "timestamp_utc": "2027-01-15T08:00:10Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "b535bb9fde1becfc2ca763f8bbc07f4f23a7ce7cbeb6dd4a4ade82194004b29d",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "71048e5f27ee6a0f54cd75531d20a942b062f6270324cfe736d2050e41551d6d",
+   "accounts_sha256_before": "aa80f6dc2f8760e53d7c85ae3669459dfc9df9aa10648c82dd0c1240282afd1c",
+   "action": "close",
+   "compute_units": 159908,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 50
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 10,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:10Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "bca9e3d11ce38a54f119be0ae2cc7ea7b70c04e1e80ecaa274abace5fe87136a",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "ca60a65ac96814181f08c76427e0e17f232c651290de163d2f2f60dc4e23bcc6",
+   "accounts_sha256_before": "71048e5f27ee6a0f54cd75531d20a942b062f6270324cfe736d2050e41551d6d",
+   "action": "after the close",
+   "compute_units": 64575,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 52
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 11,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:11Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "44c86ee23bd826c287bf79454ec16031b4718dcf82d608daac9f4e2779196ff1",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "33735eae4ccdf2a5e8b1e9a55de10b14b9c5f50bf51c7719efefbc8279fb2ca4",
+   "accounts_sha256_before": "ca60a65ac96814181f08c76427e0e17f232c651290de163d2f2f60dc4e23bcc6",
+   "action": "after the close",
+   "compute_units": 76713,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 53
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 11,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:11Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "aa73f869b4f1b8f6eca4834319f7e31fb33ea0b2386c96af53b7bd82b6dce87e",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "6cddff43f8188d56c09767b925553a0be738f6a36357df8e8e1cf91742419931",
+   "accounts_sha256_before": "33735eae4ccdf2a5e8b1e9a55de10b14b9c5f50bf51c7719efefbc8279fb2ca4",
+   "action": "after the close",
+   "compute_units": 62968,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 54
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 11,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:11Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "ead1a252cac46462b335bb094b2b9f413fa248046b5b40abe6b2b90542902473",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "57d55963f19971365ea0240e5384b376057d4549e139f2dd6828657ff5f7262b",
+   "accounts_sha256_before": "6cddff43f8188d56c09767b925553a0be738f6a36357df8e8e1cf91742419931",
+   "action": "gain to capital",
+   "compute_units": 84161,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 56
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 11,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:11Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "af587214eda84fec4336f51111c545e1926a75a63f5bfa23f471f56e97009438",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "98c898e54f376b5f209566147124b40e0b91a247c8b32d3f17ebde655850bcff",
+   "accounts_sha256_before": "57d55963f19971365ea0240e5384b376057d4549e139f2dd6828657ff5f7262b",
+   "action": "winner",
+   "compute_units": 53927,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 57
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 11,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:11Z"
+ },
+ {
+  "abi_version": "percolator-m27-v3",
+  "checked_claims": [
+   "exact_program_bytes_run"
+  ],
+  "cluster": "localnet",
+  "commitment": "local-litesvm",
+  "digest_sha256": "2b88c3737d2e434d48f863b05dfc92a94e0d295e5bbcda333b8b4da5df318761",
+  "evidence_limits": [
+   "local_test_only",
+   "made_up_price",
+   "test_tokens",
+   "whole_program_not_proved",
+   "signatures_not_checked",
+   "not_covered_by_the_model"
+  ],
+  "evidence_links": [
+   "research/percolator-oracle/m30/market/market_replay.py",
+   "research/percolator-oracle/m30/market/market_model.py",
+   "research/percolator-oracle/m30/market/receipt.json"
+  ],
+  "is_blanket_certification": false,
+  "kind": "market_transition",
+  "market_id": "de4TSA7aZjiqvS6hDPXQXHCLNDczDNTZpgtr4HHe6nJ",
+  "payload": {
+   "accounts_sha256_after": "5567682f452ede9b70f748a520fa8874336376b84af8c689d0c6e62e317ee5ea",
+   "accounts_sha256_before": "98c898e54f376b5f209566147124b40e0b91a247c8b32d3f17ebde655850bcff",
+   "action": "loser",
+   "compute_units": 53927,
+   "receipt_sha256": "5fbce30a3e49d3e5aa9bc79d07e7f8ed3c26436250fb11684cf80396774cf182",
+   "step": 58
+  },
+  "policy_id": "crust/percolator-m12-settings/funding-cap-1000",
+  "policy_sha256": "1a398710973fb9d96f9971391ad6132976acba6b669d1da3d7d4b00bb1323551",
+  "program_elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+  "require_confidence": true,
+  "schema": "crust/percolator-proof-passport/v1",
+  "slot": 11,
+  "source_identities": [
+   {
+    "confidence_available": true,
+    "feed": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+    "provider": "price written by the test",
+    "store": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ"
+   }
+  ],
+  "status": "reference_only",
+  "timestamp_utc": "2027-01-15T08:00:11Z"
+ }
+]

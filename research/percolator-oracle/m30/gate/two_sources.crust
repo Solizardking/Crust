@@ -1,0 +1,38 @@
+// The rules of the two-source gate. The adapter in sources_gate.py supplies every argument from runtime data: the two price
+// accounts by address and owner, the gate's own record, and Clock. No caller hands in a verdict, an identity or a time.
+// Pyth's codes are 71xx, Chainlink's 72xx. The numbers follow source_policy.crust where a rule is the same.
+spec two_sources_m30 {
+  chain solana;
+  fn decision(halted: u64, now: u64, lastP: u64, lastC: u64, seenP: u64, seenC: u64, p: u64, c: u64, conf: u64) -> u64 {
+    if halted != 0 { 7020 }
+    else if seenP == 0 { 7106 }
+    else if seenP > now { 7107 }
+    else if now - seenP > 30 { 7108 }
+    else if seenP <= lastP { 7109 }
+    else if p < 100 { 7110 }
+    else if p > 1000000000000 { 7111 }
+    else if conf > 1000000000000 { 7112 }
+    else if conf * 10000 > p * 50 { 7113 }
+    else if seenC == 0 { 7206 }
+    else if seenC > now { 7207 }
+    else if now - seenC > 30 { 7208 }
+    else if seenC <= lastC { 7209 }
+    else if c < 100 { 7210 }
+    else if c > 1000000000000 { 7211 }
+    else if p > c {
+      if (p - c) * 10000 > c * 100 { 7023 } else { 0 }
+    }
+    else if (c - p) * 10000 > p * 100 { 7023 }
+    else { 0 }
+  }
+  fn priceE6(p: u64, c: u64) -> u64 { (p + c) / 2 / 100 }
+  // The two scripts are the same: take the first 15 rules off one by one, then the two directions of the last one.
+  obligation accepted_means_new_fresh_sure_and_agreed {
+    statement: "∀ (h n lp lc sp sc p c k : Nat), decision h n lp lc sp sc p c k = 0 → h = 0 ∧ lp < sp ∧ sp ≤ n ∧ n ≤ sp + 30 ∧ lc < sc ∧ sc ≤ n ∧ n ≤ sc + 30 ∧ k * 200 ≤ p ∧ p * 100 ≤ c * 101 ∧ c * 100 ≤ p * 101";
+    proof: "by intro h n lp lc sp sc p c k r; have e : ∀ (b : Bool) (x y : Nat), 0 < x → (if b = true then x else y) = 0 → b = false ∧ y = 0 := (by intro b x y hx hy; cases b <;> simp_all); unfold decision at r; obtain ⟨a1, r⟩ := e _ _ _ (by decide) r; obtain ⟨a2, r⟩ := e _ _ _ (by decide) r; obtain ⟨a3, r⟩ := e _ _ _ (by decide) r; obtain ⟨a4, r⟩ := e _ _ _ (by decide) r; obtain ⟨a5, r⟩ := e _ _ _ (by decide) r; obtain ⟨a6, r⟩ := e _ _ _ (by decide) r; obtain ⟨a7, r⟩ := e _ _ _ (by decide) r; obtain ⟨a8, r⟩ := e _ _ _ (by decide) r; obtain ⟨a9, r⟩ := e _ _ _ (by decide) r; obtain ⟨a10, r⟩ := e _ _ _ (by decide) r; obtain ⟨a11, r⟩ := e _ _ _ (by decide) r; obtain ⟨a12, r⟩ := e _ _ _ (by decide) r; obtain ⟨a13, r⟩ := e _ _ _ (by decide) r; obtain ⟨a14, r⟩ := e _ _ _ (by decide) r; obtain ⟨a15, r⟩ := e _ _ _ (by decide) r; clear e; simp only [Bool.not_eq_eq_eq_not, Bool.not_false, beq_iff_eq, beq_eq_false_iff_ne, decide_eq_false_iff_not] at a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15; (repeat' split at r) <;> simp only [decide_eq_true_eq] at * <;> omega";
+  }
+  obligation price_between_the_sources {
+    statement: "∀ (h n lp lc sp sc p c k : Nat), decision h n lp lc sp sc p c k = 0 → 1 ≤ priceE6 p c ∧ priceE6 p c ≤ 10000000000 ∧ min p c / 100 ≤ priceE6 p c ∧ priceE6 p c ≤ max p c / 100";
+    proof: "by intro h n lp lc sp sc p c k r; unfold priceE6; have e : ∀ (b : Bool) (x y : Nat), 0 < x → (if b = true then x else y) = 0 → b = false ∧ y = 0 := (by intro b x y hx hy; cases b <;> simp_all); unfold decision at r; obtain ⟨a1, r⟩ := e _ _ _ (by decide) r; obtain ⟨a2, r⟩ := e _ _ _ (by decide) r; obtain ⟨a3, r⟩ := e _ _ _ (by decide) r; obtain ⟨a4, r⟩ := e _ _ _ (by decide) r; obtain ⟨a5, r⟩ := e _ _ _ (by decide) r; obtain ⟨a6, r⟩ := e _ _ _ (by decide) r; obtain ⟨a7, r⟩ := e _ _ _ (by decide) r; obtain ⟨a8, r⟩ := e _ _ _ (by decide) r; obtain ⟨a9, r⟩ := e _ _ _ (by decide) r; obtain ⟨a10, r⟩ := e _ _ _ (by decide) r; obtain ⟨a11, r⟩ := e _ _ _ (by decide) r; obtain ⟨a12, r⟩ := e _ _ _ (by decide) r; obtain ⟨a13, r⟩ := e _ _ _ (by decide) r; obtain ⟨a14, r⟩ := e _ _ _ (by decide) r; obtain ⟨a15, r⟩ := e _ _ _ (by decide) r; clear e; simp only [Bool.not_eq_eq_eq_not, Bool.not_false, beq_iff_eq, beq_eq_false_iff_ne, decide_eq_false_iff_not] at a1 a2 a3 a4 a5 a6 a7 a8 a9 a10 a11 a12 a13 a14 a15; (repeat' split at r) <;> simp only [decide_eq_true_eq] at * <;> omega";
+  }
+}

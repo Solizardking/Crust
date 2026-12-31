@@ -1,0 +1,71 @@
+{
+  "schema": "crust/percolator-m30-proof/v1",
+  "elf_sha256": "69bf1ef6de4a0afc9ae3eaedcaa6e54431086222ad6c40f656b7a92c409255b4",
+  "elf_bytes": 3160,
+  "z3": "5.5.0",
+  "proof": {
+    "status": "proved",
+    "exits": 73,
+    "accepting_exits": 2,
+    "clock_calls": 1,
+    "return_data_calls": 2
+  },
+  "from_the_first_instruction": true,
+  "input_bytes_unconstrained": true,
+  "clock_result_and_fields_unconstrained": true,
+  "error_codes_and_return_data_included": true,
+  "products_of_the_last_rule_fit_in_64_bits": true,
+  "one_change_at_a_time": {
+    "read moved": {
+      "tried": 61,
+      "with_a_counterexample": 61,
+      "undecided": 0,
+      "still_proved_at": []
+    },
+    "jump removed": {
+      "tried": 92,
+      "with_a_counterexample": 73,
+      "undecided": 0,
+      "still_proved_at": [
+        198,
+        230,
+        233,
+        240,
+        243,
+        263,
+        292,
+        297,
+        300,
+        307,
+        310,
+        322,
+        327,
+        330,
+        337,
+        340,
+        354,
+        357,
+        362
+      ]
+    },
+    "constant changed": {
+      "tried": 109,
+      "with_a_counterexample": 99,
+      "undecided": 2,
+      "still_proved_at": [
+        230,
+        240,
+        297,
+        307,
+        327,
+        337,
+        357,
+        362
+      ]
+    }
+  },
+  "syscalls_proved": false,
+  "runtime_serialization_proved": false,
+  "compiler_proved": false,
+  "providers_authenticated": false
+}

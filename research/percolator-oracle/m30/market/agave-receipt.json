@@ -1,0 +1,55 @@
+{
+  "schema": "crust/percolator-m30-market-agave/v1",
+  "reference": "Agave 4.5.2 bank, one process, no network",
+  "reference_executable_sha256": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030",
+  "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "markets": [
+    {
+      "price_moves_to_percent": 170,
+      "funding_cap": 0,
+      "calls": 55,
+      "done": {
+        "refresh": 8,
+        "refused": 38,
+        "liquidate": 1,
+        "market": 8
+      },
+      "blocks_compared": 11,
+      "accounts_compared_per_block": 4
+    },
+    {
+      "price_moves_to_percent": 170,
+      "funding_cap": 1000,
+      "calls": 55,
+      "done": {
+        "refresh": 8,
+        "refused": 38,
+        "liquidate": 1,
+        "market": 8
+      },
+      "blocks_compared": 11,
+      "accounts_compared_per_block": 4
+    },
+    {
+      "price_moves_to_percent": 40,
+      "funding_cap": 1000,
+      "calls": 55,
+      "done": {
+        "refresh": 8,
+        "refused": 39,
+        "market": 8
+      },
+      "blocks_compared": 11,
+      "accounts_compared_per_block": 4
+    }
+  ],
+  "differences": 0,
+  "compared": [
+    "error",
+    "fee",
+    "compute units",
+    "every byte of the market and the three accounts"
+  ],
+  "signatures_checked": false,
+  "consensus": false
+}

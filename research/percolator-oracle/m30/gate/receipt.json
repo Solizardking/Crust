@@ -1,0 +1,732 @@
+{
+  "schema": "crust/percolator-m30-replay/v1",
+  "elf_bytes": 3160,
+  "elf_sha256": "69bf1ef6de4a0afc9ae3eaedcaa6e54431086222ad6c40f656b7a92c409255b4",
+  "source_sha256": "7d68397195e6ab82054203ae705662041dad150351bdb29bd192b9af7bfa6af3",
+  "runtime": "solders 0.29.0",
+  "cases": [
+    {
+      "case": "accepted",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "pyth: age -1",
+      "code": 7107,
+      "return_data": null,
+      "compute_units": 310
+    },
+    {
+      "case": "pyth: age 0",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000000d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "pyth: age 1",
+      "code": 7109,
+      "return_data": null,
+      "compute_units": 321
+    },
+    {
+      "case": "pyth: age 29",
+      "code": 7109,
+      "return_data": null,
+      "compute_units": 321
+    },
+    {
+      "case": "pyth: age 30",
+      "code": 7109,
+      "return_data": null,
+      "compute_units": 321
+    },
+    {
+      "case": "pyth: age 31",
+      "code": 7108,
+      "return_data": null,
+      "compute_units": 318
+    },
+    {
+      "case": "pyth: time 0",
+      "code": 7106,
+      "return_data": null,
+      "compute_units": 307
+    },
+    {
+      "case": "pyth: the same report again",
+      "code": 7109,
+      "return_data": null,
+      "compute_units": 321
+    },
+    {
+      "case": "pyth: a report older than the last one",
+      "code": 7109,
+      "return_data": null,
+      "compute_units": 321
+    },
+    {
+      "case": "pyth: the report after the last one",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "pyth: last time at its highest",
+      "code": 7109,
+      "return_data": null,
+      "compute_units": 321
+    },
+    {
+      "case": "pyth: another discriminator",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 58
+    },
+    {
+      "case": "pyth: 133 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "pyth: 135 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "pyth: empty",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "pyth: another address",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 34
+    },
+    {
+      "case": "pyth: another owner",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 46
+    },
+    {
+      "case": "pyth: owned by the other source's program",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 46
+    },
+    {
+      "case": "pyth: writable",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 9
+    },
+    {
+      "case": "pyth: executable",
+      "code": null,
+      "not_run": "LiteSVM refuses to hold such an account"
+    },
+    {
+      "case": "chainlink: age -1",
+      "code": 7207,
+      "return_data": null,
+      "compute_units": 357
+    },
+    {
+      "case": "chainlink: age 0",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000000d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "chainlink: age 1",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b00000000ffd1496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "chainlink: age 29",
+      "code": 7209,
+      "return_data": null,
+      "compute_units": 368
+    },
+    {
+      "case": "chainlink: age 30",
+      "code": 7209,
+      "return_data": null,
+      "compute_units": 368
+    },
+    {
+      "case": "chainlink: age 31",
+      "code": 7208,
+      "return_data": null,
+      "compute_units": 365
+    },
+    {
+      "case": "chainlink: time 0",
+      "code": 7206,
+      "return_data": null,
+      "compute_units": 354
+    },
+    {
+      "case": "chainlink: the same report again",
+      "code": 7209,
+      "return_data": null,
+      "compute_units": 368
+    },
+    {
+      "case": "chainlink: a report older than the last one",
+      "code": 7209,
+      "return_data": null,
+      "compute_units": 368
+    },
+    {
+      "case": "chainlink: the report after the last one",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "chainlink: last time at its highest",
+      "code": 7209,
+      "return_data": null,
+      "compute_units": 368
+    },
+    {
+      "case": "chainlink: another discriminator",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 85
+    },
+    {
+      "case": "chainlink: 247 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 21
+    },
+    {
+      "case": "chainlink: 249 bytes",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 21
+    },
+    {
+      "case": "chainlink: empty",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 21
+    },
+    {
+      "case": "chainlink: another address",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 61
+    },
+    {
+      "case": "chainlink: another owner",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 73
+    },
+    {
+      "case": "chainlink: owned by the other source's program",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 73
+    },
+    {
+      "case": "chainlink: writable",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 17
+    },
+    {
+      "case": "chainlink: executable",
+      "code": null,
+      "not_run": "LiteSVM refuses to hold such an account"
+    },
+    {
+      "case": "pyth: price 0",
+      "code": 7110,
+      "return_data": null,
+      "compute_units": 324
+    },
+    {
+      "case": "chainlink: price 0",
+      "code": 7210,
+      "return_data": null,
+      "compute_units": 371
+    },
+    {
+      "case": "pyth: price -1",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 107
+    },
+    {
+      "case": "chainlink: price -1",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 124
+    },
+    {
+      "case": "pyth: price lowest",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 107
+    },
+    {
+      "case": "chainlink: price lowest",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 124
+    },
+    {
+      "case": "pyth: price 99",
+      "code": 7110,
+      "return_data": null,
+      "compute_units": 324
+    },
+    {
+      "case": "chainlink: price 99",
+      "code": 7210,
+      "return_data": null,
+      "compute_units": 371
+    },
+    {
+      "case": "pyth: price above the ceiling",
+      "code": 7111,
+      "return_data": null,
+      "compute_units": 327
+    },
+    {
+      "case": "chainlink: price above the ceiling",
+      "code": 7211,
+      "return_data": null,
+      "compute_units": 374
+    },
+    {
+      "case": "pyth: price highest",
+      "code": 7111,
+      "return_data": null,
+      "compute_units": 327
+    },
+    {
+      "case": "chainlink: price highest",
+      "code": 7211,
+      "return_data": null,
+      "compute_units": 374
+    },
+    {
+      "case": "chainlink: price above 64 bits",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 124
+    },
+    {
+      "case": "chainlink: price at 2^63",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 126
+    },
+    {
+      "case": "chainlink: price lowest of 128 bits",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 124
+    },
+    {
+      "case": "pyth: time -1",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 112
+    },
+    {
+      "case": "pyth: time lowest",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 112
+    },
+    {
+      "case": "pyth: time highest",
+      "code": 7107,
+      "return_data": null,
+      "compute_units": 310
+    },
+    {
+      "case": "pyth: exponent -7",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 103
+    },
+    {
+      "case": "pyth: exponent 8",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 103
+    },
+    {
+      "case": "pyth: another feed",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 99
+    },
+    {
+      "case": "pyth: Partial",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 87
+    },
+    {
+      "case": "pyth: variant 2",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 87
+    },
+    {
+      "case": "pyth: unused byte set",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 105
+    },
+    {
+      "case": "pyth: confidence at 50 bps",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "pyth: confidence over 50 bps",
+      "code": 7113,
+      "return_data": null,
+      "compute_units": 351
+    },
+    {
+      "case": "pyth: confidence above the ceiling",
+      "code": 7112,
+      "return_data": null,
+      "compute_units": 330
+    },
+    {
+      "case": "pyth: confidence that wraps when multiplied",
+      "code": 7112,
+      "return_data": null,
+      "compute_units": 330
+    },
+    {
+      "case": "pyth: confidence highest",
+      "code": 7112,
+      "return_data": null,
+      "compute_units": 330
+    },
+    {
+      "case": "pyth: other fields may hold anything",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "chainlink: version 1",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 115
+    },
+    {
+      "case": "chainlink: state 0",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 117
+    },
+    {
+      "case": "chainlink: 8 decimals only: 6",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 119
+    },
+    {
+      "case": "chainlink: 8 decimals only: 9",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 119
+    },
+    {
+      "case": "chainlink: no live report",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 122
+    },
+    {
+      "case": "chainlink: several live reports",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 122
+    },
+    {
+      "case": "chainlink: live length over 8 bits",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 122
+    },
+    {
+      "case": "chainlink: time highest",
+      "code": 7207,
+      "return_data": null,
+      "compute_units": 357
+    },
+    {
+      "case": "chainlink: other fields may hold anything",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "prices: 1.00% apart, Pyth lower",
+      "code": 0,
+      "return_data": "2082fd050000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "prices: just over 1.00%, Pyth lower",
+      "code": 7023,
+      "return_data": null,
+      "compute_units": 403
+    },
+    {
+      "case": "prices: 1.00% apart, Pyth higher",
+      "code": 0,
+      "return_data": "2082fd050000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 530
+    },
+    {
+      "case": "prices: just over 1.00%, Pyth higher",
+      "code": 7023,
+      "return_data": null,
+      "compute_units": 404
+    },
+    {
+      "case": "prices: the same",
+      "code": 0,
+      "return_data": "00e1f5050000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "prices: both at the floor",
+      "code": 0,
+      "return_data": "010000000000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "prices: 101 and 100",
+      "code": 0,
+      "return_data": "010000000000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 530
+    },
+    {
+      "case": "prices: 102 and 100",
+      "code": 7023,
+      "return_data": null,
+      "compute_units": 404
+    },
+    {
+      "case": "prices: both at the ceiling",
+      "code": 0,
+      "return_data": "00e40b540200000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "prices: an odd sum",
+      "code": 0,
+      "return_data": "00e1f5050000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 530
+    },
+    {
+      "case": "halted by one",
+      "code": 7020,
+      "return_data": null,
+      "compute_units": 304
+    },
+    {
+      "case": "halted by the highest value",
+      "code": 7020,
+      "return_data": null,
+      "compute_units": 304
+    },
+    {
+      "case": "record writable",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 25
+    },
+    {
+      "case": "record not owned by the gate",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 134
+    },
+    {
+      "case": "record another tag",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 146
+    },
+    {
+      "case": "record empty",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 29
+    },
+    {
+      "case": "record one byte short",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 29
+    },
+    {
+      "case": "record one byte long",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 29
+    },
+    {
+      "case": "record new and all zero",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 146
+    },
+    {
+      "case": "an empty history",
+      "code": 0,
+      "return_data": "102c79040000000000d2496b0000000003d2496b000000000100000000000000",
+      "compute_units": 529
+    },
+    {
+      "case": "accounts: none",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "accounts: pyth",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "accounts: pyth, chainlink",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "accounts: chainlink, pyth, record",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "accounts: pyth, pyth, record",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 15
+    },
+    {
+      "case": "accounts: chainlink, chainlink, record",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 13
+    },
+    {
+      "case": "accounts: pyth, chainlink, chainlink",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 23
+    },
+    {
+      "case": "accounts: pyth, chainlink, record, record",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 5
+    },
+    {
+      "case": "instruction data that names a time",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 31
+    },
+    {
+      "case": "clock before 1970",
+      "code": 1,
+      "return_data": null,
+      "compute_units": 298
+    },
+    {
+      "case": "clock at 0",
+      "code": 7107,
+      "return_data": null,
+      "compute_units": 310
+    }
+  ],
+  "random_calls": 6000,
+  "random_answers": {
+    "0": 717,
+    "1": 221,
+    "7020": 169,
+    "7023": 336,
+    "7107": 214,
+    "7108": 997,
+    "7109": 962,
+    "7110": 149,
+    "7111": 1051,
+    "7112": 5,
+    "7113": 295,
+    "7207": 71,
+    "7208": 299,
+    "7209": 340,
+    "7210": 67,
+    "7211": 107
+  },
+  "random_most_compute_units": 530,
+  "differences": 0,
+  "recorded_mainnet": {
+    "record_sha256": "2e2055852abe1e053ea24c23583a0c42003b922aca331ffe642b572905598b55",
+    "network": "mainnet",
+    "servers": 1,
+    "reads": 100,
+    "missed_reads": 0,
+    "seconds": 595,
+    "age_seconds": {
+      "pyth": {
+        "least": 2,
+        "middle": 27,
+        "most": 52,
+        "reads_at_most_30": 57
+      },
+      "chainlink": {
+        "least": 2,
+        "middle": 90,
+        "most": 182,
+        "reads_at_most_30": 14
+      }
+    },
+    "reads_with_both_at_most_30": 8,
+    "answers": {
+      "0": 3,
+      "7108": 43,
+      "7109": 9,
+      "7208": 45
+    },
+    "prices_accepted": 3,
+    "most_apart_bps": 15.52
+  },
+  "accounts_changed": 0,
+  "accounts_seeded_by_the_test": true,
+  "clock_failure_reached": false,
+  "signatures_checked": false,
+  "chainlink_states_a_confidence": false,
+  "market_integration": false,
+  "settlement_eligible": false
+}
