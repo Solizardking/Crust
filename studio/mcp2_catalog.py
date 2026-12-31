@@ -11,6 +11,7 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 import urllib.error
@@ -326,7 +327,7 @@ def _market(seen: dict, now: datetime | None = None) -> dict:
         stated = _whole(market["price_age_seconds"])
         waited = ((now or datetime.now(timezone.utc)) - datetime.fromisoformat(data["checked_at"].replace("Z", "+00:00"))).total_seconds()
         if stated is not None and waited >= -2 and market["status"] == "open":
-            age = stated + max(0, int(waited))
+            age = stated + max(0, math.ceil(waited))  # rounded up, so 30.9 is never shown or judged as 30
     except (KeyError, TypeError, ValueError, AttributeError):
         pass
     if age is not None and age <= STALE_GUARD_SECONDS:

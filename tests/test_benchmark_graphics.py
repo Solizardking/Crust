@@ -72,7 +72,7 @@ class Graphics(unittest.TestCase):
     def test_every_site_image_exists(self):
         for page in (ROOT / "site").glob("*.html"):
             for src in re.findall(r'<img[^>]* src="([^"]+)"', page.read_text(encoding="utf-8")):
-                self.assertTrue((ROOT / "site" / src).is_file(), f"{page.name}: {src}")
+                self.assertTrue((ROOT / "site" / src.lstrip("/")).is_file(), f"{page.name}: {src}")
 
 
 if __name__ == "__main__":

@@ -129,6 +129,7 @@ class MarketAge(unittest.TestCase):
     def test_the_wait_counts_too(self):
         self.assertEqual((self.look(5)["status"], self.look(5)["age_seconds"]), ("observed_fresh", 15))
         self.assertEqual(self.look(20)["status"], "observed_fresh")
+        self.assertEqual(self.look(20, checked="2026-12-31T12:00:29.999999Z")["status"], "stale_or_unknown")
         self.assertEqual((self.look(21)["status"], self.look(21)["age_seconds"]), ("stale_or_unknown", 31))
 
     def test_no_guessing(self):
