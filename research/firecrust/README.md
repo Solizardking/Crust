@@ -37,6 +37,10 @@ python3 research/firecrust/scripts/test_parity.py
 python3 research/firecrust/scripts/run_benchmarks.py /tmp/firecrust_bench.json
 ```
 
+## Deployment & Security Status (Local-Only)
+- **Local-only:** FireCrust stays **local-only** (CLI + loopback `serve` bound to `127.0.0.1`/`::1` only) pending independent security review. No public network exposure, hosted service, or production deployment-readiness claims are made.
+- **DNS pinning & streaming caps:** Every HTTP/HTTPS fetch resolves DNS **once** per hop, validates every returned IP (rejecting mixed public/private sets, non-canonical decimal/octal/hex/shorthand IP literals, IPv4-mapped/compatible IPv6, NAT64, link-local, and cloud metadata ranges), and pins the exact validated `SocketAddr` in `ureq` while preserving hostname SNI and `Host` headers. Response bodies enforce byte (including decompressed gzip) and wall-clock time caps while streaming.
+
 ## Security Defaults
 - Offline or public-only by default; cloud fallback is **off** by default.
 - Rejects non-HTTP(S) schemes, embedded credentials, secret-bearing query params, and private/loopback/link-local/CGNAT/reserved IPs on every DNS resolution and redirect hop.
