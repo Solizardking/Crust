@@ -2,6 +2,8 @@
 
 **Crust now replays Fang's 60 synthetic blocks in about 14 seconds. The Python version of [M1](M1-CRUST.md) took 312.** Both ran on the same kind of 4 shared processors. Every check of the Python version is still there, and all 60 state hashes and compute units are those of stock Agave 4.5.1.
 
+This page is about the first version. [CRUST-SIGNATURES.md](CRUST-SIGNATURES.md) makes the signatures faster.
+
 | | |
 |---|---|
 | State hash and compute units | the same as Agave for 60 of 60 blocks, 852,864,580 units |
