@@ -1,0 +1,36 @@
+// Negative control fixture: missing the spending limit check.
+// Crust's Z3 proof gate MUST refuse this program.
+program agent_budget;
+
+account Budget {
+    owner: key,
+    agent: key,
+    limit: u64,
+    spent: u64,
+
+    always spent <= limit;
+    always owner == old(owner);
+}
+
+instruction open(budget: new Budget, owner: signer, agent: key, limit: u64) {
+    budget.owner = owner;
+    budget.agent = agent;
+    budget.limit = limit;
+    ensure budget.spent == 0;
+}
+
+instruction spend(budget: mut Budget, agent: signer, amount: u64) {
+    require agent == budget.agent;
+    require amount > 0;
+    // Deliberately omitted: require amount <= budget.limit - budget.spent;
+    budget.spent = budget.spent + amount;
+    ensure budget.spent == old(budget.spent) + amount;
+    ensure budget.limit == old(budget.limit);
+}
+
+instruction set_limit(budget: mut Budget, owner: signer, limit: u64) {
+    require owner == budget.owner;
+    require limit >= budget.spent;
+    budget.limit = limit;
+    ensure budget.spent == old(budget.spent);
+}

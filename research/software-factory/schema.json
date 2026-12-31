@@ -1,0 +1,403 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crust.trade/schemas/software-factory/v1",
+  "title": "Crust Solana Software Factory Schemas (M0/M1)",
+  "description": "Versioned job manifest (crust/factory-job/v1) and proof passport (crust/factory-passport/v1) reusing crust/lean-client-evidence/v1 status vocabulary and fail-closed anti-elevation.",
+  "$defs": {
+    "sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "relativePath": {
+      "type": "string",
+      "pattern": "^(?!.*(?:^|/)\\.\\.?(?:/|$))[A-Za-z0-9_.-]+(?:/[A-Za-z0-9_.-]+)*$"
+    },
+    "evidenceStatus": {
+      "type": "string",
+      "enum": [
+        "observed",
+        "trusted_rpc",
+        "locally_replayed",
+        "independently_matched",
+        "kernel_checked",
+        "authenticated",
+        "unsupported",
+        "blocked",
+        "not_run"
+      ]
+    },
+    "gateVerdict": {
+      "type": "string",
+      "enum": [
+        "passed",
+        "refused",
+        "failed",
+        "unresolved",
+        "unsupported",
+        "not_run",
+        "blocked"
+      ]
+    },
+    "pipelineState": {
+      "type": "string",
+      "enum": [
+        "IDEA",
+        "SPECIFIED",
+        "PLAN_REVIEWED",
+        "BUILD_QUEUED",
+        "BUILT",
+        "CHECKED",
+        "REFERENCE_REPLAYED",
+        "INDEPENDENT_REVIEWED",
+        "RELEASE_CANDIDATE",
+        "OWNER_RELEASE_REVIEW",
+        "refused",
+        "failed",
+        "unresolved",
+        "unsupported",
+        "cancelled",
+        "blocked",
+        "superseded"
+      ]
+    },
+    "factoryJobV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "job_id",
+        "mode",
+        "template",
+        "source",
+        "spec_path",
+        "spec_sha256",
+        "toolchain",
+        "policy",
+        "deliverables",
+        "gates"
+      ],
+      "properties": {
+        "schema": {
+          "const": "crust/factory-job/v1"
+        },
+        "job_id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{1,63}$"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "offline"
+          ]
+        },
+        "template": {
+          "type": "string",
+          "enum": [
+            "agent-budget"
+          ]
+        },
+        "source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "repository",
+            "commit",
+            "tree_sha",
+            "program_path",
+            "program_sha256"
+          ],
+          "properties": {
+            "repository": {
+              "type": "string",
+              "minLength": 3
+            },
+            "commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "tree_sha": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "program_path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "program_sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "network_target": {
+              "type": "string",
+              "enum": [
+                "devnet",
+                "mainnet",
+                "both"
+              ]
+            }
+          }
+        },
+        "spec_path": {
+          "$ref": "#/$defs/relativePath"
+        },
+        "spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "lean_model": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256",
+            "theorems",
+            "allowed_axioms"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            },
+            "theorems": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "minItems": 1
+            },
+            "allowed_axioms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "fixtures": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "path",
+            "sha256"
+          ],
+          "properties": {
+            "path": {
+              "$ref": "#/$defs/relativePath"
+            },
+            "sha256": {
+              "$ref": "#/$defs/sha256"
+            }
+          }
+        },
+        "toolchain": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "crust_commit",
+            "lean_version",
+            "z3_version",
+            "agave_commit"
+          ],
+          "properties": {
+            "crust_commit": {
+              "type": "string",
+              "pattern": "^[0-9a-f]{40}$"
+            },
+            "lean_version": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "z3_version": {
+              "type": "string"
+            },
+            "agave_commit": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          }
+        },
+        "policy": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "network",
+            "allow_sign",
+            "allow_broadcast",
+            "max_cpu_seconds",
+            "max_log_bytes"
+          ],
+          "properties": {
+            "network": {
+              "const": "off"
+            },
+            "allow_sign": {
+              "const": false
+            },
+            "allow_broadcast": {
+              "const": false
+            },
+            "max_cpu_seconds": {
+              "type": "integer",
+              "minimum": 5,
+              "maximum": 600
+            },
+            "max_log_bytes": {
+              "type": "integer",
+              "minimum": 4096,
+              "maximum": 2097152
+            }
+          }
+        },
+        "deliverables": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "program",
+              "idl",
+              "client",
+              "proof_receipt",
+              "model_receipt",
+              "runtime_receipt"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "gates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "source_pinned",
+              "bytecode_checked",
+              "model_checked",
+              "reference_replayed",
+              "independent_review"
+            ]
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        }
+      }
+    },
+    "factoryPassportV1": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "evidence_vocabulary_schema",
+        "job_id",
+        "job_sha256",
+        "policy_sha256",
+        "state",
+        "release_candidate",
+        "source",
+        "spec_sha256",
+        "artifacts",
+        "gates",
+        "executable_proof",
+        "model_proof",
+        "runtime_replay",
+        "independent_review",
+        "human_approval",
+        "event_chain_head_sha256",
+        "refusal_grounds",
+        "verification_commands",
+        "limits",
+        "content_sha256",
+        "environment_evidence"
+      ],
+      "properties": {
+        "schema": {
+          "const": "crust/factory-passport/v1"
+        },
+        "evidence_vocabulary_schema": {
+          "const": "crust/lean-client-evidence/v1"
+        },
+        "job_id": {
+          "type": "string"
+        },
+        "job_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "policy_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "state": {
+          "$ref": "#/$defs/pipelineState"
+        },
+        "release_candidate": {
+          "type": "boolean"
+        },
+        "source": {
+          "type": "object"
+        },
+        "spec_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "artifacts": {
+          "type": "object"
+        },
+        "gates": {
+          "type": "object"
+        },
+        "executable_proof": {
+          "type": "object"
+        },
+        "model_proof": {
+          "type": "object"
+        },
+        "runtime_replay": {
+          "type": "object"
+        },
+        "independent_review": {
+          "type": "object"
+        },
+        "human_approval": {
+          "type": [
+            "object",
+            "null"
+          ]
+        },
+        "event_chain_head_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "refusal_grounds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "verification_commands": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "limits": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "minItems": 1
+        },
+        "content_sha256": {
+          "$ref": "#/$defs/sha256"
+        },
+        "environment_evidence": {
+          "type": "object"
+        }
+      }
+    }
+  }
+}
