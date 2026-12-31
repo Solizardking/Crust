@@ -18,6 +18,8 @@ Independent, proof-oriented, strictly read-only epoch-stake verification layer f
 - **S3 — Observer / Lean Client / SDK Shadow Integration & Offline Vote-Intent Safety**:
   - `epoch_stakes/shadow.py`: read-only local-replay vs. RPC PDA comparator, multi-RPC conflict & stalled-RPC alerts, honest HTML preview, bounded read-only backoff, and 5 read-only MCP/SDK tools (refusing any write/signing tool).
   - `epoch_stakes/vote_intent.py`: strictly offline unsigned TowerBFT vote-intent engine (doubling lockouts, root progression, fork ancestry, duplicate/equivocation/replay refusal, epoch turnover) backed by a hash-chained `fsync` durable WAL with fail-closed corruption detection.
+  - `tower_parity.py` + `agave/`: that tower against Agave's own rule (`solana-vote-program` 4.5.2), after every one of 240,000 made-up votes ([receipt](tower-parity-receipt.json)). It does not cover the 2/3 threshold or the switch proof, which the engine does not have, nor where a slot's ancestors come from: the caller states them.
+  - The WAL refuses a record that is cut off. Whole records missing from its end leave a chain that is right in itself, so the engine takes `expected_tip`, a hash that has to be kept somewhere else.
 - **S4 — Fair Local Host Benchmarks**:
   - `benchmarks/bench_epoch_stakes.py` & `benchmark-results.json`: matched host decode+verify cold/median/p95/p99 wall-clock and peak memory across `n=10, 100, 1000` (explicitly separated from on-chain SBF `Update` CU).
 
@@ -38,5 +40,8 @@ python3 -m unittest discover -s research/epoch-stakes/tests -v
 (cd research/epoch-stakes/lean && lake build && lake env lean CrustEpochStakes/CheckAxioms.lean)
 python3 research/epoch-stakes/benchmarks/bench_epoch_stakes.py
 python3 research/epoch-stakes/replay.py
+# optional, with Rust: the tower against Agave's own rule
+cargo build --release --locked --manifest-path research/epoch-stakes/agave/Cargo.toml --target-dir /tmp/tower
+python3 research/epoch-stakes/tower_parity.py --reference /tmp/tower/release/crust-epoch-stakes-tower-reference
 (cd research/epoch-stakes && sha256sum -c SHA256SUMS)
 ```
