@@ -84,6 +84,14 @@ CAPABILITY_CATALOG = [
         "notes": "Committed Z3 sBPF receipts and pinned Lean theorem sources; abstract model proof != compiled ELF proof.",
     },
     {
+        "id": "proof-passports",
+        "category": "verification",
+        "network": "none; recorded public evidence",
+        "components": [],
+        "tools": ["crust_passport_search", "crust_passport_get", "crust_passport_verify", "crust_passport_receipt", "crust_passport_reproduce_plan", "crust_passport_card"],
+        "notes": "Read-only canonical passport evidence and hash-checked card previews. No proof execution or NFT issuance.",
+    },
+    {
         "id": "verification-jobs",
         "category": "verification",
         "network": "none",

@@ -580,6 +580,48 @@
    "read_only": true,
    "metered": false,
    "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_passport_search",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "a84b325d95d87794e37adf87bb696352704b8a6ab15eb2d2200086a87124685c"
+  },
+  {
+   "name": "crust_passport_get",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  },
+  {
+   "name": "crust_passport_verify",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  },
+  {
+   "name": "crust_passport_receipt",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "444e828486eb608a7e6abcef563ec53da063c1c44ce57d2aeedd3ae811301a66"
+  },
+  {
+   "name": "crust_passport_reproduce_plan",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  },
+  {
+   "name": "crust_passport_card",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
   }
  ]
 }

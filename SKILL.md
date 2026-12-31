@@ -226,6 +226,12 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_verify_prepare` | Local Studio only: record a verification job for a curated target. No worker is connected yet, so nothing is run or checked. |
 | `crust_verify_job_status` | Local Studio only: read one of your verification jobs. A queued job has checked nothing. |
 | `crust_verify_artifact` | Local Studio only: read the recorded request of one of your verification jobs. It is not a proof. |
+| `crust_passport_search` | Search canonical Proof Explorer records. Status is recorded evidence, not a fresh proof or live claim. |
+| `crust_passport_get` | Get one exact passport, claims, assumptions, receipts and limitations by full ID. |
+| `crust_passport_verify` | Rehash the canonical identity and referenced public receipt bytes. Does NOT rerun the proof. |
+| `crust_passport_receipt` | Get a verified receipt download URL and hash from this active passport; never accepts paths or URLs. |
+| `crust_passport_reproduce_plan` | Get pinned source and recorded reproduction commands for review and execution in your own isolated environment. Never executes commands. |
+| `crust_passport_card` | Get the canonical Metaplex card preview, verifying exact metadata/art bytes. No mint, ownership or live-chain certification. |
 | `crust_index_status` | Read-only status, covered slot range, dataset Merkle root, excluded simulation count, and honest limitations for the Crust Lean Indexer. |
 | `crust_index_get_block` | Fetch an indexed block by slot with Merkle inclusion witness, distinguishing indexed vs slot_skip_gap vs outside_covered_range. |
 | `crust_index_get_transaction` | Fetch an indexed transaction by 64-byte lowercase hex signature with block inclusion witness, or report excluded simulation refusal / missing. |
