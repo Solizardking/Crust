@@ -1,14 +1,19 @@
 """CV-17 syscall parity lane: sol_get_sysvar, sol_set_return_data, sol_get_return_data.
 
-Adds 3 Agave 4.5.2 syscalls (bringing CV-16/17 coverage from 20/44 to 23/44) without
-modifying frozen CV-16/17 receipts. Rules follow pinned Agave 4.5.2 (Apache-2.0); no code copied.
+Provides an explicit, immutable per-runtime syscall registry adding 3 Agave 4.5.2 syscalls
+(bringing CV-17 coverage from 20/44 to 23/44) without mutating research.cv16.syscalls.RUN
+or frozen CV-16 receipts. Rules follow pinned Agave 4.5.2 (Apache-2.0); no code copied.
 
 Also provides restore_compute_budget reconciling #1222 snapshot restore & trailing-byte
 semantics into the canonical research.cv17.compute_budget.ComputeBudgetBank.
 """
+from contextlib import contextmanager
+from types import MappingProxyType
+
 from crust_sdk.app import address, address_bytes
 from research.cv14.m1.bank import Account, Config, Unsupported
-from research.cv16 import syscalls, sysvars
+from research.cv16 import invoke as _cv16_invoke, syscalls, sysvars
+from research.cv16.bank import Bank as CV16Bank
 
 MAX_RETURN_DATA = 1024
 SYSVAR_OK, SYSVAR_OOB, SYSVAR_NOT_FOUND = 0, 1, 2
@@ -70,16 +75,49 @@ def sol_get_return_data(m):
     return actual
 
 
+CV17_EXTRA_SYSCALL_NAMES = (
+    "sol_get_sysvar",
+    "sol_set_return_data",
+    "sol_get_return_data",
+)
+
+CV17_EXTRA_SYSCALLS = MappingProxyType({
+    syscalls.identifier("sol_get_sysvar"): sol_get_sysvar,
+    syscalls.identifier("sol_set_return_data"): sol_set_return_data,
+    syscalls.identifier("sol_get_return_data"): sol_get_return_data,
+})
+
+# Explicit immutable CV-17 runtime syscall registry (20 CV-16 + 3 CV-17 = 23/44).
+CV17_SYSCALL_REGISTRY = MappingProxyType({**syscalls.RUN, **CV17_EXTRA_SYSCALLS})
+
+
+def cv17_syscall_registry():
+    """Return the immutable CV-17 syscall registry without mutating cv16.syscalls.RUN."""
+    return CV17_SYSCALL_REGISTRY
+
+
 def register_syscalls():
-    """Register sol_get_sysvar, sol_set_return_data, sol_get_return_data in cv16.syscalls.RUN."""
-    added = {
-        "sol_get_sysvar": sol_get_sysvar,
-        "sol_set_return_data": sol_set_return_data,
-        "sol_get_return_data": sol_get_return_data,
-    }
-    for name, fn in added.items():
-        syscalls.RUN[syscalls.identifier(name)] = fn
-    return tuple(added)
+    """Return the CV-17 parity syscall names (no longer mutates cv16.syscalls.RUN)."""
+    return CV17_EXTRA_SYSCALL_NAMES
+
+
+@contextmanager
+def use_cv17_syscalls():
+    """Temporarily bind the immutable CV-17 syscall registry for a single execution scope."""
+    prev = syscalls.RUN
+    syscalls.RUN = CV17_SYSCALL_REGISTRY
+    try:
+        yield CV17_SYSCALL_REGISTRY
+    finally:
+        syscalls.RUN = prev
+
+
+class CV17ParityBank(CV16Bank):
+    """CV-17 bank executing under the explicit immutable 23-syscall registry."""
+
+    def one(self, work, ins, signers, writable, left, above=None):
+        with use_cv17_syscalls():
+            return super().one(work, ins, signers, writable, left, above)
 
 
 def restore_compute_budget(cls, saved):
@@ -94,6 +132,3 @@ def restore_compute_budget(cls, saved):
     if bank.digest() != saved["state_sha256"]:
         raise ValueError("the snapshot does not match its digest")
     return bank
-
-
-register_syscalls()

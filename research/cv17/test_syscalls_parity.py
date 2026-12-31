@@ -10,6 +10,7 @@ from research.cv14.m1.replay import SOL, name
 from research.cv14.m4 import replay as m4
 from research.cv16 import syscalls, sysvars
 from research.cv16.bank import Bank
+from research.cv17.syscalls_parity import CV17ParityBank, cv17_syscall_registry
 from research.cv17 import clock_reference as ref
 from research.cv17.compute_budget import COMPUTE_BUDGET, ComputeBudgetBank, parse_budget
 from research.cv17.syscalls_parity import (
@@ -50,10 +51,12 @@ class SyscallsParityTests(unittest.TestCase):
     def test_three_syscalls_registered_reaching_23_of_44(self):
         added = register_syscalls()
         self.assertEqual(len(added), 3)
+        reg = cv17_syscall_registry()
         for n in added:
-            self.assertIn(syscalls.identifier(n), syscalls.RUN)
-        registered = [n for n in syscalls.NAMES if syscalls.identifier(n) in syscalls.RUN]
-        self.assertGreaterEqual(len(registered), 23)
+            self.assertIn(syscalls.identifier(n), reg)
+            self.assertNotIn(syscalls.identifier(n), syscalls.RUN)
+        registered = [n for n in syscalls.NAMES if syscalls.identifier(n) in reg]
+        self.assertEqual(len(registered), 23)
 
     def test_sol_get_sysvar_clock_ok_oob_not_found_and_missing(self):
         clk_id = address_bytes(sysvars.CLOCK)
@@ -86,7 +89,7 @@ class SyscallsParityTests(unittest.TestCase):
         payer = name("sp-payer")
         p_ok, p_oob, p_nf = name("sp-ok"), name("sp-oob"), name("sp-nf")
         clk_data = sysvars.clock(4, 1798657147, 0, 1, 1798657149)
-        bank = Bank({payer: Account(5 * SOL)}, m4.CONFIG, {p_ok: prog_ok, p_oob: prog_oob, p_nf: prog_nf}, {sysvars.CLOCK: clk_data})
+        bank = CV17ParityBank({payer: Account(5 * SOL)}, m4.CONFIG, {p_ok: prog_ok, p_oob: prog_oob, p_nf: prog_nf}, {sysvars.CLOCK: clk_data})
 
         out_ok = bank.execute(Transaction(payer, (Instruction(p_ok, (), b""),)))
         self.assertEqual((out_ok.status, out_ok.error), ("processed", None))
@@ -97,7 +100,7 @@ class SyscallsParityTests(unittest.TestCase):
         out_nf = bank.execute(Transaction(payer, (Instruction(p_nf, (), b""),)))
         self.assertEqual((out_nf.status, out_nf.error), ("failed", f"InstructionError(0, Custom({SYSVAR_NOT_FOUND}))"))
 
-        bank_no_clk = Bank({payer: Account(5 * SOL)}, m4.CONFIG, {p_ok: prog_ok})
+        bank_no_clk = CV17ParityBank({payer: Account(5 * SOL)}, m4.CONFIG, {p_ok: prog_ok})
         with self.assertRaisesRegex(Unsupported, "sysvar that this bank does not have"):
             bank_no_clk.execute(Transaction(payer, (Instruction(p_ok, (), b""),)))
 
@@ -120,7 +123,7 @@ class SyscallsParityTests(unittest.TestCase):
             _exit(),
         ]])
         payer, p_rw, p_big = name("rd-payer"), name("rd-rw"), name("rd-big")
-        bank = Bank({payer: Account(5 * SOL)}, m4.CONFIG, {p_rw: prog_rw, p_big: prog_big})
+        bank = CV17ParityBank({payer: Account(5 * SOL)}, m4.CONFIG, {p_rw: prog_rw, p_big: prog_big})
 
         out_rw = bank.execute(Transaction(payer, (Instruction(p_rw, (), b""),)))
         self.assertEqual((out_rw.status, out_rw.error), ("failed", "InstructionError(0, Custom(5))"))

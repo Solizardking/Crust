@@ -10,6 +10,7 @@ import struct
 
 from research.cv14.m1.bank import Unsupported
 from research.cv16 import instructions as isa, sbpf, syscalls
+from research.cv17.syscalls_parity import cv17_syscall_registry
 from research.cv16.syscalls import FAILED, Fault
 from research.cv17 import syscalls_parity as _  # ensure 23/44 syscalls registered
 
@@ -100,7 +101,7 @@ def load_v0(elf: bytes):
                 pc_idx = (r_offset - text_off) // 8
                 if st_shndx == 0:
                     h = syscalls.identifier(sym_name)
-                    if h not in syscalls.RUN:
+                    if h not in cv17_syscall_registry():
                         raise Unsupported(f"unregistered sBPF v0 syscall {sym_name}")
                     rel_calls[pc_idx] = ("syscall", h)
                 else:
@@ -222,7 +223,7 @@ def run_v0(elf: bytes, regions, limit=sbpf.MAX_UNITS, growth=None, frame=None):
             if rel is not None and rel[0] == "syscall":
                 h = rel[1]
                 machine = syscalls.Machine(lambda n: reg[n], find, limit - units, frame)
-                reg[0] = (syscalls.RUN[h](machine) or 0) & U64
+                reg[0] = (cv17_syscall_registry()[h](machine) or 0) & U64
                 units = limit - machine.left
             elif rel is not None and rel[0] == "internal":
                 if len(frames) + 1 >= DEPTH:
@@ -238,10 +239,10 @@ def run_v0(elf: bytes, regions, limit=sbpf.MAX_UNITS, growth=None, frame=None):
                 pc = cur_pc + 1 + imm
             else:
                 h = imm & U32
-                if h not in syscalls.RUN:
+                if h not in cv17_syscall_registry():
                     raise Unsupported(f"unregistered sBPF v0 syscall hash {h:#x}")
                 machine = syscalls.Machine(lambda n: reg[n], find, limit - units, frame)
-                reg[0] = (syscalls.RUN[h](machine) or 0) & U64
+                reg[0] = (cv17_syscall_registry()[h](machine) or 0) & U64
                 units = limit - machine.left
         elif op == 0x8D:  # callx (sBPF v0: target vaddr in register imm&15)
             target_reg = imm & 15
