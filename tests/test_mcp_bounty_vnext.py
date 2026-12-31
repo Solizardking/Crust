@@ -71,15 +71,16 @@ class CompatibilityTests(Base):
     def test_existing_tools_still_registered_and_read_only(self):
         names = set(toolchain.TOOL_NAMES)
         self.assertTrue(EXISTING_TOOLCHAIN <= names)
-        self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS | M2_TOOLS | AMM_TOOLS)
+        MCP2_P0_TOOLS = {"crust_capabilities", "crust_stack_status", "crust_epoch_stakes_evidence", "crust_ecosystem_discovery"}
+        self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS | M2_TOOLS | AMM_TOOLS | MCP2_P0_TOOLS)
         self.assertEqual(len(EXISTING_TOOLCHAIN), 24)
-        self.assertEqual(len(toolchain.TOOL_NAMES), 46)
+        self.assertEqual(len(toolchain.TOOL_NAMES), 50)
         for tool in toolchain.TOOLS:
             self.assertTrue(tool["annotations"]["readOnlyHint"], tool["name"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"], tool["name"])
         hub_names = {t["name"] for t in hub.MCP_TOOLS}
         self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 6)  # hosted tools/list = toolchain + 5 hub + faucet
-        self.assertEqual(len(hub_names), 52)
+        self.assertEqual(len(hub_names), 56)
         self.assertIn("crust_faucet_claim", hub_names)
 
     def test_existing_schemas_unchanged(self):
