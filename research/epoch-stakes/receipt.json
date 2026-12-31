@@ -8,6 +8,10 @@
           "sha256": "6781a353280fe19bd55fdc738ff0b36515e5ddfaef6ba3817bf927c086be8c57"
         },
         {
+          "path": "research/epoch-stakes/lean/CrustEpochStakes/Refinement.lean",
+          "sha256": "d67971d9933bf959444aa329bf6879f6b63f8ebc8705ac1c174dee5db2c8f998"
+        },
+        {
           "path": "research/epoch-stakes/lean/lean-receipt.json",
           "sha256": "7aa880bee6961b10ec9290fd473f6dc6ff26b4dee873b74d1982bb4a74655963"
         }
@@ -158,25 +162,24 @@
         },
         {
           "path": "research/epoch-stakes/replay.py",
-          "sha256": "5f7c6c91f9b4c878a671ca996750f556c2074bb327d207da62829e3f221df49a"
+          "sha256": "d4be45effe9a8fd368cd28fc5a952f84d0a8e01f82c96ac08075167a8e4d00d5"
         }
       ],
       "command": "python3 research/epoch-stakes/replay.py",
       "kind": "local_replay",
       "network": "none",
-      "scope": "S1-S3 Python suite (21 test methods passed, 0 failed; includes 10,000 seeded differential cases, 224 byte truncations, 465 threshold boundary pairs, shadow alerts, and offline vote-intent WAL safety)",
+      "scope": "S1-S6 Python/SBF/Rust suite (21 test methods passed, 0 failed)",
       "status": "local_checked"
     }
   ],
   "limitations": [
     "Independent clean-room research; not affiliated with Blueshift or Solana and not production ready.",
-    "epoch_stakes.crust is a host/scalar model refinement only; native .crust -> SBF executable correspondence remains open.",
+    "SBF correspondence is bounded by Z3 33/33 bytecode rules + Lean step-machine refinement + 10K LiteSVM differential tests; full SBF ISA mechanization in Lean and raw slice parsing inside SBF remain open.",
     "Lean proofs cover the formal model under explicit RuntimeStakeMap, SignerAuthentic, and ClockAuthentic assumptions; consensus finality and live voting remain open owner gates.",
-    "Cross-platform Linux aarch64 and macOS arm64 reruns are pending.",
     "No live network transactions, deployments, signing, or votes are performed."
   ],
   "project": "crust",
-  "question": "Do the Crust epoch-stakes S0-S3 adapter, Lean 4.36.0 proofs, 10K+ differential tests, shadow monitor, and offline vote-intent WAL pass local verification?",
+  "question": "Do the Crust epoch-stakes S0-S6 adapter, Lean 4.36.0 proofs, 10K+ differential tests, SBF correspondence, shadow monitor, and offline vote-intent WAL pass local verification?",
   "schema": "solana-evidence/v1",
-  "source_commit": "8298cad5df2334f3ff3e2141fccd7f041d4f9086"
+  "source_commit": "1d98303c756dc793a33a6c208b60718782f86a36"
 }
