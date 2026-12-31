@@ -116,7 +116,7 @@ class Operator:
         traders = [(Public(names[side]), Public(names[f"{side}_book"]), None) for side in ("long", "short")] + [(link.payer, Public(names["keeper"]), None)]
         self.desk = positions.Desk(link, Pubkey.from_string(names["program"]), Pubkey.from_string(names["market"]), Pubkey.from_string(names["mint"]), traders)
         self.fees = fees
-        self.fee_cursor = 0
+        self.fee_cursor, self.folded = 0, None
 
     @property
     def spent(self):
@@ -231,6 +231,9 @@ class Operator:
     def round(self):
         """Cranks until a trade would pass. Returns what a trade got before and after, and why it stopped early, if it did."""
         self.reconcile()
+        if self.folded != self.fees.today():
+            self.fees.fold()
+            self.folded = self.fees.today()
         before = now = self.would_pass()
         turn = 0
         for _ in range(MAX_ITERATIONS):
@@ -322,10 +325,16 @@ def main():
         parser.error(str(error))
     if (args.initial_reserved_today is None) != (args.initial_reserved_day is None):
         parser.error("migration amount and UTC day must be supplied together")
-    if args.initial_reserved_day is not None and args.initial_reserved_day != Fees.today():
-        parser.error("migration UTC day changed: owner reconciliation required")
     existing = (args.data / "wallet.json").exists()
     journal = args.data / "fees.sqlite3"
+    if args.initial_reserved_day is not None and existing and journal.exists():
+        # The host starts the same command again after a crash. If the journal began with exactly this carry-in, nothing is left to apply.
+        fees = Fees(journal, GENESIS + ":" + str(wallet(args.data).pubkey()), MOST_A_DAY)
+        if fees.carried(args.initial_reserved_day, args.initial_reserved_today):
+            args.initial_reserved_today = args.initial_reserved_day = None
+        fees.close()
+    if args.initial_reserved_day is not None and args.initial_reserved_day != Fees.today():
+        parser.error("migration UTC day changed: owner reconciliation required")
     if journal.exists() and not existing:
         parser.error("fee journal exists but wallet is missing; owner recovery required")
     if journal.exists() and args.initial_reserved_today is not None:

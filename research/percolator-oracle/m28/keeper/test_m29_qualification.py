@@ -47,6 +47,7 @@ class M29Qualification(unittest.TestCase):
         self.assertTrue(path.exists())
         self.assertEqual(path.read_bytes(), before_bytes)
 
+    @unittest.skipIf(os.geteuid() == 0, "root writes to a read-only folder too")
     def test_unavailable_readonly_storage_refuses_cleanly(self):
         ro = self.root / "readonly"
         ro.mkdir()
