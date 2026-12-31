@@ -1,0 +1,157 @@
+{
+ "schema": "crust/passport-runs/v1",
+ "runs": [
+  {
+   "key": "hello",
+   "evidence_sha256": "cef82de68c9ce7a7dbbb3fd5ac4e7805876f10ca9cd58f7052659a9d29b2ed33",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.programs hello",
+   "tool": "z3 5.5.0",
+   "found": "Same bytes, claim, verdict and paths."
+  },
+  {
+   "key": "counter",
+   "evidence_sha256": "cef82de68c9ce7a7dbbb3fd5ac4e7805876f10ca9cd58f7052659a9d29b2ed33",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.programs counter",
+   "tool": "z3 5.5.0",
+   "found": "Same bytes, claim, verdict and paths. The checker now needs fewer solver questions than the receipt lists."
+  },
+  {
+   "key": "checked-debit",
+   "evidence_sha256": "cef82de68c9ce7a7dbbb3fd5ac4e7805876f10ca9cd58f7052659a9d29b2ed33",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.programs checked-debit",
+   "tool": "z3 5.5.0",
+   "found": "Same bytes, claim, verdict and paths. The checker now needs fewer solver questions than the receipt lists."
+  },
+  {
+   "key": "finance",
+   "evidence_sha256": "cef82de68c9ce7a7dbbb3fd5ac4e7805876f10ca9cd58f7052659a9d29b2ed33",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.programs finance",
+   "tool": "z3 5.5.0",
+   "found": "Same bytes, claim, verdict and paths. The checker now needs fewer solver questions than the receipt lists."
+  },
+  {
+   "key": "token",
+   "evidence_sha256": "cef82de68c9ce7a7dbbb3fd5ac4e7805876f10ca9cd58f7052659a9d29b2ed33",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.programs token",
+   "tool": "z3 5.5.0",
+   "found": "Same bytes, claim, verdict and paths. The checker now needs fewer solver questions than the receipt lists."
+  },
+  {
+   "key": "draft-amm",
+   "evidence_sha256": "cef82de68c9ce7a7dbbb3fd5ac4e7805876f10ca9cd58f7052659a9d29b2ed33",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.programs draft-amm",
+   "tool": "z3 5.5.0",
+   "found": "Same bytes, claim, verdict and paths. The checker now needs fewer solver questions than the receipt lists."
+  },
+  {
+   "key": "agent_budget",
+   "evidence_sha256": "56eb53137a5afcddd19b1bd8c4e66324a2f8342965239ac4e0c626899cfcf6c7",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 -m verify.evidence_set check examples/evidence-set/agent_budget.json",
+   "tool": "z3 5.5.0, Lean 4.36.0",
+   "found": "The same set: 10 rules on the bytes and 2 theorems on the model."
+  },
+  {
+   "key": "exact-canary-lean",
+   "evidence_sha256": "fdc924e8bd54fc1c4e55ec45eb0a534fe11dc20b84596cc63fe708d21896fe76",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "lean native/ExactCanary.lean",
+   "tool": "Lean 4.36.0",
+   "found": "Accepted, with no error."
+  },
+  {
+   "key": "once-lean",
+   "evidence_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "lean lean/Once.lean",
+   "tool": "Lean 4.36.0",
+   "found": "Accepted, with no error."
+  },
+  {
+   "key": "agent-constitution-m1",
+   "evidence_sha256": "52519e3cb417484fca20fb08381afd40215a64a8ed020ad69aa19d0773b41e5d",
+   "at": "2026-12-31T20:35Z",
+   "by": "Solizardking (the author's side)",
+   "command": "lean research/agent-kit/ConstitutionM1.lean",
+   "tool": "Lean 4.36.0",
+   "found": "Accepted, with no error."
+  }
+ ],
+ "deployments": [
+  {
+   "program": "hello",
+   "cluster": "devnet",
+   "address": "ShaRNFaTX3NRYLiXz9fpZKkLVdhfMXMJDt6WHHRtRMN",
+   "elf_sha256": "9cf7449e3e766305556fabbacfc8195fdb675dc4772fadf0d650692a7941b97d",
+   "status": "match",
+   "slot": 539231543,
+   "at": "2026-12-31T20:35Z",
+   "upgradeable": true
+  },
+  {
+   "program": "counter",
+   "cluster": "devnet",
+   "address": "Bvff3sufqGM5Nhvt3dYdxvsLj3LKbdEygKsL4NiMTgXc",
+   "elf_sha256": "959e16ff326b1839d9f472c0848b04f34a4b0fc4d88ba6a03fd5f5bc1d38678a",
+   "status": "match",
+   "slot": 539231544,
+   "at": "2026-12-31T20:35Z",
+   "upgradeable": true
+  },
+  {
+   "program": "checked-debit",
+   "cluster": "devnet",
+   "address": "3UkzYWS3v5dRGHDwUb4pugiJPt5usQG5DuNYCjb6k1Bb",
+   "elf_sha256": "584fc5e5b9f58f9c58af1e13a44e0c3601194346b172a7ac8377ceb351fcd147",
+   "status": "match",
+   "slot": 539231545,
+   "at": "2026-12-31T20:35Z",
+   "upgradeable": true
+  },
+  {
+   "program": "finance",
+   "cluster": "devnet",
+   "address": "ANsmo1hf24Gd9KQgPqeX8GjbNGLN6kEfG5oMMo5oSGKv",
+   "elf_sha256": "40322492baf5255a1369d0dcacf28712d15bd525c0a336f1494921412cabed34",
+   "status": "match",
+   "slot": 539231545,
+   "at": "2026-12-31T20:35Z",
+   "upgradeable": true
+  },
+  {
+   "program": "token",
+   "cluster": "devnet",
+   "address": "A98RnqUSqN4hXSqMMjHiBwyXgHDiHxFsv2MAAoVb9yNT",
+   "elf_sha256": "3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793",
+   "status": "match",
+   "slot": 539231547,
+   "at": "2026-12-31T20:35Z",
+   "upgradeable": true
+  },
+  {
+   "program": "draft-amm",
+   "cluster": "devnet",
+   "address": "FrL1k9hsaEc87tzEN6n381mthJtC8p6FCXyH2X1qb6NU",
+   "elf_sha256": "c30498e7d726846a1e931466e968a7621089cec0ffe44e4b5df8890a5612f56c",
+   "status": "match",
+   "slot": 539231548,
+   "at": "2026-12-31T20:35Z",
+   "upgradeable": true
+  }
+ ]
+}

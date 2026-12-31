@@ -45,10 +45,10 @@
   | `crust_artifact_integrity` | Compare a supplied digest with a fixed artifact ID. Digest match is not verification. |
   | `crust_program_proof_lookup` | Find recorded proof scope and results by exact ELF SHA-256; no checker runs. |
   | `crust_verification_workflow` | Local source-rule, exact-ELF/ABI and Lean workflows; existing Studio proof routes, no new remote proof execution. |
-  | `crust_capabilities` | Versioned MCP 2.0 capability manifest with explicit deployed/local_only/draft/degraded statuses, source pins, and non-claims. |
+  | `crust_capabilities` | What this server offers, grouped: its tools, the commit it runs, and whether each named pull request was merged. Merged is not deployed, and neither means verified. |
   | `crust_stack_status` | Unified bounded public stack evidence snapshot with repository artifact digests, observation timestamps, and stale/unknown guards. |
-  | `crust_epoch_stakes_evidence` | Read-only Crust Stake (epoch-stakes S0-S3 & draft S5/S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO. |
-  | `crust_ecosystem_discovery` | Read-only discovery for SDK, Proof Studio, Agent Kit, crustDAS, privacy rings (non-ZK), DeFAI connect, PQ verifier, Firecrust, Lean Indexer, and Launchpad. |
+  | `crust_epoch_stakes_evidence` | Read-only Crust Stake (epoch-stakes S0-S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO. |
+  | `crust_ecosystem_discovery` | Crust's components (SDK, Proof Studio, Agent Kit, crustDAS, non-ZK privacy rings, DeFAI connect, PQ verifier, Firecrust, Lean Indexer, epoch stakes, Percolator M31, Launchpad), each with separate source, deployment, evidence, network and freshness. |
   | `crust_verification_targets` | List curated formal verification targets, pinned compiler/Lean/Z3/Agave versions, artifact profiles, and proof scopes. Internal target IDs only. |
   | `crust_program_evidence` | Return catalog program evidence: exact source/receipt SHA-256, ABI/IDL profile, compiler pin, proof outcome, scope, assumptions, and not-run checks. |
   | `crust_verify_receipt` | Compare the hash in a receipt JSON with the pinned target and with a fresh build. A match identifies the bytes; it proves nothing about them. |

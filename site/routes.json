@@ -20,13 +20,14 @@
    {"title": "Docs", "url": "https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md"}
   ]},
   {"name": "Verify", "routes": [
+   {"title": "Proof Passport Explorer", "url": "https://crust.trade/proofs", "file": "proofs.html"},
    {"title": "Evidence", "url": "https://crust.trade/evidence.html", "file": "evidence.html"},
    {"title": "Research library", "url": "https://crust.trade/research.html", "file": "research.html", "bar": false, "why_no_bar": "written by svm-notes/scripts/build_portal.py"},
    {"title": "Crust-C", "url": "https://crust.trade/c", "file": "c.html"},
    {"title": "Crust Anything", "url": "https://crust.trade/anything", "file": "anything.html", "bar": false, "why_no_bar": "written by scripts/build_anything_catalog.py"}
   ]},
   {"name": "Agents", "routes": [
-   {"title": "Agent tools (MCP)", "url": "https://crust.trade/mcp-portal.html", "file": "mcp-portal.html", "bar": false, "why_no_bar": "being changed in pull request 1410; remove this after that merges"},
+   {"title": "Agent tools (MCP)", "url": "https://crust.trade/mcp-portal.html", "file": "mcp-portal.html"},
    {"title": "Terminal", "url": "https://crust.trade/terminal", "file": "terminal.html"},
    {"title": "Agent guide", "url": "https://crust.trade/CRUST.md", "file": "CRUST.md"},
    {"title": "MCP 2.0 draft", "url": "https://crust.trade/mcp2-portal-preview.html", "file": "mcp2-portal-preview.html", "status": "preview"}
