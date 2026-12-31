@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import json
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -42,6 +43,42 @@ class TestPoLife01Lifecycle(unittest.TestCase):
         raw = json.loads((ROOT / "expected_state_records.json").read_text(encoding="utf-8"))
         self.assertEqual(raw["pinned_upstream"]["bounty_issue"], 1202)
         self.assertEqual(raw["pinned_upstream"]["master_issue"], 1197)
+
+    def test_manifest_exact_six_unique_files(self) -> None:
+        self.assertEqual(len(vl.EXPECTED_MANIFEST_FILES), 6)
+        self.assertEqual(len(set(vl.EXPECTED_MANIFEST_FILES)), 6)
+
+    def test_manifest_omission_rejected(self) -> None:
+        lines = [
+            line
+            for line in (ROOT / "checksums.sha256").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False) as tmp:
+            tmp.write("\n".join(lines[:-1]) + "\n")
+            tmp_path = Path(tmp.name)
+        try:
+            with self.assertRaises(SystemExit) as ctx:
+                vl.verify_checksums(checksums_path=tmp_path)
+            self.assertIn("omitted manifest entries", str(ctx.exception))
+        finally:
+            tmp_path.unlink(missing_ok=True)
+
+    def test_manifest_duplicate_rejected(self) -> None:
+        lines = [
+            line
+            for line in (ROOT / "checksums.sha256").read_text(encoding="utf-8").splitlines()
+            if line.strip()
+        ]
+        with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False) as tmp:
+            tmp.write("\n".join(lines + [lines[0]]) + "\n")
+            tmp_path = Path(tmp.name)
+        try:
+            with self.assertRaises(SystemExit) as ctx:
+                vl.verify_checksums(checksums_path=tmp_path)
+            self.assertIn("duplicate manifest entry", str(ctx.exception))
+        finally:
+            tmp_path.unlink(missing_ok=True)
 
 
 if __name__ == "__main__":

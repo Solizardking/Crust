@@ -2,18 +2,20 @@
 
 > **Scope:** Offline, fixture-only evidence checklist for local market lifecycle stages (`init`, `updates`, `deposits`, `positions`, `funding`, `settlement`, `closure`). Derived from pinned M14/M15/M17 localnet artifacts (`Solizardking/Crust` @ `98ccebb56`) and verified against the synthetic state machine in [`lifecycle_model.py`](lifecycle_model.py). **No live transactions, real funds, wallet signing, or Devnet/Mainnet claims.**
 
-## Source Pins & Evidence Boundary
+## Source Pins & Provenance Separation
 
-| Artifact / Pin | Value | Status |
+| Artifact / Pin | Value | Provenance / Status |
 | --- | --- | --- |
 | Upstream repo & base commit | `Solizardking/Crust` @ `98ccebb56` | `pinned_upstream` |
 | Master / Bounty issues | `#1197` / `#1202` (`PO-LIFE-01`) | `pinned_upstream` |
-| Source PRs | `#1144` (M14), `#1195` (M14 ARM64), `#1196` (M15) | `pinned_upstream` |
+| M14 prepared fixture & genesis (`#1144`) | `research/percolator-oracle/m14/market.json` (`agave_genesis_verified`, `rpc_verified: false` in sandbox) | `prepared_fixture_only` |
+| M14 owner ARM64 simulated crank (`#1195`) | `research/percolator-oracle/m14/owner-linux-arm64-dec29/` (unsigned RPC simulation: `50,827 CU`, `59.615628 -> 59.493092`, slot `1 -> 2`, no simulation persistence) | `owner_simulated_crank_reported` |
+| M15 & M17 localnet canary (`#1196`) | `research/percolator-oracle/m15/` & `m17/owner-linux-arm64-dec29/` (separate signed ephemeral-key crank + ledger restart) | `owner_signed_canary_reported` |
 | M14 Percolator Program ID | `5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC` | `pinned_upstream` |
 | M14 Market-Group / Portfolio | `5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu` / `5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK` | `pinned_upstream` |
 | M14 SOL/USD Fixture & Genesis | `7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE` / `6RXq32uCupnpPhrqgQYHZrcnYXDk3XCtLu4mMGrs98db` | `pinned_upstream` |
 | M14 Wrapper ELF SHA-256 | `6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d` | `pinned_upstream` |
-| Lifecycle expected-state trace | [`expected_state_records.json`](expected_state_records.json) | `synthetic_offline_model` |
+| Lifecycle expected-state trace | [`expected_state_records.json`](expected_state_records.json) (not an Agave RPC/sBPF execution) | `synthetic_offline_model` |
 
 ---
 
