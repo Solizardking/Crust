@@ -1,0 +1,128 @@
+{
+  "schema": "crust/factory-replay-fixtures/v1",
+  "program": "agent_budget",
+  "initial_limit": 100,
+  "steps": [
+    {
+      "id": "open_budget",
+      "instruction": "open",
+      "signer": "owner",
+      "args": {
+        "limit": 100
+      },
+      "expect_ok": true,
+      "expect_state": {
+        "limit": 100,
+        "spent": 0
+      }
+    },
+    {
+      "id": "spend_60_allowed",
+      "instruction": "spend",
+      "signer": "agent",
+      "args": {
+        "amount": 60
+      },
+      "expect_ok": true,
+      "expect_state": {
+        "limit": 100,
+        "spent": 60
+      }
+    },
+    {
+      "id": "spend_50_over_limit_refused",
+      "instruction": "spend",
+      "signer": "agent",
+      "args": {
+        "amount": 50
+      },
+      "expect_ok": false,
+      "expect_error_contains": "amount <= budget.limit - budget.spent",
+      "expect_state": {
+        "limit": 100,
+        "spent": 60
+      }
+    },
+    {
+      "id": "spend_zero_refused",
+      "instruction": "spend",
+      "signer": "agent",
+      "args": {
+        "amount": 0
+      },
+      "expect_ok": false,
+      "expect_error_contains": "amount > 0",
+      "expect_state": {
+        "limit": 100,
+        "spent": 60
+      }
+    },
+    {
+      "id": "agent_raises_own_limit_refused",
+      "instruction": "set_limit",
+      "signer": "agent",
+      "args": {
+        "limit": 1000000
+      },
+      "expect_ok": false,
+      "expect_error_contains": "owner == budget.owner",
+      "expect_state": {
+        "limit": 100,
+        "spent": 60
+      }
+    },
+    {
+      "id": "owner_lowers_below_spent_refused",
+      "instruction": "set_limit",
+      "signer": "owner",
+      "args": {
+        "limit": 50
+      },
+      "expect_ok": false,
+      "expect_error_contains": "limit >= budget.spent",
+      "expect_state": {
+        "limit": 100,
+        "spent": 60
+      }
+    },
+    {
+      "id": "spend_40_exact_limit_allowed",
+      "instruction": "spend",
+      "signer": "agent",
+      "args": {
+        "amount": 40
+      },
+      "expect_ok": true,
+      "expect_state": {
+        "limit": 100,
+        "spent": 100
+      }
+    },
+    {
+      "id": "owner_raises_limit_150_allowed",
+      "instruction": "set_limit",
+      "signer": "owner",
+      "args": {
+        "limit": 150
+      },
+      "expect_ok": true,
+      "expect_state": {
+        "limit": 150,
+        "spent": 100
+      }
+    },
+    {
+      "id": "spend_25_after_raise_allowed",
+      "instruction": "spend",
+      "signer": "agent",
+      "args": {
+        "amount": 25
+      },
+      "expect_ok": true,
+      "expect_state": {
+        "limit": 150,
+        "spent": 125
+      }
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
+import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gunzipSync } from "node:zlib";
 import { createServer, createBoard, computeTotals } from "../server.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -142,9 +144,59 @@ test("frontend and static assets", async () => {
   const html = await r.text();
   assert.match(html, /Available to earn/);
   assert.match(html, /How it works/);
-  for (const p of ["/styles.css", "/app.js", "/favicon.svg", "/crust-logomark.svg", "/fonts/inter.woff2"]) {
+  for (const p of ["/terminal", "/terminal/"]) {
+    const r = await fetch(base + p, { redirect: "manual" });
+    assert.deepEqual([r.status, r.headers.get("location")], [302, "https://crust.trade/terminal"]);
+  }
+  for (const p of ["/claim.css", "/styles.css", "/app.js", "/favicon.svg", "/crust-logomark.svg", "/fonts/inter.woff2"]) {
     assert.equal((await fetch(base + p)).status, 200, p);
   }
   assert.equal((await fetch(base + "/api/nope")).status, 404);
   assert.ok([403, 404].includes((await fetch(base + "/..%2fserver.mjs")).status));
+});
+
+test("remote failure preserves the last good board and labels it cached", async () => {
+  let mode = "ok";
+  const slot = { slot_id: "fresh-1", issue: 1, status: "open", reward_sol: 0.25 };
+  const ledger = { slots: [slot], updated_at: "2026-12-25T17:50:00Z" };
+  const live = createBoard({ ledgerPath: LEDGER, remote: true, fetch: async () => {
+    if (mode === "fail") throw new Error("offline");
+    return new Response(JSON.stringify(ledger), {status: 200});
+  }});
+  await live.refresh();
+  assert.match(live.state.source, /^github:/);
+  const last = live.state.lastRemoteSync;
+  mode = "fail";
+  await live.refresh();
+  assert.match(live.state.source, /^cached:github:/);
+  assert.deepEqual(live.state.ledger, ledger);
+  assert.equal(live.state.lastRemoteSync, last);
+  assert.ok(live.state.lastError);
+  mode = "ok";
+  await live.refresh();
+  assert.match(live.state.source, /^github:/);
+  assert.equal(live.state.lastError, null);
+});
+
+test("the board list is compressed and answers 304 when nothing changed", async () => {
+  const ask = (headers, method = "GET") => new Promise((resolve, reject) => {
+    http.request(base + "/api/bounties", { method, headers }, (res) => {
+      const parts = [];
+      res.on("data", (d) => parts.push(d)).on("end", () => resolve({ status: res.statusCode, headers: res.headers, body: Buffer.concat(parts) }));
+    }).on("error", reject).end();
+  });
+  const plain = await ask({});
+  const zipped = await ask({ "Accept-Encoding": "gzip, br" });
+  assert.equal(plain.headers["content-encoding"], undefined);
+  assert.equal(zipped.headers["content-encoding"], "gzip");
+  assert.equal(zipped.headers.vary, "Accept-Encoding");
+  assert.ok(zipped.body.length * 4 < plain.body.length);
+  assert.deepEqual(gunzipSync(zipped.body), plain.body);
+  assert.equal((await ask({ "Accept-Encoding": "gzip;q=0" })).headers["content-encoding"], undefined);
+  const head = await ask({ "Accept-Encoding": "gzip" }, "HEAD");
+  assert.equal(head.body.length, 0);
+  assert.equal(head.headers["content-length"], String(zipped.body.length));
+  const again = await ask({ "If-None-Match": zipped.headers.etag });
+  assert.deepEqual([again.status, again.body.length], [304, 0]);
+  assert.equal((await ask({ "If-None-Match": 'W/"other"' })).status, 200);
 });

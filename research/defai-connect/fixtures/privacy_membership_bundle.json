@@ -1,0 +1,60 @@
+{
+  "receipt": {
+    "challenge": "connect-c1-deterministic-challenge-001",
+    "checkpoint": {
+      "checkpoint_slot": 19,
+      "cluster": "localnet",
+      "genesis_hash": "3aJ72aeRKAsAkJFo1Fy5W1HbvyUdSqat2WuNRRKa5ueE",
+      "index_root": "3a643c173a57784741416f5c23abd25d023c5a9932894ac25b3480b2d9fc9a87",
+      "source_trust_level": "local_agave_snapshot"
+    },
+    "expires_at": 1798728300,
+    "issued_at": 1798727690,
+    "limitations": [
+      "NON_PRODUCTION_REFERENCE_MODEL: Not a zero-knowledge proof system; SHA-256 model commitments are not hiding.",
+      "NO_CONSENSUS_FINALITY: crustDAS index_root is a Crust index commitment, not a Solana consensus state root.",
+      "SYNTHETIC_FIXTURES_ONLY: Fictional wallets and amounts only; no live signing, custody, or transactions."
+    ],
+    "policy_digest": "c6e083595bd99a5f6e6cdbecc15f2b8ae9703e95bbdd7638b97bae1ce3e384fc",
+    "policy_id": "defai-connect-c1-policy",
+    "policy_version": "1.0.0",
+    "proof_bytes_hex": "1f414b36cce62fe431c03740e1984c0719f7c53473d77a111335fab00b48e4a7",
+    "proof_id": "3d90bb0bfbcda35e63dce05e4bde5607",
+    "proof_system": "non_production_reference_model_v1",
+    "public_inputs": {
+      "asset_id": "B38EqjpKqaptxAjvyd3kaxHYUAFyKQntGwJX2wNizXUY",
+      "complete_domain": true,
+      "das_method": "getAsset",
+      "das_receipt_digest": "470677fe1c38a323a73cb23c70069646f62e25d91162cfddd16388ac5486fa5d",
+      "membership_verified": true
+    },
+    "receipt_digest": "be7bf9a7e41d451c80795aad2f6514fd329ef9511ff3e9701316d9c6797105cf",
+    "result": {
+      "admitted": true,
+      "code": "OK_ADMITTED",
+      "reason": "scoped asset membership verified against crustDAS checkpoint"
+    },
+    "schema_version": "crust/privacy-receipt/v1",
+    "statement_type": "scoped_asset_membership",
+    "verifier_digest": "bf07dd066bc8e22c99dff862ba70132aba6dbfd3709f6ecc420f9d66bfc8cc86"
+  },
+  "trusted_policy": {
+    "allowed_actions": [
+      "stake",
+      "delegate",
+      "deactivate",
+      "withdraw"
+    ],
+    "allowed_assets": [
+      "B38EqjpKqaptxAjvyd3kaxHYUAFyKQntGwJX2wNizXUY"
+    ],
+    "allowed_subjects": [
+      "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+    ],
+    "budget_limit": 5000000000,
+    "max_ttl_seconds": 3600,
+    "policy_id": "defai-connect-c1-policy",
+    "policy_version": "1.0.0",
+    "require_owner_approval": true
+  }
+}

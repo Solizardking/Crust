@@ -1,0 +1,649 @@
+{
+ "schema": "crust/percolator-oracle-m24-agave/v1",
+ "scope": "isolated loopback validator, made-up prices, no real funds, nothing public",
+ "agave": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)",
+ "validator_sha256": "8ef7eb196a533a950a3f8b12accf107418392e7e19f90c47d3a3ab0190633cad",
+ "elf_sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+ "genesis_hash": "HWELsbrnTXg9UveqVoyM36Dj1omqRwzc1i96FnfjET8S",
+ "started": 1798645346,
+ "price_accounts": {
+  "first": {
+   "address": "7ktZK7a28phex41kcsct6YBHQt38MMezsoecq1UuiKFh",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "older": {
+   "address": "7porTR32j7zt69GG4AwoPQx3f3FL2RLpSDKGtPXWTeaQ",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d00dbaa5f0100000080841e0000000000f8ffffff6e26356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "same time, other price": {
+   "address": "7tj9biW3KRJ7EEWmVUGigHiouCTXhV2dzcyvwma7Cyu7",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d009d966b0100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "ten minutes old": {
+   "address": "7xeSk1y3uibLNKmGvmbdyAVa9MfjNYiTZ2eb19chxKDp",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080841e0000000000f8ffffff0a24356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "second": {
+   "address": "82ZjtKS4W1tZWR1nN4vZG3GLPWsw3cQH7SKF4XfJheYX",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d7beb08bf01000000c0c62d0000000000f8ffffffaa26356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "other feed": {
+   "address": "86V32cu56KBneWGHoNFUYv36dg68ig66fqyu7uhuSysE",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0100000000000000000000000000000000000000000000000000000000000000013a419b620100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "partly verified": {
+   "address": "8AQLAvN5gcV1nbWoEfaPqnorsqJLPjmvEFeZBHkWCKBw",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f0005ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d71700000000"
+  },
+  "wide confidence": {
+   "address": "8EKdKDq6GunEvgmJfxuK8fad7zWY4oTjnfKDEfo6weWe",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080c3c90100000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "price zero": {
+   "address": "8JEvTXJ6sD5U4n1p7GEERYMPN9ijjs9ZM4ysJ3qhgyqM",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d00000000000000000000000000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "other account type": {
+   "address": "8NADbpm7TWNhCsGKYZZ9iR89cJvwQvqNuUeXMRtJSKA4",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "0000000000000000000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  },
+  "too short": {
+   "address": "8S5Wk8E83ofvLxWpyrt51HturU995zXCTtKBQovuBeUm",
+   "owner": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d71700000000"
+  },
+  "other owner": {
+   "address": "7gyGAp71YXQRoxmFBaHxofQXAipvgHyBKPyxmdSJxyvz",
+   "owner": "rec2HHDDnjLfj4kE7VyEtFA1HPGQLK33259532cRyHp",
+   "data": "22f123639d7ef4cd000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f01ef0d8b6fda2ceba41da15d4095d1da392a0d2f8ed0c6c7bc0f4cfac8c280b56d3a419b620100000080841e0000000000f8ffffff7226356b00000000ffd1496b00000000000a13b90100000000093d00000000000084d7170000000000"
+  }
+ },
+ "accounts_same_after_restart": 16,
+ "transactions": [
+  {
+   "name": "not published yet",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 3,
+   "unix_time": 1798645347,
+   "error": 27,
+   "units": 12684,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "ten minutes old",
+   "prices": [
+    "ten minutes old"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 5,
+   "unix_time": 1798645349,
+   "error": 27,
+   "units": 12695,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "other feed",
+   "prices": [
+    "other feed"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 6,
+   "unix_time": 1798645349,
+   "error": 29,
+   "units": 12641,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "other owner",
+   "prices": [
+    "other owner"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 8,
+   "unix_time": 1798645349,
+   "error": "IllegalOwner",
+   "units": 12612,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "partly verified",
+   "prices": [
+    "partly verified"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 9,
+   "unix_time": 1798645350,
+   "error": 26,
+   "units": 12608,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "price zero",
+   "prices": [
+    "price zero"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 10,
+   "unix_time": 1798645350,
+   "error": 26,
+   "units": 12653,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "other account type",
+   "prices": [
+    "other account type"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 12,
+   "unix_time": 1798645351,
+   "error": 26,
+   "units": 12606,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "too short",
+   "prices": [
+    "too short"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 14,
+   "unix_time": 1798645351,
+   "error": "InvalidAccountData",
+   "units": 12600,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59615628,
+   "publish_time": 1798559633,
+   "market_sha256": "cdbca50ee086cc264b90d4cde0a041784cd8500237801213d25aba084560a585",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "first price",
+   "prices": [
+    "first"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 51,
+   "unix_time": 1798645362,
+   "error": null,
+   "units": 26402,
+   "fee": 5000,
+   "changed": [
+    "asset.effective_price",
+    "asset.fund_px_last",
+    "asset.k_long",
+    "asset.k_short",
+    "asset.kf_epoch_long",
+    "asset.kf_epoch_short",
+    "asset.raw_oracle_target_price",
+    "asset.slot_last",
+    "config.last_good_oracle_slot",
+    "config.mark_ewma_e6",
+    "config.mark_ewma_last_slot",
+    "config.oracle_leg_prices_e6",
+    "config.oracle_leg_publish_times",
+    "config.oracle_target_price_e6",
+    "config.oracle_target_publish_time",
+    "market.current_slot",
+    "market.oracle_epoch",
+    "market.slot_last",
+    "profile.funding_mark_pending_e6",
+    "profile.funding_mark_pending_slot",
+    "profile.last_good_oracle_slot",
+    "profile.mark_ewma_e6",
+    "profile.mark_ewma_last_slot",
+    "profile.oracle_leg_prices_e6",
+    "profile.oracle_leg_publish_times",
+    "profile.oracle_target_price_e6",
+    "profile.oracle_target_publish_time"
+   ],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "0707fd190ca9953735187a84e58be4fc9f19684f35a7e8016c7047f8351846a7",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "same price again",
+   "prices": [
+    "first"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 53,
+   "unix_time": 1798645362,
+   "error": null,
+   "units": 26530,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last"
+   ],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "5512a121aac22c40f50aaae2b6d19eb6465df07f0ba2865d2563a18c60247a87",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "same price again, caller claims a far slot",
+   "prices": [
+    "first"
+   ],
+   "instruction": "crank_far_slot",
+   "cranks": 1,
+   "slot": 54,
+   "unix_time": 1798645363,
+   "error": null,
+   "units": 26530,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last"
+   ],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "older than the last price",
+   "prices": [
+    "older"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 56,
+   "unix_time": 1798645363,
+   "error": 27,
+   "units": 13692,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "same time with another price",
+   "prices": [
+    "same time, other price"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 57,
+   "unix_time": 1798645364,
+   "error": 26,
+   "units": 13685,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "wide confidence",
+   "prices": [
+    "wide confidence"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 58,
+   "unix_time": 1798645364,
+   "error": 28,
+   "units": 13018,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "ten minutes old, just after a good price",
+   "prices": [
+    "ten minutes old"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 59,
+   "unix_time": 1798645364,
+   "error": 27,
+   "units": 12703,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "an asset that does not exist",
+   "prices": [
+    "first"
+   ],
+   "instruction": "crank_other_asset",
+   "cranks": 1,
+   "slot": 61,
+   "unix_time": 1798645365,
+   "error": 9,
+   "units": 11479,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "no price account announced",
+   "prices": [],
+   "instruction": "crank_no_price",
+   "cranks": 1,
+   "slot": 62,
+   "unix_time": 1798645365,
+   "error": 9,
+   "units": 11889,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "price account missing",
+   "prices": [],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 63,
+   "unix_time": 1798645365,
+   "error": "NotEnoughAccountKeys",
+   "units": 11892,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "one price account too many",
+   "prices": [
+    "first",
+    "older"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 64,
+   "unix_time": 1798645366,
+   "error": 9,
+   "units": 25306,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "a24fdbbf2ffb219a6f5af4d0585b3773618ad21ca785717976c59fc517b6bccb",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "the first price is now too old",
+   "prices": [
+    "first"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 159,
+   "unix_time": 1798645393,
+   "error": null,
+   "units": 25523,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last"
+   ],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "e1c1c79b3835276ab34aabfc1efdc434a1113e4f8bf1a9aa2c628e7a11b16832",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "other feed, long after the last price",
+   "prices": [
+    "other feed"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 160,
+   "unix_time": 1798645393,
+   "error": 29,
+   "units": 12649,
+   "fee": 5000,
+   "changed": [],
+   "price_e6": 59493092,
+   "publish_time": 1798645362,
+   "market_sha256": "e1c1c79b3835276ab34aabfc1efdc434a1113e4f8bf1a9aa2c628e7a11b16832",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "second price",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 246,
+   "unix_time": 1798645418,
+   "error": null,
+   "units": 26433,
+   "fee": 5000,
+   "changed": [
+    "asset.effective_price",
+    "asset.fund_px_last",
+    "asset.k_long",
+    "asset.k_short",
+    "asset.kf_epoch_long",
+    "asset.kf_epoch_short",
+    "asset.raw_oracle_target_price",
+    "asset.slot_last",
+    "config.last_good_oracle_slot",
+    "config.mark_ewma_e6",
+    "config.mark_ewma_last_slot",
+    "config.oracle_leg_prices_e6",
+    "config.oracle_leg_publish_times",
+    "config.oracle_target_price_e6",
+    "config.oracle_target_publish_time",
+    "market.current_slot",
+    "market.oracle_epoch",
+    "market.slot_last",
+    "profile.last_good_oracle_slot",
+    "profile.mark_ewma_e6",
+    "profile.mark_ewma_last_slot",
+    "profile.oracle_leg_prices_e6",
+    "profile.oracle_leg_publish_times",
+    "profile.oracle_target_price_e6",
+    "profile.oracle_target_publish_time"
+   ],
+   "price_e6": 75000001,
+   "publish_time": 1798645418,
+   "market_sha256": "5e94e297dd6a9f87b048d91d9cd231526cda3a577c948d619b9e888b756da7d2",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "catch up",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 20,
+   "slot": 247,
+   "unix_time": 1798645418,
+   "error": null,
+   "units": 524776,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last",
+    "profile.funding_mark_e6",
+    "profile.funding_mark_pending_e6",
+    "profile.funding_mark_pending_slot"
+   ],
+   "price_e6": 75000001,
+   "publish_time": 1798645418,
+   "market_sha256": "6deec5680755ca58156d7348994dadbcb014c2b3d24999a3fb9a581c0badd6b4",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "catch up",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 20,
+   "slot": 249,
+   "unix_time": 1798645419,
+   "error": null,
+   "units": 524900,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last"
+   ],
+   "price_e6": 75000001,
+   "publish_time": 1798645418,
+   "market_sha256": "e53a4d22e956ed4b104838e635d75ee47f2f60f5bdd73c9a0e5cce515f27e4cf",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "catch up",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 17,
+   "slot": 250,
+   "unix_time": 1798645419,
+   "error": null,
+   "units": 446065,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last",
+    "profile.funding_mark_e6",
+    "profile.funding_mark_pending_e6",
+    "profile.funding_mark_pending_slot"
+   ],
+   "price_e6": 75000001,
+   "publish_time": 1798645418,
+   "market_sha256": "bd59ef5df30310dc9a41fff6c05d40346a7379ccd22f1320bc7fb6c38243ddea",
+   "portfolio_sha256": "2ab2347ccc966bae65051c674ce2c0b08c191d1430769fe6fb841fa1df2d8d2e"
+  },
+  {
+   "name": "catch up",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 251,
+   "unix_time": 1798645419,
+   "error": null,
+   "units": 52823,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last"
+   ],
+   "price_e6": 75000001,
+   "publish_time": 1798645418,
+   "market_sha256": "a8821049d6f82bb4aa8a611bfcea4595b596d9ae2cc5d932c5051d5a724a3b96",
+   "portfolio_sha256": "3198ddd702ff3f9dbbd57c6f1f4c199481248fdf472188e1976f7d4d502e8dd5"
+  },
+  {
+   "name": "a crank after the restart",
+   "prices": [
+    "second"
+   ],
+   "instruction": "crank",
+   "cranks": 1,
+   "slot": 258,
+   "unix_time": 1798645422,
+   "error": null,
+   "units": 26680,
+   "fee": 5000,
+   "changed": [
+    "asset.slot_last",
+    "market.current_slot",
+    "market.slot_last"
+   ],
+   "price_e6": 75000001,
+   "publish_time": 1798645418,
+   "market_sha256": "27808b6967cd3407f03c460615a5294e880c380e2785a0c3f6042aa973c731f0",
+   "portfolio_sha256": "3198ddd702ff3f9dbbd57c6f1f4c199481248fdf472188e1976f7d4d502e8dd5"
+  }
+ ]
+}

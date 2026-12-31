@@ -1,0 +1,6 @@
+name = "crust_das"
+version = "0.1.0"
+defaultTargets = ["CrustDas"]
+
+[[lean_lib]]
+name = "CrustDas"

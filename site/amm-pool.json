@@ -1,0 +1,26 @@
+{
+ "schema": "crust/amm-pool/v1",
+ "network": "devnet",
+ "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+ "program": "86LfvsGXLBti1bwoscppZg2Nn4CfPTGvZPbuNgepxTC3",
+ "elf_sha256": "7553956ddc93d4280e35f20d1c60c5b5e6b8b48e6ea35a3355bc9605ae02ab23",
+ "elf_bytes": 33880,
+ "upgrade_authority": "EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe",
+ "pool": "DMDx5S4b76G1kM461VU6Gti9gPtfrTvBsmpTHXTMuBtX",
+ "x": {
+  "mint": "3Tvmc4nXrPq1nZ8MdAADLMKpHgVt9ECdogi8dP5wiZQM",
+  "decimals": 6,
+  "symbol": "tUSD",
+  "name": "Test USD"
+ },
+ "y": {
+  "mint": "7E3cmmvCHfi63xTBFRkr276U7bUCG7WWVig3e9tPHyTq",
+  "decimals": 6,
+  "symbol": "tSOL",
+  "name": "Test SOL"
+ },
+ "vault_x": "H99ZKQu6fMsMDYNpWvj2LPQ6XG8nH62zq6SioVryrHEi",
+ "vault_y": "EjmtkdmdkrS5zx7ZXcJAjtyxgABqx5Botsy5MSpa4Fp4",
+ "shares": "45YBbKhYPxG6pFWyDCUyhw6dTY6Wobfm4LheQ9k6ruN5",
+ "test_authority": "EruoA8ZrLiFkcBQnpnaQy3k5vsYFThk9SDfKPnketCnA"
+}

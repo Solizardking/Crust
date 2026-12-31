@@ -1,0 +1,59 @@
+{
+  "schema": "crust/m8-owner-issuer-mints/v1",
+  "date": "2026-12-29",
+  "network": "mainnet-beta",
+  "commitment": "finalized",
+  "api_version": "4.5.2",
+  "context_slot": 487440762,
+  "source_manifest_commit": "6287a2f27bf127f709167a831256871f2dba4ff1",
+  "rpc_method": "getMultipleAccounts",
+  "response_sha256": "218b77bbd8b1ab11e506dfb30b865bef685e4723dcb0ae9457c4f2ad31b2b41a",
+  "evidence": "Owner-reported terminal summary and raw response digest; raw response not independently accessed or hashed",
+  "observed_mints": 6,
+  "entries": [
+    {
+      "symbol": "NVDA",
+      "mint": "NVDAVuiB7hwd3m5Wa1JuHNovPaPG6BH1QNztbKFxNjv",
+      "rpc_reported_account_type": "mint",
+      "rpc_reported_decimals": 6
+    },
+    {
+      "symbol": "AAPL",
+      "mint": "AAPLEDt8RpzPgXyhvFzkMBofvFSQw9gpeMCoUdPdLnB8",
+      "rpc_reported_account_type": "mint",
+      "rpc_reported_decimals": 6
+    },
+    {
+      "symbol": "META",
+      "mint": "METAaH6MMZZgy2CTEJq3QdNi7AFVTV3NxHFBfFgLEDd",
+      "rpc_reported_account_type": "mint",
+      "rpc_reported_decimals": 6
+    },
+    {
+      "symbol": "BLK",
+      "mint": "BLKKYfF41c6xRPrtX1rdYbxLE1xxEdZUnxQsB5hcZ8Nf",
+      "rpc_reported_account_type": "mint",
+      "rpc_reported_decimals": 6
+    },
+    {
+      "symbol": "MSTR",
+      "mint": "MSTRdWXMeZxdE8osAQy3fA4rvTY5rgummDSMEx6U7Nz",
+      "rpc_reported_account_type": "mint",
+      "rpc_reported_decimals": 6
+    },
+    {
+      "symbol": "IONQ",
+      "mint": "NQ5hSuXQZrbnrwcDVk2qN73njjd3E3v3badYHnj5thF",
+      "rpc_reported_account_type": "mint",
+      "rpc_reported_decimals": 6
+    }
+  ],
+  "issuer_source_published": true,
+  "owner_rpc_observed": true,
+  "independent_raw_replay": false,
+  "complete_catalog": false,
+  "sunrise_listing_verified": false,
+  "raydium_pool_verified": false,
+  "oracle_price_authenticated": false,
+  "market_qualified": false
+}

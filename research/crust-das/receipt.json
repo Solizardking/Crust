@@ -1,0 +1,156 @@
+{
+  "fixtures": {
+    "local_agave_fixture.json": {
+      "bytes": 15406,
+      "sha256": "b6d257097d9b0129758aff01543282a2784aa34d3f6b8491b4c0a81e261e8796",
+      "verified": true
+    },
+    "openrpc_method_vectors.json": {
+      "bytes": 5269,
+      "sha256": "8ecc39984f761834704bca22a36e197bb136f2f8905bb6d432bfaafe45cc0c43",
+      "verified": true
+    },
+    "synthetic_lifecycle.json": {
+      "bytes": 12874,
+      "sha256": "a0dcfa273b4bff7aa91d94d216d23293b93ae114f2ec061ac65ec9350abbf616",
+      "verified": true
+    }
+  },
+  "lean": {
+    "elapsed_ms": 455.62,
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "native_decide_count": 0,
+    "sorry_count": 0,
+    "theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.parse_mint_length_exact"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.parse_account_length_exact"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.tlv_parse_total_bounded"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.confidential_balance_refused"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.fold_duplicate_idempotent"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.fold_conflict_rejected"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.secondary_index_sound_and_complete"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.tombstone_removes_secondary"
+      },
+      {
+        "axioms": [],
+        "name": "CrustDas.replay_idempotent"
+      },
+      {
+        "axioms": [
+          "propext"
+        ],
+        "name": "CrustDas.merkle_membership_sound"
+      },
+      {
+        "axioms": [],
+        "name": "CrustDas.merkle_step_sound"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.merkle_nonmembership_sound"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.range_query_sound_and_complete"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Quot.sound"
+        ],
+        "name": "CrustDas.pagination_no_gaps_no_duplicates"
+      }
+    ],
+    "theorems_passed": 14,
+    "theorems_total": 14
+  },
+  "machine": "x86_64",
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "replays": {
+    "local_agave_fixture": {
+      "checkpoint_slot": 19,
+      "elapsed_ms": 28.26,
+      "events": 14,
+      "fixture_id": "local-agave-4.3.2-spl-and-token2022",
+      "index_root": "3a643c173a57784741416f5c23abd25d023c5a9932894ac25b3480b2d9fc9a87",
+      "mint_index_root": "01f1d68012ec2c8b36496eb8380d86cc7dcb286ec21672ac49861c29cb6e77bb",
+      "owner_index_root": "b8cc9847d28c564290c25fd8ff855f0d225c6ad7b2fa3c1869c53d60dca6eb8a",
+      "primary_root": "4ec4e0d1c9f8f2e1d316588b0a38eced4f233612e06732c8cb84c22a15ea0ceb",
+      "reference_parity": true,
+      "replay_deterministic": true,
+      "sdk_verified_query": true
+    },
+    "synthetic_lifecycle": {
+      "checkpoint_slot": 104,
+      "elapsed_ms": 20.78,
+      "events": 12,
+      "fixture_id": "synthetic-das1-lifecycle-v1",
+      "index_root": "18795492db44f74adfae908ed08ac7d854a25bb906f3a1129594ab11acf35a8d",
+      "mint_index_root": "dd26f6bb5aabd8a3a01a0fb00bcadb8c2881880efbe68830196559d51427b6c9",
+      "owner_index_root": "7f8f87095ac977189513b6d699455092f795164375398c4c634c29caad1fa99d",
+      "primary_root": "553e0e3ad4b9dda7176eaee2f345d2e26d971e3b5b40506fbc68dc3e8fcdbbd5",
+      "reference_parity": true,
+      "replay_deterministic": true,
+      "sdk_verified_query": true
+    }
+  },
+  "schema_version": "crust/das-replay-receipt/v1"
+}

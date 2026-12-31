@@ -95,7 +95,7 @@ python3 -m pip install z3-solver==5.5.0
 | Solana プログラムを書き、ルールを証明する | `crust program` | [プログラムを書く](../write-a-program.md) |
 | プログラムを書く前に、設計を Lean 4 で証明する | `crust prove`, `crust verify` | [ツールチェーン](../crust-toolchain.md) |
 | C 関数のバグを見つける、またはないことを示す | `crust prove-c`, `crust verify-c` | [Crust-C の例](../../fixtures/crust-c/swap_quote/README.md) |
-| 14 種類のネイティブ sBPF v3 ターゲットのいずれかをビルドする | `crust compile` | [言語とターゲット](../language.md) |
+| 15 種類のネイティブ sBPF v3 ターゲットのいずれかをビルドする | `crust compile` | [言語とターゲット](../language.md) |
 | コンパイル済みの `.so` を検査する | `crust verify-artifact` | [成果物の検証](../verify-artifact.md) |
 | コンピュートユニットの使われ方を調べる | `crust cu-report`, `crust bench` | [CU レポート](../cu-report.md)、[bench](../crust-bench.md) |
 | IDL を変換し、クライアントを生成する | `crust idl-import`, `idl-export`, `client-gen` | [IDL](../anchor-idl.md)、[クライアント](../client-gen.md) |
@@ -200,7 +200,7 @@ jobs:
 
 1. **先に確認する。** バウンティの issue で条件を読み、希望する枠と計画をコメントしてください。リポジトリへのスターとフォークをお願いしている枠もあります。メンテナーが有効化するまでお待ちください。有効化の前に始めた作業は、支払いの対象になりません。
 2. **証拠を提出する。** メンテナーが確認し、issue で承認を知らせます。
-3. **請求する。** 承認後、[請求ページ](https://bounty.crust.trade/claim)または X の @crustlanguage への DM で、受取用アドレスを送ってください。ウォレットアドレス、鍵、シードフレーズは決して公開の場に書かないでください。
+3. **請求する。** 支払いの請求は、承認済みのバウンティが 100 件に達した時点で始まります。それまで承認は有効なままで、アドレスを送る必要はありません。開始後は、[請求ページ](https://bounty.crust.trade/claim)から非公開で送ってください。ウォレットアドレス、鍵、シードフレーズは決して公開の場に書かないでください。
 
 「承認済み」は認められたという意味で、支払い済みという意味ではありません。PR がマージされても、それだけで支払いが行われるわけではなく、エスクローもありません。第 3 ラウンドの提出期限は **2027-01-06** です。
 

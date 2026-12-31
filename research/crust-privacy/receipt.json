@@ -1,0 +1,136 @@
+{
+  "fixtures": {
+    "synthetic_vectors.json": {
+      "bytes": 12945,
+      "sha256": "87ae3b40c1f1caa4e18a8d24683f45250d0101d69b45307751427bb63675fbc8",
+      "verified": true
+    }
+  },
+  "lean": {
+    "elapsed_ms": 492.98,
+    "lean_version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+    "native_decide_count": 0,
+    "sorry_count": 0,
+    "theorems": [
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.admission_deterministic"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.refusal_preserves_state"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.no_authority_expansion"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.no_replay_under_modeled_state"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.budget_and_amount_bounded"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.fictional_state_conservation"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.policy_isolation"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.minimum_disclosure_boundary"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.expired_request_refused"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.wrong_checkpoint_refused"
+      },
+      {
+        "axioms": [
+          "propext",
+          "Classical.choice",
+          "Quot.sound"
+        ],
+        "name": "CrustPrivacy.confidential_balance_refused"
+      },
+      {
+        "axioms": [],
+        "name": "CrustPrivacy.threshold_sound_under_crypto_assumptions"
+      }
+    ],
+    "theorems_passed": 12,
+    "theorems_total": 12
+  },
+  "machine": "x86_64",
+  "platform": "Linux-6.12.115+-x86_64-with-glibc2.41",
+  "python_version": "3.13.5",
+  "receipts": {
+    "bounded_balance_threshold": {
+      "admitted": true,
+      "proof_id": "e9deea0c5c52459735d63444d81edf82",
+      "receipt_digest": "0bbb14e50a518d5eeaf7c227f14c4bd4e4069af73eefefe97fc3cb70ff84f16a",
+      "verified": true
+    },
+    "policy_authorization": {
+      "admitted": true,
+      "proof_id": "7996e450765202bd7ab587845db4a1c8",
+      "receipt_digest": "e2fca9d8cb82d38767ce1220ed97ff8eea45d79c4bc731d2372808f3f4311ef6",
+      "verified": true
+    },
+    "scoped_asset_membership": {
+      "admitted": true,
+      "proof_id": "e9c3be11dc1b391d5f930d42229f4098",
+      "receipt_digest": "18b913dab4f6eb5df910502e14726f7d5245afb38505f4749bb16ef4b7a23d80",
+      "verified": true
+    }
+  },
+  "schema_version": "crust/privacy-replay-receipt/v1",
+  "verifier_digest": "fc17baf333035acbaa404a304688d6291c364f986b6ef671c0dc9d0907f2af7a"
+}

@@ -4,8 +4,10 @@ const HANDLE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
 const PUBLIC_REPOS = new Set(["crust", "crust-svm", "percolator-crust", "pqai", "crypto-notes", "cuda-crust"]);
 const KINDS = ["paid", "accepted", "active", "conditional"];
 
+const ISSUE_URL_RE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/\d+$/;
 function isPublic(slot, ledger) {
-  const repo = String(slot.issue_repo || ledger.repo || "Solizardking/Crust").toLowerCase().split("/");
+  const fromUrl = typeof slot.issue_url === "string" ? ISSUE_URL_RE.exec(slot.issue_url)?.[1] : null;
+  const repo = String(slot.issue_repo || fromUrl || ledger.repo || "Solizardking/Crust").toLowerCase().split("/");
   return repo.length === 2 && repo[0] === "solizardking" && PUBLIC_REPOS.has(repo[1]);
 }
 
@@ -82,7 +84,7 @@ export function renderBoardSvg({ ledger, totals, lastSync, live }) {
   if (!people.length) names.push(text(48, 322, 16, "#a1a1aa", "No slot has been taken yet."));
 
   const pill = live
-    ? '<circle cx="1072" cy="60" r="5" fill="#14F195"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="indefinite"/></circle>' +
+    ? '<circle cx="1072" cy="60" r="5" fill="#14F195"><animate attributeName="opacity" values="1;.35;1" dur="2s" repeatCount="2"/></circle>' +
       mono(1086, 65, 14, "#14F195", "LIVE", 'font-weight="700" letter-spacing="1"')
     : '<circle cx="1064" cy="60" r="5" fill="#fbbf24"/>' + mono(1078, 65, 14, "#fbbf24", "CACHED", 'font-weight="700"');
   const summary = `${totals.slots} slots: ${totals.open_slots} open, ${totals.active_slots} active, ${totals.accepted_slots} accepted and not yet paid, ` +
@@ -101,6 +103,7 @@ export function renderBoardSvg({ ledger, totals, lastSync, live }) {
     mono(330, 69, 16, "#a1a1aa", `${totals.slots} slots · ${totals.total_sol.toFixed(2)} SOL`) +
     `<rect x="1046" y="44" width="106" height="32" rx="16" fill="#09090b" stroke="#3f3f46"/>${pill}${kpis}` +
     `<g clip-path="url(#c)"><rect x="48" y="236" width="1104" height="8" fill="#27272a"/>${bar}</g>` +
+    (live ? '<rect x="48" y="236" width="28" height="8" rx="4" fill="#fff" opacity=".45"><animate attributeName="x" from="48" to="1124" dur="2s" repeatCount="2" fill="remove"/></rect>' : "") +
     mono(48, 284, 13, "#a1a1aa", `CONTRIBUTORS · ${people.length}`, 'font-weight="600" letter-spacing=".6"') +
     names.join("") +
     mono(48, height - 22, 13, "#a1a1aa", `Ledger ${utc(ledger.updated_at)} · checked ${utc(lastSync)}`) +

@@ -1,0 +1,47 @@
+.ps-section{padding:8px 0 32px}
+.ps-head{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end;justify-content:space-between;margin:8px 0 16px}
+.ps-head h2{margin:0 0 4px;font-size:24px}
+.ps-steps{display:flex;flex-wrap:wrap;gap:8px;list-style:none;padding:0;margin:0 0 16px;counter-reset:ps}
+.ps-steps li{counter-increment:ps;border:1px solid var(--line);border-radius:999px;padding:4px 12px 4px 8px;color:var(--muted);font-size:13px;display:flex;gap:6px;align-items:center}
+.ps-steps li::before{content:counter(ps);display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:var(--raised);font:600 11px var(--mono)}
+.ps-steps li.done{color:var(--text);border-color:var(--green)}
+.ps-steps li.done::before{background:var(--green);color:#000}
+.ps-starters{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px;margin-bottom:16px}
+.ps-starter{display:flex;flex-direction:column;gap:4px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--text)}
+.ps-starter:hover,.ps-starter:focus-visible{border-color:var(--purple)}
+.ps-starter small{color:var(--muted);font-weight:400}
+.ps-starter code{font:11px var(--mono);color:var(--green)}
+.ps-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:16px;align-items:start}
+.ps-card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px;min-width:0}
+.ps-card h3{margin:0 0 8px;font-size:16px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.ps-editor{width:100%;min-height:420px;resize:vertical;background:var(--code-bg);color:var(--code-text);border:1px solid var(--line);border-radius:10px;padding:12px;font:13px/1.55 var(--mono);tab-size:4}
+.ps-editor[aria-invalid="true"]{border-color:var(--coral)}
+.ps-error{color:var(--coral);font:12px var(--mono);margin:8px 0 0;white-space:pre-wrap}
+.ps-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.ps-badge{display:inline-block;border-radius:999px;padding:1px 9px;font:600 11px var(--mono);letter-spacing:.04em;border:1px solid var(--line);color:var(--muted);text-transform:uppercase}
+.ps-verified,.ps-open,.ps-ok,.ps-live{color:var(--green);border-color:#1d5a43}
+.ps-failed,.ps-refused{color:var(--coral);border-color:#6b2e29}
+.ps-unknown,.ps-stale,.ps-degraded{color:var(--gold);border-color:#6b5316}
+.ps-not_run,.ps-reported,.ps-repository_snapshot{color:var(--muted)}
+.ps-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:6px 0}
+.ps-kv dt{color:var(--muted)}
+.ps-kv dd{margin:0;overflow-wrap:anywhere}
+.ps-evidence{border-color:var(--purple);box-shadow:inset 3px 0 0 var(--purple)}
+.ps-scroll{overflow-x:auto;max-width:100%}
+.ps-table{border-collapse:collapse;width:100%;font-size:12.5px;margin:6px 0}
+.ps-table th,.ps-table td{border-bottom:1px solid var(--line-soft);padding:5px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.ps-table th{color:var(--muted);font-weight:600}
+.ps-card pre{background:var(--code-bg);color:var(--pre-text);padding:10px;border-radius:8px;overflow:auto;max-height:360px;font:12px var(--mono)}
+.stack-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:14px}
+.stack-grid .ps-card{margin:0}
+.ps-links{margin:8px 0 0}
+.ps-why{color:var(--gold)}
+.ps-cols{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.ps-file{font-size:13px}
+@media(max-width:900px){.ps-grid{grid-template-columns:1fr}.ps-editor{min-height:300px}.stack-grid{grid-template-columns:1fr}}
+@media(max-width:420px){.ps-kv{grid-template-columns:1fr}.ps-kv dd{margin-bottom:4px}}
+/* Four new nav pills: drop the secondary header links before they push past the edge. */
+@media(min-width:1101px) and (max-width:1700px){.links{display:none}}
+.ps-section pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.stack-card .mono,.ps-card .mono{overflow-wrap:anywhere}
+.ps-file input,.ps-section input[type=file]{max-width:100%}

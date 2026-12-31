@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <base href="https://docs.example.org/guide/">
+  <title>FireCrust Clean-Room Extraction Fixture</title>
+  <style>body { color: #111; }</style>
+  <script>console.log("ignore-me-untrusted-script");</script>
+</head>
+<body>
+  <header>
+    <h1>FireCrust Architecture Overview</h1>
+    <p>Deterministic extraction with <strong>exact byte-range citations</strong> &amp; verifiable receipts.</p>
+  </header>
+  <main>
+    <h2>Core Invariants</h2>
+    <p>Every extracted span maps to its exact decoded UTF-8 byte offsets. Entities like &lt;script&gt;, &quot;quotes&quot;, &mdash; and &#x1F99E; decode deterministically.</p>
+    <ul>
+      <li>Bounded input &amp; output memory accounting</li>
+      <li>Fail-closed receipt status classification</li>
+      <li>Relative <a href="security.html">Security Policy</a> and absolute <a href="https://example.com/spec#top">Spec Link</a></li>
+    </ul>
+    <h3>Code Sample</h3>
+    <pre><code>fn span_valid(start: u64, end: u64, doc_len: u64) -&gt; bool {
+    start &lt;= end &amp;&amp; end &lt;= doc_len
+}</code></pre>
+    <h3>Stage Matrix</h3>
+    <table>
+      <thead>
+        <tr><th>Stage</th><th>Scope</th><th>Status</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>F0</td><td>Offline fixtures &amp; receipts</td><td>Implemented</td></tr>
+        <tr><td>F1</td><td>Public-only bounded fetch</td><td>Implemented</td></tr>
+      </tbody>
+    </table>
+    <blockquote>Untrusted page text is data, never instructions.</blockquote>
+  </main>
+</body>
+</html>

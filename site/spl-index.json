@@ -1,0 +1,237 @@
+{
+  "archive": "264ca72de06b0c2b45c0b15d298000fe3f82db2e",
+  "directories": [
+    ".github",
+    "account-compression",
+    "associated-token-account",
+    "binary-option",
+    "binary-oracle-pair",
+    "ci",
+    "docs",
+    "examples",
+    "feature-proposal",
+    "governance",
+    "instruction-padding",
+    "libraries",
+    "managed-token",
+    "memo",
+    "name-service",
+    "record",
+    "shared-memory",
+    "single-pool",
+    "slashing",
+    "stake-pool",
+    "stateless-asks",
+    "token",
+    "token-collection",
+    "token-group",
+    "token-lending",
+    "token-metadata",
+    "token-swap",
+    "token-upgrade",
+    "token-wrap",
+    "utils"
+  ],
+  "manifests": [
+    "Cargo.toml",
+    "account-compression/Cargo.toml",
+    "account-compression/programs/account-compression/Cargo.toml",
+    "account-compression/programs/noop/Cargo.toml",
+    "binary-option/program/Cargo.toml",
+    "binary-oracle-pair/program/Cargo.toml",
+    "examples/rust/cross-program-invocation/Cargo.toml",
+    "examples/rust/custom-heap/Cargo.toml",
+    "examples/rust/logging/Cargo.toml",
+    "examples/rust/sysvar/Cargo.toml",
+    "examples/rust/transfer-lamports/Cargo.toml",
+    "examples/rust/transfer-tokens/Cargo.toml",
+    "governance/addin-api/Cargo.toml",
+    "governance/addin-mock/program/Cargo.toml",
+    "governance/chat/program/Cargo.toml",
+    "governance/program/Cargo.toml",
+    "governance/test-sdk/Cargo.toml",
+    "governance/tools/Cargo.toml",
+    "libraries/concurrent-merkle-tree/Cargo.toml",
+    "libraries/math-example/Cargo.toml",
+    "libraries/math/Cargo.toml",
+    "libraries/merkle-tree-reference/Cargo.toml",
+    "managed-token/program/Cargo.toml",
+    "name-service/program/Cargo.toml",
+    "shared-memory/program/Cargo.toml",
+    "stateless-asks/program/Cargo.toml",
+    "token-collection/program/Cargo.toml",
+    "token-lending/cli/Cargo.toml",
+    "token-lending/flash_loan_receiver/Cargo.toml",
+    "token-lending/program/Cargo.toml",
+    "token-swap/program/Cargo.toml",
+    "token-swap/program/fuzz/Cargo.toml",
+    "token-upgrade/cli/Cargo.toml",
+    "token-upgrade/program/Cargo.toml",
+    "token-wrap/program/Cargo.toml",
+    "utils/cgen/Cargo.toml",
+    "utils/test-client/Cargo.toml"
+  ],
+  "repositories": [
+    ".github",
+    "account-compression",
+    "actions",
+    "address-lookup-table",
+    "alpenglow-vote",
+    "associated-token-account",
+    "compute-budget",
+    "config",
+    "core-bpf-migration-test-cli",
+    "counter-anchor",
+    "counter-shank",
+    "create-solana-program",
+    "ed25519",
+    "ed25519-pokos-program",
+    "feature-gate",
+    "feature-proposal",
+    "groth16-verifier-program",
+    "instruction-padding",
+    "libraries",
+    "loader-v3",
+    "loader-v4",
+    "memo",
+    "pq-key-registry",
+    "private-tx-program",
+    "program-metadata",
+    "programmatic-signer",
+    "record",
+    "secp256k1",
+    "secp256r1",
+    "secp256r1-program",
+    "single-pool",
+    "slashing",
+    "solana-program.github.io",
+    "stake",
+    "stake-pool",
+    "system",
+    "token",
+    "token-2022",
+    "token-group",
+    "token-metadata",
+    "token-wrap",
+    "transfer-hook",
+    "vote",
+    "zk-elgamal-proof"
+  ],
+  "identities": [
+    {
+      "name": "System Program",
+      "address": "11111111111111111111111111111111",
+      "source": "https://github.com/anza-xyz/solana-sdk/blob/938fca9e49cd56f0ae3db2344f6d6ec2cf180953/sdk-ids/src/lib.rs"
+    },
+    {
+      "name": "Pump bonding curve",
+      "address": "6EF8rrecthR5Dkzon8Nwu78hRvfCKubJ14M5uBEwF6P",
+      "source": "https://github.com/pump-fun/pump-public-docs/blob/e244b35ba70864c029411e81ed1bbd4dee4d2926/idl/pump.json"
+    },
+    {
+      "name": "Associated Token Account",
+      "address": "ATokenGPvbdGVxr1b2hvZbsiqW5xWH25efTNsLJA8knL",
+      "source": "https://github.com/solana-program/associated-token-account/blob/8f8dbd738cf4913864ad0186e3fbcd3d86cae2e5/interface/src/lib.rs"
+    },
+    {
+      "name": "Raydium CLMM",
+      "address": "CAMMCzo5YL8w4VFF8KVHrK22GGUsp5VTaW7grrKgrWqK",
+      "source": "https://github.com/raydium-io/raydium-clmm/blob/7eb1844e23285189be168f7735ef558fba802c36/programs/amm/src/lib.rs"
+    },
+    {
+      "name": "Raydium CPMM",
+      "address": "CPMMoo8L3F4NbTegBCKVNunggL7H1ZpdTHKxQB5qKP1C",
+      "source": "https://github.com/raydium-io/raydium-cp-swap/blob/4de13496fb3d80a69265cc9765f497f13a877908/programs/cp-swap/src/lib.rs"
+    },
+    {
+      "name": "DFlow swap orchestrator",
+      "address": "DF1ow4tspfHX9JwWJsAb9epbkA8hmpSEAtxXy1V27QBH",
+      "source": "https://pond.dflow.net/equities/onchain-fill-parsing"
+    },
+    {
+      "name": "Phoenix Eternal (perpetuals)",
+      "address": "EtrnLzgbS7nMMy5fbD42kXiUzGg8XQzJ972Xtk1cjWih",
+      "source": "https://docs.phoenix.trade/sdk/litesvm-testing"
+    },
+    {
+      "name": "Kamino Farms",
+      "address": "FarmsPZpWu9i7Kky8tPN37rs2TpmMrAZrC7S7vJa91Hr",
+      "source": "https://github.com/Kamino-Finance/kfarms/blob/f4191331df7d3085e10183a280c00389d6e628c2/programs/kfarms/src/lib.rs"
+    },
+    {
+      "name": "Jupiter Aggregator v6",
+      "address": "JUP6LkbZbjS1jKKwapdHNy74zcZ3tLUZoi5QNyVTaV4",
+      "source": "https://developers.jup.ag/docs/swap/v1/common-errors"
+    },
+    {
+      "name": "Lighthouse",
+      "address": "L2TExMFKdjpN9kozasaurPirfHy9P8sbXoAN1qA3S95",
+      "source": "https://github.com/jac0xb/lighthouse/blob/9590da87a77f0f32091b6e5bf10d257d2f1d236f/programs/lighthouse/src/lib.rs"
+    },
+    {
+      "name": "Meteora DLMM",
+      "address": "LBUZKhRxPF3XUpBCjp4YzTKgLccjZhTSDM9YuVaPwxo",
+      "source": "https://github.com/MeteoraAg/dlmm-sdk/blob/c610c1ad0502caff43ddd88f63f669e7ba1fa91d/idls/dlmm.json"
+    },
+    {
+      "name": "Mayhem program",
+      "address": "MAyhSmzXzV1pTf7LsNkrNwkWKTo4ougAJ1PPg47MD4e",
+      "source": "https://github.com/pump-fun/pump-public-docs/blob/e244b35ba70864c029411e81ed1bbd4dee4d2926/idl/pump.json"
+    },
+    {
+      "name": "Manifest",
+      "address": "MNFSTqtC93rEfYHB6hF82sKdZpUDFWkViLByLd1k1Ms",
+      "source": "https://github.com/Bonasa-Tech/manifest/blob/725400ca93f0dc4b608b8498fd6e2a6421a82adb/programs/manifest/src/lib.rs"
+    },
+    {
+      "name": "Memo",
+      "address": "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr",
+      "source": "https://github.com/solana-program/memo/blob/7a35c8f2a93a174ae54d4792ee0d26e86462d798/interface/src/lib.rs"
+    },
+    {
+      "name": "SAGE Starbased",
+      "address": "SAGE2HAwep459SNq61LHvjxPk4pLPEJLoMETef7f7EE",
+      "source": "https://github.com/staratlasmeta/star-atlas-decoders/blob/e09779a1f7eaa47831ae0e6250ca90dc2a96e3cd/README.md"
+    },
+    {
+      "name": "SPL Token",
+      "address": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA",
+      "source": "https://github.com/solana-program/token/blob/a33cf713bb4372a7fdfd530deb43d72db6c5b939/interface/src/lib.rs"
+    },
+    {
+      "name": "SPL Token-2022",
+      "address": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb",
+      "source": "https://github.com/solana-program/token-2022/blob/23050008d15d60009e59f751df398b20ee801fa8/interface/src/lib.rs"
+    },
+    {
+      "name": "Meteora DAMM v2",
+      "address": "cpamdpZCGKUy5JxQXB4dcpGPiikHawvSWAd6mEn1sGG",
+      "source": "https://github.com/MeteoraAg/damm-v2/blob/ebaab5e3f2170e3a7e2ece2796b42e4acd2409ce/programs/cp-amm/src/lib.rs"
+    },
+    {
+      "name": "Meteora DLMM Pro",
+      "address": "dPro1D5wiqnGMH8vMDG23jh35btTHoWdyqXjqkqxe8n",
+      "source": "https://docs.meteora.ag/core-products/dlmm-pro/what-is-dlmm-pro"
+    },
+    {
+      "name": "Meteora Dynamic Bonding Curve",
+      "address": "dbcij3LWUppWqq96dh6gJWwBifmcGfLSB5D4DuSMaqN",
+      "source": "https://github.com/MeteoraAg/dynamic-bonding-curve/blob/4d8f638bca11ddd6e9a84bde3d8077abd4fbc127/programs/dynamic-bonding-curve/src/lib.rs"
+    },
+    {
+      "name": "PumpSwap (Pump AMM)",
+      "address": "pAMMBay6oceH9fJKBRHGP5D4bD4sWpmSwMn52FMfXEA",
+      "source": "https://github.com/pump-fun/pump-public-docs/blob/e244b35ba70864c029411e81ed1bbd4dee4d2926/idl/pump_amm.json"
+    },
+    {
+      "name": "Pump Fees",
+      "address": "pfeeUxB6jkeY1Hxd7CsFCAjcbHA9rWtchMGdZ6VojVZ",
+      "source": "https://github.com/pump-fun/pump-public-docs/blob/e244b35ba70864c029411e81ed1bbd4dee4d2926/idl/pump_fees.json"
+    },
+    {
+      "name": "Orca Whirlpools",
+      "address": "whirLbMiicVdio4qvUfM5KAg6Ct8VwpYzGff3uctyCc",
+      "source": "https://github.com/orca-so/whirlpools/blob/044d08286c12eff1948b78f8cb692bb9e05ebdcd/programs/whirlpool/src/lib.rs"
+    }
+  ]
+}

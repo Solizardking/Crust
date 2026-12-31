@@ -110,6 +110,26 @@ def compile_source(source, target) -> dict:
             "note": "Built, not proved, replayed or deployed."}
 
 
+def compute_profile(target: str) -> dict:
+    """Static profile of a fixed repository example in the compiler worker."""
+    from verify.cu_report import analyze_elf, CuReportError
+    if target not in _emitters():
+        raise ValueError("Unknown hosted target.")
+    source = example(target)["source"]
+    built = compile_source(source, target)
+    if not built["ok"]:
+        return built
+    try:
+        profile = analyze_elf(base64.b64decode(built["elf_base64"], validate=True))
+    except CuReportError:
+        return {"ok": False, "target": target, "note": "No usable static CU profile for this artifact."}
+    cu = profile["cu"]
+    return {"ok": True, "target": target, "sha256": built["sha256"], "size_bytes": built["size_bytes"],
+            "source_sha256": hashlib.sha256(source.encode()).hexdigest(), "instruction_count": profile["instruction_count"],
+            "static_cu": {k: cu[k] for k in ("min", "max", "min_kind", "max_kind", "instruction_floor", "path_kind", "syscall_extra_cu")},
+            "note": "Static instruction bounds for a shipped example only; not measured execution, network cost or a proof."}
+
+
 def benchmarks() -> dict:
     receipts = ROOT / "native/receipts"
     amm = json.loads((receipts / "draft-amm-same-vm.json").read_text(encoding="utf-8"))
@@ -134,6 +154,7 @@ def benchmarks() -> dict:
                    "Rootbit has the smaller binary on both finance and the AMM.",
                    "Local measurement only: not network fees, a leaderboard result or a proof."],
         "live": "https://benchmarks.crust.trade",
+        "recorded_rows_only": True,
         "receipts": "https://github.com/Solizardking/Crust/tree/main/native/receipts",
     }
 
@@ -235,10 +256,23 @@ TOOLS = [
     _tool("crust_research_get", "Return a pinned research paper reference.", {"note_id": _NOTE_ID}, ("note_id",)),
     _tool("crust_research_evidence", "Return committed receipt metadata and artifact hashes; no proof replay.", {"note_id": _NOTE_ID}, ("note_id",)),
     _tool("crust_research_status", "Return recorded verification and independent review status.", {"note_id": _NOTE_ID}, ("note_id",)),
-    _tool("crust_bounty_list", "List open bounty snapshot; no activation."),
-    _tool("crust_bounty_status", "Return conditional SVM Notes bounty progress snapshot; no payout."),
+    _tool("crust_bounty_list", "List open slots from the public board, with explicit freshness; no activation. "
+          "Optional filters (track, status, keyword, limit, cursor or offset) return a filtered public list; with no arguments the open-only catalog is unchanged.",
+          {"track": {"type": "string", "minLength": 1, "maxLength": 40, "pattern": "^[A-Za-z0-9<>._-]{1,40}$",
+                     "description": "Track family derived from the slot ID prefix, e.g. BOT, STK, crust-svm. See crust_bounty_tracks."},
+           "status": {"type": "string", "enum": ["open", "active", "accepted", "paid", "all"],
+                      "description": "Defaults to open, which keeps the existing open-only catalog rules."},
+           "keyword": {"type": "string", "minLength": 1, "maxLength": 80, "description": "Case-insensitive match in slot ID, title or scope."},
+           "limit": {"type": "integer", "minimum": 1, "maximum": 50},
+           "cursor": {"type": "string", "pattern": "^[0-9]{1,6}$", "description": "next_cursor from a previous page."},
+           "offset": {"type": "integer", "minimum": 0, "maximum": 100000}}, open_world=True),
+    _tool("crust_bounty_status", "Return the public board status of a slot by ID, or the original SVM Notes snapshot if no ID is supplied; no payout.", {"slot_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,80}$"}}, open_world=True),
+    _tool("crust_bounty_overview", "Return public board totals, accepted-plus-paid progress toward the 100 milestone, claim-form vs milestone vs payout distinctions, freshness, and board/claim URLs. No private claim data.", open_world=True),
+    _tool("crust_bounty_detail", "Explain one public slot: published status and lifecycle stage, why it is or is not listed as available, scope, reward terms, deadline and canonical GitHub links. Non-binding; eligibility is never inferred from names.",
+          {"slot_id": {"type": "string", "pattern": "^[A-Za-z0-9._-]{1,80}$"}}, ("slot_id",), open_world=True),
+    _tool("crust_bounty_tracks", "Aggregate public slot counts by track family derived from slot ID prefixes, with status counts and unfunded-proposal labels. Read-only.", open_world=True),
     _tool("crust_svm_research_wave", "List the five conditional SVM Notes assignments and public evidence links. Snapshot only; no proof verdict or payment."),
-    _tool("crust_bounties", "List open bounty slots in the bundled public ledger snapshot; verify live availability and maintainer activation separately."),
+    _tool("crust_bounties", "List open bounty slots from the public board or explicitly labeled fallback; confirm availability and activation.", open_world=True),
     _tool("crust_contributor_guide", "Return contributor onboarding, public links and optional human-controlled local wallet guidance. No account or wallet operations."),
     _tool("crust_install_guide", "Return the pinned installer source and documentation for a human-controlled local install. Does not run an installer."),
 
@@ -254,27 +288,69 @@ TOOLS = [
     _tool("crust_devnet_programs", "List the six Crust programs on Solana devnet with addresses and build hashes."),
     _tool("crust_devnet_compare", "Build one listed program now, read it from Solana devnet, and compare every byte.",
           {"program": {"type": "string", "enum": list(DEVNET_PROGRAMS)}}, ("program",), open_world=True),
-    _tool("crust_benchmarks", "Read the recorded compute-unit and size comparisons, including the ones Crust loses."),
+    _tool("crust_benchmarks", "Read historical compute-unit and size comparisons plus the latest benchmark receipt and workflow freshness. Never present a stale receipt as current.", open_world=True),
+    _tool("crust_compiler_info", "Describe Crust compiler targets by kind (fixed lowering, source literal on a fixed ABI, bounded source-driven), hosted compile availability, and proof tiers (Z3 compiled-byte checks vs Lean exact-ELF). Not a general-purpose SVM compiler; includes Crustium research-prototype status."),
+    _tool("crust_launch_discovery", "Read-only discovery for launch.crust.trade and the TEST ONLY fair-launch example. Devnet / TEST ONLY / no real funds; mainnet NO-GO. Live public listing when reachable, otherwise a labeled snapshot. No signing, broadcasting, wallet or deployment.", open_world=True),
+    _tool("crust_compute_profile", "Compile a fixed hosted example and return its static instruction count, CU bounds and artifact hash. No code execution or live-network claim.", {"target": {"type": "string"}}, ("target",)),
+    _tool("crust_market_overview", "Read fixed Devnet AMM pool and Percolator status plus separately labeled external Imperial perp data. Freshness checked, no wallet, trades or signing; no mainnet readiness.", open_world=True),
+    _tool("crust_oracle_status", "Read-only Percolator oracle qualification status and blockers (local/private only; no fabricated price).", {}),
+    _tool("crust_observer_status", "Read-only health and lag status from fixed https://observer.crust.trade endpoints (RPC observer, not consensus).", {}),
+    _tool("crust_validator_capabilities", "Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control).", {}),
+    _tool("crust_launchpad_status", "Read-only Launchpad evidence separating live devnet site, research .crust artifact, and prior mainnet curve (NO-GO mainnet).", {}),
+    _tool("crust_developer_leaderboard", "Read-only public GitHub developer leaderboard from bounty.crust.trade with dated snapshot fallback.", {
+        "limit": {"type": "integer", "minimum": 1, "maximum": 50, "description": "Maximum contributors to return (1-50, default 20)."},
+    }),
 ]
 from studio import farm_preview
+from studio import imp_preview
 TOOLS += farm_preview.tools()
+TOOLS += imp_preview.tools()
+from studio import amm_tools, discovery_preview, evidence_mcp
+TOOLS += amm_tools.tools(_tool)
+from studio import verification_mcp
+VERIFICATION_TOOLS = frozenset(t["name"] for t in verification_mcp.tools(_tool))
+TOOLS += verification_mcp.tools(_tool)
+from studio import mcp2_catalog
+TOOLS += mcp2_catalog.tools(_tool)
+from studio import formal_verify_mcp
+TOOLS += formal_verify_mcp.tools(_tool)
+from studio import indexer_mcp
+TOOLS += indexer_mcp.tools(_tool)
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
-METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare"})
+METERED = frozenset({"crust_verify_receipt", "crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile",
+                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview", "crust_perps_evidence"})
 
 
-def call_tool(name: str, args: dict) -> dict:
+def call_tool(name: str, args: dict, caller=None) -> dict:
+    """``caller`` is what the server knows of the caller (``studio.caller``); without it, local-only tools refuse."""
     spec = next(t for t in TOOLS if t["name"] == name)["inputSchema"]
     if set(args) - set(spec["properties"]) or set(spec["required"]) - set(args):
         raise ValueError("Unexpected or missing arguments for " + name + ".")
+    if name in VERIFICATION_TOOLS:
+        return verification_mcp.call(name, args)
+    if name in ("crust_capabilities", "crust_stack_status", "crust_epoch_stakes_evidence", "crust_ecosystem_discovery"):
+        return mcp2_catalog.call(name, args)
+    if name in ("crust_verification_targets", "crust_program_evidence", "crust_verify_receipt", "crust_lean_check_receipt", "crust_verify_solana_program", "crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact"):
+        return formal_verify_mcp.call(name, args, caller)
+    if name.startswith("crust_index_"):
+        return indexer_mcp.call(name, args)
     if name == "crust_evidence":
         from studio import research_registry
         return research_registry.evidence(args)
     if name.startswith("crust_research_"):
         from studio import research_registry
         return research_registry.call(name, args)
+    if name in ("crust_bounty_overview", "crust_bounty_detail", "crust_bounty_tracks"):
+        from studio import contributor_preview
+        if name == "crust_bounty_overview":
+            return contributor_preview.overview()
+        if name == "crust_bounty_tracks":
+            return contributor_preview.tracks()
+        return contributor_preview.detail(args["slot_id"])
     if name in ("crust_bounty_list", "crust_bounty_status"):
         from studio import contributor_preview
-        return contributor_preview.catalog() if name == "crust_bounty_list" else contributor_preview.research_wave()
+        return ((contributor_preview.list_slots(args) if args else contributor_preview.catalog()) if name == "crust_bounty_list" else
+                contributor_preview.slot_status(args["slot_id"]) if "slot_id" in args else contributor_preview.research_wave())
     if name == "crust_svm_research_wave":
         from studio import contributor_preview
         return contributor_preview.research_wave()
@@ -283,7 +359,28 @@ def call_tool(name: str, args: dict) -> dict:
         return contributor_preview.catalog() if name == "crust_bounties" else contributor_preview.onboarding()
     if name.startswith("crust_farm_"):
         return farm_preview.call(name, args)
-    if name in ("crust_check", "crust_compile"):
+    if name.startswith("crust_amm_"):
+        return amm_tools.call(name, args)
+    if name.startswith("crust_imp_"):
+        return imp_preview.call(name, args)
+    if name == "crust_compiler_info":
+        return discovery_preview.compiler_info()
+    if name == "crust_launch_discovery":
+        return discovery_preview.launch_discovery()
+    if name == "crust_market_overview":
+        from studio import market_overview
+        return market_overview.status()
+    if name == "crust_oracle_status":
+        return evidence_mcp.oracle_status()
+    if name == "crust_observer_status":
+        return evidence_mcp.observer_status()
+    if name == "crust_validator_capabilities":
+        return evidence_mcp.validator_capabilities()
+    if name == "crust_launchpad_status":
+        return evidence_mcp.launchpad_status()
+    if name == "crust_developer_leaderboard":
+        return evidence_mcp.developer_leaderboard(limit=args.get("limit", 20))
+    if name in ("crust_check", "crust_compile", "crust_compute_profile"):
         from studio import sandbox
         return sandbox.run("tool", name, args)
     if name == "crust_install_guide":
@@ -299,7 +396,10 @@ def call_tool(name: str, args: dict) -> dict:
         return devnet_programs()
     if name == "crust_devnet_compare":
         return devnet_compare(args["program"])
-    return benchmarks()
+    if name == "crust_benchmarks":
+        from studio import benchmark_status
+        return benchmarks() | {"loop_status": benchmark_status.status()}
+    raise ValueError("Unknown tool.")
 
 
 def site_programs() -> str:

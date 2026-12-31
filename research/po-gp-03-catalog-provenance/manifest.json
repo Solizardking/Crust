@@ -1,0 +1,913 @@
+{
+  "counts": [
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/0/mints",
+        "value": 1
+      },
+      "name": "capture_mints:0",
+      "note": "the per capture mint count is restated from the capture review; recomputing it needs the capture bytes",
+      "recomputed": null,
+      "status": "claim_only"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/1/mints",
+        "value": 6
+      },
+      "name": "capture_mints:1",
+      "note": "the per capture mint count is restated from the capture review; recomputing it needs the capture bytes",
+      "recomputed": null,
+      "status": "claim_only"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/distinct_symbols",
+        "value": 193
+      },
+      "name": "distinct_symbols",
+      "recomputed": {
+        "method": "len(set(symbol))",
+        "value": 193
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/hidden",
+        "value": 3
+      },
+      "name": "hidden",
+      "recomputed": {
+        "method": "count(visible is false)",
+        "value": 3
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/backpack-index.json#/count",
+        "value": 193
+      },
+      "name": "index_declared_count",
+      "recomputed": {
+        "method": "backpack-index count field",
+        "value": 193
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/market_types/PERP",
+        "value": 104
+      },
+      "name": "market_type:PERP",
+      "recomputed": {
+        "method": "count(marketType == PERP)",
+        "value": 104
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/market_types/SPOT",
+        "value": 89
+      },
+      "name": "market_type:SPOT",
+      "recomputed": {
+        "method": "count(marketType == SPOT)",
+        "value": 89
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/observed_mints",
+        "value": 6
+      },
+      "name": "observed_mints",
+      "recomputed": {
+        "method": "len(mint observation entries)",
+        "value": 6
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/mint_metadata_matches",
+        "value": 7
+      },
+      "name": "review_mint_metadata_matches",
+      "recomputed": {
+        "method": "sum(capture mints)",
+        "value": 7
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/sha256_matches",
+        "value": 2
+      },
+      "name": "review_sha256_matches",
+      "note": "the count of capture digests that matched at review time needs the capture bytes, which are not in the repository",
+      "recomputed": null,
+      "status": "claim_only"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/rows",
+        "value": 193
+      },
+      "name": "rows",
+      "recomputed": {
+        "method": "len(backpack-index items)",
+        "value": 193
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/INDEX",
+        "value": 3
+      },
+      "name": "rwa:INDEX",
+      "recomputed": {
+        "method": "count(rwaMarketType == INDEX, null counted as unclassified)",
+        "value": 3
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/STOCK",
+        "value": 20
+      },
+      "name": "rwa:STOCK",
+      "recomputed": {
+        "method": "count(rwaMarketType == STOCK, null counted as unclassified)",
+        "value": 20
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/unclassified",
+        "value": 170
+      },
+      "name": "rwa:unclassified",
+      "recomputed": {
+        "method": "count(rwaMarketType == unclassified, null counted as unclassified)",
+        "value": 170
+      },
+      "status": "match"
+    },
+    {
+      "declared": {
+        "source": "research/percolator-oracle/m8/receipt.json#/backpack/visible",
+        "value": 190
+      },
+      "name": "visible",
+      "recomputed": {
+        "method": "count(visible is true)",
+        "value": 190
+      },
+      "status": "match"
+    }
+  ],
+  "digests": [
+    {
+      "artifact": "owner-provided capture issuer-mints.json, slot 487440762",
+      "bytes_in_repository": false,
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "declared_in": [
+        "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/1/sha256",
+        "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/response_sha256"
+      ],
+      "id": "capture_issuer_mints",
+      "sha256": "218b77bbd8b1ab11e506dfb30b865bef685e4723dcb0ae9457c4f2ad31b2b41a",
+      "verification": "recorded_only"
+    },
+    {
+      "artifact": "earlier CLI capture of the same USDC mint, no slot recorded",
+      "bytes_in_repository": false,
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "declared_in": [
+        "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/earlier_cli_capture_sha256"
+      ],
+      "id": "rpc_baseline_earlier_cli",
+      "sha256": "6cadd2a18096916069323b8293ce561a3f94bda36d7979de9918845a1f13ae13",
+      "verification": "recorded_only"
+    },
+    {
+      "artifact": "Backpack GET https://api.backpack.exchange/api/v1/markets response body",
+      "bytes_in_repository": false,
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "declared_in": [
+        "research/percolator-oracle/m8/receipt.json#/backpack/response_sha256"
+      ],
+      "id": "backpack_raw_response",
+      "sha256": "b88dc1410570c335020bead1effe08535c3991d764e3be3107775acddf8e898e",
+      "verification": "recorded_only"
+    },
+    {
+      "artifact": "owner-provided capture usdc-finalized.json, slot 487439930",
+      "bytes_in_repository": false,
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "declared_in": [
+        "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/0/sha256",
+        "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/finalized_rpc_response_sha256"
+      ],
+      "id": "capture_usdc_finalized",
+      "sha256": "d621386ad2682a32758def3d5944771766bd42f7be8f281018b9305cb685a689",
+      "verification": "recorded_only"
+    }
+  ],
+  "inputs": [
+    {
+      "bytes": 868,
+      "git_blob_sha1": "01c76526f4120d4966316b8eda2c4631387a4216",
+      "key": "receipt",
+      "path": "research/percolator-oracle/m8/receipt.json",
+      "role": "M8 venue discovery receipt: declared market counts and raw response digest",
+      "sha256": "322cda9e59b9cfea0472a5c9eec6ebaae6d870a589ad39fcc3a0b367ddd8746a"
+    },
+    {
+      "bytes": 35225,
+      "git_blob_sha1": "46799e66f97470a7aa38bf7e45fb43804991f07c",
+      "key": "backpack_index",
+      "path": "research/percolator-oracle/m8/backpack-index.json",
+      "role": "derived Backpack market index, the only M8 payload whose bytes are in the repository",
+      "sha256": "d93b7e342b7d37075134f455ea7ad84df53aa65d82fe0e48819e57fa74300d32"
+    },
+    {
+      "bytes": 1292,
+      "git_blob_sha1": "e6b3df8af17d9b9eb87b8d488947b173748ae5b3",
+      "key": "capture_review",
+      "path": "research/percolator-oracle/m8/independent-owner-capture-review.json",
+      "role": "offline review of the two owner-provided public RPC captures",
+      "sha256": "2bd1549d02744b24dd427d3712050baf5082fd275c2f2f8f721517da55884f7b"
+    },
+    {
+      "bytes": 2528,
+      "git_blob_sha1": "a911335ef8c56d700e297dc13bd6e07695ec366a",
+      "key": "issuer_seed",
+      "path": "research/percolator-oracle/m8/issuer-identity-seed.json",
+      "role": "issuer-published Solana mint identities, reviewed subset",
+      "sha256": "4497e7fcd6fffc47b89ff4c206744c89ff11782b15ac4fc60b3dcd304989ebd5"
+    },
+    {
+      "bytes": 1865,
+      "git_blob_sha1": "f935d2eba175c6854d2c3b14f9cc95f3992f4865",
+      "key": "mint_observation",
+      "path": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json",
+      "role": "owner-reported getMultipleAccounts summary for the six issuer mints",
+      "sha256": "6cec2808955fbdf3b3cdbf3996c50ff42d0418637c3cf754bce6544ce2fb83a4"
+    },
+    {
+      "bytes": 910,
+      "git_blob_sha1": "0d865748b7435d8e9eed7e5752b3ed656114e3ed",
+      "key": "rpc_baseline",
+      "path": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json",
+      "role": "owner-reported USDC mint baseline",
+      "sha256": "90e5ef60dc71655952463a3ccc300173d8d268a12e82450bbe853e829f789c72"
+    },
+    {
+      "bytes": 1516,
+      "git_blob_sha1": "8e0ec716c87a49f09227791f44742cd779a46b19",
+      "key": "independent_review",
+      "path": "research/percolator-oracle/m8/INDEPENDENT-REVIEW.md",
+      "role": "review note that restates the Backpack counts in prose",
+      "sha256": "fe8782e5e0a8a67ca539e6372f21152390195645a40062286afc733a6c67fc68"
+    },
+    {
+      "bytes": 2798,
+      "git_blob_sha1": "a6e15c7f5f03a09f90915d64c28a3ec024781a80",
+      "key": "market_catalog",
+      "path": "research/percolator-oracle/m8/MARKET-CATALOG.md",
+      "role": "catalog qualification note; carries the out-of-scope M7 digest",
+      "sha256": "ada728059f1a404d7ee13d0b42fd750af35f22cb6fd8e843395e059749cbb53e"
+    }
+  ],
+  "invariants": [
+    {
+      "detail": "PERP 104 + SPOT 89",
+      "id": "rows_sum_market_types",
+      "lhs": 193,
+      "rhs": 193,
+      "statement": "PERP plus SPOT equals the row count",
+      "status": "match"
+    },
+    {
+      "detail": "INDEX 3 + STOCK 20 + unclassified 170",
+      "id": "rows_sum_rwa",
+      "lhs": 193,
+      "rhs": 193,
+      "statement": "the RWA classes plus unclassified equal the row count",
+      "status": "match"
+    },
+    {
+      "detail": "visible + hidden",
+      "id": "rows_sum_visibility",
+      "lhs": 193,
+      "rhs": 193,
+      "statement": "visible plus hidden equals the row count",
+      "status": "match"
+    },
+    {
+      "detail": "shared symbols out of the union",
+      "id": "issuer_symbols_agree",
+      "lhs": 6,
+      "rhs": 6,
+      "statement": "the seed and the observation cover the same symbols",
+      "status": "match"
+    },
+    {
+      "detail": "identical symbol to mint pairs",
+      "id": "issuer_mints_agree",
+      "lhs": 6,
+      "rhs": 6,
+      "statement": "the seed and the observation pair the same symbols with the same mints",
+      "status": "match"
+    },
+    {
+      "detail": "entries reporting 6 decimals in rpc_reported_decimals",
+      "id": "issuer_decimals_uniform",
+      "lhs": 6,
+      "rhs": 6,
+      "statement": "every observed issuer mint reports six decimals",
+      "status": "match"
+    },
+    {
+      "detail": "sum(capture mints) vs declared matches",
+      "id": "capture_mint_total",
+      "lhs": 7,
+      "rhs": 7,
+      "statement": "the capture mint counts sum to the declared metadata matches",
+      "status": "match"
+    },
+    {
+      "detail": "USDC digest identical in two files",
+      "id": "digest_agreement_usdc",
+      "lhs": 1,
+      "rhs": 1,
+      "statement": "the USDC capture digest is declared identically in two files",
+      "status": "match"
+    },
+    {
+      "detail": "issuer mints digest identical in two files",
+      "id": "digest_agreement_issuer",
+      "lhs": 1,
+      "rhs": 1,
+      "statement": "the issuer capture digest is declared identically in two files",
+      "status": "match"
+    },
+    {
+      "detail": "derived index digest differs from the raw response digest",
+      "id": "index_not_raw",
+      "lhs": 1,
+      "rhs": 1,
+      "statement": "the derived index digest is not the raw response digest",
+      "status": "match"
+    },
+    {
+      "detail": "prose counts equal recomputed counts",
+      "id": "review_prose_counts",
+      "lhs": 8,
+      "rhs": 8,
+      "statement": "the review prose counts equal the recomputed counts",
+      "status": "match"
+    },
+    {
+      "detail": "prose digest equals the receipt digest",
+      "id": "review_prose_digest",
+      "lhs": 1,
+      "rhs": 1,
+      "statement": "the review prose digest equals the receipt digest",
+      "status": "match"
+    }
+  ],
+  "limitations": [
+    "The manifest reconciles what the M8 receipts declare against what the repository actually holds. It does not re-query any venue, RPC endpoint or issuer page, and it authenticates no source.",
+    "Four distinct digests are declared by the M8 receipts and none of the four byte streams is in the repository, so those digests are recorded, not verified. They stay unverified until someone supplies the bytes.",
+    "The derived index digest is not the raw response digest. The two are different artifacts and the manifest refuses to treat them as one.",
+    "The issuer mint correspondence is owner-reported. The manifest checks that two repository files agree on the same six symbol and mint pairs. Agreement is not independent RPC replay.",
+    "Coverage is not established for Raydium or Sunrise, and the manifest records that as a missing page rather than a zero.",
+    "Counts are metadata counts only. No price, eligibility, liquidity, market session or execution claim is made or implied.",
+    "The builder and the checker share the measurement module. A defect present in both would agree with itself. The checker therefore also re-parses every declared number from the receipts, so a wrong manifest number and a wrong receipt number are caught separately.",
+    "The pin is a commit on a research branch. If that branch is deleted before the stack merges, the commit stays reachable through the open pull request, and the recorded digests still identify the exact bytes."
+  ],
+  "missing_pages": [
+    {
+      "artifact": "owner-provided capture issuer-mints.json, slot 487440762",
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "consequence": "the digest is recorded, not recomputed; the count that depends on it stays claim only",
+      "expected_sha256": "218b77bbd8b1ab11e506dfb30b865bef685e4723dcb0ae9457c4f2ad31b2b41a",
+      "id": "capture_issuer_mints",
+      "kind": "absent_bytes",
+      "why": "the M8 receipts declare this digest and the repository does not hold the bytes"
+    },
+    {
+      "artifact": "earlier CLI capture of the same USDC mint, no slot recorded",
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "consequence": "the digest is recorded, not recomputed; the count that depends on it stays claim only",
+      "expected_sha256": "6cadd2a18096916069323b8293ce561a3f94bda36d7979de9918845a1f13ae13",
+      "id": "rpc_baseline_earlier_cli",
+      "kind": "absent_bytes",
+      "why": "the M8 receipts declare this digest and the repository does not hold the bytes"
+    },
+    {
+      "artifact": "Backpack GET https://api.backpack.exchange/api/v1/markets response body",
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "consequence": "the digest is recorded, not recomputed; the count that depends on it stays claim only",
+      "expected_sha256": "b88dc1410570c335020bead1effe08535c3991d764e3be3107775acddf8e898e",
+      "id": "backpack_raw_response",
+      "kind": "absent_bytes",
+      "why": "the M8 receipts declare this digest and the repository does not hold the bytes"
+    },
+    {
+      "artifact": "owner-provided capture usdc-finalized.json, slot 487439930",
+      "closure": "supply the byte stream and rerun check_manifest.py --capture-dir with a file named <id>.bin; the digest then verifies instead of being recorded",
+      "consequence": "the digest is recorded, not recomputed; the count that depends on it stays claim only",
+      "expected_sha256": "d621386ad2682a32758def3d5944771766bd42f7be8f281018b9305cb685a689",
+      "id": "capture_usdc_finalized",
+      "kind": "absent_bytes",
+      "why": "the M8 receipts declare this digest and the repository does not hold the bytes"
+    },
+    {
+      "artifact": "Raydium V3 pool listing",
+      "closure": "a bounded snapshot with page counts, taken under the venue terms, plus its digests",
+      "consequence": "Raydium coverage is not established and the manifest records no Raydium count",
+      "expected_sha256": null,
+      "id": "raydium_catalog",
+      "kind": "unretrieved_source",
+      "why": "the M8 receipt records HTTP 403 for the public pool listing"
+    },
+    {
+      "artifact": "Sunrise provider documentation and listing",
+      "closure": "a provider supplied catalog export with a documented revision",
+      "consequence": "Sunrise coverage is not established and the manifest records no Sunrise count",
+      "expected_sha256": null,
+      "id": "sunrise_catalog",
+      "kind": "unretrieved_source",
+      "why": "the M8 receipt records documentation retrieval unavailable"
+    }
+  ],
+  "pin": {
+    "commit": "0df2e45e6a240a2781a5a1098e4440009c731646",
+    "note": "The M8 receipts are not on main. They sit on the percolator-oracle research stack; this commit is the head the manifest was measured from.",
+    "ref": "research/percolator-oracle-m11-candidate-dec29"
+  },
+  "schema": "crust/po-gp-03-catalog-provenance-manifest/v1",
+  "scope": {
+    "disagreements": [
+      {
+        "id": "seed_rpc_flag_superseded",
+        "observation_independent_raw_replay": false,
+        "observation_owner_rpc_observed": true,
+        "resolution": "both records are kept. The observation is owner reported and not independently replayed, so it raises the evidence level without settling it",
+        "seed_complete": false,
+        "seed_rpc_corroborated": [
+          false,
+          false,
+          false,
+          false,
+          false,
+          false
+        ],
+        "statement": "the seed marks every issuer mint as not RPC corroborated while the later mint observation reports the same six mints observed over RPC",
+        "status": "recorded_disagreement"
+      }
+    ],
+    "inventory": [
+      {
+        "key": "all_non_executable",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/all_non_executable",
+        "value": true
+      },
+      {
+        "key": "authenticated_price_source",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/authenticated_price_source",
+        "value": false
+      },
+      {
+        "key": "initialized",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/0/initialized",
+        "value": true
+      },
+      {
+        "key": "initialized",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/1/initialized",
+        "value": true
+      },
+      {
+        "key": "issuer_metadata_corroborates_published_mints",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/issuer_metadata_corroborates_published_mints",
+        "value": true
+      },
+      {
+        "key": "live_market_qualified",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/live_market_qualified",
+        "value": false
+      },
+      {
+        "key": "percolator_compatibility",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/percolator_compatibility",
+        "value": false
+      },
+      {
+        "key": "raw_capture_requeried",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/raw_capture_requeried",
+        "value": false
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "complete",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/complete",
+        "value": false
+      },
+      {
+        "key": "issuer_publication_reviewed",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/issuer_publication_reviewed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "rpc_corroborated",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/rpc_corroborated",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "issuer_publication_reviewed",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/issuer_publication_reviewed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "rpc_corroborated",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/rpc_corroborated",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "issuer_publication_reviewed",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/issuer_publication_reviewed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "rpc_corroborated",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/rpc_corroborated",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "issuer_publication_reviewed",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/issuer_publication_reviewed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "rpc_corroborated",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/rpc_corroborated",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "issuer_publication_reviewed",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/issuer_publication_reviewed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "rpc_corroborated",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/rpc_corroborated",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "issuer_publication_reviewed",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/issuer_publication_reviewed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "rpc_corroborated",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/rpc_corroborated",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "complete_catalog",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/complete_catalog",
+        "value": false
+      },
+      {
+        "key": "independent_raw_replay",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/independent_raw_replay",
+        "value": false
+      },
+      {
+        "key": "issuer_source_published",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/issuer_source_published",
+        "value": true
+      },
+      {
+        "key": "market_qualified",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/market_qualified",
+        "value": false
+      },
+      {
+        "key": "oracle_price_authenticated",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/oracle_price_authenticated",
+        "value": false
+      },
+      {
+        "key": "owner_rpc_observed",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/owner_rpc_observed",
+        "value": true
+      },
+      {
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "key": "executable",
+        "source": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/executable",
+        "value": false
+      },
+      {
+        "key": "initialized",
+        "source": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/initialized",
+        "value": true
+      },
+      {
+        "key": "market_qualified",
+        "source": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/market_qualified",
+        "value": false
+      },
+      {
+        "key": "oracle_price_verified",
+        "source": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/oracle_price_verified",
+        "value": false
+      },
+      {
+        "key": "market_activation",
+        "source": "research/percolator-oracle/m8/receipt.json#/market_activation",
+        "value": false
+      },
+      {
+        "key": "price_source_qualified",
+        "source": "research/percolator-oracle/m8/receipt.json#/price_source_qualified",
+        "value": false
+      }
+    ],
+    "money_facing": [
+      {
+        "expect": false,
+        "key": "authenticated_price_source",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/authenticated_price_source",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "live_market_qualified",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/live_market_qualified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "percolator_compatibility",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/percolator_compatibility",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raw_capture_requeried",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/raw_capture_requeried",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/independent-owner-capture-review.json#/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "complete_catalog",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/complete_catalog",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "independent_raw_replay",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/independent_raw_replay",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "market_qualified",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/market_qualified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "oracle_price_authenticated",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/oracle_price_authenticated",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "raydium_pool_verified",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/raydium_pool_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "sunrise_listing_verified",
+        "source": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/sunrise_listing_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "market_qualified",
+        "source": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/market_qualified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "oracle_price_verified",
+        "source": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/oracle_price_verified",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "market_activation",
+        "source": "research/percolator-oracle/m8/receipt.json#/market_activation",
+        "value": false
+      },
+      {
+        "expect": false,
+        "key": "price_source_qualified",
+        "source": "research/percolator-oracle/m8/receipt.json#/price_source_qualified",
+        "value": false
+      }
+    ]
+  },
+  "subject": {
+    "issue": 1128,
+    "master": 1120,
+    "milestone": "M8",
+    "not_in_scope": [
+      "live API queries",
+      "authentication or authorization work",
+      "price qualification",
+      "market execution, signing or deployment"
+    ],
+    "scope": "reconcile the existing M8 public metadata receipt digests and counts into a portable offline manifest with scope labels and missing page records",
+    "slot": "PO-GP-03"
+  }
+}

@@ -1,4 +1,4 @@
-"""Catalog of the 14 experimental native sBPF v3 targets.
+"""Catalog of the 15 experimental native sBPF v3 targets.
 
 Each entry records the accepted source shape so `crust build --list-targets`
 and the language docs can stay aligned. These are not a general Solana
@@ -144,6 +144,18 @@ SBPF_TARGETS: tuple[dict, ...] = (
         ),
         "example_source": "native/examples/draft_amm.crust",
         "notes": "Source-driven swap kernels with a fixed 0tx ABI adapter. Local fixture.",
+    },
+    {
+        "name": "sbpf-arena-amm",
+        "kernel": "arena-amm",
+        "kind": "source-driven",
+        "source_shape": (
+            "the named AMM Arena kernels in native/examples/arena_amm.crust "
+            "(init_error, init_flag, init_x, init_y, uninit_error, zero_error, "
+            "net_in, quote, quote_error, next_in, next_out)"
+        ),
+        "example_source": "native/examples/arena_amm.crust",
+        "notes": "Source-driven swap kernels with the frozen upstream benchmark ABI adapter (benchmarks/amm-arena). Local fixture.",
     },
 )
 

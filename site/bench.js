@@ -8,7 +8,7 @@
   var $ = function (id) { return document.getElementById(id); };
   var NS = "http://www.w3.org/2000/svg";
   var ICON = { ok: "M2.5 6.5 5 9l4.5-6", bad: "M3 3l6 6M9 3l-6 6", warn: "M6 2.5v4M6 9v.2", wait: "M6 3v3l2 1.5" };
-  var latest = null, history = null, runs = null, jobs = null;
+  var latest = null, history = null, runs = null, jobs = null, feedStatus = null, marketData = null;
 
   function el(tag, cls, text) {
     var node = document.createElement(tag);
@@ -72,6 +72,12 @@
     });
   }
   function json(url, headers) { return get(url, headers).then(function (r) { return r.json(); }); }
+  function localJson(url) {
+    return fetch(url, { credentials: "omit", cache: "no-store", signal: AbortSignal.timeout(10000) }).then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.json();
+    });
+  }
   function file(path) { return json(RAW + "main/" + path); }
   function feed(name, fresh) {
     // The API copy is current. The raw copy can be five minutes old, but costs no API calls.
@@ -86,7 +92,31 @@
     var m = Math.round((d - Date.now()) / 6e4);
     return m < 60 ? "in " + plural(m, "minute") : "in " + Math.floor(m / 60) + " h " + (m % 60) + " min";
   }
+  function showFreshness() {
+    var out = $("feed-status");
+    if (!out) return;
+    out.textContent = "";
+    if (!feedStatus || feedStatus.schema !== "crust/benchmark-status/v1") {
+      out.appendChild(chip("warn", "Freshness unavailable")); return;
+    }
+    var receipt = feedStatus.latest_published_receipt, workflow = feedStatus.latest_workflow;
+    var matchesDisplayed = Boolean(latest && receipt && latest.run.run_id === receipt.run_id && latest.run.commit === receipt.commit);
+    var current = feedStatus.status === "current" && matchesDisplayed;
+    out.appendChild(chip(current ? "ok" : "warn", current ? "Current receipt" : feedStatus.status === "unavailable" ? "Freshness unavailable" : "Historical receipt"));
+    if (receipt) out.appendChild(document.createTextNode(" Published #" + receipt.run_number + " · " + when(receipt.date) + "."));
+    if (workflow) {
+      out.appendChild(document.createTextNode(" Latest workflow "));
+      out.appendChild(link(WEB + "/actions/runs/" + workflow.run_id, "#" + workflow.run_number));
+      out.appendChild(document.createTextNode(" · " + String(workflow.conclusion || workflow.status) + "."));
+    }
+    if (!matchesDisplayed) out.appendChild(document.createTextNode(" Displayed receipt could not be matched to the status feed."));
+    out.appendChild(document.createTextNode(" Checked " + when(feedStatus.checked_at) + "."));
+  }
+  function readFreshness() {
+    return localJson("/api/benchmark-status").then(function (d) { feedStatus = d; }, function () { feedStatus = null; }).then(showFreshness);
+  }
   function showRun() {
+    showFreshness();
     if (!latest) return;
     var active = (runs || []).filter(function (r) { return r.path === LOOP && r.head_branch === "main" && r.status !== "completed"; })[0];
     var facts = $("run-facts"), text = $("run-text");
@@ -97,7 +127,7 @@
       d.appendChild(dd); facts.appendChild(d);
     }
     facts.textContent = "";
-    fill($("run-chip"), active ? chip("wait", "Running now") : latest.passed ? chip("ok", "Passed") : chip("bad", "Failed"));
+    fill($("run-chip"), active ? chip("wait", "Running now") : latest.passed ? chip("warn", "Recorded pass") : chip("bad", "Recorded failure"));
     $("progress").hidden = !active;
     if (active) {
       var list = jobs && jobs.id === active.id ? jobs.list : [], done = list.filter(function (j) { return j.status === "completed"; }).length;
@@ -112,7 +142,7 @@
     fact("Run", link(WEB + "/actions/runs/" + latest.run.run_id, "#" + latest.run.run_number));
     fact("Commit", link(WEB + "/commit/" + latest.run.commit, latest.run.commit.slice(0, 7), "mono"));
     fact("Replays each second", n(sum(latest.load, "per_second"), 0));
-    fact("Next scheduled run", nextRun());
+    fact("Next scheduled trigger (not guaranteed)", nextRun());
   }
 
   /* trends */
@@ -376,18 +406,50 @@
   function watch() {
     if (document.hidden) return void setTimeout(watch, 5e3);
     var wait = POLL;
+    readFreshness();
     json(API + "/actions/runs?per_page=100").then(function (d) {
       runs = d.workflow_runs; showWorkflows();
       var loop = runs.filter(function (r) { return r.path === LOOP && r.head_branch === "main"; }), work = [];
       var active = loop.filter(function (r) { return r.status !== "completed"; })[0], done = loop.filter(function (r) { return r.status === "completed" && r.conclusion !== "cancelled"; })[0];
       if (active) work.push(json(API + "/actions/runs/" + active.id + "/jobs?per_page=100").then(function (j) { jobs = { id: active.id, list: j.jobs }; }));
-      if (latest && done && done.run_number > latest.run.run_number) work.push(loadFeed(true));
+      if (!latest || (done && done.run_number > latest.run.run_number)) work.push(loadFeed(true));
       return Promise.all(work);
     }).catch(function (e) {
       if (e.reset) wait = Math.max(POLL, e.reset - Date.now() + 5e3);
       if (!runs) fill($("workflows"), el("p", "problem", e.reset ? "GitHub's hourly limit for your network is used up. Workflow results return at " + when(e.reset) + "." : "Workflow results could not be loaded from GitHub. Reload the page to try again."));
     }).then(function () { showRun(); setTimeout(watch, wait); });
   }
+  function drawMarkets() {
+    var container = $("market-overview");
+    if (!container) return;
+    var data = marketData;
+    if (!data) { fill(container, el("p", "problem", "Market data unavailable. No stale prices shown.")); return; }
+      var layout = document.createDocumentFragment();
+      [["percolator", "Percolator · Devnet test", "https://percolator.crust.trade"], ["amm", "AMM · Devnet test tokens", "https://amm.crust.trade"], ["external_perps", "Imperial · external comparison", "https://crust.trade/perps"]].forEach(function (item) {
+        var m = data.markets[item[0]] || {}, card = el("article", "card block");
+        var observed = m.observed_at && Date.now() - Date.parse(m.observed_at), fresh = typeof observed === "number" && observed >= 0 && observed <= 30000;
+        if (item[0] === "percolator" && m.price && m.price_age_seconds + Math.max(0, (Date.now() - Date.parse(data.checked_at)) / 1000) > 30) fresh = false;
+        if (item[0] === "external_perps" && (!m.book_at || Date.now() - Date.parse(m.book_at) > 30000)) fresh = false;
+        var state = fresh ? m.status : "unknown";
+        card.appendChild(el("h3", "", item[1]));
+        card.appendChild(chip(state === "open" || state === "observed" || state === "rpc_observed" ? "ok" : "warn", String(state || "unknown")));
+        if (fresh && state === "open" && m.price) card.appendChild(el("p", "", "Test price: " + String(Number(m.price.value) / Math.pow(10, m.price.decimals)) + " · oracle age " + m.price_age_seconds + " s"));
+        if (fresh && state === "rpc_observed" && m.reserves) card.appendChild(el("p", "", m.reserves.tSOL + " tSOL / " + m.reserves.tUSD + " tUSD · observed slot " + m.slot));
+        if (fresh && state === "observed" && m.market) card.appendChild(el("p", "", "Mid $" + m.market.mid + " · funding " + m.market.funding_percent_per_hour + "%/h (external; not our oracle)"));
+        card.appendChild(el("p", "fine", fresh ? "Observed " + when(m.observed_at) : "No recent qualified observation."));
+        card.appendChild(link(item[2], "View source →")); layout.appendChild(card);
+      });
+      fill(container, layout);
+  }
+  function marketWatch() {
+    if (document.hidden) return void setTimeout(marketWatch, 15000);
+    localJson("/api/market-overview").then(function (data) {
+      if (data.schema !== "crust/market-overview/v1" || data.read_only !== true || !data.markets) throw new Error("schema");
+      marketData = data;
+    }).catch(function () { marketData = null; }).then(function () { drawMarkets(); setTimeout(marketWatch, 15000); });
+  }
+  marketWatch();
+  setInterval(drawMarkets, 5000);
   showBlocks(); showTrading(); showProtocols();
   get(RAW + "main/BENCHMARK.md").then(function (r) { return r.text(); }).then(function (t) { fill($("doc"), markdown(t)); }).catch(function () { problem($("doc"), "BENCHMARK.md"); });
   loadFeed(false).catch(function () {

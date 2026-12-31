@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Crust perps | Percolator on Solana Devnet</title>
+<link rel="stylesheet" href="/routes.css">
+<meta name="description" content="Our SOL/USD Percolator test market on Solana Devnet, live, next to what a real SOL perp costs at Imperial.">
+<link rel="canonical" href="https://crust.trade/perps">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/perps.css">
+<script src="/perps.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the markets</a>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps" aria-current="page">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://amm.crust.trade/">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
+<header class="frame top">
+  <a href="/" aria-label="Crust home"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a>
+  <nav aria-label="Main"><a href="https://percolator.crust.trade">Research</a><a href="https://launch.crust.trade">Launchpad</a><a href="https://github.com/Solizardking/Crust">GitHub</a></nav>
+</header>
+<main id="main" class="frame">
+  <section>
+    <h1>Perps that stop when the price goes stale.</h1>
+    <p class="lead">Our SOL/USD market runs on Percolator, on Solana Devnet, with test tokens. If its price gets older than 30 seconds, it refuses to trade.</p>
+    <div class="pair">
+      <article class="card" aria-labelledby="ours">
+        <h2 id="ours">Crust test market</h2>
+        <p class="tag">Devnet, test tokens</p>
+        <p id="state" class="state" data-state="loading" role="status">Loading</p>
+        <p id="why" class="why"></p>
+        <dl>
+          <div><dt>Price</dt><dd id="price">–</dd></div>
+          <div><dt>Age of the price</dt><dd id="age">–</dd></div>
+          <div><dt>Open, last 24 hours</dt><dd id="open">–</dd></div>
+          <div><dt>Deployed program</dt><dd id="program">–</dd></div>
+        </dl>
+        <a class="btn primary" href="https://crust-stack-status-production.up.railway.app">Uptime and evidence</a>
+      </article>
+      <article class="card" aria-labelledby="theirs">
+        <h2 id="theirs">Imperial, SOL perp</h2>
+        <p class="tag">Mainnet, real money, not ours</p>
+        <p id="venue" class="state" data-state="loading" role="status">Loading</p>
+        <p id="venue-why" class="why"></p>
+        <dl>
+          <div><dt>Middle price</dt><dd id="mid">–</dd></div>
+          <div><dt>Funding per hour</dt><dd id="funding">–</dd></div>
+          <div><dt>Cost to open $1,000 long</dt><dd id="small">–</dd></div>
+          <div><dt>Cost to open $100,000 long</dt><dd id="large">–</dd></div>
+        </dl>
+        <a class="btn" href="https://imperial.trade" rel="noopener">Open Imperial</a>
+      </article>
+    </div>
+    <p class="small">Costs are our own sum over Imperial's public order book plus its documented fee of 0.01%. They are not a quote, and closing costs again. Our market never uses Imperial's price.</p>
+  </section>
+  <section>
+    <h2>Before you think about real money</h2>
+    <ul class="plain">
+      <li>Our market is a test. Nobody outside the project has reviewed it, and it is not on mainnet.</li>
+      <li>Perps are high risk. You can lose your whole deposit, quickly.</li>
+      <li>This page has no wallet connection and cannot trade for you.</li>
+    </ul>
+  </section>
+</main>
+<footer class="frame"><p>Crust is independent. It is not affiliated with Imperial, Percolator, Chainlink or Solana.</p></footer>
+</body>
+</html>

@@ -2,8 +2,11 @@
 from __future__ import annotations
 
 import argparse
+import re
+import time
 from http.cookies import SimpleCookie
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import ipaddress
 import json
 import os
 from pathlib import Path
@@ -11,6 +14,11 @@ from urllib.parse import parse_qs, urlparse
 
 from compiler.errors import CompileError
 from crustcli.codegen import list_templates
+from crustcli.solana_ops import (
+    B58_SECRET_KEY_MAX_CHARS,
+    B58_SECRET_KEY_MIN_CHARS,
+    b58_decoded_length,
+)
 from crustcli.github_app import (
     build_oauth_authorize_url,
     delete_oauth_session,
@@ -23,11 +31,12 @@ from crustcli.github_app import (
     webhook_secret_set,
 )
 import secrets
-from studio.playground import crust_reference, studio_health
+from studio.playground import check_faucet_limits, crust_reference, studio_health
 from studio.sandbox import SandboxBusy
 from studio.service import dispatch, examples
 from studio.workbench import load_benchmarks
-from studio import gateway, hub, lab, site_agent, site_app
+from studio.caller import LOCAL, signed_in, strict_object
+from studio import gateway, hub, indexer_mcp, lab, mcp_oauth, site_agent, site_app, verification_jobs
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -40,7 +49,7 @@ LARGE_BODY_ROUTES = {
     "/api/github/webhook", "/api/compile-native", "/api/prove-program", "/api/e2b/run",
     "/api/e2b/computer/push", "/api/e2b/interpreter", "/api/pipeline",
     "/api/sbpf/disassemble", "/api/clawd/prove", "/api/solana/multisig-proposal",
-    "/api/pq/attest", "/mcp",
+    "/api/pq/attest", "/mcp", "/api/proof-studio/check-receipt",
 }
 MAX_LARGE_BODY = 524288
 STATIC = {
@@ -49,6 +58,8 @@ STATIC = {
     "/studio.js": ("studio.js", "text/javascript; charset=utf-8"),
     "/lab.js": ("lab.js", "text/javascript; charset=utf-8"),
     "/web3_client.js": ("web3_client.js", "text/javascript; charset=utf-8"),
+    "/proof_studio.js": ("proof_studio.js", "text/javascript; charset=utf-8"),
+    "/proof_studio.css": ("proof_studio.css", "text/css; charset=utf-8"),
     "/favicon.svg": ("favicon.svg", "image/svg+xml"),
     "/fonts/inter.woff2": ("../site/fonts/inter.woff2", "font/woff2"),
     "/fonts/jetbrains-mono.woff2": ("../site/fonts/jetbrains-mono.woff2", "font/woff2"),
@@ -61,6 +72,8 @@ PAGES = {
                      "  <url><loc>https://studio.crust.trade/</loc></url>\n</urlset>\n", "application/xml; charset=utf-8"),
 }
 POSTS = {
+    "/api/proof-studio/run",
+    "/api/proof-studio/check-receipt",
     "/api/payment",
     "/api/check",
     "/api/run",
@@ -90,6 +103,7 @@ POSTS = {
     "/api/solana/multisig-proposal",
     "/api/solana/balance",
     "/api/solana/airdrop",
+    "/api/solana/crust-faucet",
     "/api/solana/deploy",
     "/api/clawd/prove",
     "/api/pq/attest",
@@ -103,7 +117,7 @@ POSTS = {
 
 
 # Requests that start a compiler job, and requests that start a paid cloud machine.
-BUILD_ROUTES = {"/api/compile-native", "/api/prove-program", "/api/check", "/api/pipeline", "/api/sbpf/disassemble", "/api/solana/deploy",
+BUILD_ROUTES = {"/api/proof-studio/run", "/api/proof-studio/check-receipt", "/api/compile-native", "/api/prove-program", "/api/check", "/api/pipeline", "/api/sbpf/disassemble", "/api/solana/deploy",
                 "/api/solana/multisig-proposal", "/api/pq/attest"}
 MACHINE_ROUTES = {"/api/e2b/run", "/api/e2b/test-template", "/api/e2b/interpreter", "/api/e2b/computer/start",
                   "/api/trigger/dispatch"}
@@ -111,6 +125,28 @@ BUILD_LIMITER = hub.SlidingWindowLimiter(30, 60.0)
 MACHINE_LIMITER = hub.SlidingWindowLimiter(10, 600.0)
 SECRET_FIELDS = {"keypair", "program_keypair", "secret_key", "secretkey", "secret_key_array", "secret_key_b64",
                  "private_key", "privatekey", "seed_phrase", "mnemonic"}
+# Hub receipts take a 64-character SHA-256. A 64-byte key or signature is 128 hex characters.
+# Studio POST routes do not take a transaction signature as input.
+HEX_SECRET_RE = re.compile(r"^(?:0x)?[0-9a-fA-F]{128}$")
+MAX_KEY_SCAN_VALUES = 8192
+LEAK_SCAN_SKIP_FIELDS = {"github_token"}
+# Ordinary Studio POST bodies include source, names, branches, and commands.
+# Match token shapes, not raw marker substrings such as the "sk-" inside
+# "task-runner" or "risk-free". Hub metadata keeps its own substring scan.
+LEAK_TOKEN_MIN_CHARS = 16
+_LEAK_PREFIXES = tuple(
+    marker for marker in hub.SECRET_MARKERS if marker not in {"bearer ", "-----begin"}
+)
+_LEAK_PREFIX_RE = re.compile(
+    r"(?<![A-Za-z0-9])(?:"
+    + "|".join(re.escape(marker) for marker in sorted(_LEAK_PREFIXES, key=len, reverse=True))
+    + r")[A-Za-z0-9_-]{" + str(LEAK_TOKEN_MIN_CHARS) + r",}",
+    re.IGNORECASE,
+)
+_BEARER_LEAK_RE = re.compile(
+    r"(?<![A-Za-z0-9])bearer\s+[A-Za-z0-9._~+/=-]{" + str(LEAK_TOKEN_MIN_CHARS) + r",}",
+    re.IGNORECASE,
+)
 
 
 def uses_machine(path: str, body) -> bool:
@@ -126,26 +162,65 @@ def starts_machine(path: str, body) -> bool:
     return path in MACHINE_ROUTES or path in ("/api/clawd/prove", "/api/solana/rehearsal") and uses_machine(path, body)
 
 
-def refuse_keys(value, depth=0) -> None:
+def _normalized_field(name) -> str:
+    return str(name).lower().replace("-", "_")
+
+
+def _secret_field_name(name) -> bool:
+    field = _normalized_field(name)
+    if field in SECRET_FIELDS:
+        return True
+    if "secret" in field:
+        return True
+    return "private_key" in field or "privatekey" in field or field in {"privkey", "priv_key"}
+
+
+def _looks_like_secret_text(text: str) -> bool:
+    if (B58_SECRET_KEY_MIN_CHARS <= len(text) <= B58_SECRET_KEY_MAX_CHARS
+            and b58_decoded_length(text) == 64):
+        return True
+    return bool(HEX_SECRET_RE.fullmatch(text))
+
+
+def _looks_like_leaked_secret(text: str) -> bool:
+    """True for token-shaped leaks. Harmless substrings such as sk- inside words stay accepted."""
+    if "-----begin" in text.lower():
+        return True
+    return bool(_LEAK_PREFIX_RE.search(text) or _BEARER_LEAK_RE.search(text))
+
+
+def refuse_keys(value, depth=0, walked=None, field="") -> None:
     """Stop a request that carries a wallet key, whatever field it is in. The value is never echoed."""
+    if walked is None:
+        walked = [0]
+    walked[0] += 1
+    if walked[0] > MAX_KEY_SCAN_VALUES:
+        raise ValueError("Request has too many values.")
     if depth > 6:
-        return
+        raise ValueError("Request is nested too deeply.")
     if isinstance(value, dict):
         for name, item in value.items():
-            if str(name).lower().replace("-", "_") in SECRET_FIELDS and item not in (None, "", [], {}):
+            if _secret_field_name(name) and item not in (None, "", [], {}):
                 raise ValueError("Studio does not accept private keys or seed phrases. Sign in your own wallet or terminal.")
-            refuse_keys(item, depth + 1)
+            refuse_keys(item, depth + 1, walked, _normalized_field(name))
     elif isinstance(value, list):
         if len(value) in (32, 64) and all(type(x) is int and 0 <= x <= 255 for x in value):
             raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
         for item in value:
-            refuse_keys(item, depth + 1)
-    elif isinstance(value, str) and len(value) < 2000 and value.strip()[:1] == "[":
-        try:
-            parsed = json.loads(value)
-        except (ValueError, RecursionError):
-            return
-        refuse_keys(parsed, depth + 1)
+            refuse_keys(item, depth + 1, walked, field)
+    elif isinstance(value, str):
+        text = value.strip()
+        # A 64-byte secret key is 64-88 base58 characters. Skip the decoder otherwise.
+        if _looks_like_secret_text(text):
+            raise ValueError("That looks like a private key. Studio does not accept keys. Nothing was stored.")
+        if field not in LEAK_SCAN_SKIP_FIELDS and _looks_like_leaked_secret(text):
+            raise ValueError("Studio does not accept private keys or seed phrases. Sign in your own wallet or terminal.")
+        if len(value) < 2000 and text[:1] == "[":
+            try:
+                parsed = json.loads(value)
+            except (ValueError, RecursionError):
+                return
+            refuse_keys(parsed, depth + 1, walked, field)
 
 
 class LocalHandler(BaseHTTPRequestHandler):
@@ -209,7 +284,8 @@ class LocalHandler(BaseHTTPRequestHandler):
         return gateway.site_for(self.headers.get("Host")) if self._public_mode() else "studio"
 
     def _public_site(self, site: str, path: str):
-        status, body, headers = gateway.respond(site, path, self.headers.get("If-None-Match"))
+        status, body, headers = gateway.respond(site, path, self.headers.get("If-None-Match"),
+                                                self.headers.get("Range"))
         self.send_response(status)
         if status != 304:
             self.send_header("Content-Length", str(len(body)))
@@ -221,10 +297,55 @@ class LocalHandler(BaseHTTPRequestHandler):
         if self.command != "HEAD" and body:
             self.wfile.write(body)
 
+    def _mcp_oauth_required(self):
+        # Local Studio is unchanged. Hosted MCP has one registered public URI.
+        return self._public_mode()
+
+    def _mcp_authorize(self):
+        self._caller = None
+        if not self._mcp_oauth_required():
+            self._caller = self._local_caller()
+            return True
+        if not mcp_oauth.canonical_host(self.headers.get("Host")):
+            self.json(421, {"error": "Connect to the registered MCP resource: " + mcp_oauth.RESOURCE})
+            return False
+        auth = self.headers.get_all("Authorization") or []
+        parts = auth[0].split() if len(auth) == 1 else []
+        if len(parts) == 2 and parts[0].lower() == "bearer":
+            try:
+                self._caller = signed_in(mcp_oauth.verify(parts[1]))
+                return True
+            except mcp_oauth.InvalidToken:
+                pass
+            except ImportError:
+                self.json(503, {"error": "OAuth verifier unavailable."})
+                return False
+        self.json(401, {"jsonrpc": "2.0", "id": None, "error": {
+            "code": -32001, "message": "Clerk OAuth access token required."}},
+            [("WWW-Authenticate", mcp_oauth.challenge(bool(auth)))])
+        return False
+
+    def _mcp_unsupported_method(self):
+        if self.path.split("?", 1)[0] == "/mcp" and self._mcp_oauth_required():
+            if not self._mcp_authorize():
+                return
+            return self.json(405, {"error": "Send JSON-RPC with POST."}, [("Allow", "POST")])
+        return self.send_error(501, "Unsupported method")
+
+    def do_DELETE(self):
+        path = self.path.split("?", 1)[0]
+        if path.startswith("/api/v1/verification/jobs/"):
+            return self._verification_jobs_http("DELETE", path)
+        return self._mcp_unsupported_method()
+
+    do_PUT = do_PATCH = do_OPTIONS = do_TRACE = do_CONNECT = _mcp_unsupported_method
+
     def _mcp_get(self, site: str):
-        """This server has no event stream. Send a browser to the setup guide."""
-        if "text/html" in (self.headers.get("Accept") or ""):
+        """This server has no event stream. Hosted clients authenticate first."""
+        if not self._mcp_oauth_required() and "text/html" in (self.headers.get("Accept") or ""):
             return self._redirect("/" if site == "mcp" else "/#agents" if site == "landing" else "https://crust.trade/#agents")
+        if not self._mcp_authorize():
+            return
         self.json(405, {"jsonrpc": "2.0", "id": None,
                         "error": {"code": -32000, "message": "Send JSON-RPC with POST."}},
                   [("Allow", "POST")])
@@ -255,16 +376,120 @@ class LocalHandler(BaseHTTPRequestHandler):
     def json(self, status, payload, extra_headers=None):
         self.reply(status, json.dumps(payload, ensure_ascii=True).encode(), "application/json", extra_headers)
 
+
+    def _local_caller(self):
+        """The person at this machine, or None: a Studio bound to another address can be reached from elsewhere."""
+        try:
+            near = ipaddress.ip_address(self.client_address[0]).is_loopback
+        except (ValueError, TypeError, IndexError):
+            near = False
+        return LOCAL if near and not self._public_mode() else None
+
+    def _verification_jobs_http(self, method: str, path: str):
+        """The job list of a local Studio. The caller is the person at this machine, whatever a header says."""
+        if self._public_mode():
+            return self.json(403, {"error": "Verification jobs run only on a local Studio."})
+        caller = self._local_caller()
+        if caller is None or not self.allowed() or method != "GET" and not self._same_origin_ok():
+            return self.json(403, {"error": "Same-origin localhost request required."})
+        if self.headers.get("X-Crust-Principal") is not None:
+            return self.json(400, {"error": "X-Crust-Principal is refused: the server decides who the caller is."})
+        jobs, base = verification_jobs.DEFAULT_MANAGER, "/api/v1/verification/jobs"
+        job_id = path[len(base) + 1:]
+        try:
+            if method == "GET":
+                return self.json(200, jobs.get_job(caller, job_id=job_id) if job_id else
+                                 {"schema": "crust/verification-jobs-list/v2", "jobs": jobs.list_jobs(caller)})
+            if method == "DELETE" and job_id:
+                return self.json(200, jobs.cancel_job(caller, job_id=job_id))
+            if method == "POST" and not job_id:
+                length = self.headers.get("Content-Length", "")
+                if self.headers.get("Transfer-Encoding") or not length.isascii() or not length.isdecimal() \
+                        or len(length) > 4 or not 1 <= int(length) <= 8192:
+                    return self.json(400, {"error": "Invalid request body length."})
+                body = json.loads(self.rfile.read(int(length)), object_pairs_hook=strict_object)
+                if type(body) is not dict or "target_id" not in body or set(body) - {"target_id", "check_kind"}:
+                    return self.json(400, {"error": "Send target_id and, if needed, check_kind. Nothing else."})
+                return self.json(201, jobs.prepare_job(caller, **body))
+        except KeyError as exc:
+            return self.json(404, {"error": exc.args[0]})
+        except (ValueError, RecursionError) as exc:
+            return self.json(400, {"error": str(exc)})
+        return self.json(405, {"error": "Method not allowed."})
+
+
+    def _index_http_get(self, path: str, query_str: str):
+        try:
+            if path == "/api/v1/index/status":
+                return self.json(200, indexer_mcp.call("crust_index_status", {}))
+            if path.startswith("/api/v1/index/blocks/"):
+                slot_str = path.split("/api/v1/index/blocks/", 1)[1]
+                if not slot_str.isdigit():
+                    return self.json(400, {"error": "slot must be a non-negative integer."})
+                return self.json(200, indexer_mcp.call("crust_index_get_block", {"slot": int(slot_str)}))
+            if path.startswith("/api/v1/index/transactions/"):
+                sig = path.split("/api/v1/index/transactions/", 1)[1]
+                return self.json(200, indexer_mcp.call("crust_index_get_transaction", {"signature": sig}))
+            if path.startswith("/api/v1/index/programs/") and path.endswith("/activity"):
+                prog = path[len("/api/v1/index/programs/"):-len("/activity")]
+                qs = parse_qs(query_str)
+                args = {"program_id": prog}
+                if "limit" in qs and qs["limit"][0].isdigit():
+                    args["limit"] = int(qs["limit"][0])
+                if "cursor" in qs:
+                    args["cursor"] = qs["cursor"][0]
+                return self.json(200, indexer_mcp.call("crust_index_get_program_activity", args))
+        except ValueError as exc:
+            return self.json(400, {"error": str(exc)})
+        return self.json(404, {"error": "Unknown index route."})
+
     def do_GET(self):
         if not self.allowed():
             return self.json(403, {"error": "Localhost host required."})
         parsed_req = urlparse(self.path)
         path = parsed_req.path
         site = self._site()
+        if path == mcp_oauth.METADATA_PATH and mcp_oauth.canonical_host(self.headers.get("Host")):
+            return self.json(200, mcp_oauth.metadata())
         if path == "/mcp" and site in ("studio", "landing", "mcp"):
             return self._mcp_get(site)
+        if path == "/api/v1/verification/jobs" or path.startswith("/api/v1/verification/jobs/"):
+            return self._verification_jobs_http("GET", path)
+        if path.startswith("/api/v1/index/"):
+            return self._index_http_get(path, parsed_req.query)
         if site != "studio" and path == "/api/health":
             return self.json(200, {"status": "ok", "service": f"crust-{site}"})
+        if site in ("benchmarks", "landing", "mcp", "studio") and path == "/api/benchmark-status":
+            from studio import benchmark_status
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                return self.json(200, benchmark_status.status())
+            except Exception as exc:
+                return self._site_error(exc)
+        if site in ("landing", "mcp", "studio") and path in ("/api/verification-catalog", "/api/stack-evidence"):
+            from studio import verification_mcp
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                if parsed_req.query:
+                    return self.json(422, {"error": "This endpoint accepts no query parameters."})
+                return self.json(200, verification_mcp.catalog() if path == "/api/verification-catalog"
+                                 else verification_mcp.stack_evidence())
+            except Exception as exc:
+                return self._site_error(exc)
+        if site in ("landing", "mcp", "benchmarks", "studio") and path == "/api/market-overview":
+            from studio import market_overview
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                return self.json(200, market_overview.status())
+            except Exception as exc:
+                return self._site_error(exc)
+        if site in ("landing", "mcp") and path == "/api/site/mcp-board":
+            from studio import contributor_preview
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                return self.json(200, contributor_preview.catalog())
+            except Exception as exc:
+                return self._site_error(exc)
         if site == "landing" and path in site_app.ROUTES_GET:
             return self._site_get(path, parse_qs(parsed_req.query))
         if site != "studio":
@@ -283,6 +508,12 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.json(200, {"templates": list_templates()})
         if path == "/api/reference":
             return self.json(200, crust_reference())
+        if path == "/api/stack":
+            from studio import stack_status
+            return self.json(200, stack_status.payload())
+        if path == "/api/proof-studio/starters":
+            from studio import proof_studio
+            return self.json(200, proof_studio.starters())
         if path == "/api/lab":
             return self.json(200, lab.payload())
         if path == "/api/benchmarks":
@@ -366,8 +597,10 @@ class LocalHandler(BaseHTTPRequestHandler):
         site = self._site()
         if site == "landing" and path in site_app.ROUTES_POST:
             return self._site_post(path)
-        if site in ("install", "benchmarks") or (site in ("landing", "mcp") and path != "/mcp"):
+        if site in ("install", "benchmarks", "amm") or (site in ("landing", "mcp") and path != "/mcp"):
             return self.json(404, {"error": "Unknown route."})
+        if path == "/api/v1/verification/jobs":
+            return self._verification_jobs_http("POST", path)
         is_webhook = path == "/api/github/webhook"
         is_hub = path in hub.POST_ROUTES
         # Hub/MCP writes come from installed bots (no browser Origin header). A
@@ -380,6 +613,8 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.json(403, {"error": "Same-origin localhost request required."})
         if path not in POSTS:
             return self.json(404, {"error": "Unknown route."})
+        if path == "/mcp" and not self._mcp_authorize():
+            return
         ctype = (self.headers.get("Content-Type") or "").split(";", 1)[0].strip().lower()
         if ctype != "application/json" or self.headers.get("Transfer-Encoding"):
             return self.json(415, {"error": "Expected bounded JSON."})
@@ -393,14 +628,29 @@ class LocalHandler(BaseHTTPRequestHandler):
         raw_bytes = self.rfile.read(length)
         uid, uid_headers = self._user_id()
         try:
-            body = json.loads(raw_bytes)
-            hub_token = hub.token_from_headers(self.headers) if is_hub else None
+            body = json.loads(raw_bytes, object_pairs_hook=strict_object if path == "/mcp" else None)
+            # OAuth is the transport credential, never the existing per-bot credential.
+            if path == "/mcp" and self._mcp_oauth_required():
+                hub_token = hub.token_from_headers({"X-Crust-Bot-Token": self.headers.get("X-Crust-Bot-Token")})
+            else:
+                hub_token = hub.token_from_headers(self.headers) if is_hub else None
             hub_client = gateway.client_key(
                 self.headers, self.client_address[0] if self.client_address else "local")
             if path == "/mcp":
+                refuse_keys(body)
                 return self._mcp(body, hub_token, hub_client)
             if not is_webhook:
                 refuse_keys(body)
+            if path == "/api/solana/airdrop" and self._public_mode():
+                return self.json(403, {"error": "Cluster airdrop is available only on local Studio. Use the Crust faucet."}, uid_headers)
+            if path == "/api/solana/crust-faucet" and self._public_mode():
+                wallet = body.get("pubkey") if isinstance(body, dict) else None
+                cluster = body.get("cluster", "edgenet") if isinstance(body, dict) else None
+                check_faucet_limits(
+                    hub_client,
+                    wallet if isinstance(wallet, str) else None,
+                    cluster if isinstance(cluster, str) else None,
+                )
             if path in BUILD_ROUTES:
                 BUILD_LIMITER.check(hub_client)
             owner = uid
@@ -511,10 +761,11 @@ class LocalHandler(BaseHTTPRequestHandler):
             if path == "/api/site/me":
                 user = site_app.person(self._cookie(self._site_cookie("crust_site")))
                 return self.json(200, {"login": user["login"] if user else None, "sign_in_ready": site_app.sign_in_ready(),
-                                       "features": site_agent.features()})
+                                       "features": site_agent.features(), "limits": site_app.limits()})
             site_app.READ_LIMIT.check(self._client())
             if path == "/api/site/bounties":
                 return self.json(200, site_agent.bounties())
+            site_app.need(site_app.person(self._cookie(self._site_cookie("crust_site"))))    # Helius is a paid service
             return self.json(200, site_app.balance((query.get("address") or [""])[0]))
         except Exception as exc:
             if path.startswith("/oauth/"):
@@ -539,6 +790,8 @@ class LocalHandler(BaseHTTPRequestHandler):
                 site_app.sign_out(sid)
                 return self.json(200, {"login": None}, [("Set-Cookie", self._set("crust_site", "", 0))])
             if path == "/api/site/ask":
+                if not site_agent.free_model_costs_nothing():
+                    site_app.need(site_app.person(sid))
                 return self._stream(site_agent.free_reply(body.get("messages"), self._client()))
             who = site_app.need(site_app.person(sid))       # everything below this line needs GitHub
             if path == "/api/site/run":
@@ -580,11 +833,18 @@ class LocalHandler(BaseHTTPRequestHandler):
             events.close()
 
     def _mcp(self, message, token=None, client="local"):
+        started = time.monotonic()
         try:
-            status, payload = hub.mcp_handle(message, token=token, client=client)
+            status, payload = hub.mcp_handle(message, token=token, client=client, caller=self._caller)
         except Exception:
             status, payload = 500, {"jsonrpc": "2.0", "id": None,
                                     "error": {"code": -32603, "message": "Internal error."}}
+        if self._site() == "landing":
+            from studio import axiom_mcp
+            method = message.get("method") if isinstance(message, dict) else "other"
+            failed = status >= 400 or isinstance(payload, dict) and ("error" in payload or
+                isinstance(payload.get("result"), dict) and payload["result"].get("isError") is True)
+            axiom_mcp.record(method, (time.monotonic() - started) * 1000, failed)
         if payload is None:
             self.send_response(status)
             self.send_header("Content-Length", "0")
@@ -603,6 +863,12 @@ class LocalHandler(BaseHTTPRequestHandler):
         return
 
 
+class StudioServer(ThreadingHTTPServer):
+    # Windows lets two programs share a port when address reuse is on, so a second Studio would start
+    # instead of being told that the port is taken.
+    allow_reuse_address = os.name != "nt"
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     default_port = int(os.environ.get("PORT", "8040"))
@@ -616,7 +882,7 @@ def main():
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
-    with ThreadingHTTPServer((args.host, args.port), LocalHandler) as server:
+    with StudioServer((args.host, args.port), LocalHandler) as server:
         server.public_mode = bool(args.public)
         server.site = args.site
         mode = "public cloud" if server.public_mode else "local loopback"

@@ -1,0 +1,8039 @@
+{
+ "schema": "crust/spotlight-github-cache/v1",
+ "fetched_at": "2026-12-30T23:16:45Z",
+ "authenticated": false,
+ "requests": 16,
+ "complete": true,
+ "errors": [],
+ "pulls": {
+  "Solizardking/Crust#1295": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1294": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T23:13:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1293": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1292": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1291": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1290": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1289": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T22:29:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1288": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T22:40:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1287": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T22:39:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1286": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1285": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1284": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "yellowsew"
+  },
+  "Solizardking/Crust#1283": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1282": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T22:39:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1281": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1280": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:37:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1279": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:29:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1278": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:36:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1277": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:36:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1276": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "wondxpt"
+  },
+  "Solizardking/Crust#1275": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1274": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1273": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1272": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1271": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1270": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T19:32:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1269": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1268": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1267": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1266": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1265": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1264": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1263": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1262": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1261": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1260": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1259": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#1258": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1257": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1256": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "truckmanacompany-stack"
+  },
+  "Solizardking/Crust#1255": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1254": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1253": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1252": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T18:52:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1251": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T18:45:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1250": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T18:35:17Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1248": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T18:37:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1246": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1245": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1244": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T18:15:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1241": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1240": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1239": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1238": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T16:37:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1236": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1235": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T16:02:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1234": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T16:58:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1233": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1232": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T16:58:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1231": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1230": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T16:58:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1229": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T15:23:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1228": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1227": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1226": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1225": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1224": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1223": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1222": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1221": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "zhangtianruiwork-droid"
+  },
+  "Solizardking/Crust#1220": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1219": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1218": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1217": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1216": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1215": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1214": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1213": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1212": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#1211": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1210": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "beeholde"
+  },
+  "Solizardking/Crust#1209": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1208": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1207": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1206": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T01:43:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1205": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1204": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T01:22:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1196": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1195": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1194": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Jarvis-184"
+  },
+  "Solizardking/Crust#1193": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T00:14:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1192": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Renggo897"
+  },
+  "Solizardking/Crust#1191": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T00:06:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1190": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T00:11:57Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#1189": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "vervalkantahsurakartasonis-hub"
+  },
+  "Solizardking/Crust#1188": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T22:53:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1187": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1186": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1185": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T21:12:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1184": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1183": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1181": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T20:21:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1180": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1179": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1178": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1177": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T20:06:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1176": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "flowval"
+  },
+  "Solizardking/Crust#1175": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1174": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T20:12:28Z",
+   "draft": false,
+   "author": "wondxpt"
+  },
+  "Solizardking/Crust#1173": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T19:47:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1172": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T19:22:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1171": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T19:20:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1170": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#1169": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1168": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Sir1usZ"
+  },
+  "Solizardking/Crust#1167": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T18:52:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1166": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "beeholde"
+  },
+  "Solizardking/Crust#1165": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T18:47:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1164": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#1163": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T18:24:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1162": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1161": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "beeholde"
+  },
+  "Solizardking/Crust#1160": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T18:23:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1159": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1158": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#1157": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T18:18:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1156": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Jarvis-184"
+  },
+  "Solizardking/Crust#1155": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "jefrinmsa"
+  },
+  "Solizardking/Crust#1154": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T18:15:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1153": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T17:46:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1152": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T17:38:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1151": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T17:33:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1150": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "imansetiadi27"
+  },
+  "Solizardking/Crust#1149": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T17:19:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1148": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T17:16:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1147": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T16:55:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1145": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T16:38:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1144": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1143": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T16:21:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1142": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T16:18:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1141": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1140": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1139": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1138": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1137": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1136": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T15:41:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1135": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T15:32:35Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1134": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T15:55:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1119": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T17:29:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1117": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T15:05:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1115": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T14:41:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1111": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "599665118"
+  },
+  "Solizardking/Crust#1110": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T14:25:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1109": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T13:50:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1106": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "yujiwh"
+  },
+  "Solizardking/Crust#1105": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "wondxpt"
+  },
+  "Solizardking/Crust#1104": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1103": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T20:41:26Z",
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1102": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T20:41:19Z",
+   "draft": false,
+   "author": "Abhishek764"
+  },
+  "Solizardking/Crust#1101": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1100": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1099": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "tabitha45567-lgtm"
+  },
+  "Solizardking/Crust#1098": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1096": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "13914047962lyq-ops"
+  },
+  "Solizardking/Crust#1095": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1094": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1093": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1090": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1088": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T04:59:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1086": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "daud9"
+  },
+  "Solizardking/Crust#1085": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T01:08:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1083": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T01:10:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1082": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T03:09:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1081": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-29T00:08:26Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#1080": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T23:58:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1079": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1078": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1077": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1076": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1074": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T23:36:26Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#1073": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1072": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T23:54:52Z",
+   "draft": false,
+   "author": "Jarvis-184"
+  },
+  "Solizardking/Crust#1071": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T23:23:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1070": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1069": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:59:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1068": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:59:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1067": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1066": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1065": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:49:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1064": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1063": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:47:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1062": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:47:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1061": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1060": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T23:03:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1058": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1056": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1055": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:11:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1052": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:47:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1051": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1050": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1049": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1048": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T21:54:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1047": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:46:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1046": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:47:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1045": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T21:20:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1044": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1043": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1042": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1041": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1040": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:54:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1039": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1036": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T21:01:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1035": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:55:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1034": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1033": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:40:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1032": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:48:13Z",
+   "draft": false,
+   "author": "Yulius03"
+  },
+  "Solizardking/Crust#1031": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:23:17Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1030": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:48:05Z",
+   "draft": false,
+   "author": "tabitha45567-lgtm"
+  },
+  "Solizardking/Crust#1029": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1028": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:20:53Z",
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#1027": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:04:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1025": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:01:30Z",
+   "draft": false,
+   "author": "Jarvis-184"
+  },
+  "Solizardking/Crust#1024": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:52:35Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1023": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:49:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1022": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:19:41Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#1021": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:02:38Z",
+   "draft": false,
+   "author": "franklin52448-max"
+  },
+  "Solizardking/Crust#1020": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:32:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1014": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:57:57Z",
+   "draft": false,
+   "author": "599665118"
+  },
+  "Solizardking/Crust#1013": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:19:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1012": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:12:19Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1010": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:09:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1002": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T18:56:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1001": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:21:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1000": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T18:52:06Z",
+   "draft": false,
+   "author": "wondxpt"
+  },
+  "Solizardking/Crust#999": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:22:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#998": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:31:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#991": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#990": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "eliviafiaa-ai"
+  },
+  "Solizardking/Crust#989": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:22:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#988": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:22:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#987": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#986": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#985": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T21:13:31Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#984": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:08:51Z",
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#983": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#982": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T17:31:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#981": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T17:16:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#980": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T17:04:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#978": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T16:49:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#977": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:45:06Z",
+   "draft": false,
+   "author": "tabitha45567-lgtm"
+  },
+  "Solizardking/Crust#976": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T17:19:06Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#975": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T17:26:13Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#974": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T16:36:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#972": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#971": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T17:27:13Z",
+   "draft": false,
+   "author": "dogsme"
+  },
+  "Solizardking/Crust#970": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T16:15:17Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#968": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T16:14:53Z",
+   "draft": false,
+   "author": "jefrinmsa"
+  },
+  "Solizardking/Crust#967": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T16:04:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#965": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#964": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:40:02Z",
+   "draft": false,
+   "author": "lendernode"
+  },
+  "Solizardking/Crust#963": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T16:59:11Z",
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#962": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:50:49Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#961": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:58:55Z",
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#960": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:50:52Z",
+   "draft": false,
+   "author": "599665118"
+  },
+  "Solizardking/Crust#959": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#957": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:33:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#956": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:28:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#954": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:23:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#952": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:14:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#948": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#947": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:10:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#946": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T14:55:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#945": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T14:48:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#944": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#943": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T14:14:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#941": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T13:51:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#940": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "tamagoxx"
+  },
+  "Solizardking/Crust#938": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "johnhagg"
+  },
+  "Solizardking/Crust#936": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "NextBai"
+  },
+  "Solizardking/Crust#934": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T19:45:33Z",
+   "draft": false,
+   "author": "gkoike-mainu"
+  },
+  "Solizardking/Crust#930": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#929": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#928": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "arin30"
+  },
+  "Solizardking/Crust#927": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T03:16:35Z",
+   "draft": false,
+   "author": "zhangtianruiwork-droid"
+  },
+  "Solizardking/Crust#926": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#925": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "iamMrbeef"
+  },
+  "Solizardking/Crust#923": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Renggo897"
+  },
+  "Solizardking/Crust#922": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:58:39Z",
+   "draft": false,
+   "author": "Arch1ve"
+  },
+  "Solizardking/Crust#921": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#920": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#919": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#918": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:46:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#917": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#916": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:42:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#915": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "0xlawal"
+  },
+  "Solizardking/Crust#914": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:43:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#913": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#912": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#911": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:03:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#910": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T20:43:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#909": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#908": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:34:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#907": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "zynthlabsio"
+  },
+  "Solizardking/Crust#905": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:06:40Z",
+   "draft": false,
+   "author": "goodnesslawal2-cyber"
+  },
+  "Solizardking/Crust#904": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#903": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "deliremzi80"
+  },
+  "Solizardking/Crust#902": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#901": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T21:34:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#900": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:06:14Z",
+   "draft": false,
+   "author": "Sir1usZ"
+  },
+  "Solizardking/Crust#898": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#897": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:06:17Z",
+   "draft": false,
+   "author": "0xlawal"
+  },
+  "Solizardking/Crust#896": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#894": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#893": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#892": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T20:29:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#891": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#890": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:06:23Z",
+   "draft": false,
+   "author": "Jarvis-184"
+  },
+  "Solizardking/Crust#889": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#888": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#887": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#886": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:06:20Z",
+   "draft": false,
+   "author": "flyingspud90-ux"
+  },
+  "Solizardking/Crust#885": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T17:59:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#881": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T17:58:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#880": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#879": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#877": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T17:44:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#876": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T17:40:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#874": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:22:03Z",
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#872": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T16:52:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#871": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T16:51:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#870": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T16:34:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#868": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T16:49:37Z",
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#867": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T23:48:58Z",
+   "draft": false,
+   "author": "BIGNABS7"
+  },
+  "Solizardking/Crust#866": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T16:19:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#865": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "saripanter1"
+  },
+  "Solizardking/Crust#863": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "mahofmahof"
+  },
+  "Solizardking/Crust#862": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T16:02:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#858": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T15:39:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#857": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T15:59:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#856": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T15:15:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#854": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#853": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "llarkss"
+  },
+  "Solizardking/Crust#852": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T15:01:10Z",
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#851": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T14:53:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#850": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "vip-ultr"
+  },
+  "Solizardking/Crust#849": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T15:06:32Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#848": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "MaDaMiInteractive"
+  },
+  "Solizardking/Crust#847": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T14:23:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#846": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "0xaasis"
+  },
+  "Solizardking/Crust#845": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "tribunshitpost"
+  },
+  "Solizardking/Crust#844": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rumangsanya"
+  },
+  "Solizardking/Crust#841": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rayhanmaulana040519-source"
+  },
+  "Solizardking/Crust#840": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rayhanmaulana040519-source"
+  },
+  "Solizardking/Crust#839": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Mamco1ntrg"
+  },
+  "Solizardking/Crust#838": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Mamco1ntrg"
+  },
+  "Solizardking/Crust#837": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rayhanmaulana040519-source"
+  },
+  "Solizardking/Crust#836": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rayhanmaulana040519-source"
+  },
+  "Solizardking/Crust#835": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Rahulboss7788"
+  },
+  "Solizardking/Crust#834": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rayhanmaulana040519-source"
+  },
+  "Solizardking/Crust#833": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rayhanmaulana040519-source"
+  },
+  "Solizardking/Crust#832": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T14:10:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#831": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#830": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Mrgon134"
+  },
+  "Solizardking/Crust#829": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T05:24:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#827": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T02:50:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#823": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T04:16:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#821": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T01:55:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#819": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#818": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#817": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Arch1ve"
+  },
+  "Solizardking/Crust#810": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T01:15:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#809": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Mamco1ntrg"
+  },
+  "Solizardking/Crust#808": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#807": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T22:34:07Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#806": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:47:35Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#805": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "0sumTX"
+  },
+  "Solizardking/Crust#804": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T21:38:52Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#803": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "0sumTX"
+  },
+  "Solizardking/Crust#802": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T21:21:19Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#801": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#800": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#799": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T20:48:10Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#798": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Shbryuu"
+  },
+  "Solizardking/Crust#797": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T20:29:25Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#796": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T05:01:37Z",
+   "draft": false,
+   "author": "franklin52448-max"
+  },
+  "Solizardking/Crust#795": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T20:06:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#794": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T19:54:01Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#792": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "caballian"
+  },
+  "Solizardking/Crust#791": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T19:39:58Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#790": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T19:24:51Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#789": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "eliviafiaa-ai"
+  },
+  "Solizardking/Crust#788": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:50:55Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#787": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:47:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#786": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#785": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "bebek22-jpg"
+  },
+  "Solizardking/Crust#784": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:39:12Z",
+   "draft": false,
+   "author": "deveshreddyp"
+  },
+  "Solizardking/Crust#783": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:16:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#782": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:56:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#781": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T21:26:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#780": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:52:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#779": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:20:49Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#778": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:53:15Z",
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#777": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:35:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#776": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:10:22Z",
+   "draft": false,
+   "author": "singohitam22"
+  },
+  "Solizardking/Crust#775": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:29:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#774": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:48:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#773": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T21:26:31Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#772": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:22:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#771": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T19:20:47Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#770": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:09:28Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#769": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:11:44Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#758": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#750": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:59:13Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#749": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:56:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#748": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:24:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#747": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#745": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:39:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#744": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:40:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#743": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:41:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#742": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:43:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#741": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:32:35Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#740": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:10:29Z",
+   "draft": false,
+   "author": "8408819-netizen"
+  },
+  "Solizardking/Crust#739": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:42:33Z",
+   "draft": false,
+   "author": "Ashlad77"
+  },
+  "Solizardking/Crust#738": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:23:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#737": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Yulius03"
+  },
+  "Solizardking/Crust#736": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#735": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:19:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#724": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:50:12Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#723": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:45:45Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#722": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#721": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#720": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:13:37Z",
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#719": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:54:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#718": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#717": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:38:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#711": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:36:45Z",
+   "draft": false,
+   "author": "Ashlad77"
+  },
+  "Solizardking/Crust#710": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:33:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#709": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:27:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#708": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:46:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#707": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:18:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#706": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:18:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#705": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:18:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#704": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:03:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#703": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:03:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#702": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T15:03:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#701": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T14:46:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#699": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T14:20:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#698": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T14:14:18Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#697": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T14:09:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#696": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": null
+  },
+  "Solizardking/Crust#695": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "naanoohaanaa"
+  },
+  "Solizardking/Crust#692": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kasapdev"
+  },
+  "Solizardking/Crust#691": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kasapdev"
+  },
+  "Solizardking/Crust#690": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "webski101"
+  },
+  "Solizardking/Crust#689": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T13:29:19Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#688": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#687": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T13:32:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#686": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T06:56:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#685": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T06:52:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#684": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "cjc-0"
+  },
+  "Solizardking/Crust#683": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T06:31:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#682": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#681": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "qhuynguyen0812-cyber"
+  },
+  "Solizardking/Crust#680": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#679": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#678": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T05:18:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#677": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#676": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#675": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T05:06:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#674": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:40:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#673": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T04:59:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#672": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T19:56:04Z",
+   "draft": false,
+   "author": "mmajjd926-netizen"
+  },
+  "Solizardking/Crust#671": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#670": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Rahulboss7788"
+  },
+  "Solizardking/Crust#669": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "GalleylaCryptoCurrancy"
+  },
+  "Solizardking/Crust#663": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "honru09"
+  },
+  "Solizardking/Crust#662": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T05:04:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#661": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "satoshi891102"
+  },
+  "Solizardking/Crust#660": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "chenyiheng162-byte"
+  },
+  "Solizardking/Crust#659": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#658": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#657": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#656": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T00:13:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#647": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:57:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#646": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T16:40:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#645": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "BobAshfordWorks"
+  },
+  "Solizardking/Crust#644": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:31:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#643": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:27:36Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#642": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:18:54Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#641": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:16:46Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#640": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:13:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#639": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "rozetkaaaa"
+  },
+  "Solizardking/Crust#638": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:50:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#637": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "0sumTX"
+  },
+  "Solizardking/Crust#636": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:46:18Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#635": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:38:20Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#634": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:51:02Z",
+   "draft": false,
+   "author": "mrbuho-O"
+  },
+  "Solizardking/Crust#633": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:30:11Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#632": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#631": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "miretti67"
+  },
+  "Solizardking/Crust#630": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:28:55Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#629": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:16:16Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#628": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:27:39Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#627": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:20:10Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#626": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "truckmanacompany-stack"
+  },
+  "Solizardking/Crust#625": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:43:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#624": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:21:52Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#623": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "EL2244"
+  },
+  "Solizardking/Crust#622": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "EL2244"
+  },
+  "Solizardking/Crust#621": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:17:50Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#620": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T23:15:46Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#619": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "afolabiii-apt"
+  },
+  "Solizardking/Crust#618": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#617": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:04:59Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#616": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:06:32Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#615": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "oppo2357"
+  },
+  "Solizardking/Crust#614": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:00:58Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#613": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "shiki8505-web"
+  },
+  "Solizardking/Crust#612": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "azadmancha"
+  },
+  "Solizardking/Crust#611": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": null
+  },
+  "Solizardking/Crust#610": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "FandeadAlter"
+  },
+  "Solizardking/Crust#609": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#608": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T20:54:08Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#607": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T20:47:41Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#606": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T20:38:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#605": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T20:35:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#604": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#603": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:12:36Z",
+   "draft": false,
+   "author": "Yulius03"
+  },
+  "Solizardking/Crust#602": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#601": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#600": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kumarayush08740-rgb"
+  },
+  "Solizardking/Crust#599": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#598": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kumarayush08740-rgb"
+  },
+  "Solizardking/Crust#597": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "saftman"
+  },
+  "Solizardking/Crust#596": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#595": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:02:15Z",
+   "draft": false,
+   "author": "wuru960429-art"
+  },
+  "Solizardking/Crust#594": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:58:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#593": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:01:10Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#592": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#591": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:43:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#584": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "wuru960429-art"
+  },
+  "Solizardking/Crust#583": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:25:34Z",
+   "draft": false,
+   "author": "mmajjd926-netizen"
+  },
+  "Solizardking/Crust#582": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:41:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#581": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:31:34Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#580": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#579": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:12:30Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#578": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#577": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:26:50Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#576": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T22:49:10Z",
+   "draft": false,
+   "author": "imansetiadi27"
+  },
+  "Solizardking/Crust#575": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Consultant97-droid"
+  },
+  "Solizardking/Crust#574": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:25:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#573": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "oppo2357"
+  },
+  "Solizardking/Crust#567": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#566": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:15:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#565": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:10:36Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#563": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:16:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#562": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:51:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#556": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T03:36:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#555": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#554": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:25:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#546": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:24:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#545": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#544": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:15:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#543": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:13:37Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#542": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#541": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:05:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#540": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:56:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#539": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:56:41Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#538": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T20:52:32Z",
+   "draft": false,
+   "author": "Rahulboss7788"
+  },
+  "Solizardking/Crust#537": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:48:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#536": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#535": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:41:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#534": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:35:21Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#533": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:24:05Z",
+   "draft": false,
+   "author": "EL2244"
+  },
+  "Solizardking/Crust#532": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:30:08Z",
+   "draft": false,
+   "author": "599665118"
+  },
+  "Solizardking/Crust#531": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#530": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:06:31Z",
+   "draft": false,
+   "author": "cjc-0"
+  },
+  "Solizardking/Crust#529": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T21:03:07Z",
+   "draft": false,
+   "author": "Mamco1ntrg"
+  },
+  "Solizardking/Crust#528": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:05:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#527": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:16:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#526": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T16:58:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#525": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:06:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#523": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#522": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T16:28:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#511": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#510": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#509": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T15:55:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#508": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#507": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#506": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:05:30Z",
+   "draft": false,
+   "author": "dmulizhihui"
+  },
+  "Solizardking/Crust#505": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T15:14:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#503": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#500": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#495": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:37:50Z",
+   "draft": false,
+   "author": "Radz91"
+  },
+  "Solizardking/Crust#493": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:05:01Z",
+   "draft": false,
+   "author": "cjc-0"
+  },
+  "Solizardking/Crust#492": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:29:26Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#491": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:01:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#490": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "mrbuho-O"
+  },
+  "Solizardking/Crust#489": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T15:14:39Z",
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#487": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:04:34Z",
+   "draft": false,
+   "author": "qq378678345-ship-it"
+  },
+  "Solizardking/Crust#486": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:04:50Z",
+   "draft": false,
+   "author": "dog-bean"
+  },
+  "Solizardking/Crust#484": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:27:29Z",
+   "draft": false,
+   "author": "Sa7cez"
+  },
+  "Solizardking/Crust#482": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#481": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#480": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:12:36Z",
+   "draft": false,
+   "author": "chenyiheng162-byte"
+  },
+  "Solizardking/Crust#479": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-28T22:48:23Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#478": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#477": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T05:14:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#476": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T19:23:28Z",
+   "draft": false,
+   "author": "xiaogui917"
+  },
+  "Solizardking/Crust#475": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T05:08:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#474": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/Crust#473": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#472": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T04:36:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#470": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "SimonIsAG"
+  },
+  "Solizardking/Crust#464": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T03:18:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#462": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T03:06:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#461": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T03:04:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#460": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T03:02:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#458": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T03:23:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#457": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:53:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#456": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:48:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#455": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:45:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#454": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#452": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:04:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#451": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:02:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#450": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:02:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#449": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:06:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#448": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:01:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#447": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:52:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#446": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:28:54Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/Crust#445": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:35:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#443": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:28:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#441": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:25:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#440": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:29:03Z",
+   "draft": false,
+   "author": "Rahulboss7788"
+  },
+  "Solizardking/Crust#439": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:20:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#438": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:46:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#437": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:38:13Z",
+   "draft": false,
+   "author": "oppo2357"
+  },
+  "Solizardking/Crust#436": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T17:29:13Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#435": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "airdropia"
+  },
+  "Solizardking/Crust#434": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:19:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#433": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T03:20:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#432": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:36:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#431": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#429": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:41:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#428": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:36:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#427": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:17:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#426": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:21:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#425": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:28:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#424": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#423": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:18:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#416": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T01:41:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#415": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:10:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#414": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:10:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#413": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#412": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T23:26:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#411": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T18:14:11Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#410": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T23:29:38Z",
+   "draft": false,
+   "author": "Rahulboss7788"
+  },
+  "Solizardking/Crust#409": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T23:20:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#408": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T22:26:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#403": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T22:30:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#402": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:55:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#401": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:54:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#400": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:12:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#399": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T00:16:30Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/Crust#398": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T22:32:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#397": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:14:31Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#396": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:14:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#395": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:10:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#394": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:11:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#393": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:10:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#392": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:15:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#391": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:00:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#390": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:01:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#389": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:01:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#388": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:55:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#387": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:54:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#385": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:40:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#384": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:38:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#383": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:53:57Z",
+   "draft": false,
+   "author": "Rahulboss7788"
+  },
+  "Solizardking/Crust#382": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:15:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#381": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:16:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#380": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:55:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#379": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:13:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#378": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:42:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#377": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:10:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#376": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:17:13Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/Crust#375": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:00:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#374": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:27:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#373": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:54:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#371": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:52:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#370": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:49:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#369": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:34:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#368": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:39:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#367": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:33:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#362": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:26:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#361": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:42:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#360": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T21:15:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#359": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:10:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#358": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:08:23Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#357": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:01:23Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#356": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T20:08:37Z",
+   "draft": false,
+   "author": "zhang228837505-dev"
+  },
+  "Solizardking/Crust#355": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:08:34Z",
+   "draft": false,
+   "author": "chen1220502052"
+  },
+  "Solizardking/Crust#354": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T03:03:39Z",
+   "draft": false,
+   "author": "TranDuy-eth"
+  },
+  "Solizardking/Crust#353": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T18:51:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#352": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T18:30:08Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#350": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T18:20:08Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#349": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T18:51:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#347": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T18:50:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#346": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:29:52Z",
+   "draft": false,
+   "author": "0sumTX"
+  },
+  "Solizardking/Crust#345": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:45:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#344": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:42:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#343": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:37:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#342": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:39:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#341": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:20:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#340": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:43:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#338": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:19:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#337": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:19:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#331": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:09:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#330": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:03:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#329": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:51:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#328": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:59:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#327": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:29:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#326": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:18:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#325": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:58:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#324": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:14:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#323": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:13:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#322": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:51:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#320": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#319": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:28:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#318": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:22:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#317": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:02:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#316": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:58:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#315": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:17:35Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#314": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:14:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#313": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:01:17Z",
+   "draft": false,
+   "author": "TranDuy-eth"
+  },
+  "Solizardking/Crust#312": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T13:31:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#311": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "chenyiheng162-byte"
+  },
+  "Solizardking/Crust#310": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "boopy253"
+  },
+  "Solizardking/Crust#309": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "boopy253"
+  },
+  "Solizardking/Crust#308": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:16:15Z",
+   "draft": false,
+   "author": "0sumTX"
+  },
+  "Solizardking/Crust#307": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:16:07Z",
+   "draft": false,
+   "author": "0sumTX"
+  },
+  "Solizardking/Crust#306": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T04:30:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#304": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T04:12:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#303": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:53:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#302": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:52:26Z",
+   "draft": false,
+   "author": "chenyiheng162-byte"
+  },
+  "Solizardking/Crust#301": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:36:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#300": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:20:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#299": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:21:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#293": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:09:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#292": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:08:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#291": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T02:50:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#290": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T02:21:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#289": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T02:49:31Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#288": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T02:03:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#287": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:58:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#286": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:50:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#285": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "4ever-delayed"
+  },
+  "Solizardking/Crust#284": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T02:32:28Z",
+   "draft": false,
+   "author": "mrbuho-O"
+  },
+  "Solizardking/Crust#283": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:46:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#282": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:40:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#281": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:39:44Z",
+   "draft": false,
+   "author": "TranDuy-eth"
+  },
+  "Solizardking/Crust#280": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:49:23Z",
+   "draft": false,
+   "author": "qhuynguyen0812-cyber"
+  },
+  "Solizardking/Crust#279": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T02:19:52Z",
+   "draft": false,
+   "author": "creasylol"
+  },
+  "Solizardking/Crust#278": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:05:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#277": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:58:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#276": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:44:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#275": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:39:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#274": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:38:17Z",
+   "draft": false,
+   "author": "mrbuho-O"
+  },
+  "Solizardking/Crust#273": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:39:21Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#272": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:25:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#271": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:20:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#270": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:20:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#269": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:16:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#268": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:06:44Z",
+   "draft": false,
+   "author": "mrbuho-O"
+  },
+  "Solizardking/Crust#267": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:49:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#266": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:56:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#265": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:48:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#264": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:43:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#263": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:48:19Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/Crust#262": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:41:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#261": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:33:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#260": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": null
+  },
+  "Solizardking/Crust#257": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T23:28:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#256": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:20:28Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/Crust#255": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#249": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T22:48:37Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#248": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T22:48:34Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#247": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T22:48:30Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#246": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T22:48:27Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#245": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#242": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T22:09:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#241": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T21:34:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#240": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T20:54:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#239": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T20:46:56Z",
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/Crust#237": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T20:22:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#236": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T20:43:23Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#234": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T20:06:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#233": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T19:59:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#232": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T19:59:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#231": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T19:40:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#229": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T20:11:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#228": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T19:20:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#227": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:50:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#226": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:46:19Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#225": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:09:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#224": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T17:40:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#223": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T17:27:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#222": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T17:13:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#221": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T08:50:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#220": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T08:08:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#219": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T08:08:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#218": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T07:24:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#217": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T07:19:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#216": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T06:43:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#215": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T06:33:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#214": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T06:28:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#213": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T06:25:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#212": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T05:41:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#211": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T05:40:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#210": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:53:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#209": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:49:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#208": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:48:08Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#207": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:44:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#206": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:41:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#205": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:23:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#204": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T04:41:35Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#203": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T03:41:17Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#202": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T03:30:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#201": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T03:17:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#200": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T03:24:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#199": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T01:39:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#198": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T01:02:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#197": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T00:50:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#196": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T00:42:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#195": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T00:26:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#194": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:52:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#193": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T01:13:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#192": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T01:41:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#191": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:35:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#190": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:26:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#189": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:20:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#188": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:28:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#187": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:09:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#186": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:02:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#185": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T23:01:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#184": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:49:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#183": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:40:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#182": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:39:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#181": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:41:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#180": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:39:08Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#179": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:40:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#178": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:13:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#177": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:04:35Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#176": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:02:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#175": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:57:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#174": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:54:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#173": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:15:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#172": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:01:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#171": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:34:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#170": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:33:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#169": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:31:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#168": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:38:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#167": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:37:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#166": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:54:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#165": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:10:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#164": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:06:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#163": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T19:37:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#162": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T19:26:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#161": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T18:33:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#160": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T18:24:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#159": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T18:17:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#158": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T18:08:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#157": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T18:03:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#156": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:51:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#155": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:49:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#154": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:26:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#153": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:26:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#152": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:21:23Z",
+   "draft": false,
+   "author": null
+  },
+  "Solizardking/Crust#151": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:05:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#150": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:20:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#149": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T16:44:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#148": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T16:56:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#147": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T02:09:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#146": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T04:17:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#145": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T02:04:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#144": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:52:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#143": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T02:01:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#142": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:52:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#141": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:43:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#140": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:41:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#139": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:33:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#138": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:17:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#137": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T01:07:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#136": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T00:42:19Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#135": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T00:43:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#134": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T00:34:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#133": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T23:18:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#132": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T23:10:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#131": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T22:52:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#130": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T22:19:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#129": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T22:01:55Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#128": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T21:56:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#127": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T21:09:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#126": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T20:31:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#125": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T20:10:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#124": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T19:53:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#123": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T19:16:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#122": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T18:46:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#121": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T18:35:54Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#120": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T18:10:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#119": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T18:01:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#118": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T17:53:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#117": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T17:38:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#116": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T16:44:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#115": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T16:55:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#114": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T16:43:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#113": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T16:51:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#112": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T06:45:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#111": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T06:32:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#110": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T06:11:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#109": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T06:04:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#107": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T04:19:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#106": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T01:57:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#105": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T01:37:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#104": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T01:28:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#103": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T01:21:17Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#101": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T00:58:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#100": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T00:03:01Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#99": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:07:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#98": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T22:31:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#97": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:57:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#96": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:49:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#95": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:38:29Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#94": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:34:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#93": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:30:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#92": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:49:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#91": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:18:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#90": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:12:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#89": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:08:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#88": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:10:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#87": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:03:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#86": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T20:56:50Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#85": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T21:10:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#84": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T20:41:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#83": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T20:47:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#82": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:59:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#81": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T20:26:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#79": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#78": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:40:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#77": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:52:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#76": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:35:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#75": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:30:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#74": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#73": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:24:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#72": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:24:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#71": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:18:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#70": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:18:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#69": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:12:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#68": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:09:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#67": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:08:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#66": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:02:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#65": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:00:17Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#64": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T19:00:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#63": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:52:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#62": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:49:13Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#61": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:45:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#60": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:39:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#59": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:32:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#58": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:28:18Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#57": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:17:17Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#56": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T18:07:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#55": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T09:33:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#54": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T09:33:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#53": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T08:22:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#52": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T08:19:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#51": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T08:02:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#50": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T07:59:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#49": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T06:49:26Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#48": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T05:20:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#47": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:30:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#46": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#45": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:23:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#44": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:21:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#43": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:20:31Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#42": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#41": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:18:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#40": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:19:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#39": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:06:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#38": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:03:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#37": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:58:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#36": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:51:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#35": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:52:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#34": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:48:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#33": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:46:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#32": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T04:01:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#31": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:44:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#30": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:42:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#29": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:35:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#28": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:34:51Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#27": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:30:31Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#26": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:28:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#25": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:19:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#24": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:11:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#23": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:03:59Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#22": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:58:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#21": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:53:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#20": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T03:04:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#19": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:49:00Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#18": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:47:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#17": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:45:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#16": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:32:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#15": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T02:30:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#14": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:51:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#13": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:52:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#12": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:48:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#11": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T06:44:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#10": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:45:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#9": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:39:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#8": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:32:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#7": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:32:20Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#6": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T01:02:41Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#5": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T00:59:58Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#4": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T00:53:10Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#3": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T00:49:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#2": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T00:48:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/Crust#1": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T00:47:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#29": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:36:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#28": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:36:40Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#27": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T21:36:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#26": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "chenyiheng162-byte"
+  },
+  "Solizardking/crust-svm#24": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#23": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#18": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "zxc583700871"
+  },
+  "Solizardking/crust-svm#17": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:18:54Z",
+   "draft": false,
+   "author": "TANGJIE-0212"
+  },
+  "Solizardking/crust-svm#16": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:29:16Z",
+   "draft": false,
+   "author": "devtino2605"
+  },
+  "Solizardking/crust-svm#15": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "1032311094"
+  },
+  "Solizardking/crust-svm#14": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "devtino2605"
+  },
+  "Solizardking/crust-svm#13": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "boopy253"
+  },
+  "Solizardking/crust-svm#12": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "boopy253"
+  },
+  "Solizardking/crust-svm#11": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "boopy253"
+  },
+  "Solizardking/crust-svm#10": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/crust-svm#9": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/crust-svm#8": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#2": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:02:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crust-svm#1": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:19:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#13": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T15:25:33Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/crypto-notes#12": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T15:25:12Z",
+   "draft": false,
+   "author": "8bitsats"
+  },
+  "Solizardking/crypto-notes#11": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "chenyiheng162-byte"
+  },
+  "Solizardking/crypto-notes#10": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:48:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#9": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T07:08:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#8": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T01:11:07Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#7": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:52:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#6": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:51:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#4": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:14:09Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#3": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:11:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#2": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:06:46Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/crypto-notes#1": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:02:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/cuda-Crust#5": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "0xlawal"
+  },
+  "Solizardking/cuda-Crust#4": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "5200zlwz-droid"
+  },
+  "Solizardking/cuda-Crust#3": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "TranDuy-eth"
+  },
+  "Solizardking/cuda-Crust#2": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "flowval"
+  },
+  "Solizardking/cuda-Crust#1": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#48": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T22:07:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#47": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-30T22:07:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#46": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#45": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#44": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#43": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#42": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#41": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#40": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T18:02:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#39": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:44:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#38": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:33:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#37": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:33:52Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#36": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-26T17:33:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#35": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#34": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "devtino2605"
+  },
+  "Solizardking/percolator-crust#33": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "s10822981-pixel"
+  },
+  "Solizardking/percolator-crust#32": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:18:51Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/percolator-crust#31": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T17:18:43Z",
+   "draft": false,
+   "author": "TranDuy-eth"
+  },
+  "Solizardking/percolator-crust#30": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:12:45Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#29": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T15:48:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#28": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T01:05:14Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#27": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:29:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#26": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T00:06:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#25": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:56:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#24": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:23:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#23": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T18:11:30Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#22": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T05:40:42Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#21": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T18:29:31Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#20": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T17:40:28Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#19": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T02:14:04Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#18": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T03:57:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#17": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T03:15:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#16": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T01:04:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#15": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T00:36:43Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#14": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:49:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#13": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:42:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#12": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:30:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#11": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:25:57Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#10": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:19:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#9": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-20T23:15:27Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#8": {
+   "state": "closed",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#7": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-19T18:39:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#6": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-19T01:27:56Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#5": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-19T02:07:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#4": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-18T22:13:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#3": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-18T22:02:11Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#2": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-18T21:00:53Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/percolator-crust#1": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-18T20:43:06Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#44": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-27T02:08:08Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#42": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": true,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#41": {
+   "state": "open",
+   "merged": false,
+   "merged_at": null,
+   "draft": false,
+   "author": "kevkaseeker-source"
+  },
+  "Solizardking/pqai#40": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T19:49:48Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#39": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-25T02:31:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#38": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T16:11:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#37": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T18:24:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#36": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:12:07Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/pqai#35": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T14:12:01Z",
+   "draft": false,
+   "author": "rjrajput-web3"
+  },
+  "Solizardking/pqai#34": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-24T03:17:24Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#33": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-23T05:34:39Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#32": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:38:44Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#31": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T22:14:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#29": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:53:22Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#28": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:57:32Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#27": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:53:21Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#26": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T21:10:02Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#25": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-22T19:43:37Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#24": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T03:19:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#23": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T02:35:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#22": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T00:58:34Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#21": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-21T00:28:05Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#20": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-16T18:56:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#19": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-16T18:33:38Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#18": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-16T17:50:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#17": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-16T03:38:25Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#16": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-14T22:50:15Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#15": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-12T15:51:50Z",
+   "draft": false,
+   "author": "augustesirois"
+  },
+  "Solizardking/pqai#14": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-12T15:51:37Z",
+   "draft": false,
+   "author": "augustesirois"
+  },
+  "Solizardking/pqai#13": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T03:07:03Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#12": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T02:50:36Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#11": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T02:10:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#10": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T01:55:47Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#9": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T01:43:49Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#8": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T01:38:16Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#7": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T01:30:12Z",
+   "draft": false,
+   "author": "Solizardking"
+  },
+  "Solizardking/pqai#6": {
+   "state": "closed",
+   "merged": true,
+   "merged_at": "2026-12-08T01:18:33Z",
+   "draft": false,
+   "author": "Solizardking"
+  }
+ }
+}

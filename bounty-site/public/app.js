@@ -8,7 +8,7 @@
     activated_report_pending: "Activated: report pending",
     activated_pr_pending: "Activated: PR pending",
     report_submitted: "Report posted: awaiting review",
-    accepted_awaiting_address: "Accepted: awaiting payout address (private DM)",
+    accepted_awaiting_address: "Accepted: awaiting payout address (claim form at crust.trade/claim)",
     paid: "Paid"
   };
   var LABEL = { open: "Open", active: "Active", accepted: "Accepted · payout pending", paid: "Paid" };
@@ -133,8 +133,8 @@
       var amt = s.paid_amount !== null && s.paid_amount !== undefined ? s.paid_amount + " " + (s.paid_asset || "SOL") + " · " : "";
       actions.appendChild(link(s.receipt_url, "✓ Paid " + amt + "view on Solscan ↗", "receipt"));
       hasPrimary = true;
-    } else if (s.status === "accepted" && state.data.claims_open) {
-      actions.appendChild(link("/claim", "Claim your payout →", "cta"));
+    } else if (s.status === "accepted" && (state.data.claim_form_available ?? state.data.claims_open)) {
+      actions.appendChild(link("/claim", "Check your claim window →", "cta"));
       hasPrimary = true;
     } else if (s.status === "open") {
       actions.appendChild(link(s.issue_url, "Request activation on GitHub →", "cta"));
@@ -162,6 +162,25 @@
     return c;
   }
 
+  // Payout schedule: early Dec 30 / Dec 31 commitments are preserved on their
+  // original schedule; universal claims require owner approval. Counts come from
+  // the full ledger so they stay accurate as slots move.
+  function payoutSchedule(d) {
+    var all = Array.isArray(d.all_slots) ? d.all_slots : (d.slots || []);
+    // A slot's payout date is its explicit payout_due when recorded, else its deadline.
+    function payoutDate(x) { return x.payout_due || x.deadline; }
+    function cohort(day) {
+      var rows = all.filter(function (x) { return x.status === "accepted" && payoutDate(x) === day; });
+      var amount = rows.reduce(function (n, x) { return n + (Number(x.reward_sol) || 0); }, 0);
+      return rows.length + " accepted, " + sol(amount);
+    }
+    var gate = all.filter(function (x) { return x.status === "accepted" || x.status === "paid"; }).length;
+    var threshold = d.universal_claims_threshold || 100;
+    return "Payout schedule: original 2026-12-30 (" + cohort("2026-12-30") + ") and 2026-12-31 (" + cohort("2026-12-31") +
+      ") commitments preserved on their original schedule · universal claims at crust.trade/claim require owner approval and " +
+      threshold + " accepted (" + gate + " / " + threshold + ")";
+  }
+
   function render() {
     var d = state.data;
     if (!d) return;
@@ -177,14 +196,21 @@
     root.textContent = "";
     if (!slots.length) root.appendChild(el("p", "empty", "No bounty slots match this filter."));
     slots.forEach(function (s) { root.appendChild(card(s)); });
-    $("meta").textContent = "Payout deadline " + d.payout_deadline + " · ledger synced " + when(d.synced_at || d.last_sync) + " · source " + (d.source || "ledger");
+    $("meta").textContent = payoutSchedule(d) + " · board checked " + when(d.last_remote_sync || d.last_sync) + " · source " + (d.source || "ledger");
   }
 
+  // One request at a time. The first event of the live connection asks for the board that is already on its way.
+  var loading = null;
   function load() {
+    if (!loading) loading = fetchBoard().then(function () { loading = null; });
+    return loading;
+  }
+  function fetchBoard() {
     return fetch("/api/bounties", { cache: "no-cache" }).then(function (r) {
       if (!r.ok) throw new Error("HTTP " + r.status);
       return r.json();
-    }).then(function (d) { state.data = d; render(); }).catch(function (e) {
+    }).then(function (d) { state.data = d; render(); setLive(d.fresh === true || (d.fresh === undefined && String(d.source).startsWith("github:")) ? "live" : "offline", d.fresh === true || (d.fresh === undefined && String(d.source).startsWith("github:")) ? "Live" : "Cached"); }).catch(function (e) {
+      setLive("offline", "Unavailable");
       if (!state.data) $("cards").textContent = "";
       if (!state.data) $("cards").appendChild(el("p", "empty", "Could not load bounties: " + e.message));
     });
@@ -358,10 +384,9 @@
   function connect() {
     if (!window.EventSource) { setLive("offline", "Auto-refresh"); setInterval(load, 30000); return; }
     var es = new EventSource("/api/events");
-    es.addEventListener("hello", function () { setLive("live", "Live"); });
-    es.addEventListener("update", function () { load(); });
+    es.addEventListener("hello", function () { load(); });
+    es.addEventListener("update", function () { (loading || Promise.resolve()).then(load); });
     es.onerror = function () { setLive("offline", "Reconnecting"); };
-    es.onopen = function () { setLive("live", "Live"); load(); };
   }
   load();
   connect();

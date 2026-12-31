@@ -1,0 +1,6 @@
+name = "crust_epoch_stakes"
+version = "0.1.0"
+defaultTargets = ["CrustEpochStakes"]
+
+[[lean_lib]]
+name = "CrustEpochStakes"

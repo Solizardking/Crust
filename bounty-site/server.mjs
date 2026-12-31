@@ -4,6 +4,8 @@ import http from "node:http";
 import { readFile, stat } from "node:fs/promises";
 import { createHash } from "node:crypto";
 import path from "node:path";
+import { promisify } from "node:util";
+import { gzip } from "node:zlib";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createClaims } from "./claims.mjs";
 import { listContributors, renderBoardSvg } from "./contributors.mjs";
@@ -41,6 +43,28 @@ export function computeTotals(slots) {
 }
 const round = (x) => Math.round(x * 1e9) / 1e9;
 
+// Universal payout cutover: the owner's goal is that payout claims open for everyone once 100
+// bounties are accepted. Paid slots were accepted first, so they still count toward the goal.
+// This is separate from whether the private claim form is configured and reachable.
+export const UNIVERSAL_CLAIMS_THRESHOLD = 100;
+export function claimsCutover(slots, formAvailable, ownerOpen = false) {
+  const accepted = slots.filter((s) => s.status === "accepted" || s.status === "paid").length;
+  const reached = accepted >= UNIVERSAL_CLAIMS_THRESHOLD;
+  const opened = reached && ownerOpen === true;
+  return {
+    claim_form_available: !!formAvailable,
+    universal_claims_threshold: UNIVERSAL_CLAIMS_THRESHOLD,
+    accepted_for_cutover: accepted,
+    universal_claims_open: opened,
+    // Legacy field. It used to mirror form availability, which read as "claims are open for everyone".
+    // It now means the universal cutover: the form is available AND 100 accepted bounties are reached.
+    claims_open: !!formAvailable && opened,
+    claims_open_meaning: "claims_open is true only when the claim form is available and at least " +
+      UNIVERSAL_CLAIMS_THRESHOLD + " bounties are accepted and the owner explicitly opens universal claims. " +
+      "claim_form_available says whether the private claim form is configured. Submitting a claim is not a payment.",
+  };
+}
+
 function validateLedger(ledger) {
   if (!ledger || !Array.isArray(ledger.slots)) throw new Error("ledger has no slots array");
   for (const s of ledger.slots) {
@@ -67,6 +91,8 @@ export function createBoard(opts = {}) {
     etag: null,
     lastSync: null,
     lastError: null,
+    lastRemoteSync: null,
+    lastAttempt: null,
     hash: null,
     inflight: null,
   };
@@ -99,7 +125,7 @@ export function createBoard(opts = {}) {
 
   function publish(ledger, source) {
     const hash = createHash("sha256").update(JSON.stringify({ slots: ledger.slots, issues: ledger.issues })).digest("hex");
-    const changed = state.hash !== null && hash !== state.hash;
+    const changed = state.hash !== null && (hash !== state.hash || source !== state.source);
     state.ledger = ledger;
     state.source = source;
     state.hash = hash;
@@ -113,22 +139,30 @@ export function createBoard(opts = {}) {
   async function refresh() {
     if (state.inflight) return state.inflight;
     state.inflight = (async () => {
+      state.lastAttempt = new Date().toISOString();
       let remoteErr = null;
       if (remoteEnabled) {
         try {
           const r = await fetchRemote();
           if (r.notModified) {
             state.lastSync = new Date().toISOString();
+            state.lastRemoteSync = state.lastSync;
             state.lastError = null;
             return state;
           }
           state.etag = r.etag;
           state.lastError = null;
           publish(r.ledger, "github:" + repo + "@" + ref);
+          state.lastRemoteSync = state.lastSync;
           return state;
         } catch (err) {
           remoteErr = err;
         }
+      }
+      if (remoteErr && state.lastRemoteSync && state.ledger) {
+        state.lastError = String(remoteErr.message || remoteErr);
+        state.source = "cached:github:" + repo + "@" + ref;
+        return state;
       }
       try {
         const local = await readLocal();
@@ -146,7 +180,7 @@ export function createBoard(opts = {}) {
   }
 
   async function ensure() {
-    if (!state.ledger || !state.lastSync || Date.now() - Date.parse(state.lastSync) > ttlMs) await refresh();
+    if (!state.ledger || !state.lastAttempt || Date.now() - Date.parse(state.lastAttempt) > ttlMs) await refresh();
     return state;
   }
 
@@ -155,26 +189,38 @@ export function createBoard(opts = {}) {
 
 // Slots on another repository carry "issue_repo" (and optionally "issue_url"); their GitHub
 // metadata lives under "<issue_repo>#<number>" in ledger.issues.
+const ISSUE_URL_RE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/\d+$/;
 function slotRepo(slot, ledger) {
-  return slot.issue_repo || ledger.repo || "Solizardking/Crust";
+  if (slot.issue_repo) return slot.issue_repo;
+  if (typeof slot.issue_url === "string") {
+    const m = ISSUE_URL_RE.exec(slot.issue_url);
+    if (m) return m[1];
+  }
+  return ledger.repo || "Solizardking/Crust";
 }
 function slotIssueKey(slot, ledger) {
   const repo = slotRepo(slot, ledger);
   return repo.toLowerCase() === (ledger.repo || "Solizardking/Crust").toLowerCase() ? String(slot.issue) : repo + "#" + slot.issue;
 }
 function slotIssueUrl(slot, ledger) {
-  if (typeof slot.issue_url === "string" && /^https:\/\/github\.com\/[\w.-]+\/[\w.-]+\/issues\/\d+$/.test(slot.issue_url)) return slot.issue_url;
+  if (typeof slot.issue_url === "string" && ISSUE_URL_RE.test(slot.issue_url)) return slot.issue_url;
   return "https://github.com/" + slotRepo(slot, ledger) + "/issues/" + slot.issue;
 }
 
 function slotView(slot, ledger) {
+  const defaultRepo = ledger.repo || "Solizardking/Crust";
+  const repo = slotRepo(slot, ledger);
   const issue = (ledger.issues || {})[slotIssueKey(slot, ledger)] || null;
-  return {
+  const view = {
     ...slot,
     issue_url: slotIssueUrl(slot, ledger),
     receipt_url: slot.status === "paid" && slot.tx_signature ? "https://solscan.io/tx/" + slot.tx_signature : null,
     github: issue,
   };
+  if (!view.issue_repo && repo.toLowerCase() !== defaultRepo.toLowerCase()) {
+    view.issue_repo = repo;
+  }
+  return view;
 }
 
 function securityHeaders(res) {
@@ -192,6 +238,24 @@ function sendJson(req, res, code, body, extra = {}) {
   const etag = '"' + createHash("sha1").update(text).digest("hex") + '"';
   res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", ETag: etag, ...extra });
   res.end(req.method === "HEAD" ? undefined : text);
+}
+
+// The public board list is large and most reloads get the same one: compress it, and answer 304 to a reader who has it.
+// Only for public data without anything from the request in it.
+async function sendPublicJson(req, res, body) {
+  const text = JSON.stringify(body) + "\n";
+  const etag = 'W/"' + createHash("sha1").update(text).digest("hex") + '"';
+  const headers = { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-cache", "Access-Control-Allow-Origin": "*", ETag: etag, Vary: "Accept-Encoding" };
+  const known = String(req.headers["if-none-match"] || "").split(",").map((tag) => tag.trim());
+  if (known.includes(etag)) {
+    res.writeHead(304, headers);
+    return res.end();
+  }
+  const zipped = /\bgzip\b(?!\s*;\s*q=0(\.0*)?\s*(,|$))/i.test(String(req.headers["accept-encoding"] || ""));
+  const data = zipped ? await promisify(gzip)(text) : Buffer.from(text);
+  if (zipped) headers["Content-Encoding"] = "gzip";
+  res.writeHead(200, { ...headers, "Content-Length": data.length });
+  res.end(req.method === "HEAD" ? undefined : data);
 }
 
 function sendSvg(req, res, code, svg, extra = {}) {
@@ -291,6 +355,9 @@ export function createServer(opts = {}) {
           last_sync: board.state.lastSync,
           source: board.state.source,
           last_error: board.state.lastError,
+          last_remote_sync: board.state.lastRemoteSync,
+          last_attempt: board.state.lastAttempt,
+          fresh: String(board.state.source).startsWith("github:") && !board.state.lastError,
           slots: ok ? board.state.ledger.slots.length : 0,
           sse_clients: board.listeners.size,
         });
@@ -339,14 +406,17 @@ export function createServer(opts = {}) {
         let slots = ledger.slots;
         if (status) slots = slots.filter((s) => s.status === status);
         if (issue) slots = slots.filter((s) => String(s.issue) === issue);
-        return sendJson(req, res, 200, {
+        return await sendPublicJson(req, res, {
           repo: ledger.repo,
-          claims_open: claims.open,
+          ...claimsCutover(ledger.slots, claims.open, claims.universalOwnerOpen),
           site: ledger.site,
           payout_deadline: ledger.payout_deadline,
           payout_channel: ledger.payout_channel,
           reward_note: ledger.reward_note,
           ledger_updated_at: ledger.updated_at,
+          last_remote_sync: board.state.lastRemoteSync,
+          last_attempt: board.state.lastAttempt,
+          fresh: String(board.state.source).startsWith("github:") && !board.state.lastError,
           synced_at: ledger.synced_at,
           last_sync: board.state.lastSync,
           source: board.state.source,
@@ -360,14 +430,14 @@ export function createServer(opts = {}) {
       if (p === "/api/contributors" && (req.method === "GET" || req.method === "HEAD")) {
         await board.ensure();
         const contributors = listContributors(board.state.ledger);
-        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors });
+        return sendJson(req, res, 200, { last_sync: board.state.lastSync, source: board.state.source, count: contributors.length, contributors }, { "Access-Control-Allow-Origin": "*" });
       }
 
       // The README embeds this. GitHub's image proxy keeps a copy unless it is told not to.
       if (p === "/api/board.svg" && (req.method === "GET" || req.method === "HEAD")) {
         await board.ensure();
         const { ledger, source, lastSync } = board.state;
-        const svg = renderBoardSvg({ ledger, totals: computeTotals(ledger.slots), lastSync, live: String(source).startsWith("github:") });
+        const svg = renderBoardSvg({ ledger, totals: computeTotals(ledger.slots), lastSync, live: String(source).startsWith("github:") && !board.state.lastError });
         return sendSvg(req, res, 200, svg, { "Cache-Control": "no-cache, no-store, max-age=0, must-revalidate" });
       }
 
@@ -418,6 +488,11 @@ export function createServer(opts = {}) {
 
       if (req.method !== "GET" && req.method !== "HEAD") {
         res.writeHead(405, { Allow: "GET, HEAD" });
+        return res.end();
+      }
+      // The terminal's sign-in cookie belongs to crust.trade, so it can only run there.
+      if (p === "/terminal" || p === "/terminal/") {
+        res.writeHead(302, { Location: "https://crust.trade/terminal", "Cache-Control": "no-cache" });
         return res.end();
       }
       let rel = decodeURIComponent(p);

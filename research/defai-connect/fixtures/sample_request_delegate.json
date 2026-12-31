@@ -1,0 +1,15 @@
+{
+  "action": "delegate",
+  "actor_authority": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  "amount_lamports": 1000000000,
+  "artifact_hashes": {
+    "crust_das_agave_fixture": "b6d257097d9b0129758aff01543282a2784aa34d3f6b8491b4c0a81e261e8796"
+  },
+  "asset_id": "B38EqjpKqaptxAjvyd3kaxHYUAFyKQntGwJX2wNizXUY",
+  "fee_lamports": 5000,
+  "fictional_reward_pool": 100000000,
+  "fictional_total_weight": 10000000000,
+  "invocation_id": "connect-c1-delegate-001",
+  "policy_digest": "5404508b156cb1bd2ab5a01eb725c3ad9ce6e816749e30b2469f41988636dd48",
+  "schema_version": "crust/defai-connect/v1"
+}

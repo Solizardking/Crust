@@ -1,0 +1,46 @@
+{
+  "runtime": "Solders LiteSVM 0.29.0",
+  "elf_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d",
+  "elf_bytes": 1456680,
+  "rpc_snapshot_sha256": "5f1b1f357cbdc3d931b3c89bc8daa805f489b9904fa57e87d92bdaeb4657e38c",
+  "init_cu": 5202,
+  "market_post_state_checked": true,
+  "cases": {
+    "captured full update": {
+      "cu": 6336,
+      "error": null
+    },
+    "stale at age 31s": {
+      "cu": 3416,
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(27))))"
+    },
+    "future publication": {
+      "cu": 3405,
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(27))))"
+    },
+    "wrong feed id": {
+      "cu": 3376,
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(29))))"
+    },
+    "partial verification": {
+      "cu": 3343,
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(26))))"
+    },
+    "confidence too wide": {
+      "cu": 3745,
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(28))))"
+    },
+    "identical bytes under alternate receiver": {
+      "cu": 3347,
+      "error": "TransactionErrorInstructionError((2, Fieldless(IllegalOwner)))"
+    },
+    "raw signed Lazer envelope": {
+      "cu": 3347,
+      "error": "TransactionErrorInstructionError((2, Fieldless(IllegalOwner)))"
+    },
+    "repeated observation sequence": {
+      "cu": 3058,
+      "error": "TransactionErrorInstructionError((2, Tagged(InstructionErrorCustom(19))))"
+    }
+  }
+}

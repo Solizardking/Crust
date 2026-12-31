@@ -1,0 +1,18 @@
+// Pays from an account of the program, and closes it. It needs no call to another program.
+program box;
+
+account Box { owner: key, promised: u64, always promised <= available; }
+
+instruction pay(box: mut Box, owner: signer, to: mut wallet, amount: u64) {
+    require owner == box.owner;
+    send amount from box to to;
+    require box.available >= box.promised;
+    ensure box.lamports + to.lamports == old(box.lamports) + old(to.lamports);
+}
+
+instruction shut(box: mut Box, owner: mut signer) {
+    require owner == box.owner;
+    close box to owner;
+    ensure box.lamports == 0;
+    ensure owner.lamports == old(owner.lamports) + old(box.lamports);
+}

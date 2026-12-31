@@ -1,0 +1,11 @@
+{
+  "fixture_public_key_sha256": "56475aa75463474c0285df5dbf2bcab73da651358839e9b77481b2eab107708c",
+  "market_integration": false,
+  "onchain_authentication": false,
+  "ordinary_verified_observations": 32,
+  "provider": "cryptography Ed25519",
+  "provider_authenticated": false,
+  "real_price_data": false,
+  "receipt_sha256": "555c8a1ea1a1fbe49926f7a28ec8251926e07ad1c637124ee0dc7a300345fa45",
+  "schema": "crust/fictional-provenance-canary/v1"
+}

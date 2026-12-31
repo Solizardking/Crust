@@ -19,9 +19,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/studio.css">
+<link rel="stylesheet" href="/proof_studio.css">
 <script src="/web3_client.js" defer></script>
 <script src="/studio.js" defer></script>
 <script src="/lab.js" defer></script>
+<script src="/proof_studio.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#source">Skip to editor</a>
@@ -31,6 +33,10 @@
   </a>
   <nav class="studio-nav" role="tablist" aria-label="Studio modules">
     <button type="button" class="nav-pill active" data-section="ide" aria-selected="true">Editor</button>
+    <button type="button" class="nav-pill" data-section="proof" data-ps aria-selected="false">Proof Studio</button>
+    <button type="button" class="nav-pill" data-section="stack" data-ps aria-selected="false">Stack</button>
+    <button type="button" class="nav-pill" data-section="start" data-ps aria-selected="false">Start</button>
+    <button type="button" class="nav-pill" data-section="agents" data-ps aria-selected="false">Agents</button>
     <button type="button" class="nav-pill" data-section="lab" aria-selected="false">Research Lab</button>
     <button type="button" class="nav-pill" data-section="computer" aria-selected="false">Cloud computer</button>
     <button type="button" class="nav-pill" data-section="playground" aria-selected="false">Deploy</button>
@@ -45,6 +51,7 @@
     <a href="https://crust.trade" target="_blank" rel="noopener noreferrer">Site</a>
     <a href="https://crust.trade/#install" target="_blank" rel="noopener noreferrer">Install</a>
     <a href="https://crust.trade/#agents" target="_blank" rel="noopener noreferrer">MCP</a>
+    <a href="https://crust.trade/contributors.html#hall-of-fame" target="_blank" rel="noopener noreferrer">Creator Spotlight</a>
     <a href="https://github.com/Solizardking/Crust" target="_blank" rel="noopener noreferrer">GitHub</a>
     <a href="https://edgenet.solana.com/info.json" target="_blank" rel="noopener noreferrer">EdgeNet</a>
   </nav>
@@ -254,6 +261,16 @@
               <div id="rules" hidden>
                 <h3 id="rules-title">Rules</h3>
                 <ul id="rules-list" class="rules-list"></ul>
+                <details class="scope-note" open>
+                  <summary><strong>Proof receipt explained · Z3</strong></summary>
+                  <p class="hint">A solver checks the rules written in the program within its modeled execution scope. No separate Lean installation is needed for the supported program workflow; other evidence lanes are distinct.</p>
+                  <p id="z3-receipt-status" class="hint" aria-live="polite"></p>
+                  <h4>Exact build and toolchain recorded in the receipt</h4>
+                  <ul id="z3-receipt-details" class="rules-list"></ul>
+                  <h4>Scope and assumptions</h4>
+                  <ul id="z3-receipt-limits" class="rules-list"></ul>
+                  <p class="hint">This view summarizes the recorded receipt; it does not perform an independent proof or verify what is deployed. Use the replay command below for a fresh check.</p>
+                </details>
                 <div class="action-row"><button id="download-proof-receipt" class="outline mini-btn" type="button">Download receipt</button><button id="download-idl" class="outline mini-btn" type="button">Download IDL</button></div>
                 <div class="action-row web3-client-row"><button id="download-web3-client" class="outline mini-btn" type="button">Download TypeScript client (web3.js v4)</button><button id="download-web3-client-readme" class="outline mini-btn" type="button">Client README</button></div>
                 <p class="hint web3-client-row">A TypeScript client for this proved program, built on <code>@solana/web3.js</code> v4 experimental <code>TransactionV2</code> and the Crust typed-codec adapter. It holds no key and sends nothing.</p>
@@ -575,13 +592,13 @@ print("Rendered all-14 Crust vs Rootbit CU benchmark chart (zero-based axis)!")<
         </div>
         <div class="controls">
           <button id="pg-balance" class="primary" type="button">Check Balance</button>
-          <input id="pg-airdrop-sol" type="number" min="0.1" max="1000" step="0.5" value="2" class="text-input small mono" aria-label="Airdrop SOL amount">
-          <button id="pg-airdrop" class="outline" type="button">Request Airdrop</button>
+          <span class="status" id="pg-faucet-drip">0.25 SOL · Crust faucet</span>
+          <button id="pg-airdrop" class="outline" type="button">Request Crust Faucet</button>
         </div>
         <div class="pad-box">
           <label class="field-label" for="pg-pubkey">Public address</label>
           <input id="pg-pubkey" type="text" class="text-input full mono" placeholder="Connect a wallet or paste a public address">
-          <pre id="pg-wallet-log">Enter a public address to read its balance or ask a test faucet for SOL. Never paste a private key here.</pre>
+          <pre id="pg-wallet-log">Enter a public address to read its balance or ask the Crust faucet for 0.25 test SOL on devnet or EdgeNet. Mainnet is refused. Never paste a private key here.</pre>
         </div>
       </section>
     </div>
@@ -771,6 +788,68 @@ cd Crust
         <div class="empty">Loading Crust language reference…</div>
       </div>
     </section>
+  </div>
+
+  <!-- PROOF STUDIO, STACK, START, AGENTS: guided views over the existing compiler, prover and read-only status -->
+  <div id="section-proof" class="studio-section ps-section" hidden>
+    <div class="ps-head"><div><h2 id="proof-title">Proof Studio</h2><p class="muted">Pick a real .crust starter, edit it, then compile, prove and replay it. Every result says verified, failed, refused, not run or unknown. Nothing here signs or deploys.</p></div></div>
+    <ol class="ps-steps" id="ps-steps" aria-label="Proof Studio steps"><li>Choose a starter</li><li>Edit</li><li>Compile</li><li>Inspect IR, ELF, ABI and IDL</li><li>Prove (Z3, and Lean where it applies)</li><li>Compare reference execution</li></ol>
+    <div id="ps-starters" class="ps-starters" aria-label="Starters"></div>
+    <div class="ps-grid">
+      <section class="ps-card" aria-labelledby="ps-editor-title">
+        <h3 id="ps-editor-title">Program <span id="ps-file" class="muted mono ps-file">none loaded</span></h3>
+        <textarea id="ps-source" class="ps-editor" aria-label="Crust program source" aria-describedby="ps-error-line" spellcheck="false" maxlength="16384" autocapitalize="off" autocomplete="off"></textarea>
+        <p id="ps-error-line" class="ps-error" role="alert" hidden></p>
+        <div class="ps-actions">
+          <button id="ps-run" class="primary" type="button" aria-keyshortcuts="Control+Enter Meta+Enter">Compile, prove and replay</button>
+          <button id="ps-break" class="outline" type="button">Remove the piggy bank cap check</button>
+          <button id="ps-export" class="outline" type="button" disabled>Export receipt</button>
+          <label class="outline ps-file" for="ps-import">Import receipt</label>
+          <input id="ps-import" type="file" accept="application/json,.json" class="ps-file">
+        </div>
+        <p id="ps-status" class="message" role="status">Choose a starter.</p>
+        <div id="ps-import-result" role="status" aria-live="polite"></div>
+        <p class="hint">The source is sent to this server and checked in its sandbox. A receipt is not a proof: importing one rebuilds the program and compares it.</p>
+      </section>
+      <div id="ps-results" aria-live="polite"><div class="ps-card"><p class="muted">Results appear here after a run.</p></div></div>
+    </div>
+  </div>
+
+  <div id="section-stack" class="studio-section ps-section" hidden>
+    <div class="ps-head"><div><h2 id="stack-title">The Crust stack</h2><p class="muted">Read-only status of each part, with its source and time. Unknown or stale never counts as open, and there is no fallback price.</p></div><button id="stack-refresh" class="outline" type="button">Refresh</button></div>
+    <p id="stack-status" role="status">Open this panel to read the stack.</p>
+    <div id="stack-cards" class="stack-grid"></div>
+  </div>
+
+  <div id="section-start" class="studio-section ps-section" hidden>
+    <div class="ps-head"><div><h2 id="start-panel-title">Start building</h2><p class="muted">Install the toolchain, build a starter, keep the receipt.</p></div></div>
+    <div class="ps-cols">
+      <section class="ps-card"><h3>1. Install</h3><pre>curl -fsSL https://install.crust.trade | sh</pre><p>The installer puts Crust under <code>~/.crust</code> for your user only. It never uses sudo and never asks for a wallet or key. There is no tagged release yet, so it installs <code>main</code> and says so.</p><p class="mono ps-file">install.sh sha256 ccf2c5575eaa10e6cb56701500aa90408de7d10b39af7a8ef25e754020eab6b9</p><p><a href="https://install.crust.trade" target="_blank" rel="noopener noreferrer">install.crust.trade</a></p></section>
+      <section class="ps-card"><h3>2. Build a starter and keep the receipt</h3><pre>crust program examples/programs/piggy_bank.crust --out-dir build</pre><p>Or use <a href="#proof">Proof Studio</a> in this page: it compiles, proves with Z3, checks Lean where a <code>once</code> rule applies, replays locally and exports a versioned receipt.</p></section>
+      <section class="ps-card"><h3>3. Learn and contribute</h3><ul>
+        <li><a href="https://github.com/Solizardking/Crust/blob/main/docs/FIVE-MINUTES.md" target="_blank" rel="noopener noreferrer">Five-minute guide</a></li>
+        <li><a href="https://github.com/Solizardking/Crust/blob/main/docs/beginners-guide.md" target="_blank" rel="noopener noreferrer">Beginner's guide</a></li>
+        <li><a href="https://crust.trade/program-library.html" target="_blank" rel="noopener noreferrer">Program library</a> (port status per program)</li>
+        <li><a href="https://bounty.crust.trade" target="_blank" rel="noopener noreferrer">Bounty board</a> and <a href="https://bounty.crust.trade/contribute" target="_blank" rel="noopener noreferrer">contribute</a></li>
+        <li><a href="https://crust.trade/contributors.html#hall-of-fame" target="_blank" rel="noopener noreferrer">Creator Spotlight</a></li>
+        <li><a href="https://crust.trade/mcp" target="_blank" rel="noopener noreferrer">Public MCP</a> (Clerk OAuth)</li>
+        <li><a href="https://x.ai/bot/ndRfSS3Jj4l3F8qHm-5KO" target="_blank" rel="noopener noreferrer">Official Crust Bot</a></li>
+      </ul></section>
+    </div>
+  </div>
+
+  <div id="section-agents" class="studio-section ps-section" hidden>
+    <div class="ps-head"><div><h2 id="agents-title">Agent workspace</h2><p class="muted">The Agent Kit runs on your own machine. It prepares unsigned actions only: it cannot sign, send or deploy.</p></div></div>
+    <div class="ps-cols">
+      <section class="ps-card"><h3>Local Agent Kit (M0–M2)</h3><pre>crust agent init ./my-agent --name my-agent
+crust agent inspect ./my-agent
+crust agent propose ./my-agent --tool fixture_quote --nonce 1 --amount 5
+crust agent verify ./my-agent
+crust agent run ./my-agent
+crust agent prepare ./my-agent --devnet
+crust agent mcp ./my-agent</pre><p class="hint"><code>prepare --devnet</code> writes an unsigned preview. <code>mcp</code> is a local stdio server for the process that starts it.</p></section>
+      <section class="ps-card"><h3>Boundaries</h3><ul><li>No autonomous transactions and no wallet privilege changes.</li><li>No persistent tokens in browser storage.</li><li>No arbitrary shell or uploaded code execution.</li><li>Existing GitHub, Clerk and wallet sign-in is unchanged.</li></ul><p><a href="https://github.com/Solizardking/Crust/tree/main/research/agent-kit" target="_blank" rel="noopener noreferrer">research/agent-kit</a> · <a href="https://crust.trade/mcp" target="_blank" rel="noopener noreferrer">Public MCP</a></p></section>
+    </div>
   </div>
 
   <footer><span>Crust Studio · Native sBPF Compiler · E2B Crust Computer · Solana EdgeNet/Devnet/Mainnet Playground</span><span><a href="https://crust.trade/compiler.html" target="_blank" rel="noopener noreferrer">Recorded Playground</a> · <a href="https://github.com/Solizardking/Crust/blob/main/SECURITY.md" target="_blank" rel="noopener noreferrer">Security</a> · Crustaceans everywhere. 🦞</span></footer>

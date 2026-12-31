@@ -119,10 +119,26 @@ def _check(source):
 
 def _tool(name, args):
     from studio import toolchain
-    return {"crust_check": toolchain.check, "crust_compile": toolchain.compile_source}[name](**args)
+    return {"crust_check": toolchain.check, "crust_compile": toolchain.compile_source, "crust_compute_profile": toolchain.compute_profile}[name](**args)
 
 
-OPERATIONS = {"build": _build, "prove": _prove, "pipeline": _pipeline, "check": _check, "tool": _tool}
+def _proof_studio(source):
+    from studio.proof_studio import run
+    return run(source)
+
+
+def _proof_studio_receipt(receipt):
+    from studio.proof_studio import check_receipt
+    return check_receipt(receipt)
+
+
+def _pinned_build(name):
+    from studio.formal_verify_mcp import pinned_build
+    return pinned_build(name)
+
+
+OPERATIONS = {"pinned_build": _pinned_build, "proof_studio": _proof_studio, "proof_studio_receipt": _proof_studio_receipt,
+              "build": _build, "prove": _prove, "pipeline": _pipeline, "check": _check, "tool": _tool}
 
 
 def _confine() -> str:

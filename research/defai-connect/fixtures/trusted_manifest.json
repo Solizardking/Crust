@@ -1,0 +1,35 @@
+{
+  "allowed_mints": [
+    "B38EqjpKqaptxAjvyd3kaxHYUAFyKQntGwJX2wNizXUY"
+  ],
+  "allowed_oracle_sources": [
+    "pyth_devnet_reference",
+    "chainlink_devnet_reference"
+  ],
+  "allowed_owners": [
+    "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU"
+  ],
+  "allowed_programs": [
+    "Stake11111111111111111111111111111111111111"
+  ],
+  "checkpoint_slot": 19,
+  "das_index_root": "3a643c173a57784741416f5c23abd25d023c5a9932894ac25b3480b2d9fc9a87",
+  "das_min_trust_level": "local_agave_snapshot",
+  "expected_cluster": "localnet",
+  "genesis_hash": "3aJ72aeRKAsAkJFo1Fy5W1HbvyUdSqat2WuNRRKa5ueE",
+  "manifest_id": "crust-defai-connect-c1-local-manifest-v1",
+  "max_price_age_secs": 30,
+  "max_price_confidence_bps": 100,
+  "max_price_spread_bps": 150,
+  "max_proof_bytes": 65536,
+  "max_slot_drift": 1000,
+  "policy_digest": "5404508b156cb1bd2ab5a01eb725c3ad9ce6e816749e30b2469f41988636dd48",
+  "policy_id": "defai-connect-c1-policy",
+  "policy_version": "1.0.0",
+  "require_complete_coverage": true,
+  "runtime_slot": 29,
+  "runtime_ts": 1798727700,
+  "trusted_artifact_sha256": {
+    "crust_das_agave_fixture": "b6d257097d9b0129758aff01543282a2784aa34d3f6b8491b4c0a81e261e8796"
+  }
+}

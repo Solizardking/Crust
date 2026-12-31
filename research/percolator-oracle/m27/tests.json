@@ -1,0 +1,133 @@
+{
+ "schema": "crust/m27-tests/v1",
+ "elf": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f",
+ "patch_sha256": "336ec6024c66d294e6033fe67bf0d8a142823161771c837f290be55d687c6874",
+ "rust_tests": {
+  "passed": 9,
+  "failed": 0
+ },
+ "beside_upstream": {
+  "calls": 2825,
+  "same_accepted": 1106,
+  "same_refused": 1483,
+  "stopped_for_an_old_price": 236,
+  "different": 0
+ },
+ "guards_removed": {
+  "single trade": [
+   "a_feed_that_never_returns_ends_in_a_payout",
+   "a_held_back_price_does_not_reopen_the_market",
+   "a_new_report_reopens_the_market",
+   "only_a_feed_and_an_exit_open_the_market",
+   "stale_cranks_never_start_working",
+   "trading_works_up_to_the_limit_and_stops_one_second_later"
+  ],
+  "batch trade": [
+   "a_feed_that_never_returns_ends_in_a_payout",
+   "a_held_back_price_does_not_reopen_the_market",
+   "a_new_report_reopens_the_market",
+   "stale_cranks_never_start_working",
+   "trading_works_up_to_the_limit_and_stops_one_second_later"
+  ],
+  "conversion": [
+   "profit_is_not_converted_while_another_price_is_old"
+  ],
+  "reduce alone": [
+   "a_feed_that_never_returns_ends_in_a_payout",
+   "a_held_back_price_does_not_reopen_the_market",
+   "a_new_report_reopens_the_market",
+   "stale_cranks_never_start_working",
+   "trading_works_up_to_the_limit_and_stops_one_second_later"
+  ],
+  "insurance": [
+   "a_feed_that_never_returns_ends_in_a_payout",
+   "a_new_report_reopens_the_market",
+   "stale_cranks_never_start_working",
+   "trading_works_up_to_the_limit_and_stops_one_second_later"
+  ],
+  "held-back time": [
+   "a_held_back_price_does_not_reopen_the_market"
+  ],
+  "exit needed": [
+   "only_a_feed_and_an_exit_open_the_market"
+  ],
+  "settings": [
+   "unsafe_settings_are_refused"
+  ]
+ },
+ "upstream_suites": {
+  "note": "each suite ran against upstream's program and the patched one (v0 files), passed / failed",
+  "unit tests": {
+   "upstream": [
+    8,
+    0
+   ],
+   "patched": [
+    8,
+    0
+   ]
+  },
+  "anchor_v2_realloc_probe": {
+   "upstream": [
+    1,
+    0
+   ],
+   "patched": [
+    1,
+    0
+   ]
+  },
+  "open_issue_regressions": {
+   "upstream": [
+    3,
+    0
+   ],
+   "patched": [
+    3,
+    0
+   ]
+  },
+  "listing_oracle_scope": {
+   "upstream": [
+    2,
+    0
+   ],
+   "patched": [
+    0,
+    2
+   ]
+  },
+  "v16_program_fuzz_regressions": {
+   "upstream": [
+    148,
+    0
+   ],
+   "patched": [
+    84,
+    64
+   ],
+   "patched_failures": {
+    "27, price too old or no live feed": 54,
+    "9, setting refused": 7,
+    "follows from one of these, no code in the message": 3
+   }
+  },
+  "v16_program_stateful_fuzz": {
+   "finished": false,
+   "tests": 343,
+   "upstream": [
+    60,
+    0
+   ],
+   "patched": [
+    17,
+    15
+   ]
+  },
+  "v16_cu": {
+   "finished": false,
+   "tests": 1625,
+   "status": "NOT RUN"
+  }
+ }
+}

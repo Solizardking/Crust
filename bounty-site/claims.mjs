@@ -1,3 +1,4 @@
+import { claimWindow } from "./claim-window.mjs";
 // Private payout claims for accepted bounties. No payments, no wallet connection.
 //
 // A winner signs in with GitHub, and the account ID must equal the slot's contributor_id in the
@@ -137,6 +138,7 @@ function readBody(req) {
 
 /** Returns { open, handle }. Claims stay closed unless every setting is present and valid. */
 export function createClaims({ board, env = process.env, fetch = globalThis.fetch, now = Date.now, allowLocalLedger = false }) {
+  const window = claimWindow(env);
   const missing = REQUIRED.filter((k) => !env[k]);
   if (missing.length) {
     if (missing.length < REQUIRED.length) console.error("claims are closed: missing " + missing.join(", "));
@@ -327,29 +329,46 @@ export function createClaims({ board, env = process.env, fetch = globalThis.fetc
     return c && c.github_id === slot.contributor_id ? c : null;
   };
 
+  // Same rule as /api/bounties: universal cutover needs 100 accepted (or later paid) bounties.
+  const cutover = (all) => {
+    const accepted = all.filter((s) => s.status === "accepted" || s.status === "paid").length;
+    return { universal_claims_threshold: 100, accepted_for_cutover: accepted, universal_claims_open: accepted >= 100 && window.universal };
+  };
+
   async function me(res, user, refresh) {
-    if (!user) return json(res, 200, { open: true, user: null });
+    if (!user) {
+      let extra = {};
+      try { extra = { claim_form_available: true, ...cutover(await slots()) }; } catch {}
+      return json(res, 200, { open: true, user: null, ...extra });
+    }
     const all = await slots();
     purge(all);
     const mine = all.filter((s) => own(s, user));
     const claimed = mine.filter((s) => current(s));
     json(res, 200, {
       open: true,
+      claim_form_available: true,
+      ...cutover(all),
       user: { login: user.login, owner: user.id === owner },
       github_checks: await githubChecks(user, refresh),
       share_url: claimed.length ? shareUrl(claimed) : null,
       contact_email: mine.some((s) => s.status === "accepted") ? env.CLAIMS_EMAIL || null : null,
       slots: mine.map((s) => ({
-        slot_id: s.slot_id, issue: s.issue, title: s.title, status: s.status, reward: s.reward_label, requires_repo_support: requiresRepoSupport(s), claim: current(s) })),
+        slot_id: s.slot_id, issue: s.issue, title: s.title, status: s.status, reward: s.reward_label, requires_repo_support: requiresRepoSupport(s),
+        star_terms: requiresRepoSupport(s) ? "required_by_published_slot_terms" : "optional_under_original_slot_terms", claim: current(s), claim_window_open: window.allows(user.id) && (!window.universal || cutover(all).universal_claims_open) })),
     });
   }
 
   async function submit(req, res, user, slotId) {
     const body = await readBody(req);
-    const slot = (await slots()).find((s) => s.slot_id === slotId);
+    const all = await slots();
+    const slot = all.find((s) => s.slot_id === slotId);
     if (!slot || !own(slot, user)) throw new ClaimError(403, "This slot was not accepted for your GitHub account.");
     if (slot.status !== "accepted") throw new ClaimError(409, "This slot is not accepted and waiting for payment.");
+    if (!window.allows(user.id) || (window.universal && !cutover(all).universal_claims_open)) throw new ClaimError(409, "Your claim window has not been opened by the maintainer.");
     if (current(slot)?.status === "approved") throw new ClaimError(409, "This claim is already approved. Ask the maintainer to reopen it.");
+    // A claim that is already waiting for review is not replaced by a second submission.
+    if (current(slot)?.status === "submitted") throw new ClaimError(409, "A claim for this slot is already submitted and waiting for review. Nothing was changed.");
     if (requiresRepoSupport(slot)) {
       const gate = await githubChecks(user, false);
       const fresh = gate.eligible ? gate : await githubChecks(user, true);
@@ -385,7 +404,8 @@ export function createClaims({ board, env = process.env, fetch = globalThis.fetc
 
   async function decide(req, res, slotId) {
     const body = await readBody(req);
-    const slot = (await slots()).find((s) => s.slot_id === slotId);
+    const all = await slots();
+    const slot = all.find((s) => s.slot_id === slotId);
     const claim = slot && current(slot);
     if (!claim) throw new ClaimError(404, "No current claim for this slot.");
     if (body.digest !== digest(claim)) throw new ClaimError(409, "The claim changed since you opened this page. Reload and check it again.");
@@ -427,5 +447,5 @@ export function createClaims({ board, env = process.env, fetch = globalThis.fetc
     }
   }
 
-  return { open: true, handle, purge: async () => purge(await slots()) };
+  return { open: true, universalOwnerOpen: window.universal, handle, purge: async () => purge(await slots()) };
 }

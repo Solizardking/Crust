@@ -5,6 +5,7 @@ from http.server import ThreadingHTTPServer
 import hashlib
 import html
 import json
+import os
 from pathlib import Path
 import re
 import subprocess
@@ -85,7 +86,7 @@ class ToolchainTests(unittest.TestCase):
         self.assertTrue(call("crust_check", {"source": "fn f() -> u64 { 1 }"})["structuredContent"]["ok"])
         self.assertTrue(call("crust_check", {"source": "x", "path": "/etc/passwd"})["isError"])
         self.assertTrue(call("crust_check", {})["isError"])
-        self.assertEqual(call("crust_targets", {})["structuredContent"]["count"], 14)
+        self.assertEqual(call("crust_targets", {})["structuredContent"]["count"], 15)
         with patch.object(hub, "_TOOL_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
             call("crust_check", {"source": "fn f() -> u64 { 1 }"})
             status, _ = hub.mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",
@@ -153,7 +154,7 @@ class SiteFileTests(unittest.TestCase):
                 with self.subTest(page=page.name, link=link):
                     path = gateway.ALIASES.get(path, path)
                     self.assertTrue(path in gateway.files() or path + ".html" in gateway.files()
-                                    or path in site_app.ROUTES_GET, "broken link")
+                                    or path in site_app.ROUTES_GET or path in ("/claim", "/claim/"), "broken link")
 
     def test_skill_lists_every_toolchain_tool(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -168,12 +169,18 @@ class SiteFileTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as home:
             (Path(home) / "mine").mkdir()
             (Path(home) / "mine/keep.txt").write_text("x")
-            (Path(home) / "link").symlink_to(Path(home) / "mine")
+            refused = []
+            try:
+                (Path(home) / "link").symlink_to(Path(home) / "mine")
+                refused.append(["--prefix", home + "/link"])
+            except OSError:  # a normal Windows account may not create links
+                if os.name != "nt":
+                    raise
             env = {"HOME": home, "PATH": "/usr/local/bin:/usr/bin:/bin"}
             for args in (["--prefix", home], ["--prefix", "relative"], ["--prefix", home + "/mine"],
                          ["--prefix", home + "/mine", "--uninstall"], ["--ref", "$(id)"], ["--ref", "--x"],
-                         ["--prefix", home + "/a/../mine"], ["--prefix", "/"], ["--prefix", home + "/link"],
-                         ["--nope"]):
+                         ["--prefix", home + "/a/../mine"], ["--prefix", "/"], ["--nope"],
+                         *refused):
                 with self.subTest(args=args):
                     run = subprocess.run(["sh", script, *args], env=env, capture_output=True, text=True)
                     self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
@@ -216,9 +223,33 @@ class HostRoutingTests(unittest.TestCase):
         self.assertEqual((status, body), (200, (SITE / "benchmarks.html").read_bytes()))
         self.assertIn("connect-src 'self' https://api.github.com https://raw.githubusercontent.com;",
                       headers["Content-Security-Policy"])
-        self.assertIn("connect-src 'self';", self.call("crust.trade", "/")[2]["Content-Security-Policy"])
+        home_csp = self.call("crust.trade", "/")[2]["Content-Security-Policy"]
+        self.assertIn("connect-src 'self' https://bounty.crust.trade;", home_csp)
+        self.assertIn("img-src 'self' data: https://avatars.githubusercontent.com;", home_csp)
+        self.assertIn("connect-src 'self';", self.call("crust.trade", "/start")[2]["Content-Security-Policy"])
+        self.assertIn(f"connect-src 'self' {gateway.STATUS_URL};", self.call("crust.trade", "/perps")[2]["Content-Security-Policy"])
         for host in ("studio.crust.trade", "crust-computer.onrender.com", "crust.trade.evil.example"):
             self.assertIn(b"Crust Studio", self.call(host, "/")[1])
+
+    def test_amm_only_serves_preview(self):
+        host = "amm.crust.trade"
+        status, body, headers = self.call(host, "/")
+        self.assertEqual((status, body), (200, (ROOT / "site/amm-swap.html").read_bytes()))
+        self.assertIn("connect-src 'self' https://api.devnet.solana.com;", headers["Content-Security-Policy"])
+        research = self.call(host, "/research")
+        self.assertEqual(research[:2], (200, (ROOT / "site/amm.html").read_bytes()))
+        self.assertIn("connect-src 'self';", research[2]["Content-Security-Policy"])
+        self.assertIn("form-action 'none'", headers["Content-Security-Policy"])
+        for path in ("/amm-swap.css", "/amm-swap.js", "/amm-chain.js", "/amm-pool.json", "/amm.css", "/amm.js", "/amm-evidence.json", "/brand/favicon.svg",
+                     "/brand/crust-logo.svg", "/brand/crust-logomark.svg",
+                     "/fonts/inter.woff2", "/fonts/jetbrains-mono.woff2", "/api/health"):
+            self.assertEqual(self.call(host, path)[0], 200)
+        for path in ("/api/github/me", "/mcp", "/launchpad.html", "/install.sh", "/index.html"):
+            self.assertEqual(self.call(host, path)[0], 404)
+        for path in ("/mcp", "/api/solana/keygen", "/api/github/webhook"):
+            self.assertEqual(self.call(host, path, "POST", {}, Origin="https://amm.crust.trade")[0], 404)
+        self.assertEqual(self.call("crust.trade", "/amm")[0], 200)
+        self.assertEqual(self.call(host, "/", "HEAD")[1], b"")
 
     def test_claim_redirect(self):
         for host in ("crust.trade", "www.crust.trade"):
@@ -229,10 +260,23 @@ class HostRoutingTests(unittest.TestCase):
 
     def test_public_files(self):
         for path in ("/SKILL.md", "/skill.md", "/CRUST.md", "/llms.txt", "/robots.txt", "/sitemap.xml",
-                     "/.well-known/mcp.json", "/install.sh", "/evidence", "/start", "/start.js", "/competition", "/competition.png", "/fonts/inter.woff2"):
+                     "/.well-known/mcp.json", "/install.sh", "/evidence", "/start", "/start.js", "/competition", "/competition.md", "/competition.png", "/fonts/inter.woff2"):
             with self.subTest(path=path):
                 self.assertEqual(self.call("crust.trade", path)[0], 200)
         self.assertEqual(self.call("studio.crust.trade", "/fonts/inter.woff2")[0], 200)
+        status, body, headers = self.call("crust.trade", "/competition.md")
+        self.assertEqual(status, 200)
+        self.assertTrue(headers["Content-Type"].startswith("text/markdown"))
+        text = body.decode("utf-8")
+        self.assertIn("35.4691", text)
+        self.assertIn("295.50", text)
+        self.assertIn("95.50", text)
+        self.assertIn("3,288 B", text)
+        self.assertIn("3a38b58f", text)
+        page = self.call("crust.trade", "/competition")[1].decode("utf-8")
+        self.assertIn("35.4691", page)
+        self.assertIn("295.50", page)
+        self.assertIn('href="/competition.md"', page)
         for path in ("/../install.sh", "/%2e%2e/LICENSE", "/studio.js", "/nope"):
             self.assertEqual(self.call("crust.trade", path)[0], 404)
         etag = self.call("crust.trade", "/")[2]["ETag"]
@@ -260,15 +304,39 @@ class HostRoutingTests(unittest.TestCase):
         for host in ("benchmarks.crust.trade", "install.crust.trade"):
             self.assertEqual(self.call(host, "/mcp", "POST", {})[0], 404)
 
+    def test_read_only_market_and_benchmark_routes(self):
+        for path, module in (("/api/benchmark-status", "benchmark_status"), ("/api/market-overview", "market_overview")):
+            payload = {"status": "unknown", "read_only": True}
+            with patch("studio." + module + ".status", return_value=payload):
+                for host in ("crust.trade", "benchmarks.crust.trade"):
+                    status, body, _ = self.call(host, path)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(json.loads(body), payload)
+                self.assertEqual(self.call("install.crust.trade", path)[0], 404)
+                self.assertEqual(self.call("crust.trade", path, "POST", {})[0], 404)
+
+    def test_public_verification_routes(self):
+        for path, schema in (("/api/verification-catalog", "crust/mcp-verification-catalog/v1"),
+                             ("/api/stack-evidence", "crust/mcp-stack-evidence/v1")):
+            for host in ("crust.trade", "mcp.crust.trade", "studio.crust.trade"):
+                status, body, _ = self.call(host, path)
+                self.assertEqual(status, 200)
+                value = json.loads(body)
+                self.assertEqual(value["schema"], schema)
+                self.assertFalse(value["proof_executed"])
+            self.assertEqual(self.call("crust.trade", path + "?path=/etc/passwd")[0], 422)
+            self.assertEqual(self.call("crust.trade", path, "POST", {})[0], 404)
+            self.assertEqual(self.call("install.crust.trade", path)[0], 404)
+
     def test_mcp_on_the_website(self):
         ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
-        for host in ("crust.trade", "studio.crust.trade"):
-            self.assertEqual(self.call(host, "/mcp", "POST", ping)[0], 200)
-            self.assertEqual(self.call(host, "/mcp", "POST", ping, Origin=f"https://{host}")[0], 200)
-            self.assertEqual(self.call(host, "/mcp", "POST", ping, Origin="https://evil.example")[0], 403)
+        self.assertEqual(self.call("crust.trade", "/mcp", "POST", ping)[0], 401)
+        self.assertEqual(self.call("studio.crust.trade", "/mcp", "POST", ping)[0], 421)
+        self.assertEqual(self.call("crust.trade", "/mcp", "POST", ping, Origin="https://evil.example")[0], 403)
         status, _, headers = self.call("crust.trade", "/mcp", Accept="text/event-stream")
-        self.assertEqual((status, headers["Allow"]), (405, "POST"))
-        self.assertEqual(self.call("crust.trade", "/mcp", Accept="text/html")[2]["Location"], "/#agents")
+        self.assertEqual(status, 401)
+        self.assertIn("oauth-protected-resource/mcp", headers["WWW-Authenticate"])
+        self.assertEqual(self.call("crust.trade", "/mcp", Accept="text/html")[0], 401)
 
     def test_rate_limit_key_trusts_only_the_platform(self):
         headers = {"CF-Connecting-IP": "203.0.113.9", "X-Real-IP": "198.51.100.4"}

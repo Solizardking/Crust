@@ -1,0 +1,320 @@
+{
+  "agave_version": "4.5.2",
+  "compared": {
+    "accounts": 1607,
+    "after success": [
+      "lamports",
+      "data",
+      "owner",
+      "executable"
+    ],
+    "always": [
+      "status",
+      "error",
+      "fee",
+      "units",
+      "lamports of every account"
+    ],
+    "complete_accounts": 1028
+  },
+  "config": {
+    "lamports_per_signature": 5000,
+    "rent_per_byte": 6960
+  },
+  "interface": "crust/local-bank/v2",
+  "named_cases": {
+    "a low data account receives": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low payer receives": {
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "a low wallet becomes a low data account": {
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "a low wallet becomes a low empty account": {
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "a low wallet reaches the minimum": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet receives": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet receives nothing": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet sends": {
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a low wallet sends all": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a low wallet sends and gets it back": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "a new wallet below the rent minimum": {
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a payer below the fee": {
+      "error": "InsufficientFundsForFee",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "a payer left at the rent minimum receives": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer left below the rent minimum": {
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "a payer left exactly at the rent minimum": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer with exactly the fee": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "a payer with exactly the fee receives a little": {
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "a payer with exactly the fee receives more": {
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 150
+    },
+    "create below the rent minimum": {
+      "error": "InsufficientFundsForRent(2)",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create over a used account": {
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create over a used account, not signed": {
+      "error": "InstructionError(0, Custom(0))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create too large": {
+      "error": "InstructionError(0, Custom(3))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create twice": {
+      "error": "InstructionError(1, Custom(0))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 300
+    },
+    "create with too little SOL": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 15000,
+      "status": "failed",
+      "units": 150
+    },
+    "create without lamports": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 150
+    },
+    "create, not signed": {
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "create, then add SOL": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "empty a wallet": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "empty a wallet and refill it": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    },
+    "leave less than the rent minimum": {
+      "error": "InsufficientFundsForRent(1)",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "more than itself holds": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "no payer account": {
+      "error": "InvalidAccountForFee",
+      "fee": 0,
+      "status": "rejected",
+      "units": 0
+    },
+    "nothing to a new wallet": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer empties itself": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the payer forgets the fee": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the payer keeps too little": {
+      "error": "InsufficientFundsForRent(0)",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "the payer sends": {
+      "error": null,
+      "fee": 5000,
+      "status": "processed",
+      "units": 150
+    },
+    "the second transfer fails": {
+      "error": "InstructionError(1, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 300
+    },
+    "the sender did not sign": {
+      "error": "InstructionError(0, MissingRequiredSignature)",
+      "fee": 5000,
+      "status": "failed",
+      "units": 150
+    },
+    "to a new wallet": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to an account with data": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "to itself": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "too much": {
+      "error": "InstructionError(0, Custom(1))",
+      "fee": 10000,
+      "status": "failed",
+      "units": 150
+    },
+    "transfer": {
+      "error": null,
+      "fee": 10000,
+      "status": "processed",
+      "units": 150
+    },
+    "two transfers in order": {
+      "error": null,
+      "fee": 15000,
+      "status": "processed",
+      "units": 300
+    }
+  },
+  "not_returned_by_agave": "data and owner after a failed or rejected transaction",
+  "outcomes": {
+    "failed": 137,
+    "processed": 298,
+    "rejected": 11
+  },
+  "schema": "crust/cv14-m2-agave-comparison/v1",
+  "scope": "Unsigned simulations on a new local chain, each from its own accounts. Not consecutive blocks.",
+  "source_sha256": {
+    "../m1/bank.py": "6c9e48ecd17d708bb737079d7744cef597693e94a63496c8559a3c51ce3088fa",
+    "../m1/rules.crust": "8c4879a0658334b5fc9d786e079da7e87616826a1fbda057dfd641d13920cd94",
+    "agave.py": "354bae9d0d631a4a9e3351c49e2dbab73330ed6c6a6984c6460f5a376c58244e",
+    "bank.py": "a31763bdb473258b8922b641f912d480cdde1026024f4c7d854abeaa3e4b5e23",
+    "cases.py": "1eb41bbbf041827a514650394f833a3b98be305f5025f08dce97fb9871fd3ec8"
+  },
+  "transactions": 446,
+  "validator_sha256": "8ef7eb196a533a950a3f8b12accf107418392e7e19f90c47d3a3ab0190633cad"
+}

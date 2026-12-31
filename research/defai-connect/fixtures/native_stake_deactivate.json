@@ -1,0 +1,42 @@
+{
+  "accounting_ledger": {
+    "active_units": 2050000000,
+    "cooling_units": 0,
+    "inactive_units": 0,
+    "next_epoch": 125,
+    "principal_deposited": 2000000000,
+    "slashed_units": 0,
+    "total_rewards_credited": 50000000,
+    "warmup_units": 0,
+    "withdrawn_units": 0
+  },
+  "cluster": "localnet",
+  "complete_holdings": true,
+  "current_epoch": 125,
+  "genesis_hash": "3aJ72aeRKAsAkJFo1Fy5W1HbvyUdSqat2WuNRRKa5ueE",
+  "native_sol_lamports": 5000000000,
+  "owner_wallet": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+  "positions": [
+    {
+      "amount": 2050000000,
+      "bucket": "active",
+      "position_id": "pos-active-1"
+    }
+  ],
+  "schema_version": "crust/native-stake-snapshot/v1",
+  "slot": 19,
+  "stake_account": {
+    "activation_epoch": 121,
+    "deactivation_epoch": 18446744073709551615,
+    "lockup": {
+      "custodian": "11111111111111111111111111111111",
+      "epoch": 0,
+      "unix_timestamp": 0
+    },
+    "program_id": "Stake11111111111111111111111111111111111111",
+    "pubkey": "4vJ9JU1bJJE96FWSJKvHsmmFADCg4gpZQff4P3bkLKi",
+    "staker_authority": "7xKXtg2CW87d97TXJSDpbD5jBkheTqA83TZRuJosgAsU",
+    "state_tag": "stake",
+    "withdrawer_authority": "8qbHbw2BbbTHBW1sbeqakYXVKRQM8Ne7pLK7m6CVfeR"
+  }
+}

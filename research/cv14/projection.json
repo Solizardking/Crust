@@ -1,0 +1,53 @@
+{
+  "rows": [
+    {
+      "account_ids": [
+        "local-account-0",
+        "local-account-1",
+        "local-account-2"
+      ],
+      "amount": 1000000000,
+      "captures_sha256": {
+        "block.json": "7abc971d1d489e9929683d8ab659f72637139b111122a2665a63bd21ed9bb728",
+        "transaction.json": "b37229ffbcf2167c6a3cb4a7a5d9d615ddbe4228644143e75d2f4b648c3de95e"
+      },
+      "fee": 5000,
+      "post": [
+        999998999995000,
+        1000000000,
+        1
+      ],
+      "pre": [
+        1000000000000000,
+        0,
+        1
+      ],
+      "slot": 754
+    },
+    {
+      "account_ids": [
+        "local-account-0",
+        "local-account-1",
+        "local-account-2"
+      ],
+      "amount": 1000000000,
+      "captures_sha256": {
+        "block.json": "bdbde1bd46e158c78622022dad14f72981dba81e955dd18761baf21492a5b1ce",
+        "transaction.json": "310d13d18d13226ca7fe4de167479cd5c0c726869caef2938d6000bc9ac5df78"
+      },
+      "fee": 5000,
+      "post": [
+        999997999990000,
+        2000000000,
+        1
+      ],
+      "pre": [
+        999998999995000,
+        1000000000,
+        1
+      ],
+      "slot": 1857
+    }
+  ],
+  "schema": "crust/cv14-local-address-alias-projection/v0"
+}

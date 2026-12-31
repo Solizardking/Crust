@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09090b">
+<title>Crust AMM | Proof-first liquidity research</title>
+<meta name="description" content="Explore Crust AMM compute benchmarks, exact integer swap models, and scoped Lean 4.36.0 proof receipts. Read-only research preview; no wallet or real funds.">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/amm.css">
+<script src="/amm.js" defer></script>
+</head>
+<body>
+<div class="nav-wrap">
+  <header class="nav">
+    <a href="https://crust.trade" class="brand" aria-label="Crust home">
+      <img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22">
+      <span class="brand-sub">AMM</span>
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#console" data-tab-jump="swap">Sandbox</a>
+      <a href="#console" data-tab-jump="benchmarks">Benchmarks</a>
+      <a href="#console" data-tab-jump="proofs">Receipts</a>
+      <a href="#console" data-tab-jump="runtimes">Runtimes</a>
+      <a href="https://amm.crust.trade">Devnet swap ↗</a>
+      <a href="https://crust.trade">crust.trade ↗</a>
+    </nav>
+    <span class="chip warn" id="evidence-status">LOADING…</span>
+  </header>
+</div>
+
+<main>
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <p class="eyebrow">PROOF-FIRST LIQUIDITY RESEARCH / AMM ARENA</p>
+      <h1 id="hero-title">Less compute.<br><em>More evidence.</em></h1>
+      <p class="intro">Inspect the Crust AMM candidate, verify pinned three-runtime receipts and scoped Lean 4.36.0 path theorems, and test exact u64 integer swap arithmetic in a read-only local model.</p>
+      <div class="cta-row">
+        <a class="btn primary" href="#console" data-tab-jump="swap">Try the integer sandbox ↓</a>
+        <a class="btn" href="#console" data-tab-jump="proofs">Inspect proof receipts ↗</a>
+      </div>
+    </div>
+
+    <aside class="metric-card" aria-label="Frozen Arena compute comparison">
+      <div class="metric-head">
+        <p class="metric-kicker">FROZEN ARENA · NON-LOG SWAP CU</p>
+        <span class="chip warn" id="hero-scope-chip">AUTHOR DRAFT</span>
+      </div>
+      <div>
+        <div class="metric-nums">
+          <del id="baseline-nolog">—</del>
+          <span class="arrow" aria-hidden="true">→</span>
+          <strong id="candidate-nolog">—</strong>
+          <span class="metric-unit">CU</span>
+        </div>
+      </div>
+      <div class="bars" aria-hidden="true">
+        <div class="bar-row"><span>Baseline</span><div class="bar-track"><div class="bar-fill base" id="bar-base-fill"></div></div><span class="num" id="bar-base-val">—</span></div>
+        <div class="bar-row"><span>Candidate</span><div class="bar-track"><div class="bar-fill cand" id="bar-cand-fill"></div></div><span class="num" id="bar-cand-val">—</span></div>
+      </div>
+      <p class="metric-saving" id="saving">Loading pinned receipt…</p>
+      <p class="metric-note" id="logged">—</p>
+    </aside>
+  </section>
+
+  <section class="ladder" aria-label="Evidence status ladder">
+    <div class="rung"><span class="rung-k">Local Model</span><span class="rung-v" id="rung-model">EXACT u64</span><span class="rung-d">Browser BigInt checked against Python Arena oracle</span></div>
+    <div class="rung"><span class="rung-k">Lean 4.36.0</span><span class="rung-v" id="paths">—</span><span class="rung-d" id="paths-note">Loading pinned proof scope…</span></div>
+    <div class="rung"><span class="rung-k">Linked Receipt</span><span class="rung-v" id="calls">—</span><span class="rung-d">Recorded calls across Agave, CV-17, LiteSVM (#1260)</span></div>
+    <div class="rung"><span class="rung-k">External Review</span><span class="rung-v" id="rung-review">PENDING</span><span class="rung-d">Author draft only; ARM64 &amp; external replay open</span></div>
+    <div class="rung"><span class="rung-k">Network Gate</span><span class="rung-v" id="rung-net">NO-GO</span><span class="rung-d">Not deployed on Devnet or Mainnet; zero real funds</span></div>
+  </section>
+
+  <div class="notice" role="note">
+    <span class="dot" aria-hidden="true"></span>
+    <div>
+      <strong>Read-only research preview — no deployed market.</strong>
+      No wallet connection, no transaction signing, no RPC calls, no POST endpoints, and no real token holdings. Every swap below runs purely in your browser as a fictional integer simulation. <span id="snapshot">Loading pinned snapshot…</span>
+    </div>
+  </div>
+
+  <section id="console" aria-label="AMM Research Console">
+    <div class="tabs-wrap">
+      <div class="tablist" role="tablist" aria-label="Research views">
+        <button class="tab" role="tab" id="tab-swap" aria-selected="true" aria-controls="panel-swap" tabindex="0">Swap Sandbox</button>
+        <button class="tab" role="tab" id="tab-liquidity" aria-selected="false" aria-controls="panel-liquidity" tabindex="-1">Liquidity Model</button>
+        <button class="tab" role="tab" id="tab-benchmarks" aria-selected="false" aria-controls="panel-benchmarks" tabindex="-1">Benchmarks</button>
+        <button class="tab" role="tab" id="tab-proofs" aria-selected="false" aria-controls="panel-proofs" tabindex="-1">Proof Receipts</button>
+        <button class="tab" role="tab" id="tab-runtimes" aria-selected="false" aria-controls="panel-runtimes" tabindex="-1">Runtime Evidence</button>
+      </div>
+    </div>
+
+    <!-- TAB 1: SWAP SANDBOX -->
+    <div class="tabpanel" role="tabpanel" id="panel-swap" aria-labelledby="tab-swap">
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Integer swap sandbox</h2>
+            <span class="chip purple">LOCAL SIMULATION</span>
+          </div>
+          <p class="panel-sub">Exact u64 BigInt model matching <code>benchmarks/amm-arena/oracle.py</code>. Fictional virtual reserves in raw integer units (not dollars or token balances). 0.3% fee uses the frozen Arena integer rounding.</p>
+
+          <div class="presets" aria-label="Example presets">
+            <button type="button" class="preset" data-preset="standard">Standard 1T / 5T</button>
+            <button type="button" class="preset" data-preset="reverse">Reverse Y → X</button>
+            <button type="button" class="preset" data-preset="rounding">Small rounding</button>
+            <button type="button" class="preset" data-preset="slippage">Slippage refusal</button>
+            <button type="button" class="preset" data-preset="overflow">Max-u64 abort</button>
+          </div>
+
+          <form id="quote-form" novalidate>
+            <div class="form-grid">
+              <div class="field">
+                <label for="rx">Reserve X (raw u64)</label>
+                <input id="rx" value="1000000000000" inputmode="numeric" maxlength="20" required pattern="[0-9]{1,20}">
+              </div>
+              <div class="field">
+                <label for="ry">Reserve Y (raw u64)</label>
+                <input id="ry" value="5000000000000" inputmode="numeric" maxlength="20" required pattern="[0-9]{1,20}">
+              </div>
+              <div class="field">
+                <label for="direction">Direction</label>
+                <select id="direction">
+                  <option value="1">1 — X → Y</option>
+                  <option value="2">2 — Y → X</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="decimals">Display decimals (formatting only)</label>
+                <select id="decimals">
+                  <option value="0">0 — Raw integer units</option>
+                  <option value="6">6 — Display ÷ 10⁶</option>
+                  <option value="9">9 — Display ÷ 10⁹</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="amount">Input amount (raw u64)</label>
+                <input id="amount" value="1000000" inputmode="numeric" maxlength="20" required pattern="[0-9]{1,20}">
+              </div>
+              <div class="field">
+                <label for="minout">Minimum output (raw u64)</label>
+                <input id="minout" value="0" inputmode="numeric" maxlength="20" required pattern="[0-9]{1,20}">
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn primary">Simulate quote</button>
+              <button type="button" class="btn" id="reset">Reset</button>
+              <button type="button" class="btn" id="copy" disabled>Copy receipt JSON</button>
+              <button type="button" class="btn" id="download" disabled>Download .json</button>
+            </div>
+          </form>
+        </article>
+
+        <article class="panel" aria-live="polite">
+          <div class="panel-head">
+            <h2>Model output &amp; receipt</h2>
+            <span class="chip" id="status">NOT RUN</span>
+          </div>
+          <p class="panel-sub" id="message">Run a simulation to compute exact integer output and generate a local model receipt.</p>
+
+          <div class="kv-grid">
+            <div class="kv">
+              <div class="kv-k">Estimated output (raw)</div>
+              <div class="kv-v" id="output">—</div>
+              <div class="kv-sub" id="output-fmt"></div>
+            </div>
+            <div class="kv">
+              <div class="kv-k">0.3% model fee (raw)</div>
+              <div class="kv-v" id="fee">—</div>
+              <div class="kv-sub" id="fee-fmt"></div>
+            </div>
+            <div class="kv">
+              <div class="kv-k">Post-swap Reserve X</div>
+              <div class="kv-v" id="postx">—</div>
+            </div>
+            <div class="kv">
+              <div class="kv-k">Post-swap Reserve Y</div>
+              <div class="kv-v" id="posty">—</div>
+            </div>
+            <div class="kv">
+              <div class="kv-k">Error code / State changed</div>
+              <div class="kv-v" id="changed">—</div>
+            </div>
+            <div class="kv">
+              <div class="kv-k">Virtual impact (model bps)</div>
+              <div class="kv-v" id="impact">—</div>
+            </div>
+          </div>
+
+          <p class="metric-note">Receipt scope: <code>crust/amm-browser-model/v1</code> — local fictional integer model only. Not an on-chain transaction, price feed, or formal proof.</p>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h3>Model-derived reserve curve &amp; sample trades</h3>
+          <span class="chip">DERIVED FROM CURRENT RESERVES</span>
+        </div>
+        <p class="panel-sub">Computed directly from your current virtual reserves via exact integer <code>quote()</code>. No external price feed, no APY, no synthetic market data.</p>
+        <div class="curve-box">
+          <svg id="curve-svg" viewBox="0 0 640 180" role="img" aria-label="Constant-product reserve curve derived from virtual reserves"></svg>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Sample trades derived from model">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Trade size (% of input reserve)</th>
+                <th scope="col" class="num">Input (raw)</th>
+                <th scope="col" class="num">0.3% fee</th>
+                <th scope="col" class="num">Output (raw)</th>
+                <th scope="col" class="num">Impact (bps)</th>
+                <th scope="col">Model verdict</th>
+              </tr>
+            </thead>
+            <tbody id="sample-trades"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+
+    <!-- TAB 2: LIQUIDITY MODEL -->
+    <div class="tabpanel" role="tabpanel" id="panel-liquidity" aria-labelledby="tab-liquidity" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Constant-product invariant (k = x · y)</h2>
+            <span class="chip">READ-ONLY MODEL</span>
+          </div>
+          <p class="panel-sub">Exact arbitrary-precision BigInt check on your current sandbox swap. Because the 0.3% fee stays in the virtual pool, every accepted swap satisfies <code>k_after ≥ k_before</code>.</p>
+          <div class="kv-grid">
+            <div class="kv full"><div class="kv-k">k before (x · y)</div><div class="kv-v" id="k-before">—</div></div>
+            <div class="kv full"><div class="kv-k">k after (x' · y')</div><div class="kv-v" id="k-after">—</div></div>
+            <div class="kv full"><div class="kv-k">Invariant check (k' ≥ k)</div><div class="kv-v" id="k-check">—</div></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>LP deposits &amp; withdrawals (M4)</h2>
+            <span class="chip warn">DISABLED · RESEARCH ONLY</span>
+          </div>
+          <p class="panel-sub">Virtual liquidity accounting is separate from SPL / Token-2022 CPI custody. Merged research pilot LP #777 (<code>research/liquidity-pools/program</code>) verified 74/74 scoped Z3 rules (9,736 B, 41 cases / 60 steps), with an explicit single-position invariant limit (sum of all LP positions vs pool supply cannot be checked from one position alone).</p>
+          <div class="disabled-box" aria-disabled="true">
+            <div class="form-grid">
+              <div class="field"><label for="lp-x">Deposit X (disabled)</label><input id="lp-x" value="0" disabled></div>
+              <div class="field"><label for="lp-y">Deposit Y (disabled)</label><input id="lp-y" value="0" disabled></div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn" disabled>Deposit liquidity (not deployed)</button>
+              <button type="button" class="btn" disabled>Redeem shares (not deployed)</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- TAB 3: BENCHMARKS -->
+    <div class="tabpanel" role="tabpanel" id="panel-benchmarks" aria-labelledby="tab-benchmarks" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Frozen Arena 5-way comparison (LiteSVM 0.18.4)</h2>
+          <span class="chip warn">AUTHOR DRAFT · NOT INDEPENDENTLY REVIEWED</span>
+        </div>
+        <p class="panel-sub"><span id="bench-scope">Loading pinned benchmark scope…</span> Non-log CU is not total transaction compute.</p>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Frozen Arena benchmark table">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">Implementation</th>
+                <th scope="col" class="num">Non-log CU</th>
+                <th scope="col" class="num">Logged CU</th>
+                <th scope="col" class="num">ELF size</th>
+                <th scope="col">ABI &amp; scope note</th>
+              </tr>
+            </thead>
+            <tbody id="bench-rows"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <div class="grid-2" style="margin-top:20px">
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Measured trade-offs &amp; regressions</h3>
+            <span class="chip warn">DISCLOSED</span>
+          </div>
+          <ul class="list" id="tradeoffs-list"></ul>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h3>Separate lane: compiler wall-clock (#1263)</h3>
+            <span class="chip">HOST COMPILE SPEED</span>
+          </div>
+          <p class="panel-sub">Host compilation throughput is strictly separate from on-chain compute units.</p>
+          <div class="kv-grid">
+            <div class="kv"><div class="kv-k">Baseline median</div><div class="kv-v" id="comp-base">—</div></div>
+            <div class="kv"><div class="kv-k">Candidate median</div><div class="kv-v" id="comp-cand">—</div></div>
+            <div class="kv full"><div class="kv-k">Scope</div><div class="kv-v" id="comp-note">—</div></div>
+          </div>
+        </article>
+      </div>
+    </div>
+
+    <!-- TAB 4: PROOF RECEIPTS -->
+    <div class="tabpanel" role="tabpanel" id="panel-proofs" aria-labelledby="tab-proofs" hidden>
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Scoped Lean 4.36.0 path theorems</h2>
+            <span class="chip warn" id="proof-chip">LOADING…</span>
+          </div>
+          <p class="panel-sub" id="proof-summary">Loading pinned proof scope…</p>
+          <div class="kv-grid">
+            <div class="kv"><div class="kv-k">Kernel-checked paths</div><div class="kv-v" id="proof-checked">—</div></div>
+            <div class="kv"><div class="kv-k">Test-only uncovered</div><div class="kv-v" id="proof-uncovered">—</div></div>
+            <div class="kv full"><div class="kv-k">Uncovered breakdown</div><div class="kv-v" id="proof-breakdown">—</div></div>
+            <div class="kv full"><div class="kv-k">Trust boundary</div><div class="kv-v" id="proof-boundary">—</div></div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head">
+            <h2>Pinned source digests</h2>
+            <span class="chip">SHA-256 PINNED</span>
+          </div>
+          <p class="panel-sub">The benchmark and proof metrics come from <code>/amm-evidence.json</code>. The browser checks its exact bytes against a separately pinned SHA-256 before rendering; source links refer to pinned commits, not moving branches. This is an integrity check, not a source signature or a completed independent proof.</p>
+          <div class="sources" id="sources"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h3>Reproduce locally</h3>
+          <span class="chip">OFFLINE COMMANDS</span>
+        </div>
+        <pre class="cmd-block"># 1. Verify AMM preview model parity + host isolation + evidence schema
+python3 -B -m unittest tests.test_amm_preview tests.test_crust_trade.HostRoutingTests tests.test_crust_trade.SiteFileTests.test_local_links_resolve
+python3 scripts/generate_amm_evidence.py --check
+
+# 2. Verify #1260 linked receipt &amp; 79 Lean 4.36.0 path theorems (on branch claude/linked-receipt)
+PYTHONPATH=. python3 research/linked-receipt/check.py --lean "$(which lean)"
+LEAN_PATH="$TMPD" lean --run research/linked-receipt/LinkedReceipt.lean . research/linked-receipt/receipt.json</pre>
+      </article>
+    </div>
+
+    <!-- TAB 5: RUNTIME EVIDENCE -->
+    <div class="tabpanel" role="tabpanel" id="panel-runtimes" aria-labelledby="tab-runtimes" hidden>
+      <article class="panel">
+        <div class="panel-head">
+          <h2>Separated runtime &amp; oracle lanes</h2>
+          <span class="chip warn">NO DENOMINATOR MIXING</span>
+        </div>
+        <p class="panel-sub">LiteSVM 0.18.4, Solders 0.29.0, Agave 4.5.2 bank, Crust CV-17 replay, and Percolator M27 are distinct corpora and runtimes. Each lane reports its own scope and honest gate status.</p>
+        <div class="lanes" id="runtime-lanes"></div>
+      </article>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h3>Qualification gates (Devnet &amp; Mainnet)</h3>
+          <span class="chip bad">NOT QUALIFIED</span>
+        </div>
+        <div class="table-wrap" tabindex="0" role="region" aria-label="Qualification gates">
+          <table>
+            <thead>
+              <tr><th scope="col">Gate</th><th scope="col">Current state</th></tr>
+            </thead>
+            <tbody id="gates-rows"></tbody>
+          </table>
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div class="fcols">
+      <div>
+        <strong>Crust AMM Research Preview</strong>
+        <p>A proof-first liquidity laboratory for Solana programs whose rules you can check. Read-only static preview; no live trading or real funds.</p>
+      </div>
+      <div>
+        <span class="flabel">Crust Stack</span>
+        <ul>
+          <li><a href="https://crust.trade">crust.trade</a></li>
+          <li><a href="https://studio.crust.trade">Studio</a></li>
+          <li><a href="https://benchmarks.crust.trade">Benchmarks</a></li>
+          <li><a href="https://observer.crust.trade">Observer</a></li>
+          <li><a href="https://percolator.crust.trade">Percolator</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="flabel">Evidence</span>
+        <ul>
+          <li><a href="https://github.com/Solizardking/Crust/pull/1269">PR #1269 (AMM Preview)</a></li>
+          <li><a href="https://github.com/Solizardking/Crust/pull/1258">PR #1258 (Fast AMM)</a></li>
+          <li><a href="https://github.com/Solizardking/Crust/pull/1260">PR #1260 (Linked Receipt)</a></li>
+          <li><a href="https://github.com/Solizardking/Crust/pull/1262">PR #1262 (CV-17 Replay)</a></li>
+        </ul>
+      </div>
+      <div>
+        <span class="flabel">Project</span>
+        <ul>
+          <li><a href="https://github.com/Solizardking/Crust">GitHub</a></li>
+          <li><a href="https://github.com/Solizardking/Crust/blob/main/SECURITY.md">Security</a></li>
+          <li><a href="https://github.com/Solizardking/Crust/blob/main/LICENSING.md">Licensing</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="legal">© 2026 Solana Clawd. The Crust language and tools are <a href="https://github.com/Solizardking/Crust/blob/main/LICENSING.md">open source under Apache 2.0</a>. This site, Crust and the Crust logo are not licensed for reuse. Crust is independent of the Solana Foundation and Solana Labs.</p>
+  </div>
+</footer>
+</body>
+</html>

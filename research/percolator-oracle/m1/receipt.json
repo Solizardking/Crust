@@ -1,0 +1,60 @@
+{
+  "agave_execution": false,
+  "compiled_byte_check": "proved",
+  "compiler_base": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+  "compiler_tree": "4467c37ea2eedf34245cd89f1fc4f0cf65f2201b",
+  "elf_bytes": 1336,
+  "elf_sha256": "227baaa4b6fbf4ff5df95a00f3f00a01fd1451dc3435f87a2dc2186077cb2b7b",
+  "live_data": false,
+  "m0_source_sha256": "4fe7f8fb31d7d3a2fd54c38fb634449f4473738fc0053feb2529eb7993f3f422",
+  "percolator_parity": false,
+  "price_oracle": false,
+  "rules": [
+    {
+      "rule": "ensure report.median == 0",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure report.spread == 0",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure report.fresh == 0",
+      "status": "proved"
+    },
+    {
+      "rule": "always fresh <= 1 (report: Summary)",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure (report.median >= a && report.median >= b) || (report.median >= a && report.median >= c) || (report.median >= b && report.median >= c)",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure (report.median <= a && report.median <= b) || (report.median <= a && report.median <= c) || (report.median <= b && report.median <= c)",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure report.median == a || report.median == b || report.median == c",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure (a <= c && report.spread == c - a) || (c <= a && report.spread == a - c)",
+      "status": "proved"
+    },
+    {
+      "rule": "ensure (observed <= current && current - observed <= max_age && report.fresh == 1) || ((observed > current || observed <= current && current - observed > max_age) && report.fresh == 0)",
+      "status": "proved"
+    },
+    {
+      "rule": "always fresh <= 1 (report: Summary)",
+      "status": "proved"
+    }
+  ],
+  "schema": "crust/percolator-oracle-observation-m1/v1",
+  "scope": "fictional integer observation summaries only; no live prices, authentication, market or settlement logic",
+  "source_sha256": "07acee483abe705651c43b736dd822243201f38dff6bfb174ec3a2bc8d1ed19a",
+  "verify_tree": "31115ff4e04bb1af6029fb68536be0600a21b3b6",
+  "voting": false,
+  "z3_version": "5.5.0"
+}

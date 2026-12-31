@@ -128,6 +128,27 @@
     },
     {
       "artifact": "elf",
+      "id": "program:rescue_refund",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/rescue_refund.crust",
+      "targets": {
+        "both": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        },
+        "devnet": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        },
+        "mainnet": {
+          "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
+          "size": 7744
+        }
+      }
+    },
+    {
+      "artifact": "elf",
       "id": "program:shrincs_signer",
       "kind": "program",
       "network_scoped": true,
@@ -165,6 +186,48 @@
         "mainnet": {
           "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
           "size": 2568
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:task_status",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/task_status.crust",
+      "targets": {
+        "both": {
+          "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+          "size": 4440
+        },
+        "devnet": {
+          "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+          "size": 4440
+        },
+        "mainnet": {
+          "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+          "size": 4440
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:ticket_reservation",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/ticket_reservation.crust",
+      "targets": {
+        "both": {
+          "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+          "size": 2688
+        },
+        "devnet": {
+          "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+          "size": 2688
+        },
+        "mainnet": {
+          "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+          "size": 2688
         }
       }
     },

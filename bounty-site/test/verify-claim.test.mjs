@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import fs from "node:fs";
 import vm from "node:vm";
 import { createServer } from "../server.mjs";
-import { isActivationForUser, renderClaimBadgeSvg } from "../verify-claim.mjs";
+import { isActivationForUser, matchesPinnedOwnerApproval, renderClaimBadgeSvg } from "../verify-claim.mjs";
 
 const REPO = "Solizardking/Crust";
 const SIGNED_MSG = "feat: add claim gate\n\nSigned-off-by: TranDuy <tranduy@example.com>";
@@ -202,6 +202,41 @@ test("isActivationForUser handles real #258 hold-off, spoofs, and slot scoping",
   assert.equal(isActivationForUser("**Activated**: @TranDuy-eth", "TranDuy-eth"), true);
 });
 
+const ownerApprovals = JSON.parse(fs.readFileSync(
+  new URL("../../tests/fixtures/claim-owner-approval.json", import.meta.url), "utf8"
+));
+
+test("historical pinned owner approval requires exact receipt, slot, claimant and owner", () => {
+  for (const { slot, comment } of ownerApprovals) {
+    const user = slot.contributor;
+    assert.equal(matchesPinnedOwnerApproval(comment, slot, user), true, slot.slot_id);
+    assert.equal(matchesPinnedOwnerApproval({...comment, html_url: comment.html_url + "0"}, slot, user), false);
+    assert.equal(matchesPinnedOwnerApproval({...comment, user: {login: "other"}}, slot, user), false);
+    assert.equal(matchesPinnedOwnerApproval(comment, {...slot, slot_id: "WRONG-01"}, user), false);
+    assert.equal(matchesPinnedOwnerApproval(comment, slot, user + "x"), false);
+    assert.equal(matchesPinnedOwnerApproval(comment, {...slot, status: "open"}, user), false);
+    assert.equal(matchesPinnedOwnerApproval(comment, {...slot, status: "active"}, user), false);
+    assert.equal(matchesPinnedOwnerApproval({...comment, body: "> " + comment.body}, slot, user), false);
+    assert.equal(matchesPinnedOwnerApproval({...comment, body: "Not yet. " + comment.body}, slot, user), false);
+    assert.equal(matchesPinnedOwnerApproval(comment, {...slot, activation_comment_url: null}, user), false);
+  }
+});
+
+test("each historical receipt passes activation via the API without bypassing signoff", async (t) => {
+  for (const { slot, comment } of ownerApprovals) {
+    const { mockFetch } = makeDefaultMock({
+      user: slot.contributor, issue: slot.issue, comments: [comment],
+      commitPages: [[{sha:"a".repeat(40), commit: {message: UNSIGNED_MSG}}]],
+    });
+    const { base } = await startServer(t, mockFetch, {ledger: makeLedger([slot])});
+    const result = await (await fetch(base + "/api/verify-claim?slot=" + slot.slot_id + "&pr=275")).json();
+    assert.equal(result.checks.activated, true, slot.slot_id);
+    assert.equal(result.activation_comment_url, comment.html_url);
+    assert.equal(result.checks.signoff, false);
+    assert.equal(result.eligible, false);
+  }
+});
+
 test("all 4 gates pass: JSON schema, SVG badge, and zero forbidden keys", async (t) => {
   const { mockFetch, calls } = makeDefaultMock();
   const { base } = await startServer(t, mockFetch);
@@ -319,6 +354,28 @@ test("single-gate failure: non-maintainer activation rejected", async (t) => {
   assert.equal(j.checks.activated, false);
   assert.equal(j.checks.signoff, true);
   assert.equal(j.eligible, false);
+});
+
+test("allowlisted maintainer login (8bitsats) activates regardless of association", async (t) => {
+  const { mockFetch } = makeDefaultMock({
+    comments: [
+      {
+        user: { login: "8bitsats" },
+        author_association: "NONE",
+        html_url: "https://github.com/" + REPO + "/issues/258#issuecomment-2",
+        body: "@TranDuy-eth — you're activated for **crust-258-1**.",
+      },
+    ],
+  });
+  const { base } = await startServer(t, mockFetch);
+
+  const j = await (await fetch(base + "/api/verify-claim?slot=crust-258-1&pr=275")).json();
+  assert.equal(j.checks.fork, true);
+  assert.equal(j.checks.pr_from_fork, true);
+  assert.equal(j.checks.activated, true);
+  assert.equal(j.checks.signoff, true);
+  assert.equal(j.eligible, true);
+  assert.match(j.details.activated, /@8bitsats/);
 });
 
 test("real #258 hold-off comment rejects Luoxiaohai and accepts TranDuy-eth", async (t) => {

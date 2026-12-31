@@ -1,0 +1,44 @@
+{
+  "schema": "crust/m8-independent-capture-review/v1",
+  "date": "2026-12-29",
+  "scope": "Offline validation of two owner-provided public RPC captures; no independent network re-query or cryptographic finality verification",
+  "captures": [
+    {
+      "file": "usdc-finalized.json",
+      "sha256": "d621386ad2682a32758def3d5944771766bd42f7be8f281018b9305cb685a689",
+      "slot": 487439930,
+      "mints": 1,
+      "token_program": "spl-token",
+      "decimals": 6,
+      "initialized": true
+    },
+    {
+      "file": "issuer-mints.json",
+      "sha256": "218b77bbd8b1ab11e506dfb30b865bef685e4723dcb0ae9457c4f2ad31b2b41a",
+      "slot": 487440762,
+      "mints": 6,
+      "token_program": "spl-token-2022",
+      "decimals": 6,
+      "initialized": true,
+      "issuer_metadata_identity_matches": 6,
+      "symbols": [
+        "NVDA",
+        "AAPL",
+        "META",
+        "BLK",
+        "MSTR",
+        "IONQ"
+      ]
+    }
+  ],
+  "sha256_matches": 2,
+  "mint_metadata_matches": 7,
+  "all_non_executable": true,
+  "issuer_metadata_corroborates_published_mints": true,
+  "raw_capture_requeried": false,
+  "percolator_compatibility": false,
+  "raydium_pool_verified": false,
+  "sunrise_listing_verified": false,
+  "authenticated_price_source": false,
+  "live_market_qualified": false
+}

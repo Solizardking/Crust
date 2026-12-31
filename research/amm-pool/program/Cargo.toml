@@ -1,0 +1,31 @@
+[package]
+name = "crust-pool"
+description = "A constant-product pool that holds SPL tokens. The swap is that of examples/programs/swap_pool.crust."
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+
+[workspace]
+
+[lib]
+crate-type = ["cdylib"]
+
+[features]
+# Lets anybody mint a capped amount of a mint whose authority is this program. For Devnet only.
+test-tokens = []
+
+[dependencies]
+pinocchio = "=0.9.2"
+pinocchio-system = "=0.3.0"
+pinocchio-token = "=0.4.0"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+opt-level = "z"
+panic = "abort"
+overflow-checks = true
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_os, values("solana"))'] }

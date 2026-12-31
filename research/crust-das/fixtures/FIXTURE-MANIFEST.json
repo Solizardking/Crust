@@ -1,0 +1,17 @@
+{
+  "files": {
+    "local_agave_fixture.json": {
+      "bytes": 15406,
+      "sha256": "b6d257097d9b0129758aff01543282a2784aa34d3f6b8491b4c0a81e261e8796"
+    },
+    "openrpc_method_vectors.json": {
+      "bytes": 5269,
+      "sha256": "8ecc39984f761834704bca22a36e197bb136f2f8905bb6d432bfaafe45cc0c43"
+    },
+    "synthetic_lifecycle.json": {
+      "bytes": 12874,
+      "sha256": "a0dcfa273b4bff7aa91d94d216d23293b93ae114f2ec061ac65ec9350abbf616"
+    }
+  },
+  "schema_version": "crust/das-fixture-manifest/v1"
+}

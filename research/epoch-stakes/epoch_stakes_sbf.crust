@@ -1,0 +1,135 @@
+// Crust Epoch-Stakes native SBF verifier program (S5).
+// Compiles to a reproducible Solana SBF ELF and is checked by Crust's Z3
+// bytecode/rule prover and executed in LiteSVM against the 10k-seed corpus.
+//
+// Scope: verifies header bounds, canonical zero padding, positive stakes,
+// strict (stake desc, raw pubkey asc) ordering, exact u64 sum == total_stake,
+// and exact integer thresholds (ag_slow >= 60%, supermajority > 2/3, ag_fast >= 80%)
+// across full u64 range [1, u64::MAX] without overflow using muldiv.
+// Not affiliated with Blueshift or Solana; not production ready; no live votes.
+program epoch_stakes_verifier;
+
+account SnapshotVerifier {
+    epoch: u64,
+    total_stake: u64,
+    expected_count: u64,
+    raw_len: u64,
+    padding_nonzero: u64,
+    seen: u64,
+    cum_stake: u64,
+    last_stake: u64,
+    ag_slow_target: u64,
+    super_target: u64,
+    ag_fast_target: u64,
+    ag_slow_idx: u64,
+    super_idx: u64,
+    ag_fast_idx: u64,
+    ag_slow_set: u64,
+    super_set: u64,
+    ag_fast_set: u64,
+    finalized: u64,
+
+    always expected_count >= 1 && expected_count <= 65535;
+    always total_stake >= 1;
+    always raw_len >= 24 + 40 * expected_count;
+    always padding_nonzero == 0;
+    always seen <= expected_count;
+    always cum_stake <= total_stake;
+    always ag_slow_set <= 1 && super_set <= 1 && ag_fast_set <= 1;
+    always finalized <= 1;
+}
+
+fn used_bytes(n: u64) -> u64 { 24 + 40 * n }
+fn calc_ag_slow_target(total: u64) -> u64 { total - muldiv(total, 2, 5) }
+fn calc_super_target(total: u64) -> u64 { muldiv(total, 2, 3) + 1 }
+fn calc_ag_fast_target(total: u64) -> u64 { total - muldiv(total, 1, 5) }
+
+instruction open_snapshot(
+    v: new SnapshotVerifier,
+    epoch: u64,
+    total_stake: u64,
+    expected_count: u64,
+    raw_len: u64,
+    padding_nonzero: u64
+) {
+    require expected_count >= 1 && expected_count <= 65535;
+    require total_stake >= 1;
+    require raw_len >= used_bytes(expected_count);
+    require padding_nonzero == 0;
+
+    v.epoch = epoch;
+    v.total_stake = total_stake;
+    v.expected_count = expected_count;
+    v.raw_len = raw_len;
+    v.padding_nonzero = 0;
+    v.seen = 0;
+    v.cum_stake = 0;
+    v.last_stake = 0;
+    v.ag_slow_target = calc_ag_slow_target(total_stake);
+    v.super_target = calc_super_target(total_stake);
+    v.ag_fast_target = calc_ag_fast_target(total_stake);
+    v.ag_slow_idx = 0;
+    v.super_idx = 0;
+    v.ag_fast_idx = 0;
+    v.ag_slow_set = 0;
+    v.super_set = 0;
+    v.ag_fast_set = 0;
+    v.finalized = 0;
+
+    ensure v.seen == 0;
+    ensure v.cum_stake == 0;
+    ensure v.finalized == 0;
+}
+
+instruction check_entry(v: mut SnapshotVerifier, stake: u64, key_lt_prev: u64) {
+    require v.finalized == 0;
+    require v.seen < v.expected_count;
+    require stake > 0;
+    require key_lt_prev <= 1;
+    require v.seen == 0 || stake < v.last_stake || (stake == v.last_stake && key_lt_prev == 1);
+    require stake <= v.total_stake - v.cum_stake;
+
+    let idx = v.seen;
+    let next_cum = v.cum_stake + stake;
+    v.cum_stake = next_cum;
+    v.last_stake = stake;
+
+    if v.ag_slow_set == 0 && next_cum >= v.ag_slow_target {
+        v.ag_slow_idx = idx;
+        v.ag_slow_set = 1;
+    }
+    if v.super_set == 0 && next_cum >= v.super_target {
+        v.super_idx = idx;
+        v.super_set = 1;
+    }
+    if v.ag_fast_set == 0 && next_cum >= v.ag_fast_target {
+        v.ag_fast_idx = idx;
+        v.ag_fast_set = 1;
+    }
+    v.seen = idx + 1;
+
+    ensure v.seen == old(v.seen) + 1;
+    ensure v.cum_stake == old(v.cum_stake) + stake;
+    ensure v.total_stake == old(v.total_stake);
+}
+
+instruction finalize_snapshot(
+    v: mut SnapshotVerifier,
+    claimed_slow_idx: u64,
+    claimed_super_idx: u64,
+    claimed_fast_idx: u64
+) {
+    require v.finalized == 0;
+    require v.seen == v.expected_count;
+    require v.cum_stake == v.total_stake;
+    require v.ag_slow_set == 1 && v.super_set == 1 && v.ag_fast_set == 1;
+    require claimed_slow_idx == v.ag_slow_idx;
+    require claimed_super_idx == v.super_idx;
+    require claimed_fast_idx == v.ag_fast_idx;
+
+    v.finalized = 1;
+
+    ensure v.finalized == 1;
+    ensure v.cum_stake == v.total_stake;
+    ensure v.seen == v.expected_count;
+}

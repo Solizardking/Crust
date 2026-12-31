@@ -1,0 +1,12 @@
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+331c37557818cd5ae429ecb279ee792f5e012e0b9655168f0a5ff61cd7518b14  PricePolicy.lean
+91700d5d713f92e6bfe9eea7d95ac23120fb0a6f49349313ae10d5b202ab2ad8  AuditPricePolicy.lean
+e96a0fd82b16b199cd2d5cc57411f691077040662665e1142d77d4703fe12945  ExecutablePolicy.lean
+e4212e00f1401aa9fb691cf9abd5e47ecd38fd685d93da8292f927bc9a238286  AuditExecutablePolicy.lean
+'Crust.M18.accepted_source' does not depend on any axioms
+'Crust.M18.accepted_feed' does not depend on any axioms
+'Crust.M18.accepted_full_tag' does not depend on any axioms
+'Crust.M18.accepted_fresh' does not depend on any axioms
+'Crust.M18.accepted_confidence' does not depend on any axioms
+'Crust.M18.accepts_iff' depends on axioms: [propext]
+'Crust.M18.capture_model_accepts' depends on axioms: [propext]

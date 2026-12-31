@@ -73,7 +73,7 @@ function switchSection(name) {
     btn.classList.toggle("active", active);
     btn.setAttribute("aria-selected", String(active));
   });
-  ["ide", "lab", "computer", "playground", "github", "reference"].forEach((s) => {
+  ["ide", "lab", "computer", "playground", "github", "reference", "proof", "stack", "start", "agents"].forEach((s) => {
     const el = $("section-" + s);
     if (el) el.hidden = s !== name;
   });
@@ -432,6 +432,41 @@ $("compile-native").addEventListener("click", () => runAction(async () => {
 
 // --- Prove a program and show every rule ---
 let proven = null;
+// A read-only summary of an existing receipt, not an independent proof check.
+function describeZ3Receipt(row) {
+  if (!row || row.schema !== "crust/program-proof/v1" || !row.bytes || !Array.isArray(row.rules)) return null;
+  const digest = (value) => typeof value === "string" && /^[a-f0-9]{64}$/.test(value) ? value : "Not recorded";
+  const counts = { proved: 0, broken: 0, unresolved: 0, notRun: 0 };
+  for (const rule of row.rules) {
+    const state = rule && rule.status;
+    if (state === "proved") counts.proved++;
+    else if (state === "broken") counts.broken++;
+    else if (state === "not run" || state === "not_run") counts.notRun++;
+    else counts.unresolved++;
+  }
+  const tool = row.toolchain || {};
+  return {
+    counts, source: digest(row.source_sha256), artifact: digest(row.elf_sha256), compiler: digest(tool.compiler_sha256),
+    bytes: Number.isSafeInteger(row.elf_bytes) && row.elf_bytes > 0 ? String(row.elf_bytes) : "Not recorded",
+    solver: typeof tool.z3 === "string" && tool.z3 ? tool.z3 : "Not recorded",
+    version: typeof tool.crust === "string" && tool.crust ? tool.crust : "Not recorded",
+    network: ["both", "devnet", "mainnet"].includes(row.network) ? row.network : "Not recorded",
+    limits: Array.isArray(row.limits) ? row.limits.filter((x) => typeof x === "string") : [],
+  };
+}
+function renderZ3Receipt(row) {
+  const summary = describeZ3Receipt(row), details = $("z3-receipt-details"), limits = $("z3-receipt-limits");
+  details.replaceChildren(); limits.replaceChildren();
+  if (!summary) { $("z3-receipt-status").textContent = "Receipt format unavailable. No proof claim."; return; }
+  const c = summary.counts;
+  $("z3-receipt-status").textContent = `${c.proved} proved · ${c.broken} refuted · ${c.unresolved} unresolved · ${c.notRun} not run`;
+  for (const [name, value] of [["Source SHA-256", summary.source], ["ELF SHA-256", summary.artifact], ["ELF size (bytes)", summary.bytes], ["Compiler SHA-256", summary.compiler], ["Crust version", summary.version], ["Z3 version", summary.solver], ["Network layout", summary.network]]) {
+    const entry = document.createElement("li"); entry.textContent = `${name}: ${value}`; details.append(entry);
+  }
+  for (const value of summary.limits.length ? summary.limits : ["Not recorded; do not assume full coverage."]) {
+    const entry = document.createElement("li"); entry.textContent = value; limits.append(entry);
+  }
+}
 function showRules(data) {
   proven = data;
   $("rules").hidden = !data;
@@ -451,6 +486,7 @@ function showRules(data) {
     ...row.rules.map((r) => item(r.status, `${r.instruction}: ${r.rule}`, ...(r.status === "proved" ? [] : [r.reason || "no reason given", lineButton(r.line)]),
       ...Object.entries(r.example || {}).filter(([, v]) => v && Object.keys(v).length)
         .map(([k, v]) => `${k}: ` + Object.entries(v).map(([name, x]) => `${name} = ${short(x)}`).join(", ")))));
+  renderZ3Receipt(row);
   $("receipt-command").textContent = `crust program ${getActiveFile().name} --receipt ${data.name}.proof.json`;
 }
 async function proveSource() {
@@ -972,14 +1008,30 @@ $("pg-balance").addEventListener("click", () => runAction(async () => {
 
 $("pg-airdrop").addEventListener("click", () => runAction(async () => {
   const cluster = $("pg-cluster").value;
-  const sol = parseFloat($("pg-airdrop-sol").value || "2");
-  $("pg-wallet-log").textContent = `Requesting ${sol} SOL airdrop on ${cluster}…`;
-  const data = await api("/api/solana/airdrop", {
-    cluster, pubkey: $("pg-pubkey").value.trim(), sol,
-    rpc_url: $("pg-rpc-override").value.trim() || undefined,
-  });
+  if (cluster === "mainnet-beta" || cluster === "mainnet") {
+    const refused = "Choose devnet or edgenet. This faucet never pays on mainnet.";
+    $("pg-wallet-log").textContent = refused;
+    message(refused, true);
+    return;
+  }
+  $("pg-wallet-log").textContent = "Requesting 0.25 test SOL from the Crust faucet on " + cluster + "…";
+  let data;
+  try {
+    data = await api("/api/solana/crust-faucet", {
+      cluster, pubkey: $("pg-pubkey").value.trim(),
+    });
+  } catch (err) {
+    $("pg-wallet-log").textContent = err.message || "The Crust faucet request failed.";
+    throw err;
+  }
   $("pg-wallet-log").textContent = JSON.stringify(data, null, 2);
-  message(`Airdropped ${sol} SOL on ${cluster}.`, false, "good");
+  if (data.ok === true) {
+    const amount = data.amountSol ?? 0.25;
+    const state = data.confirmed === false ? "sent, not yet confirmed," : "sent";
+    message("Crust faucet " + state + " " + amount + " SOL on " + (data.network || cluster) + ".", false, "good");
+  } else {
+    message(data.error || "The Crust faucet refused this request.", true);
+  }
 }));
 
 $("pg-deploy-btn").addEventListener("click", () => runAction(async () => {

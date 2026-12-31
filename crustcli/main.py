@@ -1,6 +1,9 @@
 """Crust client CLI (see crustcli/__init__.py for the contract)."""
 import argparse
+import difflib
+import importlib
 import json
+import shlex
 import sys
 import time
 from pathlib import Path
@@ -10,6 +13,57 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from compiler.errors import CompileError
 
 ROOT = Path(__file__).resolve().parent.parent
+
+START = """Crust: write a Solana program and prove its rules.
+
+Start here:
+  crust new solana-program --out my_program.crust   create a starter program
+  crust program my_program.crust --out-dir build    compile it and prove its rules
+  crust studio my_program.crust                     do the same in a browser
+
+Next steps:
+  crust check FILE.crust    parse and type-check a file
+  crust templates           list the other starters
+  crust --help              list every command
+
+Guide: https://github.com/Solizardking/Crust/blob/main/docs/FIVE-MINUTES.md"""
+
+
+def _hint_other_command(path, used) -> None:
+    """After a parse error, name the command that takes this kind of file, if another one does."""
+    from compiler.program import is_program
+    from compiler.spec import is_spec_source
+    try:
+        source = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeError):
+        return
+    if is_program(source):
+        kind, command = "a program", "program"
+    elif is_spec_source(source):
+        kind, command = "a chain spec", "prove"
+    else:
+        return
+    if command == used or (used == "explain" and command == "prove"):
+        return                                  # the right command; the error is in the file itself
+    print(f"hint: this file is {kind}. Try: crust {command} {shlex.quote(str(path))}", file=sys.stderr)
+
+
+def _late(module, name):
+    """A command whose code is loaded only when it runs, so that other commands start faster."""
+    def run(args):
+        return getattr(importlib.import_module(f"crustcli.{module}"), name)(args)
+    return run
+
+
+class _ShowVersion(argparse.Action):
+    """Like argparse's own version action, but finds the version only when asked."""
+
+    def __init__(self, option_strings, dest):
+        super().__init__(option_strings, dest, nargs=0, default=argparse.SUPPRESS, help="show program's version number and exit")
+
+    def __call__(self, parser, namespace, values, option_string=None):
+        print(_version())
+        parser.exit()
 
 
 def _cmd_check(args) -> int:
@@ -42,6 +96,7 @@ def _cmd_explain(args) -> int:
         spec, _ = _load_spec(args.source)
     except CompileError as exc:
         print(exc.format(str(args.source)), file=sys.stderr)
+        _hint_other_command(args.source, "explain")
         return 2
     report = {
         "chain": spec.chain,
@@ -141,6 +196,7 @@ def _sbpf_emitters():
     from compiler.sbpf_payment import compile_payment
     from compiler.sbpf_wide_expr import compile_wide_expr
     from compiler.sbpf_draft_amm import compile_draft_amm
+    from compiler.sbpf_arena_amm import compile_arena_amm
     from compiler.sbpf_schedule_b import compile_schedule_b
     from compiler.sbpf_x402_release import compile_x402_release
     from compiler.sbpf_pq_gate import compile_pq_gate
@@ -166,6 +222,7 @@ def _sbpf_emitters():
         "sbpf-payment": compile_payment,
         "sbpf-ctc1-vault": compile_vault,
         "sbpf-draft-amm": compile_draft_amm,
+        "sbpf-arena-amm": compile_arena_amm,
         "sbpf-schedule-b": compile_schedule_b,
         "sbpf-x402-release": compile_x402_release,
         "sbpf-pq-gate": compile_pq_gate,
@@ -190,8 +247,8 @@ def _emit_sbpf(target, source, out, network="both") -> int:
     except (OSError, UnicodeError) as exc:
         print(f"crust: {exc}", file=sys.stderr)
         return 3
-    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-schedule-b",
-                  "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
+    if target in ("sbpf-payment", "sbpf-ctc1-vault", "sbpf-draft-amm", "sbpf-arena-amm",
+                  "sbpf-schedule-b", "sbpf-x402-release", "sbpf-pq-gate", "sbpf-pq-registry-gate"):
         print("Local fixture only. Do not deploy or fund.", file=sys.stderr)
     print(f"{out}: {len(artifact)} bytes (experimental sBPF v3: {target})")
     return 0
@@ -249,10 +306,9 @@ def _cmd_studio(args) -> int:
             return 2
         packed = base64.urlsafe_b64encode(zlib.compress(source.encode())).decode().rstrip("=")
         url += f"#name={quote(Path(args.file).name)}&code={packed}"
-    from http.server import ThreadingHTTPServer
-    from studio.__main__ import LocalHandler
+    from studio.__main__ import LocalHandler, StudioServer
     try:
-        server = ThreadingHTTPServer(("127.0.0.1", args.port), LocalHandler)
+        server = StudioServer(("127.0.0.1", args.port), LocalHandler)
     except OSError as exc:
         print(f"crust: cannot use port {args.port}: {exc}. Try --port {args.port % 65535 + 1}", file=sys.stderr)
         return 3
@@ -305,6 +361,7 @@ def _cmd_program(args) -> int:
         build = compile_program(source, args.network, args.optimize)
     except CompileError as exc:
         print(exc.format(str(args.source)), file=sys.stderr)
+        _hint_other_command(args.source, "program")
         return 2
     except (OSError, UnicodeError) as exc:
         print(f"crust: cannot read {args.source}: {exc}", file=sys.stderr)
@@ -625,6 +682,7 @@ def _cmd_prove(args) -> int:
         receipt = prove_spec(args.source)
     except ProverError as exc:
         print(f"crust: {exc}", file=sys.stderr)
+        _hint_other_command(args.source, "prove")
         return 2
     except OSError as exc:
         print(f"crust: {exc}", file=sys.stderr)
@@ -1089,8 +1147,9 @@ def main(argv=None) -> int:
                     "verify, check-c, prove-c, verify-c, verify-artifact, profile sBPF CU, "
                     "run the CTC1 Rust preview, "
                     "run E2B sandboxes, and deploy to Solana/GitHub.")
-    parser.add_argument("--version", action="version", version=_version())
-    sub = parser.add_subparsers(dest="command", required=True)
+    parser.add_argument("--version", action=_ShowVersion)
+    # Without a metavar, argparse repeats every command name in each usage line.
+    sub = parser.add_subparsers(dest="command", required=True, metavar="COMMAND")
     p = sub.add_parser("python", help="run a Python script that uses crust_sdk")
     p.add_argument("arguments", nargs="*", help="the script and its arguments, passed on as they are")
     p = sub.add_parser("studio", help="open the browser editor on this machine")
@@ -1104,6 +1163,19 @@ def main(argv=None) -> int:
     p = sub.add_parser("check", help="parse and type-check a .crust file")
     p.add_argument("source", type=Path)
     p.set_defaults(func=_cmd_check)
+    from crustcli.choices import EFFECTS, PQ_NETWORKS
+    p = sub.add_parser("effects", help="inspect conservative effects in typed scalar functions")
+    p.add_argument("source", type=Path)
+    p.add_argument("--allow", nargs="*", choices=sorted(EFFECTS),
+                   help="reject any effect outside this budget; no values means empty budget")
+    p.set_defaults(func=_late("effects", "run"))
+    p = sub.add_parser("ownership", help="check experimental affine resources and lexical regions")
+    p.add_argument("source", type=Path)
+    p.set_defaults(func=_late("ownership", "run"))
+    p = sub.add_parser("ownership-native", help="compile experimental affine scalar resources to Rust")
+    p.add_argument("source", type=Path)
+    p.add_argument("--out", type=Path)
+    p.set_defaults(func=_late("resource_native", "run"))
     p = sub.add_parser("explain", help="show proof goals and model limits without running proofs")
     p.add_argument("source", type=Path)
     p.add_argument("--json", action="store_true")
@@ -1167,7 +1239,7 @@ def main(argv=None) -> int:
     )
     p.add_argument("--out", type=Path)
     p.add_argument("--list-targets", action="store_true",
-                   help="list the 14 native sBPF targets and accepted source shapes")
+                   help="list the 15 native sBPF targets and accepted source shapes")
     p.add_argument("--json", action="store_true", help="JSON output for --list-targets")
     p.add_argument("--network", choices=["devnet", "mainnet", "both"], default="both",
                    help="compile-time target for the sbpf-program kernel: emit only that network's "
@@ -1240,14 +1312,6 @@ def main(argv=None) -> int:
     p.add_argument("--validator", default=None,
                    help="path to solana-test-validator; implies --agave")
     p.set_defaults(func=_cmd_x402_preview)
-    from .rootbit_ops import (
-        cmd_rootbit_audit,
-        cmd_rootbit_compare,
-        cmd_rootbit_compile,
-        cmd_rootbit_pack,
-        cmd_rootbit_peep,
-        cmd_rootbit_unpack,
-    )
     p = sub.add_parser(
         "rootbit-compile",
         help="lower supported Rootbit source or JSON IR through a Crust sBPF kernel",
@@ -1263,7 +1327,7 @@ def main(argv=None) -> int:
     p.add_argument("--fixtures", type=Path, help="LiteSVM fixture JSON")
     p.add_argument("--baseline", type=Path, help="baseline .so for size/CU delta")
     p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_rootbit_compile)
+    p.set_defaults(func=_late("rootbit_ops", "cmd_rootbit_compile"))
     p = sub.add_parser(
         "rootbit-audit",
         help="audit an sBPF ELF and/or Rootbit source for lowering bottlenecks, including 32-bit limb splits",
@@ -1272,7 +1336,7 @@ def main(argv=None) -> int:
     p.add_argument("--source", type=Path, help="optional Rootbit source or JSON IR")
     p.add_argument("--compare", type=Path, help="optional second ELF")
     p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_rootbit_audit)
+    p.set_defaults(func=_late("rootbit_ops", "cmd_rootbit_audit"))
     p = sub.add_parser(
         "rootbit-compare",
         help="replay frozen inputs on two ELFs in LiteSVM, including rejections",
@@ -1285,7 +1349,7 @@ def main(argv=None) -> int:
     p.add_argument("--generated", type=int, default=32)
     p.add_argument("--out", type=Path)
     p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_rootbit_compare)
+    p.set_defaults(func=_late("rootbit_ops", "cmd_rootbit_compare"))
     p = sub.add_parser(
         "rootbit-peep",
         help="report or apply join-aware sBPF peephole rewrites",
@@ -1300,7 +1364,7 @@ def main(argv=None) -> int:
     p.add_argument("--seed", type=int, default=4242)
     p.add_argument("--generated", type=int, default=16)
     p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_rootbit_peep)
+    p.set_defaults(func=_late("rootbit_ops", "cmd_rootbit_peep"))
     p = sub.add_parser(
         "rootbit-pack",
         help="gzip an sBPF ELF for download size; does not change runtime CU",
@@ -1309,7 +1373,7 @@ def main(argv=None) -> int:
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--receipt", type=Path)
     p.add_argument("--json", action="store_true")
-    p.set_defaults(func=cmd_rootbit_pack)
+    p.set_defaults(func=_late("rootbit_ops", "cmd_rootbit_pack"))
     p = sub.add_parser(
         "rootbit-unpack",
         help="restore a packed ELF using the independently known raw SHA-256",
@@ -1317,7 +1381,7 @@ def main(argv=None) -> int:
     p.add_argument("gzip", type=Path)
     p.add_argument("--out", type=Path, required=True)
     p.add_argument("--expected-raw-sha256", required=True)
-    p.set_defaults(func=cmd_rootbit_unpack)
+    p.set_defaults(func=_late("rootbit_ops", "cmd_rootbit_unpack"))
     p = sub.add_parser("cu-report", help="static sBPF ELF CU profile and disassembly")
     p.add_argument("elf_path", type=Path)
     p.add_argument("--compare", type=Path, default=None, metavar="OTHER_ELF",
@@ -1393,13 +1457,12 @@ def main(argv=None) -> int:
     p.add_argument("--json", action="store_true", help="print the JSON receipt")
     p.add_argument("--force", action="store_true")
     p.set_defaults(func=_cmd_bench)
-    from .pq import NETWORKS
     p = sub.add_parser("pq", help="offline ML-DSA-44 publisher-attestation tools")
     pq = p.add_subparsers(dest="pq_command", required=True)
     for name in ("payload", "verify"):
         a = pq.add_parser(name)
         a.add_argument("artifact", type=Path)
-        a.add_argument("--network", choices=tuple(NETWORKS), required=True)
+        a.add_argument("--network", choices=PQ_NETWORKS, required=True)
         if name == "payload":
             a.add_argument("--out", type=Path, required=True)
         else:
@@ -1557,7 +1620,18 @@ def main(argv=None) -> int:
 
     from crustcli import lab
     lab.add_parser(sub)
+    from crustcli import agent as agent_cli
+    agent_cli.add_parser(sub)
 
+    if not argv:
+        print(START)
+        return 2                                # no command was run, as before
+    if not argv[0].startswith("-") and argv[0] not in sub.choices:
+        close = difflib.get_close_matches(argv[0], sub.choices, n=1)
+        print(f"crust: unknown command {argv[0]!r}."
+              + (f" Did you mean: crust {close[0]}?" if close else "")
+              + " Run crust --help to list every command.", file=sys.stderr)
+        return 2
     args = parser.parse_args(argv)
     if args.command == "compile" and not args.chain and not args.target:
         parser.error("compile requires --target or --chain")

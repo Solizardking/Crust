@@ -30,10 +30,11 @@ def run_cli(argv):
 
 
 class BuildCliTests(unittest.TestCase):
-    def test_list_targets_names_all_fourteen_shapes(self):
+    def test_list_targets_names_every_shape(self):
         code, out, _ = run_cli(["build", "--list-targets"])
         self.assertEqual(code, 0)
-        self.assertEqual(len(SBPF_TARGET_NAMES), 14)
+        self.assertEqual(len(SBPF_TARGET_NAMES), 15)
+        self.assertEqual(len(set(SBPF_TARGET_NAMES)), 15)
         for name in SBPF_TARGET_NAMES:
             self.assertIn(name, out)
         self.assertIn("source shape", out)
@@ -117,6 +118,25 @@ class BuildCliTests(unittest.TestCase):
         code, out, _ = run_cli(["templates"])
         self.assertEqual(code, 0)
         self.assertEqual(len([line for line in out.splitlines() if line.strip()]), 17)
+
+
+
+class TargetCountTest(unittest.TestCase):
+    def test_documents_name_the_right_number_of_targets(self):
+        from crustcli.sbpf_targets import SBPF_TARGET_NAMES
+        root = Path(__file__).resolve().parents[1]
+        count = str(len(SBPF_TARGET_NAMES))
+        for path in (root / "README.md", root / "docs/INDEX.md", *sorted((root / "docs/i18n").glob("README.*.md"))):
+            rows = [line for line in path.read_text(encoding="utf-8").splitlines()
+                    if "sBPF" in line and "language.md)" in line and line.startswith("|")]
+            with self.subTest(path.name):
+                self.assertTrue(rows)
+                for row in rows:
+                    self.assertIn(count, row)
+        guide = (root / "docs/language.md").read_text(encoding="utf-8")
+        for name in SBPF_TARGET_NAMES:
+            self.assertIn(f"`{name}`", guide)
+        self.assertIn(f"list the {count} native", (root / "crustcli/main.py").read_text(encoding="utf-8"))
 
 
 if __name__ == "__main__":

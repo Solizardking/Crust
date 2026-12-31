@@ -1,0 +1,13 @@
+{
+  "elf_sha256": "0d7008c51e2c403fd3777250408660329f4a41f1fa7db6471df917f91985f464",
+  "input_sha256": "f5e23b5384fc56f985757198222738d425aeff0266b15d1c07379cb380006886",
+  "lean_conservation_theorem_checked": true,
+  "lean_source_sha256": "8efe4295a6925d7d1a5eea66e02c845d70b9688ca6bdef36b8936dbaa382b14c",
+  "lean_version": "4.36.0",
+  "matched_blocks": 100,
+  "matched_transitions": 2000,
+  "output_sha256": "13007263c2e3fe5b94ae5dfcb2b77b61bc6b19a536e527c3be0eff96cff8bfd8",
+  "schema": "crust/cv11-m1-ordinary-lean/v1",
+  "scope": "Independent arithmetic model, ordinary bounded fictional corpus; not full executable refinement, Agave, signatures, network or validator proof.",
+  "state_sha256": "2e4b7004b64649acc33909dc7485866ed0978c37c1646b5de5d0371130e9b2ba"
+}

@@ -39,6 +39,10 @@ ROOT = Path(__file__).resolve().parent.parent
 DEFAULT_LEDGER = ROOT / "bounties" / "ledger.json"
 
 AUTHORIZED_ASSOCIATIONS = frozenset({"OWNER", "MEMBER", "COLLABORATOR"})
+# Maintainer logins authorized to activate bounty slots by login alone,
+# regardless of author_association (e.g. activations posted from the
+# maintainer's second account). Seeded defaults; --maintainers adds more.
+MAINTAINER_LOGINS = frozenset({"solizardking", "8bitsats"})
 
 REPO_RE = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 USER_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9-]{0,38}(?:\[bot\])?$")
@@ -411,6 +415,27 @@ def comment_activates_user(
     return False
 
 
+def matches_pinned_owner_approval(
+    comment: dict[str, Any], slot: dict[str, Any] | None, user: str,
+) -> bool:
+    """Recognize historical owner templates only for the ledger-pinned receipt."""
+    if (not slot or not SLOT_RE.fullmatch(str(slot.get("slot_id") or ""))
+            or not USER_RE.fullmatch(user)
+            or str(slot.get("contributor") or "").lower() != user.lower()
+            or slot.get("status") != "accepted"
+            or not slot.get("activation_comment_url")
+            or str((comment.get("user") or {}).get("login") or "").lower() not in MAINTAINER_LOGINS
+            or comment.get("html_url") != slot["activation_comment_url"]):
+        return False
+    u = re.escape(user)
+    identifier = re.escape(slot["slot_id"])
+    body = str(comment.get("body") or "").lstrip()
+    return bool(
+        re.match(rf"Welcome @{u}! The owner has approved activation for \*\*{identifier}\*\*:", body, re.IGNORECASE)
+        or re.match(rf"@{u} Owner approved {identifier} for you,", body, re.IGNORECASE)
+    )
+
+
 def has_valid_signoff(message: str) -> bool:
     normalized = message.replace("\r\n", "\n").replace("\r", "\n")
     return bool(SIGNOFF_RE.search(normalized))
@@ -456,7 +481,7 @@ def verify_claim(
     if slot_id is not None:
         slot_id = validate_slot(slot_id)
 
-    explicit_maintainers = {m.strip().lower() for m in (maintainers or set()) if m.strip()}
+    explicit_maintainers = {m.strip().lower() for m in (maintainers or set()) if m.strip()} | MAINTAINER_LOGINS
     base_repo_name = repo.split("/", 1)[1]
 
     checks: dict[str, bool] = {
@@ -762,7 +787,8 @@ def verify_claim(
                         body = comment.get("body")
                         if not isinstance(body, str):
                             continue
-                        if comment_activates_user(body, user, slot_id=slot_id):
+                        if (comment_activates_user(body, user, slot_id=slot_id)
+                                or matches_pinned_owner_approval(comment, slot_entry, user)):
                             matched_url = (
                                 comment.get("html_url")
                                 if isinstance(comment.get("html_url"), str)

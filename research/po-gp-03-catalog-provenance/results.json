@@ -1,0 +1,1579 @@
+{
+  "checks": [
+    {
+      "actual": "322cda9e59b9cfea0472a5c9eec6ebaae6d870a589ad39fcc3a0b367ddd8746a",
+      "detail": "",
+      "expected": "322cda9e59b9cfea0472a5c9eec6ebaae6d870a589ad39fcc3a0b367ddd8746a",
+      "id": "input.sha256.receipt",
+      "status": "pass"
+    },
+    {
+      "actual": 868,
+      "detail": "",
+      "expected": 868,
+      "id": "input.bytes.receipt",
+      "status": "pass"
+    },
+    {
+      "actual": "01c76526f4120d4966316b8eda2c4631387a4216",
+      "detail": "",
+      "expected": "01c76526f4120d4966316b8eda2c4631387a4216",
+      "id": "input.blob_sha1.receipt",
+      "status": "pass"
+    },
+    {
+      "actual": "d93b7e342b7d37075134f455ea7ad84df53aa65d82fe0e48819e57fa74300d32",
+      "detail": "",
+      "expected": "d93b7e342b7d37075134f455ea7ad84df53aa65d82fe0e48819e57fa74300d32",
+      "id": "input.sha256.backpack_index",
+      "status": "pass"
+    },
+    {
+      "actual": 35225,
+      "detail": "",
+      "expected": 35225,
+      "id": "input.bytes.backpack_index",
+      "status": "pass"
+    },
+    {
+      "actual": "46799e66f97470a7aa38bf7e45fb43804991f07c",
+      "detail": "",
+      "expected": "46799e66f97470a7aa38bf7e45fb43804991f07c",
+      "id": "input.blob_sha1.backpack_index",
+      "status": "pass"
+    },
+    {
+      "actual": "2bd1549d02744b24dd427d3712050baf5082fd275c2f2f8f721517da55884f7b",
+      "detail": "",
+      "expected": "2bd1549d02744b24dd427d3712050baf5082fd275c2f2f8f721517da55884f7b",
+      "id": "input.sha256.capture_review",
+      "status": "pass"
+    },
+    {
+      "actual": 1292,
+      "detail": "",
+      "expected": 1292,
+      "id": "input.bytes.capture_review",
+      "status": "pass"
+    },
+    {
+      "actual": "e6b3df8af17d9b9eb87b8d488947b173748ae5b3",
+      "detail": "",
+      "expected": "e6b3df8af17d9b9eb87b8d488947b173748ae5b3",
+      "id": "input.blob_sha1.capture_review",
+      "status": "pass"
+    },
+    {
+      "actual": "4497e7fcd6fffc47b89ff4c206744c89ff11782b15ac4fc60b3dcd304989ebd5",
+      "detail": "",
+      "expected": "4497e7fcd6fffc47b89ff4c206744c89ff11782b15ac4fc60b3dcd304989ebd5",
+      "id": "input.sha256.issuer_seed",
+      "status": "pass"
+    },
+    {
+      "actual": 2528,
+      "detail": "",
+      "expected": 2528,
+      "id": "input.bytes.issuer_seed",
+      "status": "pass"
+    },
+    {
+      "actual": "a911335ef8c56d700e297dc13bd6e07695ec366a",
+      "detail": "",
+      "expected": "a911335ef8c56d700e297dc13bd6e07695ec366a",
+      "id": "input.blob_sha1.issuer_seed",
+      "status": "pass"
+    },
+    {
+      "actual": "6cec2808955fbdf3b3cdbf3996c50ff42d0418637c3cf754bce6544ce2fb83a4",
+      "detail": "",
+      "expected": "6cec2808955fbdf3b3cdbf3996c50ff42d0418637c3cf754bce6544ce2fb83a4",
+      "id": "input.sha256.mint_observation",
+      "status": "pass"
+    },
+    {
+      "actual": 1865,
+      "detail": "",
+      "expected": 1865,
+      "id": "input.bytes.mint_observation",
+      "status": "pass"
+    },
+    {
+      "actual": "f935d2eba175c6854d2c3b14f9cc95f3992f4865",
+      "detail": "",
+      "expected": "f935d2eba175c6854d2c3b14f9cc95f3992f4865",
+      "id": "input.blob_sha1.mint_observation",
+      "status": "pass"
+    },
+    {
+      "actual": "90e5ef60dc71655952463a3ccc300173d8d268a12e82450bbe853e829f789c72",
+      "detail": "",
+      "expected": "90e5ef60dc71655952463a3ccc300173d8d268a12e82450bbe853e829f789c72",
+      "id": "input.sha256.rpc_baseline",
+      "status": "pass"
+    },
+    {
+      "actual": 910,
+      "detail": "",
+      "expected": 910,
+      "id": "input.bytes.rpc_baseline",
+      "status": "pass"
+    },
+    {
+      "actual": "0d865748b7435d8e9eed7e5752b3ed656114e3ed",
+      "detail": "",
+      "expected": "0d865748b7435d8e9eed7e5752b3ed656114e3ed",
+      "id": "input.blob_sha1.rpc_baseline",
+      "status": "pass"
+    },
+    {
+      "actual": "fe8782e5e0a8a67ca539e6372f21152390195645a40062286afc733a6c67fc68",
+      "detail": "",
+      "expected": "fe8782e5e0a8a67ca539e6372f21152390195645a40062286afc733a6c67fc68",
+      "id": "input.sha256.independent_review",
+      "status": "pass"
+    },
+    {
+      "actual": 1516,
+      "detail": "",
+      "expected": 1516,
+      "id": "input.bytes.independent_review",
+      "status": "pass"
+    },
+    {
+      "actual": "8e0ec716c87a49f09227791f44742cd779a46b19",
+      "detail": "",
+      "expected": "8e0ec716c87a49f09227791f44742cd779a46b19",
+      "id": "input.blob_sha1.independent_review",
+      "status": "pass"
+    },
+    {
+      "actual": "ada728059f1a404d7ee13d0b42fd750af35f22cb6fd8e843395e059749cbb53e",
+      "detail": "",
+      "expected": "ada728059f1a404d7ee13d0b42fd750af35f22cb6fd8e843395e059749cbb53e",
+      "id": "input.sha256.market_catalog",
+      "status": "pass"
+    },
+    {
+      "actual": 2798,
+      "detail": "",
+      "expected": 2798,
+      "id": "input.bytes.market_catalog",
+      "status": "pass"
+    },
+    {
+      "actual": "a6e15c7f5f03a09f90915d64c28a3ec024781a80",
+      "detail": "",
+      "expected": "a6e15c7f5f03a09f90915d64c28a3ec024781a80",
+      "id": "input.blob_sha1.market_catalog",
+      "status": "pass"
+    },
+    {
+      "actual": [],
+      "detail": "",
+      "expected": [],
+      "id": "inputs.all_present",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "the per capture mint count is restated from the capture review; recomputing it needs the capture bytes",
+      "expected": null,
+      "id": "count.recomputed.capture_mints:0",
+      "status": "claim_only"
+    },
+    {
+      "actual": 1,
+      "detail": "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/0/mints",
+      "expected": 1,
+      "id": "count.declared.capture_mints:0",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "the per capture mint count is restated from the capture review; recomputing it needs the capture bytes",
+      "expected": null,
+      "id": "count.recomputed.capture_mints:1",
+      "status": "claim_only"
+    },
+    {
+      "actual": 6,
+      "detail": "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/1/mints",
+      "expected": 6,
+      "id": "count.declared.capture_mints:1",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "len(set(symbol))",
+      "expected": 193,
+      "id": "count.recomputed.distinct_symbols",
+      "status": "pass"
+    },
+    {
+      "actual": "193 vs 193",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/distinct_symbols",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.distinct_symbols",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/distinct_symbols",
+      "expected": 193,
+      "id": "count.declared.distinct_symbols",
+      "status": "pass"
+    },
+    {
+      "actual": 3,
+      "detail": "count(visible is false)",
+      "expected": 3,
+      "id": "count.recomputed.hidden",
+      "status": "pass"
+    },
+    {
+      "actual": "3 vs 3",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/hidden",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.hidden",
+      "status": "pass"
+    },
+    {
+      "actual": 3,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/hidden",
+      "expected": 3,
+      "id": "count.declared.hidden",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "backpack-index count field",
+      "expected": 193,
+      "id": "count.recomputed.index_declared_count",
+      "status": "pass"
+    },
+    {
+      "actual": "193 vs 193",
+      "detail": "research/percolator-oracle/m8/backpack-index.json#/count",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.index_declared_count",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "research/percolator-oracle/m8/backpack-index.json#/count",
+      "expected": 193,
+      "id": "count.declared.index_declared_count",
+      "status": "pass"
+    },
+    {
+      "actual": 104,
+      "detail": "count(marketType == PERP)",
+      "expected": 104,
+      "id": "count.recomputed.market_type:PERP",
+      "status": "pass"
+    },
+    {
+      "actual": "104 vs 104",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/market_types/PERP",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.market_type:PERP",
+      "status": "pass"
+    },
+    {
+      "actual": 104,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/market_types/PERP",
+      "expected": 104,
+      "id": "count.declared.market_type:PERP",
+      "status": "pass"
+    },
+    {
+      "actual": 89,
+      "detail": "count(marketType == SPOT)",
+      "expected": 89,
+      "id": "count.recomputed.market_type:SPOT",
+      "status": "pass"
+    },
+    {
+      "actual": "89 vs 89",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/market_types/SPOT",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.market_type:SPOT",
+      "status": "pass"
+    },
+    {
+      "actual": 89,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/market_types/SPOT",
+      "expected": 89,
+      "id": "count.declared.market_type:SPOT",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "len(mint observation entries)",
+      "expected": 6,
+      "id": "count.recomputed.observed_mints",
+      "status": "pass"
+    },
+    {
+      "actual": "6 vs 6",
+      "detail": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/observed_mints",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.observed_mints",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/observed_mints",
+      "expected": 6,
+      "id": "count.declared.observed_mints",
+      "status": "pass"
+    },
+    {
+      "actual": 7,
+      "detail": "sum(capture mints)",
+      "expected": 7,
+      "id": "count.recomputed.review_mint_metadata_matches",
+      "status": "pass"
+    },
+    {
+      "actual": "7 vs 7",
+      "detail": "research/percolator-oracle/m8/independent-owner-capture-review.json#/mint_metadata_matches",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.review_mint_metadata_matches",
+      "status": "pass"
+    },
+    {
+      "actual": 7,
+      "detail": "research/percolator-oracle/m8/independent-owner-capture-review.json#/mint_metadata_matches",
+      "expected": 7,
+      "id": "count.declared.review_mint_metadata_matches",
+      "status": "pass"
+    },
+    {
+      "actual": 2,
+      "detail": "the count of capture digests that matched at review time needs the capture bytes, which are not in the repository",
+      "expected": null,
+      "id": "count.recomputed.review_sha256_matches",
+      "status": "claim_only"
+    },
+    {
+      "actual": 2,
+      "detail": "research/percolator-oracle/m8/independent-owner-capture-review.json#/sha256_matches",
+      "expected": 2,
+      "id": "count.declared.review_sha256_matches",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "len(backpack-index items)",
+      "expected": 193,
+      "id": "count.recomputed.rows",
+      "status": "pass"
+    },
+    {
+      "actual": "193 vs 193",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rows",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.rows",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rows",
+      "expected": 193,
+      "id": "count.declared.rows",
+      "status": "pass"
+    },
+    {
+      "actual": 3,
+      "detail": "count(rwaMarketType == INDEX, null counted as unclassified)",
+      "expected": 3,
+      "id": "count.recomputed.rwa:INDEX",
+      "status": "pass"
+    },
+    {
+      "actual": "3 vs 3",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/INDEX",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.rwa:INDEX",
+      "status": "pass"
+    },
+    {
+      "actual": 3,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/INDEX",
+      "expected": 3,
+      "id": "count.declared.rwa:INDEX",
+      "status": "pass"
+    },
+    {
+      "actual": 20,
+      "detail": "count(rwaMarketType == STOCK, null counted as unclassified)",
+      "expected": 20,
+      "id": "count.recomputed.rwa:STOCK",
+      "status": "pass"
+    },
+    {
+      "actual": "20 vs 20",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/STOCK",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.rwa:STOCK",
+      "status": "pass"
+    },
+    {
+      "actual": 20,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/STOCK",
+      "expected": 20,
+      "id": "count.declared.rwa:STOCK",
+      "status": "pass"
+    },
+    {
+      "actual": 170,
+      "detail": "count(rwaMarketType == unclassified, null counted as unclassified)",
+      "expected": 170,
+      "id": "count.recomputed.rwa:unclassified",
+      "status": "pass"
+    },
+    {
+      "actual": "170 vs 170",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/unclassified",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.rwa:unclassified",
+      "status": "pass"
+    },
+    {
+      "actual": 170,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/rwa_market_types/unclassified",
+      "expected": 170,
+      "id": "count.declared.rwa:unclassified",
+      "status": "pass"
+    },
+    {
+      "actual": 190,
+      "detail": "count(visible is true)",
+      "expected": 190,
+      "id": "count.recomputed.visible",
+      "status": "pass"
+    },
+    {
+      "actual": "190 vs 190",
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/visible",
+      "expected": "declared equals recomputed",
+      "id": "count.consistency.visible",
+      "status": "pass"
+    },
+    {
+      "actual": 190,
+      "detail": "research/percolator-oracle/m8/receipt.json#/backpack/visible",
+      "expected": 190,
+      "id": "count.declared.visible",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "PERP 104 + SPOT 89",
+      "expected": 193,
+      "id": "invariant.rows_sum_market_types.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "PERP 104 + SPOT 89",
+      "expected": 193,
+      "id": "invariant.rows_sum_market_types.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "193 vs 193",
+      "detail": "PERP 104 + SPOT 89",
+      "expected": "lhs equals rhs",
+      "id": "invariant.rows_sum_market_types.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "INDEX 3 + STOCK 20 + unclassified 170",
+      "expected": 193,
+      "id": "invariant.rows_sum_rwa.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "INDEX 3 + STOCK 20 + unclassified 170",
+      "expected": 193,
+      "id": "invariant.rows_sum_rwa.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "193 vs 193",
+      "detail": "INDEX 3 + STOCK 20 + unclassified 170",
+      "expected": "lhs equals rhs",
+      "id": "invariant.rows_sum_rwa.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "visible + hidden",
+      "expected": 193,
+      "id": "invariant.rows_sum_visibility.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 193,
+      "detail": "visible + hidden",
+      "expected": 193,
+      "id": "invariant.rows_sum_visibility.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "193 vs 193",
+      "detail": "visible + hidden",
+      "expected": "lhs equals rhs",
+      "id": "invariant.rows_sum_visibility.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "shared symbols out of the union",
+      "expected": 6,
+      "id": "invariant.issuer_symbols_agree.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "shared symbols out of the union",
+      "expected": 6,
+      "id": "invariant.issuer_symbols_agree.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "6 vs 6",
+      "detail": "shared symbols out of the union",
+      "expected": "lhs equals rhs",
+      "id": "invariant.issuer_symbols_agree.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "identical symbol to mint pairs",
+      "expected": 6,
+      "id": "invariant.issuer_mints_agree.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "identical symbol to mint pairs",
+      "expected": 6,
+      "id": "invariant.issuer_mints_agree.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "6 vs 6",
+      "detail": "identical symbol to mint pairs",
+      "expected": "lhs equals rhs",
+      "id": "invariant.issuer_mints_agree.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "entries reporting 6 decimals in rpc_reported_decimals",
+      "expected": 6,
+      "id": "invariant.issuer_decimals_uniform.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "entries reporting 6 decimals in rpc_reported_decimals",
+      "expected": 6,
+      "id": "invariant.issuer_decimals_uniform.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "6 vs 6",
+      "detail": "entries reporting 6 decimals in rpc_reported_decimals",
+      "expected": "lhs equals rhs",
+      "id": "invariant.issuer_decimals_uniform.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 7,
+      "detail": "sum(capture mints) vs declared matches",
+      "expected": 7,
+      "id": "invariant.capture_mint_total.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 7,
+      "detail": "sum(capture mints) vs declared matches",
+      "expected": 7,
+      "id": "invariant.capture_mint_total.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "7 vs 7",
+      "detail": "sum(capture mints) vs declared matches",
+      "expected": "lhs equals rhs",
+      "id": "invariant.capture_mint_total.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "USDC digest identical in two files",
+      "expected": 1,
+      "id": "invariant.digest_agreement_usdc.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "USDC digest identical in two files",
+      "expected": 1,
+      "id": "invariant.digest_agreement_usdc.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "1 vs 1",
+      "detail": "USDC digest identical in two files",
+      "expected": "lhs equals rhs",
+      "id": "invariant.digest_agreement_usdc.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "issuer mints digest identical in two files",
+      "expected": 1,
+      "id": "invariant.digest_agreement_issuer.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "issuer mints digest identical in two files",
+      "expected": 1,
+      "id": "invariant.digest_agreement_issuer.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "1 vs 1",
+      "detail": "issuer mints digest identical in two files",
+      "expected": "lhs equals rhs",
+      "id": "invariant.digest_agreement_issuer.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "derived index digest differs from the raw response digest",
+      "expected": 1,
+      "id": "invariant.index_not_raw.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "derived index digest differs from the raw response digest",
+      "expected": 1,
+      "id": "invariant.index_not_raw.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "1 vs 1",
+      "detail": "derived index digest differs from the raw response digest",
+      "expected": "lhs equals rhs",
+      "id": "invariant.index_not_raw.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 8,
+      "detail": "prose counts equal recomputed counts",
+      "expected": 8,
+      "id": "invariant.review_prose_counts.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 8,
+      "detail": "prose counts equal recomputed counts",
+      "expected": 8,
+      "id": "invariant.review_prose_counts.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "8 vs 8",
+      "detail": "prose counts equal recomputed counts",
+      "expected": "lhs equals rhs",
+      "id": "invariant.review_prose_counts.holds",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "prose digest equals the receipt digest",
+      "expected": 1,
+      "id": "invariant.review_prose_digest.lhs",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "prose digest equals the receipt digest",
+      "expected": 1,
+      "id": "invariant.review_prose_digest.rhs",
+      "status": "pass"
+    },
+    {
+      "actual": "1 vs 1",
+      "detail": "prose digest equals the receipt digest",
+      "expected": "lhs equals rhs",
+      "id": "invariant.review_prose_digest.holds",
+      "status": "pass"
+    },
+    {
+      "actual": null,
+      "detail": "byte stream absent; 2 declaration(s) recorded",
+      "expected": "218b77bbd8b1ab11e506dfb30b865bef685e4723dcb0ae9457c4f2ad31b2b41a",
+      "id": "digest.sha256.capture_issuer_mints",
+      "status": "unverified"
+    },
+    {
+      "actual": null,
+      "detail": "byte stream absent; 1 declaration(s) recorded",
+      "expected": "6cadd2a18096916069323b8293ce561a3f94bda36d7979de9918845a1f13ae13",
+      "id": "digest.sha256.rpc_baseline_earlier_cli",
+      "status": "unverified"
+    },
+    {
+      "actual": null,
+      "detail": "byte stream absent; 1 declaration(s) recorded",
+      "expected": "b88dc1410570c335020bead1effe08535c3991d764e3be3107775acddf8e898e",
+      "id": "digest.sha256.backpack_raw_response",
+      "status": "unverified"
+    },
+    {
+      "actual": null,
+      "detail": "byte stream absent; 2 declaration(s) recorded",
+      "expected": "d621386ad2682a32758def3d5944771766bd42f7be8f281018b9305cb685a689",
+      "id": "digest.sha256.capture_usdc_finalized",
+      "status": "unverified"
+    },
+    {
+      "actual": [
+        "backpack_raw_response",
+        "capture_issuer_mints",
+        "capture_usdc_finalized",
+        "rpc_baseline_earlier_cli"
+      ],
+      "detail": "digest identifiers in the manifest equal the ones the receipts declare",
+      "expected": [
+        "backpack_raw_response",
+        "capture_issuer_mints",
+        "capture_usdc_finalized",
+        "rpc_baseline_earlier_cli"
+      ],
+      "id": "digest.coverage.complete",
+      "status": "pass"
+    },
+    {
+      "actual": [
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/all_non_executable",
+          "all_non_executable"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/authenticated_price_source",
+          "authenticated_price_source"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/0/initialized",
+          "initialized"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/1/initialized",
+          "initialized"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/issuer_metadata_corroborates_published_mints",
+          "issuer_metadata_corroborates_published_mints"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/live_market_qualified",
+          "live_market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/percolator_compatibility",
+          "percolator_compatibility"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raw_capture_requeried",
+          "raw_capture_requeried"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/complete",
+          "complete"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/complete_catalog",
+          "complete_catalog"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/independent_raw_replay",
+          "independent_raw_replay"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/issuer_source_published",
+          "issuer_source_published"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/oracle_price_authenticated",
+          "oracle_price_authenticated"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/owner_rpc_observed",
+          "owner_rpc_observed"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/executable",
+          "executable"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/initialized",
+          "initialized"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/oracle_price_verified",
+          "oracle_price_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/market_activation",
+          "market_activation"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/price_source_qualified",
+          "price_source_qualified"
+        ]
+      ],
+      "detail": "every boolean in the receipts is labelled in the manifest",
+      "expected": [
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/all_non_executable",
+          "all_non_executable"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/authenticated_price_source",
+          "authenticated_price_source"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/0/initialized",
+          "initialized"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/captures/1/initialized",
+          "initialized"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/issuer_metadata_corroborates_published_mints",
+          "issuer_metadata_corroborates_published_mints"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/live_market_qualified",
+          "live_market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/percolator_compatibility",
+          "percolator_compatibility"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raw_capture_requeried",
+          "raw_capture_requeried"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/complete",
+          "complete"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/issuer_publication_reviewed",
+          "issuer_publication_reviewed"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/rpc_corroborated",
+          "rpc_corroborated"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/complete_catalog",
+          "complete_catalog"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/independent_raw_replay",
+          "independent_raw_replay"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/issuer_source_published",
+          "issuer_source_published"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/oracle_price_authenticated",
+          "oracle_price_authenticated"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/owner_rpc_observed",
+          "owner_rpc_observed"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/executable",
+          "executable"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/initialized",
+          "initialized"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/oracle_price_verified",
+          "oracle_price_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/market_activation",
+          "market_activation"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/price_source_qualified",
+          "price_source_qualified"
+        ]
+      ],
+      "id": "scope.inventory.complete",
+      "status": "pass"
+    },
+    {
+      "actual": [],
+      "detail": "no scope label changed value since the manifest was built",
+      "expected": [],
+      "id": "scope.inventory.values",
+      "status": "pass"
+    },
+    {
+      "actual": [],
+      "detail": "28 money facing flags checked",
+      "expected": [],
+      "id": "scope.money_facing.all_false",
+      "status": "pass"
+    },
+    {
+      "actual": [
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/authenticated_price_source",
+          "authenticated_price_source"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/live_market_qualified",
+          "live_market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/percolator_compatibility",
+          "percolator_compatibility"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raw_capture_requeried",
+          "raw_capture_requeried"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/complete_catalog",
+          "complete_catalog"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/independent_raw_replay",
+          "independent_raw_replay"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/oracle_price_authenticated",
+          "oracle_price_authenticated"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/oracle_price_verified",
+          "oracle_price_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/market_activation",
+          "market_activation"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/price_source_qualified",
+          "price_source_qualified"
+        ]
+      ],
+      "detail": "the manifest labels every money facing flag",
+      "expected": [
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/authenticated_price_source",
+          "authenticated_price_source"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/live_market_qualified",
+          "live_market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/percolator_compatibility",
+          "percolator_compatibility"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raw_capture_requeried",
+          "raw_capture_requeried"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/independent-owner-capture-review.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/0/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/1/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/2/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/3/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/4/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/issuer-identity-seed.json#/entries/5/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/complete_catalog",
+          "complete_catalog"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/independent_raw_replay",
+          "independent_raw_replay"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/oracle_price_authenticated",
+          "oracle_price_authenticated"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/raydium_pool_verified",
+          "raydium_pool_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json#/sunrise_listing_verified",
+          "sunrise_listing_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/market_qualified",
+          "market_qualified"
+        ],
+        [
+          "research/percolator-oracle/m8/owner-mac-rpc-baseline.json#/oracle_price_verified",
+          "oracle_price_verified"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/market_activation",
+          "market_activation"
+        ],
+        [
+          "research/percolator-oracle/m8/receipt.json#/price_source_qualified",
+          "price_source_qualified"
+        ]
+      ],
+      "id": "scope.money_facing.complete",
+      "status": "pass"
+    },
+    {
+      "actual": "seed=[False, False, False, False, False, False] observation=True",
+      "detail": "the recorded disagreement still describes the receipts",
+      "expected": "seed flags false and observation reports RPC observation",
+      "id": "scope.disagreement.seed_rpc_flag_superseded",
+      "status": "pass"
+    },
+    {
+      "actual": 8,
+      "detail": "8 expected, 8 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 8,
+      "id": "coverage.inputs",
+      "status": "pass"
+    },
+    {
+      "actual": 15,
+      "detail": "15 expected, 15 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 15,
+      "id": "coverage.counts",
+      "status": "pass"
+    },
+    {
+      "actual": 12,
+      "detail": "12 expected, 12 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 12,
+      "id": "coverage.invariants",
+      "status": "pass"
+    },
+    {
+      "actual": 4,
+      "detail": "4 expected, 4 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 4,
+      "id": "coverage.digests",
+      "status": "pass"
+    },
+    {
+      "actual": 6,
+      "detail": "6 expected, 6 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 6,
+      "id": "coverage.missing_pages",
+      "status": "pass"
+    },
+    {
+      "actual": 49,
+      "detail": "49 expected, 49 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 49,
+      "id": "coverage.scope.inventory",
+      "status": "pass"
+    },
+    {
+      "actual": 28,
+      "detail": "28 expected, 28 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 28,
+      "id": "coverage.scope.money_facing",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "1 expected, 1 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 1,
+      "id": "coverage.scope.disagreements",
+      "status": "pass"
+    },
+    {
+      "actual": 1,
+      "detail": "1 expected, 1 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 1,
+      "id": "coverage.subject",
+      "status": "pass"
+    },
+    {
+      "actual": 8,
+      "detail": "8 expected, 8 recorded, 0 omitted, 0 added or duplicated",
+      "expected": 8,
+      "id": "coverage.limitations",
+      "status": "pass"
+    },
+    {
+      "actual": "present",
+      "detail": "<git-repo>",
+      "expected": "0df2e45e6a240a2781a5a1098e4440009c731646",
+      "id": "pin.commit.reachable",
+      "status": "pass"
+    },
+    {
+      "actual": "01c76526f4120d4966316b8eda2c4631387a4216",
+      "detail": "research/percolator-oracle/m8/receipt.json at 0df2e45e6a24",
+      "expected": "01c76526f4120d4966316b8eda2c4631387a4216",
+      "id": "pin.blob.receipt",
+      "status": "pass"
+    },
+    {
+      "actual": "46799e66f97470a7aa38bf7e45fb43804991f07c",
+      "detail": "research/percolator-oracle/m8/backpack-index.json at 0df2e45e6a24",
+      "expected": "46799e66f97470a7aa38bf7e45fb43804991f07c",
+      "id": "pin.blob.backpack_index",
+      "status": "pass"
+    },
+    {
+      "actual": "e6b3df8af17d9b9eb87b8d488947b173748ae5b3",
+      "detail": "research/percolator-oracle/m8/independent-owner-capture-review.json at 0df2e45e6a24",
+      "expected": "e6b3df8af17d9b9eb87b8d488947b173748ae5b3",
+      "id": "pin.blob.capture_review",
+      "status": "pass"
+    },
+    {
+      "actual": "a911335ef8c56d700e297dc13bd6e07695ec366a",
+      "detail": "research/percolator-oracle/m8/issuer-identity-seed.json at 0df2e45e6a24",
+      "expected": "a911335ef8c56d700e297dc13bd6e07695ec366a",
+      "id": "pin.blob.issuer_seed",
+      "status": "pass"
+    },
+    {
+      "actual": "f935d2eba175c6854d2c3b14f9cc95f3992f4865",
+      "detail": "research/percolator-oracle/m8/owner-mac-issuer-mint-observation.json at 0df2e45e6a24",
+      "expected": "f935d2eba175c6854d2c3b14f9cc95f3992f4865",
+      "id": "pin.blob.mint_observation",
+      "status": "pass"
+    },
+    {
+      "actual": "0d865748b7435d8e9eed7e5752b3ed656114e3ed",
+      "detail": "research/percolator-oracle/m8/owner-mac-rpc-baseline.json at 0df2e45e6a24",
+      "expected": "0d865748b7435d8e9eed7e5752b3ed656114e3ed",
+      "id": "pin.blob.rpc_baseline",
+      "status": "pass"
+    },
+    {
+      "actual": "8e0ec716c87a49f09227791f44742cd779a46b19",
+      "detail": "research/percolator-oracle/m8/INDEPENDENT-REVIEW.md at 0df2e45e6a24",
+      "expected": "8e0ec716c87a49f09227791f44742cd779a46b19",
+      "id": "pin.blob.independent_review",
+      "status": "pass"
+    },
+    {
+      "actual": "a6e15c7f5f03a09f90915d64c28a3ec024781a80",
+      "detail": "research/percolator-oracle/m8/MARKET-CATALOG.md at 0df2e45e6a24",
+      "expected": "a6e15c7f5f03a09f90915d64c28a3ec024781a80",
+      "id": "pin.blob.market_catalog",
+      "status": "pass"
+    },
+    {
+      "actual": "Jarvis-184 <358916620+Jarvis-184@users.noreply.github.com>",
+      "detail": "the author identity must appear in a Signed-off-by trailer",
+      "expected": "Jarvis-184 <358916620+Jarvis-184@users.noreply.github.com>",
+      "id": "dco.author_signoff",
+      "status": "pass"
+    }
+  ],
+  "manifest_sha256": "744beb315a1bbf9e9f7970ec3fc4b321cac6cd827f72a1862de0292e7c6d4dc4",
+  "pin": {
+    "commit": "0df2e45e6a240a2781a5a1098e4440009c731646",
+    "note": "The M8 receipts are not on main. They sit on the percolator-oracle research stack; this commit is the head the manifest was measured from.",
+    "ref": "research/percolator-oracle-m11-candidate-dec29"
+  },
+  "schema": "crust/po-gp-03-catalog-provenance-check/v1",
+  "summary": {
+    "claim_only": 3,
+    "fail": 0,
+    "pass": 126,
+    "total": 133,
+    "unverified": 4
+  }
+}

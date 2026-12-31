@@ -1,0 +1,30 @@
+// Local teaching record for a fictional instrument reading. No price or market semantics.
+program bounded_sample_record;
+
+account Reading {
+    label: u64,
+    max_step: u64,
+    value: u64,
+    always label == old(label);
+    always max_step == old(max_step);
+}
+
+instruction open(record: new Reading, label: u64, max_step: u64, value: u64) {
+    record.label = label;
+    record.max_step = max_step;
+    record.value = value;
+    ensure record.label == label;
+    ensure record.max_step == max_step;
+    ensure record.value == value;
+}
+
+fn distance(a: u64, b: u64) -> u64 {
+    if a <= b { b - a } else { a - b }
+}
+
+instruction record_sample(record: mut Reading, sample: u64) {
+    require distance(record.value, sample) <= record.max_step;
+    record.value = sample;
+    ensure record.value == sample;
+    ensure distance(old(record.value), record.value) <= old(record.max_step);
+}
