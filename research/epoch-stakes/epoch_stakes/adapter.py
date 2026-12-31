@@ -13,8 +13,6 @@ from collections.abc import Mapping, Sequence
 import struct
 from typing import Any
 
-from cryptography.exceptions import InvalidSignature
-from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
 
 from .schema import (
     ENTRY_LEN,
@@ -704,6 +702,9 @@ def preview_quorum(
                 errors.append(f"invalid signature length for {vote_acct_b58}")
                 sigs_verified = False
                 continue
+            from cryptography.exceptions import InvalidSignature
+            from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
             try:
                 Ed25519PublicKey.from_public_bytes(voter_bytes).verify(bytes(sig), preimage)
             except (InvalidSignature, ValueError):
