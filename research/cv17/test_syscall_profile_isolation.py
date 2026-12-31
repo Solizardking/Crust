@@ -5,6 +5,8 @@ research.cv16.syscalls.RUN. CV-16 and CV-17 test suites must pass in the same Py
 process regardless of discovery or execution order, while leaving frozen CV-16 files
 and historical receipts byte-identical.
 """
+import sys
+import threading
 import unittest
 
 from crust_sdk.app import Instruction, address_bytes
@@ -13,7 +15,7 @@ from research.cv14.m1.replay import SOL, name
 from research.cv14.m4 import replay as m4
 from research.cv16 import instructions as isa, sbpf, syscalls, sysvars
 from research.cv16.bank import Bank
-from research.cv17 import block_replay, clock_reference as ref, sbpf_v0, syscalls_parity
+from research.cv17 import block_replay, compute_budget, clock_reference as ref, sbpf_v0, syscalls_parity
 from research.cv17.syscalls_parity import (
     CV17_EXTRA_SYSCALLS,
     CV17SyscallBank,
@@ -70,6 +72,70 @@ class SyscallProfileIsolationTests(unittest.TestCase):
         self.assertEqual(len(syscalls.RUN), 20)
         with self.assertRaisesRegex(Unsupported, "a syscall"):
             cv16_bank.execute(Transaction(payer, (Instruction(pid, (), b""),)))
+
+    def reads_clock(self, syscall="sol_get_sysvar"):
+        """A program that asks for Clock with a syscall that only CV-17 has, and what a bank needs to run it."""
+        prog = ref.file([[
+            *[(0x72, 10, 0, -64 + i, b) for i, b in enumerate(address_bytes(sysvars.CLOCK))],
+            (0xBF, 1, 10, 0, 0), (0x07, 1, 0, 0, -64), (0xBF, 2, 10, 0, 0), (0x07, 2, 0, 0, -128),
+            (0xB7, 3, 0, 0, 0), (0xB7, 4, 0, 0, 40), _call_sys(syscall), (0x95, 0, 0, 0, 0),
+        ]])
+        payer, pid = name("iso-payer"), name("iso-prog")
+        clk = {sysvars.CLOCK: sysvars.clock(4, 1798657147, 0, 1, 1798657149)}
+        return ({payer: Account(5 * SOL)}, m4.CONFIG, {pid: prog}, clk), Transaction(payer, (Instruction(pid, (), b""),))
+
+    def test_banks_of_both_profiles_run_at_the_same_time(self):
+        made, tx = self.reads_clock()
+        stop, wrong, ran = threading.Event(), [], []
+
+        def cv17():
+            while not stop.is_set():
+                out = CV17SyscallBank(*made).execute(tx)
+                ran.append(out.error)
+        before, threads = sys.getswitchinterval(), [threading.Thread(target=cv17) for _ in range(2)]
+        sys.setswitchinterval(1e-5)
+        try:
+            for thread in threads:
+                thread.start()
+            for _ in range(100):
+                try:
+                    wrong.append(Bank(*made).execute(tx))
+                except Unsupported:
+                    pass
+        finally:
+            stop.set()
+            for thread in threads:
+                thread.join()
+            sys.setswitchinterval(before)
+        self.assertEqual((wrong, set(ran)), ([], {None}))
+
+    def test_the_table_is_untouched_while_a_cv17_bank_runs(self):
+        seen, table = [], cv17_syscall_table()
+        get_sysvar = syscalls.identifier("sol_get_sysvar")
+
+        def spy(machine):
+            seen.append(len(syscalls.RUN))
+            return 0
+        made, tx = self.reads_clock()
+        bank = block_replay.FullReplayBank(*made, syscall_table={**table, get_sysvar: spy})
+        self.assertIsNone(bank.execute(tx).error)
+        self.assertEqual(seen, [20])
+        self.assertIsNone(block_replay.FullReplayBank(*made).execute(tx).error)               # and the other bank does not get the spy
+        self.assertEqual(seen, [20])
+
+    def test_the_full_replay_bank_keeps_compute_budget(self):
+        made, tx = self.reads_clock()
+        order = [c.__name__ for c in block_replay.FullReplayBank.__mro__]
+        self.assertLess(order.index("ComputeBudgetBank"), order.index("CV17SyscallBank"))
+        limit = Instruction(compute_budget.COMPUTE_BUDGET, (), b"\2" + (500).to_bytes(4, "little"))
+        out = block_replay.FullReplayBank(*made).execute(Transaction(tx.payer, (limit, *tx.instructions)))
+        plain = block_replay.FullReplayBank(*made).execute(tx)
+        self.assertEqual((out.error, plain.error, out.units - plain.units), (None, None, 150))
+
+    def test_a_restored_bank_keeps_its_syscalls(self):
+        made, tx = self.reads_clock()
+        bank = CV17SyscallBank(*made)
+        self.assertIsNone(CV17SyscallBank.restore(bank.snapshot()).execute(tx).error)
 
     def test_profile_context_restores_on_exception(self):
         self.assertEqual(len(syscalls.RUN), 20)

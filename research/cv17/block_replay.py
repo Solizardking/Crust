@@ -18,7 +18,7 @@ from research.cv14.m1.bank import _RULE, Account, Unsupported
 from research.cv16 import invoke, sbpf, sysvars
 from research.cv16.bank import CUSTOM_ZERO, NATIVE
 from research.cv17 import sbpf_v0
-from research.cv17.syscalls_parity import cv17_syscall_profile, cv17_syscall_table
+from research.cv17.syscalls_parity import CV17SyscallBank, cv17_syscall_table, one_with, v3_interpreter
 from research.cv17.clock_account import ClockAccountBank
 from research.cv17.v0_alt import ALT_PROGRAM, admit_v0
 from research.cv_state_01 import pilot, state
@@ -27,7 +27,7 @@ SCHEMA = "crust/cv17-full-block-replay/receipt/v1"
 MEMO_V0 = "MemoSq4gqABAXKb96qnH8TysNcWxMyWCqXgDLGmfcHr"
 
 
-class FullReplayBank(ClockAccountBank):
+class FullReplayBank(ClockAccountBank, CV17SyscallBank):
     """Integrated CV-17 bank supporting sBPF v3 (Upgradeable) + sBPF v0 (BPFLoader2) programs."""
     schema = "crust/local-bank/cv17-full-replay-preview"
 
@@ -41,6 +41,8 @@ class FullReplayBank(ClockAccountBank):
                 raise ValueError(f"{key} is already in use")
         super().__init__(accounts, config, programs, sysvars_map)
         self._cv17_syscall_table = table
+        if syscall_table is not None:
+            self._v3_one = one_with(v3_interpreter(table))
         self.programs = frozenset({*self.programs, *self.v0_files})
 
     def held(self, work, key):
@@ -65,8 +67,7 @@ class FullReplayBank(ClockAccountBank):
             if result:
                 return units, f"Custom({result})"
             return units, self._keep(frame)
-        with cv17_syscall_profile():
-            return super().one(work, ins, signers, writable, left, above)
+        return super().one(work, ins, signers, writable, left, above)
 
 
 def run_full_block_replay():
