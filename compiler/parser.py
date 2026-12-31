@@ -150,8 +150,8 @@ class Parser:
             self.expect_ident("u8")
             self.expect_punct(";")
             n = self.peek()
-            if n.kind != "INT" or len(n.text) > 3 or not 1 <= int(n.text) <= 64:
-                raise CompileError("fixed byte array size must be 1..64", n.line, n.col)
+            if n.kind != "INT" or len(n.text) > 3 or not 1 <= int(n.text) <= 256:
+                raise CompileError("fixed byte array size must be 1..256", n.line, n.col)
             self.next()
             self.expect_punct("]")
             return f"[u8;{int(n.text)}]"
@@ -300,8 +300,8 @@ class Parser:
             items = []
             while not self.at_punct("]"):
                 items.append(self.parse_expr())
-                if len(items) > 64:
-                    raise CompileError("fixed byte array size must be 1..64", t.line, t.col)
+                if len(items) > 256:
+                    raise CompileError("fixed byte array size must be 1..256", t.line, t.col)
                 if not self.at_punct(","):
                     break
                 self.next()

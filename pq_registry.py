@@ -1,12 +1,15 @@
 """Crust PQ registry verifier: intents bound to the CLAWD PQ Key Registry.
 
-An independent Python implementation of the clawd-pq-verifier v0.2 format,
-replayed against the Rust crate's shared vectors. The verdict itself is the
-Crust function in stdlib/pq_registry.crust, run through the Crust interpreter.
+Executes canonical 120-byte account decoding, scheme/length checks, Merkle
+proof-shape validation, 208-byte intent body serialization, 32-byte field
+binding, and verdict/nonce state transitions directly through the typed Crust
+module `stdlib/pq_registry.crust`.
 
-Signatures: ML-DSA-44 through the pinned `cryptography` provider (pure mode,
-empty context). FN-DSA-512 and SLH-DSA have no provider here; a policy that
-needs one returns "Unsupported", never "ok".
+Cryptographic primitives (SHA-256 hashing and PQ signature verification) live
+at an explicit bounded host provider boundary: ML-DSA-44 through the pinned
+`cryptography` provider (pure mode, empty context). FN-DSA-512 and SLH-DSA
+have no Python provider here; a policy that needs one fails closed with
+"Unsupported", never "ok".
 
 Host-only research code. No RPC, no PDA derivation, no account
 authentication, no signing, no transactions. The caller supplies an
@@ -45,6 +48,18 @@ SCHEME_VERSIONS = {
 RECORD_LEN = 120
 DISCRIMINATOR = b"CLWDPQKR"
 
+RECORD_ERROR_NAMES = {
+    0: "ok",
+    1: "BadLength",
+    2: "BadDiscriminator",
+    3: "BadVersion",
+    4: "BadKeyCount",
+    5: "NonZeroReserved",
+    6: "NonZeroPadding",
+    7: "BadSchemes",
+    8: "SlotOrder",
+}
+
 _POLICY = interp.load_module((Path(__file__).parent / "stdlib" / "pq_registry.crust").read_text())
 
 
@@ -81,10 +96,16 @@ class Intent:
         _u64(self.nonce)
         _u64(self.expires_slot)
 
+    def body_bytes(self):
+        """Canonical 208-byte intent payload serialized by stdlib/pq_registry.crust."""
+        return bytes(interp.call(
+            _POLICY, "intent_body_bytes",
+            self.genesis, self.registry, self.verifier, self.authority,
+            self.commitment, self.action_digest, self.nonce, self.expires_slot,
+        ))
+
     def signing_bytes(self, scheme_id):
-        return (domain(scheme_id) + self.genesis + self.registry + self.verifier
-                + self.authority + self.commitment + self.action_digest
-                + self.nonce.to_bytes(8, "little") + self.expires_slot.to_bytes(8, "little"))
+        return domain(scheme_id) + self.body_bytes()
 
 
 @dataclass(frozen=True)
@@ -110,18 +131,16 @@ class Record:
 
     @classmethod
     def from_account_data(cls, b):
-        """Strict decode of the deployed 120-byte account (bytes only)."""
-        if len(b) != RECORD_LEN or b[:8] != DISCRIMINATOR or b[8] != 1:
-            raise ValueError("not a v1 CLAWD registry record")
-        n = b[9]
-        if not 1 <= n <= MAX_KEYS or any(b[10:16]) or any(b[80 + 2 * n:96]):
-            raise ValueError("noncanonical CLAWD registry record")
-        ids = tuple(int.from_bytes(b[80 + 2 * i:82 + 2 * i], "little") for i in range(n))
-        if any(s not in SCHEMES for s in ids) or any(a >= c for a, c in zip(ids, ids[1:])):
-            raise ValueError("unsupported or unsorted schemes")
-        if int.from_bytes(b[104:112], "little") > int.from_bytes(b[112:120], "little"):
-            raise ValueError("registered slot after updated slot")
-        return cls(bytes(b[16:48]), bytes(b[48:80]), ids)
+        """Strict decode of the deployed 120-byte account via stdlib/pq_registry.crust."""
+        if not interp.call(_POLICY, "validate_record_len", len(b)):
+            raise ValueError("not a v1 CLAWD registry record (BadLength)")
+        raw = bytes(b)
+        err_code = interp.call(_POLICY, "validate_record_120", raw)
+        if err_code != 0:
+            raise ValueError(f"invalid CLAWD registry record ({RECORD_ERROR_NAMES.get(err_code, err_code)})")
+        n = interp.call(_POLICY, "record_key_count", raw)
+        ids = tuple(interp.call(_POLICY, "record_scheme_at", raw, i) for i in range(n))
+        return cls(bytes(raw[16:48]), bytes(raw[48:80]), ids)
 
 
 def leaf_hash(scheme_id, key):
@@ -166,10 +185,16 @@ def _shape(count, index):
 
 def verify_inclusion(authority, commitment, scheme_id, key, proof):
     index, key_count, steps = proof
-    if scheme_id not in SCHEMES or len(key) != SCHEMES[scheme_id][1] or key_count > MAX_KEYS:
+    if not interp.call(_POLICY, "is_registrable_scheme", scheme_id):
         return False
-    shape = _shape(key_count, index)
-    if shape is None or shape != [left for left, _ in steps]:
+    if len(key) != interp.call(_POLICY, "scheme_pk_len", scheme_id) or key_count > MAX_KEYS:
+        return False
+    if len(steps) > 3:
+        return False
+    s0 = int(steps[0][0]) if len(steps) > 0 else 0
+    s1 = int(steps[1][0]) if len(steps) > 1 else 0
+    s2 = int(steps[2][0]) if len(steps) > 2 else 0
+    if not interp.call(_POLICY, "proof_shape_valid", key_count, index, len(steps), s0, s1, s2):
         return False
     acc = leaf_hash(scheme_id, key)
     for left, sib in steps:
@@ -190,7 +215,7 @@ def _verify_ml_dsa_44(key, message, signature):
 def _signature_status(intent, signed):
     """First failure in order: (supported, valid). Mirrors the Rust loop."""
     for scheme_id, key, _proof, sig in signed:
-        if len(sig) != SCHEMES[scheme_id][2]:
+        if len(sig) != interp.call(_POLICY, "scheme_sig_len", scheme_id):
             return True, False
         if scheme_id != ML_DSA_44:
             return False, False
@@ -203,14 +228,23 @@ def verify_all_and_advance(intent, expected, record, signed, required, next_nonc
     """Returns (verdict, new_next_nonce). `signed` holds (scheme_id, key,
     proof_bytes, signature) tuples; `required` the scheme ids that must all sign."""
     _u64(next_nonce)
-    binding_ok = (intent.genesis == expected.genesis and intent.registry == expected.registry
-                  and intent.verifier == expected.verifier and intent.authority == expected.authority
-                  and intent.action_digest == expected.action_digest
-                  and record.authority == expected.authority and intent.commitment == record.commitment)
+    binding_ok = interp.call(
+        _POLICY, "intent_binding_ok",
+        intent.genesis, expected.genesis,
+        intent.registry, expected.registry,
+        intent.verifier, expected.verifier,
+        intent.authority, expected.authority, record.authority,
+        intent.commitment, record.commitment,
+        intent.action_digest, expected.action_digest,
+    )
     required = list(required)
-    policy_ok = (bool(required) and len(signed) == len(required)
-                 and all(s in SCHEMES for s in required) and len(set(required)) == len(required)
-                 and all(sum(1 for x in signed if x[0] == s) == 1 for s in required))
+    policy_ok = (
+        bool(required)
+        and len(signed) == len(required)
+        and all(interp.call(_POLICY, "is_registrable_scheme", s) for s in required)
+        and len(set(required)) == len(required)
+        and all(sum(1 for x in signed if x[0] == s) == 1 for s in required)
+    )
     keys_registered = False
     parsed = []
     if policy_ok:
