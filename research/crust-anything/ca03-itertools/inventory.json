@@ -1,0 +1,5290 @@
+[
+  {
+    "id": "src/adaptors/coalesce.rs:51:next",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 51,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:74:size_hint",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 74,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:82:fold",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 82,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:127:new",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 127,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:135:new",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 135,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:149:coalesce_pair",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 149,
+    "name": "coalesce_pair",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:155:coalesce",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 155,
+    "name": "coalesce",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:187:coalesce_pair",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 187,
+    "name": "coalesce_pair",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:200:dedup_pair",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 200,
+    "name": "dedup_pair",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:206:dedup_pair",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 206,
+    "name": "dedup_pair",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:212:dedup_by",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 212,
+    "name": "dedup_by",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:240:dedup_pair",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 240,
+    "name": "dedup_pair",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:246:dedup_by_key",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 246,
+    "name": "dedup_by_key",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:259:dedup",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 259,
+    "name": "dedup",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:281:coalesce_pair",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 281,
+    "name": "coalesce_pair",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:301:dedup_by_with_count",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 301,
+    "name": "dedup_by_with_count",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/coalesce.rs:313:dedup_with_count",
+    "file": "src/adaptors/coalesce.rs",
+    "line": 313,
+    "name": "dedup_with_count",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:23:next",
+    "file": "src/adaptors/map.rs",
+    "line": 23,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:27:size_hint",
+    "file": "src/adaptors/map.rs",
+    "line": 27,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:31:fold",
+    "file": "src/adaptors/map.rs",
+    "line": 31,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:39:collect",
+    "file": "src/adaptors/map.rs",
+    "line": 39,
+    "name": "collect",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:53:next_back",
+    "file": "src/adaptors/map.rs",
+    "line": 53,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:57:rfold",
+    "file": "src/adaptors/map.rs",
+    "line": 57,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:90:call",
+    "file": "src/adaptors/map.rs",
+    "line": 90,
+    "name": "call",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:103:map_ok",
+    "file": "src/adaptors/map.rs",
+    "line": 103,
+    "name": "map_ok",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:121:call",
+    "file": "src/adaptors/map.rs",
+    "line": 121,
+    "name": "call",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:134:clone",
+    "file": "src/adaptors/map.rs",
+    "line": 134,
+    "name": "clone",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:140:map_into",
+    "file": "src/adaptors/map.rs",
+    "line": 140,
+    "name": "map_into",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:152:call",
+    "file": "src/adaptors/map.rs",
+    "line": 152,
+    "name": "call",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/map.rs:168:update",
+    "file": "src/adaptors/map.rs",
+    "line": 168,
+    "name": "update",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:37:interleave",
+    "file": "src/adaptors/mod.rs",
+    "line": 37,
+    "name": "interleave",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:59:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 59,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:74:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 74,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:78:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 78,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:134:interleave_shortest",
+    "file": "src/adaptors/mod.rs",
+    "line": 134,
+    "name": "interleave_shortest",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:154:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 154,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:167:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 167,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:199:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 199,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:250:put_back",
+    "file": "src/adaptors/mod.rs",
+    "line": 250,
+    "name": "put_back",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:265:with_value",
+    "file": "src/adaptors/mod.rs",
+    "line": 265,
+    "name": "with_value",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:272:into_parts",
+    "file": "src/adaptors/mod.rs",
+    "line": 272,
+    "name": "into_parts",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:281:put_back",
+    "file": "src/adaptors/mod.rs",
+    "line": 281,
+    "name": "put_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:292:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 292,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:299:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 299,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:304:count",
+    "file": "src/adaptors/mod.rs",
+    "line": 304,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:308:last",
+    "file": "src/adaptors/mod.rs",
+    "line": 308,
+    "name": "last",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:312:nth",
+    "file": "src/adaptors/mod.rs",
+    "line": 312,
+    "name": "nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:326:all",
+    "file": "src/adaptors/mod.rs",
+    "line": 326,
+    "name": "all",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:338:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 338,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:374:cartesian_product",
+    "file": "src/adaptors/mod.rs",
+    "line": 374,
+    "name": "cartesian_product",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:396:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 396,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:418:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 418,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:428:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 428,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:486:batching",
+    "file": "src/adaptors/mod.rs",
+    "line": 486,
+    "name": "batching",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:497:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 497,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:520:take_while_ref",
+    "file": "src/adaptors/mod.rs",
+    "line": 520,
+    "name": "take_while_ref",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:534:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 534,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:549:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 549,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:565:while_some",
+    "file": "src/adaptors/mod.rs",
+    "line": 565,
+    "name": "while_some",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:575:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 575,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:582:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 582,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:586:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 586,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:624:tuple_combinations",
+    "file": "src/adaptors/mod.rs",
+    "line": 624,
+    "name": "tuple_combinations",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:643:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 643,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:647:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 647,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:651:count",
+    "file": "src/adaptors/mod.rs",
+    "line": 651,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:655:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 655,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:676:from",
+    "file": "src/adaptors/mod.rs",
+    "line": 676,
+    "name": "from",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:684:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 684,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:688:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 688,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:692:count",
+    "file": "src/adaptors/mod.rs",
+    "line": 692,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:696:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 696,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:718:from",
+    "file": "src/adaptors/mod.rs",
+    "line": 718,
+    "name": "from",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:728:from",
+    "file": "src/adaptors/mod.rs",
+    "line": 728,
+    "name": "from",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:739:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 739,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:752:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 752,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:760:count",
+    "file": "src/adaptors/mod.rs",
+    "line": 760,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:766:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 766,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:779:map_fn",
+    "file": "src/adaptors/mod.rs",
+    "line": 779,
+    "name": "map_fn",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:833:checked_binomial",
+    "file": "src/adaptors/mod.rs",
+    "line": 833,
+    "name": "checked_binomial",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:850:test_checked_binomial",
+    "file": "src/adaptors/mod.rs",
+    "line": 850,
+    "name": "test_checked_binomial",
+    "status": "blocked",
+    "blocked_reason": "test-only body"
+  },
+  {
+    "id": "src/adaptors/mod.rs:886:filter_ok",
+    "file": "src/adaptors/mod.rs",
+    "line": 886,
+    "name": "filter_ok",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:901:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 901,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:909:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 909,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:913:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 913,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:923:collect",
+    "file": "src/adaptors/mod.rs",
+    "line": 923,
+    "name": "collect",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:939:next_back",
+    "file": "src/adaptors/mod.rs",
+    "line": 939,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:947:rfold",
+    "file": "src/adaptors/mod.rs",
+    "line": 947,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:982:transpose_result",
+    "file": "src/adaptors/mod.rs",
+    "line": 982,
+    "name": "transpose_result",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:991:filter_map_ok",
+    "file": "src/adaptors/mod.rs",
+    "line": 991,
+    "name": "filter_map_ok",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1006:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 1006,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1014:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 1014,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1018:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 1018,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1028:collect",
+    "file": "src/adaptors/mod.rs",
+    "line": 1028,
+    "name": "collect",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1044:next_back",
+    "file": "src/adaptors/mod.rs",
+    "line": 1044,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1052:rfold",
+    "file": "src/adaptors/mod.rs",
+    "line": 1052,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1088:positions",
+    "file": "src/adaptors/mod.rs",
+    "line": 1088,
+    "name": "positions",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1104:next",
+    "file": "src/adaptors/mod.rs",
+    "line": 1104,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1109:size_hint",
+    "file": "src/adaptors/mod.rs",
+    "line": 1109,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1113:fold",
+    "file": "src/adaptors/mod.rs",
+    "line": 1113,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1132:next_back",
+    "file": "src/adaptors/mod.rs",
+    "line": 1132,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/mod.rs:1140:rfold",
+    "file": "src/adaptors/mod.rs",
+    "line": 1140,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/multi_product.rs:56:multi_cartesian_product",
+    "file": "src/adaptors/multi_product.rs",
+    "line": 56,
+    "name": "multi_cartesian_product",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/adaptors/multi_product.rs:88:new",
+    "file": "src/adaptors/multi_product.rs",
+    "line": 88,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/adaptors/multi_product.rs:103:next",
+    "file": "src/adaptors/multi_product.rs",
+    "line": 103,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/multi_product.rs:138:count",
+    "file": "src/adaptors/multi_product.rs",
+    "line": 138,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/multi_product.rs:171:size_hint",
+    "file": "src/adaptors/multi_product.rs",
+    "line": 171,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/adaptors/multi_product.rs:198:last",
+    "file": "src/adaptors/multi_product.rs",
+    "line": 198,
+    "name": "last",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/all_equal_value_err.rs:12:fmt",
+    "file": "src/all_equal_value_err.rs",
+    "line": 12,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/array_impl.rs:32:new",
+    "file": "src/array_impl.rs",
+    "line": 32,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/array_impl.rs:41:add_to_buffer",
+    "file": "src/array_impl.rs",
+    "line": 41,
+    "name": "add_to_buffer",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/array_impl.rs:79:fold",
+    "file": "src/array_impl.rs",
+    "line": 79,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/array_impl.rs:99:size_hint",
+    "file": "src/array_impl.rs",
+    "line": 99,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/array_impl.rs:135:array_windows",
+    "file": "src/array_impl.rs",
+    "line": 135,
+    "name": "array_windows",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/array_impl.rs:279:circular_array_windows",
+    "file": "src/array_impl.rs",
+    "line": 279,
+    "name": "circular_array_windows",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations.rs:18:combinations",
+    "file": "src/combinations.rs",
+    "line": 18,
+    "name": "combinations",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations.rs:26:array_combinations",
+    "file": "src/combinations.rs",
+    "line": 26,
+    "name": "array_combinations",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations.rs:52:len",
+    "file": "src/combinations.rs",
+    "line": 52,
+    "name": "len",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:59:extract_item",
+    "file": "src/combinations.rs",
+    "line": 59,
+    "name": "extract_item",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:69:extract_item",
+    "file": "src/combinations.rs",
+    "line": 69,
+    "name": "extract_item",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:108:new",
+    "file": "src/combinations.rs",
+    "line": 108,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations.rs:118:k",
+    "file": "src/combinations.rs",
+    "line": 118,
+    "name": "k",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:125:n",
+    "file": "src/combinations.rs",
+    "line": 125,
+    "name": "n",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:131:src",
+    "file": "src/combinations.rs",
+    "line": 131,
+    "name": "src",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:136:n_and_count",
+    "file": "src/combinations.rs",
+    "line": 136,
+    "name": "n_and_count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:148:init",
+    "file": "src/combinations.rs",
+    "line": 148,
+    "name": "init",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:163:increment_indices",
+    "file": "src/combinations.rs",
+    "line": 163,
+    "name": "increment_indices",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:197:try_nth",
+    "file": "src/combinations.rs",
+    "line": 197,
+    "name": "try_nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:226:next",
+    "file": "src/combinations.rs",
+    "line": 226,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:240:nth",
+    "file": "src/combinations.rs",
+    "line": 240,
+    "name": "nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:244:size_hint",
+    "file": "src/combinations.rs",
+    "line": 244,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:252:count",
+    "file": "src/combinations.rs",
+    "line": 252,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:266:increment_k_and_reset_pool",
+    "file": "src/combinations.rs",
+    "line": 266,
+    "name": "increment_k_and_reset_pool",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations.rs:277:remaining_for",
+    "file": "src/combinations.rs",
+    "line": 277,
+    "name": "remaining_for",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:40:array_combinations_with_replacement",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 40,
+    "name": "array_combinations_with_replacement",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:49:combinations_with_replacement",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 49,
+    "name": "combinations_with_replacement",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:68:increment_indices",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 68,
+    "name": "increment_indices",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:95:new",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 95,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:112:next",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 112,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:125:nth",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 125,
+    "name": "nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:143:size_hint",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 143,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:150:count",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 150,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/combinations_with_replacement.rs:170:remaining_for",
+    "file": "src/combinations_with_replacement.rs",
+    "line": 170,
+    "name": "remaining_for",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/concat_impl.rs:15:concat",
+    "file": "src/concat_impl.rs",
+    "line": 15,
+    "name": "concat",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/cons_tuples_impl.rs:11:call",
+    "file": "src/cons_tuples_impl.rs",
+    "line": 11,
+    "name": "call",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/cons_tuples_impl.rs:31:cons_tuples",
+    "file": "src/cons_tuples_impl.rs",
+    "line": 31,
+    "name": "cons_tuples",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/diff.rs:38:fmt",
+    "file": "src/diff.rs",
+    "line": 38,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/diff.rs:59:clone",
+    "file": "src/diff.rs",
+    "line": 59,
+    "name": "clone",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/diff.rs:80:diff_with",
+    "file": "src/diff.rs",
+    "line": 80,
+    "name": "diff_with",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:32:new",
+    "file": "src/duplicates_impl.rs",
+    "line": 32,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:59:filter",
+    "file": "src/duplicates_impl.rs",
+    "line": 59,
+    "name": "filter",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:89:next",
+    "file": "src/duplicates_impl.rs",
+    "line": 89,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:95:size_hint",
+    "file": "src/duplicates_impl.rs",
+    "line": 95,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:122:next_back",
+    "file": "src/duplicates_impl.rs",
+    "line": 122,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:141:make",
+    "file": "src/duplicates_impl.rs",
+    "line": 141,
+    "name": "make",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:158:make",
+    "file": "src/duplicates_impl.rs",
+    "line": 158,
+    "name": "make",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:174:key_ref",
+    "file": "src/duplicates_impl.rs",
+    "line": 174,
+    "name": "key_ref",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:177:key",
+    "file": "src/duplicates_impl.rs",
+    "line": 177,
+    "name": "key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:180:value",
+    "file": "src/duplicates_impl.rs",
+    "line": 180,
+    "name": "value",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:188:key_ref",
+    "file": "src/duplicates_impl.rs",
+    "line": 188,
+    "name": "key_ref",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:191:key",
+    "file": "src/duplicates_impl.rs",
+    "line": 191,
+    "name": "key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:194:value",
+    "file": "src/duplicates_impl.rs",
+    "line": 194,
+    "name": "value",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:206:duplicates_by_with_hasher",
+    "file": "src/duplicates_impl.rs",
+    "line": 206,
+    "name": "duplicates_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/duplicates_impl.rs:227:duplicates_with_hasher",
+    "file": "src/duplicates_impl.rs",
+    "line": 227,
+    "name": "duplicates_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:20:has_left",
+    "file": "src/either_or_both.rs",
+    "line": 20,
+    "name": "has_left",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:25:has_right",
+    "file": "src/either_or_both.rs",
+    "line": 25,
+    "name": "has_right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:31:is_left",
+    "file": "src/either_or_both.rs",
+    "line": 31,
+    "name": "is_left",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:37:is_right",
+    "file": "src/either_or_both.rs",
+    "line": 37,
+    "name": "is_right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:42:is_both",
+    "file": "src/either_or_both.rs",
+    "line": 42,
+    "name": "is_both",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:47:left",
+    "file": "src/either_or_both.rs",
+    "line": 47,
+    "name": "left",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:55:right",
+    "file": "src/either_or_both.rs",
+    "line": 55,
+    "name": "right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:66:left_and_right",
+    "file": "src/either_or_both.rs",
+    "line": 66,
+    "name": "left_and_right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:88:just_left",
+    "file": "src/either_or_both.rs",
+    "line": 88,
+    "name": "just_left",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:113:just_right",
+    "file": "src/either_or_both.rs",
+    "line": 113,
+    "name": "just_right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:121:both",
+    "file": "src/either_or_both.rs",
+    "line": 121,
+    "name": "both",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:129:into_left",
+    "file": "src/either_or_both.rs",
+    "line": 129,
+    "name": "into_left",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:140:into_right",
+    "file": "src/either_or_both.rs",
+    "line": 140,
+    "name": "into_right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:151:as_ref",
+    "file": "src/either_or_both.rs",
+    "line": 151,
+    "name": "as_ref",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:160:as_mut",
+    "file": "src/either_or_both.rs",
+    "line": 160,
+    "name": "as_mut",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:169:as_deref",
+    "file": "src/either_or_both.rs",
+    "line": 169,
+    "name": "as_deref",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:182:as_deref_mut",
+    "file": "src/either_or_both.rs",
+    "line": 182,
+    "name": "as_deref_mut",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:195:flip",
+    "file": "src/either_or_both.rs",
+    "line": 195,
+    "name": "flip",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:205:map_left",
+    "file": "src/either_or_both.rs",
+    "line": 205,
+    "name": "map_left",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:218:map_right",
+    "file": "src/either_or_both.rs",
+    "line": 218,
+    "name": "map_right",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:232:map_any",
+    "file": "src/either_or_both.rs",
+    "line": 232,
+    "name": "map_any",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:246:left_and_then",
+    "file": "src/either_or_both.rs",
+    "line": 246,
+    "name": "left_and_then",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:258:right_and_then",
+    "file": "src/either_or_both.rs",
+    "line": 258,
+    "name": "right_and_then",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:287:or",
+    "file": "src/either_or_both.rs",
+    "line": 287,
+    "name": "or",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:298:or_default",
+    "file": "src/either_or_both.rs",
+    "line": 298,
+    "name": "or_default",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:324:or_else",
+    "file": "src/either_or_both.rs",
+    "line": 324,
+    "name": "or_else",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:334:left_or_insert",
+    "file": "src/either_or_both.rs",
+    "line": 334,
+    "name": "left_or_insert",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:340:right_or_insert",
+    "file": "src/either_or_both.rs",
+    "line": 340,
+    "name": "right_or_insert",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:346:left_or_insert_with",
+    "file": "src/either_or_both.rs",
+    "line": 346,
+    "name": "left_or_insert_with",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:358:right_or_insert_with",
+    "file": "src/either_or_both.rs",
+    "line": 358,
+    "name": "right_or_insert_with",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:384:insert_left",
+    "file": "src/either_or_both.rs",
+    "line": 384,
+    "name": "insert_left",
+    "status": "blocked",
+    "blocked_reason": "unsafe code outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:426:insert_right",
+    "file": "src/either_or_both.rs",
+    "line": 426,
+    "name": "insert_right",
+    "status": "blocked",
+    "blocked_reason": "unsafe code outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:454:insert_both",
+    "file": "src/either_or_both.rs",
+    "line": 454,
+    "name": "insert_both",
+    "status": "blocked",
+    "blocked_reason": "unsafe code outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:485:reduce",
+    "file": "src/either_or_both.rs",
+    "line": 485,
+    "name": "reduce",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:498:from",
+    "file": "src/either_or_both.rs",
+    "line": 498,
+    "name": "from",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/either_or_both.rs:508:from",
+    "file": "src/either_or_both.rs",
+    "line": 508,
+    "name": "from",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:35:new",
+    "file": "src/exactly_one_err.rs",
+    "line": 35,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:39:additional_len",
+    "file": "src/exactly_one_err.rs",
+    "line": 39,
+    "name": "additional_len",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:54:next",
+    "file": "src/exactly_one_err.rs",
+    "line": 54,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:65:size_hint",
+    "file": "src/exactly_one_err.rs",
+    "line": 65,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:69:count",
+    "file": "src/exactly_one_err.rs",
+    "line": 69,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:76:fold",
+    "file": "src/exactly_one_err.rs",
+    "line": 76,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:98:fmt",
+    "file": "src/exactly_one_err.rs",
+    "line": 98,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/exactly_one_err.rs:113:fmt",
+    "file": "src/exactly_one_err.rs",
+    "line": 113,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/extrema_set.rs:5:min_set_impl",
+    "file": "src/extrema_set.rs",
+    "line": 5,
+    "name": "min_set_impl",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/extrema_set.rs:40:max_set_impl",
+    "file": "src/extrema_set.rs",
+    "line": 40,
+    "name": "max_set_impl",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/flatten_ok.rs:7:flatten_ok",
+    "file": "src/flatten_ok.rs",
+    "line": 7,
+    "name": "flatten_ok",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/flatten_ok.rs:41:next",
+    "file": "src/flatten_ok.rs",
+    "line": 41,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/flatten_ok.rs:75:fold",
+    "file": "src/flatten_ok.rs",
+    "line": 75,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/flatten_ok.rs:98:size_hint",
+    "file": "src/flatten_ok.rs",
+    "line": 98,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/flatten_ok.rs:123:next_back",
+    "file": "src/flatten_ok.rs",
+    "line": 123,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/flatten_ok.rs:157:rfold",
+    "file": "src/flatten_ok.rs",
+    "line": 157,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:29:new_format",
+    "file": "src/format.rs",
+    "line": 29,
+    "name": "new_format",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/format.rs:40:new_format_default",
+    "file": "src/format.rs",
+    "line": 40,
+    "name": "new_format_default",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/format.rs:55:fmt",
+    "file": "src/format.rs",
+    "line": 55,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:79:fmt",
+    "file": "src/format.rs",
+    "line": 79,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:88:format",
+    "file": "src/format.rs",
+    "line": 88,
+    "name": "format",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:118:fmt",
+    "file": "src/format.rs",
+    "line": 118,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:132:clone",
+    "file": "src/format.rs",
+    "line": 132,
+    "name": "clone",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:139:drop",
+    "file": "src/format.rs",
+    "line": 139,
+    "name": "drop",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:158:clone",
+    "file": "src/format.rs",
+    "line": 158,
+    "name": "clone",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/format.rs:165:drop",
+    "file": "src/format.rs",
+    "line": 165,
+    "name": "drop",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/free.rs:41:intersperse",
+    "file": "src/free.rs",
+    "line": 41,
+    "name": "intersperse",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:61:intersperse_with",
+    "file": "src/free.rs",
+    "line": 61,
+    "name": "intersperse_with",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:81:enumerate",
+    "file": "src/free.rs",
+    "line": 81,
+    "name": "enumerate",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:100:rev",
+    "file": "src/free.rs",
+    "line": 100,
+    "name": "rev",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:128:zip",
+    "file": "src/free.rs",
+    "line": 128,
+    "name": "zip",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:151:chain",
+    "file": "src/free.rs",
+    "line": 151,
+    "name": "chain",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:171:cloned",
+    "file": "src/free.rs",
+    "line": 171,
+    "name": "cloned",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:188:fold",
+    "file": "src/free.rs",
+    "line": 188,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:205:all",
+    "file": "src/free.rs",
+    "line": 205,
+    "name": "all",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:222:any",
+    "file": "src/free.rs",
+    "line": 222,
+    "name": "any",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:239:max",
+    "file": "src/free.rs",
+    "line": 239,
+    "name": "max",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:256:min",
+    "file": "src/free.rs",
+    "line": 256,
+    "name": "min",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:274:join",
+    "file": "src/free.rs",
+    "line": 274,
+    "name": "join",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:293:sorted",
+    "file": "src/free.rs",
+    "line": 293,
+    "name": "sorted",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/free.rs:313:sorted_unstable",
+    "file": "src/free.rs",
+    "line": 313,
+    "name": "sorted_unstable",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/group_map.rs:12:into_group_map_with_hasher",
+    "file": "src/group_map.rs",
+    "line": 12,
+    "name": "into_group_map_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/group_map.rs:27:into_group_map_by_with_hasher",
+    "file": "src/group_map.rs",
+    "line": 27,
+    "name": "into_group_map_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:17:call_mut",
+    "file": "src/groupbylazy.rs",
+    "line": 17,
+    "name": "call_mut",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:32:new",
+    "file": "src/groupbylazy.rs",
+    "line": 32,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:44:call_mut",
+    "file": "src/groupbylazy.rs",
+    "line": 44,
+    "name": "call_mut",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:109:step",
+    "file": "src/groupbylazy.rs",
+    "line": 109,
+    "name": "step",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:132:lookup_buffer",
+    "file": "src/groupbylazy.rs",
+    "line": 132,
+    "name": "lookup_buffer",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:170:next_element",
+    "file": "src/groupbylazy.rs",
+    "line": 170,
+    "name": "next_element",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:182:step_buffering",
+    "file": "src/groupbylazy.rs",
+    "line": 182,
+    "name": "step_buffering",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:223:push_next_group",
+    "file": "src/groupbylazy.rs",
+    "line": 223,
+    "name": "push_next_group",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:239:step_current",
+    "file": "src/groupbylazy.rs",
+    "line": 239,
+    "name": "step_current",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:267:group_key",
+    "file": "src/groupbylazy.rs",
+    "line": 267,
+    "name": "group_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:294:drop_group",
+    "file": "src/groupbylazy.rs",
+    "line": 294,
+    "name": "drop_group",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:340:new",
+    "file": "src/groupbylazy.rs",
+    "line": 340,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:367:step",
+    "file": "src/groupbylazy.rs",
+    "line": 367,
+    "name": "step",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:376:drop_group",
+    "file": "src/groupbylazy.rs",
+    "line": 376,
+    "name": "drop_group",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:391:into_iter",
+    "file": "src/groupbylazy.rs",
+    "line": 391,
+    "name": "into_iter",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:432:next",
+    "file": "src/groupbylazy.rs",
+    "line": 432,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:470:drop",
+    "file": "src/groupbylazy.rs",
+    "line": 470,
+    "name": "drop",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:493:next",
+    "file": "src/groupbylazy.rs",
+    "line": 493,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:504:new_chunks",
+    "file": "src/groupbylazy.rs",
+    "line": 504,
+    "name": "new_chunks",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:570:step",
+    "file": "src/groupbylazy.rs",
+    "line": 570,
+    "name": "step",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:575:drop_group",
+    "file": "src/groupbylazy.rs",
+    "line": 575,
+    "name": "drop_group",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:588:into_iter",
+    "file": "src/groupbylazy.rs",
+    "line": 588,
+    "name": "into_iter",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:624:next",
+    "file": "src/groupbylazy.rs",
+    "line": 624,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:655:drop",
+    "file": "src/groupbylazy.rs",
+    "line": 655,
+    "name": "drop",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/groupbylazy.rs:667:next",
+    "file": "src/groupbylazy.rs",
+    "line": 667,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:24:call",
+    "file": "src/grouping_map.rs",
+    "line": 24,
+    "name": "call",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:29:new_map_for_grouping",
+    "file": "src/grouping_map.rs",
+    "line": 29,
+    "name": "new_map_for_grouping",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:40:new",
+    "file": "src/grouping_map.rs",
+    "line": 40,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:115:aggregate",
+    "file": "src/grouping_map.rs",
+    "line": 115,
+    "name": "aggregate",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:164:fold_with",
+    "file": "src/grouping_map.rs",
+    "line": 164,
+    "name": "fold_with",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:200:fold",
+    "file": "src/grouping_map.rs",
+    "line": 200,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:235:reduce",
+    "file": "src/grouping_map.rs",
+    "line": 235,
+    "name": "reduce",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:249:fold_first",
+    "file": "src/grouping_map.rs",
+    "line": 249,
+    "name": "fold_first",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:274:collect",
+    "file": "src/grouping_map.rs",
+    "line": 274,
+    "name": "collect",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:308:max",
+    "file": "src/grouping_map.rs",
+    "line": 308,
+    "name": "max",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:334:max_by",
+    "file": "src/grouping_map.rs",
+    "line": 334,
+    "name": "max_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:363:max_by_key",
+    "file": "src/grouping_map.rs",
+    "line": 363,
+    "name": "max_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:389:min",
+    "file": "src/grouping_map.rs",
+    "line": 389,
+    "name": "min",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:415:min_by",
+    "file": "src/grouping_map.rs",
+    "line": 415,
+    "name": "min_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:444:min_by_key",
+    "file": "src/grouping_map.rs",
+    "line": 444,
+    "name": "min_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:479:minmax",
+    "file": "src/grouping_map.rs",
+    "line": 479,
+    "name": "minmax",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:509:minmax_by",
+    "file": "src/grouping_map.rs",
+    "line": 509,
+    "name": "minmax_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:560:minmax_by_key",
+    "file": "src/grouping_map.rs",
+    "line": 560,
+    "name": "minmax_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:587:sum",
+    "file": "src/grouping_map.rs",
+    "line": 587,
+    "name": "sum",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/grouping_map.rs:613:product",
+    "file": "src/grouping_map.rs",
+    "line": 613,
+    "name": "product",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/heap.rs:6:heapify",
+    "file": "src/heap.rs",
+    "line": 6,
+    "name": "heapify",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/heap.rs:16:sift_down",
+    "file": "src/heap.rs",
+    "line": 16,
+    "name": "sift_down",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/impl_macros.rs:6:fmt",
+    "file": "src/impl_macros.rs",
+    "line": 6,
+    "name": "fmt",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/impl_macros.rs:19:clone",
+    "file": "src/impl_macros.rs",
+    "line": 19,
+    "name": "clone",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:12:generate",
+    "file": "src/intersperse.rs",
+    "line": 12,
+    "name": "generate",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:28:intersperse",
+    "file": "src/intersperse.rs",
+    "line": 28,
+    "name": "intersperse",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:36:generate",
+    "file": "src/intersperse.rs",
+    "line": 36,
+    "name": "generate",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:64:intersperse_with",
+    "file": "src/intersperse.rs",
+    "line": 64,
+    "name": "intersperse_with",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:82:next",
+    "file": "src/intersperse.rs",
+    "line": 82,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:104:size_hint",
+    "file": "src/intersperse.rs",
+    "line": 104,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/intersperse.rs:114:fold",
+    "file": "src/intersperse.rs",
+    "line": 114,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:42:index",
+    "file": "src/iter_index.rs",
+    "line": 42,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:53:index",
+    "file": "src/iter_index.rs",
+    "line": 53,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:71:index",
+    "file": "src/iter_index.rs",
+    "line": 71,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:82:index",
+    "file": "src/iter_index.rs",
+    "line": 82,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:94:index",
+    "file": "src/iter_index.rs",
+    "line": 94,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:105:index",
+    "file": "src/iter_index.rs",
+    "line": 105,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/iter_index.rs:110:get",
+    "file": "src/iter_index.rs",
+    "line": 110,
+    "name": "get",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/k_smallest.rs:6:k_smallest_general",
+    "file": "src/k_smallest.rs",
+    "line": 6,
+    "name": "k_smallest_general",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/k_smallest.rs:59:k_smallest_relaxed_general",
+    "file": "src/k_smallest.rs",
+    "line": 59,
+    "name": "k_smallest_relaxed_general",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/k_smallest.rs:100:key_to_cmp",
+    "file": "src/k_smallest.rs",
+    "line": 100,
+    "name": "key_to_cmp",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:30:new",
+    "file": "src/kmerge_impl.rs",
+    "line": 30,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:38:next",
+    "file": "src/kmerge_impl.rs",
+    "line": 38,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:47:size_hint",
+    "file": "src/kmerge_impl.rs",
+    "line": 47,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:76:kmerge_pred",
+    "file": "src/kmerge_impl.rs",
+    "line": 76,
+    "name": "kmerge_pred",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:82:kmerge_pred",
+    "file": "src/kmerge_impl.rs",
+    "line": 82,
+    "name": "kmerge_pred",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:100:kmerge",
+    "file": "src/kmerge_impl.rs",
+    "line": 100,
+    "name": "kmerge",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:136:kmerge_by",
+    "file": "src/kmerge_impl.rs",
+    "line": 136,
+    "name": "kmerge_by",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:169:next",
+    "file": "src/kmerge_impl.rs",
+    "line": 169,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/kmerge_impl.rs:185:size_hint",
+    "file": "src/kmerge_impl.rs",
+    "line": 185,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:17:new",
+    "file": "src/lazy_buffer.rs",
+    "line": 17,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "allocation/collection outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:24:len",
+    "file": "src/lazy_buffer.rs",
+    "line": 24,
+    "name": "len",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:28:size_hint",
+    "file": "src/lazy_buffer.rs",
+    "line": 28,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:32:count",
+    "file": "src/lazy_buffer.rs",
+    "line": 32,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:36:get_next",
+    "file": "src/lazy_buffer.rs",
+    "line": 36,
+    "name": "get_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:45:prefill",
+    "file": "src/lazy_buffer.rs",
+    "line": 45,
+    "name": "prefill",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:59:get_at",
+    "file": "src/lazy_buffer.rs",
+    "line": 59,
+    "name": "get_at",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lazy_buffer.rs:76:index",
+    "file": "src/lazy_buffer.rs",
+    "line": 76,
+    "name": "index",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:477:interleave",
+    "file": "src/lib.rs",
+    "line": 477,
+    "name": "interleave",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:496:interleave_shortest",
+    "file": "src/lib.rs",
+    "line": 496,
+    "name": "interleave_shortest",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:516:intersperse",
+    "file": "src/lib.rs",
+    "line": 516,
+    "name": "intersperse",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:538:intersperse_with",
+    "file": "src/lib.rs",
+    "line": 538,
+    "name": "intersperse_with",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:588:get",
+    "file": "src/lib.rs",
+    "line": 588,
+    "name": "get",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:623:zip_longest",
+    "file": "src/lib.rs",
+    "line": 623,
+    "name": "zip_longest",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:659:zip_eq",
+    "file": "src/lib.rs",
+    "line": 659,
+    "name": "zip_eq",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:689:batching",
+    "file": "src/lib.rs",
+    "line": 689,
+    "name": "batching",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:732:chunk_by",
+    "file": "src/lib.rs",
+    "line": 732,
+    "name": "chunk_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:744:group_by",
+    "file": "src/lib.rs",
+    "line": 744,
+    "name": "group_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:790:chunks",
+    "file": "src/lib.rs",
+    "line": 790,
+    "name": "chunks",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:831:tuple_windows",
+    "file": "src/lib.rs",
+    "line": 831,
+    "name": "tuple_windows",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:867:circular_tuple_windows",
+    "file": "src/lib.rs",
+    "line": 867,
+    "name": "circular_tuple_windows",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:906:tuples",
+    "file": "src/lib.rs",
+    "line": 906,
+    "name": "tuples",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:952:array_windows",
+    "file": "src/lib.rs",
+    "line": 952,
+    "name": "array_windows",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1026:circular_array_windows",
+    "file": "src/lib.rs",
+    "line": 1026,
+    "name": "circular_array_windows",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1052:tee",
+    "file": "src/lib.rs",
+    "line": 1052,
+    "name": "tee",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1070:map_into",
+    "file": "src/lib.rs",
+    "line": 1070,
+    "name": "map_into",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1089:map_ok",
+    "file": "src/lib.rs",
+    "line": 1089,
+    "name": "map_ok",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1108:filter_ok",
+    "file": "src/lib.rs",
+    "line": 1108,
+    "name": "filter_ok",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1127:filter_map_ok",
+    "file": "src/lib.rs",
+    "line": 1127,
+    "name": "filter_map_ok",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1153:flatten_ok",
+    "file": "src/lib.rs",
+    "line": 1153,
+    "name": "flatten_ok",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1191:process_results",
+    "file": "src/lib.rs",
+    "line": 1191,
+    "name": "process_results",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1213:merge",
+    "file": "src/lib.rs",
+    "line": 1213,
+    "name": "merge",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1237:merge_by",
+    "file": "src/lib.rs",
+    "line": 1237,
+    "name": "merge_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1307:merge_join_by",
+    "file": "src/lib.rs",
+    "line": 1307,
+    "name": "merge_join_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1334:kmerge",
+    "file": "src/lib.rs",
+    "line": 1334,
+    "name": "kmerge",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1364:kmerge_by",
+    "file": "src/lib.rs",
+    "line": 1364,
+    "name": "kmerge_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1384:cartesian_product",
+    "file": "src/lib.rs",
+    "line": 1384,
+    "name": "cartesian_product",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1431:multi_cartesian_product",
+    "file": "src/lib.rs",
+    "line": 1431,
+    "name": "multi_cartesian_product",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1469:coalesce",
+    "file": "src/lib.rs",
+    "line": 1469,
+    "name": "coalesce",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1491:dedup",
+    "file": "src/lib.rs",
+    "line": 1491,
+    "name": "dedup",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1514:dedup_by",
+    "file": "src/lib.rs",
+    "line": 1514,
+    "name": "dedup_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1536:dedup_by_key",
+    "file": "src/lib.rs",
+    "line": 1536,
+    "name": "dedup_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1560:dedup_with_count",
+    "file": "src/lib.rs",
+    "line": 1560,
+    "name": "dedup_with_count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1583:dedup_by_with_count",
+    "file": "src/lib.rs",
+    "line": 1583,
+    "name": "dedup_by_with_count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1606:duplicates",
+    "file": "src/lib.rs",
+    "line": 1606,
+    "name": "duplicates",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1631:duplicates_with_hasher",
+    "file": "src/lib.rs",
+    "line": 1631,
+    "name": "duplicates_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1658:duplicates_by",
+    "file": "src/lib.rs",
+    "line": 1658,
+    "name": "duplicates_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1684:duplicates_by_with_hasher",
+    "file": "src/lib.rs",
+    "line": 1684,
+    "name": "duplicates_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1717:unique",
+    "file": "src/lib.rs",
+    "line": 1717,
+    "name": "unique",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1742:unique_with_hasher",
+    "file": "src/lib.rs",
+    "line": 1742,
+    "name": "unique_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1770:unique_by",
+    "file": "src/lib.rs",
+    "line": 1770,
+    "name": "unique_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1796:unique_by_with_hasher",
+    "file": "src/lib.rs",
+    "line": 1796,
+    "name": "unique_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1818:peeking_take_while",
+    "file": "src/lib.rs",
+    "line": 1818,
+    "name": "peeking_take_while",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1843:take_while_ref",
+    "file": "src/lib.rs",
+    "line": 1843,
+    "name": "take_while_ref",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1912:take_while_inclusive",
+    "file": "src/lib.rs",
+    "line": 1912,
+    "name": "take_while_inclusive",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1935:while_some",
+    "file": "src/lib.rs",
+    "line": 1935,
+    "name": "while_some",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:1981:tuple_combinations",
+    "file": "src/lib.rs",
+    "line": 1981,
+    "name": "tuple_combinations",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2029:array_combinations",
+    "file": "src/lib.rs",
+    "line": 2029,
+    "name": "array_combinations",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2072:combinations",
+    "file": "src/lib.rs",
+    "line": 2072,
+    "name": "combinations",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2100:combinations_with_replacement",
+    "file": "src/lib.rs",
+    "line": 2100,
+    "name": "combinations_with_replacement",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2127:array_combinations_with_replacement",
+    "file": "src/lib.rs",
+    "line": 2127,
+    "name": "array_combinations_with_replacement",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2177:permutations",
+    "file": "src/lib.rs",
+    "line": 2177,
+    "name": "permutations",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2214:powerset",
+    "file": "src/lib.rs",
+    "line": 2214,
+    "name": "powerset",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2239:pad_using",
+    "file": "src/lib.rs",
+    "line": 2239,
+    "name": "pad_using",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2273:with_position",
+    "file": "src/lib.rs",
+    "line": 2273,
+    "name": "with_position",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2293:positions",
+    "file": "src/lib.rs",
+    "line": 2293,
+    "name": "positions",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2311:update",
+    "file": "src/lib.rs",
+    "line": 2311,
+    "name": "update",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2377:next_tuple",
+    "file": "src/lib.rs",
+    "line": 2377,
+    "name": "next_tuple",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2403:collect_tuple",
+    "file": "src/lib.rs",
+    "line": 2403,
+    "name": "collect_tuple",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2427:find_position",
+    "file": "src/lib.rs",
+    "line": 2427,
+    "name": "find_position",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2454:find_or_last",
+    "file": "src/lib.rs",
+    "line": 2454,
+    "name": "find_or_last",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2491:find_or_first",
+    "file": "src/lib.rs",
+    "line": 2491,
+    "name": "find_or_first",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2528:contains",
+    "file": "src/lib.rs",
+    "line": 2528,
+    "name": "contains",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2553:all_equal",
+    "file": "src/lib.rs",
+    "line": 2553,
+    "name": "all_equal",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2582:all_equal_value",
+    "file": "src/lib.rs",
+    "line": 2582,
+    "name": "all_equal_value",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2612:all_unique",
+    "file": "src/lib.rs",
+    "line": 2612,
+    "name": "all_unique",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2636:all_unique_with_hasher",
+    "file": "src/lib.rs",
+    "line": 2636,
+    "name": "all_unique_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2661:dropping",
+    "file": "src/lib.rs",
+    "line": 2661,
+    "name": "dropping",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2686:dropping_back",
+    "file": "src/lib.rs",
+    "line": 2686,
+    "name": "dropping_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2709:concat",
+    "file": "src/lib.rs",
+    "line": 2709,
+    "name": "concat",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2722:collect_vec",
+    "file": "src/lib.rs",
+    "line": 2722,
+    "name": "collect_vec",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2752:try_collect",
+    "file": "src/lib.rs",
+    "line": 2752,
+    "name": "try_collect",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2776:set_from",
+    "file": "src/lib.rs",
+    "line": 2776,
+    "name": "set_from",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2798:join",
+    "file": "src/lib.rs",
+    "line": 2798,
+    "name": "join",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2833:format",
+    "file": "src/lib.rs",
+    "line": 2833,
+    "name": "format",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2872:format_with",
+    "file": "src/lib.rs",
+    "line": 2872,
+    "name": "format_with",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2925:fold_ok",
+    "file": "src/lib.rs",
+    "line": 2925,
+    "name": "fold_ok",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2955:fold_options",
+    "file": "src/lib.rs",
+    "line": 2955,
+    "name": "fold_options",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:2982:fold1",
+    "file": "src/lib.rs",
+    "line": 2982,
+    "name": "fold1",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3079:tree_reduce",
+    "file": "src/lib.rs",
+    "line": 3079,
+    "name": "tree_reduce",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3086:inner0",
+    "file": "src/lib.rs",
+    "line": 3086,
+    "name": "inner0",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/lib.rs:3108:inner",
+    "file": "src/lib.rs",
+    "line": 3108,
+    "name": "inner",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/lib.rs:3144:tree_fold1",
+    "file": "src/lib.rs",
+    "line": 3144,
+    "name": "tree_fold1",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3192:fold_while",
+    "file": "src/lib.rs",
+    "line": 3192,
+    "name": "fold_while",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3235:sum1",
+    "file": "src/lib.rs",
+    "line": 3235,
+    "name": "sum1",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3263:product1",
+    "file": "src/lib.rs",
+    "line": 3263,
+    "name": "product1",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3291:sorted_unstable",
+    "file": "src/lib.rs",
+    "line": 3291,
+    "name": "sorted_unstable",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3329:sorted_unstable_by",
+    "file": "src/lib.rs",
+    "line": 3329,
+    "name": "sorted_unstable_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3365:sorted_unstable_by_key",
+    "file": "src/lib.rs",
+    "line": 3365,
+    "name": "sorted_unstable_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3396:sorted",
+    "file": "src/lib.rs",
+    "line": 3396,
+    "name": "sorted",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3434:sorted_by",
+    "file": "src/lib.rs",
+    "line": 3434,
+    "name": "sorted_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3470:sorted_by_key",
+    "file": "src/lib.rs",
+    "line": 3470,
+    "name": "sorted_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3508:sorted_by_cached_key",
+    "file": "src/lib.rs",
+    "line": 3508,
+    "name": "sorted_by_cached_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3547:k_smallest",
+    "file": "src/lib.rs",
+    "line": 3547,
+    "name": "k_smallest",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3605:k_smallest_by",
+    "file": "src/lib.rs",
+    "line": 3605,
+    "name": "k_smallest_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3637:k_smallest_by_key",
+    "file": "src/lib.rs",
+    "line": 3637,
+    "name": "k_smallest_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3676:k_smallest_relaxed",
+    "file": "src/lib.rs",
+    "line": 3676,
+    "name": "k_smallest_relaxed",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3706:k_smallest_relaxed_by",
+    "file": "src/lib.rs",
+    "line": 3706,
+    "name": "k_smallest_relaxed_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3736:k_smallest_relaxed_by_key",
+    "file": "src/lib.rs",
+    "line": 3736,
+    "name": "k_smallest_relaxed_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3768:k_largest",
+    "file": "src/lib.rs",
+    "line": 3768,
+    "name": "k_largest",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3797:k_largest_by",
+    "file": "src/lib.rs",
+    "line": 3797,
+    "name": "k_largest_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3826:k_largest_by_key",
+    "file": "src/lib.rs",
+    "line": 3826,
+    "name": "k_largest_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3856:k_largest_relaxed",
+    "file": "src/lib.rs",
+    "line": 3856,
+    "name": "k_largest_relaxed",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3885:k_largest_relaxed_by",
+    "file": "src/lib.rs",
+    "line": 3885,
+    "name": "k_largest_relaxed_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3914:k_largest_relaxed_by_key",
+    "file": "src/lib.rs",
+    "line": 3914,
+    "name": "k_largest_relaxed_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:3948:tail",
+    "file": "src/lib.rs",
+    "line": 3948,
+    "name": "tail",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4005:partition_map",
+    "file": "src/lib.rs",
+    "line": 4005,
+    "name": "partition_map",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4038:partition_result",
+    "file": "src/lib.rs",
+    "line": 4038,
+    "name": "partition_result",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4067:into_group_map",
+    "file": "src/lib.rs",
+    "line": 4067,
+    "name": "into_group_map",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4095:into_group_map_with_hasher",
+    "file": "src/lib.rs",
+    "line": 4095,
+    "name": "into_group_map_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4132:into_group_map_by",
+    "file": "src/lib.rs",
+    "line": 4132,
+    "name": "into_group_map_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4172:into_group_map_by_with_hasher",
+    "file": "src/lib.rs",
+    "line": 4172,
+    "name": "into_group_map_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4196:into_grouping_map",
+    "file": "src/lib.rs",
+    "line": 4196,
+    "name": "into_grouping_map",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4209:into_grouping_map_with_hasher",
+    "file": "src/lib.rs",
+    "line": 4209,
+    "name": "into_grouping_map_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4227:into_grouping_map_by",
+    "file": "src/lib.rs",
+    "line": 4227,
+    "name": "into_grouping_map_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4244:into_grouping_map_by_with_hasher",
+    "file": "src/lib.rs",
+    "line": 4244,
+    "name": "into_grouping_map_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4284:min_set",
+    "file": "src/lib.rs",
+    "line": 4284,
+    "name": "min_set",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4317:min_set_by",
+    "file": "src/lib.rs",
+    "line": 4317,
+    "name": "min_set_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4349:min_set_by_key",
+    "file": "src/lib.rs",
+    "line": 4349,
+    "name": "min_set_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4381:max_set",
+    "file": "src/lib.rs",
+    "line": 4381,
+    "name": "max_set",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4414:max_set_by",
+    "file": "src/lib.rs",
+    "line": 4414,
+    "name": "max_set_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4446:max_set_by_key",
+    "file": "src/lib.rs",
+    "line": 4446,
+    "name": "max_set_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4507:minmax",
+    "file": "src/lib.rs",
+    "line": 4507,
+    "name": "minmax",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4547:minmax_by_key",
+    "file": "src/lib.rs",
+    "line": 4547,
+    "name": "minmax_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4585:minmax_by",
+    "file": "src/lib.rs",
+    "line": 4585,
+    "name": "minmax_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4612:position_max",
+    "file": "src/lib.rs",
+    "line": 4612,
+    "name": "position_max",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4642:position_max_by_key",
+    "file": "src/lib.rs",
+    "line": 4642,
+    "name": "position_max_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4671:position_max_by",
+    "file": "src/lib.rs",
+    "line": 4671,
+    "name": "position_max_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4700:position_min",
+    "file": "src/lib.rs",
+    "line": 4700,
+    "name": "position_min",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4730:position_min_by_key",
+    "file": "src/lib.rs",
+    "line": 4730,
+    "name": "position_min_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4759:position_min_by",
+    "file": "src/lib.rs",
+    "line": 4759,
+    "name": "position_min_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4811:position_minmax",
+    "file": "src/lib.rs",
+    "line": 4811,
+    "name": "position_minmax",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4858:position_minmax_by_key",
+    "file": "src/lib.rs",
+    "line": 4858,
+    "name": "position_minmax_by_key",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4898:position_minmax_by",
+    "file": "src/lib.rs",
+    "line": 4898,
+    "name": "position_minmax_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4929:exactly_one",
+    "file": "src/lib.rs",
+    "line": 4929,
+    "name": "exactly_one",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4962:at_most_one",
+    "file": "src/lib.rs",
+    "line": 4962,
+    "name": "at_most_one",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:4993:multipeek",
+    "file": "src/lib.rs",
+    "line": 4993,
+    "name": "multipeek",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5014:counts",
+    "file": "src/lib.rs",
+    "line": 5014,
+    "name": "counts",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5025:counts_with_hasher",
+    "file": "src/lib.rs",
+    "line": 5025,
+    "name": "counts_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5070:counts_by",
+    "file": "src/lib.rs",
+    "line": 5070,
+    "name": "counts_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5082:counts_by_with_hasher",
+    "file": "src/lib.rs",
+    "line": 5082,
+    "name": "counts_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5112:multiunzip",
+    "file": "src/lib.rs",
+    "line": 5112,
+    "name": "multiunzip",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5135:try_len",
+    "file": "src/lib.rs",
+    "line": 5135,
+    "name": "try_len",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5163:strip_prefix",
+    "file": "src/lib.rs",
+    "line": 5163,
+    "name": "strip_prefix",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5189:strip_prefix_by",
+    "file": "src/lib.rs",
+    "line": 5189,
+    "name": "strip_prefix_by",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5245:equal",
+    "file": "src/lib.rs",
+    "line": 5245,
+    "name": "equal",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/lib.rs:5266:assert_equal",
+    "file": "src/lib.rs",
+    "line": 5266,
+    "name": "assert_equal",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/lib.rs:5314:partition",
+    "file": "src/lib.rs",
+    "line": 5314,
+    "name": "partition",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/lib.rs:5347:into_inner",
+    "file": "src/lib.rs",
+    "line": 5347,
+    "name": "into_inner",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/lib.rs:5354:is_done",
+    "file": "src/lib.rs",
+    "line": 5354,
+    "name": "is_done",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:37:merge",
+    "file": "src/merge_join.rs",
+    "line": 37,
+    "name": "merge",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:63:merge_by_new",
+    "file": "src/merge_join.rs",
+    "line": 63,
+    "name": "merge_by_new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:78:merge_join_by",
+    "file": "src/merge_join.rs",
+    "line": 78,
+    "name": "merge_join_by",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:125:left",
+    "file": "src/merge_join.rs",
+    "line": 125,
+    "name": "left",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:128:right",
+    "file": "src/merge_join.rs",
+    "line": 128,
+    "name": "right",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:131:merge",
+    "file": "src/merge_join.rs",
+    "line": 131,
+    "name": "merge",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:138:size_hint",
+    "file": "src/merge_join.rs",
+    "line": 138,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:152:left",
+    "file": "src/merge_join.rs",
+    "line": 152,
+    "name": "left",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:155:right",
+    "file": "src/merge_join.rs",
+    "line": 155,
+    "name": "right",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:158:merge",
+    "file": "src/merge_join.rs",
+    "line": 158,
+    "name": "merge",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:165:size_hint",
+    "file": "src/merge_join.rs",
+    "line": 165,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:173:left",
+    "file": "src/merge_join.rs",
+    "line": 173,
+    "name": "left",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:176:right",
+    "file": "src/merge_join.rs",
+    "line": 176,
+    "name": "right",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:179:merge",
+    "file": "src/merge_join.rs",
+    "line": 179,
+    "name": "merge",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:186:size_hint",
+    "file": "src/merge_join.rs",
+    "line": 186,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:194:left",
+    "file": "src/merge_join.rs",
+    "line": 194,
+    "name": "left",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:197:right",
+    "file": "src/merge_join.rs",
+    "line": 197,
+    "name": "right",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:200:merge",
+    "file": "src/merge_join.rs",
+    "line": 200,
+    "name": "merge",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:207:size_hint",
+    "file": "src/merge_join.rs",
+    "line": 207,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/merge_join.rs:242:next",
+    "file": "src/merge_join.rs",
+    "line": 242,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:264:fold",
+    "file": "src/merge_join.rs",
+    "line": 264,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:311:size_hint",
+    "file": "src/merge_join.rs",
+    "line": 311,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/merge_join.rs:315:nth",
+    "file": "src/merge_join.rs",
+    "line": 315,
+    "name": "nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/minmax.rs:38:into_option",
+    "file": "src/minmax.rs",
+    "line": 38,
+    "name": "into_option",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/minmax.rs:48:minmax_impl",
+    "file": "src/minmax.rs",
+    "line": 48,
+    "name": "minmax_impl",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:24:multipeek",
+    "file": "src/multipeek_impl.rs",
+    "line": 24,
+    "name": "multipeek",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:40:reset_peek",
+    "file": "src/multipeek_impl.rs",
+    "line": 40,
+    "name": "reset_peek",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:50:peek",
+    "file": "src/multipeek_impl.rs",
+    "line": 50,
+    "name": "peek",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:68:peeking_next",
+    "file": "src/multipeek_impl.rs",
+    "line": 68,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:93:next",
+    "file": "src/multipeek_impl.rs",
+    "line": 93,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:98:size_hint",
+    "file": "src/multipeek_impl.rs",
+    "line": 98,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/multipeek_impl.rs:102:fold",
+    "file": "src/multipeek_impl.rs",
+    "line": 102,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/next_array.rs:18:new",
+    "file": "src/next_array.rs",
+    "line": 18,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/next_array.rs:32:push",
+    "file": "src/next_array.rs",
+    "line": 32,
+    "name": "push",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/next_array.rs:92:as_mut",
+    "file": "src/next_array.rs",
+    "line": 92,
+    "name": "as_mut",
+    "status": "blocked",
+    "blocked_reason": "unsafe code outside subset"
+  },
+  {
+    "id": "src/next_array.rs:108:drop",
+    "file": "src/next_array.rs",
+    "line": 108,
+    "name": "drop",
+    "status": "blocked",
+    "blocked_reason": "unsafe code outside subset"
+  },
+  {
+    "id": "src/next_array.rs:128:slice_assume_init_mut",
+    "file": "src/next_array.rs",
+    "line": 128,
+    "name": "slice_assume_init_mut",
+    "status": "blocked",
+    "blocked_reason": "unsafe code outside subset"
+  },
+  {
+    "id": "src/next_array.rs:153:zero_len_take",
+    "file": "src/next_array.rs",
+    "line": 153,
+    "name": "zero_len_take",
+    "status": "blocked",
+    "blocked_reason": "test-only body"
+  },
+  {
+    "id": "src/next_array.rs:161:zero_len_push",
+    "file": "src/next_array.rs",
+    "line": 161,
+    "name": "zero_len_push",
+    "status": "blocked",
+    "blocked_reason": "test-only body"
+  },
+  {
+    "id": "src/next_array.rs:167:push_4",
+    "file": "src/next_array.rs",
+    "line": 167,
+    "name": "push_4",
+    "status": "blocked",
+    "blocked_reason": "test-only body"
+  },
+  {
+    "id": "src/next_array.rs:185:tracked_drop",
+    "file": "src/next_array.rs",
+    "line": 185,
+    "name": "tracked_drop",
+    "status": "blocked",
+    "blocked_reason": "test-only body"
+  },
+  {
+    "id": "src/next_array.rs:195:drop",
+    "file": "src/next_array.rs",
+    "line": 195,
+    "name": "drop",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/pad_tail.rs:33:pad_using",
+    "file": "src/pad_tail.rs",
+    "line": 33,
+    "name": "pad_using",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/pad_tail.rs:55:next",
+    "file": "src/pad_tail.rs",
+    "line": 55,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/pad_tail.rs:70:size_hint",
+    "file": "src/pad_tail.rs",
+    "line": 70,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/pad_tail.rs:86:fold",
+    "file": "src/pad_tail.rs",
+    "line": 86,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/pad_tail.rs:106:next_back",
+    "file": "src/pad_tail.rs",
+    "line": 106,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:24:peek_nth",
+    "file": "src/peek_nth.rs",
+    "line": 24,
+    "name": "peek_nth",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:39:peek",
+    "file": "src/peek_nth.rs",
+    "line": 39,
+    "name": "peek",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:44:peek_mut",
+    "file": "src/peek_nth.rs",
+    "line": 44,
+    "name": "peek_mut",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:71:peek_nth",
+    "file": "src/peek_nth.rs",
+    "line": 71,
+    "name": "peek_nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:112:peek_nth_mut",
+    "file": "src/peek_nth.rs",
+    "line": 112,
+    "name": "peek_nth_mut",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:121:next_if",
+    "file": "src/peek_nth.rs",
+    "line": 121,
+    "name": "next_if",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:133:next_if_eq",
+    "file": "src/peek_nth.rs",
+    "line": 133,
+    "name": "next_if_eq",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:148:next",
+    "file": "src/peek_nth.rs",
+    "line": 148,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:152:size_hint",
+    "file": "src/peek_nth.rs",
+    "line": 152,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:156:fold",
+    "file": "src/peek_nth.rs",
+    "line": 156,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peek_nth.rs:171:peeking_next",
+    "file": "src/peek_nth.rs",
+    "line": 171,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:29:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 29,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:41:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 41,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:58:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 58,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:79:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 79,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:97:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 97,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:110:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 110,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:123:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 123,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:135:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 135,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:147:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 147,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:180:peeking_take_while",
+    "file": "src/peeking_take_while.rs",
+    "line": 180,
+    "name": "peeking_take_while",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:193:next",
+    "file": "src/peeking_take_while.rs",
+    "line": 193,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:197:size_hint",
+    "file": "src/peeking_take_while.rs",
+    "line": 197,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:207:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 207,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/peeking_take_while.rs:221:peeking_next",
+    "file": "src/peeking_take_while.rs",
+    "line": 221,
+    "name": "peeking_next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/permutations.rs:52:permutations",
+    "file": "src/permutations.rs",
+    "line": 52,
+    "name": "permutations",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/permutations.rs:66:next",
+    "file": "src/permutations.rs",
+    "line": 66,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/permutations.rs:119:count",
+    "file": "src/permutations.rs",
+    "line": 119,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/permutations.rs:125:size_hint",
+    "file": "src/permutations.rs",
+    "line": 125,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/permutations.rs:140:advance",
+    "file": "src/permutations.rs",
+    "line": 140,
+    "name": "advance",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/permutations.rs:159:size_hint_for",
+    "file": "src/permutations.rs",
+    "line": 159,
+    "name": "size_hint_for",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:35:powerset",
+    "file": "src/powerset.rs",
+    "line": 35,
+    "name": "powerset",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/powerset.rs:47:increment_k",
+    "file": "src/powerset.rs",
+    "line": 47,
+    "name": "increment_k",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:64:next",
+    "file": "src/powerset.rs",
+    "line": 64,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:74:nth",
+    "file": "src/powerset.rs",
+    "line": 74,
+    "name": "nth",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:88:size_hint",
+    "file": "src/powerset.rs",
+    "line": 88,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:97:count",
+    "file": "src/powerset.rs",
+    "line": 97,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:103:fold",
+    "file": "src/powerset.rs",
+    "line": 103,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/powerset.rs:129:remaining_for",
+    "file": "src/powerset.rs",
+    "line": 129,
+    "name": "remaining_for",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:18:next_body",
+    "file": "src/process_results_impl.rs",
+    "line": 18,
+    "name": "next_body",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:36:next",
+    "file": "src/process_results_impl.rs",
+    "line": 36,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:41:size_hint",
+    "file": "src/process_results_impl.rs",
+    "line": 41,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:45:fold",
+    "file": "src/process_results_impl.rs",
+    "line": 45,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:68:next_back",
+    "file": "src/process_results_impl.rs",
+    "line": 68,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:73:rfold",
+    "file": "src/process_results_impl.rs",
+    "line": 73,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/process_results_impl.rs:94:process_results",
+    "file": "src/process_results_impl.rs",
+    "line": 94,
+    "name": "process_results",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/put_back_n_impl.rs:20:put_back_n",
+    "file": "src/put_back_n_impl.rs",
+    "line": 20,
+    "name": "put_back_n",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/put_back_n_impl.rs:47:put_back",
+    "file": "src/put_back_n_impl.rs",
+    "line": 47,
+    "name": "put_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/put_back_n_impl.rs:55:next",
+    "file": "src/put_back_n_impl.rs",
+    "line": 55,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/put_back_n_impl.rs:60:size_hint",
+    "file": "src/put_back_n_impl.rs",
+    "line": 60,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/put_back_n_impl.rs:64:fold",
+    "file": "src/put_back_n_impl.rs",
+    "line": 64,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/rciter_impl.rs:47:rciter",
+    "file": "src/rciter_impl.rs",
+    "line": 47,
+    "name": "rciter",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/rciter_impl.rs:66:next",
+    "file": "src/rciter_impl.rs",
+    "line": 66,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/rciter_impl.rs:71:size_hint",
+    "file": "src/rciter_impl.rs",
+    "line": 71,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/rciter_impl.rs:84:next_back",
+    "file": "src/rciter_impl.rs",
+    "line": 84,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/rciter_impl.rs:97:into_iter",
+    "file": "src/rciter_impl.rs",
+    "line": 97,
+    "name": "into_iter",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/repeatn.rs:14:repeat_n",
+    "file": "src/repeatn.rs",
+    "line": 14,
+    "name": "repeat_n",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/repeatn.rs:34:next",
+    "file": "src/repeatn.rs",
+    "line": 34,
+    "name": "next",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/repeatn.rs:44:size_hint",
+    "file": "src/repeatn.rs",
+    "line": 44,
+    "name": "size_hint",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/repeatn.rs:48:fold",
+    "file": "src/repeatn.rs",
+    "line": 48,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/repeatn.rs:68:next_back",
+    "file": "src/repeatn.rs",
+    "line": 68,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/repeatn.rs:73:rfold",
+    "file": "src/repeatn.rs",
+    "line": 73,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/size_hint.rs:10:add",
+    "file": "src/size_hint.rs",
+    "line": 10,
+    "name": "add",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/size_hint.rs:22:add_scalar",
+    "file": "src/size_hint.rs",
+    "line": 22,
+    "name": "add_scalar",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/size_hint.rs:31:sub_scalar",
+    "file": "src/size_hint.rs",
+    "line": 31,
+    "name": "sub_scalar",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/size_hint.rs:40:mul",
+    "file": "src/size_hint.rs",
+    "line": 40,
+    "name": "mul",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/size_hint.rs:52:max",
+    "file": "src/size_hint.rs",
+    "line": 52,
+    "name": "max",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/size_hint.rs:68:min",
+    "file": "src/size_hint.rs",
+    "line": 68,
+    "name": "min",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/size_hint.rs:81:mul_size_hints",
+    "file": "src/size_hint.rs",
+    "line": 81,
+    "name": "mul_size_hints",
+    "status": "blocked",
+    "blocked_reason": "test-only body"
+  },
+  {
+    "id": "src/sources.rs:48:unfold",
+    "file": "src/sources.rs",
+    "line": 48,
+    "name": "unfold",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/sources.rs:85:next",
+    "file": "src/sources.rs",
+    "line": 85,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/sources.rs:115:next",
+    "file": "src/sources.rs",
+    "line": 115,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/sources.rs:121:size_hint",
+    "file": "src/sources.rs",
+    "line": 121,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/sources.rs:145:iterate",
+    "file": "src/sources.rs",
+    "line": 145,
+    "name": "iterate",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/take_while_inclusive.rs:24:new",
+    "file": "src/take_while_inclusive.rs",
+    "line": 24,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/take_while_inclusive.rs:47:next",
+    "file": "src/take_while_inclusive.rs",
+    "line": 47,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/take_while_inclusive.rs:60:size_hint",
+    "file": "src/take_while_inclusive.rs",
+    "line": 60,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/take_while_inclusive.rs:68:fold",
+    "file": "src/take_while_inclusive.rs",
+    "line": 68,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tee.rs:29:new",
+    "file": "src/tee.rs",
+    "line": 29,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tee.rs:55:next",
+    "file": "src/tee.rs",
+    "line": 55,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tee.rs:75:size_hint",
+    "file": "src/tee.rs",
+    "line": 75,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:36:new",
+    "file": "src/tuple_impl.rs",
+    "line": 36,
+    "name": "new",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:47:next",
+    "file": "src/tuple_impl.rs",
+    "line": 47,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:57:size_hint",
+    "file": "src/tuple_impl.rs",
+    "line": 57,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:88:tuples",
+    "file": "src/tuple_impl.rs",
+    "line": 88,
+    "name": "tuples",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:106:next",
+    "file": "src/tuple_impl.rs",
+    "line": 106,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:110:size_hint",
+    "file": "src/tuple_impl.rs",
+    "line": 110,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:128:add_then_div",
+    "file": "src/tuple_impl.rs",
+    "line": 128,
+    "name": "add_then_div",
+    "status": "blocked",
+    "blocked_reason": "macro invocation in body (unreviewed macros excluded)"
+  },
+  {
+    "id": "src/tuple_impl.rs:155:into_buffer",
+    "file": "src/tuple_impl.rs",
+    "line": 155,
+    "name": "into_buffer",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:176:tuple_windows",
+    "file": "src/tuple_impl.rs",
+    "line": 176,
+    "name": "tuple_windows",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:193:next",
+    "file": "src/tuple_impl.rs",
+    "line": 193,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:212:size_hint",
+    "file": "src/tuple_impl.rs",
+    "line": 212,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:256:circular_tuple_windows",
+    "file": "src/tuple_impl.rs",
+    "line": 256,
+    "name": "circular_tuple_windows",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:276:next",
+    "file": "src/tuple_impl.rs",
+    "line": 276,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:285:size_hint",
+    "file": "src/tuple_impl.rs",
+    "line": 285,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:310:buffer_len",
+    "file": "src/tuple_impl.rs",
+    "line": 310,
+    "name": "buffer_len",
+    "status": "blocked",
+    "blocked_reason": "outside documented pure-arithmetic subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:345:collect_from_iter",
+    "file": "src/tuple_impl.rs",
+    "line": 345,
+    "name": "collect_from_iter",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:374:collect_from_iter_no_buf",
+    "file": "src/tuple_impl.rs",
+    "line": 374,
+    "name": "collect_from_iter_no_buf",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/tuple_impl.rs:384:num_items",
+    "file": "src/tuple_impl.rs",
+    "line": 384,
+    "name": "num_items",
+    "status": "blocked",
+    "blocked_reason": "macro invocation in body (unreviewed macros excluded)"
+  },
+  {
+    "id": "src/tuple_impl.rs:389:left_shift_push",
+    "file": "src/tuple_impl.rs",
+    "line": 389,
+    "name": "left_shift_push",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:36:unique_by_with_hasher",
+    "file": "src/unique_impl.rs",
+    "line": 36,
+    "name": "unique_by_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:51:count_new_keys",
+    "file": "src/unique_impl.rs",
+    "line": 51,
+    "name": "count_new_keys",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:72:next",
+    "file": "src/unique_impl.rs",
+    "line": 72,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:78:size_hint",
+    "file": "src/unique_impl.rs",
+    "line": 78,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:83:count",
+    "file": "src/unique_impl.rs",
+    "line": 83,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:96:next_back",
+    "file": "src/unique_impl.rs",
+    "line": 96,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:119:next",
+    "file": "src/unique_impl.rs",
+    "line": 119,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:132:size_hint",
+    "file": "src/unique_impl.rs",
+    "line": 132,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:137:count",
+    "file": "src/unique_impl.rs",
+    "line": 137,
+    "name": "count",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:148:next_back",
+    "file": "src/unique_impl.rs",
+    "line": 148,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/unique_impl.rs:192:unique_with_hasher",
+    "file": "src/unique_impl.rs",
+    "line": 192,
+    "name": "unique_with_hasher",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/unziptuple.rs:21:multiunzip",
+    "file": "src/unziptuple.rs",
+    "line": 21,
+    "name": "multiunzip",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/unziptuple.rs:41:multiunzip",
+    "file": "src/unziptuple.rs",
+    "line": 41,
+    "name": "multiunzip",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/with_position.rs:35:with_position",
+    "file": "src/with_position.rs",
+    "line": 35,
+    "name": "with_position",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/with_position.rs:59:is_exactly_one",
+    "file": "src/with_position.rs",
+    "line": 59,
+    "name": "is_exactly_one",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/with_position.rs:64:is_middle",
+    "file": "src/with_position.rs",
+    "line": 64,
+    "name": "is_middle",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/with_position.rs:69:is_first",
+    "file": "src/with_position.rs",
+    "line": 69,
+    "name": "is_first",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/with_position.rs:74:is_last",
+    "file": "src/with_position.rs",
+    "line": 74,
+    "name": "is_last",
+    "status": "supported",
+    "blocked_reason": null
+  },
+  {
+    "id": "src/with_position.rs:82:next",
+    "file": "src/with_position.rs",
+    "line": 82,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/with_position.rs:92:size_hint",
+    "file": "src/with_position.rs",
+    "line": 92,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/with_position.rs:96:fold",
+    "file": "src/with_position.rs",
+    "line": 96,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_eq_impl.rs:27:zip_eq",
+    "file": "src/zip_eq_impl.rs",
+    "line": 27,
+    "name": "zip_eq",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/zip_eq_impl.rs:46:next",
+    "file": "src/zip_eq_impl.rs",
+    "line": 46,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_eq_impl.rs:56:size_hint",
+    "file": "src/zip_eq_impl.rs",
+    "line": 56,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_eq_impl.rs:66:next_back",
+    "file": "src/zip_eq_impl.rs",
+    "line": 66,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_longest.rs:24:zip_longest",
+    "file": "src/zip_longest.rs",
+    "line": 24,
+    "name": "zip_longest",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/zip_longest.rs:43:next",
+    "file": "src/zip_longest.rs",
+    "line": 43,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_longest.rs:53:size_hint",
+    "file": "src/zip_longest.rs",
+    "line": 53,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_longest.rs:58:fold",
+    "file": "src/zip_longest.rs",
+    "line": 58,
+    "name": "fold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_longest.rs:81:next_back",
+    "file": "src/zip_longest.rs",
+    "line": 81,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/zip_longest.rs:95:rfold",
+    "file": "src/zip_longest.rs",
+    "line": 95,
+    "name": "rfold",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/ziptuple.rs:39:multizip",
+    "file": "src/ziptuple.rs",
+    "line": 39,
+    "name": "multizip",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/ziptuple.rs:50:from",
+    "file": "src/ziptuple.rs",
+    "line": 50,
+    "name": "from",
+    "status": "blocked",
+    "blocked_reason": "generic type parameters outside subset"
+  },
+  {
+    "id": "src/ziptuple.rs:66:next",
+    "file": "src/ziptuple.rs",
+    "line": 66,
+    "name": "next",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/ziptuple.rs:82:size_hint",
+    "file": "src/ziptuple.rs",
+    "line": 82,
+    "name": "size_hint",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  },
+  {
+    "id": "src/ziptuple.rs:107:next_back",
+    "file": "src/ziptuple.rs",
+    "line": 107,
+    "name": "next_back",
+    "status": "blocked",
+    "blocked_reason": "method on generic iterator/state outside subset"
+  }
+]
