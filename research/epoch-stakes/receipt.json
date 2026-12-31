@@ -85,6 +85,22 @@
           "sha256": "1e867eee64aafd9ff8daee1b054a2828aae0563f56ccded65bca622e74c14089"
         },
         {
+          "path": "research/epoch-stakes/epoch_stakes/observer_runner.py",
+          "sha256": "cf4d87c690b6d70b90a50b26de767287891efcacd4cc73fb5622588a3bcbe53c"
+        },
+        {
+          "path": "research/epoch-stakes/diff_cli.py",
+          "sha256": "085732e01e89edc0b5829d3f459abb8d05a27039b051c1ff71319c5f4c6a1285"
+        },
+        {
+          "path": "research/epoch-stakes/rust_diff/Cargo.toml",
+          "sha256": "7564038329054914bc7aff9169ce9ef3c96d4ec155d11867283ac24764a446db"
+        },
+        {
+          "path": "research/epoch-stakes/rust_diff/src/main.rs",
+          "sha256": "bb9274266f369837139acb48627c7773ea9db597dc5a3a7e4dc323ccdc620674"
+        },
+        {
           "path": "research/epoch-stakes/lean/lean-toolchain",
           "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
         },
@@ -129,6 +145,10 @@
           "sha256": "fbe35b79170cf6b7bbdc1b0bbbf7b73c7dcc19cfa42e8e1867e83a32f6debe92"
         },
         {
+          "path": "research/epoch-stakes/tests/test_s6_observer_and_diff_cli.py",
+          "sha256": "05d30418ac1ef4977f2dfcc0e431f296cc5e3c181c4cbaaaeea77c5ce5fd8902"
+        },
+        {
           "path": "research/epoch-stakes/benchmarks/bench_epoch_stakes.py",
           "sha256": "ed1e30330fa88c74211caf86f9e7f4944b0d33a7304c10281b42ae1406fa2b73"
         },
@@ -138,13 +158,13 @@
         },
         {
           "path": "research/epoch-stakes/replay.py",
-          "sha256": "acfbc820b4e6c4d269b82577a6a49da176728e2acf256ed675dc4feb194c5ca1"
+          "sha256": "5f7c6c91f9b4c878a671ca996750f556c2074bb327d207da62829e3f221df49a"
         }
       ],
       "command": "python3 research/epoch-stakes/replay.py",
       "kind": "local_replay",
       "network": "none",
-      "scope": "S1-S3 Python suite (19 test methods passed, 0 failed; includes 10,000 seeded differential cases, 224 byte truncations, 465 threshold boundary pairs, shadow alerts, and offline vote-intent WAL safety)",
+      "scope": "S1-S3 Python suite (21 test methods passed, 0 failed; includes 10,000 seeded differential cases, 224 byte truncations, 465 threshold boundary pairs, shadow alerts, and offline vote-intent WAL safety)",
       "status": "local_checked"
     }
   ],
@@ -158,5 +178,5 @@
   "project": "crust",
   "question": "Do the Crust epoch-stakes S0-S3 adapter, Lean 4.36.0 proofs, 10K+ differential tests, shadow monitor, and offline vote-intent WAL pass local verification?",
   "schema": "solana-evidence/v1",
-  "source_commit": "a71c7dacc93b471ba039634046c8a3cdfb8f11ef"
+  "source_commit": "8298cad5df2334f3ff3e2141fccd7f041d4f9086"
 }
