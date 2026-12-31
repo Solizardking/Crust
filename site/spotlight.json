@@ -1,7 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
- "ledger_updated_at": "2026-12-31T00:54:00Z",
- "directory_snapshot": "2026-12-31T00:54:00Z",
+ "ledger_updated_at": "2026-12-31T06:07:18Z",
+ "directory_snapshot": "2026-12-31T06:07:18Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
   "fallback_snapshot": "/contributors.json",
@@ -2359,6 +2359,18 @@
    "github": "miretti67",
    "github_id": 319890584,
    "slots": [
+    {
+     "slot_id": "PO-GP-02",
+     "title": "Market session and asset classification glossary",
+     "status": "active",
+     "track": "Oracle",
+     "issue": "https://github.com/Solizardking/Crust/issues/1127",
+     "accepted_at": null,
+     "evidence": "documentary",
+     "references": [
+      "https://github.com/Solizardking/Crust/issues/1127#issuecomment-8246001758"
+     ]
+    },
     {
      "slot_id": "STK-03",
      "title": "Local stake bookkeeping accounting parity",
