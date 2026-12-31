@@ -1,0 +1,38 @@
+{
+  "cases": 2010,
+  "changed_source_refused": true,
+  "cu_max": 81,
+  "cu_median": 31.0,
+  "cu_min": 31,
+  "elf_bytes": 1512,
+  "elf_sha256": "f183f0baa9f56e229256d3072fe699c404f02c7a0e6c6a84b4c8544fc9a3330c",
+  "matched": 2010,
+  "mismatches": 0,
+  "proof": {
+    "assumes": [
+      "the sBPF semantics in verify/wide_expr.py",
+      "the loader and the account serialization",
+      "the 128-bit muldiv subroutine returns the exact quotient or its failure flag"
+    ],
+    "claim": "no modelled input exists on which these ELF bytes and the Crust source disagree",
+    "elf_bytes": 1512,
+    "elf_sha256": "f183f0baa9f56e229256d3072fe699c404f02c7a0e6c6a84b4c8544fc9a3330c",
+    "function": "fee30",
+    "result": {
+      "accepting": 2,
+      "paths": 10,
+      "rejecting": 8,
+      "status": "proved"
+    },
+    "schema": "crust/wide-expr-proof/v1",
+    "solver": "z3 4.15.4",
+    "source_sha256": "411898a34369c75b54d87972efc010ba927a75f391e5746a7b6c2498d504505c"
+  },
+  "public_network": false,
+  "real_funds": false,
+  "reference_checkout": "69e50b904809702a056ae5f2b307ee19c3cb7bc8",
+  "runtime_authorization": false,
+  "schema": "crust/amm-hook-fee-m1/v1",
+  "source_sha256": "411898a34369c75b54d87972efc010ba927a75f391e5746a7b6c2498d504505c",
+  "token_cpi": false
+}
