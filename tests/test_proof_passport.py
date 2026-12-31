@@ -1,6 +1,6 @@
 import json
 import unittest
-from verify.proof_passport import digest,make_passport
+from verify.proof_passport import attach_pq_commitment,digest,make_passport
 
 class PassportTest(unittest.TestCase):
     def fixture(self):
@@ -19,5 +19,28 @@ class PassportTest(unittest.TestCase):
         with self.assertRaises(ValueError): make_passport(source+b'x',elf,receipt)
     def test_missing_receipt(self):
         with self.assertRaises(ValueError): make_passport(b'',b'',b'{}')
+
+    def test_optional_public_commitment_metadata(self):
+        passport=make_passport(*self.fixture())
+        observation={'network':'local','program_id':'1'*32,'wallet':'2'*32,
+                     'commitment_root_hex':'ab'*32,'reference_commit':'cd'*20}
+        result=attach_pq_commitment(passport,observation)
+        evidence=result.pop('pq_commitment_evidence')
+        self.assertEqual(result,passport)
+        self.assertEqual(evidence['observation_status'],'caller_supplied_unverified')
+        self.assertEqual(evidence['commitment_root_hex'],observation['commitment_root_hex'])
+        for field in ('registry_conformance_verified','key_possession_verified','passport_authenticated','vote_authorization'):
+            self.assertFalse(evidence[field])
+        self.assertNotIn('pq_commitment_evidence',passport)
+    def test_commitment_metadata_format(self):
+        passport=make_passport(*self.fixture())
+        observation={'network':'local','program_id':'1'*32,'wallet':'2'*32,
+                     'commitment_root_hex':'ab'*32,'reference_commit':'cd'*20}
+        with self.assertRaises(ValueError):
+            attach_pq_commitment(passport,{**observation,'network':'unsupported'})
+        with self.assertRaises(ValueError):
+            attach_pq_commitment(passport,{**observation,'commitment_root_hex':'ab'})
+        with self.assertRaises(ValueError):
+            attach_pq_commitment(passport,{'network':'local'})
 
 if __name__=='__main__':unittest.main()
