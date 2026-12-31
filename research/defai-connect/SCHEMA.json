@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/Solizardking/Crust/research/defai-connect/SCHEMA.json",
+  "title": "crust/defai-connect/v1 Common Evidence Envelope",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "invocation_id",
+    "request_digest",
+    "policy_id",
+    "policy_version",
+    "policy_digest",
+    "checkpoint",
+    "source_trust",
+    "upstream_pins",
+    "artifact_hashes",
+    "evidence",
+    "unsigned_preview",
+    "preview_digest",
+    "approval_state",
+    "verification",
+    "limitations",
+    "envelope_digest"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "crust/defai-connect/v1"
+    },
+    "invocation_id": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9._:/-]{1,128}$"
+    },
+    "request_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "policy_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "preview_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "envelope_digest": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "source_trust": {
+      "enum": [
+        "synthetic_fixture",
+        "pinned_replay",
+        "rpc_observation",
+        "independently_replayed_modeled_scope",
+        "consensus_authenticated"
+      ]
+    },
+    "checkpoint": {
+      "type": "object",
+      "required": [
+        "cluster",
+        "genesis_hash",
+        "checkpoint_slot",
+        "runtime_slot",
+        "runtime_ts",
+        "das_index_root",
+        "index_root_is_consensus_root"
+      ],
+      "properties": {
+        "cluster": {
+          "enum": [
+            "localnet",
+            "devnet",
+            "synthetic"
+          ]
+        },
+        "genesis_hash": {
+          "type": "string"
+        },
+        "checkpoint_slot": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runtime_slot": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "runtime_ts": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "das_index_root": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "index_root_is_consensus_root": {
+          "const": false
+        }
+      }
+    },
+    "unsigned_preview": {
+      "type": "object",
+      "required": [
+        "schema",
+        "status",
+        "transactionBuilt",
+        "signed",
+        "broadcast"
+      ],
+      "properties": {
+        "schema": {
+          "const": "crust/defai05-human-controlled-plan/v1"
+        },
+        "status": {
+          "const": "UNSIGNED_PREVIEW_ONLY"
+        },
+        "transactionBuilt": {
+          "const": false
+        },
+        "signed": {
+          "const": false
+        },
+        "broadcast": {
+          "const": false
+        }
+      }
+    },
+    "verification": {
+      "type": "object",
+      "required": [
+        "dimensions",
+        "c1_required_verified"
+      ],
+      "properties": {
+        "dimensions": {
+          "type": "object",
+          "required": [
+            "proof_verified",
+            "exact_bytes_verified",
+            "state_correspondence_verified",
+            "complete_query_verified",
+            "authorization_verified",
+            "freshness_verified",
+            "no_unsupported_fields",
+            "scope_claims_honest"
+          ]
+        },
+        "c1_required_verified": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

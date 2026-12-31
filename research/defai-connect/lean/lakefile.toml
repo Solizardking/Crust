@@ -1,0 +1,6 @@
+name = "defai_connect"
+version = "0.1.0"
+defaultTargets = ["DefaiConnect"]
+
+[[lean_lib]]
+name = "DefaiConnect"

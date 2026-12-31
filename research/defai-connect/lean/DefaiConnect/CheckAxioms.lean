@@ -1,0 +1,13 @@
+import DefaiConnect.Model
+
+#print axioms DefaiConnect.stake_conservation_preserved
+#print axioms DefaiConnect.refusal_preserves_state
+#print axioms DefaiConnect.replay_epoch_rejected
+#print axioms DefaiConnect.zero_amount_rejected
+#print axioms DefaiConnect.position_sum_mismatch_rejected
+#print axioms DefaiConnect.stale_or_spoofed_price_rejected
+#print axioms DefaiConnect.duplicate_oracle_identity_rejected
+#print axioms DefaiConnect.cross_cluster_rejected
+#print axioms DefaiConnect.approval_binding_sound
+#print axioms DefaiConnect.floor_reward_dust_conservation
+#print axioms DefaiConnect.verification_dimensions_conjunctive
