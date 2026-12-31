@@ -1,0 +1,66 @@
+"""Math Lab: the split keeps the default bytes, is proved for every input, and each of its guards is needed."""
+import hashlib
+import json
+import shutil
+import subprocess
+import sys
+import unittest
+from pathlib import Path
+
+from compiler.sbpf_wide_expr import compile_wide_expr
+
+LAB = Path(__file__).resolve().parents[1] / "research/math-lab"
+sys.path.insert(0, str(LAB))
+M0, M1 = (json.loads((LAB / f).read_text()) for f in ("receipt.json", "m1-receipt.json"))
+sha = lambda b: hashlib.sha256(b).hexdigest()
+try:
+    import solders  # noqa: F401
+    import z3  # noqa: F401
+    import m1
+except ImportError:
+    m1 = None
+
+
+class MathLab(unittest.TestCase):
+    def test_the_recorded_bytes_are_what_the_compiler_makes(self):
+        fee, split = ((LAB / f"fee_{k}.crust").read_text() for k in ("baseline", "split"))
+        self.assertEqual(sha(compile_wide_expr(fee)), M0["artifacts"]["baseline"]["elf_sha256"])
+        self.assertEqual(sha(compile_wide_expr(split)), M0["artifacts"]["split"]["elf_sha256"])
+        self.assertEqual(sha(compile_wide_expr(fee, split=True)), M1["fee"]["elf_sha256"]["new"])
+
+    def test_programs_without_a_small_literal_divisor_do_not_change(self):
+        for body in ("muldiv(a, b, b)", "muldiv(a, b, 1)", "muldiv(a, b, 4294967296)", "ceildiv(a, b, 10000)", "a * b / 10000"):
+            source = f"fn f(a: u64, b: u64) -> u64 {{ {body} }}"
+            self.assertEqual(compile_wide_expr(source), compile_wide_expr(source, split=True), body)
+
+    def test_the_receipt_says_what_the_notes_say(self):
+        self.assertEqual({v["status"] for v in M1["fee"]["guard_removed"].values()}, {"refused"})
+        self.assertEqual({v["proof"]["status"] for v in M1["kinds"].values()}, {"proved"})
+        self.assertEqual(M1["lean_sha256"], sha((LAB / "FeeSplit.lean").read_bytes()))
+        self.assertEqual(M1["fee"]["cu"]["everyday/accepted"]["new_losses"], 0)
+
+    @unittest.skipIf(m1 is None, "needs z3-solver and solders")
+    def test_the_receipt_repeats(self):
+        done = subprocess.run([sys.executable, str(LAB / "m1.py")], cwd=LAB.parents[1], env={**__import__("os").environ, "PYTHONPATH": ".:sdk/python"}, capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout + done.stderr)
+
+    @unittest.skipIf(m1 is None, "needs z3-solver and solders")
+    def test_a_literal_rate_too_large_for_the_split_uses_the_helper(self):
+        source = "fn f(a: u64) -> u64 { muldiv(a, 9223372036854775807, 10000) }"
+        image, vm = compile_wide_expr(source, split=True), m1.VM()
+        self.assertEqual(m1.proved(source, image)["status"], "proved")
+        for a in (0, 2, 3, 9999, 20000, 20001, 1 << 63):
+            want = a * ((1 << 63) - 1) // 10000
+            self.assertEqual(vm.run(vm.deploy(image), [a])[0], want if want < 1 << 64 else None, a)
+
+    @unittest.skipUnless(shutil.which("lean"), "needs Lean")
+    def test_lean_accepts_the_identity(self):
+        done = subprocess.run(["lean", str(LAB / "FeeSplit.lean")], capture_output=True, text=True)
+        self.assertEqual(done.returncode, 0, done.stdout)
+        self.assertEqual(done.stdout.count("depends on axioms") + done.stdout.count("does not depend"), 5)
+        for word in ("sorryAx", "ofReduceBool", "Classical.choice"):
+            self.assertNotIn(word, done.stdout)
+
+
+if __name__ == "__main__":
+    unittest.main()

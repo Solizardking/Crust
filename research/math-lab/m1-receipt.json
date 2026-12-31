@@ -1,0 +1,514 @@
+{
+ "schema": "crust/math-lab/split-slow-path/v1",
+ "fee": {
+  "elf_bytes": {
+   "today": 1520,
+   "fee_split.crust": 1664,
+   "new": 1624
+  },
+  "elf_sha256": {
+   "today": "caac99b7f86edc84d4036534496081857eec4055cf7ebbf75d4d40c99d179865",
+   "fee_split.crust": "2fd7096308a3bfd56a997f2103ada88d7a5e3ced8e1a110ca5af833879ea0483",
+   "new": "f8667a01bbb25ab94537af7384fb0797c18897617fd998cdbdea03e7276678af"
+  },
+  "proof": {
+   "new": {
+    "status": "proved",
+    "paths": 15,
+    "accepting": 4,
+    "rejecting": 11
+   },
+   "fee_split.crust": {
+    "status": "proved",
+    "paths": 17,
+    "accepting": 6,
+    "rejecting": 11
+   }
+  },
+  "guard_removed": {
+   "remainder product fits": {
+    "status": "refused",
+    "why": "accepted, but the source differs"
+   },
+   "quotient product fits": {
+    "status": "refused",
+    "why": "accepted, but the source differs"
+   },
+   "sum fits": {
+    "status": "refused",
+    "why": "accepted, but the source differs"
+   }
+  },
+  "corpus_sha256": "8e42e4eaa457576d5a85166b39e7ace74a95f36d73144762b2848bfc11c14781",
+  "cu": {
+   "boundary/accepted": {
+    "cases": 75,
+    "mean_cu": {
+     "today": 47.53,
+     "fee_split.crust": 56.33,
+     "new": 38.52
+    },
+    "max_cu": {
+     "today": 83,
+     "fee_split.crust": 98,
+     "new": 85
+    },
+    "new_wins": 18,
+    "ties": 50,
+    "new_losses": 7,
+    "worst_loss_cu": 2
+   },
+   "boundary/refused": {
+    "cases": 25,
+    "mean_cu": {
+     "today": 63.0,
+     "fee_split.crust": 35.28,
+     "new": 55.08
+    },
+    "max_cu": {
+     "today": 63,
+     "fee_split.crust": 50,
+     "new": 65
+    },
+    "new_wins": 8,
+    "ties": 0,
+    "new_losses": 17,
+    "worst_loss_cu": 2
+   },
+   "everyday/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 33.0,
+     "fee_split.crust": 51.0,
+     "new": 33.0
+    },
+    "max_cu": {
+     "today": 33,
+     "fee_split.crust": 51,
+     "new": 33
+    },
+    "new_wins": 0,
+    "ties": 3000,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "wide_bps/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 82.98,
+     "fee_split.crust": 51.0,
+     "new": 43.0
+    },
+    "max_cu": {
+     "today": 83,
+     "fee_split.crust": 51,
+     "new": 43
+    },
+    "new_wins": 2999,
+    "ties": 1,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "arbitrary_u64/refused": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 63.0,
+     "fee_split.crust": 34.0,
+     "new": 64.99
+    },
+    "max_cu": {
+     "today": 63,
+     "fee_split.crust": 34,
+     "new": 65
+    },
+    "new_wins": 1,
+    "ties": 0,
+    "new_losses": 2999,
+    "worst_loss_cu": 2
+   },
+   "arbitrary_accepted/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 33.0,
+     "fee_split.crust": 51.0,
+     "new": 33.0
+    },
+    "max_cu": {
+     "today": 33,
+     "fee_split.crust": 51,
+     "new": 33
+    },
+    "new_wins": 0,
+    "ties": 3000,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "edges/accepted": {
+    "cases": 587,
+    "mean_cu": {
+     "today": 64.69,
+     "fee_split.crust": 52.54,
+     "new": 41.84
+    },
+    "max_cu": {
+     "today": 83,
+     "fee_split.crust": 101,
+     "new": 85
+    },
+    "new_wins": 337,
+    "ties": 215,
+    "new_losses": 35,
+    "worst_loss_cu": 2
+   },
+   "edges/refused": {
+    "cases": 331,
+    "mean_cu": {
+     "today": 63.0,
+     "fee_split.crust": 35.73,
+     "new": 52.52
+    },
+    "max_cu": {
+     "today": 63,
+     "fee_split.crust": 100,
+     "new": 65
+    },
+    "new_wins": 135,
+    "ties": 0,
+    "new_losses": 196,
+    "worst_loss_cu": 2
+   }
+  }
+ },
+ "kinds": {
+  "payment fee in bps": {
+   "source": "a - muldiv(a, b, 10000)",
+   "elf_bytes": [
+    1568,
+    1672
+   ],
+   "elf_sha256": "f0f153763653c9b52aa665bad222c8478e5fc2a22151717d5003b668721f8fa5",
+   "proof": {
+    "status": "proved",
+    "paths": 18,
+    "accepting": 4,
+    "rejecting": 14
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 39.0,
+      "new": 39.0
+     },
+     "max_cu": {
+      "today": 39,
+      "new": 39
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 89.0,
+      "new": 49.0
+     },
+     "max_cu": {
+      "today": 89,
+      "new": 49
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  },
+  "launchpad fee split": {
+   "source": "muldiv(a, 100, 10000) - muldiv(a, 50, 10000)",
+   "elf_bytes": [
+    1656,
+    664
+   ],
+   "elf_sha256": "cdadb55f6b7b9fb4c9c05ab21ef7c8cd3125bfb35fc9237b9de1e66d5ef67cbf",
+   "proof": {
+    "status": "proved",
+    "paths": 11,
+    "accepting": 3,
+    "rejecting": 8
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 44.0,
+      "new": 44.0
+     },
+     "max_cu": {
+      "today": 44,
+      "new": 44
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 144.0,
+      "new": 60.0
+     },
+     "max_cu": {
+      "today": 144,
+      "new": 60
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  },
+  "royalty and marketplace fee": {
+   "source": "a - muldiv(a, 500, 10000) - muldiv(a, 250, 10000)",
+   "elf_bytes": [
+    1704,
+    712
+   ],
+   "elf_sha256": "012bb4fbabc28d142664bb0ab13832264abd618fa4a389f675e233d79c9720ef",
+   "proof": {
+    "status": "proved",
+    "paths": 11,
+    "accepting": 3,
+    "rejecting": 8
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 50.0,
+      "new": 50.0
+     },
+     "max_cu": {
+      "today": 50,
+      "new": 50
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 150.0,
+      "new": 66.0
+     },
+     "max_cu": {
+      "today": 150,
+      "new": 66
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  },
+  "stock split or dividend": {
+   "source": "muldiv(a, b, 1000000) + c",
+   "elf_bytes": [
+    1544,
+    1648
+   ],
+   "elf_sha256": "41615d8c26a3f7899695d3a0930bb031cc32dfc37778f7e84212247800628df1",
+   "proof": {
+    "status": "proved",
+    "paths": 18,
+    "accepting": 4,
+    "rejecting": 14
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 36.0,
+      "new": 36.0
+     },
+     "max_cu": {
+      "today": 36,
+      "new": 36
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 86.0,
+      "new": 46.0
+     },
+     "max_cu": {
+      "today": 86,
+      "new": 46
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  },
+  "fixed 0.3% fee": {
+   "source": "muldiv(a, 30, 10000)",
+   "elf_bytes": [
+    1512,
+    472
+   ],
+   "elf_sha256": "bd304c30ba97724bef87ed9d19e46d7262e232da8214beaebbb6584947edcd3a",
+   "proof": {
+    "status": "proved",
+    "paths": 10,
+    "accepting": 2,
+    "rejecting": 8
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 31.0,
+      "new": 31.0
+     },
+     "max_cu": {
+      "today": 31,
+      "new": 31
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 81.0,
+      "new": 39.0
+     },
+     "max_cu": {
+      "today": 81,
+      "new": 39
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  },
+  "smallest divisor": {
+   "source": "muldiv(a, b, 2)",
+   "elf_bytes": [
+    1520,
+    1624
+   ],
+   "elf_sha256": "840b9d6729fca2e40a9a4d559b53837d74984a6ed9505418514bed8006796d64",
+   "proof": {
+    "status": "proved",
+    "paths": 13,
+    "accepting": 3,
+    "rejecting": 10
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 33.0,
+      "new": 33.0
+     },
+     "max_cu": {
+      "today": 33,
+      "new": 33
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/refused": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 63.0,
+      "new": 34.0
+     },
+     "max_cu": {
+      "today": 63,
+      "new": 34
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  },
+  "largest divisor": {
+   "source": "muldiv(a, b, 2147483647)",
+   "elf_bytes": [
+    1520,
+    1624
+   ],
+   "elf_sha256": "456d173333ac5838f81b6c77fd21f02df68446e632c59b0cc6682896beefc0bc",
+   "proof": {
+    "status": "proved",
+    "paths": 15,
+    "accepting": 4,
+    "rejecting": 11
+   },
+   "cu": {
+    "small/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 33.0,
+      "new": 33.0
+     },
+     "max_cu": {
+      "today": 33,
+      "new": 33
+     },
+     "new_wins": 0,
+     "ties": 300,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    },
+    "wide/accepted": {
+     "cases": 300,
+     "mean_cu": {
+      "today": 83.0,
+      "new": 43.0
+     },
+     "max_cu": {
+      "today": 83,
+      "new": 43
+     },
+     "new_wins": 300,
+     "ties": 0,
+     "new_losses": 0,
+     "worst_loss_cu": 0
+    }
+   }
+  }
+ },
+ "lean_sha256": "879e1eaf49f93d69244faad66c4153d8a8d57b24f20fd1f521c8202a32d33b90",
+ "solver": "z3 5.5.0",
+ "vm": "solders 0.29.0",
+ "assumes": [
+  "the sBPF semantics in verify/wide_expr.py",
+  "the loader and the account serialization",
+  "the 128-bit helper, where the program still contains it"
+ ]
+}

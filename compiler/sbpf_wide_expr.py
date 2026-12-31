@@ -52,14 +52,18 @@ def _calls(node):
     return False
 
 
-def compile_wide_expr(source, spill_params=False, cuts=None):
+def compile_wide_expr(source, spill_params=False, cuts=None, split=False):
     """Compile one straight-line u64 function to an sBPF ELF.
 
     Parameters are read from the instruction where they are used (r1 survives
     every emitted call).  ``spill_params`` restores the earlier lowering, which
     first copies every parameter to the frame; it is kept for measurement.
     A list given as ``cuts`` receives (instruction, stack slot) after each let:
-    hints for ``verify.wide_expr``, which checks them. The bytes do not change."""
+    hints for ``verify.wide_expr``, which checks them. The bytes do not change.
+
+    ``split`` changes only what ``muldiv(a, b, D)`` does when a * b passes u64 and D is a small
+    literal: it adds (a / D) * b and (a % D) * b / D instead of calling the 128-bit helper.
+    ``research/math-lab/FeeSplit.lean`` proves the identity. Off by default."""
     mod = parse_source(source)
     check_module(mod)
     if len(mod.items) != 1 or not isinstance(mod.items[0], A.FnDecl):
@@ -146,16 +150,21 @@ def compile_wide_expr(source, spill_params=False, cuts=None):
         for reg, off in spilled.items():
             asm.op(LDX, reg, 10, off)
         wide, back = asm.fresh("ratio.wide"), asm.fresh("ratio.back")
+        halves = split and not up and _small(d) and d.value > 1
+        if halves:
+            apart, fits = asm.fresh("ratio.split"), asm.fresh("ratio.fits")
         # a * b fits u64 iff a <= MAX / b.  b == 0 takes the helper.
         if isinstance(b, A.IntLit) and b.value:
             if b.value > 1:
                 const(0, U64 // b.value)
-                asm.jmp(JGT, 6, 0, wide)
+                asm.jmp(JGT, 6, 0, apart if halves else wide)
         else:
-            asm.jmp(JEQI, 7, 0, wide, 0)
+            asm.jmp(JEQI, 7, 0, fits if halves else wide, 0)
             asm.op(MOVI, 0, i=-1)
             asm.op(DIV, 0, 7)
-            asm.jmp(JGT, 6, 0, wide)
+            asm.jmp(JGT, 6, 0, apart if halves else wide)
+        if halves:
+            asm.label(fits)
         asm.op(MUL, 6, 7)
         fixed = _small(d) and d.value > 0
         if not (isinstance(d, A.IntLit) and d.value):
@@ -168,7 +177,35 @@ def compile_wide_expr(source, spill_params=False, cuts=None):
             asm.jmp(JEQI, 0, 0, back, 0)
             asm.op(ADDI, 6, i=1)
         asm.label(back)
-        cold.append((wide, back, up))
+        if halves:
+            known = b.value if isinstance(b, A.IntLit) else None
+            if known != 1:
+                cold.append((emit_split, apart, wide, back, d.value, known))
+            if known is None or known > U64 // (d.value - 1):
+                cold.append((emit_cold, wide, back, up))
+        else:
+            cold.append((emit_cold, wide, back, up))
+
+    def emit_split(apart, wide, back, d, known):
+        """r6 = floor(r6 * r7 / d), entered with r0 = MAX / r7 and r6 above it.  Clobbers r5."""
+        asm.label(apart)
+        limit = U64 // (d - 1)                  # up to here (a % d) * b fits u64
+        if known is None:
+            const(5, limit)
+            asm.jmp(JGT, 7, 5, wide)
+        elif known > limit:
+            asm.jmp(JA, 0, 0, wide)
+            return
+        asm.op(MOV, 5, 6)
+        asm.op(DIVI, 5, i=d)
+        asm.jmp(JGT, 5, 0, "reject")            # (a / d) * b alone passes u64
+        asm.op(MUL, 5, 7)
+        asm.op(MODI, 6, i=d)
+        asm.op(MUL, 6, 7)
+        asm.op(DIVI, 6, i=d)
+        asm.op(ADD, 6, 5)
+        asm.jmp(JGT, 5, 6, "reject")            # the sum wrapped
+        asm.jmp(JA, 0, 0, back)
 
     def emit_cold(wide, back, up):
         asm.label(wide)
@@ -244,8 +281,8 @@ def compile_wide_expr(source, spill_params=False, cuts=None):
     asm.op(STX, 1, 2, OUT)
     asm.op(MOVI, 0, i=0)
     asm.op(EXIT)
-    for block in cold:
-        emit_cold(*block)
+    for emit, *block in cold:
+        emit(*block)
     asm.label("reject")
     asm.op(MOVI, 0, i=1)
     asm.op(EXIT)
