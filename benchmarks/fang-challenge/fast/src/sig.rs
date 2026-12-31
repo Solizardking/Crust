@@ -60,16 +60,21 @@ impl Checker {
 
     /// Every signature of every transaction of a block.
     pub fn check(&mut self, block: &Block) -> R<()> {
-        self.learn(block.transactions.iter().flat_map(|tx| (0..tx.signers).map(|n| tx.key(&block.raw, n))))?;
-        let mut jobs = Vec::with_capacity(block.transactions.len());
-        for tx in &block.transactions {
-            for n in 0..tx.signers {
-                let key = self.keys[tx.key(&block.raw, n)];
-                jobs.push(Job {
-                    key: key.key, table: key.table.map(|n| &self.tables[n as usize]), message: &block.raw[tx.message.clone()],
-                    signature: block.raw[tx.signatures + 64 * n..][..64].try_into().unwrap(),
-                });
-            }
+        self.check_part(block, 0, 1)
+    }
+
+    /// The signatures whose keys belong to one of `parts` parts. All parts together are all signatures, and no key belongs to two.
+    pub fn check_part(&mut self, block: &Block, part: usize, parts: usize) -> R<()> {
+        let mine = |key: &Key| (u16::from_le_bytes([key[1], key[2]]) as usize * parts) >> 16 == part;
+        let all = || block.transactions.iter().flat_map(|tx| (0..tx.signers).map(move |n| (tx, n))).filter(|(tx, n)| mine(tx.key(&block.raw, *n)));
+        self.learn(all().map(|(tx, n)| tx.key(&block.raw, n)))?;
+        let mut jobs = Vec::with_capacity(block.transactions.len() / parts + 64);
+        for (tx, n) in all() {
+            let key = self.keys[tx.key(&block.raw, n)];
+            jobs.push(Job {
+                key: key.key, table: key.table.map(|n| &self.tables[n as usize]), message: &block.raw[tx.message.clone()],
+                signature: block.raw[tx.signatures + 64 * n..][..64].try_into().unwrap(),
+            });
         }
         let good = if self.lanes { answers(&jobs) } else { vec![false; jobs.len()] };
         for (job, _) in jobs.iter().zip(good).filter(|(_, good)| !good) {

@@ -1,8 +1,9 @@
 """Races Crust, Fang and stock Agave 4.5.1 over the pinned 60 blocks on this machine. See RACE.md.
 
-    python3 benchmarks/fang-challenge/race.py --bin DIR --crust crust-fang-replay --files DIR --logs DIR [--rows rows.txt] tune|race|mistakes
+    python3 benchmarks/fang-challenge/race.py --bin DIR --crust crust-fang-replay --files DIR --logs DIR [--rows rows.txt] [--one-by-one] tune|race|mistakes
 
 DIR of --bin holds the programs `agave`, `fang` and `spin.so`; --files is a folder in memory with the finished blocks in `small`.
+With --one-by-one no engine may look at a block before it is done with the one before.
 Each run is one line in LOGS/runs.jsonl, also a slow one or one that failed, and what the program said is beside it.
 """
 import argparse
@@ -30,6 +31,13 @@ TRIED = {"fang": [{"threads": t, "helpers": h} for t, h in ((N - 1, (N - 1) // 3
 
 
 def command(o, engine, s, blocks):
+    argv, env = _command(o, engine, s, blocks)
+    if o.one_by_one:
+        argv, env = (argv + ["--one-by-one"], env) if engine == "crust" else (argv, {**env, "ONE_BY_ONE": "1"})
+    return argv, env
+
+
+def _command(o, engine, s, blocks):
     if engine == "crust":
         return [o.crust, blocks, "--jobs", str(s["threads"]), "--out", o.files / "crust.json"], {}
     more = [f"--files={o.files / 'accounts'}", f"--books={blocks / 'books.txt'}"]
@@ -57,9 +65,10 @@ def touch():
         os.waitpid(child, 0)
 
 
-def run(o, engine, setting, kind, name, plant=()):
+def run(o, engine, setting, kind, name, plant=(), blocks=None):
     """One replay. Fang and Agave load their state, wait, and start their clock when the memory is ready; Crust starts afterwards and loads on the clock."""
-    argv, env = command(o, engine, setting, o.files / "small")
+    kind, name = ("alone-" * o.one_by_one + word for word in (kind, name))
+    argv, env = command(o, engine, setting, blocks or o.files / "small")
     argv = [str(a) for a in [*argv, *plant]]
     (o.files / "accounts").mkdir(exist_ok=True)
     pipes = ()
@@ -85,7 +94,7 @@ def run(o, engine, setting, kind, name, plant=()):
     subprocess.run(["find", str(o.files / "accounts"), "-delete"], check=True)
     row = {"kind": kind, "name": name, "engine": engine, "setting": setting, "exit": child.returncode, "seconds_from_start_to_exit": round(outside, 3),
            "peak_mb": used.ru_maxrss >> 10, **read(o, engine, log.read_text("utf-8", "replace"))}
-    if not plant:
+    if not plant and not blocks:
         with open(o.logs / "runs.jsonl", "a") as f:
             f.write(json.dumps(row) + "\n")
         print(name, setting, row["seconds"], "right" if row["right"] else "NOT RIGHT", flush=True)
@@ -102,7 +111,7 @@ def read(o, engine, text):
         file.unlink()
         result = found["result"]
         rows = [f"{b['slot']} {b['bank_hash']} {b['units']}" for b in result.get("blocks", [])]
-        right = (result["all_agree"] and result.get("accounts_in_books") == ACCOUNTS and rows == [" ".join(line.split()) for line in o.rows.read_text().splitlines()]
+        right = (result["all_agree"] and found["one_by_one"] == o.one_by_one and result.get("accounts_in_books") == ACCOUNTS and rows == [" ".join(line.split()) for line in o.rows.read_text().splitlines()]
                  and sum(b["swaps"] for b in result["blocks"]) == SWAPS == sum(b["signatures"] for b in result["blocks"]))
         return {"seconds": round(found["seconds"], 3), "right": right, "seconds_until": found["seconds_until"], "eight_lanes": found["eight_lanes"]}
     said = re.findall(r"^RESULT (.*)$", text, re.M)
@@ -123,6 +132,7 @@ def read(o, engine, text):
 
 
 def runs(o, kind):
+    kind = "alone-" * o.one_by_one + kind
     return [r for line in (o.logs / "runs.jsonl").read_text().splitlines() if (r := json.loads(line))["kind"] == kind]
 
 
@@ -140,6 +150,8 @@ def main():
         p.add_argument(f"--{name}", type=Path, required=True)
     p.add_argument("--rounds", type=int, default=7)
     p.add_argument("--only", choices=TRIED)
+    p.add_argument("--one-by-one", action="store_true")
+    p.add_argument("--later", type=Path, help="for mistakes: a folder with the two corpora of crust_mistakes.LATER, `0` and `1`")
     p.add_argument("part", choices=("tune", "race", "mistakes"))
     o = p.parse_args()
     o.logs.mkdir(parents=True, exist_ok=True)
@@ -158,8 +170,13 @@ def main():
         for engine in ("fang", "agave"):
             for what in ("signature", "transaction", "entry", "order", "certificate", "bankhash", "account"):
                 row = run(o, engine, best(o)[engine], "mistake", f"mistake-{engine}-{what}", [f"--plant={what}:{slot}:0"])
-                said = re.findall(r"^WRONG (.*)$", (o.logs / f"mistake-{engine}-{what}.txt").read_text(), re.M)
+                said = re.findall(r"^WRONG (.*)$", (o.logs / f"{'alone-' * o.one_by_one}mistake-{engine}-{what}.txt").read_text(), re.M)
                 print(engine, what, "exit", row["exit"], (said or ["ACCEPTED OR ENDED WITHOUT A REASON"])[0][:170], flush=True)
+        for engine in TRIED:
+            for n in (0, 1):
+                name = f"mistake-{engine}-later-{n}"
+                run(o, engine, best(o)[engine], "mistake", name, blocks=o.later / str(n))
+                print(name, re.findall(r"^(?:WRONG|refused:) (.*)$", (o.logs / f"{'alone-' * o.one_by_one}{name}.txt").read_text(), re.M), flush=True)
 
 
 if __name__ == "__main__":

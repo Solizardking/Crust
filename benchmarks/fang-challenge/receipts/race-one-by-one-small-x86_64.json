@@ -1,0 +1,2773 @@
+{
+ "schema": "crust/fang-race/v2",
+ "status": "author-reported; no independent review yet",
+ "scope": "Crust, Fang without its proved checker, and stock Agave 4.5.1 on the pinned synthetic 60 blocks, in turns on one machine",
+ "upstream_commit": "1e53a939a419572d0c8eb5ca5b59030195f664b6",
+ "corpus_artifacts_byte_identical": 7,
+ "agave_rows_sha256": "2695726b1c1cff1156609e4ec544302c09d06c38101e75eff35cf8017f96dd44",
+ "every_counted_run": {
+  "bank_hashes": 60,
+  "swaps": 1050000,
+  "compute_units": 852864580,
+  "accounts_as_the_formula_says": 57850
+ },
+ "comparable": false,
+ "why_not_comparable": [
+  "Crust knows only the two programs of this window and stops at anything else; Fang and Agave are general engines",
+  "Fang ran without its proved checker (RS_CHECKED=0), because Rattle was not built here. By the authors' own measurement the checker costs nothing that can be seen",
+  "Crust reads the state of the start on its clock and compares the accounts at the end on it; for Fang and Agave both lie outside",
+  "with all blocks at hand, Crust does each step for the whole window before the next step; the others keep to blocks, up to 64 ahead"
+ ],
+ "not_checked_by_crust": [
+  "the shreds of the blocks, and so the block identifiers that headers and certificates name; the corpus does not hold them",
+  "the leader schedule: the leader of each slot comes from the index of the corpus, as it does for Fang and Agave in this benchmark",
+  "that the corpus lists every account that these blocks touch: one that it does not list counts as one that does not exist",
+  "how many bytes of entries a block may have",
+  "an epoch boundary, failed transactions, other programs, and any block that is not of this synthetic window"
+ ],
+ "lanes": {
+  "all blocks at hand": {
+   "engines": {
+    "fang": {
+     "rounds": 7,
+     "setting": {
+      "threads": 4,
+      "helpers": 2
+     },
+     "median_seconds": 6.667,
+     "least": 6.339,
+     "most": 6.859,
+     "median_seconds_from_start_to_exit": 6.773,
+     "most_peak_mb": 3326
+    },
+    "agave": {
+     "rounds": 7,
+     "setting": {
+      "threads": 3,
+      "checks": 3,
+      "awake": 0
+     },
+     "median_seconds": 29.255,
+     "least": 28.885,
+     "most": 29.649,
+     "median_seconds_from_start_to_exit": 29.329,
+     "most_peak_mb": 1883
+    },
+    "crust": {
+     "rounds": 7,
+     "setting": {
+      "threads": 4
+     },
+     "median_seconds": 4.599,
+     "least": 4.433,
+     "most": 5.458,
+     "median_seconds_from_start_to_exit": 4.622,
+     "most_peak_mb": 1093
+    }
+   },
+   "ratios_within_rounds": {
+    "agave / crust": {
+     "median": 6.39,
+     "least": 5.36,
+     "most": 6.6
+    },
+    "fang / crust": {
+     "median": 1.45,
+     "least": 1.24,
+     "most": 1.51
+    },
+    "agave / fang": {
+     "median": 4.36,
+     "least": 4.31,
+     "most": 4.56
+    }
+   },
+   "all_runs": {
+    "tune": [
+     {
+      "kind": "tune",
+      "name": "tune-fang-0-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 8.64,
+      "peak_mb": 3592,
+      "seconds": 8.523,
+      "right": true,
+      "seconds_until_cleaned": 8.524,
+      "processor_seconds": 26.6,
+      "ms_per_block": {
+       "half": 138.084,
+       "of_100": 178.686,
+       "worst": 249.167
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-1-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 8.934,
+      "peak_mb": 3679,
+      "seconds": 8.816,
+      "right": true,
+      "seconds_until_cleaned": 8.817,
+      "processor_seconds": 26.9,
+      "ms_per_block": {
+       "half": 143.203,
+       "of_100": 187.212,
+       "worst": 277.142
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-2-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 8.882,
+      "peak_mb": 3630,
+      "seconds": 8.769,
+      "right": true,
+      "seconds_until_cleaned": 8.77,
+      "processor_seconds": 27.2,
+      "ms_per_block": {
+       "half": 147.97,
+       "of_100": 197.836,
+       "worst": 248.028
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-3-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.746,
+      "peak_mb": 3241,
+      "seconds": 6.633,
+      "right": true,
+      "seconds_until_cleaned": 6.634,
+      "processor_seconds": 25.2,
+      "ms_per_block": {
+       "half": 102.553,
+       "of_100": 148.973,
+       "worst": 261.294
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-4-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.607,
+      "peak_mb": 3219,
+      "seconds": 7.487,
+      "right": true,
+      "seconds_until_cleaned": 7.489,
+      "processor_seconds": 28.7,
+      "ms_per_block": {
+       "half": 119.499,
+       "of_100": 163.113,
+       "worst": 222.639
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-5-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.872,
+      "peak_mb": 3273,
+      "seconds": 6.76,
+      "right": true,
+      "seconds_until_cleaned": 6.761,
+      "processor_seconds": 26.6,
+      "ms_per_block": {
+       "half": 107.515,
+       "of_100": 144.4,
+       "worst": 281.789
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-0-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.726,
+      "peak_mb": 1878,
+      "seconds": 29.64,
+      "right": true,
+      "seconds_until_cleaned": 29.641,
+      "processor_seconds": 114.5,
+      "ms_per_block": {
+       "half": 483.063,
+       "of_100": 590.437,
+       "worst": 599.471
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-1-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.028,
+      "peak_mb": 1872,
+      "seconds": 27.941,
+      "right": true,
+      "seconds_until_cleaned": 27.943,
+      "processor_seconds": 100.9,
+      "ms_per_block": {
+       "half": 458.803,
+       "of_100": 558.451,
+       "worst": 581.983
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-2-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 31.097,
+      "peak_mb": 1883,
+      "seconds": 31.011,
+      "right": true,
+      "seconds_until_cleaned": 31.012,
+      "processor_seconds": 121.3,
+      "ms_per_block": {
+       "half": 486.239,
+       "of_100": 640.54,
+       "worst": 728.987
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-3-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.24,
+      "peak_mb": 1886,
+      "seconds": 28.156,
+      "right": true,
+      "seconds_until_cleaned": 28.158,
+      "processor_seconds": 102.1,
+      "ms_per_block": {
+       "half": 461.16,
+       "of_100": 533.635,
+       "worst": 618.939
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-4-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 2,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 30.135,
+      "peak_mb": 1873,
+      "seconds": 30.048,
+      "right": true,
+      "seconds_until_cleaned": 30.049,
+      "processor_seconds": 101.3,
+      "ms_per_block": {
+       "half": 498.853,
+       "of_100": 577.33,
+       "worst": 616.722
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-5-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.693,
+      "peak_mb": 1874,
+      "seconds": 29.609,
+      "right": true,
+      "seconds_until_cleaned": 29.61,
+      "processor_seconds": 104.8,
+      "ms_per_block": {
+       "half": 499.346,
+       "of_100": 569.947,
+       "worst": 570.018
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-crust-0-1",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.304,
+      "peak_mb": 1078,
+      "seconds": 4.287,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.073840364
+       ],
+       [
+        "signatures checked",
+        2.466855087
+       ],
+       [
+        "certificates checked",
+        2.552795808
+       ],
+       [
+        "swaps done",
+        3.8914297380000002
+       ],
+       [
+        "hashes compared",
+        4.276640202
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "tune",
+      "name": "tune-crust-1-1",
+      "engine": "crust",
+      "setting": {
+       "threads": 3
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.636,
+      "peak_mb": 1059,
+      "seconds": 5.62,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.06438869
+       ],
+       [
+        "signatures checked",
+        3.181334869
+       ],
+       [
+        "certificates checked",
+        3.297656742
+       ],
+       [
+        "swaps done",
+        5.155911298
+       ],
+       [
+        "hashes compared",
+        5.608908292
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-0-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 8.391,
+      "peak_mb": 3629,
+      "seconds": 8.274,
+      "right": true,
+      "seconds_until_cleaned": 8.275,
+      "processor_seconds": 25.9,
+      "ms_per_block": {
+       "half": 135.522,
+       "of_100": 167.306,
+       "worst": 249.305
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-1-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 9.061,
+      "peak_mb": 3643,
+      "seconds": 8.935,
+      "right": true,
+      "seconds_until_cleaned": 8.936,
+      "processor_seconds": 27.3,
+      "ms_per_block": {
+       "half": 143.611,
+       "of_100": 211.407,
+       "worst": 261.032
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-2-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 9.903,
+      "peak_mb": 3643,
+      "seconds": 9.79,
+      "right": true,
+      "seconds_until_cleaned": 9.791,
+      "processor_seconds": 30.4,
+      "ms_per_block": {
+       "half": 150.892,
+       "of_100": 238.567,
+       "worst": 289.62
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-3-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.442,
+      "peak_mb": 3263,
+      "seconds": 7.318,
+      "right": true,
+      "seconds_until_cleaned": 7.319,
+      "processor_seconds": 26.7,
+      "ms_per_block": {
+       "half": 118.922,
+       "of_100": 151.025,
+       "worst": 270.901
+      },
+      "units_in_own_machine_code": 167729022
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-4-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.873,
+      "peak_mb": 3232,
+      "seconds": 7.757,
+      "right": true,
+      "seconds_until_cleaned": 7.761,
+      "processor_seconds": 28.8,
+      "ms_per_block": {
+       "half": 122.695,
+       "of_100": 168.154,
+       "worst": 270.111
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-fang-5-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.502,
+      "peak_mb": 3288,
+      "seconds": 6.386,
+      "right": true,
+      "seconds_until_cleaned": 6.387,
+      "processor_seconds": 25.0,
+      "ms_per_block": {
+       "half": 100.297,
+       "of_100": 148.659,
+       "worst": 258.8
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-0-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.255,
+      "peak_mb": 1881,
+      "seconds": 29.164,
+      "right": true,
+      "seconds_until_cleaned": 29.165,
+      "processor_seconds": 113.3,
+      "ms_per_block": {
+       "half": 475.77,
+       "of_100": 584.932,
+       "worst": 599.23
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-1-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.224,
+      "peak_mb": 1882,
+      "seconds": 29.138,
+      "right": true,
+      "seconds_until_cleaned": 29.139,
+      "processor_seconds": 104.1,
+      "ms_per_block": {
+       "half": 482.345,
+       "of_100": 555.404,
+       "worst": 557.077
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-2-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 32.723,
+      "peak_mb": 1900,
+      "seconds": 32.63,
+      "right": true,
+      "seconds_until_cleaned": 32.632,
+      "processor_seconds": 126.8,
+      "ms_per_block": {
+       "half": 519.684,
+       "of_100": 686.198,
+       "worst": 750.503
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-3-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 30.577,
+      "peak_mb": 1683,
+      "seconds": 30.501,
+      "right": true,
+      "seconds_until_cleaned": 30.503,
+      "processor_seconds": 109.5,
+      "ms_per_block": {
+       "half": 498.903,
+       "of_100": 641.709,
+       "worst": 642.67
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-4-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 2,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 31.468,
+      "peak_mb": 1870,
+      "seconds": 31.365,
+      "right": true,
+      "seconds_until_cleaned": 31.366,
+      "processor_seconds": 105.3,
+      "ms_per_block": {
+       "half": 519.129,
+       "of_100": 650.336,
+       "worst": 687.33
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-agave-5-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 31.406,
+      "peak_mb": 1876,
+      "seconds": 31.302,
+      "right": true,
+      "seconds_until_cleaned": 31.302,
+      "processor_seconds": 110.2,
+      "ms_per_block": {
+       "half": 526.436,
+       "of_100": 607.31,
+       "worst": 620.056
+      }
+     },
+     {
+      "kind": "tune",
+      "name": "tune-crust-0-2",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.556,
+      "peak_mb": 1085,
+      "seconds": 5.536,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.066875412
+       ],
+       [
+        "signatures checked",
+        2.786579178
+       ],
+       [
+        "certificates checked",
+        2.906665765
+       ],
+       [
+        "swaps done",
+        5.079900982
+       ],
+       [
+        "hashes compared",
+        5.523709367
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "tune",
+      "name": "tune-crust-1-2",
+      "engine": "crust",
+      "setting": {
+       "threads": 3
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.393,
+      "peak_mb": 1052,
+      "seconds": 6.362,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.074317844
+       ],
+       [
+        "signatures checked",
+        3.486460457
+       ],
+       [
+        "certificates checked",
+        3.620852292
+       ],
+       [
+        "swaps done",
+        5.8601639599999995
+       ],
+       [
+        "hashes compared",
+        6.351317352
+       ]
+      ],
+      "eight_lanes": true
+     }
+    ],
+    "warm-up": [
+     {
+      "kind": "warm-up",
+      "name": "race-0-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.968,
+      "peak_mb": 3192,
+      "seconds": 6.856,
+      "right": true,
+      "seconds_until_cleaned": 6.858,
+      "processor_seconds": 26.9,
+      "ms_per_block": {
+       "half": 107.439,
+       "of_100": 163.446,
+       "worst": 288.205
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "warm-up",
+      "name": "race-0-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 30.153,
+      "peak_mb": 1881,
+      "seconds": 30.063,
+      "right": true,
+      "seconds_until_cleaned": 30.064,
+      "processor_seconds": 106.4,
+      "ms_per_block": {
+       "half": 486.975,
+       "of_100": 641.462,
+       "worst": 658.267
+      }
+     },
+     {
+      "kind": "warm-up",
+      "name": "race-0-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.169,
+      "peak_mb": 1081,
+      "seconds": 5.147,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.065753125
+       ],
+       [
+        "signatures checked",
+        2.984863937
+       ],
+       [
+        "certificates checked",
+        3.101228197
+       ],
+       [
+        "swaps done",
+        4.718779154
+       ],
+       [
+        "hashes compared",
+        5.135281979
+       ]
+      ],
+      "eight_lanes": true
+     }
+    ],
+    "race": [
+     {
+      "kind": "race",
+      "name": "race-1-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.329,
+      "peak_mb": 1873,
+      "seconds": 29.255,
+      "right": true,
+      "seconds_until_cleaned": 29.256,
+      "processor_seconds": 104.0,
+      "ms_per_block": {
+       "half": 488.313,
+       "of_100": 543.259,
+       "worst": 687.619
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-1-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.482,
+      "peak_mb": 1073,
+      "seconds": 5.458,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.072883474
+       ],
+       [
+        "signatures checked",
+        2.706456575
+       ],
+       [
+        "certificates checked",
+        2.8087210540000003
+       ],
+       [
+        "swaps done",
+        4.99625574
+       ],
+       [
+        "hashes compared",
+        5.439880357
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-1-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.894,
+      "peak_mb": 3205,
+      "seconds": 6.784,
+      "right": true,
+      "seconds_until_cleaned": 6.785,
+      "processor_seconds": 26.5,
+      "ms_per_block": {
+       "half": 107.053,
+       "of_100": 152.173,
+       "worst": 245.952
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "race",
+      "name": "race-2-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.659,
+      "peak_mb": 1088,
+      "seconds": 4.641,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.058623624
+       ],
+       [
+        "signatures checked",
+        2.587574788
+       ],
+       [
+        "certificates checked",
+        2.698345717
+       ],
+       [
+        "swaps done",
+        4.181063368
+       ],
+       [
+        "hashes compared",
+        4.620256215
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-2-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.982,
+      "peak_mb": 3326,
+      "seconds": 6.859,
+      "right": true,
+      "seconds_until_cleaned": 6.861,
+      "processor_seconds": 27.0,
+      "ms_per_block": {
+       "half": 108.32,
+       "of_100": 151.099,
+       "worst": 250.235
+      },
+      "units_in_own_machine_code": 167729254
+     },
+     {
+      "kind": "race",
+      "name": "race-2-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.732,
+      "peak_mb": 1878,
+      "seconds": 29.643,
+      "right": true,
+      "seconds_until_cleaned": 29.644,
+      "processor_seconds": 106.4,
+      "ms_per_block": {
+       "half": 493.016,
+       "of_100": 581.151,
+       "worst": 607.248
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-3-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.67,
+      "peak_mb": 3291,
+      "seconds": 6.557,
+      "right": true,
+      "seconds_until_cleaned": 6.559,
+      "processor_seconds": 25.8,
+      "ms_per_block": {
+       "half": 106.119,
+       "of_100": 143.874,
+       "worst": 235.581
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "race",
+      "name": "race-3-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.732,
+      "peak_mb": 1872,
+      "seconds": 29.649,
+      "right": true,
+      "seconds_until_cleaned": 29.65,
+      "processor_seconds": 106.2,
+      "ms_per_block": {
+       "half": 478.207,
+       "of_100": 580.833,
+       "worst": 701.933
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-3-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.101,
+      "peak_mb": 1088,
+      "seconds": 5.08,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.07358809
+       ],
+       [
+        "signatures checked",
+        2.6543376690000002
+       ],
+       [
+        "certificates checked",
+        2.761144397
+       ],
+       [
+        "swaps done",
+        4.6667453089999995
+       ],
+       [
+        "hashes compared",
+        5.066835728
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-4-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.424,
+      "peak_mb": 1881,
+      "seconds": 29.329,
+      "right": true,
+      "seconds_until_cleaned": 29.33,
+      "processor_seconds": 105.0,
+      "ms_per_block": {
+       "half": 477.92,
+       "of_100": 602.694,
+       "worst": 646.357
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-4-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.464,
+      "peak_mb": 1093,
+      "seconds": 4.443,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.07083898
+       ],
+       [
+        "signatures checked",
+        2.400569738
+       ],
+       [
+        "certificates checked",
+        2.504757947
+       ],
+       [
+        "swaps done",
+        4.035128632
+       ],
+       [
+        "hashes compared",
+        4.430966858
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-4-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.766,
+      "peak_mb": 3222,
+      "seconds": 6.652,
+      "right": true,
+      "seconds_until_cleaned": 6.653,
+      "processor_seconds": 26.0,
+      "ms_per_block": {
+       "half": 105.565,
+       "of_100": 161.714,
+       "worst": 243.726
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "race",
+      "name": "race-5-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.622,
+      "peak_mb": 1090,
+      "seconds": 4.599,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.080208792
+       ],
+       [
+        "signatures checked",
+        2.630891075
+       ],
+       [
+        "certificates checked",
+        2.729650625
+       ],
+       [
+        "swaps done",
+        4.177688806
+       ],
+       [
+        "hashes compared",
+        4.584907035
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-5-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.773,
+      "peak_mb": 3309,
+      "seconds": 6.667,
+      "right": true,
+      "seconds_until_cleaned": 6.668,
+      "processor_seconds": 26.0,
+      "ms_per_block": {
+       "half": 105.277,
+       "of_100": 141.386,
+       "worst": 252.132
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "race",
+      "name": "race-5-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.133,
+      "peak_mb": 1883,
+      "seconds": 29.04,
+      "right": true,
+      "seconds_until_cleaned": 29.041,
+      "processor_seconds": 103.6,
+      "ms_per_block": {
+       "half": 477.056,
+       "of_100": 557.737,
+       "worst": 576.34
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-6-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.829,
+      "peak_mb": 3307,
+      "seconds": 6.71,
+      "right": true,
+      "seconds_until_cleaned": 6.714,
+      "processor_seconds": 26.2,
+      "ms_per_block": {
+       "half": 107.198,
+       "of_100": 142.718,
+       "worst": 250.4
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "race",
+      "name": "race-6-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.173,
+      "peak_mb": 1882,
+      "seconds": 29.073,
+      "right": true,
+      "seconds_until_cleaned": 29.074,
+      "processor_seconds": 103.9,
+      "ms_per_block": {
+       "half": 479.906,
+       "of_100": 572.162,
+       "worst": 581.873
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-6-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.459,
+      "peak_mb": 1091,
+      "seconds": 4.433,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.065036109
+       ],
+       [
+        "signatures checked",
+        2.513459293
+       ],
+       [
+        "certificates checked",
+        2.623320934
+       ],
+       [
+        "swaps done",
+        3.97739133
+       ],
+       [
+        "hashes compared",
+        4.420154536
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-7-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.977,
+      "peak_mb": 1881,
+      "seconds": 28.885,
+      "right": true,
+      "seconds_until_cleaned": 28.888,
+      "processor_seconds": 103.3,
+      "ms_per_block": {
+       "half": 481.351,
+       "of_100": 532.873,
+       "worst": 627.784
+      }
+     },
+     {
+      "kind": "race",
+      "name": "race-7-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.468,
+      "peak_mb": 1080,
+      "seconds": 4.444,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.062765821
+       ],
+       [
+        "signatures checked",
+        2.292502149
+       ],
+       [
+        "certificates checked",
+        2.380657911
+       ],
+       [
+        "swaps done",
+        4.019471206
+       ],
+       [
+        "hashes compared",
+        4.432054754
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "race",
+      "name": "race-7-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.447,
+      "peak_mb": 3172,
+      "seconds": 6.339,
+      "right": true,
+      "seconds_until_cleaned": 6.34,
+      "processor_seconds": 25.0,
+      "ms_per_block": {
+       "half": 97.213,
+       "of_100": 151.45,
+       "worst": 249.083
+      },
+      "units_in_own_machine_code": 167728870
+     }
+    ]
+   },
+   "refused_mistakes": {
+    "fang": {
+     "signature": "slot 484398602: the block is not valid: SignatureFailure",
+     "transaction": "slot 484398602: the block is not valid: SignatureFailure",
+     "entry": "slot 484398602: the block is not valid: the chain of hashes is broken | slot 484398602: 3 transactions of 17500 were counted, or not every one once",
+     "order": "slot 484398602: the block is not valid: the chain of hashes is broken | slot 484398602: 8 transactions of 17500 were counted, or not every one once",
+     "certificate": "slot 484398602: marker: InvalidRewardCerts(BlsCertVerify(VerifySig(VerificationFailed)))",
+     "bankhash": "slot 484398602: bank hash: the footer says EztkdsfvHVkXKpuN38XyPD6d3ambdGfS2wkAuGChySvU, here EvzLzNwqPfFov8nPXdGXVHMPnaCpvKZXT5SHQ4tiFeG8",
+     "account": "slot 484398597: bank hash: the footer says 4N73QuLfUTvqjAuBbEc6pJutbVjnBEcSB5kMJBXMjJjt, here 7aka1Ei5EeQfHEfYXrJcGmxkewWzKHeAW9ysa44i4Nas",
+     "a swap that was in a block before the window": "slot 484398597: the block is not valid: AlreadyProcessed | slot 484398597 transaction 0: error differs: here it could not even be charged: Some(AlreadyProcessed)",
+     "a block that costs more than a block may": "slot 484398597: the block is not valid: WouldExceedMaxBlockCostLimit | slot 484398597: 17342 transactions of 17500 were counted, or not every one once"
+    },
+    "agave": {
+     "signature": "slot 484398602: the chain of hashes is broken",
+     "transaction": "slot 484398602: signatures: SignatureFailure",
+     "entry": "slot 484398602: the chain of hashes is broken",
+     "order": "slot 484398602: the chain of hashes is broken",
+     "certificate": "slot 484398602: marker: InvalidRewardCerts(BlsCertVerify(VerifySig(VerificationFailed)))",
+     "bankhash": "slot 484398602: bank hash: the footer says EztkdsfvHVkXKpuN38XyPD6d3ambdGfS2wkAuGChySvU, here EvzLzNwqPfFov8nPXdGXVHMPnaCpvKZXT5SHQ4tiFeG8",
+     "account": "slot 484398597: bank hash: the footer says 4N73QuLfUTvqjAuBbEc6pJutbVjnBEcSB5kMJBXMjJjt, here 7aka1Ei5EeQfHEfYXrJcGmxkewWzKHeAW9ysa44i4Nas",
+     "a swap that was in a block before the window": "slot 484398597: a transaction cannot be executed: AlreadyProcessed",
+     "a block that costs more than a block may": "slot 484398597: marker: TransactionExecution(WouldExceedMaxBlockCostLimit)"
+    },
+    "crust": {
+     "a swap that was in a block before the window": "a transaction of an earlier block",
+     "a block that costs more than a block may": "a block that costs more than a block may"
+    }
+   }
+  },
+  "one block at a time": {
+   "engines": {
+    "fang": {
+     "rounds": 7,
+     "setting": {
+      "threads": 4,
+      "helpers": 2
+     },
+     "median_seconds": 6.953,
+     "least": 6.553,
+     "most": 7.258,
+     "median_seconds_from_start_to_exit": 7.057,
+     "most_peak_mb": 1904
+    },
+    "agave": {
+     "rounds": 7,
+     "setting": {
+      "threads": 3,
+      "checks": 3,
+      "awake": 0
+     },
+     "median_seconds": 28.192,
+     "least": 27.222,
+     "most": 29.622,
+     "median_seconds_from_start_to_exit": 28.275,
+     "most_peak_mb": 1414
+    },
+    "crust": {
+     "rounds": 7,
+     "setting": {
+      "threads": 4
+     },
+     "median_seconds": 4.827,
+     "least": 4.652,
+     "most": 5.024,
+     "median_seconds_from_start_to_exit": 4.839,
+     "most_peak_mb": 536
+    }
+   },
+   "ratios_within_rounds": {
+    "agave / crust": {
+     "median": 5.85,
+     "least": 5.61,
+     "most": 6.15
+    },
+    "fang / crust": {
+     "median": 1.44,
+     "least": 1.36,
+     "most": 1.49
+    },
+    "agave / fang": {
+     "median": 4.0,
+     "least": 3.93,
+     "most": 4.29
+    }
+   },
+   "all_runs": {
+    "tune": [
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-0-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 9.656,
+      "peak_mb": 1897,
+      "seconds": 9.54,
+      "right": true,
+      "seconds_until_cleaned": 9.54,
+      "processor_seconds": 28.8,
+      "ms_per_block": {
+       "half": 155.144,
+       "of_100": 196.049,
+       "worst": 230.355
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-1-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 9.572,
+      "peak_mb": 1878,
+      "seconds": 9.452,
+      "right": true,
+      "seconds_until_cleaned": 9.454,
+      "processor_seconds": 28.6,
+      "ms_per_block": {
+       "half": 154.631,
+       "of_100": 194.27,
+       "worst": 240.55
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-2-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 10.382,
+      "peak_mb": 1913,
+      "seconds": 10.271,
+      "right": true,
+      "seconds_until_cleaned": 10.273,
+      "processor_seconds": 31.2,
+      "ms_per_block": {
+       "half": 168.698,
+       "of_100": 249.453,
+       "worst": 258.727
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-3-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.187,
+      "peak_mb": 1870,
+      "seconds": 7.076,
+      "right": true,
+      "seconds_until_cleaned": 7.078,
+      "processor_seconds": 27.9,
+      "ms_per_block": {
+       "half": 116.626,
+       "of_100": 136.292,
+       "worst": 184.765
+      },
+      "units_in_own_machine_code": 167729236
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-4-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.91,
+      "peak_mb": 1892,
+      "seconds": 7.805,
+      "right": true,
+      "seconds_until_cleaned": 7.807,
+      "processor_seconds": 30.8,
+      "ms_per_block": {
+       "half": 128.418,
+       "of_100": 163.152,
+       "worst": 200.401
+      },
+      "units_in_own_machine_code": 167729008
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-5-1",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.05,
+      "peak_mb": 1862,
+      "seconds": 6.949,
+      "right": true,
+      "seconds_until_cleaned": 6.949,
+      "processor_seconds": 27.5,
+      "ms_per_block": {
+       "half": 113.72,
+       "of_100": 126.946,
+       "worst": 176.507
+      },
+      "units_in_own_machine_code": 167729008
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-0-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.957,
+      "peak_mb": 1412,
+      "seconds": 28.875,
+      "right": true,
+      "seconds_until_cleaned": 28.877,
+      "processor_seconds": 111.9,
+      "ms_per_block": {
+       "half": 474.804,
+       "of_100": 545.89,
+       "worst": 593.838
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-1-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.28,
+      "peak_mb": 1397,
+      "seconds": 29.197,
+      "right": true,
+      "seconds_until_cleaned": 29.199,
+      "processor_seconds": 103.8,
+      "ms_per_block": {
+       "half": 477.503,
+       "of_100": 547.948,
+       "worst": 576.592
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-2-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 31.898,
+      "peak_mb": 1412,
+      "seconds": 31.814,
+      "right": true,
+      "seconds_until_cleaned": 31.815,
+      "processor_seconds": 123.6,
+      "ms_per_block": {
+       "half": 517.027,
+       "of_100": 669.029,
+       "worst": 677.186
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-3-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.896,
+      "peak_mb": 1414,
+      "seconds": 29.813,
+      "right": true,
+      "seconds_until_cleaned": 29.815,
+      "processor_seconds": 105.8,
+      "ms_per_block": {
+       "half": 492.575,
+       "of_100": 554.188,
+       "worst": 567.538
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-4-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 2,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 31.817,
+      "peak_mb": 1397,
+      "seconds": 31.727,
+      "right": true,
+      "seconds_until_cleaned": 31.727,
+      "processor_seconds": 107.0,
+      "ms_per_block": {
+       "half": 521.763,
+       "of_100": 616.253,
+       "worst": 633.79
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-5-1",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 30.154,
+      "peak_mb": 1406,
+      "seconds": 30.06,
+      "right": true,
+      "seconds_until_cleaned": 30.062,
+      "processor_seconds": 107.2,
+      "ms_per_block": {
+       "half": 496.702,
+       "of_100": 615.915,
+       "worst": 647.214
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-crust-0-1",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.702,
+      "peak_mb": 534,
+      "seconds": 4.691,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.065430659
+       ],
+       [
+        "all blocks, one by one",
+        4.605179699
+       ],
+       [
+        "hashes compared",
+        4.680182044
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-crust-1-1",
+      "engine": "crust",
+      "setting": {
+       "threads": 3
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.097,
+      "peak_mb": 530,
+      "seconds": 6.083,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.066496712
+       ],
+       [
+        "all blocks, one by one",
+        6.002035081
+       ],
+       [
+        "hashes compared",
+        6.071812203
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-0-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 9.06,
+      "peak_mb": 1867,
+      "seconds": 8.949,
+      "right": true,
+      "seconds_until_cleaned": 8.95,
+      "processor_seconds": 27.1,
+      "ms_per_block": {
+       "half": 145.093,
+       "of_100": 207.153,
+       "worst": 219.057
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-1-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 9.702,
+      "peak_mb": 1893,
+      "seconds": 9.566,
+      "right": true,
+      "seconds_until_cleaned": 9.567,
+      "processor_seconds": 28.9,
+      "ms_per_block": {
+       "half": 157.099,
+       "of_100": 191.379,
+       "worst": 216.771
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-2-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 3,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 10.946,
+      "peak_mb": 1907,
+      "seconds": 10.832,
+      "right": true,
+      "seconds_until_cleaned": 10.834,
+      "processor_seconds": 32.7,
+      "ms_per_block": {
+       "half": 170.219,
+       "of_100": 301.148,
+       "worst": 364.211
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-3-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 1
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.97,
+      "peak_mb": 1874,
+      "seconds": 6.86,
+      "right": true,
+      "seconds_until_cleaned": 6.863,
+      "processor_seconds": 27.0,
+      "ms_per_block": {
+       "half": 109.481,
+       "of_100": 157.586,
+       "worst": 184.239
+      },
+      "units_in_own_machine_code": 167729160
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-4-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.923,
+      "peak_mb": 1880,
+      "seconds": 7.812,
+      "right": true,
+      "seconds_until_cleaned": 7.813,
+      "processor_seconds": 30.6,
+      "ms_per_block": {
+       "half": 127.488,
+       "of_100": 178.821,
+       "worst": 182.987
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-fang-5-2",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.049,
+      "peak_mb": 1878,
+      "seconds": 6.935,
+      "right": true,
+      "seconds_until_cleaned": 6.936,
+      "processor_seconds": 27.4,
+      "ms_per_block": {
+       "half": 114.613,
+       "of_100": 137.251,
+       "worst": 182.271
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-0-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.98,
+      "peak_mb": 1408,
+      "seconds": 29.905,
+      "right": true,
+      "seconds_until_cleaned": 29.906,
+      "processor_seconds": 115.4,
+      "ms_per_block": {
+       "half": 489.765,
+       "of_100": 601.736,
+       "worst": 647.769
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-1-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.545,
+      "peak_mb": 1403,
+      "seconds": 28.471,
+      "right": true,
+      "seconds_until_cleaned": 28.472,
+      "processor_seconds": 102.0,
+      "ms_per_block": {
+       "half": 471.8,
+       "of_100": 550.531,
+       "worst": 565.614
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-2-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 200
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 34.178,
+      "peak_mb": 1424,
+      "seconds": 34.09,
+      "right": true,
+      "seconds_until_cleaned": 34.092,
+      "processor_seconds": 132.1,
+      "ms_per_block": {
+       "half": 572.458,
+       "of_100": 685.142,
+       "worst": 727.003
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-3-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 4,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.793,
+      "peak_mb": 1423,
+      "seconds": 29.709,
+      "right": true,
+      "seconds_until_cleaned": 29.71,
+      "processor_seconds": 106.0,
+      "ms_per_block": {
+       "half": 490.79,
+       "of_100": 609.174,
+       "worst": 615.512
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-4-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 2,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 31.946,
+      "peak_mb": 1394,
+      "seconds": 31.858,
+      "right": true,
+      "seconds_until_cleaned": 31.859,
+      "processor_seconds": 108.3,
+      "ms_per_block": {
+       "half": 525.008,
+       "of_100": 628.234,
+       "worst": 635.078
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-agave-5-2",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 4,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 30.646,
+      "peak_mb": 1409,
+      "seconds": 30.559,
+      "right": true,
+      "seconds_until_cleaned": 30.56,
+      "processor_seconds": 107.9,
+      "ms_per_block": {
+       "half": 510.797,
+       "of_100": 594.973,
+       "worst": 616.69
+      }
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-crust-0-2",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.222,
+      "peak_mb": 533,
+      "seconds": 5.212,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.077329831
+       ],
+       [
+        "all blocks, one by one",
+        5.123937474
+       ],
+       [
+        "hashes compared",
+        5.200882363
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-tune",
+      "name": "alone-tune-crust-1-2",
+      "engine": "crust",
+      "setting": {
+       "threads": 3
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.434,
+      "peak_mb": 535,
+      "seconds": 6.421,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.078735505
+       ],
+       [
+        "all blocks, one by one",
+        6.323537955
+       ],
+       [
+        "hashes compared",
+        6.407567776
+       ]
+      ],
+      "eight_lanes": true
+     }
+    ],
+    "warm-up": [
+     {
+      "kind": "alone-warm-up",
+      "name": "alone-race-0-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.701,
+      "peak_mb": 1869,
+      "seconds": 7.583,
+      "right": true,
+      "seconds_until_cleaned": 7.587,
+      "processor_seconds": 29.9,
+      "ms_per_block": {
+       "half": 124.482,
+       "of_100": 157.49,
+       "worst": 201.406
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-warm-up",
+      "name": "alone-race-0-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.838,
+      "peak_mb": 1407,
+      "seconds": 28.744,
+      "right": true,
+      "seconds_until_cleaned": 28.745,
+      "processor_seconds": 102.6,
+      "ms_per_block": {
+       "half": 478.648,
+       "of_100": 559.251,
+       "worst": 571.554
+      }
+     },
+     {
+      "kind": "alone-warm-up",
+      "name": "alone-race-0-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.233,
+      "peak_mb": 539,
+      "seconds": 5.219,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.084042024
+       ],
+       [
+        "all blocks, one by one",
+        5.116228577
+       ],
+       [
+        "hashes compared",
+        5.206209259
+       ]
+      ],
+      "eight_lanes": true
+     }
+    ],
+    "race": [
+     {
+      "kind": "alone-race",
+      "name": "alone-race-1-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 29.708,
+      "peak_mb": 1403,
+      "seconds": 29.622,
+      "right": true,
+      "seconds_until_cleaned": 29.624,
+      "processor_seconds": 105.8,
+      "ms_per_block": {
+       "half": 489.07,
+       "of_100": 560.753,
+       "worst": 602.687
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-1-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.834,
+      "peak_mb": 536,
+      "seconds": 4.819,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.069067529
+       ],
+       [
+        "all blocks, one by one",
+        4.7208650500000005
+       ],
+       [
+        "hashes compared",
+        4.806743684
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-1-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.157,
+      "peak_mb": 1902,
+      "seconds": 7.048,
+      "right": true,
+      "seconds_until_cleaned": 7.049,
+      "processor_seconds": 27.9,
+      "ms_per_block": {
+       "half": 115.85,
+       "of_100": 157.166,
+       "worst": 203.299
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-2-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 5.034,
+      "peak_mb": 534,
+      "seconds": 5.024,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.068568461
+       ],
+       [
+        "all blocks, one by one",
+        4.938313992
+       ],
+       [
+        "hashes compared",
+        5.012954719
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-2-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.223,
+      "peak_mb": 1881,
+      "seconds": 7.11,
+      "right": true,
+      "seconds_until_cleaned": 7.11,
+      "processor_seconds": 28.1,
+      "ms_per_block": {
+       "half": 116.258,
+       "of_100": 137.182,
+       "worst": 185.549
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-2-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.275,
+      "peak_mb": 1405,
+      "seconds": 28.192,
+      "right": true,
+      "seconds_until_cleaned": 28.193,
+      "processor_seconds": 100.9,
+      "ms_per_block": {
+       "half": 462.445,
+       "of_100": 560.091,
+       "worst": 571.824
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-3-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.781,
+      "peak_mb": 1873,
+      "seconds": 6.677,
+      "right": true,
+      "seconds_until_cleaned": 6.678,
+      "processor_seconds": 26.5,
+      "ms_per_block": {
+       "half": 111.087,
+       "of_100": 123.748,
+       "worst": 174.216
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-3-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.694,
+      "peak_mb": 1408,
+      "seconds": 28.613,
+      "right": true,
+      "seconds_until_cleaned": 28.614,
+      "processor_seconds": 101.7,
+      "ms_per_block": {
+       "half": 469.618,
+       "of_100": 552.958,
+       "worst": 554.145
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-3-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.907,
+      "peak_mb": 530,
+      "seconds": 4.895,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.078577342
+       ],
+       [
+        "all blocks, one by one",
+        4.811098135
+       ],
+       [
+        "hashes compared",
+        4.8833245
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-4-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 28.602,
+      "peak_mb": 1414,
+      "seconds": 28.514,
+      "right": true,
+      "seconds_until_cleaned": 28.516,
+      "processor_seconds": 101.5,
+      "ms_per_block": {
+       "half": 471.508,
+       "of_100": 529.013,
+       "worst": 540.651
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-4-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.958,
+      "peak_mb": 528,
+      "seconds": 4.948,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.068768551
+       ],
+       [
+        "all blocks, one by one",
+        4.848592572
+       ],
+       [
+        "hashes compared",
+        4.93502782
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-4-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.36,
+      "peak_mb": 1873,
+      "seconds": 7.258,
+      "right": true,
+      "seconds_until_cleaned": 7.261,
+      "processor_seconds": 28.7,
+      "ms_per_block": {
+       "half": 119.725,
+       "of_100": 147.095,
+       "worst": 186.463
+      },
+      "units_in_own_machine_code": 167729022
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-5-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.668,
+      "peak_mb": 531,
+      "seconds": 4.657,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.063641667
+       ],
+       [
+        "all blocks, one by one",
+        4.545378048
+       ],
+       [
+        "hashes compared",
+        4.641991827
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-5-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 6.657,
+      "peak_mb": 1891,
+      "seconds": 6.553,
+      "right": true,
+      "seconds_until_cleaned": 6.556,
+      "processor_seconds": 25.9,
+      "ms_per_block": {
+       "half": 106.429,
+       "of_100": 152.508,
+       "worst": 171.694
+      },
+      "units_in_own_machine_code": 167728870
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-5-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 27.313,
+      "peak_mb": 1410,
+      "seconds": 27.222,
+      "right": true,
+      "seconds_until_cleaned": 27.224,
+      "processor_seconds": 97.7,
+      "ms_per_block": {
+       "half": 453.408,
+       "of_100": 521.944,
+       "worst": 587.121
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-6-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.057,
+      "peak_mb": 1868,
+      "seconds": 6.953,
+      "right": true,
+      "seconds_until_cleaned": 6.955,
+      "processor_seconds": 27.5,
+      "ms_per_block": {
+       "half": 113.796,
+       "of_100": 134.704,
+       "worst": 188.002
+      },
+      "units_in_own_machine_code": 167729022
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-6-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 27.67,
+      "peak_mb": 1403,
+      "seconds": 27.586,
+      "right": true,
+      "seconds_until_cleaned": 27.588,
+      "processor_seconds": 98.9,
+      "ms_per_block": {
+       "half": 454.489,
+       "of_100": 517.778,
+       "worst": 545.448
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-6-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.839,
+      "peak_mb": 532,
+      "seconds": 4.827,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.063837943
+       ],
+       [
+        "all blocks, one by one",
+        4.726810441
+       ],
+       [
+        "hashes compared",
+        4.814604696
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-7-agave",
+      "engine": "agave",
+      "setting": {
+       "threads": 3,
+       "checks": 3,
+       "awake": 0
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 27.708,
+      "peak_mb": 1400,
+      "seconds": 27.628,
+      "right": true,
+      "seconds_until_cleaned": 27.629,
+      "processor_seconds": 99.2,
+      "ms_per_block": {
+       "half": 457.828,
+       "of_100": 517.367,
+       "worst": 541.37
+      }
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-7-crust",
+      "engine": "crust",
+      "setting": {
+       "threads": 4
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 4.664,
+      "peak_mb": 535,
+      "seconds": 4.652,
+      "right": true,
+      "seconds_until": [
+       [
+        "state read",
+        0.065649721
+       ],
+       [
+        "all blocks, one by one",
+        4.5690535279999995
+       ],
+       [
+        "hashes compared",
+        4.641160233
+       ]
+      ],
+      "eight_lanes": true
+     },
+     {
+      "kind": "alone-race",
+      "name": "alone-race-7-fang",
+      "engine": "fang",
+      "setting": {
+       "threads": 4,
+       "helpers": 2
+      },
+      "exit": 0,
+      "seconds_from_start_to_exit": 7.026,
+      "peak_mb": 1904,
+      "seconds": 6.914,
+      "right": true,
+      "seconds_until_cleaned": 6.914,
+      "processor_seconds": 27.4,
+      "ms_per_block": {
+       "half": 111.405,
+       "of_100": 144.655,
+       "worst": 190.091
+      },
+      "units_in_own_machine_code": 167728870
+     }
+    ]
+   },
+   "refused_mistakes": {
+    "fang": {
+     "signature": "slot 484398602: the block is not valid: the chain of hashes is broken | slot 484398602: 467 transactions of 17500 were counted, or not every one once",
+     "transaction": "slot 484398602: the block is not valid: SignatureFailure | slot 484398602: 1792 transactions of 17500 were counted, or not every one once",
+     "entry": "slot 484398602: the block is not valid: the chain of hashes is broken | slot 484398602: 180 transactions of 17500 were counted, or not every one once",
+     "order": "slot 484398602: the block is not valid: the chain of hashes is broken | slot 484398602: 267 transactions of 17500 were counted, or not every one once",
+     "certificate": "slot 484398602: marker: InvalidRewardCerts(BlsCertVerify(VerifySig(VerificationFailed)))",
+     "bankhash": "slot 484398602: bank hash: the footer says EztkdsfvHVkXKpuN38XyPD6d3ambdGfS2wkAuGChySvU, here EvzLzNwqPfFov8nPXdGXVHMPnaCpvKZXT5SHQ4tiFeG8",
+     "account": "slot 484398597: bank hash: the footer says 4N73QuLfUTvqjAuBbEc6pJutbVjnBEcSB5kMJBXMjJjt, here 7aka1Ei5EeQfHEfYXrJcGmxkewWzKHeAW9ysa44i4Nas",
+     "a swap that was in a block before the window": "slot 484398597: the block is not valid: AlreadyProcessed | slot 484398597 transaction 0: error differs: here it could not even be charged: Some(AlreadyProcessed)",
+     "a block that costs more than a block may": "slot 484398597: the block is not valid: WouldExceedMaxBlockCostLimit"
+    },
+    "agave": {
+     "signature": "slot 484398602: the chain of hashes is broken",
+     "transaction": "slot 484398602: signatures: SignatureFailure",
+     "entry": "slot 484398602: the chain of hashes is broken",
+     "order": "slot 484398602: the chain of hashes is broken",
+     "certificate": "slot 484398602: marker: InvalidRewardCerts(BlsCertVerify(VerifySig(VerificationFailed)))",
+     "bankhash": "slot 484398602: bank hash: the footer says EztkdsfvHVkXKpuN38XyPD6d3ambdGfS2wkAuGChySvU, here EvzLzNwqPfFov8nPXdGXVHMPnaCpvKZXT5SHQ4tiFeG8",
+     "account": "slot 484398597: bank hash: the footer says 4N73QuLfUTvqjAuBbEc6pJutbVjnBEcSB5kMJBXMjJjt, here 7aka1Ei5EeQfHEfYXrJcGmxkewWzKHeAW9ysa44i4Nas",
+     "a swap that was in a block before the window": "slot 484398597: a transaction cannot be executed: AlreadyProcessed",
+     "a block that costs more than a block may": "slot 484398597: marker: TransactionExecution(WouldExceedMaxBlockCostLimit)"
+    },
+    "crust": {
+     "a swap that was in a block before the window": "a transaction of an earlier block",
+     "a block that costs more than a block may": "a block that costs more than a block may"
+    }
+   }
+  }
+ },
+ "one_block_at_a_time": "a block is read only after the hash of the one before is compared: ONE_BY_ONE=1 for Fang and Agave, --one-by-one for Crust",
+ "clock": "each engine's own: Fang and Agave from asking for the first block to the last hash compared, Crust from the start of the program to all accounts compared",
+ "programs_sha256": {
+  "crust": "5c17735bd0b9b633ae0183f79f74a1e814a0de952f80ddbc6de20addc0ad1a14",
+  "fang": "6b5a0c05eb460514b38acd2c36565c2a3cfd57c1bebca4326f36337ac7b75661",
+  "agave": "b6c0dbfc53bde99fc0c4ea8374f47c43151e2f440ee83b8ad744d8dfec5b50ed"
+ },
+ "crust_program_is_the_one_of_the_receipt_before": true,
+ "crust_sources_sha256": {
+  "benchmarks/fang-challenge/fast/Cargo.lock": "855f14d8ba59f023a0eab19a9903448507ccd3eac55a9a034aa52356fe42c441",
+  "benchmarks/fang-challenge/fast/Cargo.toml": "65b90b9876a12566b49a86363bd33f8984e47362859d37ab997e27a5543151d7",
+  "benchmarks/fang-challenge/fast/src/bank.rs": "42b02b6ad4a7ecd8b1f3e57dfdb8b7c89462704478e9432c80133c28233fbdcf",
+  "benchmarks/fang-challenge/fast/src/corpus.rs": "1681e9df7413b04994d932115905ed6a5e190a279635161e73eb4aeb0ce835e6",
+  "benchmarks/fang-challenge/fast/src/main.rs": "83a013049c003c134c998d2ac754a5ac9e868e008aa2acdbdbe07056e8c74c50",
+  "benchmarks/fang-challenge/fast/src/sig.rs": "e21dfdfffd7ab66f0ca6864924ec6bbce7b1bc8bc133988f19ace427c0e1735f",
+  "benchmarks/fang-challenge/fast/src/state.rs": "1dc051f757dde08fca5d4f7868d8dd592019a9a7dfea17dbb9f2338fee74ac5e",
+  "benchmarks/fang-challenge/fast/src/vm.rs": "f12cf91a4ba62c4133074c35a30fd9b097818a94e56cbc4669c68cffd286ee08"
+ },
+ "fang_checker": "not built, not linked, RS_CHECKED=0",
+ "graphics_card": false,
+ "host": {
+  "architecture": "x86_64",
+  "processor": "Intel(R) Xeon(R) Processor @ 2.10GHz",
+  "processors": 4,
+  "kind": "shared cloud VM",
+  "kernel": "6.18.44-fc-v5796"
+ },
+ "network_used": false,
+ "consensus_or_voting": false
+}
