@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#000000">
 <title>Crust benchmarks, live</title>
-<meta name="description" content="Live Crust benchmarks from GitHub Actions: fresh transactions every six hours, every comparison, and the results Crust loses.">
+<meta name="description" content="Crust benchmark receipts, scheduled GitHub workflows, and every recorded comparison, including losses.">
 <meta property="og:title" content="Crust benchmarks, live">
-<meta property="og:description" content="Fresh transactions every six hours, every comparison, and the results Crust loses.">
+<meta property="og:description" content="Published receipts and latest workflow status, including losses and stale data.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://benchmarks.crust.trade/">
 <meta property="og:image" content="https://crust.trade/og.png">
@@ -46,19 +46,24 @@
 <div class="hero live-hero">
   <div class="pitch">
     <h1>Crust benchmarks, <span class="grad">live.</span></h1>
-    <p class="lede">GitHub Actions replays fresh transactions every six hours and after each compiler change. This page reads the results straight from the repository.</p>
+    <p class="lede">The benchmark workflow is scheduled every six hours and on compiler changes. This page checks the latest published receipt and workflow status separately.</p>
     <p class="fine">Everything runs in a local test VM on synthetic accounts. These are not network fees, a leaderboard or a proof.</p>
   </div>
   <div class="card run" id="run">
     <div class="runtop"><span class="label">Latest loop on main</span><span id="run-chip"></span></div>
     <p class="runbig" id="run-big">Loading</p>
     <p id="run-text" role="status">Reading the newest run from GitHub.</p>
+    <p class="fine" id="feed-status" role="status">Checking receipt freshness…</p>
     <div class="progress" id="progress" hidden><span id="progress-bar"></span></div>
     <dl class="facts" id="run-facts"></dl>
   </div>
 </div>
 <noscript><section><p>This page needs JavaScript to read live results. The same numbers are in <a href="https://github.com/Solizardking/Crust/blob/main/BENCHMARK.md">BENCHMARK.md</a>.</p></section></noscript>
 
+<section id="markets" aria-labelledby="h-markets">
+  <div class="head"><p class="eyebrow">Proof Market · read-only</p><h2 id="h-markets">Crust market monitor.</h2><p>Devnet test pools and external perp observations, refreshed independently of benchmark runs. No trading or wallet access.</p></div>
+  <div id="market-overview" class="cards" aria-live="polite"><p>Checking market observations…</p></div>
+</section>
 <section class="race-feature" id="solanabench" aria-labelledby="h-solanabench">
   <div class="head"><p class="eyebrow">SolanaBench · 48 workloads</p><h2 id="h-solanabench">SolanaBench 48-workload race.</h2><p>Mean compute units over the 48 SolanaBench workloads. Lower is faster. Crust's number is a local replay; the other three are published baselines.</p></div>
   <div class="race-grid">

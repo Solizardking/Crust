@@ -304,6 +304,17 @@ class HostRoutingTests(unittest.TestCase):
         for host in ("benchmarks.crust.trade", "install.crust.trade"):
             self.assertEqual(self.call(host, "/mcp", "POST", {})[0], 404)
 
+    def test_read_only_market_and_benchmark_routes(self):
+        for path, module in (("/api/benchmark-status", "benchmark_status"), ("/api/market-overview", "market_overview")):
+            payload = {"status": "unknown", "read_only": True}
+            with patch("studio." + module + ".status", return_value=payload):
+                for host in ("crust.trade", "benchmarks.crust.trade"):
+                    status, body, _ = self.call(host, path)
+                    self.assertEqual(status, 200)
+                    self.assertEqual(json.loads(body), payload)
+                self.assertEqual(self.call("install.crust.trade", path)[0], 404)
+                self.assertEqual(self.call("crust.trade", path, "POST", {})[0], 404)
+
     def test_mcp_on_the_website(self):
         ping = {"jsonrpc": "2.0", "id": 1, "method": "ping"}
         self.assertEqual(self.call("crust.trade", "/mcp", "POST", ping)[0], 401)

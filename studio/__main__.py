@@ -378,6 +378,20 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self._mcp_get(site)
         if site != "studio" and path == "/api/health":
             return self.json(200, {"status": "ok", "service": f"crust-{site}"})
+        if site in ("benchmarks", "landing", "mcp", "studio") and path == "/api/benchmark-status":
+            from studio import benchmark_status
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                return self.json(200, benchmark_status.status())
+            except Exception as exc:
+                return self._site_error(exc)
+        if site in ("landing", "mcp", "benchmarks", "studio") and path == "/api/market-overview":
+            from studio import market_overview
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                return self.json(200, market_overview.status())
+            except Exception as exc:
+                return self._site_error(exc)
         if site in ("landing", "mcp") and path == "/api/site/mcp-board":
             from studio import contributor_preview
             try:
