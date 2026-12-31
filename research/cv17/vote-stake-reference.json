@@ -1,0 +1,39 @@
+{
+ "schema": "crust/cv17-vote-stake-reference/v1",
+ "binary_sha256": "581569dfeea10453491925a03d2729c7a0ee3ba4d9d45e19900db7045f664ba0",
+ "cases": [
+  {
+   "phase": "before",
+   "kind": "vote",
+   "account": "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm",
+   "field_count": 15,
+   "differences": []
+  },
+  {
+   "phase": "before",
+   "kind": "stake",
+   "account": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+   "field_count": 14,
+   "differences": []
+  },
+  {
+   "phase": "after",
+   "kind": "vote",
+   "account": "71kCzi4RUBAkNMg5tkxyXak4mwQ4WN4bL2Dmk7GiULJm",
+   "field_count": 15,
+   "differences": []
+  },
+  {
+   "phase": "after",
+   "kind": "stake",
+   "account": "734aAaCXmfvJmHm1w563YQi7E3M9WovKihnzubLD6ebB",
+   "field_count": 14,
+   "differences": []
+  }
+ ],
+ "matched": 4,
+ "total": 4,
+ "effective_stake_computed": false,
+ "stake_set_authenticated": false,
+ "voting": false
+}

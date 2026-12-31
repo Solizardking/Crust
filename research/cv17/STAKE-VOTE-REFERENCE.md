@@ -32,3 +32,17 @@ extend to randomized valid vectors and conservative rejection boundaries.
 The bounded Python decoder can reject encodings the upstream decoder
 accepts; these must not be mislabeled as parity failures. Do not fabricate
 a reference receipt.
+
+## Run on Dec 31, 2026
+
+The comparison above has now run, on x86-64 with Rust 1.99.1 and the committed `Cargo.lock`.
+
+- **The four captured accounts match, 4 of 4**, in every field: [`vote-stake-reference.json`](vote-stake-reference.json).
+- **Built accounts:** [`vote_stake_cases.py`](vote_stake_cases.py) makes boundary cases, random accounts, and accounts with a few bytes changed. With seeds 1, 2 and 3 that is 18,138 accounts. 14,966 were read the same, and 2,186 were refused by both. **None was read differently, and none was read by Crust and refused by Agave.** [`vote-stake-cases.json`](vote-stake-cases.json) is seed 1.
+- **Crust is stricter in the other 986.** Agave's decoder also reads votes or epochs out of order, falling credits, a commission over 100%, confirmation counts of 0 or over 31, more than 31 votes, unknown stake flags, and accounts of another length. Crust refuses these and says why. That is safe for an inventory, but a validator would have to follow Agave here.
+
+```bash
+PYTHONPATH=.:sdk/python python -m research.cv17.vote_stake_cases --reference research/cv17/agave/target/release/vote_state_reference --count 3000 --seed 1
+```
+
+This is about reading accounts. No vote was processed, no effective stake was computed, the stake set is not authenticated, and nothing votes. ARM64 and an independent review: NOT RUN.
