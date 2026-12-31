@@ -61,7 +61,7 @@ python -B research/percolator-oracle/m28/keeper/migration_review.py --day 2026-1
 ```
 It prints only a candidate carry-in and SHA-256 identities for private inputs; all authorization and independent-coverage flags remain false. It is deliberately day-specific. It cannot prove operator assertions or independent provider identity; a reviewer must validate raw evidence. Do not publish keys or security-sensitive operational data.
 6. Have the owner and a reviewer validate the evidence and same UTC day before any separate rollout authorization. Carry-in must include all actual fees, not merely the observed lower bound, fit the 0.4 test-SOL/day cap, and account for every unresolved reservation (none permitted by this initializer). If the UTC day rolls over, reconstruct the new day's coverage and reevaluate rather than running yesterday's amount or resetting.
-7. Only after explicit separate authorization, use the exact reviewed artifact and persistent single-writer volume with the conservative approved carry-in; remove the one-time argument after initialization. Verify state continuity after restart and monitor budget commitment, pending/settled, price age and failure count; halt on any inconsistency, unexpected fault, missing journal, unknown reservation or cap breach. Never clear a fault or delete/recreate the journal automatically. Do not use mainnet. No command to execute a live migration is provided here.
+7. Only after explicit separate authorization, use the exact reviewed artifact and persistent single-writer volume with the conservative approved carry-in and its explicit UTC day; remove both one-time arguments after initialization. Verify state continuity after restart and monitor budget commitment, pending/settled, price age and failure count; halt on any inconsistency, unexpected fault, missing journal, unknown reservation or cap breach. Never clear a fault or delete/recreate the journal automatically. Do not use mainnet. No command to execute a live migration is provided here.
 
 ## Current gates
 
@@ -69,3 +69,5 @@ It prints only a candidate carry-in and SHA-256 identities for private inputs; a
 - ARM64, pinned Docker build/run, and reconciled exact-byte network model: pending.
 - Exhaustive legacy fee metadata, provider capture coverage, unresolved submission finality/expiry, persistent volume continuity and owner approval: pending.
 - Independent reviewer, genuine DCO, hosted CI and separate deployment decision: pending.
+
+For the consolidated follow-up, repeat the same clean checkout procedure at its reviewed exact head, including test_migration_review in the host and Docker test lists. Historical #1341 test counts and #1344 model results are not qualification of the consolidation.

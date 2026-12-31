@@ -14,7 +14,7 @@ class BudgetError(ValueError):
 
 
 class Fees:
-    def __init__(self, path, identity, cap, *, initialize=False, carry_in=0):
+    def __init__(self, path, identity, cap, *, initialize=False, carry_in=0, carry_day=None):
         if not initialize and not os.path.isfile(path):
             raise BudgetError('fee journal missing: owner reconciliation required')
         self.db = sqlite3.connect(path, timeout=10, isolation_level=None)
@@ -23,12 +23,12 @@ class Fees:
         self.db.execute('PRAGMA synchronous=FULL')
         self.cap = cap
         try:
-            self._initialize(identity, initialize, carry_in)
+            self._initialize(identity, initialize, carry_in, carry_day)
         except BaseException:
             self.db.close()
             raise
 
-    def _initialize(self, identity, initialize, carry_in):
+    def _initialize(self, identity, initialize, carry_in, carry_day):
         cap = self.cap
         with self.write():
             self.db.execute('CREATE TABLE IF NOT EXISTS identity (wallet TEXT PRIMARY KEY, cap INTEGER NOT NULL)')
@@ -39,8 +39,11 @@ class Fees:
             if row is None:
                 if not initialize or type(carry_in) is not int or not 0 <= carry_in <= cap:
                     raise BudgetError('fee journal uninitialized: owner reconciliation required')
+                day = self.today()
+                if carry_day is not None and carry_day != day:
+                    raise BudgetError('migration UTC day changed: owner reconciliation required')
                 self.db.execute('INSERT INTO identity VALUES (?,?)', (identity, cap))
-                self.db.execute('INSERT INTO carry VALUES (?,?)', (self.today(), carry_in))
+                self.db.execute('INSERT INTO carry VALUES (?,?)', (day, carry_in))
             elif row != (identity, cap):
                 raise BudgetError('fee journal wallet or cap mismatch')
 
@@ -88,6 +91,35 @@ class Fees:
                 raise BudgetError('spent or reserved the most for today')
             self.db.execute('INSERT INTO fees(signature,reserved) VALUES (?,?)', (signature, bound))
         return True
+
+    def reserve_batch(self, reservations, balance, floor):
+        """Atomically retain every exact-message bound before the first send.
+
+        The caller supplies a fresh balance observation. A dedicated single
+        writer is required; reserve_batch also serializes the budget checks.
+        Duplicate or partial batches must not be sent.
+        """
+        items = list(reservations)
+        if (not items or any(type(bound) is not int or not 0 < bound <= self.cap
+                             or not isinstance(sig, str) or not sig
+                             for sig, bound in items)
+                or len({sig for sig, _ in items}) != len(items)
+                or type(balance) is not int or type(floor) is not int
+                or min(balance, floor) < 0):
+            raise BudgetError('invalid batch reservation')
+        with self.write():
+            if self.db.execute('SELECT 1 FROM fault').fetchone():
+                raise BudgetError('fee journal fault: owner reconciliation required')
+            settled, pending = self.totals()
+            total = sum(bound for _, bound in items)
+            if settled + pending + total > self.cap:
+                raise BudgetError('spent or reserved the most for today')
+            if balance < floor + pending + total:
+                raise BudgetError('insufficient unreserved test SOL')
+            try:
+                self.db.executemany('INSERT INTO fees(signature,reserved) VALUES (?,?)', items)
+            except sqlite3.IntegrityError:
+                raise BudgetError('duplicate signature: no batch submitted') from None
 
     def settle(self, signature, fee, block_time):
         if type(fee) is not int or fee < 0 or type(block_time) is not int or block_time < 0:

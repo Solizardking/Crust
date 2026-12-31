@@ -247,6 +247,54 @@ class Keeper(unittest.TestCase):
         self.assertEqual(operator.send([1]).succeeded, 1)
         self.assertEqual(operator.fees.totals(), (keeper.FEE, 0))
 
+    def test_single_persistent_volume_writer_lock(self):
+        import os
+        with tempfile.TemporaryDirectory() as folder:
+            first = keeper.acquire_writer_lock(Path(folder))
+            try:
+                with self.assertRaises(keeper.BudgetError):
+                    keeper.acquire_writer_lock(Path(folder))
+            finally:
+                os.close(first)
+            second = keeper.acquire_writer_lock(Path(folder))
+            os.close(second)
+
+    def test_whole_batch_reserves_exact_quotes_before_first_send(self):
+        operator, sent, _ = self.make(self.folder)
+        original = operator.link.rpc
+        quotes = []
+        def check(method, *params):
+            if method == "getFeeForMessage":
+                quotes.append(base64.b64decode(params[0]))
+                return {"value": 9000 + len(quotes)}
+            if method == "sendTransaction":
+                tx = keeper.Transaction.from_bytes(base64.b64decode(params[0]))
+                self.assertEqual(len(quotes), 7)
+                self.assertIn(bytes(tx.message), quotes)
+                self.assertEqual(len(operator.fees.pending()), 7)
+                self.assertEqual(operator.fees.totals()[1], sum(range(9001, 9008)))
+            return original(method, *params)
+        operator.link.rpc = check
+        operator.send([4] * 7)
+        self.assertEqual(len(sent), 7)
+        self.assertEqual(operator.fees.totals(), (7 * keeper.FEE, 0))
+
+    def test_late_bad_quote_sends_none(self):
+        operator, sent, _ = self.make(self.folder)
+        original = operator.link.rpc
+        count = 0
+        def check(method, *params):
+            nonlocal count
+            if method == "getFeeForMessage":
+                count += 1
+                return {"value": 5000 if count < 7 else None}
+            return original(method, *params)
+        operator.link.rpc = check
+        with self.assertRaises(keeper.BudgetError):
+            operator.send([4] * 7)
+        self.assertEqual(sent, [])
+        self.assertEqual(operator.fees.totals(), (0, 0))
+
     def test_reconcile_rotates_past_old_unknowns(self):
         operator, _, _ = self.make(self.folder)
         for sig in ("old1", "old2", "new"):

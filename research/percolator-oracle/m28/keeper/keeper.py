@@ -8,6 +8,7 @@ waits when its wallet is empty. The state is in the log and at http://localhost:
 """
 import argparse
 import base64
+import fcntl
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from typing import NamedTuple
 import json
@@ -191,9 +192,9 @@ class Operator:
         return result
 
     def send(self, counts):
-        """Reserve each exact transaction before submission; finalized fees settle separately."""
+        """Quote every exact message and reserve the whole batch before submission."""
         latest = Hash.from_string(self.link.rpc("getLatestBlockhash", {"commitment": "confirmed"})["value"]["blockhash"])
-        signatures = []
+        ready, reservations = [], []
         for number, count in enumerate(counts):
             budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(min(1_400_000, 60_000 + 70_000 * count) - number)]
             message = Message.new_with_blockhash([*budget, *[self.desk.crank_instruction(self.feed, 2)] * count], self.link.payer.pubkey(), latest)
@@ -202,14 +203,14 @@ class Operator:
             quoted = self.link.rpc("getFeeForMessage", base64.b64encode(bytes(message)).decode(), {"commitment": "confirmed"})["value"]
             if type(quoted) is not int or quoted < 0:
                 raise BudgetError("fee quote unavailable")
-            bound = max(FEE, quoted)
-            if self.link.balance() < FLOOR + self.fees.totals()[1] + bound:
-                raise BudgetError("insufficient unreserved test SOL")
-            if not self.fees.reserve(sig, bound):
-                continue
+            reservations.append((sig, max(FEE, quoted)))
+            ready.append(tx)
+        self.fees.reserve_batch(reservations, self.link.balance(), FLOOR)
+        signatures = []
+        for tx, (sig, _) in zip(ready, reservations):
             result = self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True})
             if result != sig:
-                raise BudgetError("RPC returned unexpected signature; reservation retained")
+                raise BudgetError("RPC returned unexpected signature; reservations retained")
             signatures.append(sig)
             time.sleep(GAP)
         # Finality is independent of progress. Every finalized transaction,
@@ -283,12 +284,36 @@ def serve(state, port):
     threading.Thread(target=ThreadingHTTPServer(("", port), Page).serve_forever, daemon=True).start()
 
 
+def acquire_writer_lock(folder):
+    """Single keeper for this persistent volume; hold fd until process exit."""
+    lock = os.open(folder / "keeper.lock", os.O_CREAT | os.O_RDWR | os.O_NOFOLLOW, 0o600)
+    try:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        return lock
+    except OSError:
+        os.close(lock)
+        raise BudgetError("another keeper owns this persistent directory") from None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--rounds", type=int, help="stop after so many")
     parser.add_argument("--initial-reserved-today", type=int, help="owner-reconciled conservative carry-in for existing wallet without journal")
+    parser.add_argument("--initial-reserved-day", help="UTC YYYY-MM-DD for the independently reviewed carry-in")
     args = parser.parse_args()
+    # Keep the same persistent directory locked for the process lifetime.
+    # Do not deploy multiple independent volumes against one fee-payer.
+    if not args.data.is_dir():
+        parser.error("persistent data directory required")
+    try:
+        lock = acquire_writer_lock(args.data)
+    except (BudgetError, OSError) as error:
+        parser.error(str(error))
+    if (args.initial_reserved_today is None) != (args.initial_reserved_day is None):
+        parser.error("migration amount and UTC day must be supplied together")
+    if args.initial_reserved_day is not None and args.initial_reserved_day != Fees.today():
+        parser.error("migration UTC day changed: owner reconciliation required")
     existing = (args.data / "wallet.json").exists()
     journal = args.data / "fees.sqlite3"
     if journal.exists() and not existing:
@@ -302,7 +327,7 @@ def main():
     link = Link(wallet(args.data))
     if link.rpc("getGenesisHash") != GENESIS:
         raise SystemExit("this is not Devnet")
-    fees = Fees(journal, GENESIS + ":" + str(link.payer.pubkey()), MOST_A_DAY, initialize=not existing or args.initial_reserved_today is not None, carry_in=args.initial_reserved_today if args.initial_reserved_today is not None else 0)
+    fees = Fees(journal, GENESIS + ":" + str(link.payer.pubkey()), MOST_A_DAY, initialize=not existing or args.initial_reserved_today is not None, carry_in=args.initial_reserved_today if args.initial_reserved_today is not None else 0, carry_day=args.initial_reserved_day)
     operator, say = Operator(link, json.loads((HERE / "market.json").read_text()), fees), lambda **what: print(json.dumps(what), flush=True)
     say(wallet=str(link.payer.pubkey()), market=operator.names["market"])
     state = {"wallet": str(link.payer.pubkey()), "tick": time.time(), "rounds": 0, "open_after": 0, "errors": 0}
