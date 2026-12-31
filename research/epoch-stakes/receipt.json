@@ -22,7 +22,7 @@
       "artifacts": [
         {
           "path": "research/epoch-stakes/README.md",
-          "sha256": "a0d749a0c715461f9cc83e75ee65e582a7d327aa5bdb3f9422f1cc55f4360ff1"
+          "sha256": "e19cfdedce7158a3118cb52e0397f7ca102d4bfb938a73a9fe0bbf70b7082145"
         },
         {
           "path": "research/epoch-stakes/SOURCE-ABI-MATRIX.md",
@@ -34,7 +34,7 @@
         },
         {
           "path": "research/epoch-stakes/GAP-LIST.md",
-          "sha256": "f3cfd3a02c89606ef4edbd557579daf9a597fbd9a374600ee73316a22bf55daa"
+          "sha256": "5dfe2502e8d1524893d82eb66c97046c4f9ca69cc25244395159e1c0d993cddd"
         },
         {
           "path": "research/epoch-stakes/epoch_stakes.crust",
@@ -62,7 +62,7 @@
         },
         {
           "path": "research/epoch-stakes/epoch_stakes/vote_intent.py",
-          "sha256": "1e867eee64aafd9ff8daee1b054a2828aae0563f56ccded65bca622e74c14089"
+          "sha256": "6dd89731bcb9054506c90cc90916d485f6027ecdde28fc3adb9f9c28c34c1661"
         },
         {
           "path": "research/epoch-stakes/lean/lean-toolchain",
@@ -101,6 +101,30 @@
           "sha256": "d68c7d5cf4b284a86a1e9475db87b0afde1d11ed8eaecd9f02bb66397bdeb4f4"
         },
         {
+          "path": "research/epoch-stakes/tests/test_s3_tower_parity.py",
+          "sha256": "8f03437f8cff3f00ee7cfda964a11b2f67d2b10a1756b79d40503dba9e6c7f35"
+        },
+        {
+          "path": "research/epoch-stakes/tower_parity.py",
+          "sha256": "41d4ae037a90d87f659f59aa1ed344817261c4be85b920fffdd84011c3a8d673"
+        },
+        {
+          "path": "research/epoch-stakes/tower-parity-receipt.json",
+          "sha256": "60e71686b5e6110ca88d32e3629d2e75eb7b64469b342922c3d3005bd9dacb6b"
+        },
+        {
+          "path": "research/epoch-stakes/agave/Cargo.toml",
+          "sha256": "17afc813d7251fbc3b7f8e3a66c9b4116451b1a9320b0965ef2e1745f021ac19"
+        },
+        {
+          "path": "research/epoch-stakes/agave/Cargo.lock",
+          "sha256": "853bd5f7259aeeda76ded6d80fa3240046943fa9d9038d417c38d1ea4113003b"
+        },
+        {
+          "path": "research/epoch-stakes/agave/src/main.rs",
+          "sha256": "682b6dec791c826daebba7558dfec968da8bab162292504539cad0bd65b09933"
+        },
+        {
           "path": "research/epoch-stakes/benchmarks/bench_epoch_stakes.py",
           "sha256": "ed1e30330fa88c74211caf86f9e7f4944b0d33a7304c10281b42ae1406fa2b73"
         },
@@ -110,13 +134,13 @@
         },
         {
           "path": "research/epoch-stakes/replay.py",
-          "sha256": "1715b8310b43db2892037e4be0680207b9aab9bc857149a8f679710804354b76"
+          "sha256": "ecdc00c54f3a6bbe173a465f60b840479e6a96f1b979ca553e2863686f7ddd34"
         }
       ],
       "command": "python3 research/epoch-stakes/replay.py",
       "kind": "local_replay",
       "network": "none",
-      "scope": "S1-S3 Python suite (16 test methods passed, 0 failed; includes 10,000 seeded differential cases, 224 byte truncations, 465 threshold boundary pairs, shadow alerts, and offline vote-intent WAL safety)",
+      "scope": "S1-S3 Python suite (22 test methods passed, 0 failed; includes 10,000 seeded differential cases, 224 byte truncations, 465 threshold boundary pairs, shadow alerts, and offline vote-intent WAL safety)",
       "status": "local_checked"
     }
   ],
@@ -130,5 +154,5 @@
   "project": "crust",
   "question": "Do the Crust epoch-stakes S0-S3 adapter, Lean 4.36.0 proofs, 10K+ differential tests, shadow monitor, and offline vote-intent WAL pass local verification?",
   "schema": "solana-evidence/v1",
-  "source_commit": "e87ee625d7e812edfd8bf7bb65c7d81a8c4b35f1"
+  "source_commit": "a71c7dacc93b471ba039634046c8a3cdfb8f11ef"
 }
