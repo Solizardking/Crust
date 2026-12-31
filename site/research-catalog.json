@@ -1293,6 +1293,19 @@
       "title": "Reference version release-note crosswalk"
     },
     {
+      "contributor": "flowval",
+      "issue_url": "https://github.com/Solizardking/Crust/issues/1357",
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1363",
+        "https://github.com/Solizardking/Crust/issues/1357#issuecomment-8247118722"
+      ],
+      "reward_sol": 0.25,
+      "slot_id": "CV-LEAN-01",
+      "stage": "report_submitted",
+      "status": "active",
+      "title": "Lean 4.36.0 model of CV-17 vote and stake inventory decoders"
+    },
+    {
       "contributor": "webski101",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1247",
       "references": [
@@ -3122,5 +3135,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-31T06:07:18Z"
+  "snapshot": "2026-12-31T13:02:15Z"
 }
