@@ -602,7 +602,8 @@ def asset_policy(envelope: dict[str, Any], checkpoint_id: str, *, whole_chain: b
     return TrustedCheckpointPolicy(
         genesis_hash=envelope["genesis"], expected_cluster="localnet", checkpoint_slot=envelope["slot"],
         index_root=envelope["assets"]["index_root"], checkpoint_trust_level=TRUST,
-        checkpoint_complete=coverage["complete_for_its_scope"], **options)
+        checkpoint_complete=coverage["complete_for_its_scope"],
+        checkpoint_indexes_checked=True, **options)         # each checkpoint is sealed by `DasIndexStore`, which compares them
 
 
 def check_block(envelope: dict[str, Any], checkpoint_id: str, answer: dict[str, Any]) -> None:

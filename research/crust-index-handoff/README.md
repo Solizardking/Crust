@@ -71,8 +71,10 @@ receipts stay as they are.
 - **No live source.** There is no Geyser plugin and no network in it, only the records that one would have to send.
 - The accounts come from Agave. Crust did not compute them.
 - An index of chosen accounts is not the chain. `asset_policy` asks for `whole_chain`, and refuses if it is not.
-- Journal and indexes sit on one disk under one writer. Two processes on one folder are not guarded against.
-- The journal is read whole and kept in memory at the start, which is fine for captures and not for mainnet.
+- Journal and indexes sit on one disk under one writer. A second one is refused (`Busy`); the system frees the folder when the process ends,
+  also when it is killed. That is a lock of one machine, not of a network disk.
+- The journal goes on in another file at 64 MB, is read line by line, and only hashes of decided slots stay in memory. Each envelope still
+  goes over the whole of both indexes, so this is not made for mainnet yet.
 - No proof covers this module. The Lean theorems in the two index folders are about their own models.
 
 ## Run it (Mac or Linux, Python 3.11 or newer, from the root of the repository)
