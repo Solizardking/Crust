@@ -1,0 +1,10 @@
+name = "passport_nft"
+version = "0.1.0"
+defaultTargets = ["PassportNft", "passport-nft-check"]
+
+[[lean_lib]]
+name = "PassportNft"
+
+[[lean_exe]]
+name = "passport-nft-check"
+root = "Main"

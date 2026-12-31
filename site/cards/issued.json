@@ -1,0 +1,9 @@
+{
+ "schema": "crust/passport-issued/v1",
+ "about": "The cards that Crust itself minted. Events are only ever added. A card that is not in this list, or that another wallet minted, is a copy.",
+ "program": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+ "networks": {
+  "devnet": {"genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG", "issuer": "7vsKD3dfdSxcFmbkDc4Jc8DsP4oAZdVdCfgKrcBRD5x6"}
+ },
+ "events": []
+}

@@ -7,7 +7,7 @@
 .count{padding:16px var(--pad) 0}
 .pad{padding:24px var(--pad)}
 .rows{list-style:none;margin:0;padding:16px var(--pad) 56px;display:grid;gap:10px}
-.rows>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rows>li{display:grid;grid-template-columns:88px minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
 .rows>li:hover{border-color:var(--line-strong)}
 .rows h2,.rows h3{font-size:17px;line-height:1.35;letter-spacing:-.01em}
 .rows a{color:var(--fg);text-decoration:none}.rows a:hover{text-decoration:underline}
@@ -54,8 +54,11 @@
 .pair .card{display:grid;gap:8px;align-content:start;padding:20px}.pair p{color:var(--muted);font-size:15px}
 .words{margin-top:22px;border:1px solid var(--line);border-radius:12px;padding:14px 18px}.words summary{cursor:pointer;font-weight:600}
 .words dl{display:grid;grid-template-columns:170px minmax(0,1fr);gap:8px 18px;font-size:14px;margin:16px 0 4px}.words dt{font-weight:600}.words dd{margin:0;color:var(--muted)}
-@media(max-width:900px){.find{grid-template-columns:1fr 1fr}.find .q{grid-column:1/-1}.rows>li{grid-template-columns:minmax(0,1fr)}.gates{justify-content:flex-start}}
+@media(max-width:900px){.find{grid-template-columns:1fr 1fr}.find .q{grid-column:1/-1}.rows>li{grid-template-columns:64px minmax(0,1fr);align-items:start}.rows .face{width:64px;height:64px}.rows .gates{grid-column:1/-1}.gates{justify-content:flex-start}}
 @media(max-width:620px){.pair,.words dl,.kv,.pick{grid-template-columns:minmax(0,1fr)}.vector>div{grid-template-columns:minmax(0,1fr)}.kv dt:not(:first-child),.words dt:not(:first-child){margin-top:8px}.gates{display:grid;grid-template-columns:1fr 1fr}.gates li{width:auto}header .bar{gap:14px}header nav{gap:14px}header nav .opt{display:none}.ob li{grid-template-columns:minmax(0,1fr);gap:0}}
 .view>*,.view section>*{min-width:0}
 .view code{overflow-wrap:anywhere}
 .hash code{min-width:0}
+.face{display:block;border-radius:8px;height:auto;max-width:100%}
+.own{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:24px;align-items:center}.own>div{display:grid;gap:14px}
+@media(max-width:620px){.own{grid-template-columns:minmax(0,1fr)}}

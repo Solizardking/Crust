@@ -9,7 +9,7 @@
   const KIND = { bytes: "Proof on compiled bytes", model: "Proof on a model", proof: "Proof, kind not stated", refuted: "Refuted claim", runtime: "Test or replay", measurement: "Measurement or build", observation: "Chain reading", design: "Design or review" };
   const NETWORK = { devnet: "Devnet", local: "Local only", "": "None" };
   const LINK = /^https:\/\/github\.com\/Solizardking\/[\w.-]+\/(?:blob|tree)\/[0-9a-f]{40}(?:\/[\w.-]+)*$|^https:\/\/github\.com\/Solizardking\/[\w.-]+\/(?:issues|pull)\/\d+(?:#issuecomment-\d+)?$/;
-  let data = null;
+  let data = null, cards = {};
 
   // Text only: nothing from the file is ever read as HTML.
   const el = (tag, props = {}, ...kids) => {
@@ -44,7 +44,8 @@
       (!$("network").value || (p.network || "") === ($("network").value === "none" ? "" : $("network").value)) &&
       (!who || others(p) === (who === "others")) && words.every(w => p.hay.includes(w)));
   }
-  const row = p => el("li", {}, el("div", {}, el("h2", {}, el("a", { href: "#" + p.id }, p.title)),
+  const face = (p, size) => cards[p.id] ? el("img", { src: `/cards/${cards[p.id].art}.svg`, alt: "", width: size, height: size, loading: "lazy", class: "face" }) : null;
+  const row = p => el("li", {}, face(p, 88) || el("span"), el("div", {}, el("h2", {}, el("a", { href: "#" + p.id }, p.title)),
     el("p", {}, p.claim), el("p", { class: "fine" }, `${KIND[p.kind]} · ${p.track}` + (p.artifact ? ` · ${p.artifact.sha256.slice(0, 12)}…` : ""))), gates(p));
   function list() {
     const found = matches(), q = $("q").value.trim();
@@ -79,6 +80,12 @@
         el("a", { class: "btn small", href: url, download: e.path.split("/").pop() }, "Download")) : el("p", { class: "fine" }, "Not available here. The link goes to the exact version in its own repository."), said);
   }
 
+  // The card is a picture of the passport. Whether one was minted is on the mint page, which reads the network.
+  const collectible = p => { const c = cards[p.id]; return c ? block("The card", el("div", { class: "own" }, face(p, 320), el("div", {},
+    el("p", {}, "The same passport as a picture that you can own on Solana. Anyone can mint a copy on Devnet. Only a card that Crust minted is an original, and owning one proves nothing by itself."),
+    el("div", { class: "acts" }, el("a", { class: "btn", href: "/mint#" + p.id }, "Mint or check it"), el("a", { class: "btn small", href: `/cards/${c.art}.svg`, download: "" }, "Picture"),
+      el("a", { class: "btn small", href: `/cards/${c.card}.json`, download: "" }, "Metadata")), el("p", { class: "fine" }, "Metadata SHA-256"), hash(c.card)))) : null; };
+
   function detail(p) {
     const twins = p.artifact ? data.passports.filter(x => x !== p && x.artifact?.sha256 === p.artifact.sha256) : [];
     const pick = el("select", {}, data.passports.filter(x => x !== p).map(x => el("option", { value: x.id }, x.title)));
@@ -106,6 +113,7 @@
       p.runs.length || p.checks.length ? block("What people reported", p.checks.length ? el("p", { class: "fine" }, "Linked comments. A comment is not proof that a rerun took place, so it changes no status.") : null, el("ul", { class: "plain" },
         p.checks.map(c => el("li", {}, `${c.by}: ${c.found} `, link(c.url, "Read it"))), p.runs.map(r => el("li", {}, `${r.by}, ${day(r.at)}, ${r.tool}: ${r.found}`)))) : null,
       p.commands.length ? block("Do it yourself", el("p", { class: "fine" }, "In a checkout of the repository. A hash check identifies a file; only rerunning the checker repeats a proof."), p.commands.map(command)) : null,
+      collectible(p),
       block("Link and compare", kv([["Passport ID", hash(p.id)]]), el("div", { class: "pick" }, el("label", {}, "Compare with", pick),
         el("button", { class: "btn", type: "button", on: () => { location.hash = p.id + ".." + pick.value; } }, "Compare")))];
   }
@@ -159,6 +167,10 @@
       $("count").textContent = err instanceof TypeError || err instanceof SyntaxError ? "The passports didn’t load. Reload the page to try again." : err.message;
       return;
     }
+    try {
+      const list = await (await fetch("/cards/index.json")).json();
+      for (const [id, c] of Object.entries(list.cards)) if (HEX.test(c.card) && HEX.test(c.art)) cards[id] = c;
+    } catch { /* The page works without the pictures. */ }
     data.passports.forEach(p => { p.hay = hay(p); });
     const fill = (id, pairs) => $(id).append(...pairs.map(([v, t]) => el("option", { value: v }, t)));
     const used = key => [...new Set(data.passports.map(p => p[key]))];

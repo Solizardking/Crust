@@ -1,0 +1,41 @@
+import PassportNft
+/-! Prints what each theorem depends on. Lean's three standard axioms are allowed, nothing else. -/
+open PassportNft
+#print axioms Commitment.decode_encode
+#print axioms Commitment.encode_decode
+#print axioms Commitment.encode_inj
+#print axioms Commitment.digest_binds
+#print axioms Commitment.repeated_needs_replay
+#print axioms Commitment.unreviewed_stays_unreviewed
+#print axioms Asset.read_write
+#print axioms Asset.write_read
+#print axioms verify_iff
+#print axioms committed_valid
+#print axioms wrong_network
+#print axioms wrong_program
+#print axioms copy_refused
+#print axioms hex_inj
+#print axioms one_card
+#print axioms holder_does_not_matter
+#print axioms Registry.refused_changes_nothing
+#print axioms Registry.only_the_issuer
+#print axioms Registry.no_second_issue
+#print axioms Registry.history_only_grows
+#print axioms Registry.withdrawn_is_not_current
+#print axioms Registry.withdrawn_for_good
+#print axioms holder_cannot_edit
+#print axioms locked_for_good
+#print axioms readU32_u32
+#print axioms u32_readU32
+#print axioms readField_writeField
+#print axioms writeField_readField
+#print axioms read_write
+#print axioms write_read
+#print axioms Commitment.valid_small
+#print axioms Asset.split_append
+#print axioms Asset.append_split
+#print axioms Asset.expect_cons
+#print axioms Asset.cons_expect
+#print axioms Asset.readBody_plain
+#print axioms Asset.plain_readBody
+#print axioms hexDigit_inj
