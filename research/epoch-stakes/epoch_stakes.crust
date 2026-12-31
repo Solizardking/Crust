@@ -1,0 +1,74 @@
+// Crust Epoch-Stakes scalar & threshold verification module (S1).
+// Builds on BS-01 (jefrinmsa) endian/checked-offset helpers and BS-02 (lendernode)
+// threshold semantics. Host/scalar model refinement only; NOT native SBF execution.
+
+fn le16(lo: u64, hi: u64) -> u64 {
+    assert(lo <= 255 && hi <= 255);
+    lo + 256 * hi
+}
+
+fn le64(a: u64, b: u64, c: u64, d: u64, e: u64, f: u64, g: u64, h: u64) -> u64 {
+    let low = le16(a, b) + 65536 * le16(c, d);
+    let high = le16(e, f) + 65536 * le16(g, h);
+    low + 4294967296 * high
+}
+
+fn header_len() -> u64 {
+    24
+}
+
+fn entry_len() -> u64 {
+    40
+}
+
+fn address_base(n: u64) -> u64 {
+    assert(n <= 65535);
+    24 + 8 * n
+}
+
+fn used_bytes(n: u64) -> u64 {
+    address_base(n) + 32 * n
+}
+
+fn stake_offset(n: u64, i: u64) -> u64 {
+    assert(n <= 65535 && i < n);
+    24 + 8 * i
+}
+
+fn address_offset(n: u64, i: u64) -> u64 {
+    assert(n <= 65535 && i < n);
+    address_base(n) + 32 * i
+}
+
+fn bitmap_bytes(n: u64) -> u64 {
+    assert(n <= 65535);
+    (n + 7) / 8
+}
+
+// Safe scaled-threshold checks for bounded total <= 2^60 (full u64 uses u128 in host/Lean).
+fn ag_slow_met(cum: u64, total: u64) -> u64 {
+    assert(total > 0 && cum <= total && total <= 1152921504606846976);
+    if 5 * cum >= 3 * total { 1 } else { 0 }
+}
+
+fn supermajority_met(cum: u64, total: u64) -> u64 {
+    assert(total > 0 && cum <= total && total <= 1152921504606846976);
+    if 3 * cum > 2 * total { 1 } else { 0 }
+}
+
+fn ag_fast_met(cum: u64, total: u64) -> u64 {
+    assert(total > 0 && cum <= total && total <= 1152921504606846976);
+    if 5 * cum >= 4 * total { 1 } else { 0 }
+}
+
+// Strict canonical order step: stake desc, or equal stake with key_cmp == 1 (prev_key < curr_key).
+fn canonical_step_ok(prev_stake: u64, curr_stake: u64, key_lt: u64) -> u64 {
+    assert(prev_stake > 0 && curr_stake > 0 && key_lt <= 1);
+    if curr_stake < prev_stake {
+        1
+    } else if curr_stake == prev_stake && key_lt == 1 {
+        1
+    } else {
+        0
+    }
+}
