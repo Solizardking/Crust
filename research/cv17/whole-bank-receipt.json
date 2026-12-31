@@ -1,0 +1,306 @@
+{
+ "schema": "crust/cv17-whole-bank-hash/receipt/v1",
+ "reference": "Agave 4.5.2, one private node: its log for each block, and its snapshots of slots 4 and 72",
+ "first_bank_hash": "4horMMHVAY6G81G1vp1rnKhwxw4yfvE5SeHLPUawWoDC",
+ "bank_hashes": [
+  [
+   5,
+   "9HKrW41fEtSo1T7JeCHjuVmu6hmtWauQ58EzQtsPNbqo"
+  ],
+  [
+   6,
+   "F6Lbea5uF5zLLbGgpM6cZ9QRcYxpbhgtomaTo3a2wuxL"
+  ],
+  [
+   7,
+   "UYm5cM7YRFGT8byY9E2RV2kj7thCZfRpCz15fdhZVJh"
+  ],
+  [
+   8,
+   "B6Hvt68esspPgTisFtgaNXHxBFat71Gug4MmSa73TLU6"
+  ],
+  [
+   9,
+   "23J3tCSADALt7rvA9Semw8x3fhLZbHPni5jpRbKFnG6n"
+  ],
+  [
+   10,
+   "27i1VrGBRV2GyPFzxn27GPF51DduWDcsWjThuiikw3Ff"
+  ],
+  [
+   11,
+   "7hpQkAGQquo9u7d9k4CMLsREWTMCaFNo5GLCTY586igm"
+  ],
+  [
+   12,
+   "H5YqgqRdLqsRdJmY93iSyf5HjVn1WFXvg5aS9vZR1xSr"
+  ],
+  [
+   13,
+   "5bYXFCYQR3hBUgtchVmSWg23xDG92jQ6YzzwAX5Bsknd"
+  ],
+  [
+   14,
+   "3oyZYrWcSJerptMpGV93hkmC7PEq2rfKZpo5pwik1S4k"
+  ],
+  [
+   15,
+   "Eb8bv66UqMQorAPWF29bbQaE55QZtHaaLctgHRqJE6Kt"
+  ],
+  [
+   16,
+   "8AyzSa3ufrfsyXf5p6G5bC274RQoj51qZcGhYQoK4yPs"
+  ],
+  [
+   17,
+   "BwrH3Mp6PJjDKNGx9zGAbMq3WgZk58Un6nWvokCSTWcq"
+  ],
+  [
+   18,
+   "Cmny6t1QoFnvrtiALiU8f2skCnRprAMyqjm7VHXwxAbA"
+  ],
+  [
+   19,
+   "Micu132Wp8qSaEZhpjm3QiDcUHCbfrtbCqX4A4LAxBq"
+  ],
+  [
+   20,
+   "6sfCt54VowYnBfnzmWzLxQrGqW3mdSTA4w8d1d4w5e71"
+  ],
+  [
+   21,
+   "36eQCTypnUxYs2Vot1fcCRfoTHhThCeqNZ5Dya1oHpNx"
+  ],
+  [
+   22,
+   "439VqjH36ouf1C3wtR6ftJtUKZLzjA41Rhx9HCQ9pEFn"
+  ],
+  [
+   23,
+   "3ZfEJXn7GjmFTe5KerT1rACZtaWkUWhbeBg3qEnpK2Ng"
+  ],
+  [
+   24,
+   "9G9nTci5tEMjTzviCPYPz2tfzrS4rkqYPq22YmrAAqdT"
+  ],
+  [
+   25,
+   "AAoLv843k8zWoT3mzLJMg2UDbAYf8zqZLJe9A3AaJhVT"
+  ],
+  [
+   26,
+   "5qm8kHjkimT8aqSPjtgvQDgPkJbi8pFdgEfQrQYnDLAg"
+  ],
+  [
+   27,
+   "BSR2vkyBR9wMzgxgtromLjDan9eTDntiuxpJrU5nfE19"
+  ],
+  [
+   28,
+   "EcuCsHN594QPPMUGWjkUrt1xPkkQ8MhH91q6zqGDsQdL"
+  ],
+  [
+   29,
+   "4TTe5tUAM83ASJPZpFW49YXXAGhsQMR8D9BzLTMidekh"
+  ],
+  [
+   30,
+   "EidnDA5jopGubBRGP36F1Ye1nEqC9t6ruL2hhATFJ8Vu"
+  ],
+  [
+   31,
+   "2SVkRgiFYB1dmcY9V4TsMQU3R87FTRTpaceRMNoFaQP4"
+  ],
+  [
+   32,
+   "B3H2AZnatoW2hA94xZmkWTnquTMvJVMkQyGGYmaWQP1r"
+  ],
+  [
+   33,
+   "FiYBx5hFC5SgJmg8EUNahXqdXYEqTQXeQERhQVhWcVsa"
+  ],
+  [
+   34,
+   "82K3mU5jBV7qep6HJzZkT7Yxdx1q5tM1qStoTTyVZ3Tr"
+  ],
+  [
+   35,
+   "DD1n4E432wWnvNadRGHTwvnxwP9SxcwRvi5gDa1fLy6f"
+  ],
+  [
+   36,
+   "EiLgZRTR5AMZasQhNSUQRvkgu6FN4FLqn3F4wTwkUkUc"
+  ],
+  [
+   37,
+   "5NbUVcQ32H61QYuvWqswchyyvgsu2d3eZ35Jr5AVAo6v"
+  ],
+  [
+   38,
+   "gGz8CtwkNpCzFk7VzZNkWoEQzsfHC7ExxupFsJ3WAnf"
+  ],
+  [
+   39,
+   "BFQ9r9YUsmAYuD48iTmDntjbf9aAkFtgGmS3U9MHCep1"
+  ],
+  [
+   40,
+   "Hp42B3S1pYjudScAzhQBaxHp4cqUeJLXzgKpa6wNDNhC"
+  ],
+  [
+   41,
+   "4HWdCEUgGPTTH6eS3m8BcfpJ3zdfcwWD6dQdsL7dEc6v"
+  ],
+  [
+   42,
+   "GQghzXVEGtTXPVxMbPhYR3ShT1ftLj5Kx4s7gPa2FUsJ"
+  ],
+  [
+   43,
+   "2RAZtvWHuWKpsBzSZ7vpCg2BrrSJpjc1H59GKfaKcSnm"
+  ],
+  [
+   44,
+   "7LL7kzsR74tTw1yRCB8w3VfPAuTzgwTtXtHvWW8ByxFK"
+  ],
+  [
+   45,
+   "GfCRZwMxxrpHCVtuawRKssakFY2EuNY2AwUZ3GUhDGMH"
+  ],
+  [
+   46,
+   "CjaGpoW8h2MqUscWrWKW2qboDmDnhAvK2hhEj353qUvm"
+  ],
+  [
+   47,
+   "Ffo4QVLdMnnwYKkeZat9ZRzHofDTnqcXMKbeEp3iu2Xh"
+  ],
+  [
+   48,
+   "G7kajTDuS394yopjF8gif6N7L7y4cardcGHPE6hLVwJm"
+  ],
+  [
+   49,
+   "6WLyQxyuyy3CUJLMsRc7dG62AFNMDoSCacbn47rgVjo6"
+  ],
+  [
+   50,
+   "CBMnRsZVth2yq9LF4rMNh1F19Bc5Yau6WbiTLcCFq1Lk"
+  ],
+  [
+   51,
+   "HfAMdp4woN5vvGuDFNz4c3hjt3vbbJ72gXeamZP84bSA"
+  ],
+  [
+   52,
+   "zFRHaWqZVun1X2pLCCViZ64sT2fRwkoEWSj5U4qbdmq"
+  ],
+  [
+   53,
+   "GphAJESnBuUH9n4qPEkih3bzLkicsniYcDgasR9TE9hM"
+  ],
+  [
+   54,
+   "3ZuufDQvkimcf3qz7HbEtEVp5VCCstwxZpy1RKRVhvAn"
+  ],
+  [
+   55,
+   "C6hEp5SxKRuEgMri41xaXynHk7VGfAGBPbG7oZd9qa7d"
+  ],
+  [
+   56,
+   "CnmJBWXRvXGk7PXmNjb96s1wEDHAWjfu1sCEACMtVde9"
+  ],
+  [
+   57,
+   "5THeStngSXLwTVcEPC5GCjyxBFoZsgMUCwSQqZ9PMjob"
+  ],
+  [
+   58,
+   "5sR1A4vUBHov4Jvf5M6SX7MPa1TPM2Mi1UHQspECACBd"
+  ],
+  [
+   59,
+   "FvtxEwHndaJkiYJmsd2NLF1bcePDPpKKTeVidUGXUWed"
+  ],
+  [
+   60,
+   "7FCf2XZnKQfgArvRgerjHmYw5UxUus9Btup7WGXg7zoM"
+  ],
+  [
+   61,
+   "DcG4UermF4Ssu1hbMeYa7XXbp7uEenEhL6haDfUhBoeW"
+  ],
+  [
+   62,
+   "6arjDMDE7eNk2r1AXecEEPzuj4uu8tbPLupNksYs88aN"
+  ],
+  [
+   63,
+   "6LQrgBZpECMEi6N2yCJ6kLv4hDkD3XHECL8zifCpMaxS"
+  ],
+  [
+   64,
+   "EH2bdFUdUFpCB9eiPwVJUkbKMh8vyoEnz8DjSi7Afnw1"
+  ],
+  [
+   65,
+   "GZKoR9sdD5nEfE4PEEDMgvHNht6TADXapFLzqwdrwiP4"
+  ],
+  [
+   66,
+   "9hhj8E7vwr8rh5Y1NJqugwv6PKUEALvCX4Eab2cgssdf"
+  ],
+  [
+   67,
+   "BkyBvaW6MxbcFeBMMP21rwQ7JoCMdFgovAt8DBnTgJrG"
+  ],
+  [
+   68,
+   "YBTYsURzpDRzyeuFzVbMDkPw4yKf2dD9LzaFPeZ1bPG"
+  ],
+  [
+   69,
+   "76qic5XsUU379qrYiLyvnX5fGgbpSaMeQoSwDy4UobEy"
+  ],
+  [
+   70,
+   "BaCWa3dxtMb5tY3LMwAAwVzx8TQ9ZSqQ9PZU2GhSG8qy"
+  ],
+  [
+   71,
+   "E1kUTACxFQyP4Wivz14De36QzoBTcYHFjMSMi7dQhm1Q"
+  ],
+  [
+   72,
+   "8hzfpe4j5HjJnkwJbVwp7ZgEvWWVbx1rF7GuLk89hzt7"
+  ]
+ ],
+ "blocks": 68,
+ "bank_hashes_same": 68,
+ "different": 0,
+ "also_the_same_after_each_block": [
+  "accounts hash",
+  "number of signatures",
+  "last blockhash",
+  "sum of all lamports"
+ ],
+ "accounts_at_the_end": 385,
+ "accounts_at_the_end_same": 385,
+ "times": {
+  "file": "whole-bank-times.json",
+  "sha256": "c06d44aed2004a79ecf2598db110f1b981748733acfed23dc7a67563cf9f5958",
+  "from": "found by trying against Agave's accounts hash; the evidence does not hold the ends of the blocks"
+ },
+ "claims": {
+  "whole_bank_hash_computed": true,
+  "times_independent_of_agave": false,
+  "snapshot_authenticated_by_votes": false,
+  "certificates_checked": false,
+  "leader_checked": false,
+  "more_than_one_validator": false,
+  "epoch_boundary": false,
+  "public_cluster_readiness": false,
+  "reviewed_by_someone_else": false
+ }
+}
