@@ -1,0 +1,28 @@
+[package]
+name = "crust-fang-replay"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+publish = false
+description = "Crust's compiled replay of the synthetic Fang window. Research only."
+
+[dependencies]
+blake3 = "1.8"
+blst = "0.3.17"
+bs58 = "0.5.1"
+curve25519-dalek = "4.1.3"
+ed25519-dalek = "2.2.0"
+serde_json = "1.0.149"
+sha2 = "0.10.9"
+zstd = "0.14.3"
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+overflow-checks = true
+
+# The libraries keep their usual settings.
+[profile.release.package."*"]
+overflow-checks = false
+
+[workspace]
