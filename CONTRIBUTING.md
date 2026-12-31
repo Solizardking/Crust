@@ -57,6 +57,8 @@ run the Shield tests and detached demo in DEVELOPER-PREVIEW.md. For proof
 changes, replay the exact pinned Lean toolchain using docs/P0.md and docs/P1.md, audit
 axioms, and retain the relevant logs/digests for review.
 
+New prospective funded work follows the [Proof-First Bounty Standard v1](docs/proof-first-bounty-standard.md) after maintainer adoption. Existing commitments and slot-specific terms remain unchanged.
+
 ## Contribution priorities
 
 For new Crust research and bounty implementations, make the primary deliverable native `.crust`
