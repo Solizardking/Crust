@@ -1,0 +1,394 @@
+{
+ "schema": "crust/fang-fast-replay/v3",
+ "scope": "Crust's compiled reader, interpreter and bank rules on the pinned synthetic 60 blocks, compared with stock Agave 4.5.1",
+ "status": "author-reported; no independent review yet",
+ "upstream_commit": "1e53a939a419572d0c8eb5ca5b59030195f664b6",
+ "corpus_artifacts_byte_identical": 7,
+ "agave_rows_sha256": "2695726b1c1cff1156609e4ec544302c09d06c38101e75eff35cf8017f96dd44",
+ "blocks_same_bank_hash_and_cu_as_agave": 60,
+ "swaps_executed": 1050000,
+ "failed_swaps": 0,
+ "ed25519_signatures_checked": 1050000,
+ "bls_certificates_checked": 182,
+ "compute_units": 852864580,
+ "accounts_as_the_formula_says": 57850,
+ "cost_of_every_block_and_its_costliest_account_as_agave_counts_them": true,
+ "agave_costs_sha256": "608954813cc5a7a8b0230b40c423cfd64f358755414608748f71aca8bbcab272",
+ "most_cost_of_a_block": 50000000,
+ "most_cost_of_an_account": 20000000,
+ "cost_of_blocks": [
+  48521802,
+  48919150
+ ],
+ "refused_mistakes": {
+  "a signature with one other bit": "a wrong signature",
+  "a signature with one other bit, and all hashes made to fit": "a wrong signature",
+  "another amount, and all hashes made to fit": "a wrong signature",
+  "two swaps in another order": "the hash of entry 0",
+  "the hash of an entry with one other bit": "the hash of entry 0",
+  "a certificate with one voter less": "a certificate with a wrong signature",
+  "a time of the block a tenth of a second later": "another bank hash",
+  "another bank hash in the footer": "another bank hash",
+  "the same swaps twice, and all hashes made to fit": "a transaction that was there before",
+  "a second footer": "bytes after the last value",
+  "a block without its last entries": "the hash of the tick",
+  "a trader with one lamport more": "another bank hash",
+  "a leader with one lamport more": "another bank hash",
+  "a swap that was in a block before the window": "a transaction of an earlier block",
+  "a block that costs more than a block may": "a block that costs more than a block may"
+ },
+ "refused_mistakes_one_by_one": {
+  "a signature with one other bit": "the hash of entry 0",
+  "a signature with one other bit, and all hashes made to fit": "a wrong signature",
+  "another amount, and all hashes made to fit": "a wrong signature",
+  "two swaps in another order": "the hash of entry 0",
+  "the hash of an entry with one other bit": "the hash of entry 0",
+  "a certificate with one voter less": "a certificate with a wrong signature",
+  "a time of the block a tenth of a second later": "another bank hash",
+  "another bank hash in the footer": "another bank hash",
+  "the same swaps twice, and all hashes made to fit": "a transaction that was there before",
+  "a second footer": "bytes after the last value",
+  "a block without its last entries": "the hash of the tick",
+  "a trader with one lamport more": "another bank hash",
+  "a leader with one lamport more": "another bank hash",
+  "a swap that was in a block before the window": "a transaction of an earlier block",
+  "a block that costs more than a block may": "a block that costs more than a block may"
+ },
+ "not_checked": [
+  "the shreds of the blocks, and so the block identifiers that headers and certificates name; the corpus does not hold them",
+  "the leader schedule: the leader of each slot comes from the index of the corpus, as it does for Fang and Agave in this benchmark",
+  "that the corpus lists every account that these blocks touch: one that it does not list counts as one that does not exist",
+  "how many bytes of entries a block may have",
+  "an epoch boundary, failed transactions, other programs, and any block that is not of this synthetic window"
+ ],
+ "engine": {
+  "language": "Rust, interpreter, no machine code made at run time",
+  "compiler": "rustc 1.97.0 (2d8144b78 2026-07-07)",
+  "binary_sha256": "5c17735bd0b9b633ae0183f79f74a1e814a0de952f80ddbc6de20addc0ad1a14",
+  "sources_sha256": {
+   "benchmarks/fang-challenge/fast/Cargo.lock": "855f14d8ba59f023a0eab19a9903448507ccd3eac55a9a034aa52356fe42c441",
+   "benchmarks/fang-challenge/fast/Cargo.toml": "65b90b9876a12566b49a86363bd33f8984e47362859d37ab997e27a5543151d7",
+   "benchmarks/fang-challenge/fast/src/bank.rs": "42b02b6ad4a7ecd8b1f3e57dfdb8b7c89462704478e9432c80133c28233fbdcf",
+   "benchmarks/fang-challenge/fast/src/corpus.rs": "1681e9df7413b04994d932115905ed6a5e190a279635161e73eb4aeb0ce835e6",
+   "benchmarks/fang-challenge/fast/src/main.rs": "83a013049c003c134c998d2ac754a5ac9e868e008aa2acdbdbe07056e8c74c50",
+   "benchmarks/fang-challenge/fast/src/sig.rs": "e21dfdfffd7ab66f0ca6864924ec6bbce7b1bc8bc133988f19ace427c0e1735f",
+   "benchmarks/fang-challenge/fast/src/state.rs": "1dc051f757dde08fca5d4f7868d8dd592019a9a7dfea17dbb9f2338fee74ac5e",
+   "benchmarks/fang-challenge/fast/src/vm.rs": "f12cf91a4ba62c4133074c35a30fd9b097818a94e56cbc4669c68cffd286ee08"
+  },
+  "base_commit": "b38c89b816eec87e3330acf398fe2cb334684867"
+ },
+ "host": {
+  "architecture": "x86_64",
+  "processors": 4,
+  "kind": "shared cloud VM"
+ },
+ "all_runs": [
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 4.994,
+   "steps": {
+    "state read": 0.067,
+    "signatures checked": 2.556,
+    "certificates checked": 0.101,
+    "swaps done": 1.883,
+    "hashes compared": 0.377
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 4.9,
+   "steps": {
+    "state read": 0.088,
+    "all blocks, one by one": 4.715,
+    "hashes compared": 0.083
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 15.816,
+   "steps": {
+    "state read": 0.073,
+    "signatures checked": 13.623,
+    "certificates checked": 0.108,
+    "swaps done": 1.608,
+    "hashes compared": 0.39
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 4.605,
+   "steps": {
+    "state read": 0.067,
+    "signatures checked": 2.633,
+    "certificates checked": 0.103,
+    "swaps done": 1.414,
+    "hashes compared": 0.378
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 5.006,
+   "steps": {
+    "state read": 0.07,
+    "all blocks, one by one": 4.835,
+    "hashes compared": 0.087
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 15.508,
+   "steps": {
+    "state read": 0.064,
+    "signatures checked": 13.219,
+    "certificates checked": 0.108,
+    "swaps done": 1.707,
+    "hashes compared": 0.397
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 5.955,
+   "steps": {
+    "state read": 0.072,
+    "signatures checked": 2.687,
+    "certificates checked": 0.116,
+    "swaps done": 2.696,
+    "hashes compared": 0.372
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 5.174,
+   "steps": {
+    "state read": 0.078,
+    "all blocks, one by one": 4.994,
+    "hashes compared": 0.088
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 16.246,
+   "steps": {
+    "state read": 0.069,
+    "signatures checked": 14.003,
+    "certificates checked": 0.113,
+    "swaps done": 1.648,
+    "hashes compared": 0.4
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 4.284,
+   "steps": {
+    "state read": 0.064,
+    "signatures checked": 2.348,
+    "certificates checked": 0.097,
+    "swaps done": 1.381,
+    "hashes compared": 0.382
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 5.009,
+   "steps": {
+    "state read": 0.062,
+    "all blocks, one by one": 4.835,
+    "hashes compared": 0.095
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 16.612,
+   "steps": {
+    "state read": 0.062,
+    "signatures checked": 14.12,
+    "certificates checked": 0.098,
+    "swaps done": 1.946,
+    "hashes compared": 0.373
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 4.375,
+   "steps": {
+    "state read": 0.064,
+    "signatures checked": 2.202,
+    "certificates checked": 0.106,
+    "swaps done": 1.573,
+    "hashes compared": 0.419
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 5.275,
+   "steps": {
+    "state read": 0.065,
+    "all blocks, one by one": 5.103,
+    "hashes compared": 0.093
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 15.945,
+   "steps": {
+    "state read": 0.073,
+    "signatures checked": 13.647,
+    "certificates checked": 0.105,
+    "swaps done": 1.694,
+    "hashes compared": 0.411
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 5.013,
+   "steps": {
+    "state read": 0.066,
+    "signatures checked": 2.468,
+    "certificates checked": 0.11,
+    "swaps done": 1.945,
+    "hashes compared": 0.411
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 5.253,
+   "steps": {
+    "state read": 0.08,
+    "all blocks, one by one": 5.053,
+    "hashes compared": 0.098
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 15.655,
+   "steps": {
+    "state read": 0.073,
+    "signatures checked": 13.455,
+    "certificates checked": 0.104,
+    "swaps done": 1.608,
+    "hashes compared": 0.402
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 4.193,
+   "steps": {
+    "state read": 0.077,
+    "signatures checked": 2.211,
+    "certificates checked": 0.101,
+    "swaps done": 1.42,
+    "hashes compared": 0.374
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 4.732,
+   "steps": {
+    "state read": 0.061,
+    "all blocks, one by one": 4.57,
+    "hashes compared": 0.088
+   }
+  },
+  {
+   "threads": 4,
+   "blocks": "together",
+   "signatures": "one by one, ed25519-dalek",
+   "seconds": 15.723,
+   "steps": {
+    "state read": 0.066,
+    "signatures checked": 13.411,
+    "certificates checked": 0.098,
+    "swaps done": 1.767,
+    "hashes compared": 0.367
+   }
+  },
+  {
+   "threads": 1,
+   "blocks": "together",
+   "signatures": "eight lanes",
+   "seconds": 18.245,
+   "steps": {
+    "state read": 0.082,
+    "signatures checked": 11.554,
+    "certificates checked": 0.32,
+    "swaps done": 5.568,
+    "hashes compared": 0.705
+   }
+  },
+  {
+   "threads": 1,
+   "blocks": "one by one",
+   "signatures": "eight lanes",
+   "seconds": 15.327,
+   "steps": {
+    "state read": 0.08,
+    "all blocks, one by one": 15.16,
+    "hashes compared": 0.077
+   }
+  }
+ ],
+ "seconds_with_all_threads": {
+  "blocks together": {
+   "median": 4.605,
+   "least": 4.193,
+   "most": 5.955
+  },
+  "blocks one by one": {
+   "median": 5.009,
+   "least": 4.732,
+   "most": 5.275
+  },
+  "blocks together, plain signatures": {
+   "median": 15.816,
+   "least": 15.508,
+   "most": 16.612
+  }
+ },
+ "timed": "the whole program: reading the files, every check, all swaps and all hashes",
+ "timing_is_a_benchmark": false,
+ "comparable": false,
+ "crust_executed": true,
+ "fang_executed": false,
+ "network_used": false,
+ "consensus_or_voting": false
+}

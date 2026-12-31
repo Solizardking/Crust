@@ -1,10 +1,64 @@
 //! What a block changes besides its swaps, and the hash of the bank after it. A port of `crust_state.py`, which names its sources.
 use crate::bank::{Lattice, FEE};
 use crate::corpus::{file, known, no, sha, text, Account, Bytes, Key, Table, R};
-use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
 use std::path::Path;
 
 const REWARD_DISTANCE: u64 = 8;
+
+// ---- what the blocks before the window hold
+
+/// How much the transactions of one block may cost together, and those that write to one account.
+#[derive(Clone, Copy)]
+pub struct Limits {
+    pub account: u64,
+    pub block: u64,
+}
+
+/// The transactions of the last 300 slots before the window, as Agave writes them into a snapshot: by blockhash, 20 bytes of the hash of each.
+#[derive(Default)]
+pub struct Past(HashMap<Key, (usize, HashSet<[u8; 20]>)>);
+
+impl Past {
+    pub fn read(folder: &Path) -> R<Past> {
+        Self::of(&file(&folder.join("parent/status_cache"))?, &file(&folder.join("parent/roots.bin"))?)
+    }
+
+    fn of(raw: &[u8], roots: &[u8]) -> R<Past> {
+        let (r, mut found, mut slots) = (&mut Bytes::new(raw), HashMap::<Key, (usize, HashSet<_>)>::new(), vec![]);
+        for _ in 0..r.u64()? {
+            slots.push(r.u64()?);
+            if r.u8()? != 1 {
+                return no("earlier transactions of a slot that is not final");
+            }
+            for _ in 0..r.u64()? {
+                let (blockhash, at) = (r.key()?, (r.u64()?).min(11) as usize);
+                let held = found.entry(blockhash).or_insert_with(|| (at, HashSet::new()));
+                if held.0 != at {
+                    return no("earlier transactions in two ways");
+                }
+                for _ in 0..r.u64()? {
+                    held.1.insert(r.take(20)?.try_into().unwrap());
+                    if r.u32()? != 0 {
+                        return no("an earlier transaction that failed, which this replay does not read");
+                    }
+                }
+            }
+        }
+        r.end()?;
+        let mut roots: Vec<u64> = roots.chunks(8).map(|r| Bytes::new(r).u64()).collect::<R<_>>()?;
+        roots.sort_unstable();
+        slots.sort_unstable();
+        if roots.len() != 300 || slots != roots {
+            return no("earlier transactions of other slots");
+        }
+        Ok(Past(found))
+    }
+
+    pub fn holds(&self, blockhash: &Key, message: &Key) -> bool {
+        self.0.get(blockhash).is_some_and(|(at, held)| held.contains(&message[*at..at + 20]))
+    }
+}
 
 // ---- the bank in the snapshot
 
@@ -399,11 +453,13 @@ pub struct Rank {
 /// Everything of the bank that is not a swap.
 pub struct Chain<'a> {
     table: &'a Table,
+    jobs: usize,
     state: HashMap<Key, Account>,
     pub written: BTreeSet<Key>,
     epoch: u64,
     stakes: HashMap<Key, (u64, Key)>,
     pub ranks: Vec<Rank>,
+    pub limits: Limits,
     total: u64,
     pub slot: u64,
     hash: Key,
@@ -431,7 +487,8 @@ fn u64_at(raw: &[u8], at: usize) -> R<u64> {
 }
 
 impl<'a> Chain<'a> {
-    pub fn new(table: &'a Table, before: Parent) -> R<Chain<'a>> {
+    /// `jobs` is the number of threads for the hashes of the accounts at the end of a block.
+    pub fn new(table: &'a Table, before: Parent, jobs: usize) -> R<Chain<'a>> {
         let names = Names {
             slot_hashes: known("SysvarS1otHashes111111111111111111111111111"), recent: known("SysvarRecentB1ockHashes11111111111111111111"),
             clock: known("SysvarC1ock11111111111111111111111111111111"), nanoseconds: known("GaGQ2vyb3xuUwjKiq9tQQWoqhzWYh7LbiLXvqG2sUzzG"),
@@ -470,6 +527,10 @@ impl<'a> Chain<'a> {
         let slot_time = active.iter().filter(|(_, &at)| at < before.epoch_offset)
             .filter_map(|(k, _)| times.iter().find(|t| text(k).starts_with(t.0)).map(|t| t.1)).min().unwrap_or(400) * 1_000_000;
 
+        // `slot_params.rs` of Agave 4.5.1: both limits shrink with the time of a slot, and one feature raises them by two thirds.
+        let raised = if active.contains_key(&known("P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz")) { (100, 60) } else { (1, 1) };
+        let [account, block] = [24_000_000, 60_000_000].map(|most: u64| most * (slot_time / 1_000_000) / 400 * raised.0 / raised.1);
+
         let place = (1..=255u8).rev().map(|bump| sha(&[b"vote_reward_account", &[bump], &alpenglow, b"ProgramDerivedAddress"]))
             .find(|k| curve25519_dalek::edwards::CompressedEdwardsY(*k).decompress().is_none()).ok_or("no address for the reward")?;
         let held = table.get(&place).ok_or("no account with the reward of this epoch")?;
@@ -484,7 +545,7 @@ impl<'a> Chain<'a> {
             return no("another list of recent blockhashes");
         }
         Ok(Chain {
-            table, state: HashMap::new(), written: BTreeSet::new(), epoch: before.epoch, total: before.stakes.iter().map(|v| v.stake).sum(), stakes, ranks,
+            table, jobs, state: HashMap::new(), written: BTreeSet::new(), limits: Limits { account, block }, epoch: before.epoch, total: before.stakes.iter().map(|v| v.stake).sum(), stakes, ranks,
             slot: before.slot, hash: before.hash, lattice: before.lattice, last_slot: before.epoch_offset + before.epoch_slots, price: before.price,
             signatures: before.signatures, targets: (before.target_price, before.target_signatures), slot_time, reward, names,
         })
@@ -544,11 +605,17 @@ impl<'a> Chain<'a> {
         new.insert(key, account);
 
         self.lattice.add(changes);
-        for (key, account) in new {
-            if let Some(old) = self.get(&key) {
-                self.lattice.take(&Lattice::of(&key, old));
+        let new: Vec<(Key, Account)> = new.into_iter().collect();
+        let differences = crate::each(new.len(), self.jobs, || (), |_, n| {
+            let (key, account) = &new[n];
+            let mut found = Lattice::of(key, account);
+            if let Some(old) = self.get(key) {
+                found.take(&Lattice::of(key, old));
             }
-            self.lattice.add(&Lattice::of(&key, &account));
+            Ok(found)
+        })?;
+        differences.iter().for_each(|d| self.lattice.add(d));
+        for (key, account) in new {
             self.written.insert(key);
             self.state.insert(key, account);
         }
@@ -633,5 +700,46 @@ impl<'a> Chain<'a> {
         let end = 17 + 8 * blocks as usize;
         data[end..end + 8].copy_from_slice(&(slot + 1).to_le_bytes());
         Ok(data)
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A list of 300 slots in which the last one holds one transaction, and `after` stands behind its hash.
+    fn list(at: u64, after: u32) -> (Vec<u8>, Vec<u8>) {
+        let (mut raw, roots) = (300u64.to_le_bytes().to_vec(), (0..300u64).flat_map(|n| (500 - n).to_le_bytes()).collect());
+        for slot in 201..=500u64 {
+            raw.extend([&slot.to_le_bytes()[..], &[1], &((slot == 500) as u64).to_le_bytes()].concat());
+        }
+        raw.extend([&[7; 32][..], &at.to_le_bytes(), &1u64.to_le_bytes(), &std::array::from_fn::<u8, 20, _>(|n| n as u8 + 3), &after.to_le_bytes()].concat());
+        (raw, roots)
+    }
+
+    #[test]
+    fn an_earlier_transaction_is_found_by_its_blockhash_and_20_bytes_of_its_hash() {
+        let (raw, roots) = list(3, 0);
+        let (past, hash) = (Past::of(&raw, &roots).unwrap(), std::array::from_fn(|n| n as u8));
+        assert!(past.holds(&[7; 32], &hash));
+        assert!(!past.holds(&[8; 32], &hash));
+        for n in 0..32 {
+            let mut other = hash;
+            other[n] ^= 1;
+            assert_eq!(past.holds(&[7; 32], &other), !(3..23).contains(&n));
+        }
+    }
+
+    #[test]
+    fn a_wrong_list_of_earlier_transactions_is_refused() {
+        let (raw, roots) = list(0, 0);
+        assert!(Past::of(&raw, &roots).is_ok());
+        assert!(Past::of(&raw[..raw.len() - 1], &roots).is_err());
+        assert!(Past::of(&[&raw[..], &[0]].concat(), &roots).is_err());
+        assert!(Past::of(&raw, &roots[8..]).is_err());
+        assert!(Past::of(&list(0, 1).0, &roots).is_err());
+        let mut open = raw.clone();
+        open[16] = 0;
+        assert!(Past::of(&open, &roots).is_err());
     }
 }

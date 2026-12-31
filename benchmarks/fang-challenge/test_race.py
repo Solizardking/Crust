@@ -49,7 +49,7 @@ class Race(unittest.TestCase):
         with tempfile.TemporaryDirectory() as folder:
             tried = [(e, t, s, True) for e in race.TRIED for t, s in ((3, 5), (4, 4), (3, 5), (4, 4))] + [("fang", 9, 1, False)]
             Path(folder, "runs.jsonl").write_text("".join(json.dumps({"kind": "tune", "engine": e, "setting": {"threads": t}, "seconds": s, "right": r}) + "\n" for e, t, s, r in tried))
-            self.assertEqual({e: s["threads"] for e, s in race.best(SimpleNamespace(logs=Path(folder))).items()}, dict.fromkeys(race.TRIED, 4))
+            self.assertEqual({e: s["threads"] for e, s in race.best(SimpleNamespace(logs=Path(folder), one_by_one=False)).items()}, dict.fromkeys(race.TRIED, 4))
 
     def test_the_receipt_says_what_its_runs_say(self):
         found = json.loads((HERE / "receipts/race-small-x86_64.json").read_text("utf-8"))
@@ -58,6 +58,24 @@ class Race(unittest.TestCase):
         self.assertGreaterEqual(min(e["rounds"] for e in engines.values()), 5)
         self.assertFalse(found["comparable"])
         self.assertEqual({len(m) for m in found["refused_mistakes"].values()}, {7})
+
+    def test_the_second_receipt_says_what_its_runs_say_in_both_lanes(self):
+        found = json.loads((HERE / "receipts/race-one-by-one-small-x86_64.json").read_text("utf-8"))
+        self.assertFalse(found["comparable"])
+        self.assertEqual(set(found["lanes"]), {"all blocks at hand", "one block at a time"})
+        for lane in found["lanes"].values():
+            self.assertEqual(race_receipt.compare(lane["all_runs"]["race"]), (lane["engines"], lane["ratios_within_rounds"]))
+            self.assertGreaterEqual(min(e["rounds"] for e in lane["engines"].values()), 5)
+            self.assertEqual({e: len(m) for e, m in lane["refused_mistakes"].items()}, {"crust": 2, "fang": 9, "agave": 9})
+        self.assertTrue(all(r["name"].startswith("alone-") for r in found["lanes"]["one block at a time"]["all_runs"]["race"]))
+
+    def test_no_engine_looks_ahead_in_the_second_lane(self):
+        o = SimpleNamespace(bin=Path("b"), crust=Path("c"), files=Path("f"), one_by_one=True)
+        for engine in race.TRIED:
+            argv, env = race.command(o, engine, race.TRIED[engine][0], Path("x"))
+            self.assertEqual(("--one-by-one" in argv, env.get("ONE_BY_ONE")), (True, None) if engine == "crust" else (False, "1"))
+        o.one_by_one = False
+        self.assertFalse(any("ONE_BY_ONE" in race.command(o, e, race.TRIED[e][0], Path("x"))[1] for e in race.TRIED))
 
 
 if __name__ == "__main__":

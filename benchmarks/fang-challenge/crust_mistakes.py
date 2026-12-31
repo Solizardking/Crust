@@ -12,6 +12,7 @@ import shutil
 import struct
 import sys
 
+import blake3
 import crust_replay
 import crust_corpus as corpus
 import crust_state as rules
@@ -129,18 +130,52 @@ def _account(folder, scratch, name):
     (scratch / "accounts.idx").write_bytes(data[:at] + struct.pack("<Q", struct.unpack_from("<Q", data, at)[0] + 1) + data[at + 8:])
 
 
+def _earlier(folder, scratch):
+    """A corpus in which the first swap was already in the last block before the window."""
+    window = corpus.Window(folder)
+    message = window.block(window.rows[0]).entries[0].transactions[0][1]
+    at = 4 + 32 * message[3]                                                            # fewer than 128 accounts
+    raw, last = (window.folder / "parent/status_cache").read_bytes(), window.parent.slot
+    if len(raw) != 8 + 300 * 17:
+        raise AssertionError("the list of earlier transactions is not empty")
+    place = raw.index(struct.pack("<Q?Q", last, True, 0)) + 9
+    held = struct.pack("<Q32sQQ20sI", 1, message[at:at + 32], 0, 1, blake3.blake3(b"solana-tx-message-v1" + message).digest()[:20], 0)
+    _copy(folder, scratch, ("parent",))
+    _copy(window.folder / "parent", scratch / "parent", ("status_cache",))
+    (scratch / "parent/status_cache").write_bytes(raw[:place] + held + raw[place + 8:])
+
+
+def _smaller(folder, scratch):
+    """A corpus without the feature that raises the limits of a block, so that the first block costs too much."""
+    key = rules.address_bytes("P1BCUMpAC7V2GRBRiJCNUgpMyWZhoqt3LKo712ePqsz")
+    data = (Path(folder) / "accounts.idx").read_bytes()
+    row = next(n for n in range(0, len(data), corpus.ACCOUNT) if data[n:n + 32] == key)
+    held = bytearray((Path(folder) / "accounts.bin").read_bytes())
+    place = struct.unpack_from("<Q", data, row + 80)[0]
+    if held[place] != 1:
+        raise AssertionError("the feature is not active")
+    held[place] = 0
+    _copy(folder, scratch, ("accounts.bin",))
+    (scratch / "accounts.bin").write_bytes(held)
+
+
 NOTHING = "nothing changed"
 CHANGES = {NOTHING: lambda p, before: p, **BLOCK}
+# Only the compiled replay knows the rules that these two break
+LATER = {"a swap that was in a block before the window": _earlier, "a block that costs more than a block may": _smaller}
 ACCOUNTS = ("a trader with one lamport more", "a leader with one lamport more")
 
 
 def one(folder, scratch, name):
-    (_block if name in CHANGES else _account)(folder, scratch, name)
+    if name in LATER:
+        LATER[name](folder, scratch)
+    else:
+        (_block if name in CHANGES else _account)(folder, scratch, name)
     return _refusal(scratch)
 
 
-def run(folder, scratch, jobs=4):
-    names = [*CHANGES, *ACCOUNTS]
+def run(folder, scratch, jobs=4, more=()):
+    names = [*CHANGES, *ACCOUNTS, *more]
     with concurrent.futures.ThreadPoolExecutor(jobs) as pool:                       # each replay has a process of its own
         found = pool.map(lambda n: one(folder, scratch / f"mistake-{n}", names[n]), range(len(names)))
         return dict(zip(names, found))

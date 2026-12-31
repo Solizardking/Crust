@@ -2,7 +2,8 @@
 //!
 //! The rules are those of the banks of CV-14 to CV-17 as `crust_engine.py` uses them. What those can do and this window does not need,
 //! such as an account that grows or gets another owner, is refused here.
-use crate::corpus::{known, no, sha, text, Account, Block, Bytes, Key, Table, R};
+use crate::corpus::{known, no, sha, text, Account, Block, Bytes, Key, Table, Transaction, R};
+use crate::state::{Limits, Past};
 use crate::vm::{self, Caller, Frame, Held, Machine, Program, Region, INPUT, SPARE};
 use std::collections::{HashMap, HashSet};
 
@@ -50,13 +51,19 @@ pub struct Programs {
     pub sysvars: Key,
     pub code: [Program; 2],
     pub per_byte: u64,
+    /// The accounts that hold the code of the swap and of the token program.
+    holders: [u32; 2],
+    /// The number of each market, by the number of its account. The others have `NONE`.
+    markets: Vec<u32>,
 }
+
+const NONE: u32 = u32::MAX;
 
 impl Programs {
     pub fn read(table: &Table) -> R<Programs> {
         let loader = known("BPFLoaderUpgradeab1e11111111111111111111111");
         let place = |name: &str| table.places.get(&known(name)).copied().ok_or(format!("no account {name}"));
-        let load = |n: u32| -> R<Program> {
+        let load = |n: u32| -> R<(Program, u32)> {
             let program = &table.accounts[n as usize];
             if program.owner != loader || !program.executable || program.data.len() != 36 || program.data[..4] != [2, 0, 0, 0] {
                 return no("a program of another loader");
@@ -65,7 +72,7 @@ impl Programs {
             if held.owner != loader || held.data.get(..4) != Some(&[3, 0, 0, 0]) || held.data.len() < 45 {
                 return no("a program without its data");
             }
-            Program::load(&held.data[45..])
+            Ok((Program::load(&held.data[45..])?, table.places[&program.data[4..]]))
         };
         let (swap, token) = (place("HqNpftoR7UBzCEm4tt6uiXfE8FjkzqgbZAZdPpmkDTKd")?, place("TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA")?);
         let rent = Bytes::new(&table.accounts[place(RENT)? as usize].data).take(16)?.to_vec();
@@ -74,7 +81,52 @@ impl Programs {
             return no("another rule of rent");
         }
         let per_byte = u64::from_le_bytes(rent[..8].try_into().unwrap()).checked_mul(threshold as u64).ok_or("another rule of rent")?;
-        Ok(Programs { system: place("11111111111111111111111111111111")?, swap, token, sysvars: known("Sysvar1111111111111111111111111111111111111"), code: [load(swap)?, load(token)?], per_byte })
+        let ((first, one), (second, two)) = (load(swap)?, load(token)?);
+        let (mut markets, owner) = (vec![NONE; table.keys.len()], table.keys[swap as usize]);
+        for (count, n) in (0..table.keys.len()).filter(|&n| table.accounts[n].owner == owner).enumerate() {
+            markets[n] = count as u32;
+        }
+        Ok(Programs {
+            system: place("11111111111111111111111111111111")?, swap, token, sysvars: known("Sysvar1111111111111111111111111111111111111"), code: [first, second], per_byte,
+            holders: [one, two], markets,
+        })
+    }
+}
+
+/// The numbers of the accounts of each transaction of a block or of a part of it, one after another, and its market.
+#[derive(Default)]
+pub struct Named {
+    accounts: Vec<u32>,
+    markets: Vec<u32>,
+}
+
+impl Named {
+    pub fn read(table: &Table, programs: &Programs, raw: &[u8], transactions: &[Transaction]) -> R<Named> {
+        let mut found = Named::default();
+        for tx in transactions {
+            let (first, mut market) = (found.accounts.len(), NONE);
+            for k in 0..tx.count {
+                found.accounts.push(*table.places.get(tx.key(raw, k)).ok_or("an account that does not exist")?);
+            }
+            for m in found.accounts[first..].iter().map(|&n| programs.markets[n as usize]).filter(|&m| m != NONE) {
+                if std::mem::replace(&mut market, m) != NONE {
+                    return no("a transaction that is not on one market");
+                }
+            }
+            if market == NONE {
+                return no("a transaction that is not on one market");
+            }
+            found.markets.push(market);
+        }
+        Ok(found)
+    }
+    pub fn join(parts: Vec<Named>) -> Named {
+        let mut all = Named::default();
+        for part in parts {
+            all.accounts.extend(part.accounts);
+            all.markets.extend(part.markets);
+        }
+        all
     }
 }
 
@@ -83,12 +135,15 @@ pub struct Done {
     pub swaps: u64,
     pub signatures: u64,
     pub units: u64,
+    /// What Solana counts against the limits of the block: the units, and more for signatures, locks, data and loaded accounts.
+    pub cost: u64,
+    /// The same for the account that costs most.
+    pub costliest: u64,
     pub changes: Lattice,
 }
 
 /// What one worker did in all blocks. `named` and `wrote` hold numbers of accounts.
 pub struct Part {
-    pub blocks: Vec<Done>,
     pub named: Vec<bool>,
     pub wrote: Vec<bool>,
     pub accounts: HashMap<u32, Account>,
@@ -424,67 +479,119 @@ impl Caller for Bank<'_> {
     }
 }
 
-/// The swaps of the markets of one worker in all blocks. `hashes` are the newest blockhashes before the first block.
-pub fn work(table: &Table, programs: &Programs, blocks: &[Block], hashes: &[Key], job: usize, jobs: usize) -> R<Part> {
-    let mut bank = Bank::new(table, programs);
-    let swap = table.keys[programs.swap as usize];
-    let mut market = vec![usize::MAX; table.keys.len()];
-    for (count, n) in (0..table.keys.len()).filter(|&n| table.accounts[n].owner == swap).enumerate() {
-        market[n] = count % jobs;
+/// What a transaction costs, by the rules of `solana-cost-model` 4.5.1. `accounts` are its accounts before it runs, `units` what it used.
+fn cost(tx: &Transaction, accounts: impl Iterator<Item = usize>, units: u64) -> u64 {
+    let locks = tx.count - tx.readonly_signers - tx.readonly_others;
+    let data: usize = tx.instructions.iter().map(|i| i.data.len()).sum();
+    let loaded: usize = accounts.map(|size| 64 + size).sum();
+    720 * tx.signers as u64 + 300 * locks as u64 + data as u64 / 4 + units + 8 * loaded.div_ceil(32 << 10) as u64
+}
+
+/// Runs the swaps of its own markets, block after block, and keeps what they change.
+pub struct Worker<'a> {
+    bank: Bank<'a>,
+    past: &'a Past,
+    limits: Limits,
+    job: u32,
+    jobs: u32,
+    /// The newest blockhashes, before the block that comes next.
+    allowed: Vec<Key>,
+    named: Vec<bool>,
+    wrote: Vec<bool>,
+    seen: HashSet<Key>,
+    /// The hash of each account that this worker wrote, after the block before, and where the hash of which account is.
+    last: Vec<[u16; LANES]>,
+    places: Vec<u32>,
+    /// The last block that wrote each account, and what its transactions cost so far.
+    spent: Vec<(u32, u64)>,
+    count: u32,
+}
+
+impl<'a> Worker<'a> {
+    /// `hashes` are the newest blockhashes before the first block.
+    pub fn new(table: &'a Table, programs: &'a Programs, past: &'a Past, limits: Limits, hashes: &[Key], job: usize, jobs: usize) -> Self {
+        let size = table.keys.len();
+        Worker {
+            bank: Bank::new(table, programs), past, limits, job: job as u32, jobs: jobs as u32, allowed: hashes[..hashes.len().min(AGE)].to_vec(),
+            named: vec![false; size], wrote: vec![false; size], seen: HashSet::new(), last: vec![], places: vec![NONE; size], spent: vec![(0, 0); size], count: 0,
+        }
     }
-    let mut allowed: Vec<Key> = hashes[..hashes.len().min(AGE)].to_vec();
-    let (mut named, mut wrote, mut seen) = (vec![false; table.keys.len()], vec![false; table.keys.len()], HashSet::new());
-    let mut last: Vec<Option<Lattice>> = vec![None; table.keys.len()];              // the hash of each account after the block before
-    let (mut stamp, mut found) = (vec![0u32; table.keys.len()], vec![]);
-    for (n, block) in blocks.iter().enumerate() {
-        let mut done = Done { swaps: 0, signatures: 0, units: 0, changes: Lattice::zero() };
-        let mut touched = vec![];
-        for tx in &block.transactions {
-            bank.here.clear();
-            for k in 0..tx.count {
-                bank.here.push(*table.places.get(tx.key(&block.raw, k)).ok_or("an account that does not exist")?);
-            }
-            let mut markets = bank.here.iter().map(|&n| market[n as usize]).filter(|&m| m != usize::MAX);
-            let (Some(mine), None) = (markets.next(), markets.next()) else { return no("a transaction that is not on one market") };
-            if mine != job {
+
+    /// The swaps of the next block.
+    pub fn run(&mut self, block: &Block, named: &Named) -> R<Done> {
+        let (table, programs, bank) = (self.bank.table, self.bank.programs, &mut self.bank);
+        let mut done = Done { swaps: 0, signatures: 0, units: 0, cost: 0, costliest: 0, changes: Lattice::zero() };
+        let (mut touched, mut first) = (vec![], 0);
+        self.count += 1;
+        for (tx, market) in block.transactions.iter().zip(&named.markets) {
+            let here = &named.accounts[first..first + tx.count];
+            first += tx.count;
+            if market % self.jobs != self.job {
                 continue;
             }
-            if tx.count > 64 || !bank.here.contains(&programs.swap) {
+            if tx.count > 64 || !here.contains(&programs.swap) {
                 return no("a transaction without the program of the swap");
             }
             let message = &block.raw[tx.message.clone()];
-            if !allowed.iter().any(|h| *h == block.raw[tx.blockhash..tx.blockhash + 32]) {
+            let blockhash: &Key = block.raw[tx.blockhash..][..32].try_into().unwrap();
+            if !self.allowed.contains(blockhash) {
                 return no("a transaction that is too old, or from the future");
             }
-            if !seen.insert(message) {
+            let hash: Key = blake3::Hasher::new().update(b"solana-tx-message-v1").update(message).finalize().into();
+            if self.past.holds(blockhash, &hash) {
+                return no("a transaction of an earlier block");
+            }
+            if !self.seen.insert(hash) {
                 return no("a transaction that was there before");
             }
-            for k in 0..tx.count {
-                let at = bank.here[k];
-                named[at as usize] = true;
-                if tx.writable(k) && stamp[at as usize] != n as u32 + 1 {
-                    stamp[at as usize] = n as u32 + 1;
-                    wrote[at as usize] = true;
+            for (k, &at) in here.iter().enumerate() {
+                self.named[at as usize] = true;
+                if tx.writable(k) && self.spent[at as usize].0 != self.count {
+                    self.spent[at as usize] = (self.count, 0);
+                    self.wrote[at as usize] = true;
                     touched.push(at);
-                    last[at as usize].get_or_insert_with(|| Lattice::of(&table.keys[at as usize], &table.accounts[at as usize]));
+                    if self.places[at as usize] == NONE {
+                        self.places[at as usize] = self.last.len() as u32;
+                        self.last.push(*Lattice::of(&table.keys[at as usize], &table.accounts[at as usize]).0);
+                    }
                 }
             }
-            done.units += bank.execute(tx, &block.raw)?;
+            // A program brings the account with its code, unless the transaction names that one itself.
+            let code = [programs.swap, programs.token].into_iter().zip(programs.holders).filter(|(p, h)| here.contains(p) && !here.contains(h)).map(|(_, h)| h);
+            let loaded: Vec<usize> = here.iter().copied().chain(code).map(|n| bank.get(n).data.len()).collect();
+            bank.here.clear();
+            bank.here.extend_from_slice(here);
+            let units = bank.execute(tx, &block.raw)?;
+            let cost = cost(tx, loaded.into_iter(), units);
+            for (_, &at) in here.iter().enumerate().filter(|(k, _)| tx.writable(*k)) {
+                let spent = &mut self.spent[at as usize].1;
+                *spent += cost;
+                done.costliest = done.costliest.max(*spent);
+                if *spent > self.limits.account {
+                    return no("a block that writes too much to one account");
+                }
+            }
+            done.units += units;
+            done.cost += cost;
             done.swaps += 1;
             done.signatures += tx.signers as u64;
         }
         for at in touched {
             let new = Lattice::of(&table.keys[at as usize], bank.get(at));
-            let old = last[at as usize].replace(new.clone()).unwrap();
-            done.changes.add(&new);
-            done.changes.take(&old);
+            let old = &mut self.last[self.places[at as usize] as usize];
+            for ((sum, new), old) in done.changes.0.iter_mut().zip(new.0.iter()).zip(old) {
+                *sum = sum.wrapping_add(*new).wrapping_sub(std::mem::replace(old, *new));
+            }
         }
-        found.push(done);
-        allowed.insert(0, block.tick);
-        allowed.truncate(AGE);
+        self.allowed.insert(0, block.tick);
+        self.allowed.truncate(AGE);
+        Ok(done)
     }
-    let accounts = bank.state.into_iter().enumerate().filter_map(|(n, a)| a.map(|a| (n as u32, a))).collect();
-    Ok(Part { blocks: found, named, wrote, accounts })
+
+    pub fn end(self) -> Part {
+        let accounts = self.bank.state.into_iter().enumerate().filter_map(|(n, a)| a.map(|a| (n as u32, a))).collect();
+        Part { named: self.named, wrote: self.wrote, accounts }
+    }
 }
 
 /// Compares the balances with a list that upstream made from the formula of the swap alone. Returns how many accounts it names.
@@ -518,7 +625,7 @@ pub fn books(list: &str, table: &Table, parts: &[Part]) -> R<u64> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::corpus::{Bytes, Transaction};
+    use crate::corpus::Bytes;
     use std::path::PathBuf;
 
     /// Compares this engine with the Python one on changed swaps. `crust_changes.py` says how to run it.
@@ -560,5 +667,23 @@ mod tests {
         }
         println!("{} changed swaps: {same} the same, {refused} refused by both, refused here only: {stricter:?}", list.len());
         assert!(same > 100 && refused > 100);
+    }
+
+    /// The first block is accepted up to exactly what it costs, and an earlier transaction only if it is not in it.
+    #[test]
+    #[ignore = "needs the corpus"]
+    fn the_limits_are_exact() {
+        let folder = PathBuf::from(std::env::var("FANG_CORPUS").unwrap());
+        let (table, window) = (Table::read(&folder).unwrap(), crate::corpus::Window::read(&folder).unwrap());
+        let programs = Programs::read(&table).unwrap();
+        let hashes = crate::state::Parent::read(&folder).unwrap().blockhashes;
+        let block = crate::corpus::read(window.raw(&window.rows[0], &mut window.unpacker().unwrap()).unwrap()).unwrap();
+        let named = Named::read(&table, &programs, &block.raw, &block.transactions).unwrap();
+        let past = Past::default();
+        let run = |account| Worker::new(&table, &programs, &past, Limits { account, block: 0 }, &hashes, 0, 1).run(&block, &named);
+        let done = run(u64::MAX).unwrap();
+        println!("the block costs {}, one account {}", done.cost, done.costliest);
+        assert_eq!(run(done.costliest).unwrap().cost, done.cost);
+        assert_eq!(run(done.costliest - 1).err().unwrap(), "a block that writes too much to one account");
     }
 }

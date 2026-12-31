@@ -273,10 +273,11 @@ impl Transaction {
     }
 }
 
-/// An entry: its hash, and the hash over its signatures.
+/// An entry: its hash, the hash over its signatures, and which transactions it holds.
 pub struct Entry {
     pub hash: Key,
     pub tree: Key,
+    pub holds: Span,
 }
 
 pub struct Block {
@@ -289,7 +290,7 @@ pub struct Block {
 }
 
 /// The hash over the signatures of an entry. The last one of a row without a partner stands twice.
-fn tree(raw: &[u8], transactions: &[Transaction]) -> Key {
+pub fn tree(raw: &[u8], transactions: &[Transaction]) -> Key {
     let mut level: Vec<Key> = transactions.iter().flat_map(|t| (0..t.signers).map(|n| sha(&[&[0], &raw[t.signatures + 64 * n..][..64]]))).collect();
     while level.len() > 1 {
         level = level.chunks(2).map(|c| sha(&[&[1], &c[0], c.last().unwrap()])).collect();
@@ -297,7 +298,7 @@ fn tree(raw: &[u8], transactions: &[Transaction]) -> Key {
     level[0]
 }
 
-/// The entries of one part, added to the lists of the block.
+/// The entries of one part, added to the lists of the block, still without the hash over their signatures.
 fn batch(raw: &[u8], part: Span, entries: &mut Vec<Entry>, transactions: &mut Vec<Transaction>) -> R<()> {
     let mut r = Bytes { raw: &raw[..part.end], at: part.start };
     for _ in 0..r.u64()? {
@@ -311,12 +312,21 @@ fn batch(raw: &[u8], part: Span, entries: &mut Vec<Entry>, transactions: &mut Ve
         if count == 0 {
             return no("ticks at another place");
         }
-        entries.push(Entry { hash, tree: tree(raw, &transactions[first..]) });
+        entries.push(Entry { hash, tree: [0; 32], holds: first..transactions.len() });
     }
     r.end()
 }
 
 pub fn read(raw: Vec<u8>) -> R<Block> {
+    let mut block = parts(raw)?;
+    for entry in &mut block.entries {
+        entry.tree = tree(&block.raw, &block.transactions[entry.holds.clone()]);
+    }
+    Ok(block)
+}
+
+/// A block whose entries still need the hash over their signatures.
+pub fn parts(raw: Vec<u8>) -> R<Block> {
     let mut r = Bytes::new(&raw);
     let count = r.u32()? as usize;
     if !(3..=1 << 16).contains(&count) {

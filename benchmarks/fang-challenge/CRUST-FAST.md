@@ -57,7 +57,7 @@ The good blocks never try a refusal. So [`crust_changes.py`](crust_changes.py) t
 - Workers take whole markets. That works because no two markets share a trader here. It is not the general scheduler of M2, and it stops if two workers meet at an account.
 - The changed swaps only run the two programs of the window. Rules that only a hostile program would break, such as making lamports from nothing, were ported but not tried.
 - One synthetic window: no failed transaction, no end of an epoch, no trades of Nasdaq, no mainnet. It is no validator and casts no votes.
-- Not checked, as in M1: shreds and block identifiers, swaps from before the window, the limits of a block, and the leader schedule.
+- Not checked, as in M1: shreds and block identifiers, and the leader schedule. Swaps from before the window and the cost limits of a block are checked since [the second race](RACE.md).
 - The rules were ported by hand and are not proved. Not done: ARM64, hosted checks, a reviewer, the whole day.
 
 ## Again
@@ -70,8 +70,10 @@ D=benchmarks/fang-challenge; export CARGO_TARGET_DIR=/dev/shm/fast-target
 python3 $D/crust_changes.py /dev/shm/fang-m1/small /dev/shm/changes.json
 (cd $D/fast && FANG_CORPUS=/dev/shm/fang-m1/small FANG_CHANGES=/dev/shm/changes.json cargo test --release --locked -- --ignored --nocapture)
 python3 $D/crust_fast.py --binary $CARGO_TARGET_DIR/release/crust-fang-replay --upstream rattlesnake --corpus /dev/shm/fang-m1/small \
-  --agave logs/rows.txt --scratch /dev/shm/fast-try --out receipt.json
+  --agave logs/rows.txt --agave-costs costs.txt --scratch /dev/shm/fast-try --out receipt.json
 ```
+
+[RACE.md](RACE.md#again) says how `costs.txt` is made.
 
 The replay needs about 1 GB of memory.
 
