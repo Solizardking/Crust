@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>Mint one card on Mainnet</title>
+<link rel="stylesheet" href="/tokens.css">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 var(--font)}
+main{max-width:1080px;margin:auto;padding:clamp(20px,5vw,64px);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,64px);align-items:start}
+img{width:100%;height:auto;border-radius:20px}
+h1{margin:0 0 8px;font-size:clamp(28px,4vw,42px);line-height:1.1;letter-spacing:-.03em}
+p{margin:0;color:var(--muted)}
+dl{display:grid;grid-template-columns:minmax(0,9rem) minmax(0,1fr);gap:10px 16px;margin:24px 0}
+dt{color:var(--muted)}dd{margin:0;overflow-wrap:anywhere}
+.cost{font-size:22px;font-weight:650}
+.real{display:inline-block;margin-bottom:16px;padding:3px 10px;border:1px solid var(--warn);border-radius:99px;color:var(--warn);font-size:13px}
+button{min-height:48px;padding:10px 22px;border:0;border-radius:10px;background:#9945FF;color:#fff;font:600 16px var(--font);cursor:pointer}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,a:focus-visible{outline:3px solid #14F195;outline-offset:3px}
+#say{min-height:3.2em;margin-top:16px;color:var(--fg)}#say.bad{color:var(--bad)}#say.good{color:var(--ok)}
+a{color:var(--fg)}
+@media(max-width:760px){main{grid-template-columns:minmax(0,1fr)}img{max-width:380px}dl{grid-template-columns:minmax(0,1fr);gap:2px}dd{margin-bottom:12px}}
+</style>
+<script src="/page.js" type="module"></script>
+</head>
+<body data-token="{{token}}" data-wallet="{{wallet}}">
+<main>
+  <img src="/card.svg" alt="The card: Debit check, exact bytes in Lean" width="1200" height="1200">
+  <div>
+    <span class="real">Mainnet · real SOL</span>
+    <h1>Mint one card</h1>
+    <p>This page runs only on your computer. Nothing is sent until you sign in your wallet.</p>
+    <dl id="facts"></dl>
+    <button id="go" type="button" disabled>Connect your wallet</button>
+    <p id="say" role="status"></p>
+    <p id="links" hidden></p>
+  </div>
+</main>
+</body>
+</html>
