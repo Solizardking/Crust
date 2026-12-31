@@ -1,0 +1,501 @@
+{
+  "schema": "crust/cq-race38-matched-v2/v1",
+  "date": "2026-12-29",
+  "scope": "matched same-machine comparison of CQ, kjq 0.2.0 and jq 1.8.2 on Kova v0.3.0's 38-case harness; output parity is checked on all 38 cases before timing; wrong or refused answers (jq on defs) are charged the slowest correct median for their case; no run reached the 120 s cap; samples hold [cpu_s, wall_s] per repeat; jq's own unit tests not run; local measurements only, not a cross-machine ranking",
+  "harness": {"repo":"https://github.com/kovalang-org/kova","commit":"63de13906e5e139070f46ab55ae739548c575c3f","blobs":{"sources_json_git_blob":"0ed4777831b69ef20b298076a41d373929df5a4c","builds_py_git_blob":"45b17e464774568f7cfd56086877166ff43a1ee1","checks_py_git_blob":"9f6b750c14b228053fe0501355a66ea3316b9706"}},
+  "pins": {"schema":"crust/cq-race38-repins/v1","status":"not_run","kova":{"repo":"https://github.com/kovalang-org/kova","tag":"v0.3.0","commit":"63de13906e5e139070f46ab55ae739548c575c3f","sources_json_git_blob":"0ed4777831b69ef20b298076a41d373929df5a4c","builds_py_git_blob":"45b17e464774568f7cfd56086877166ff43a1ee1","checks_py_git_blob":"9f6b750c14b228053fe0501355a66ea3316b9706"},"kjq":{"repo":"https://github.com/kovalang-org/kjq","tag":"v0.2.0","commit":"b1b6c7a372fe1db983377f1563d92520aab245d1"},"jq":{"repo":"https://github.com/jqlang/jq","tag":"jq-1.8.2","commit":"34f7186b86743a083a589741b6cea95293524108","archive":"https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-1.8.2.tar.gz","archive_sha256":"71b8d6e8f5fe81f6c6d0d110e3892251f6ce76ed095abd315e26e6e1193af3af"},"cq":{"commit":"b6840c4b48e4a7d543bb826dfcbcbc66f98d2444"},"scope":"New comparison pins only; no new executable or timing result. Historical receipts remain unchanged."},
+  "driver": {"path":"research/crust-query/race38/matched_v2.py","sha256":"8a9a6f6273df46a4bbc085486190372b22aef43e639f4b18af76b7eee3acbeda"},
+  "machine": {
+    "started": "2026-12-29T00:30:11.327730+00:00",
+    "finished": "2026-12-29T00:42:52.714084+00:00",
+    "hostname": "imnpej1wl3",
+    "cpu": "unknown",
+    "cpus": 2,
+    "kernel": "4.19.0-gvisor",
+    "memory": "MemTotal:        4194304 kB",
+    "system": {
+      "NAME": "Ubuntu",
+      "ID": "ubuntu",
+      "PRETTY_NAME": "Ubuntu 24.04.5 LTS",
+      "VERSION_ID": "24.04",
+      "VERSION": "24.04.5 LTS (Noble Numbat)",
+      "VERSION_CODENAME": "noble",
+      "ID_LIKE": "debian",
+      "HOME_URL": "https://www.ubuntu.com/",
+      "SUPPORT_URL": "https://help.ubuntu.com/",
+      "BUG_REPORT_URL": "https://bugs.launchpad.net/ubuntu/",
+      "PRIVACY_POLICY_URL": "https://www.ubuntu.com/legal/terms-and-policies/privacy-policy",
+      "UBUNTU_CODENAME": "noble",
+      "LOGO": "ubuntu-logo"
+    },
+    "python": "3.12.3",
+    "affinity": [
+      0,
+      1
+    ],
+    "versions": {
+      "cc": "cc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "gcc": "gcc (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+      "ld": "GNU ld (GNU Binutils for Ubuntu) 2.42",
+      "make": "GNU Make 4.3",
+      "kova": "kova 0.3.0 (commit 63de13906e5e)"
+    },
+    "kova_sha256": "7e6e88ddb852c2538b9fcb2c1525f989399632e8b132e44294b2e6436e7013d1",
+    "load_avg": [
+      {
+        "load": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "memory": null
+      },
+      {
+        "load": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "memory": null
+      },
+      {
+        "load": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "memory": null
+      },
+      {
+        "load": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "memory": null
+      }
+    ]
+  },
+  "binaries": {"cq":{"sha256":"d9f4c6b3bd0eed000dd26c5cc8a74993a0b41717f28f0b6903747d8b17a215f8","bytes":234832,"executable":"cq"},"jq":{"sha256":"aa00dd983eb2058ec14d900ccc5b902fb429b91aaec91de34a7dba2a518c320a","bytes":2790032,"executable":"jq"},"kjq":{"sha256":"8feca9e3c7d7e1568c62d9525c18be8330c3ee028a34c6ee395cf49af5732307","bytes":1590928,"executable":"kjq"}},
+  "builds": {
+    "cq": {
+      "command": "python3 research/crust-query/full/build.py --out <OUT>",
+      "cwd": "CQ_REPO at b6840c4b48e4a7d543bb826dfcbcbc66f98d2444",
+      "release_flags": "-std=c11 -D_POSIX_C_SOURCE=200809L -O3 -Wno-unused-parameter",
+      "per_repeat": [
+        {
+          "wall_s": 10.2783,
+          "cpu_s": 9.54,
+          "max_rss_mib": 187.1
+        },
+        {
+          "wall_s": 9.463,
+          "cpu_s": 9.08,
+          "max_rss_mib": 186.0
+        },
+        {
+          "wall_s": 10.8538,
+          "cpu_s": 10.2,
+          "max_rss_mib": 187.6
+        }
+      ],
+      "median_wall_s": 10.2783,
+      "median_cpu_s": 9.54
+    },
+    "jq": {
+      "command": "make",
+      "configure": "./configure --with-oniguruma=builtin --disable-docs --disable-shared",
+      "per_repeat": [
+        {
+          "wall_ns": 55.2344,
+          "cpu_us": 61.87,
+          "max_rss_kib": 107724
+        },
+        {
+          "wall_ns": 49.5712,
+          "cpu_us": 55.13,
+          "max_rss_kib": 106856
+        },
+        {
+          "wall_ns": 52.784,
+          "cpu_us": 59.42,
+          "max_rss_kib": 106588
+        }
+      ],
+      "median_wall_s": 52.784,
+      "median_cpu_s": 59.42
+    },
+    "kjq": {
+      "command": "kova build --release cmd/kjq",
+      "configure": null,
+      "per_repeat": [
+        {
+          "wall_ns": 0.8649,
+          "cpu_us": 0.72,
+          "max_rss_kib": 132756
+        },
+        {
+          "wall_ns": 0.7695,
+          "cpu_us": 0.74,
+          "max_rss_kib": 134948
+        },
+        {
+          "wall_ns": 0.8138,
+          "cpu_us": 0.76,
+          "max_rss_kib": 132120
+        }
+      ],
+      "median_wall_s": 0.8138,
+      "median_cpu_s": 0.74
+    }
+  },
+  "repeats": 3,
+  "cases_total": 38,
+  "parity": {"correct":{"cq":38,"jq":37,"kjq":38},"wrong":{"cq":{},"jq":{"defs":"exit 3"},"kjq":{}},"jq_own_tests":"not run: the matched race corpus is the 38 cases"},
+  "summary": {
+    "cpu_clock_note": "this VM reports wait4 CPU time in 0.01 s steps and some short samples read 0; per-case values are raw, and geometric means replace a zero CPU reading with one 0.01 s tick",
+    "geometric_mean_costs_cpu_s": {
+      "cq": 0.13057,
+      "jq": 0.958181,
+      "kjq": 0.177701
+    },
+    "geometric_mean_costs_wall_s": {
+      "cq": 0.139533,
+      "jq": 1.012528,
+      "kjq": 0.193547
+    },
+    "cq_vs_kjq_cpu": 1.361,
+    "cq_vs_jq_cpu": 7.3384,
+    "cq_vs_kjq_wall": 1.3871,
+    "cq_vs_jq_wall": 7.2565,
+    "paired_37_raw_cpu_s": {
+      "cases": 37,
+      "cq": 0.131515,
+      "jq": 1.018528,
+      "kjq": 0.182232,
+      "cq_vs_jq": 7.7446,
+      "cq_vs_kjq": 1.3856
+    },
+    "paired_37_raw_wall_s": {
+      "cases": 37,
+      "cq": 0.140155,
+      "jq": 1.073006,
+      "kjq": 0.198236,
+      "cq_vs_jq": 7.6559,
+      "cq_vs_kjq": 1.4144
+    },
+    "cq_losses_vs_kjq": [
+      "empty",
+      "bf-fib",
+      "defs",
+      "upto",
+      "reduce-update",
+      "last",
+      "tree-flatten",
+      "to-fromjson",
+      "ack",
+      "zq-tiny"
+    ],
+    "cq_losses_vs_jq": [],
+    "cq_losses_wall_vs_kjq": [
+      "empty",
+      "bf-fib",
+      "defs",
+      "upto",
+      "reduce-update",
+      "last",
+      "tree-flatten",
+      "to-fromjson",
+      "ack",
+      "zq-tiny"
+    ],
+    "cq_losses_wall_vs_jq": [],
+    "cq_wins_vs_kjq": [
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "pyramid",
+      "tree-contains",
+      "tree-update",
+      "tree-paths",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_wins_vs_jq": [
+      "empty",
+      "bf-fib",
+      "upto",
+      "reduce-update",
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "last",
+      "pyramid",
+      "tree-contains",
+      "tree-flatten",
+      "tree-update",
+      "tree-paths",
+      "to-fromjson",
+      "ack",
+      "range-prop",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-tiny",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_wins_wall_vs_kjq": [
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "pyramid",
+      "tree-contains",
+      "tree-update",
+      "tree-paths",
+      "range-prop",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ],
+    "cq_wins_wall_vs_jq": [
+      "empty",
+      "bf-fib",
+      "upto",
+      "reduce-update",
+      "reverse",
+      "sort",
+      "group-by",
+      "min-max",
+      "add",
+      "kv",
+      "kv-update",
+      "kv-entries",
+      "ex-implode",
+      "reduce",
+      "try-catch",
+      "repeat",
+      "from",
+      "last",
+      "pyramid",
+      "tree-contains",
+      "tree-flatten",
+      "tree-update",
+      "tree-paths",
+      "to-fromjson",
+      "ack",
+      "range-prop",
+      "cumsum",
+      "cumsum-xy",
+      "str-slice",
+      "zq-tiny",
+      "zq-id",
+      "zq-complex",
+      "zq-select",
+      "zq-select-wide",
+      "blood-levels",
+      "blood-select",
+      "blood-array"
+    ]
+  },
+  "cases": {
+    "empty": {"costs_cpu_s":{"cq":1.37,"jq":4.01,"kjq":1.08},"costs_wall_s":{"cq":1.600437,"jq":4.36944,"kjq":1.214181},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "bf-fib": {"costs_cpu_s":{"cq":0.23,"jq":1.63,"kjq":0.19},"costs_wall_s":{"cq":0.240083,"jq":1.683799,"kjq":0.201472},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "defs": {"costs_cpu_s":{"cq":0.1,"jq":0.1,"kjq":0.07},"costs_wall_s":{"cq":0.118357,"jq":0.118357,"kjq":0.079826},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "upto": {"costs_cpu_s":{"cq":0.56,"jq":0.61,"kjq":0.01},"costs_wall_s":{"cq":0.584368,"jq":0.625627,"kjq":0.00646},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "reduce-update": {"costs_cpu_s":{"cq":0.03,"jq":3.73,"kjq":0.01},"costs_wall_s":{"cq":0.031078,"jq":3.847841,"kjq":0.014383},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "reverse": {"costs_cpu_s":{"cq":0.07,"jq":0.85,"kjq":0.12},"costs_wall_s":{"cq":0.073393,"jq":0.887981,"kjq":0.123591},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "sort": {"costs_cpu_s":{"cq":0.2,"jq":0.93,"kjq":0.32},"costs_wall_s":{"cq":0.217449,"jq":0.970445,"kjq":0.331414},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "group-by": {"costs_cpu_s":{"cq":0.31,"jq":2.97,"kjq":0.65},"costs_wall_s":{"cq":0.322665,"jq":3.113333,"kjq":0.67883},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "min-max": {"costs_cpu_s":{"cq":0.06,"jq":0.41,"kjq":0.1},"costs_wall_s":{"cq":0.063478,"jq":0.429719,"kjq":0.104749},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "add": {"costs_cpu_s":{"cq":0.25,"jq":1.06,"kjq":0.45},"costs_wall_s":{"cq":0.267936,"jq":1.125311,"kjq":0.484509},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "kv": {"costs_cpu_s":{"cq":0.14,"jq":0.36,"kjq":0.14},"costs_wall_s":{"cq":0.158122,"jq":0.382909,"kjq":0.177514},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "kv-update": {"costs_cpu_s":{"cq":0.15,"jq":0.84,"kjq":0.16},"costs_wall_s":{"cq":0.153507,"jq":0.874718,"kjq":0.17385},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "kv-entries": {"costs_cpu_s":{"cq":0.25,"jq":1.73,"kjq":0.33},"costs_wall_s":{"cq":0.266772,"jq":1.785091,"kjq":0.352224},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "ex-implode": {"costs_cpu_s":{"cq":0.2,"jq":1.52,"kjq":0.31},"costs_wall_s":{"cq":0.213883,"jq":1.618858,"kjq":0.331328},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "reduce": {"costs_cpu_s":{"cq":0.41,"jq":1.34,"kjq":0.56},"costs_wall_s":{"cq":0.424394,"jq":1.396014,"kjq":0.594977},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "try-catch": {"costs_cpu_s":{"cq":0.08,"jq":0.48,"kjq":0.19},"costs_wall_s":{"cq":0.085181,"jq":0.50256,"kjq":0.22083},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "repeat": {"costs_cpu_s":{"cq":0.18,"jq":1.04,"kjq":0.21},"costs_wall_s":{"cq":0.194802,"jq":1.101154,"kjq":0.221701},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "from": {"costs_cpu_s":{"cq":0.18,"jq":1.2,"kjq":0.24},"costs_wall_s":{"cq":0.185955,"jq":1.250909,"kjq":0.266998},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "last": {"costs_cpu_s":{"cq":0.04,"jq":0.23,"kjq":0.03},"costs_wall_s":{"cq":0.043157,"jq":0.23199,"kjq":0.027658},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "pyramid": {"costs_cpu_s":{"cq":0.2,"jq":0.59,"kjq":0.9},"costs_wall_s":{"cq":0.222077,"jq":0.618861,"kjq":0.935123},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "tree-contains": {"costs_cpu_s":{"cq":0.02,"jq":1.12,"kjq":0.22},"costs_wall_s":{"cq":0.022869,"jq":1.171946,"kjq":0.286722},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "tree-flatten": {"costs_cpu_s":{"cq":0.02,"jq":0.52,"kjq":0.01},"costs_wall_s":{"cq":0.024775,"jq":0.537101,"kjq":0.012725},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "tree-update": {"costs_cpu_s":{"cq":0.05,"jq":1.44,"kjq":0.35},"costs_wall_s":{"cq":0.050784,"jq":1.508415,"kjq":0.368904},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "tree-paths": {"costs_cpu_s":{"cq":0.11,"jq":0.6,"kjq":0.33},"costs_wall_s":{"cq":0.119279,"jq":0.656285,"kjq":0.354899},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "to-fromjson": {"costs_cpu_s":{"cq":0.03,"jq":0.52,"kjq":0.02},"costs_wall_s":{"cq":0.036369,"jq":0.552655,"kjq":0.028339},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "ack": {"costs_cpu_s":{"cq":0.24,"jq":0.76,"kjq":0.22},"costs_wall_s":{"cq":0.250579,"jq":0.800531,"kjq":0.222892},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "range-prop": {"costs_cpu_s":{"cq":0.15,"jq":0.4,"kjq":0.15},"costs_wall_s":{"cq":0.151644,"jq":0.414602,"kjq":0.158484},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "cumsum": {"costs_cpu_s":{"cq":0.13,"jq":0.48,"kjq":0.18},"costs_wall_s":{"cq":0.131819,"jq":0.503715,"kjq":0.188792},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "cumsum-xy": {"costs_cpu_s":{"cq":0.23,"jq":0.73,"kjq":0.3},"costs_wall_s":{"cq":0.241109,"jq":0.768081,"kjq":0.333347},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "str-slice": {"costs_cpu_s":{"cq":0.03,"jq":1.0,"kjq":0.2},"costs_wall_s":{"cq":0.027067,"jq":1.062583,"kjq":0.213871},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-tiny": {"costs_cpu_s":{"cq":0.27,"jq":0.66,"kjq":0.21},"costs_wall_s":{"cq":0.327078,"jq":0.746764,"kjq":0.227216},"cq_loses_to_cpu":["kjq"],"cq_loses_to_wall":["kjq"]},
+    "zq-id": {"costs_cpu_s":{"cq":0.26,"jq":3.11,"kjq":0.44},"costs_wall_s":{"cq":0.272322,"jq":3.357832,"kjq":0.470658},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-complex": {"costs_cpu_s":{"cq":0.68,"jq":7.71,"kjq":1.52},"costs_wall_s":{"cq":0.712729,"jq":8.199828,"kjq":1.609547},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-select": {"costs_cpu_s":{"cq":0.3,"jq":3.54,"kjq":0.59},"costs_wall_s":{"cq":0.309616,"jq":3.747992,"kjq":0.63433},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "zq-select-wide": {"costs_cpu_s":{"cq":0.28,"jq":3.74,"kjq":0.38},"costs_wall_s":{"cq":0.288328,"jq":3.965766,"kjq":0.409567},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "blood-levels": {"costs_cpu_s":{"cq":0.04,"jq":0.49,"kjq":0.06},"costs_wall_s":{"cq":0.041708,"jq":0.516338,"kjq":0.066935},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "blood-select": {"costs_cpu_s":{"cq":0.06,"jq":0.57,"kjq":0.08},"costs_wall_s":{"cq":0.059911,"jq":0.613799,"kjq":0.094381},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]},
+    "blood-array": {"costs_cpu_s":{"cq":0.04,"jq":0.92,"kjq":0.21},"costs_wall_s":{"cq":0.043297,"jq":0.965592,"kjq":0.234402},"cq_loses_to_cpu":[],"cq_loses_to_wall":[]}
+  },
+  "samples": {
+    "empty": {"cq":[[1.37,1.600437],[1.28,1.472644],[1.44,1.768207]],"jq":[[4.01,4.36944],[3.83,4.240615],[4.14,4.5222]],"kjq":[[1.08,1.214181],[1.02,1.144182],[1.26,1.660844]]},
+    "bf-fib": {"cq":[[0.24,0.240083],[0.23,0.239319],[0.23,0.244302]],"jq":[[1.65,1.683799],[1.49,1.632007],[1.63,1.683919]],"kjq":[[0.19,0.201472],[0.18,0.184972],[0.22,0.222132]]},
+    "defs": {"cq":[[0.09,0.105408],[0.1,0.118357],[0.13,0.150426]],"jq":[[0.04,0.039467],[0.03,0.042628],[0.03,0.035715]],"kjq":[[0.07,0.079826],[0.08,0.079018],[0.06,0.083958]]},
+    "upto": {"cq":[[0.61,0.639115],[0.55,0.557578],[0.56,0.584368]],"jq":[[0.61,0.625627],[0.59,0.618898],[0.61,0.633311]],"kjq":[[0.01,0.008075],[0.01,0.005663],[0.01,0.00646]]},
+    "reduce-update": {"cq":[[0.03,0.031078],[0.03,0.028884],[0.03,0.032555]],"jq":[[3.63,3.692956],[3.73,3.847841],[3.84,3.964104]],"kjq":[[0.02,0.018199],[0.01,0.012899],[0.01,0.014383]]},
+    "reverse": {"cq":[[0.07,0.09408],[0.07,0.073393],[0.06,0.069063]],"jq":[[0.93,0.977472],[0.84,0.880756],[0.85,0.887981]],"kjq":[[0.1,0.127716],[0.12,0.122503],[0.12,0.123591]]},
+    "sort": {"cq":[[0.2,0.276475],[0.21,0.217449],[0.17,0.173012]],"jq":[[0.96,1.058582],[0.93,0.970445],[0.91,0.95321]],"kjq":[[0.32,0.331414],[0.33,0.356771],[0.31,0.328937]]},
+    "group-by": {"cq":[[0.39,0.421559],[0.29,0.316506],[0.31,0.322665]],"jq":[[2.97,3.100563],[3.0,3.164436],[2.96,3.113333]],"kjq":[[0.65,0.67883],[0.68,0.706703],[0.62,0.662077]]},
+    "min-max": {"cq":[[0.07,0.069839],[0.05,0.060123],[0.06,0.063478]],"jq":[[0.42,0.434241],[0.41,0.429719],[0.4,0.416138]],"kjq":[[0.11,0.112265],[0.1,0.104734],[0.09,0.104749]]},
+    "add": {"cq":[[0.26,0.273743],[0.25,0.267936],[0.24,0.252736]],"jq":[[1.09,1.155301],[1.04,1.097775],[1.06,1.125311]],"kjq":[[0.45,0.484509],[0.46,0.505343],[0.45,0.465592]]},
+    "kv": {"cq":[[0.13,0.158122],[0.15,0.155752],[0.14,0.171769]],"jq":[[0.36,0.378873],[0.36,0.382909],[0.38,0.398949]],"kjq":[[0.14,0.19118],[0.16,0.177514],[0.13,0.170147]]},
+    "kv-update": {"cq":[[0.15,0.153507],[0.14,0.145979],[0.15,0.160846]],"jq":[[0.87,0.913214],[0.83,0.866245],[0.84,0.874718]],"kjq":[[0.16,0.180305],[0.15,0.169357],[0.16,0.17385]]},
+    "kv-entries": {"cq":[[0.24,0.266772],[0.25,0.265872],[0.25,0.271568]],"jq":[[1.84,1.932971],[1.7,1.783538],[1.73,1.785091]],"kjq":[[0.35,0.374026],[0.33,0.352224],[0.32,0.340981]]},
+    "ex-implode": {"cq":[[0.2,0.213961],[0.21,0.213883],[0.18,0.207762]],"jq":[[1.52,1.623697],[1.53,1.618858],[1.4,1.511164]],"kjq":[[0.32,0.338764],[0.31,0.331328],[0.31,0.320884]]},
+    "reduce": {"cq":[[0.41,0.424394],[0.43,0.446922],[0.38,0.417279]],"jq":[[1.35,1.396014],[1.28,1.330233],[1.34,1.409528]],"kjq":[[0.61,0.641665],[0.56,0.594977],[0.55,0.578815]]},
+    "try-catch": {"cq":[[0.08,0.08809],[0.08,0.085181],[0.08,0.081765]],"jq":[[0.49,0.506203],[0.48,0.50256],[0.47,0.489141]],"kjq":[[0.22,0.225379],[0.17,0.22083],[0.19,0.199928]]},
+    "repeat": {"cq":[[0.18,0.192401],[0.18,0.194802],[0.18,0.19656]],"jq":[[1.02,1.096589],[1.06,1.11794],[1.04,1.101154]],"kjq":[[0.21,0.221701],[0.19,0.216542],[0.21,0.244086]]},
+    "from": {"cq":[[0.17,0.180045],[0.18,0.185955],[0.19,0.19777]],"jq":[[1.2,1.250909],[1.18,1.223998],[1.21,1.259402]],"kjq":[[0.26,0.279504],[0.24,0.266998],[0.23,0.243376]]},
+    "last": {"cq":[[0.04,0.041717],[0.04,0.043157],[0.04,0.044168]],"jq":[[0.22,0.222274],[0.23,0.23835],[0.23,0.23199]],"kjq":[[0.02,0.024399],[0.03,0.027658],[0.03,0.03375]]},
+    "pyramid": {"cq":[[0.2,0.222077],[0.22,0.257797],[0.2,0.219153]],"jq":[[0.59,0.622004],[0.58,0.618861],[0.59,0.609048]],"kjq":[[0.9,0.935123],[0.9,0.982104],[0.92,0.922164]]},
+    "tree-contains": {"cq":[[0.02,0.021223],[0.02,0.023815],[0.02,0.022869]],"jq":[[1.12,1.14596],[1.14,1.171946],[1.1,1.181656]],"kjq":[[0.21,0.286722],[0.28,0.293016],[0.22,0.231018]]},
+    "tree-flatten": {"cq":[[0.02,0.02357],[0.02,0.026914],[0.02,0.024775]],"jq":[[0.49,0.506504],[0.52,0.537101],[0.54,0.556704]],"kjq":[[0.01,0.011032],[0.01,0.012725],[0.01,0.013825]]},
+    "tree-update": {"cq":[[0.05,0.050784],[0.04,0.04906],[0.06,0.05482]],"jq":[[1.4,1.457551],[1.44,1.508415],[1.48,1.544549]],"kjq":[[0.35,0.368904],[0.34,0.344733],[0.36,0.374998]]},
+    "tree-paths": {"cq":[[0.11,0.119279],[0.09,0.116573],[0.11,0.121203]],"jq":[[0.58,0.612308],[0.6,0.683047],[0.62,0.656285]],"kjq":[[0.33,0.354899],[0.33,0.351057],[0.38,0.398069]]},
+    "to-fromjson": {"cq":[[0.03,0.038316],[0.02,0.034148],[0.03,0.036369]],"jq":[[0.51,0.558981],[0.54,0.552655],[0.52,0.549594]],"kjq":[[0.02,0.028339],[0.02,0.025514],[0.03,0.029666]]},
+    "ack": {"cq":[[0.22,0.230406],[0.24,0.251749],[0.24,0.250579]],"jq":[[0.76,0.773074],[0.79,0.810332],[0.76,0.800531]],"kjq":[[0.19,0.197831],[0.22,0.222892],[0.22,0.222924]]},
+    "range-prop": {"cq":[[0.17,0.178117],[0.14,0.143604],[0.15,0.151644]],"jq":[[0.4,0.414602],[0.39,0.413316],[0.4,0.418435]],"kjq":[[0.17,0.180233],[0.14,0.144621],[0.15,0.158484]]},
+    "cumsum": {"cq":[[0.13,0.134532],[0.12,0.12776],[0.13,0.131819]],"jq":[[0.47,0.500387],[0.48,0.503715],[0.5,0.517645]],"kjq":[[0.18,0.188527],[0.18,0.188792],[0.2,0.216243]]},
+    "cumsum-xy": {"cq":[[0.22,0.222676],[0.23,0.241109],[0.23,0.246424]],"jq":[[0.71,0.761256],[0.73,0.768081],[0.75,0.797475]],"kjq":[[0.3,0.318118],[0.3,0.3598],[0.32,0.333347]]},
+    "str-slice": {"cq":[[0.03,0.026229],[0.03,0.027067],[0.03,0.027692]],"jq":[[0.93,1.062583],[1.0,1.044481],[1.03,1.10717]],"kjq":[[0.2,0.209734],[0.2,0.213871],[0.22,0.232049]]},
+    "zq-tiny": {"cq":[[0.27,0.327078],[0.26,0.319217],[0.31,0.355299]],"jq":[[0.74,0.800165],[0.65,0.736643],[0.66,0.746764]],"kjq":[[0.21,0.241557],[0.21,0.213936],[0.2,0.227216]]},
+    "zq-id": {"cq":[[0.26,0.272322],[0.27,0.28545],[0.26,0.267254]],"jq":[[3.13,3.357832],[3.09,3.341427],[3.11,3.368803]],"kjq":[[0.41,0.470658],[0.48,0.521941],[0.44,0.465353]]},
+    "zq-complex": {"cq":[[0.68,0.712729],[0.71,0.745362],[0.67,0.703072]],"jq":[[7.52,7.980998],[8.15,8.68507],[7.71,8.199828]],"kjq":[[1.53,1.609547],[1.52,1.619008],[1.49,1.582661]]},
+    "zq-select": {"cq":[[0.28,0.294139],[0.3,0.309616],[0.31,0.314023]],"jq":[[3.2,3.426208],[3.56,3.811306],[3.54,3.747992]],"kjq":[[0.55,0.59359],[0.59,0.63433],[0.6,0.64361]]},
+    "zq-select-wide": {"cq":[[0.28,0.322858],[0.28,0.288328],[0.26,0.269587]],"jq":[[3.41,3.586076],[3.93,4.239006],[3.74,3.965766]],"kjq":[[0.33,0.37515],[0.4,0.418758],[0.38,0.409567]]},
+    "blood-levels": {"cq":[[0.04,0.040024],[0.04,0.046953],[0.04,0.041708]],"jq":[[0.49,0.516338],[0.52,0.554068],[0.48,0.505414]],"kjq":[[0.04,0.059831],[0.06,0.074661],[0.06,0.066935]]},
+    "blood-select": {"cq":[[0.07,0.066991],[0.06,0.059279],[0.05,0.059911]],"jq":[[0.56,0.566392],[0.6,0.613951],[0.57,0.613799]],"kjq":[[0.07,0.08476],[0.08,0.094381],[0.09,0.094948]]},
+    "blood-array": {"cq":[[0.04,0.043297],[0.05,0.054962],[0.04,0.041911]],"jq":[[0.87,0.921306],[0.96,1.273435],[0.92,0.965592]],"kjq":[[0.21,0.234402],[0.32,0.339436],[0.2,0.213456]]}
+  },
+  "build_samples": {
+    "cq": [
+      {
+        "cwd": "CQ_REPO",
+        "wall_s": 10.2783,
+        "cpu_s": 9.54,
+        "max_rss_mib": 187.1,
+        "command": "python3 research/crust-query/full/build.py --out <OUT>"
+      },
+      {
+        "cwd": "CQ_REPO",
+        "wall_s": 9.463,
+        "cpu_s": 9.08,
+        "max_rss_mib": 186.0,
+        "command": "python3 research/crust-query/full/build.py --out <OUT>"
+      },
+      {
+        "cwd": "CQ_REPO",
+        "wall_s": 10.8538,
+        "cpu_s": 10.2,
+        "max_rss_mib": 187.6,
+        "command": "python3 research/crust-query/full/build.py --out <OUT>"
+      }
+    ],
+    "jq": [
+      {
+        "user_us": 49230000,
+        "sys_us": 12640000,
+        "cpu_us": 61870000,
+        "max_rss_kib": 107724,
+        "wall_ns": 55234447895
+      },
+      {
+        "user_us": 43710000,
+        "sys_us": 11420000,
+        "cpu_us": 55130000,
+        "max_rss_kib": 106856,
+        "wall_ns": 49571243053
+      },
+      {
+        "user_us": 46920000,
+        "sys_us": 12500000,
+        "cpu_us": 59420000,
+        "max_rss_kib": 106588,
+        "wall_ns": 52783983079
+      }
+    ],
+    "kjq": [
+      {
+        "user_us": 670000,
+        "sys_us": 50000,
+        "cpu_us": 720000,
+        "max_rss_kib": 132756,
+        "wall_ns": 864882027
+      },
+      {
+        "user_us": 700000,
+        "sys_us": 40000,
+        "cpu_us": 740000,
+        "max_rss_kib": 134948,
+        "wall_ns": 769454778
+      },
+      {
+        "user_us": 740000,
+        "sys_us": 20000,
+        "cpu_us": 760000,
+        "max_rss_kib": 132120,
+        "wall_ns": 813765283
+      }
+    ]
+  }
+}
