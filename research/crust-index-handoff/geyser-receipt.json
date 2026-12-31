@@ -1,0 +1,95 @@
+{
+ "accounts_by_kind": {
+  "other_program": 347,
+  "spl_mint": 3,
+  "spl_token_account": 4
+ },
+ "accounts_compared_after_a_restart": {
+  "first": 0,
+  "second": 352,
+  "third": 354
+ },
+ "bank_hashes_equal_to_the_node": 138,
+ "envelope": {
+  "assets": {
+   "index_root": "85e982de45fe75d882df2ba272eaa8a5cee915b509522927a25022ed788fa408",
+   "mint_index_root": "f7da4417c204ed9dda976665c386d4e004deece020906e80b68c14f1dea66f35",
+   "owner_index_root": "3ffba098749b76067154017dcaa67647202bb98c137b59fd0f21f8ee37a24fdd",
+   "prev_checkpoint_root": "641a701593a93a0cfa2de925fdbee11517c4340637585ee179a090333667ff8c",
+   "primary_root": "fd178e828ee5c6d1c4242e95255c3015512eb816ebb054789f831877c54701a9",
+   "schema": "crust/das-index/v1"
+  },
+  "chain": {
+   "blocks": 137,
+   "blocks_without_parent": 0,
+   "dataset_root": "ca7eed1f68137fe87cb02ec269dbfaab035910ea72ffdb238fee0aabb4b3392a",
+   "schema": "crust/chain-index/v1",
+   "slots_without_transactions": [],
+   "transactions": 25
+  },
+  "checkpoint_id": "1fe63c0cdd360f541abc00fa3c08a8b94e3e09e6c66dd4bb5a0faabdd77ed8ce",
+  "claims": {
+   "consensus_verified": false,
+   "parents_verified": true,
+   "transactions_executed_here": false
+  },
+  "commitment_reported": "rooted-local",
+  "coverage": {
+   "accounts_in_scope": null,
+   "complete_for_its_scope": true,
+   "every_account_of_the_chain": true,
+   "gaps": [],
+   "scope_sha256": null
+  },
+  "genesis": "6syr8yy8PJJaix4QRMhdLrFCs8eCw6ErfmrVqG6uxDAG",
+  "previous": "0f52cc0cec73220865584b1f920daaecfdcb287726b28f39e0d13914549f66e7",
+  "schema": "crust/index-envelope/v1",
+  "slot": 142,
+  "source": {
+   "journal_records": 1664,
+   "journal_tip": "51056784be1de0398fdb1419b2815b44015ecc251ff37ce9cc6424e007fce191",
+   "sessions": [
+    "first",
+    "second",
+    "third"
+   ],
+   "source_sha256": "6c6aa4670e8aeee74fdadb638d81b5e630c8c0768e1d057dbd344bb7d33b3e0c",
+   "startup": {
+    "accounts": 346,
+    "accounts_sha256": "f2661670dc75b395cc337ee344e941532c0614e20cdad948a335f44ffd25cde5",
+    "blockhash": "6syr8yy8PJJaix4QRMhdLrFCs8eCw6ErfmrVqG6uxDAG",
+    "slot": 0
+   }
+  }
+ },
+ "index_audit": {
+  "accounts": 354,
+  "entries": 4
+ },
+ "of_them_in_the_logs_of_two_or_three_runs": 61,
+ "records": {
+  "block": 137,
+  "session": 3,
+  "startup_account": 346,
+  "startup_complete": 1,
+  "status": 137,
+  "write": 1040
+ },
+ "same_accounts_from_the_snapshot_and_the_slots_after_it": {
+  "accounts": 354,
+  "index_starts_after_slot": 136
+ },
+ "schema": "crust/geyser-handoff-receipt/v1",
+ "slots_without_a_block": [
+  26,
+  27,
+  137,
+  138,
+  139
+ ],
+ "source": "solana-test-validator 4.5.2 (src:cc3309b5; feat:d3239bd9, client:Agave)",
+ "verified_answers": {
+  "getAsset": 354,
+  "getTokenAccounts": 4
+ }
+}

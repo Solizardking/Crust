@@ -32,6 +32,8 @@ the account root with its three parts, the scope, the gaps and the id of the env
 `asset_policy` turns it into what crustDAS checks an answer against, and `check_block` checks a block of the block index. Both need the id from
 somebody you trust.
 
+A real node can feed it through a Geyser plugin: [GEYSER.md](GEYSER.md).
+
 ## What it was run on
 
 `run_captures.py` builds both indexes from two captures of real local nodes that were already in this repository. `receipt.json` has the result.
