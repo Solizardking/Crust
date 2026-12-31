@@ -309,6 +309,30 @@ instruction calc(state: mut State, x: u64, y: u64, z: u64) {
         self.assertEqual(row["status"], "proved", row)
         self.assertEqual(row["bytes"]["status"], "proved", row["bytes"])
 
+    def test_exit_peephole_clears_jump_offset(self):
+        from compiler.sbpf_finance_wide import EXIT
+        from compiler.standalone_sbpf import StandaloneGen
+
+        src = """standalone program exit_peephole;
+account State { result: u64, }
+instruction calc(state: mut State, x: u64, y: u64) {
+    if x > 0 {
+        state.result = x;
+    } else {
+        state.result = y;
+    }
+}
+"""
+        code = StandaloneGen(parse_program(src)).build()
+        exits = [
+            struct.unpack_from("<BBhi", code, off)
+            for off in range(0, len(code), 8)
+            if code[off] == EXIT
+        ]
+        self.assertGreaterEqual(len(exits), 2)
+        for op, regs, jmp_off, imm in exits:
+            self.assertEqual((op, regs, jmp_off, imm), (EXIT, 0, 0, 0))
+
     def test_checked_lean_rejects_bitwise_operators_cleanly(self):
         from compiler.codegen_lean import generate_checked_module
         from compiler.parser import parse_source

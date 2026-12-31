@@ -226,10 +226,13 @@ class StandaloneGen:
             a.op(MOVI, 0, i=code)
             a.op(EXIT)
         # A jump whose target is a bare exit is the exit itself.
-        jump_at = {k: name for k, name in a.jumps}
-        for k, name in list(jump_at.items()):
+        replaced = set()
+        for k, name in a.jumps:
             if a.rows[k][0] == JA and a.labels.get(name) is not None and a.rows[a.labels[name]][0] == EXIT:
                 a.rows[k] = (EXIT, 0, 0, 0, 0)
+                replaced.add(k)
+        if replaced:
+            a.jumps = [(k, name) for k, name in a.jumps if k not in replaced]
         return a.code()
 
     def _has_short_circuit(self, node):
