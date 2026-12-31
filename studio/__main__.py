@@ -476,6 +476,16 @@ class LocalHandler(BaseHTTPRequestHandler):
                                  else verification_mcp.stack_evidence())
             except Exception as exc:
                 return self._site_error(exc)
+        if site in ("landing", "studio") and path.startswith("/api/proofs/receipt/"):
+            from studio import proof_passports
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                found = None if parsed_req.query else proof_passports.receipt(path[len(proof_passports.PREFIX):])
+                if found is None:
+                    return self.json(404, {"error": "This server has no listed receipt with that SHA-256."})
+                return self.reply(200, *found)
+            except Exception as exc:
+                return self._site_error(exc)
         if site in ("landing", "mcp", "benchmarks", "studio") and path == "/api/market-overview":
             from studio import market_overview
             try:
