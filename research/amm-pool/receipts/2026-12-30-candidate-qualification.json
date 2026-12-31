@@ -1,0 +1,109 @@
+{
+  "schema": "crust/amm-pool/qualification-receipt/v1",
+  "recorded_at_utc": "2026-12-31T00:15:00Z",
+  "base_pr_1310_head": "76c867cf8a6b54cd90222323456ce5454d6c344d",
+  "merged_pr_1314_head_on_claude_amm_pool": "55734fffa1cbeaf0717488530aaf748589f411be",
+  "toolchain": {
+    "architecture": "x86_64-unknown-linux-gnu",
+    "cargo_build_sbf": "4.0.0",
+    "platform_tools": "v1.53",
+    "solana_cli": "4.0.0 (Agave)",
+    "python": "3.13.5",
+    "solders": "0.29.0",
+    "node": "v24.24.0"
+  },
+  "artifacts": {
+    "historical_devnet_elf": {
+      "elf_bytes": 33880,
+      "elf_sha256": "7553956ddc93d4280e35f20d1c60c5b5e6b8b48e6ea35a3355bc9605ae02ab23",
+      "litesvm_suite": "17/17 pass",
+      "litesvm_cu": {
+        "add": 16736,
+        "swap_mean_20": 4066,
+        "swap_min": 4049,
+        "swap_max": 4083,
+        "remove": 5760
+      },
+      "note": "Historical pre-#1310 ELF currently deployed on Devnet; does not contain #1310 disjoint/balance/post-CPI checks."
+    },
+    "candidate_test_tokens_elf": {
+      "build_command": "cargo-build-sbf --manifest-path research/amm-pool/program/Cargo.toml -- --locked --features test-tokens",
+      "elf_bytes": 43472,
+      "elf_sha256": "d824d672c3354a37d5eaae76b4c554c06585a4c8e3f67cc9181076ef5937a1c7",
+      "litesvm_suite": "17/17 pass",
+      "candidate_hardening_suite": "5/5 pass (0 skipped)",
+      "litesvm_cu": {
+        "add": 19360,
+        "swap_mean_20": 5742,
+        "swap_min": 5724,
+        "swap_max": 5760,
+        "remove": 8053
+      },
+      "note": "Freshly built from #1310 source; NOT deployed to Devnet."
+    },
+    "candidate_nontest_elf": {
+      "build_command": "cargo-build-sbf --manifest-path research/amm-pool/program/Cargo.toml -- --locked",
+      "elf_bytes": 42048,
+      "elf_sha256": "ebb11265d532e0d01798b573f7d06b327c8f176473174a7ae1639d0a9305c466",
+      "litesvm_suite": "16/17 pass (test_test_tokens refused with InvalidInstructionData as expected)",
+      "faucet_excluded_verified": true,
+      "litesvm_cu": {
+        "add": 19207,
+        "swap_mean_20": 5614.5,
+        "swap_min": 5596,
+        "swap_max": 5633,
+        "remove": 7918
+      },
+      "note": "Freshly built without test-tokens feature; faucet instruction genuinely compiled out; NOT deployed."
+    }
+  },
+  "guard_suites": {
+    "test_setup_guards_py": "3/3 pass",
+    "test_chain_guards_mjs": "2/2 pass",
+    "test_amm_swap_mjs_on_55734ff": "8/8 pass"
+  },
+  "devnet_readonly_observation": {
+    "evidence_class": "trusted_rpc_readback_not_authenticated_proof",
+    "rpc_endpoint": "https://api.devnet.solana.com",
+    "observed_slot": 538922400,
+    "genesis_hash": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+    "program_id": "86LfvsGXLBti1bwoscppZg2Nn4CfPTGvZPbuNgepxTC3",
+    "program_data": "T3WRpZwD74N1X3gUbEVTudvc5gXaBw3r3ZXtN43LQyN",
+    "deploy_slot": 538914836,
+    "upgrade_authority": "EVDV9jkJx3E7U2vfsZkKdYjKv7TFBZGUv7ekZQdjnJCe",
+    "immutable": false,
+    "deployed_elf_33880_sha256": "7553956ddc93d4280e35f20d1c60c5b5e6b8b48e6ea35a3355bc9605ae02ab23",
+    "matches_candidate_elf": false,
+    "mismatch_status": "EXPLICIT_MISMATCH: Devnet runs historical 33,880 B ELF, not rebuilt #1310 candidate.",
+    "pool_account": "DMDx5S4b76G1kM461VU6Gti9gPtfrTvBsmpTHXTMuBtX",
+    "tsol_mint": "7E3cmmvCHfi63xTBFRkr276U7bUCG7WWVig3e9tPHyTq",
+    "tusd_mint": "3Tvmc4nXrPq1nZ8MdAADLMKpHgVt9ECdogi8dP5wiZQM",
+    "reference_tx": {
+      "signature": "3hqL8qfWUqnEKH6e7Kmv3YgVfWVy4LsAS6sMp3uBY8Cky4nRcgmCqffiFbdi3AVzbAZ5BNdBSGkWAc2SpGcMiS8d",
+      "slot": 538915333,
+      "err": null,
+      "fee_lamports": 5000,
+      "compute_units_consumed": 4259,
+      "program_cu": 4109
+    }
+  },
+  "live_site_readonly_observation": {
+    "host": "https://amm.crust.trade",
+    "matches_commit": "55734fffa1cbeaf0717488530aaf748589f411be",
+    "matches_pr_1310": false,
+    "asset_sha256": {
+      "/": "de672b6347aa66b113af89dc474d316c1003bcee77fac0361b752c2e7de518f7",
+      "/amm-swap.js": "df919d238c0a7dcbff0e15f6f7b4fd07bf3d960204d22c67c7cb666909f62d39",
+      "/amm-swap.css": "4dadf0f4988904924084524293bc39c071e38f2de8c3a478db61ffce8d99338b",
+      "/tokens.css": "dcb0fe2a38d88d90654f7f04b104d2bcc476e96a7abcd3c6472a5eada290451a",
+      "/amm-pool.json": "0c5997147dab247b19611fba28e7d1325270780464c7022d8d49fce672dddbc4"
+    },
+    "note": "Live site serves #1314 (wallet solana:devnet + genesis + signed-message binding), NOT #1310 (writes_enabled:false read-only staging + on-chain candidate ELF)."
+  },
+  "limitations": [
+    "Not audited, not formally verified for SPL/Pinocchio runtime, not for real money; mainnet is NO-GO.",
+    "Browser wallet extension replay against a private loopback validator was not run in this headless box.",
+    "Test tokens (tSOL/tUSD) have no economic value; pool ratio is not an authenticated SOL price.",
+    "Upgrade authority remains active (not immutable)."
+  ]
+}
