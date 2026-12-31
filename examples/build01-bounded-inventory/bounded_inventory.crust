@@ -1,0 +1,78 @@
+// BUILD-01: a bounded inventory counter for a fictional stock room.
+//
+// One inventory holds at most `capacity` items. Of the items on hand, some
+// may be reserved for a fictional order. The two rules below are the whole
+// point of the program:
+//
+//   reserved <= on_hand <= capacity
+//
+// Restocking can never push on-hand stock past capacity. Reserving can
+// never reserve more than the unreserved stock. Releasing can never
+// release more than is reserved. Shipping removes reserved stock only, so
+// unreserved stock cannot leave through the shipping instruction.
+// Every operation refuses a zero quantity, and a refused operation
+// changes nothing.
+//
+// This is a local, fictional example. It moves no funds, signs nothing,
+// and is not deployed anywhere.
+program bounded_inventory;
+
+account Inventory {
+    capacity: u64,
+    on_hand: u64,
+    reserved: u64,
+
+    always reserved <= on_hand;
+    always on_hand <= capacity;
+}
+
+// Open an empty inventory with a fixed capacity. A capacity of zero is
+// allowed: such an inventory simply refuses every restock.
+instruction open(inventory: new Inventory, capacity: u64) {
+    inventory.capacity = capacity;
+    ensure inventory.on_hand == 0;
+    ensure inventory.reserved == 0;
+    ensure inventory.capacity == capacity;
+}
+
+// Add stock, but never past capacity.
+instruction restock(inventory: mut Inventory, quantity: u64) {
+    require quantity > 0;
+    require quantity <= inventory.capacity - inventory.on_hand;
+    inventory.on_hand = inventory.on_hand + quantity;
+    ensure inventory.on_hand == old(inventory.on_hand) + quantity;
+    ensure inventory.reserved == old(inventory.reserved);
+    ensure inventory.capacity == old(inventory.capacity);
+}
+
+// Reserve unreserved stock for a fictional order.
+instruction reserve(inventory: mut Inventory, quantity: u64) {
+    require quantity > 0;
+    require quantity <= inventory.on_hand - inventory.reserved;
+    inventory.reserved = inventory.reserved + quantity;
+    ensure inventory.reserved == old(inventory.reserved) + quantity;
+    ensure inventory.on_hand == old(inventory.on_hand);
+    ensure inventory.capacity == old(inventory.capacity);
+}
+
+// Give a reservation back. Releasing more than is reserved is refused.
+instruction release(inventory: mut Inventory, quantity: u64) {
+    require quantity > 0;
+    require quantity <= inventory.reserved;
+    inventory.reserved = inventory.reserved - quantity;
+    ensure inventory.reserved == old(inventory.reserved) - quantity;
+    ensure inventory.on_hand == old(inventory.on_hand);
+    ensure inventory.capacity == old(inventory.capacity);
+}
+
+// Ship reserved stock out. Both counters drop together, so the
+// reservation consistency rule survives shipping.
+instruction ship(inventory: mut Inventory, quantity: u64) {
+    require quantity > 0;
+    require quantity <= inventory.reserved;
+    inventory.on_hand = inventory.on_hand - quantity;
+    inventory.reserved = inventory.reserved - quantity;
+    ensure inventory.on_hand == old(inventory.on_hand) - quantity;
+    ensure inventory.reserved == old(inventory.reserved) - quantity;
+    ensure inventory.capacity == old(inventory.capacity);
+}
