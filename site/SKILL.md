@@ -214,6 +214,10 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_artifact_integrity` | Compare a supplied digest with a fixed artifact ID. Digest match is not verification. |
 | `crust_program_proof_lookup` | Find recorded proof scope and results by exact ELF SHA-256; no checker runs. |
 | `crust_verification_workflow` | Local source-rule, exact-ELF/ABI and Lean workflows; existing Studio proof routes, no new remote proof execution. |
+| `crust_capabilities` | Versioned MCP 2.0 capability manifest with explicit deployed/local_only/draft/degraded statuses, source pins, and non-claims. |
+| `crust_stack_status` | Unified bounded public stack evidence snapshot with repository artifact digests, observation timestamps, and stale/unknown guards. |
+| `crust_epoch_stakes_evidence` | Read-only Crust Stake (epoch-stakes S0-S3 & draft S5/S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO. |
+| `crust_ecosystem_discovery` | Read-only discovery for SDK, Proof Studio, Agent Kit, crustDAS, privacy rings (non-ZK), DeFAI connect, PQ verifier, Firecrust, Lean Indexer, and Launchpad. |
 | `crust_amm_pool` | Reads the AMM pool on Solana Devnet: reserves, price, addresses and, for a wallet, its balances. Test tokens only, not audited |
 | `crust_amm_quote` | Quotes a swap there: result, fee, price impact and least result at the slippage |
 | `crust_amm_build` | Builds an unsigned Devnet transaction for test tokens, a swap, an add or a remove. The caller's own wallet signs and sends it; the server never does |
