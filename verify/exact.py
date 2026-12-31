@@ -17,6 +17,7 @@ How a proof is built:
 
 Anything outside the model raises ``Unproved``. It is never read as a proof.
 """
+from functools import lru_cache
 import struct
 from math import gcd
 
@@ -75,13 +76,22 @@ def _const(p):
 
 def _tight(p):
     """An integer-equivalent form of p >= 0: divide by the common factor, round down."""
-    g = gcd(*(c for m, c in p.items() if m))
+    g = 0
+    for m, c in p.items():
+        if m:
+            if c == 1 or c == -1:
+                return p
+            g = gcd(g, c)
+            if g == 1:
+                return p
     if g < 2:
         return p
     return {m: c // g for m, c in p.items() if c // g}
 
 
 _CONSTRAINTS = {}  # Z3 terms are the same on every path, and building them dominates replay
+_REALS = {}
+_NONNEG_PROD = {}
 _NAMES = {}
 
 
@@ -105,12 +115,14 @@ class Path:
     def __init__(self, region=(), doubts=(), light=False):
         self.region, self.taken, self.todo = frozenset(region), [], []
         self.light, self.doubts, self.gave_up = light, set(doubts), False
-        self.solver = z3.SolverFor("QF_LRA")
-        self.solver.set("timeout", 1_500 if light else 20_000)
+        self._solver = None
+        self._pending = []  # (p, key) queued for lazy Z3 assertion on first solver query
         self.vars, self.facts, self.floors = {}, [], {}
         self.names, self.meaning = set(), {}  # meaning: how each derived unknown is computed
         self.linear, self.products, self.queries = {}, {}, 0
         self.known = set()  # facts already established, to answer a repeated question at once
+        self.bounds = {}  # single-variable sound integer bounds: name -> [lo, hi_or_None]
+        self._fresh_only = set()  # variables only mentioned in their own initial fresh() bounds
         self.curved = set()  # unknowns that depend on a product of others
 
     # unknowns are non-negative integers
@@ -119,36 +131,132 @@ class Path:
             raise ValueError(f"unknown {name} already exists")
         self.names.add(name)
         s = Sym(self, {(name,): 1})
-        self.assume(s.p)
+        self.assume(s.p, _initial=True)
         if below is not None:
-            self.assume(_padd({(): below - 1}, s.p, -1))
+            self.assume(_padd({(): below - 1}, s.p, -1), _initial=True)
+        self._fresh_only.add(name)
         return s
 
-    def _holds(self, p):
+    @property
+    def solver(self):
+        s = self._solver
+        if s is None:
+            s = z3.SolverFor("QF_LRA")
+            s.set("timeout", 1_500 if self.light else 20_000)
+            self._solver = s
+        return s
+
+    def _flush(self):
+        """Assert all queued facts into Z3 right before a solver query."""
+        s = self.solver
+        pending = self._pending
+        if not pending:
+            return s
+        self._pending = []
+        asserts = [self._holds(p, key) for p, key in pending]
+        if asserts:
+            s.add(*asserts)
+        return s
+
+    def _holds(self, p, key=None):
         """The Z3 constraint p >= 0, with a variable per monomial."""
+        vars_ = self.vars
         for m in p:
-            if m and m not in self.vars:
-                self.vars[m] = z3.Real("*".join(m))
+            if m and m not in vars_:
+                v = _REALS.get(m)
+                if v is None:
+                    if len(_REALS) > 200_000:
+                        _REALS.clear()
+                        _NONNEG_PROD.clear()
+                    v = z3.Real("*".join(m))
+                    _REALS[m] = v
+                vars_[m] = v
                 if len(m) > 1:  # product of non-negative unknowns
-                    self.solver.add(self.vars[m] >= 0)
-        key = frozenset(p.items())
-        if key not in _CONSTRAINTS:
+                    nn = _NONNEG_PROD.get(m)
+                    if nn is None:
+                        nn = v >= 0
+                        _NONNEG_PROD[m] = nn
+                    self.solver.add(nn)
+        if key is None:
+            key = frozenset(p.items())
+        cstr = _CONSTRAINTS.get(key)
+        if cstr is None:
             if len(_CONSTRAINTS) > 200_000:
                 _CONSTRAINTS.clear()
-            terms = [z3.RealVal(c) * self.vars[m] if m else z3.RealVal(c) for m, c in p.items()]
-            _CONSTRAINTS[key] = (z3.Sum(terms) if terms else z3.RealVal(0)) >= 0
-        return _CONSTRAINTS[key]
+            terms = [z3.RealVal(c) * vars_[m] if m else z3.RealVal(c) for m, c in p.items()]
+            cstr = (z3.Sum(terms) if terms else z3.RealVal(0)) >= 0
+            _CONSTRAINTS[key] = cstr
+        return cstr
 
-    def assume(self, p):
+    def _record_bound(self, p):
+        """Update sound single-variable integer bounds from p >= 0 when p mentions one variable."""
+        var = None
+        coef = 0
+        const = 0
+        for m, c in p.items():
+            if not m:
+                const = c
+            elif len(m) == 1:
+                if var is not None:
+                    return
+                var, coef = m[0], c
+            else:
+                return
+        if var is None:
+            return
+        b = self.bounds.get(var)
+        if b is None:
+            b = [0, None]
+            self.bounds[var] = b
+        if coef > 0:
+            lo = (-const + coef - 1) // coef
+            if lo > b[0]:
+                b[0] = lo
+        else:
+            hi = const // (-coef)
+            if b[1] is None or hi < b[1]:
+                b[1] = hi
+
+    def _interval_refuted(self, p):
+        """True only if known single-variable bounds already prove p < 0 (sound over reals and integers)."""
+        hi_sum = 0
+        bounds = self.bounds
+        for m, c in p.items():
+            if not m:
+                hi_sum += c
+            elif len(m) == 1:
+                b = bounds.get(m[0])
+                if b is None:
+                    return False
+                if c > 0:
+                    if b[1] is None:
+                        return False
+                    hi_sum += c * b[1]
+                else:
+                    hi_sum += c * b[0]
+            else:
+                return False
+        return hi_sum < 0
+
+    def assume(self, p, _initial=False):
         """Record the fact p >= 0."""
         p = _tight(p)
-        self.solver.add(self._holds(p))
-        self.known.add(frozenset(p.items()))
+        key = frozenset(p.items())
+        if key in self.known:
+            return
+        self.known.add(key)
+        self._pending.append((p, key))
         self.facts.append(p)
+        self._record_bound(p)
+        if not _initial:
+            fo = self._fresh_only
+            for m in p:
+                for v in m:
+                    fo.discard(v)
         if max(map(len, p), default=0) == 1:
-            key = frozenset((m, c) for m, c in p.items() if m)
-            if p.get((), 0) < self.linear.get(key, {}).get((), W * W):  # keep the strongest bound
-                self.linear[key] = p
+            lkey = frozenset((m, c) for m, c in p.items() if m)
+            if p.get((), 0) < self.linear.get(lkey, {}).get((), W * W):  # keep the strongest bound
+                self.linear[lkey] = p
 
     def _refuted(self, p):
         """True only if p >= 0 contradicts the facts, even over the reals."""
@@ -156,8 +264,14 @@ class Path:
         c = _const(p)
         if c is not None:
             return c < 0
+        neg = _tight(_padd({(): -1}, p, -1))
+        if frozenset(neg.items()) in self.known:
+            return True
+        if self._interval_refuted(p):
+            return True
         self.queries += 1
-        answer = self.solver.check(self._holds(p))
+        s = self._flush()
+        answer = s.check(self._holds(p))
         self.gave_up |= answer == z3.unknown
         return answer == z3.unsat
 
@@ -178,6 +292,7 @@ class Path:
 
     def _saturate(self, p):
         """Add products of two known linear facts whose monomials all occur already."""
+        self._flush()
         added, facts = False, self._relevant(p)
         for i, f in enumerate(facts):
             for g in facts[:i + 1]:
@@ -192,6 +307,7 @@ class Path:
 
     def _refuted_with_products(self, p):
         """Last resort: multiply facts and the hypothesis p >= 0 pairwise, for this query only."""
+        self._flush()
         facts = self._relevant(p)
         if not facts:
             return False
@@ -267,24 +383,37 @@ class Path:
             return a
         key = (frozenset(a.items()), frozenset(d.items()))
         if key not in self.floors:
-            if not self.refuted(_padd({(): -1}, a, -1)) or not self.refuted(_padd({}, d, -1)):
-                raise Unproved("division needs a non-negative dividend and a positive divisor")
-            above = {(): -1}
-            if self.refuted(_padd(a, d, -1)):  # a < d
-                self.floors[key] = {}
-                return {}
             if cd is None:
                 cd = _const(d)
-            if cd:  # a = d * whole + rest with 0 <= rest < d
-                whole = {m: c // cd for m, c in a.items() if c % cd == 0}
-                rest = {m: c for m, c in a.items() if c % cd}
-                if whole and rest and self.refuted(_padd({(): -1}, rest, -1)) and self.refuted(_padd(rest, d, -1)):
-                    self.floors[key] = whole
-                    return whole
-            one = self.refuted(_padd(_padd(d, a, -1), above))  # a >= d
-            if one and self.refuted(_padd(a, d, -2)):  # a < 2d
-                self.floors[key] = {(): 1}
-                return {(): 1}
+            above = {(): -1}
+            # Fast-path for floor(v, cd) where v is a fresh unconstrained variable with 0 <= v <= hi and 1 < cd <= hi:
+            # v >= 0 and cd > 0 hold by construction; v = 0 and v = cd are both feasible so a < d and a >= d cannot be refuted.
+            unconstrained = (
+                cd is not None and cd > 1 and len(a) == 1
+                and () not in a
+            )
+            if unconstrained:
+                (m0, c0), = a.items()
+                b0 = self.bounds.get(m0[0]) if len(m0) == 1 and c0 == 1 and m0[0] in self._fresh_only else None
+                unconstrained = b0 is not None and b0[0] == 0 and (b0[1] is None or b0[1] >= cd)
+            if unconstrained:
+                one = False
+            else:
+                if not self.refuted(_padd({(): -1}, a, -1)) or not self.refuted(_padd({}, d, -1)):
+                    raise Unproved("division needs a non-negative dividend and a positive divisor")
+                if self.refuted(_padd(a, d, -1)):  # a < d
+                    self.floors[key] = {}
+                    return {}
+                if cd:  # a = d * whole + rest with 0 <= rest < d
+                    whole = {m: c // cd for m, c in a.items() if c % cd == 0}
+                    rest = {m: c for m, c in a.items() if c % cd}
+                    if whole and rest and self.refuted(_padd({(): -1}, rest, -1)) and self.refuted(_padd(rest, d, -1)):
+                        self.floors[key] = whole
+                        return whole
+                one = self.refuted(_padd(_padd(d, a, -1), above))  # a >= d
+                if one and self.refuted(_padd(a, d, -2)):  # a < 2d
+                    self.floors[key] = {(): 1}
+                    return {(): 1}
             name = named("q", *key)
             q = self.fresh(name, None).p
             self.meaning[name] = "floor", a, d
@@ -637,7 +766,7 @@ class Input:
 
     def __init__(self, path, cases=None):
         """``cases`` maps an offset to values worth a case of their own once someone asks for a byte there."""
-        self.path, self.first, self.derived, self.cases = path, {}, {}, dict(cases or {})
+        self.path, self.first, self.derived, self.cases, self._bytes = path, {}, {}, dict(cases or {}), {}
 
     def word(self, off):
         if off % 8 or not 0 <= off < 1 << 20:
@@ -660,13 +789,21 @@ class Input:
         for v in values:
             if word == v:
                 self.first[off] = v
+                for k in range(off, off + 8):
+                    self._bytes.pop(k, None)
                 return
         if values:
             self.cases.clear()
 
     def byte(self, off):
-        self.split(off & ~7, self.cases.pop(off & ~7, ()))
-        return (self.word(off & ~7) // (1 << 8 * (off & 7))) % 256
+        base = off & ~7
+        if base in self.cases:
+            self.split(base, self.cases.pop(base))
+        val = self._bytes.get(off)
+        if val is None:
+            val = (self.word(base) // (1 << 8 * (off & 7))) % 256
+            self._bytes[off] = val
+        return val
 
 
 class Machine:
@@ -947,18 +1084,23 @@ class Machine:
         raise Unproved("step limit reached")
 
 
-def load(elf):
-    """(decoded text, entry index, read-only segments) of a Crust ELF."""
+@lru_cache(maxsize=64)
+def _load_cached(elf_bytes):
     from verify.abi import elf_text
-    text, _, entry = elf_text(elf)
-    phoff, = struct.unpack_from("<Q", elf, 32)
-    count, = struct.unpack_from("<H", elf, 56)
+    text, _, entry = elf_text(elf_bytes)
+    phoff, = struct.unpack_from("<Q", elf_bytes, 32)
+    count, = struct.unpack_from("<H", elf_bytes, 56)
     rodata = []
     for i in range(count):
-        kind, flags, at, vaddr, _, size, _, _ = struct.unpack_from("<IIQQQQQQ", elf, phoff + 56 * i)
+        kind, flags, at, vaddr, _, size, _, _ = struct.unpack_from("<IIQQQQQQ", elf_bytes, phoff + 56 * i)
         if kind == 1 and not flags & 1:
-            rodata.append((vaddr, bytes(elf[at:at + size])))
-    return [struct.unpack_from("<BBhi", text, i) for i in range(0, len(text), 8)], entry, rodata
+            rodata.append((vaddr, bytes(elf_bytes[at:at + size])))
+    return tuple(struct.unpack_from("<BBhi", text, i) for i in range(0, len(text), 8)), entry, tuple(rodata)
+
+
+def load(elf):
+    """(decoded text, entry index, read-only segments) of a Crust ELF."""
+    return _load_cached(bytes(elf))
 
 
 def compared_words(elf):
