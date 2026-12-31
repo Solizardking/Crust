@@ -1,0 +1,662 @@
+id	file	line	name	status	blocked_reason
+src/adaptors/coalesce.rs:51:next	src/adaptors/coalesce.rs	51	next	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:74:size_hint	src/adaptors/coalesce.rs	74	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:82:fold	src/adaptors/coalesce.rs	82	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:127:new	src/adaptors/coalesce.rs	127	new	blocked	outside documented pure-arithmetic subset
+src/adaptors/coalesce.rs:135:new	src/adaptors/coalesce.rs	135	new	blocked	outside documented pure-arithmetic subset
+src/adaptors/coalesce.rs:149:coalesce_pair	src/adaptors/coalesce.rs	149	coalesce_pair	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:155:coalesce	src/adaptors/coalesce.rs	155	coalesce	blocked	generic type parameters outside subset
+src/adaptors/coalesce.rs:187:coalesce_pair	src/adaptors/coalesce.rs	187	coalesce_pair	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:200:dedup_pair	src/adaptors/coalesce.rs	200	dedup_pair	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:206:dedup_pair	src/adaptors/coalesce.rs	206	dedup_pair	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:212:dedup_by	src/adaptors/coalesce.rs	212	dedup_by	blocked	generic type parameters outside subset
+src/adaptors/coalesce.rs:240:dedup_pair	src/adaptors/coalesce.rs	240	dedup_pair	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:246:dedup_by_key	src/adaptors/coalesce.rs	246	dedup_by_key	blocked	generic type parameters outside subset
+src/adaptors/coalesce.rs:259:dedup	src/adaptors/coalesce.rs	259	dedup	blocked	generic type parameters outside subset
+src/adaptors/coalesce.rs:281:coalesce_pair	src/adaptors/coalesce.rs	281	coalesce_pair	blocked	method on generic iterator/state outside subset
+src/adaptors/coalesce.rs:301:dedup_by_with_count	src/adaptors/coalesce.rs	301	dedup_by_with_count	blocked	generic type parameters outside subset
+src/adaptors/coalesce.rs:313:dedup_with_count	src/adaptors/coalesce.rs	313	dedup_with_count	blocked	generic type parameters outside subset
+src/adaptors/map.rs:23:next	src/adaptors/map.rs	23	next	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:27:size_hint	src/adaptors/map.rs	27	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:31:fold	src/adaptors/map.rs	31	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:39:collect	src/adaptors/map.rs	39	collect	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:53:next_back	src/adaptors/map.rs	53	next_back	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:57:rfold	src/adaptors/map.rs	57	rfold	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:90:call	src/adaptors/map.rs	90	call	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:103:map_ok	src/adaptors/map.rs	103	map_ok	blocked	generic type parameters outside subset
+src/adaptors/map.rs:121:call	src/adaptors/map.rs	121	call	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:134:clone	src/adaptors/map.rs	134	clone	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:140:map_into	src/adaptors/map.rs	140	map_into	blocked	generic type parameters outside subset
+src/adaptors/map.rs:152:call	src/adaptors/map.rs	152	call	blocked	method on generic iterator/state outside subset
+src/adaptors/map.rs:168:update	src/adaptors/map.rs	168	update	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:37:interleave	src/adaptors/mod.rs	37	interleave	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:59:next	src/adaptors/mod.rs	59	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:74:size_hint	src/adaptors/mod.rs	74	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:78:fold	src/adaptors/mod.rs	78	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:134:interleave_shortest	src/adaptors/mod.rs	134	interleave_shortest	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:154:next	src/adaptors/mod.rs	154	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:167:size_hint	src/adaptors/mod.rs	167	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:199:fold	src/adaptors/mod.rs	199	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:250:put_back	src/adaptors/mod.rs	250	put_back	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:265:with_value	src/adaptors/mod.rs	265	with_value	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:272:into_parts	src/adaptors/mod.rs	272	into_parts	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:281:put_back	src/adaptors/mod.rs	281	put_back	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:292:next	src/adaptors/mod.rs	292	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:299:size_hint	src/adaptors/mod.rs	299	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:304:count	src/adaptors/mod.rs	304	count	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:308:last	src/adaptors/mod.rs	308	last	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:312:nth	src/adaptors/mod.rs	312	nth	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:326:all	src/adaptors/mod.rs	326	all	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:338:fold	src/adaptors/mod.rs	338	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:374:cartesian_product	src/adaptors/mod.rs	374	cartesian_product	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:396:next	src/adaptors/mod.rs	396	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:418:size_hint	src/adaptors/mod.rs	418	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:428:fold	src/adaptors/mod.rs	428	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:486:batching	src/adaptors/mod.rs	486	batching	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:497:next	src/adaptors/mod.rs	497	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:520:take_while_ref	src/adaptors/mod.rs	520	take_while_ref	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:534:next	src/adaptors/mod.rs	534	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:549:size_hint	src/adaptors/mod.rs	549	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:565:while_some	src/adaptors/mod.rs	565	while_some	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:575:next	src/adaptors/mod.rs	575	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:582:size_hint	src/adaptors/mod.rs	582	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:586:fold	src/adaptors/mod.rs	586	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:624:tuple_combinations	src/adaptors/mod.rs	624	tuple_combinations	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:643:next	src/adaptors/mod.rs	643	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:647:size_hint	src/adaptors/mod.rs	647	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:651:count	src/adaptors/mod.rs	651	count	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:655:fold	src/adaptors/mod.rs	655	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:676:from	src/adaptors/mod.rs	676	from	blocked	outside documented pure-arithmetic subset
+src/adaptors/mod.rs:684:next	src/adaptors/mod.rs	684	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:688:size_hint	src/adaptors/mod.rs	688	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:692:count	src/adaptors/mod.rs	692	count	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:696:fold	src/adaptors/mod.rs	696	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:718:from	src/adaptors/mod.rs	718	from	blocked	outside documented pure-arithmetic subset
+src/adaptors/mod.rs:728:from	src/adaptors/mod.rs	728	from	blocked	outside documented pure-arithmetic subset
+src/adaptors/mod.rs:739:next	src/adaptors/mod.rs	739	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:752:size_hint	src/adaptors/mod.rs	752	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:760:count	src/adaptors/mod.rs	760	count	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:766:fold	src/adaptors/mod.rs	766	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:779:map_fn	src/adaptors/mod.rs	779	map_fn	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:833:checked_binomial	src/adaptors/mod.rs	833	checked_binomial	blocked	outside documented pure-arithmetic subset
+src/adaptors/mod.rs:850:test_checked_binomial	src/adaptors/mod.rs	850	test_checked_binomial	blocked	test-only body
+src/adaptors/mod.rs:886:filter_ok	src/adaptors/mod.rs	886	filter_ok	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:901:next	src/adaptors/mod.rs	901	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:909:size_hint	src/adaptors/mod.rs	909	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:913:fold	src/adaptors/mod.rs	913	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:923:collect	src/adaptors/mod.rs	923	collect	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:939:next_back	src/adaptors/mod.rs	939	next_back	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:947:rfold	src/adaptors/mod.rs	947	rfold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:982:transpose_result	src/adaptors/mod.rs	982	transpose_result	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:991:filter_map_ok	src/adaptors/mod.rs	991	filter_map_ok	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:1006:next	src/adaptors/mod.rs	1006	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1014:size_hint	src/adaptors/mod.rs	1014	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1018:fold	src/adaptors/mod.rs	1018	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1028:collect	src/adaptors/mod.rs	1028	collect	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1044:next_back	src/adaptors/mod.rs	1044	next_back	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1052:rfold	src/adaptors/mod.rs	1052	rfold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1088:positions	src/adaptors/mod.rs	1088	positions	blocked	generic type parameters outside subset
+src/adaptors/mod.rs:1104:next	src/adaptors/mod.rs	1104	next	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1109:size_hint	src/adaptors/mod.rs	1109	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1113:fold	src/adaptors/mod.rs	1113	fold	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1132:next_back	src/adaptors/mod.rs	1132	next_back	blocked	method on generic iterator/state outside subset
+src/adaptors/mod.rs:1140:rfold	src/adaptors/mod.rs	1140	rfold	blocked	method on generic iterator/state outside subset
+src/adaptors/multi_product.rs:56:multi_cartesian_product	src/adaptors/multi_product.rs	56	multi_cartesian_product	blocked	generic type parameters outside subset
+src/adaptors/multi_product.rs:88:new	src/adaptors/multi_product.rs	88	new	blocked	outside documented pure-arithmetic subset
+src/adaptors/multi_product.rs:103:next	src/adaptors/multi_product.rs	103	next	blocked	method on generic iterator/state outside subset
+src/adaptors/multi_product.rs:138:count	src/adaptors/multi_product.rs	138	count	blocked	method on generic iterator/state outside subset
+src/adaptors/multi_product.rs:171:size_hint	src/adaptors/multi_product.rs	171	size_hint	blocked	method on generic iterator/state outside subset
+src/adaptors/multi_product.rs:198:last	src/adaptors/multi_product.rs	198	last	blocked	method on generic iterator/state outside subset
+src/all_equal_value_err.rs:12:fmt	src/all_equal_value_err.rs	12	fmt	blocked	method on generic iterator/state outside subset
+src/array_impl.rs:32:new	src/array_impl.rs	32	new	blocked	generic type parameters outside subset
+src/array_impl.rs:41:add_to_buffer	src/array_impl.rs	41	add_to_buffer	blocked	method on generic iterator/state outside subset
+src/array_impl.rs:79:fold	src/array_impl.rs	79	fold	blocked	method on generic iterator/state outside subset
+src/array_impl.rs:99:size_hint	src/array_impl.rs	99	size_hint	blocked	method on generic iterator/state outside subset
+src/array_impl.rs:135:array_windows	src/array_impl.rs	135	array_windows	blocked	generic type parameters outside subset
+src/array_impl.rs:279:circular_array_windows	src/array_impl.rs	279	circular_array_windows	blocked	generic type parameters outside subset
+src/combinations.rs:18:combinations	src/combinations.rs	18	combinations	blocked	generic type parameters outside subset
+src/combinations.rs:26:array_combinations	src/combinations.rs	26	array_combinations	blocked	generic type parameters outside subset
+src/combinations.rs:52:len	src/combinations.rs	52	len	blocked	method on generic iterator/state outside subset
+src/combinations.rs:59:extract_item	src/combinations.rs	59	extract_item	blocked	method on generic iterator/state outside subset
+src/combinations.rs:69:extract_item	src/combinations.rs	69	extract_item	blocked	method on generic iterator/state outside subset
+src/combinations.rs:108:new	src/combinations.rs	108	new	blocked	generic type parameters outside subset
+src/combinations.rs:118:k	src/combinations.rs	118	k	blocked	method on generic iterator/state outside subset
+src/combinations.rs:125:n	src/combinations.rs	125	n	blocked	method on generic iterator/state outside subset
+src/combinations.rs:131:src	src/combinations.rs	131	src	blocked	method on generic iterator/state outside subset
+src/combinations.rs:136:n_and_count	src/combinations.rs	136	n_and_count	blocked	method on generic iterator/state outside subset
+src/combinations.rs:148:init	src/combinations.rs	148	init	blocked	method on generic iterator/state outside subset
+src/combinations.rs:163:increment_indices	src/combinations.rs	163	increment_indices	blocked	method on generic iterator/state outside subset
+src/combinations.rs:197:try_nth	src/combinations.rs	197	try_nth	blocked	method on generic iterator/state outside subset
+src/combinations.rs:226:next	src/combinations.rs	226	next	blocked	method on generic iterator/state outside subset
+src/combinations.rs:240:nth	src/combinations.rs	240	nth	blocked	method on generic iterator/state outside subset
+src/combinations.rs:244:size_hint	src/combinations.rs	244	size_hint	blocked	method on generic iterator/state outside subset
+src/combinations.rs:252:count	src/combinations.rs	252	count	blocked	method on generic iterator/state outside subset
+src/combinations.rs:266:increment_k_and_reset_pool	src/combinations.rs	266	increment_k_and_reset_pool	blocked	method on generic iterator/state outside subset
+src/combinations.rs:277:remaining_for	src/combinations.rs	277	remaining_for	blocked	outside documented pure-arithmetic subset
+src/combinations_with_replacement.rs:40:array_combinations_with_replacement	src/combinations_with_replacement.rs	40	array_combinations_with_replacement	blocked	generic type parameters outside subset
+src/combinations_with_replacement.rs:49:combinations_with_replacement	src/combinations_with_replacement.rs	49	combinations_with_replacement	blocked	generic type parameters outside subset
+src/combinations_with_replacement.rs:68:increment_indices	src/combinations_with_replacement.rs	68	increment_indices	blocked	method on generic iterator/state outside subset
+src/combinations_with_replacement.rs:95:new	src/combinations_with_replacement.rs	95	new	blocked	generic type parameters outside subset
+src/combinations_with_replacement.rs:112:next	src/combinations_with_replacement.rs	112	next	blocked	method on generic iterator/state outside subset
+src/combinations_with_replacement.rs:125:nth	src/combinations_with_replacement.rs	125	nth	blocked	method on generic iterator/state outside subset
+src/combinations_with_replacement.rs:143:size_hint	src/combinations_with_replacement.rs	143	size_hint	blocked	method on generic iterator/state outside subset
+src/combinations_with_replacement.rs:150:count	src/combinations_with_replacement.rs	150	count	blocked	method on generic iterator/state outside subset
+src/combinations_with_replacement.rs:170:remaining_for	src/combinations_with_replacement.rs	170	remaining_for	blocked	outside documented pure-arithmetic subset
+src/concat_impl.rs:15:concat	src/concat_impl.rs	15	concat	blocked	generic type parameters outside subset
+src/cons_tuples_impl.rs:11:call	src/cons_tuples_impl.rs	11	call	blocked	method on generic iterator/state outside subset
+src/cons_tuples_impl.rs:31:cons_tuples	src/cons_tuples_impl.rs	31	cons_tuples	blocked	generic type parameters outside subset
+src/diff.rs:38:fmt	src/diff.rs	38	fmt	blocked	method on generic iterator/state outside subset
+src/diff.rs:59:clone	src/diff.rs	59	clone	blocked	method on generic iterator/state outside subset
+src/diff.rs:80:diff_with	src/diff.rs	80	diff_with	blocked	generic type parameters outside subset
+src/duplicates_impl.rs:32:new	src/duplicates_impl.rs	32	new	blocked	generic type parameters outside subset
+src/duplicates_impl.rs:59:filter	src/duplicates_impl.rs	59	filter	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:89:next	src/duplicates_impl.rs	89	next	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:95:size_hint	src/duplicates_impl.rs	95	size_hint	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:122:next_back	src/duplicates_impl.rs	122	next_back	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:141:make	src/duplicates_impl.rs	141	make	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:158:make	src/duplicates_impl.rs	158	make	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:174:key_ref	src/duplicates_impl.rs	174	key_ref	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:177:key	src/duplicates_impl.rs	177	key	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:180:value	src/duplicates_impl.rs	180	value	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:188:key_ref	src/duplicates_impl.rs	188	key_ref	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:191:key	src/duplicates_impl.rs	191	key	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:194:value	src/duplicates_impl.rs	194	value	blocked	method on generic iterator/state outside subset
+src/duplicates_impl.rs:206:duplicates_by_with_hasher	src/duplicates_impl.rs	206	duplicates_by_with_hasher	blocked	generic type parameters outside subset
+src/duplicates_impl.rs:227:duplicates_with_hasher	src/duplicates_impl.rs	227	duplicates_with_hasher	blocked	generic type parameters outside subset
+src/either_or_both.rs:20:has_left	src/either_or_both.rs	20	has_left	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:25:has_right	src/either_or_both.rs	25	has_right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:31:is_left	src/either_or_both.rs	31	is_left	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:37:is_right	src/either_or_both.rs	37	is_right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:42:is_both	src/either_or_both.rs	42	is_both	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:47:left	src/either_or_both.rs	47	left	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:55:right	src/either_or_both.rs	55	right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:66:left_and_right	src/either_or_both.rs	66	left_and_right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:88:just_left	src/either_or_both.rs	88	just_left	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:113:just_right	src/either_or_both.rs	113	just_right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:121:both	src/either_or_both.rs	121	both	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:129:into_left	src/either_or_both.rs	129	into_left	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:140:into_right	src/either_or_both.rs	140	into_right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:151:as_ref	src/either_or_both.rs	151	as_ref	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:160:as_mut	src/either_or_both.rs	160	as_mut	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:169:as_deref	src/either_or_both.rs	169	as_deref	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:182:as_deref_mut	src/either_or_both.rs	182	as_deref_mut	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:195:flip	src/either_or_both.rs	195	flip	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:205:map_left	src/either_or_both.rs	205	map_left	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:218:map_right	src/either_or_both.rs	218	map_right	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:232:map_any	src/either_or_both.rs	232	map_any	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:246:left_and_then	src/either_or_both.rs	246	left_and_then	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:258:right_and_then	src/either_or_both.rs	258	right_and_then	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:287:or	src/either_or_both.rs	287	or	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:298:or_default	src/either_or_both.rs	298	or_default	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:324:or_else	src/either_or_both.rs	324	or_else	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:334:left_or_insert	src/either_or_both.rs	334	left_or_insert	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:340:right_or_insert	src/either_or_both.rs	340	right_or_insert	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:346:left_or_insert_with	src/either_or_both.rs	346	left_or_insert_with	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:358:right_or_insert_with	src/either_or_both.rs	358	right_or_insert_with	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:384:insert_left	src/either_or_both.rs	384	insert_left	blocked	unsafe code outside subset
+src/either_or_both.rs:426:insert_right	src/either_or_both.rs	426	insert_right	blocked	unsafe code outside subset
+src/either_or_both.rs:454:insert_both	src/either_or_both.rs	454	insert_both	blocked	unsafe code outside subset
+src/either_or_both.rs:485:reduce	src/either_or_both.rs	485	reduce	blocked	method on generic iterator/state outside subset
+src/either_or_both.rs:498:from	src/either_or_both.rs	498	from	blocked	generic type parameters outside subset
+src/either_or_both.rs:508:from	src/either_or_both.rs	508	from	blocked	generic type parameters outside subset
+src/exactly_one_err.rs:35:new	src/exactly_one_err.rs	35	new	blocked	generic type parameters outside subset
+src/exactly_one_err.rs:39:additional_len	src/exactly_one_err.rs	39	additional_len	blocked	method on generic iterator/state outside subset
+src/exactly_one_err.rs:54:next	src/exactly_one_err.rs	54	next	blocked	method on generic iterator/state outside subset
+src/exactly_one_err.rs:65:size_hint	src/exactly_one_err.rs	65	size_hint	blocked	method on generic iterator/state outside subset
+src/exactly_one_err.rs:69:count	src/exactly_one_err.rs	69	count	blocked	method on generic iterator/state outside subset
+src/exactly_one_err.rs:76:fold	src/exactly_one_err.rs	76	fold	blocked	method on generic iterator/state outside subset
+src/exactly_one_err.rs:98:fmt	src/exactly_one_err.rs	98	fmt	blocked	method on generic iterator/state outside subset
+src/exactly_one_err.rs:113:fmt	src/exactly_one_err.rs	113	fmt	blocked	method on generic iterator/state outside subset
+src/extrema_set.rs:5:min_set_impl	src/extrema_set.rs	5	min_set_impl	blocked	generic type parameters outside subset
+src/extrema_set.rs:40:max_set_impl	src/extrema_set.rs	40	max_set_impl	blocked	generic type parameters outside subset
+src/flatten_ok.rs:7:flatten_ok	src/flatten_ok.rs	7	flatten_ok	blocked	generic type parameters outside subset
+src/flatten_ok.rs:41:next	src/flatten_ok.rs	41	next	blocked	method on generic iterator/state outside subset
+src/flatten_ok.rs:75:fold	src/flatten_ok.rs	75	fold	blocked	method on generic iterator/state outside subset
+src/flatten_ok.rs:98:size_hint	src/flatten_ok.rs	98	size_hint	blocked	method on generic iterator/state outside subset
+src/flatten_ok.rs:123:next_back	src/flatten_ok.rs	123	next_back	blocked	method on generic iterator/state outside subset
+src/flatten_ok.rs:157:rfold	src/flatten_ok.rs	157	rfold	blocked	method on generic iterator/state outside subset
+src/format.rs:29:new_format	src/format.rs	29	new_format	blocked	generic type parameters outside subset
+src/format.rs:40:new_format_default	src/format.rs	40	new_format_default	blocked	generic type parameters outside subset
+src/format.rs:55:fmt	src/format.rs	55	fmt	blocked	method on generic iterator/state outside subset
+src/format.rs:79:fmt	src/format.rs	79	fmt	blocked	method on generic iterator/state outside subset
+src/format.rs:88:format	src/format.rs	88	format	blocked	method on generic iterator/state outside subset
+src/format.rs:118:fmt	src/format.rs	118	fmt	blocked	method on generic iterator/state outside subset
+src/format.rs:132:clone	src/format.rs	132	clone	blocked	method on generic iterator/state outside subset
+src/format.rs:139:drop	src/format.rs	139	drop	blocked	method on generic iterator/state outside subset
+src/format.rs:158:clone	src/format.rs	158	clone	blocked	method on generic iterator/state outside subset
+src/format.rs:165:drop	src/format.rs	165	drop	blocked	method on generic iterator/state outside subset
+src/free.rs:41:intersperse	src/free.rs	41	intersperse	blocked	generic type parameters outside subset
+src/free.rs:61:intersperse_with	src/free.rs	61	intersperse_with	blocked	generic type parameters outside subset
+src/free.rs:81:enumerate	src/free.rs	81	enumerate	blocked	generic type parameters outside subset
+src/free.rs:100:rev	src/free.rs	100	rev	blocked	generic type parameters outside subset
+src/free.rs:128:zip	src/free.rs	128	zip	blocked	generic type parameters outside subset
+src/free.rs:151:chain	src/free.rs	151	chain	blocked	generic type parameters outside subset
+src/free.rs:171:cloned	src/free.rs	171	cloned	blocked	generic type parameters outside subset
+src/free.rs:188:fold	src/free.rs	188	fold	blocked	generic type parameters outside subset
+src/free.rs:205:all	src/free.rs	205	all	blocked	generic type parameters outside subset
+src/free.rs:222:any	src/free.rs	222	any	blocked	generic type parameters outside subset
+src/free.rs:239:max	src/free.rs	239	max	blocked	generic type parameters outside subset
+src/free.rs:256:min	src/free.rs	256	min	blocked	generic type parameters outside subset
+src/free.rs:274:join	src/free.rs	274	join	blocked	generic type parameters outside subset
+src/free.rs:293:sorted	src/free.rs	293	sorted	blocked	generic type parameters outside subset
+src/free.rs:313:sorted_unstable	src/free.rs	313	sorted_unstable	blocked	generic type parameters outside subset
+src/group_map.rs:12:into_group_map_with_hasher	src/group_map.rs	12	into_group_map_with_hasher	blocked	generic type parameters outside subset
+src/group_map.rs:27:into_group_map_by_with_hasher	src/group_map.rs	27	into_group_map_by_with_hasher	blocked	generic type parameters outside subset
+src/groupbylazy.rs:17:call_mut	src/groupbylazy.rs	17	call_mut	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:32:new	src/groupbylazy.rs	32	new	blocked	outside documented pure-arithmetic subset
+src/groupbylazy.rs:44:call_mut	src/groupbylazy.rs	44	call_mut	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:109:step	src/groupbylazy.rs	109	step	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:132:lookup_buffer	src/groupbylazy.rs	132	lookup_buffer	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:170:next_element	src/groupbylazy.rs	170	next_element	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:182:step_buffering	src/groupbylazy.rs	182	step_buffering	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:223:push_next_group	src/groupbylazy.rs	223	push_next_group	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:239:step_current	src/groupbylazy.rs	239	step_current	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:267:group_key	src/groupbylazy.rs	267	group_key	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:294:drop_group	src/groupbylazy.rs	294	drop_group	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:340:new	src/groupbylazy.rs	340	new	blocked	generic type parameters outside subset
+src/groupbylazy.rs:367:step	src/groupbylazy.rs	367	step	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:376:drop_group	src/groupbylazy.rs	376	drop_group	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:391:into_iter	src/groupbylazy.rs	391	into_iter	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:432:next	src/groupbylazy.rs	432	next	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:470:drop	src/groupbylazy.rs	470	drop	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:493:next	src/groupbylazy.rs	493	next	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:504:new_chunks	src/groupbylazy.rs	504	new_chunks	blocked	generic type parameters outside subset
+src/groupbylazy.rs:570:step	src/groupbylazy.rs	570	step	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:575:drop_group	src/groupbylazy.rs	575	drop_group	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:588:into_iter	src/groupbylazy.rs	588	into_iter	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:624:next	src/groupbylazy.rs	624	next	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:655:drop	src/groupbylazy.rs	655	drop	blocked	method on generic iterator/state outside subset
+src/groupbylazy.rs:667:next	src/groupbylazy.rs	667	next	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:24:call	src/grouping_map.rs	24	call	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:29:new_map_for_grouping	src/grouping_map.rs	29	new_map_for_grouping	blocked	generic type parameters outside subset
+src/grouping_map.rs:40:new	src/grouping_map.rs	40	new	blocked	generic type parameters outside subset
+src/grouping_map.rs:115:aggregate	src/grouping_map.rs	115	aggregate	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:164:fold_with	src/grouping_map.rs	164	fold_with	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:200:fold	src/grouping_map.rs	200	fold	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:235:reduce	src/grouping_map.rs	235	reduce	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:249:fold_first	src/grouping_map.rs	249	fold_first	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:274:collect	src/grouping_map.rs	274	collect	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:308:max	src/grouping_map.rs	308	max	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:334:max_by	src/grouping_map.rs	334	max_by	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:363:max_by_key	src/grouping_map.rs	363	max_by_key	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:389:min	src/grouping_map.rs	389	min	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:415:min_by	src/grouping_map.rs	415	min_by	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:444:min_by_key	src/grouping_map.rs	444	min_by_key	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:479:minmax	src/grouping_map.rs	479	minmax	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:509:minmax_by	src/grouping_map.rs	509	minmax_by	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:560:minmax_by_key	src/grouping_map.rs	560	minmax_by_key	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:587:sum	src/grouping_map.rs	587	sum	blocked	method on generic iterator/state outside subset
+src/grouping_map.rs:613:product	src/grouping_map.rs	613	product	blocked	method on generic iterator/state outside subset
+src/heap.rs:6:heapify	src/heap.rs	6	heapify	blocked	generic type parameters outside subset
+src/heap.rs:16:sift_down	src/heap.rs	16	sift_down	blocked	generic type parameters outside subset
+src/impl_macros.rs:6:fmt	src/impl_macros.rs	6	fmt	blocked	method on generic iterator/state outside subset
+src/impl_macros.rs:19:clone	src/impl_macros.rs	19	clone	blocked	method on generic iterator/state outside subset
+src/intersperse.rs:12:generate	src/intersperse.rs	12	generate	blocked	method on generic iterator/state outside subset
+src/intersperse.rs:28:intersperse	src/intersperse.rs	28	intersperse	blocked	generic type parameters outside subset
+src/intersperse.rs:36:generate	src/intersperse.rs	36	generate	blocked	method on generic iterator/state outside subset
+src/intersperse.rs:64:intersperse_with	src/intersperse.rs	64	intersperse_with	blocked	generic type parameters outside subset
+src/intersperse.rs:82:next	src/intersperse.rs	82	next	blocked	method on generic iterator/state outside subset
+src/intersperse.rs:104:size_hint	src/intersperse.rs	104	size_hint	blocked	method on generic iterator/state outside subset
+src/intersperse.rs:114:fold	src/intersperse.rs	114	fold	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:42:index	src/iter_index.rs	42	index	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:53:index	src/iter_index.rs	53	index	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:71:index	src/iter_index.rs	71	index	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:82:index	src/iter_index.rs	82	index	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:94:index	src/iter_index.rs	94	index	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:105:index	src/iter_index.rs	105	index	blocked	method on generic iterator/state outside subset
+src/iter_index.rs:110:get	src/iter_index.rs	110	get	blocked	generic type parameters outside subset
+src/k_smallest.rs:6:k_smallest_general	src/k_smallest.rs	6	k_smallest_general	blocked	generic type parameters outside subset
+src/k_smallest.rs:59:k_smallest_relaxed_general	src/k_smallest.rs	59	k_smallest_relaxed_general	blocked	generic type parameters outside subset
+src/k_smallest.rs:100:key_to_cmp	src/k_smallest.rs	100	key_to_cmp	blocked	generic type parameters outside subset
+src/kmerge_impl.rs:30:new	src/kmerge_impl.rs	30	new	blocked	outside documented pure-arithmetic subset
+src/kmerge_impl.rs:38:next	src/kmerge_impl.rs	38	next	blocked	method on generic iterator/state outside subset
+src/kmerge_impl.rs:47:size_hint	src/kmerge_impl.rs	47	size_hint	blocked	method on generic iterator/state outside subset
+src/kmerge_impl.rs:76:kmerge_pred	src/kmerge_impl.rs	76	kmerge_pred	blocked	method on generic iterator/state outside subset
+src/kmerge_impl.rs:82:kmerge_pred	src/kmerge_impl.rs	82	kmerge_pred	blocked	method on generic iterator/state outside subset
+src/kmerge_impl.rs:100:kmerge	src/kmerge_impl.rs	100	kmerge	blocked	generic type parameters outside subset
+src/kmerge_impl.rs:136:kmerge_by	src/kmerge_impl.rs	136	kmerge_by	blocked	generic type parameters outside subset
+src/kmerge_impl.rs:169:next	src/kmerge_impl.rs	169	next	blocked	method on generic iterator/state outside subset
+src/kmerge_impl.rs:185:size_hint	src/kmerge_impl.rs	185	size_hint	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:17:new	src/lazy_buffer.rs	17	new	blocked	allocation/collection outside subset
+src/lazy_buffer.rs:24:len	src/lazy_buffer.rs	24	len	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:28:size_hint	src/lazy_buffer.rs	28	size_hint	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:32:count	src/lazy_buffer.rs	32	count	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:36:get_next	src/lazy_buffer.rs	36	get_next	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:45:prefill	src/lazy_buffer.rs	45	prefill	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:59:get_at	src/lazy_buffer.rs	59	get_at	blocked	method on generic iterator/state outside subset
+src/lazy_buffer.rs:76:index	src/lazy_buffer.rs	76	index	blocked	method on generic iterator/state outside subset
+src/lib.rs:477:interleave	src/lib.rs	477	interleave	blocked	method on generic iterator/state outside subset
+src/lib.rs:496:interleave_shortest	src/lib.rs	496	interleave_shortest	blocked	method on generic iterator/state outside subset
+src/lib.rs:516:intersperse	src/lib.rs	516	intersperse	blocked	method on generic iterator/state outside subset
+src/lib.rs:538:intersperse_with	src/lib.rs	538	intersperse_with	blocked	method on generic iterator/state outside subset
+src/lib.rs:588:get	src/lib.rs	588	get	blocked	method on generic iterator/state outside subset
+src/lib.rs:623:zip_longest	src/lib.rs	623	zip_longest	blocked	method on generic iterator/state outside subset
+src/lib.rs:659:zip_eq	src/lib.rs	659	zip_eq	blocked	method on generic iterator/state outside subset
+src/lib.rs:689:batching	src/lib.rs	689	batching	blocked	method on generic iterator/state outside subset
+src/lib.rs:732:chunk_by	src/lib.rs	732	chunk_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:744:group_by	src/lib.rs	744	group_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:790:chunks	src/lib.rs	790	chunks	blocked	method on generic iterator/state outside subset
+src/lib.rs:831:tuple_windows	src/lib.rs	831	tuple_windows	blocked	method on generic iterator/state outside subset
+src/lib.rs:867:circular_tuple_windows	src/lib.rs	867	circular_tuple_windows	blocked	method on generic iterator/state outside subset
+src/lib.rs:906:tuples	src/lib.rs	906	tuples	blocked	method on generic iterator/state outside subset
+src/lib.rs:952:array_windows	src/lib.rs	952	array_windows	blocked	method on generic iterator/state outside subset
+src/lib.rs:1026:circular_array_windows	src/lib.rs	1026	circular_array_windows	blocked	method on generic iterator/state outside subset
+src/lib.rs:1052:tee	src/lib.rs	1052	tee	blocked	method on generic iterator/state outside subset
+src/lib.rs:1070:map_into	src/lib.rs	1070	map_into	blocked	method on generic iterator/state outside subset
+src/lib.rs:1089:map_ok	src/lib.rs	1089	map_ok	blocked	method on generic iterator/state outside subset
+src/lib.rs:1108:filter_ok	src/lib.rs	1108	filter_ok	blocked	method on generic iterator/state outside subset
+src/lib.rs:1127:filter_map_ok	src/lib.rs	1127	filter_map_ok	blocked	method on generic iterator/state outside subset
+src/lib.rs:1153:flatten_ok	src/lib.rs	1153	flatten_ok	blocked	method on generic iterator/state outside subset
+src/lib.rs:1191:process_results	src/lib.rs	1191	process_results	blocked	method on generic iterator/state outside subset
+src/lib.rs:1213:merge	src/lib.rs	1213	merge	blocked	method on generic iterator/state outside subset
+src/lib.rs:1237:merge_by	src/lib.rs	1237	merge_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:1307:merge_join_by	src/lib.rs	1307	merge_join_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:1334:kmerge	src/lib.rs	1334	kmerge	blocked	method on generic iterator/state outside subset
+src/lib.rs:1364:kmerge_by	src/lib.rs	1364	kmerge_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:1384:cartesian_product	src/lib.rs	1384	cartesian_product	blocked	method on generic iterator/state outside subset
+src/lib.rs:1431:multi_cartesian_product	src/lib.rs	1431	multi_cartesian_product	blocked	method on generic iterator/state outside subset
+src/lib.rs:1469:coalesce	src/lib.rs	1469	coalesce	blocked	method on generic iterator/state outside subset
+src/lib.rs:1491:dedup	src/lib.rs	1491	dedup	blocked	method on generic iterator/state outside subset
+src/lib.rs:1514:dedup_by	src/lib.rs	1514	dedup_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:1536:dedup_by_key	src/lib.rs	1536	dedup_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:1560:dedup_with_count	src/lib.rs	1560	dedup_with_count	blocked	method on generic iterator/state outside subset
+src/lib.rs:1583:dedup_by_with_count	src/lib.rs	1583	dedup_by_with_count	blocked	method on generic iterator/state outside subset
+src/lib.rs:1606:duplicates	src/lib.rs	1606	duplicates	blocked	method on generic iterator/state outside subset
+src/lib.rs:1631:duplicates_with_hasher	src/lib.rs	1631	duplicates_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:1658:duplicates_by	src/lib.rs	1658	duplicates_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:1684:duplicates_by_with_hasher	src/lib.rs	1684	duplicates_by_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:1717:unique	src/lib.rs	1717	unique	blocked	method on generic iterator/state outside subset
+src/lib.rs:1742:unique_with_hasher	src/lib.rs	1742	unique_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:1770:unique_by	src/lib.rs	1770	unique_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:1796:unique_by_with_hasher	src/lib.rs	1796	unique_by_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:1818:peeking_take_while	src/lib.rs	1818	peeking_take_while	blocked	method on generic iterator/state outside subset
+src/lib.rs:1843:take_while_ref	src/lib.rs	1843	take_while_ref	blocked	method on generic iterator/state outside subset
+src/lib.rs:1912:take_while_inclusive	src/lib.rs	1912	take_while_inclusive	blocked	method on generic iterator/state outside subset
+src/lib.rs:1935:while_some	src/lib.rs	1935	while_some	blocked	method on generic iterator/state outside subset
+src/lib.rs:1981:tuple_combinations	src/lib.rs	1981	tuple_combinations	blocked	method on generic iterator/state outside subset
+src/lib.rs:2029:array_combinations	src/lib.rs	2029	array_combinations	blocked	method on generic iterator/state outside subset
+src/lib.rs:2072:combinations	src/lib.rs	2072	combinations	blocked	method on generic iterator/state outside subset
+src/lib.rs:2100:combinations_with_replacement	src/lib.rs	2100	combinations_with_replacement	blocked	method on generic iterator/state outside subset
+src/lib.rs:2127:array_combinations_with_replacement	src/lib.rs	2127	array_combinations_with_replacement	blocked	method on generic iterator/state outside subset
+src/lib.rs:2177:permutations	src/lib.rs	2177	permutations	blocked	method on generic iterator/state outside subset
+src/lib.rs:2214:powerset	src/lib.rs	2214	powerset	blocked	method on generic iterator/state outside subset
+src/lib.rs:2239:pad_using	src/lib.rs	2239	pad_using	blocked	method on generic iterator/state outside subset
+src/lib.rs:2273:with_position	src/lib.rs	2273	with_position	blocked	method on generic iterator/state outside subset
+src/lib.rs:2293:positions	src/lib.rs	2293	positions	blocked	method on generic iterator/state outside subset
+src/lib.rs:2311:update	src/lib.rs	2311	update	blocked	method on generic iterator/state outside subset
+src/lib.rs:2377:next_tuple	src/lib.rs	2377	next_tuple	blocked	method on generic iterator/state outside subset
+src/lib.rs:2403:collect_tuple	src/lib.rs	2403	collect_tuple	blocked	method on generic iterator/state outside subset
+src/lib.rs:2427:find_position	src/lib.rs	2427	find_position	blocked	method on generic iterator/state outside subset
+src/lib.rs:2454:find_or_last	src/lib.rs	2454	find_or_last	blocked	method on generic iterator/state outside subset
+src/lib.rs:2491:find_or_first	src/lib.rs	2491	find_or_first	blocked	method on generic iterator/state outside subset
+src/lib.rs:2528:contains	src/lib.rs	2528	contains	blocked	method on generic iterator/state outside subset
+src/lib.rs:2553:all_equal	src/lib.rs	2553	all_equal	blocked	method on generic iterator/state outside subset
+src/lib.rs:2582:all_equal_value	src/lib.rs	2582	all_equal_value	blocked	method on generic iterator/state outside subset
+src/lib.rs:2612:all_unique	src/lib.rs	2612	all_unique	blocked	method on generic iterator/state outside subset
+src/lib.rs:2636:all_unique_with_hasher	src/lib.rs	2636	all_unique_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:2661:dropping	src/lib.rs	2661	dropping	blocked	method on generic iterator/state outside subset
+src/lib.rs:2686:dropping_back	src/lib.rs	2686	dropping_back	blocked	method on generic iterator/state outside subset
+src/lib.rs:2709:concat	src/lib.rs	2709	concat	blocked	method on generic iterator/state outside subset
+src/lib.rs:2722:collect_vec	src/lib.rs	2722	collect_vec	blocked	method on generic iterator/state outside subset
+src/lib.rs:2752:try_collect	src/lib.rs	2752	try_collect	blocked	method on generic iterator/state outside subset
+src/lib.rs:2776:set_from	src/lib.rs	2776	set_from	blocked	method on generic iterator/state outside subset
+src/lib.rs:2798:join	src/lib.rs	2798	join	blocked	method on generic iterator/state outside subset
+src/lib.rs:2833:format	src/lib.rs	2833	format	blocked	method on generic iterator/state outside subset
+src/lib.rs:2872:format_with	src/lib.rs	2872	format_with	blocked	method on generic iterator/state outside subset
+src/lib.rs:2925:fold_ok	src/lib.rs	2925	fold_ok	blocked	method on generic iterator/state outside subset
+src/lib.rs:2955:fold_options	src/lib.rs	2955	fold_options	blocked	method on generic iterator/state outside subset
+src/lib.rs:2982:fold1	src/lib.rs	2982	fold1	blocked	method on generic iterator/state outside subset
+src/lib.rs:3079:tree_reduce	src/lib.rs	3079	tree_reduce	blocked	method on generic iterator/state outside subset
+src/lib.rs:3086:inner0	src/lib.rs	3086	inner0	blocked	generic type parameters outside subset
+src/lib.rs:3108:inner	src/lib.rs	3108	inner	blocked	generic type parameters outside subset
+src/lib.rs:3144:tree_fold1	src/lib.rs	3144	tree_fold1	blocked	method on generic iterator/state outside subset
+src/lib.rs:3192:fold_while	src/lib.rs	3192	fold_while	blocked	method on generic iterator/state outside subset
+src/lib.rs:3235:sum1	src/lib.rs	3235	sum1	blocked	method on generic iterator/state outside subset
+src/lib.rs:3263:product1	src/lib.rs	3263	product1	blocked	method on generic iterator/state outside subset
+src/lib.rs:3291:sorted_unstable	src/lib.rs	3291	sorted_unstable	blocked	method on generic iterator/state outside subset
+src/lib.rs:3329:sorted_unstable_by	src/lib.rs	3329	sorted_unstable_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:3365:sorted_unstable_by_key	src/lib.rs	3365	sorted_unstable_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3396:sorted	src/lib.rs	3396	sorted	blocked	method on generic iterator/state outside subset
+src/lib.rs:3434:sorted_by	src/lib.rs	3434	sorted_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:3470:sorted_by_key	src/lib.rs	3470	sorted_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3508:sorted_by_cached_key	src/lib.rs	3508	sorted_by_cached_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3547:k_smallest	src/lib.rs	3547	k_smallest	blocked	method on generic iterator/state outside subset
+src/lib.rs:3605:k_smallest_by	src/lib.rs	3605	k_smallest_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:3637:k_smallest_by_key	src/lib.rs	3637	k_smallest_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3676:k_smallest_relaxed	src/lib.rs	3676	k_smallest_relaxed	blocked	method on generic iterator/state outside subset
+src/lib.rs:3706:k_smallest_relaxed_by	src/lib.rs	3706	k_smallest_relaxed_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:3736:k_smallest_relaxed_by_key	src/lib.rs	3736	k_smallest_relaxed_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3768:k_largest	src/lib.rs	3768	k_largest	blocked	method on generic iterator/state outside subset
+src/lib.rs:3797:k_largest_by	src/lib.rs	3797	k_largest_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:3826:k_largest_by_key	src/lib.rs	3826	k_largest_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3856:k_largest_relaxed	src/lib.rs	3856	k_largest_relaxed	blocked	method on generic iterator/state outside subset
+src/lib.rs:3885:k_largest_relaxed_by	src/lib.rs	3885	k_largest_relaxed_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:3914:k_largest_relaxed_by_key	src/lib.rs	3914	k_largest_relaxed_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:3948:tail	src/lib.rs	3948	tail	blocked	method on generic iterator/state outside subset
+src/lib.rs:4005:partition_map	src/lib.rs	4005	partition_map	blocked	method on generic iterator/state outside subset
+src/lib.rs:4038:partition_result	src/lib.rs	4038	partition_result	blocked	method on generic iterator/state outside subset
+src/lib.rs:4067:into_group_map	src/lib.rs	4067	into_group_map	blocked	method on generic iterator/state outside subset
+src/lib.rs:4095:into_group_map_with_hasher	src/lib.rs	4095	into_group_map_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:4132:into_group_map_by	src/lib.rs	4132	into_group_map_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4172:into_group_map_by_with_hasher	src/lib.rs	4172	into_group_map_by_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:4196:into_grouping_map	src/lib.rs	4196	into_grouping_map	blocked	method on generic iterator/state outside subset
+src/lib.rs:4209:into_grouping_map_with_hasher	src/lib.rs	4209	into_grouping_map_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:4227:into_grouping_map_by	src/lib.rs	4227	into_grouping_map_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4244:into_grouping_map_by_with_hasher	src/lib.rs	4244	into_grouping_map_by_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:4284:min_set	src/lib.rs	4284	min_set	blocked	method on generic iterator/state outside subset
+src/lib.rs:4317:min_set_by	src/lib.rs	4317	min_set_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4349:min_set_by_key	src/lib.rs	4349	min_set_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:4381:max_set	src/lib.rs	4381	max_set	blocked	method on generic iterator/state outside subset
+src/lib.rs:4414:max_set_by	src/lib.rs	4414	max_set_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4446:max_set_by_key	src/lib.rs	4446	max_set_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:4507:minmax	src/lib.rs	4507	minmax	blocked	method on generic iterator/state outside subset
+src/lib.rs:4547:minmax_by_key	src/lib.rs	4547	minmax_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:4585:minmax_by	src/lib.rs	4585	minmax_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4612:position_max	src/lib.rs	4612	position_max	blocked	method on generic iterator/state outside subset
+src/lib.rs:4642:position_max_by_key	src/lib.rs	4642	position_max_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:4671:position_max_by	src/lib.rs	4671	position_max_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4700:position_min	src/lib.rs	4700	position_min	blocked	method on generic iterator/state outside subset
+src/lib.rs:4730:position_min_by_key	src/lib.rs	4730	position_min_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:4759:position_min_by	src/lib.rs	4759	position_min_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4811:position_minmax	src/lib.rs	4811	position_minmax	blocked	method on generic iterator/state outside subset
+src/lib.rs:4858:position_minmax_by_key	src/lib.rs	4858	position_minmax_by_key	blocked	method on generic iterator/state outside subset
+src/lib.rs:4898:position_minmax_by	src/lib.rs	4898	position_minmax_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:4929:exactly_one	src/lib.rs	4929	exactly_one	blocked	method on generic iterator/state outside subset
+src/lib.rs:4962:at_most_one	src/lib.rs	4962	at_most_one	blocked	method on generic iterator/state outside subset
+src/lib.rs:4993:multipeek	src/lib.rs	4993	multipeek	blocked	method on generic iterator/state outside subset
+src/lib.rs:5014:counts	src/lib.rs	5014	counts	blocked	method on generic iterator/state outside subset
+src/lib.rs:5025:counts_with_hasher	src/lib.rs	5025	counts_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:5070:counts_by	src/lib.rs	5070	counts_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:5082:counts_by_with_hasher	src/lib.rs	5082	counts_by_with_hasher	blocked	method on generic iterator/state outside subset
+src/lib.rs:5112:multiunzip	src/lib.rs	5112	multiunzip	blocked	method on generic iterator/state outside subset
+src/lib.rs:5135:try_len	src/lib.rs	5135	try_len	blocked	method on generic iterator/state outside subset
+src/lib.rs:5163:strip_prefix	src/lib.rs	5163	strip_prefix	blocked	method on generic iterator/state outside subset
+src/lib.rs:5189:strip_prefix_by	src/lib.rs	5189	strip_prefix_by	blocked	method on generic iterator/state outside subset
+src/lib.rs:5245:equal	src/lib.rs	5245	equal	blocked	generic type parameters outside subset
+src/lib.rs:5266:assert_equal	src/lib.rs	5266	assert_equal	blocked	generic type parameters outside subset
+src/lib.rs:5314:partition	src/lib.rs	5314	partition	blocked	generic type parameters outside subset
+src/lib.rs:5347:into_inner	src/lib.rs	5347	into_inner	blocked	method on generic iterator/state outside subset
+src/lib.rs:5354:is_done	src/lib.rs	5354	is_done	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:37:merge	src/merge_join.rs	37	merge	blocked	generic type parameters outside subset
+src/merge_join.rs:63:merge_by_new	src/merge_join.rs	63	merge_by_new	blocked	generic type parameters outside subset
+src/merge_join.rs:78:merge_join_by	src/merge_join.rs	78	merge_join_by	blocked	generic type parameters outside subset
+src/merge_join.rs:125:left	src/merge_join.rs	125	left	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:128:right	src/merge_join.rs	128	right	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:131:merge	src/merge_join.rs	131	merge	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:138:size_hint	src/merge_join.rs	138	size_hint	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:152:left	src/merge_join.rs	152	left	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:155:right	src/merge_join.rs	155	right	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:158:merge	src/merge_join.rs	158	merge	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:165:size_hint	src/merge_join.rs	165	size_hint	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:173:left	src/merge_join.rs	173	left	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:176:right	src/merge_join.rs	176	right	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:179:merge	src/merge_join.rs	179	merge	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:186:size_hint	src/merge_join.rs	186	size_hint	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:194:left	src/merge_join.rs	194	left	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:197:right	src/merge_join.rs	197	right	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:200:merge	src/merge_join.rs	200	merge	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:207:size_hint	src/merge_join.rs	207	size_hint	blocked	outside documented pure-arithmetic subset
+src/merge_join.rs:242:next	src/merge_join.rs	242	next	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:264:fold	src/merge_join.rs	264	fold	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:311:size_hint	src/merge_join.rs	311	size_hint	blocked	method on generic iterator/state outside subset
+src/merge_join.rs:315:nth	src/merge_join.rs	315	nth	blocked	method on generic iterator/state outside subset
+src/minmax.rs:38:into_option	src/minmax.rs	38	into_option	blocked	method on generic iterator/state outside subset
+src/minmax.rs:48:minmax_impl	src/minmax.rs	48	minmax_impl	blocked	generic type parameters outside subset
+src/multipeek_impl.rs:24:multipeek	src/multipeek_impl.rs	24	multipeek	blocked	generic type parameters outside subset
+src/multipeek_impl.rs:40:reset_peek	src/multipeek_impl.rs	40	reset_peek	blocked	method on generic iterator/state outside subset
+src/multipeek_impl.rs:50:peek	src/multipeek_impl.rs	50	peek	blocked	method on generic iterator/state outside subset
+src/multipeek_impl.rs:68:peeking_next	src/multipeek_impl.rs	68	peeking_next	blocked	method on generic iterator/state outside subset
+src/multipeek_impl.rs:93:next	src/multipeek_impl.rs	93	next	blocked	method on generic iterator/state outside subset
+src/multipeek_impl.rs:98:size_hint	src/multipeek_impl.rs	98	size_hint	blocked	method on generic iterator/state outside subset
+src/multipeek_impl.rs:102:fold	src/multipeek_impl.rs	102	fold	blocked	method on generic iterator/state outside subset
+src/next_array.rs:18:new	src/next_array.rs	18	new	blocked	outside documented pure-arithmetic subset
+src/next_array.rs:32:push	src/next_array.rs	32	push	blocked	method on generic iterator/state outside subset
+src/next_array.rs:92:as_mut	src/next_array.rs	92	as_mut	blocked	unsafe code outside subset
+src/next_array.rs:108:drop	src/next_array.rs	108	drop	blocked	unsafe code outside subset
+src/next_array.rs:128:slice_assume_init_mut	src/next_array.rs	128	slice_assume_init_mut	blocked	unsafe code outside subset
+src/next_array.rs:153:zero_len_take	src/next_array.rs	153	zero_len_take	blocked	test-only body
+src/next_array.rs:161:zero_len_push	src/next_array.rs	161	zero_len_push	blocked	test-only body
+src/next_array.rs:167:push_4	src/next_array.rs	167	push_4	blocked	test-only body
+src/next_array.rs:185:tracked_drop	src/next_array.rs	185	tracked_drop	blocked	test-only body
+src/next_array.rs:195:drop	src/next_array.rs	195	drop	blocked	method on generic iterator/state outside subset
+src/pad_tail.rs:33:pad_using	src/pad_tail.rs	33	pad_using	blocked	generic type parameters outside subset
+src/pad_tail.rs:55:next	src/pad_tail.rs	55	next	blocked	method on generic iterator/state outside subset
+src/pad_tail.rs:70:size_hint	src/pad_tail.rs	70	size_hint	blocked	method on generic iterator/state outside subset
+src/pad_tail.rs:86:fold	src/pad_tail.rs	86	fold	blocked	method on generic iterator/state outside subset
+src/pad_tail.rs:106:next_back	src/pad_tail.rs	106	next_back	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:24:peek_nth	src/peek_nth.rs	24	peek_nth	blocked	generic type parameters outside subset
+src/peek_nth.rs:39:peek	src/peek_nth.rs	39	peek	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:44:peek_mut	src/peek_nth.rs	44	peek_mut	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:71:peek_nth	src/peek_nth.rs	71	peek_nth	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:112:peek_nth_mut	src/peek_nth.rs	112	peek_nth_mut	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:121:next_if	src/peek_nth.rs	121	next_if	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:133:next_if_eq	src/peek_nth.rs	133	next_if_eq	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:148:next	src/peek_nth.rs	148	next	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:152:size_hint	src/peek_nth.rs	152	size_hint	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:156:fold	src/peek_nth.rs	156	fold	blocked	method on generic iterator/state outside subset
+src/peek_nth.rs:171:peeking_next	src/peek_nth.rs	171	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:29:peeking_next	src/peeking_take_while.rs	29	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:41:peeking_next	src/peeking_take_while.rs	41	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:58:peeking_next	src/peeking_take_while.rs	58	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:79:peeking_next	src/peeking_take_while.rs	79	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:97:peeking_next	src/peeking_take_while.rs	97	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:110:peeking_next	src/peeking_take_while.rs	110	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:123:peeking_next	src/peeking_take_while.rs	123	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:135:peeking_next	src/peeking_take_while.rs	135	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:147:peeking_next	src/peeking_take_while.rs	147	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:180:peeking_take_while	src/peeking_take_while.rs	180	peeking_take_while	blocked	generic type parameters outside subset
+src/peeking_take_while.rs:193:next	src/peeking_take_while.rs	193	next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:197:size_hint	src/peeking_take_while.rs	197	size_hint	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:207:peeking_next	src/peeking_take_while.rs	207	peeking_next	blocked	method on generic iterator/state outside subset
+src/peeking_take_while.rs:221:peeking_next	src/peeking_take_while.rs	221	peeking_next	blocked	method on generic iterator/state outside subset
+src/permutations.rs:52:permutations	src/permutations.rs	52	permutations	blocked	generic type parameters outside subset
+src/permutations.rs:66:next	src/permutations.rs	66	next	blocked	method on generic iterator/state outside subset
+src/permutations.rs:119:count	src/permutations.rs	119	count	blocked	method on generic iterator/state outside subset
+src/permutations.rs:125:size_hint	src/permutations.rs	125	size_hint	blocked	method on generic iterator/state outside subset
+src/permutations.rs:140:advance	src/permutations.rs	140	advance	blocked	outside documented pure-arithmetic subset
+src/permutations.rs:159:size_hint_for	src/permutations.rs	159	size_hint_for	blocked	method on generic iterator/state outside subset
+src/powerset.rs:35:powerset	src/powerset.rs	35	powerset	blocked	generic type parameters outside subset
+src/powerset.rs:47:increment_k	src/powerset.rs	47	increment_k	blocked	method on generic iterator/state outside subset
+src/powerset.rs:64:next	src/powerset.rs	64	next	blocked	method on generic iterator/state outside subset
+src/powerset.rs:74:nth	src/powerset.rs	74	nth	blocked	method on generic iterator/state outside subset
+src/powerset.rs:88:size_hint	src/powerset.rs	88	size_hint	blocked	method on generic iterator/state outside subset
+src/powerset.rs:97:count	src/powerset.rs	97	count	blocked	method on generic iterator/state outside subset
+src/powerset.rs:103:fold	src/powerset.rs	103	fold	blocked	method on generic iterator/state outside subset
+src/powerset.rs:129:remaining_for	src/powerset.rs	129	remaining_for	blocked	outside documented pure-arithmetic subset
+src/process_results_impl.rs:18:next_body	src/process_results_impl.rs	18	next_body	blocked	method on generic iterator/state outside subset
+src/process_results_impl.rs:36:next	src/process_results_impl.rs	36	next	blocked	method on generic iterator/state outside subset
+src/process_results_impl.rs:41:size_hint	src/process_results_impl.rs	41	size_hint	blocked	method on generic iterator/state outside subset
+src/process_results_impl.rs:45:fold	src/process_results_impl.rs	45	fold	blocked	method on generic iterator/state outside subset
+src/process_results_impl.rs:68:next_back	src/process_results_impl.rs	68	next_back	blocked	method on generic iterator/state outside subset
+src/process_results_impl.rs:73:rfold	src/process_results_impl.rs	73	rfold	blocked	method on generic iterator/state outside subset
+src/process_results_impl.rs:94:process_results	src/process_results_impl.rs	94	process_results	blocked	generic type parameters outside subset
+src/put_back_n_impl.rs:20:put_back_n	src/put_back_n_impl.rs	20	put_back_n	blocked	generic type parameters outside subset
+src/put_back_n_impl.rs:47:put_back	src/put_back_n_impl.rs	47	put_back	blocked	method on generic iterator/state outside subset
+src/put_back_n_impl.rs:55:next	src/put_back_n_impl.rs	55	next	blocked	method on generic iterator/state outside subset
+src/put_back_n_impl.rs:60:size_hint	src/put_back_n_impl.rs	60	size_hint	blocked	method on generic iterator/state outside subset
+src/put_back_n_impl.rs:64:fold	src/put_back_n_impl.rs	64	fold	blocked	method on generic iterator/state outside subset
+src/rciter_impl.rs:47:rciter	src/rciter_impl.rs	47	rciter	blocked	generic type parameters outside subset
+src/rciter_impl.rs:66:next	src/rciter_impl.rs	66	next	blocked	method on generic iterator/state outside subset
+src/rciter_impl.rs:71:size_hint	src/rciter_impl.rs	71	size_hint	blocked	method on generic iterator/state outside subset
+src/rciter_impl.rs:84:next_back	src/rciter_impl.rs	84	next_back	blocked	method on generic iterator/state outside subset
+src/rciter_impl.rs:97:into_iter	src/rciter_impl.rs	97	into_iter	blocked	method on generic iterator/state outside subset
+src/repeatn.rs:14:repeat_n	src/repeatn.rs	14	repeat_n	blocked	generic type parameters outside subset
+src/repeatn.rs:34:next	src/repeatn.rs	34	next	supported	
+src/repeatn.rs:44:size_hint	src/repeatn.rs	44	size_hint	supported	
+src/repeatn.rs:48:fold	src/repeatn.rs	48	fold	blocked	method on generic iterator/state outside subset
+src/repeatn.rs:68:next_back	src/repeatn.rs	68	next_back	blocked	method on generic iterator/state outside subset
+src/repeatn.rs:73:rfold	src/repeatn.rs	73	rfold	blocked	method on generic iterator/state outside subset
+src/size_hint.rs:10:add	src/size_hint.rs	10	add	supported	
+src/size_hint.rs:22:add_scalar	src/size_hint.rs	22	add_scalar	supported	
+src/size_hint.rs:31:sub_scalar	src/size_hint.rs	31	sub_scalar	supported	
+src/size_hint.rs:40:mul	src/size_hint.rs	40	mul	supported	
+src/size_hint.rs:52:max	src/size_hint.rs	52	max	supported	
+src/size_hint.rs:68:min	src/size_hint.rs	68	min	supported	
+src/size_hint.rs:81:mul_size_hints	src/size_hint.rs	81	mul_size_hints	blocked	test-only body
+src/sources.rs:48:unfold	src/sources.rs	48	unfold	blocked	generic type parameters outside subset
+src/sources.rs:85:next	src/sources.rs	85	next	blocked	method on generic iterator/state outside subset
+src/sources.rs:115:next	src/sources.rs	115	next	blocked	method on generic iterator/state outside subset
+src/sources.rs:121:size_hint	src/sources.rs	121	size_hint	blocked	method on generic iterator/state outside subset
+src/sources.rs:145:iterate	src/sources.rs	145	iterate	blocked	generic type parameters outside subset
+src/take_while_inclusive.rs:24:new	src/take_while_inclusive.rs	24	new	blocked	generic type parameters outside subset
+src/take_while_inclusive.rs:47:next	src/take_while_inclusive.rs	47	next	blocked	method on generic iterator/state outside subset
+src/take_while_inclusive.rs:60:size_hint	src/take_while_inclusive.rs	60	size_hint	blocked	method on generic iterator/state outside subset
+src/take_while_inclusive.rs:68:fold	src/take_while_inclusive.rs	68	fold	blocked	method on generic iterator/state outside subset
+src/tee.rs:29:new	src/tee.rs	29	new	blocked	generic type parameters outside subset
+src/tee.rs:55:next	src/tee.rs	55	next	blocked	method on generic iterator/state outside subset
+src/tee.rs:75:size_hint	src/tee.rs	75	size_hint	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:36:new	src/tuple_impl.rs	36	new	blocked	generic type parameters outside subset
+src/tuple_impl.rs:47:next	src/tuple_impl.rs	47	next	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:57:size_hint	src/tuple_impl.rs	57	size_hint	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:88:tuples	src/tuple_impl.rs	88	tuples	blocked	generic type parameters outside subset
+src/tuple_impl.rs:106:next	src/tuple_impl.rs	106	next	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:110:size_hint	src/tuple_impl.rs	110	size_hint	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:128:add_then_div	src/tuple_impl.rs	128	add_then_div	blocked	macro invocation in body (unreviewed macros excluded)
+src/tuple_impl.rs:155:into_buffer	src/tuple_impl.rs	155	into_buffer	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:176:tuple_windows	src/tuple_impl.rs	176	tuple_windows	blocked	generic type parameters outside subset
+src/tuple_impl.rs:193:next	src/tuple_impl.rs	193	next	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:212:size_hint	src/tuple_impl.rs	212	size_hint	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:256:circular_tuple_windows	src/tuple_impl.rs	256	circular_tuple_windows	blocked	generic type parameters outside subset
+src/tuple_impl.rs:276:next	src/tuple_impl.rs	276	next	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:285:size_hint	src/tuple_impl.rs	285	size_hint	blocked	method on generic iterator/state outside subset
+src/tuple_impl.rs:310:buffer_len	src/tuple_impl.rs	310	buffer_len	blocked	outside documented pure-arithmetic subset
+src/tuple_impl.rs:345:collect_from_iter	src/tuple_impl.rs	345	collect_from_iter	blocked	generic type parameters outside subset
+src/tuple_impl.rs:374:collect_from_iter_no_buf	src/tuple_impl.rs	374	collect_from_iter_no_buf	blocked	generic type parameters outside subset
+src/tuple_impl.rs:384:num_items	src/tuple_impl.rs	384	num_items	blocked	macro invocation in body (unreviewed macros excluded)
+src/tuple_impl.rs:389:left_shift_push	src/tuple_impl.rs	389	left_shift_push	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:36:unique_by_with_hasher	src/unique_impl.rs	36	unique_by_with_hasher	blocked	generic type parameters outside subset
+src/unique_impl.rs:51:count_new_keys	src/unique_impl.rs	51	count_new_keys	blocked	generic type parameters outside subset
+src/unique_impl.rs:72:next	src/unique_impl.rs	72	next	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:78:size_hint	src/unique_impl.rs	78	size_hint	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:83:count	src/unique_impl.rs	83	count	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:96:next_back	src/unique_impl.rs	96	next_back	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:119:next	src/unique_impl.rs	119	next	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:132:size_hint	src/unique_impl.rs	132	size_hint	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:137:count	src/unique_impl.rs	137	count	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:148:next_back	src/unique_impl.rs	148	next_back	blocked	method on generic iterator/state outside subset
+src/unique_impl.rs:192:unique_with_hasher	src/unique_impl.rs	192	unique_with_hasher	blocked	generic type parameters outside subset
+src/unziptuple.rs:21:multiunzip	src/unziptuple.rs	21	multiunzip	blocked	generic type parameters outside subset
+src/unziptuple.rs:41:multiunzip	src/unziptuple.rs	41	multiunzip	blocked	method on generic iterator/state outside subset
+src/with_position.rs:35:with_position	src/with_position.rs	35	with_position	blocked	generic type parameters outside subset
+src/with_position.rs:59:is_exactly_one	src/with_position.rs	59	is_exactly_one	supported	
+src/with_position.rs:64:is_middle	src/with_position.rs	64	is_middle	supported	
+src/with_position.rs:69:is_first	src/with_position.rs	69	is_first	supported	
+src/with_position.rs:74:is_last	src/with_position.rs	74	is_last	supported	
+src/with_position.rs:82:next	src/with_position.rs	82	next	blocked	method on generic iterator/state outside subset
+src/with_position.rs:92:size_hint	src/with_position.rs	92	size_hint	blocked	method on generic iterator/state outside subset
+src/with_position.rs:96:fold	src/with_position.rs	96	fold	blocked	method on generic iterator/state outside subset
+src/zip_eq_impl.rs:27:zip_eq	src/zip_eq_impl.rs	27	zip_eq	blocked	generic type parameters outside subset
+src/zip_eq_impl.rs:46:next	src/zip_eq_impl.rs	46	next	blocked	method on generic iterator/state outside subset
+src/zip_eq_impl.rs:56:size_hint	src/zip_eq_impl.rs	56	size_hint	blocked	method on generic iterator/state outside subset
+src/zip_eq_impl.rs:66:next_back	src/zip_eq_impl.rs	66	next_back	blocked	method on generic iterator/state outside subset
+src/zip_longest.rs:24:zip_longest	src/zip_longest.rs	24	zip_longest	blocked	generic type parameters outside subset
+src/zip_longest.rs:43:next	src/zip_longest.rs	43	next	blocked	method on generic iterator/state outside subset
+src/zip_longest.rs:53:size_hint	src/zip_longest.rs	53	size_hint	blocked	method on generic iterator/state outside subset
+src/zip_longest.rs:58:fold	src/zip_longest.rs	58	fold	blocked	method on generic iterator/state outside subset
+src/zip_longest.rs:81:next_back	src/zip_longest.rs	81	next_back	blocked	method on generic iterator/state outside subset
+src/zip_longest.rs:95:rfold	src/zip_longest.rs	95	rfold	blocked	method on generic iterator/state outside subset
+src/ziptuple.rs:39:multizip	src/ziptuple.rs	39	multizip	blocked	generic type parameters outside subset
+src/ziptuple.rs:50:from	src/ziptuple.rs	50	from	blocked	generic type parameters outside subset
+src/ziptuple.rs:66:next	src/ziptuple.rs	66	next	blocked	method on generic iterator/state outside subset
+src/ziptuple.rs:82:size_hint	src/ziptuple.rs	82	size_hint	blocked	method on generic iterator/state outside subset
+src/ziptuple.rs:107:next_back	src/ziptuple.rs	107	next_back	blocked	method on generic iterator/state outside subset

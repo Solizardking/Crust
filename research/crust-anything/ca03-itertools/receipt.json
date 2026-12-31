@@ -1,0 +1,40 @@
+{
+  "slot": "CA-03",
+  "issue": 514,
+  "pinned_source": "1cfc0a7e9a18dc223a61af9edcb010337df59165",
+  "crate": "itertools 0.16.1",
+  "license": "MIT OR Apache-2.0",
+  "dependencies": [
+    "either 1.0 (default-features = false)"
+  ],
+  "features": "default = [use_std]; use_std = [use_alloc, either/use_std]",
+  "inventory_fn_bodies": 661,
+  "supported_rust_bodies": 12,
+  "supported_ids": [
+    "src/repeatn.rs:34:next",
+    "src/repeatn.rs:44:size_hint",
+    "src/size_hint.rs:10:add",
+    "src/size_hint.rs:22:add_scalar",
+    "src/size_hint.rs:31:sub_scalar",
+    "src/size_hint.rs:40:mul",
+    "src/size_hint.rs:52:max",
+    "src/size_hint.rs:68:min",
+    "src/with_position.rs:59:is_exactly_one",
+    "src/with_position.rs:64:is_middle",
+    "src/with_position.rs:69:is_first",
+    "src/with_position.rs:74:is_last"
+  ],
+  "generated_crust_functions": 33,
+  "hand_ported_bodies_counted": 0,
+  "blocked_fn_bodies": 649,
+  "blocked_by_reason": {
+    "allocation/collection outside subset": 1,
+    "generic type parameters outside subset": 115,
+    "macro invocation in body (unreviewed macros excluded)": 2,
+    "method on generic iterator/state outside subset": 492,
+    "outside documented pure-arithmetic subset": 27,
+    "test-only body": 6,
+    "unsafe code outside subset": 6
+  },
+  "generated_sha256": "9077fc94dcd5a04847e66ae7ba27fde0073618fe216aae16c528f7a1dde55f7e"
+}
