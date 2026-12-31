@@ -9,13 +9,14 @@ from research.cv14.m1.bank import Account, Transaction, Unsupported
 from research.cv14.m1.replay import SOL, name
 from research.cv14.m4 import replay as m4
 from research.cv16 import syscalls, sysvars
-from research.cv16.bank import Bank
+from research.cv17.syscalls_parity import CV17SyscallBank as Bank
 from research.cv17 import clock_reference as ref
 from research.cv17.compute_budget import COMPUTE_BUDGET, ComputeBudgetBank, parse_budget
 from research.cv17.syscalls_parity import (
     MAX_RETURN_DATA,
     SYSVAR_NOT_FOUND,
     SYSVAR_OOB,
+    cv17_syscall_table,
     register_syscalls,
     restore_compute_budget,
 )
@@ -49,11 +50,15 @@ def _exit():
 class SyscallsParityTests(unittest.TestCase):
     def test_three_syscalls_registered_reaching_23_of_44(self):
         added = register_syscalls()
+        table = cv17_syscall_table()
         self.assertEqual(len(added), 3)
         for n in added:
-            self.assertIn(syscalls.identifier(n), syscalls.RUN)
-        registered = [n for n in syscalls.NAMES if syscalls.identifier(n) in syscalls.RUN]
-        self.assertGreaterEqual(len(registered), 23)
+            self.assertIn(syscalls.identifier(n), table)
+            self.assertNotIn(syscalls.identifier(n), syscalls.RUN)
+        registered = [n for n in syscalls.NAMES if syscalls.identifier(n) in table]
+        self.assertEqual(len(registered), 23)
+        cv16_registered = [n for n in syscalls.NAMES if syscalls.identifier(n) in syscalls.RUN]
+        self.assertEqual(len(cv16_registered), 20)
 
     def test_sol_get_sysvar_clock_ok_oob_not_found_and_missing(self):
         clk_id = address_bytes(sysvars.CLOCK)

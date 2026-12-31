@@ -11,7 +11,7 @@ import struct
 from research.cv14.m1.bank import Unsupported
 from research.cv16 import instructions as isa, sbpf, syscalls
 from research.cv16.syscalls import FAILED, Fault
-from research.cv17 import syscalls_parity as _  # ensure 23/44 syscalls registered
+from research.cv17.syscalls_parity import cv17_syscall_table
 
 U32, U64 = (1 << 32) - 1, (1 << 64) - 1
 CODE, STACK, HEAP, INPUT = 1 << 32, 2 << 32, 3 << 32, 4 << 32
@@ -36,7 +36,7 @@ def is_sbpf_v0(elf: bytes) -> bool:
     return ident == b"\x7fELF\x02\x01\x01" + bytes(9) and (machine, version, flags) == (247, 1, 0)
 
 
-def load_v0(elf: bytes):
+def load_v0(elf: bytes, syscall_table=None):
     """Load and relocate an sBPF v0 ELF. Returns (ro_image, text_off, text_len, entry_pc, call_targets)."""
     if not is_sbpf_v0(elf):
         raise Unsupported("not an sBPF v0 ELF")
@@ -99,8 +99,9 @@ def load_v0(elf: bytes):
                 sym_name, st_shndx, st_val = syms[r_sym]
                 pc_idx = (r_offset - text_off) // 8
                 if st_shndx == 0:
+                    table = cv17_syscall_table() if syscall_table is None else syscall_table
                     h = syscalls.identifier(sym_name)
-                    if h not in syscalls.RUN:
+                    if h not in table:
                         raise Unsupported(f"unregistered sBPF v0 syscall {sym_name}")
                     rel_calls[pc_idx] = ("syscall", h)
                 else:
@@ -113,10 +114,11 @@ def load_v0(elf: bytes):
     return bytes(image), text_off, text_sz, entry_pc, rel_calls
 
 
-def run_v0(elf: bytes, regions, limit=sbpf.MAX_UNITS, growth=None, frame=None):
+def run_v0(elf: bytes, regions, limit=sbpf.MAX_UNITS, growth=None, frame=None, syscall_table=None):
     """Execute a relocated sBPF v0 ELF with exact Agave 4.5.2 CU metering."""
+    table = cv17_syscall_table() if syscall_table is None else syscall_table
     growth = growth or sbpf.Growth()
-    image, text_off, text_sz, pc, rel_calls = load_v0(elf)
+    image, text_off, text_sz, pc, rel_calls = load_v0(elf, syscall_table=table)
     code = image[text_off : text_off + text_sz]
     n_ins = text_sz // 8
     reg = [0] * 11
@@ -222,7 +224,7 @@ def run_v0(elf: bytes, regions, limit=sbpf.MAX_UNITS, growth=None, frame=None):
             if rel is not None and rel[0] == "syscall":
                 h = rel[1]
                 machine = syscalls.Machine(lambda n: reg[n], find, limit - units, frame)
-                reg[0] = (syscalls.RUN[h](machine) or 0) & U64
+                reg[0] = (table[h](machine) or 0) & U64
                 units = limit - machine.left
             elif rel is not None and rel[0] == "internal":
                 if len(frames) + 1 >= DEPTH:
@@ -238,10 +240,10 @@ def run_v0(elf: bytes, regions, limit=sbpf.MAX_UNITS, growth=None, frame=None):
                 pc = cur_pc + 1 + imm
             else:
                 h = imm & U32
-                if h not in syscalls.RUN:
+                if h not in table:
                     raise Unsupported(f"unregistered sBPF v0 syscall hash {h:#x}")
                 machine = syscalls.Machine(lambda n: reg[n], find, limit - units, frame)
-                reg[0] = (syscalls.RUN[h](machine) or 0) & U64
+                reg[0] = (table[h](machine) or 0) & U64
                 units = limit - machine.left
         elif op == 0x8D:  # callx (sBPF v0: target vaddr in register imm&15)
             target_reg = imm & 15

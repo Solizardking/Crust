@@ -1,14 +1,19 @@
 """CV-17 syscall parity lane: sol_get_sysvar, sol_set_return_data, sol_get_return_data.
 
 Adds 3 Agave 4.5.2 syscalls (bringing CV-16/17 coverage from 20/44 to 23/44) without
-modifying frozen CV-16/17 receipts. Rules follow pinned Agave 4.5.2 (Apache-2.0); no code copied.
+modifying frozen CV-16/17 receipts or mutating research.cv16.syscalls.RUN at import time.
+Rules follow pinned Agave 4.5.2 (Apache-2.0); no code copied.
 
 Also provides restore_compute_budget reconciling #1222 snapshot restore & trailing-byte
 semantics into the canonical research.cv17.compute_budget.ComputeBudgetBank.
 """
+from contextlib import contextmanager
+import threading
+
 from crust_sdk.app import address, address_bytes
 from research.cv14.m1.bank import Account, Config, Unsupported
 from research.cv16 import syscalls, sysvars
+from research.cv16.bank import Bank
 
 MAX_RETURN_DATA = 1024
 SYSVAR_OK, SYSVAR_OOB, SYSVAR_NOT_FOUND = 0, 1, 2
@@ -70,16 +75,55 @@ def sol_get_return_data(m):
     return actual
 
 
+CV17_EXTRA_SYSCALLS = {
+    "sol_get_sysvar": sol_get_sysvar,
+    "sol_set_return_data": sol_set_return_data,
+    "sol_get_return_data": sol_get_return_data,
+}
+
+_CV17_EXTRA_BY_ID = {syscalls.identifier(name): fn for name, fn in CV17_EXTRA_SYSCALLS.items()}
+_PROFILE_LOCK = threading.RLock()
+
+
+def cv17_syscall_table():
+    """Return a fresh 23-syscall profile mapping without mutating cv16.syscalls.RUN."""
+    table = dict(syscalls.RUN)
+    table.update(_CV17_EXTRA_BY_ID)
+    return table
+
+
+@contextmanager
+def cv17_syscall_profile():
+    """Temporarily expose the 3 CV-17 syscalls to CV-16's frozen v3 interpreter, restoring exact prior state on exit."""
+    with _PROFILE_LOCK:
+        saved = {k: syscalls.RUN.get(k) for k in _CV17_EXTRA_BY_ID}
+        missing = [k for k in _CV17_EXTRA_BY_ID if k not in syscalls.RUN]
+        syscalls.RUN.update(_CV17_EXTRA_BY_ID)
+        try:
+            yield tuple(CV17_EXTRA_SYSCALLS)
+        finally:
+            for k in missing:
+                syscalls.RUN.pop(k, None)
+            for k, v in saved.items():
+                if v is not None:
+                    syscalls.RUN[k] = v
+
+
+class CV17SyscallBank(Bank):
+    """CV-17 bank profile that exposes the 23-syscall table only within execution, leaving cv16.syscalls.RUN isolated."""
+
+    def one(self, work, ins, signers, writable, left, above=None):
+        with cv17_syscall_profile():
+            return super().one(work, ins, signers, writable, left, above)
+
+
 def register_syscalls():
-    """Register sol_get_sysvar, sol_set_return_data, sol_get_return_data in cv16.syscalls.RUN."""
-    added = {
-        "sol_get_sysvar": sol_get_sysvar,
-        "sol_set_return_data": sol_set_return_data,
-        "sol_get_return_data": sol_get_return_data,
-    }
-    for name, fn in added.items():
-        syscalls.RUN[syscalls.identifier(name)] = fn
-    return tuple(added)
+    """Return the three CV-17 syscall names without mutating cv16.syscalls.RUN.
+
+    Use cv17_syscall_table(), cv17_syscall_profile(), or CV17SyscallBank to run
+    under the 23-syscall CV-17 profile without affecting CV-16 runtime isolation.
+    """
+    return tuple(CV17_EXTRA_SYSCALLS)
 
 
 def restore_compute_budget(cls, saved):
@@ -94,6 +138,3 @@ def restore_compute_budget(cls, saved):
     if bank.digest() != saved["state_sha256"]:
         raise ValueError("the snapshot does not match its digest")
     return bank
-
-
-register_syscalls()

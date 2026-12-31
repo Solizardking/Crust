@@ -17,7 +17,8 @@ from crust_sdk.app import SYSTEM_PROGRAM, address_bytes
 from research.cv14.m1.bank import _RULE, Account, Unsupported
 from research.cv16 import invoke, sbpf, sysvars
 from research.cv16.bank import CUSTOM_ZERO, NATIVE
-from research.cv17 import sbpf_v0, syscalls_parity as _
+from research.cv17 import sbpf_v0
+from research.cv17.syscalls_parity import cv17_syscall_profile, cv17_syscall_table
 from research.cv17.clock_account import ClockAccountBank
 from research.cv17.v0_alt import ALT_PROGRAM, admit_v0
 from research.cv_state_01 import pilot, state
@@ -30,14 +31,16 @@ class FullReplayBank(ClockAccountBank):
     """Integrated CV-17 bank supporting sBPF v3 (Upgradeable) + sBPF v0 (BPFLoader2) programs."""
     schema = "crust/local-bank/cv17-full-replay-preview"
 
-    def __init__(self, accounts, config, programs, sysvars_map=None, v0_programs=None):
+    def __init__(self, accounts, config, programs, sysvars_map=None, v0_programs=None, syscall_table=None):
+        table = cv17_syscall_table() if syscall_table is None else syscall_table
         self.v0_files = dict(v0_programs or {})
         for key, elf in self.v0_files.items():
             address_bytes(key)
-            sbpf_v0.load_v0(elf)
+            sbpf_v0.load_v0(elf, syscall_table=table)
             if key == SYSTEM_PROGRAM or key in accounts or key in programs:
                 raise ValueError(f"{key} is already in use")
         super().__init__(accounts, config, programs, sysvars_map)
+        self._cv17_syscall_table = table
         self.programs = frozenset({*self.programs, *self.v0_files})
 
     def held(self, work, key):
@@ -54,7 +57,7 @@ class FullReplayBank(ClockAccountBank):
                 ins.program_id,
             )
             frame = invoke.Frame(self, work, ins, signers, writable, regions, above)
-            result, units = sbpf_v0.run_v0(self.v0_files[ins.program_id], regions, left, self, frame)
+            result, units = sbpf_v0.run_v0(self.v0_files[ins.program_id], regions, left, self, frame, syscall_table=self._cv17_syscall_table)
             if result == CUSTOM_ZERO:
                 return units, "Custom(0)"
             if result >> 32:
@@ -62,7 +65,8 @@ class FullReplayBank(ClockAccountBank):
             if result:
                 return units, f"Custom({result})"
             return units, self._keep(frame)
-        return super().one(work, ins, signers, writable, left, above)
+        with cv17_syscall_profile():
+            return super().one(work, ins, signers, writable, left, above)
 
 
 def run_full_block_replay():
