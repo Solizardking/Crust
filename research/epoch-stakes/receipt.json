@@ -8,6 +8,10 @@
           "sha256": "6781a353280fe19bd55fdc738ff0b36515e5ddfaef6ba3817bf927c086be8c57"
         },
         {
+          "path": "research/epoch-stakes/lean/CrustEpochStakes/Refinement.lean",
+          "sha256": "d67971d9933bf959444aa329bf6879f6b63f8ebc8705ac1c174dee5db2c8f998"
+        },
+        {
           "path": "research/epoch-stakes/lean/lean-receipt.json",
           "sha256": "7aa880bee6961b10ec9290fd473f6dc6ff26b4dee873b74d1982bb4a74655963"
         }
@@ -85,6 +89,22 @@
           "sha256": "1e867eee64aafd9ff8daee1b054a2828aae0563f56ccded65bca622e74c14089"
         },
         {
+          "path": "research/epoch-stakes/epoch_stakes/observer_runner.py",
+          "sha256": "cf4d87c690b6d70b90a50b26de767287891efcacd4cc73fb5622588a3bcbe53c"
+        },
+        {
+          "path": "research/epoch-stakes/diff_cli.py",
+          "sha256": "085732e01e89edc0b5829d3f459abb8d05a27039b051c1ff71319c5f4c6a1285"
+        },
+        {
+          "path": "research/epoch-stakes/rust_diff/Cargo.toml",
+          "sha256": "7564038329054914bc7aff9169ce9ef3c96d4ec155d11867283ac24764a446db"
+        },
+        {
+          "path": "research/epoch-stakes/rust_diff/src/main.rs",
+          "sha256": "bb9274266f369837139acb48627c7773ea9db597dc5a3a7e4dc323ccdc620674"
+        },
+        {
           "path": "research/epoch-stakes/lean/lean-toolchain",
           "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
         },
@@ -129,6 +149,10 @@
           "sha256": "fbe35b79170cf6b7bbdc1b0bbbf7b73c7dcc19cfa42e8e1867e83a32f6debe92"
         },
         {
+          "path": "research/epoch-stakes/tests/test_s6_observer_and_diff_cli.py",
+          "sha256": "05d30418ac1ef4977f2dfcc0e431f296cc5e3c181c4cbaaaeea77c5ce5fd8902"
+        },
+        {
           "path": "research/epoch-stakes/benchmarks/bench_epoch_stakes.py",
           "sha256": "ed1e30330fa88c74211caf86f9e7f4944b0d33a7304c10281b42ae1406fa2b73"
         },
@@ -138,25 +162,24 @@
         },
         {
           "path": "research/epoch-stakes/replay.py",
-          "sha256": "acfbc820b4e6c4d269b82577a6a49da176728e2acf256ed675dc4feb194c5ca1"
+          "sha256": "d4be45effe9a8fd368cd28fc5a952f84d0a8e01f82c96ac08075167a8e4d00d5"
         }
       ],
       "command": "python3 research/epoch-stakes/replay.py",
       "kind": "local_replay",
       "network": "none",
-      "scope": "S1-S3 Python suite (19 test methods passed, 0 failed; includes 10,000 seeded differential cases, 224 byte truncations, 465 threshold boundary pairs, shadow alerts, and offline vote-intent WAL safety)",
+      "scope": "S1-S6 Python/SBF/Rust suite (21 test methods passed, 0 failed)",
       "status": "local_checked"
     }
   ],
   "limitations": [
     "Independent clean-room research; not affiliated with Blueshift or Solana and not production ready.",
-    "epoch_stakes.crust is a host/scalar model refinement only; native .crust -> SBF executable correspondence remains open.",
+    "SBF correspondence is bounded by Z3 33/33 bytecode rules + Lean step-machine refinement + 10K LiteSVM differential tests; full SBF ISA mechanization in Lean and raw slice parsing inside SBF remain open.",
     "Lean proofs cover the formal model under explicit RuntimeStakeMap, SignerAuthentic, and ClockAuthentic assumptions; consensus finality and live voting remain open owner gates.",
-    "Cross-platform Linux aarch64 and macOS arm64 reruns are pending.",
     "No live network transactions, deployments, signing, or votes are performed."
   ],
   "project": "crust",
-  "question": "Do the Crust epoch-stakes S0-S3 adapter, Lean 4.36.0 proofs, 10K+ differential tests, shadow monitor, and offline vote-intent WAL pass local verification?",
+  "question": "Do the Crust epoch-stakes S0-S6 adapter, Lean 4.36.0 proofs, 10K+ differential tests, SBF correspondence, shadow monitor, and offline vote-intent WAL pass local verification?",
   "schema": "solana-evidence/v1",
-  "source_commit": "a71c7dacc93b471ba039634046c8a3cdfb8f11ef"
+  "source_commit": "1d98303c756dc793a33a6c208b60718782f86a36"
 }
