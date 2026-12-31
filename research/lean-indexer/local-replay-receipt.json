@@ -1,0 +1,21 @@
+{
+  "blocks": 68,
+  "capture_file_sha256": {
+    "agave.json": "8188d471e6b31dd45575a8500acff5ff33af5190918b8ae002ed90069999f3fc",
+    "blocks.json": "a80a9c2af90a2590f0b73cc1e0efcb445beb5589728fb8e78ce63141c561cf17"
+  },
+  "commitment_reported": "confirmed-local",
+  "complete_relative_to_declared_capture": true,
+  "consensus_verified": false,
+  "declared_source_sha256": "dd081a40ffb8eba89a307ac7defb8c276dea1e437b7e4d82d2c878772af93deb",
+  "excluded_simulation_refusals": 6,
+  "genesis": "3GQYoiRybvtYxREf95GzeJiVRWZBVViWxg2WMVmkmBjN",
+  "included_transactions": 162,
+  "independent_execution_verified": false,
+  "index_sha256": "f3b1b410ed46c2128a01ad80cc969a55f4c5207c17407b044e1491e356dc82fb",
+  "lean_executable_refinement_verified": false,
+  "reported_parent_links_checked": false,
+  "rules_sha256": "bec30a2de077ce9ffbfba3ae5633bc962c7a2e5986f607dde63a9ab9072cb388",
+  "schema": "crust/lean-index/v1",
+  "scope_sha256": "dd86447b22684e37bbf975c7bf81952b7d639f9855a0e92b6612cd6268104b82"
+}
