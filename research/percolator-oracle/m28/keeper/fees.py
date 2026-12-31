@@ -19,11 +19,17 @@ class Fees:
             raise BudgetError('fee journal missing: owner reconciliation required')
         self.db = sqlite3.connect(path, timeout=10, isolation_level=None)
         os.chmod(path, 0o600)
-        self.db.execute('PRAGMA journal_mode=DELETE')
-        self.db.execute('PRAGMA synchronous=FULL')
         self.cap = cap
         try:
+            self.db.execute('PRAGMA journal_mode=DELETE')
+            self.db.execute('PRAGMA synchronous=FULL')
+            check = self.db.execute('PRAGMA integrity_check').fetchone()
+            if not check or check[0] != 'ok':
+                raise BudgetError('fee journal corrupted: owner reconciliation required')
             self._initialize(identity, initialize, carry_in, carry_day)
+        except sqlite3.DatabaseError as error:
+            self.db.close()
+            raise BudgetError(f'fee journal corrupted or unreadable: {error}') from None
         except BaseException:
             self.db.close()
             raise
@@ -46,6 +52,8 @@ class Fees:
                 self.db.execute('INSERT INTO carry VALUES (?,?)', (day, carry_in))
             elif row != (identity, cap):
                 raise BudgetError('fee journal wallet or cap mismatch')
+            elif carry_in or carry_day is not None:
+                raise BudgetError('fee journal already initialized: cannot apply carry-in')
 
     @staticmethod
     def today():

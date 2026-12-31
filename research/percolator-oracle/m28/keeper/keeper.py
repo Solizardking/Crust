@@ -138,8 +138,17 @@ class Operator:
                 continue
             tx = self.link.rpc("getTransaction", sig, {"commitment": "finalized", "encoding": "json", "maxSupportedTransactionVersion": 0})
             if isinstance(tx, dict) and isinstance(tx.get("meta"), dict) and tx.get("blockTime") is not None:
-                if tx.get("transaction", {}).get("signatures", [None])[0] != sig:
+                tx_obj = tx.get("transaction")
+                sigs = tx_obj.get("signatures") if isinstance(tx_obj, dict) else None
+                if not isinstance(sigs, list) or not sigs or sigs[0] != sig:
                     raise BudgetError("finalized transaction identity mismatch")
+                msg = tx_obj.get("message") if isinstance(tx_obj, dict) else None
+                if isinstance(msg, dict) and "accountKeys" in msg:
+                    keys = msg.get("accountKeys")
+                    first = keys[0] if isinstance(keys, list) and keys else None
+                    payer_key = first.get("pubkey") if isinstance(first, dict) else first
+                    if payer_key != str(self.link.payer.pubkey()):
+                        raise BudgetError("finalized transaction fee payer mismatch")
                 self.fees.settle(sig, tx["meta"].get("fee"), tx["blockTime"])
         self.fee_cursor = page[-1][0]
 
@@ -239,9 +248,10 @@ class Operator:
             counts = [CRANKS_IN_ONE] * min(full, 8) if full > 1 else [CRANKS_IN_ONE] * full + [rest] * (rest > 0) + [1] * SINGLES
             whole = whole_refresh(lag) if now is None else None
             counts = whole or counts                                         # an open market stays open meanwhile
-            if self.spent + FEE * len(counts) > MOST_A_DAY:
+            settled_now, pending_now = self.fees.totals()
+            if settled_now + pending_now + FEE * len(counts) > MOST_A_DAY:
                 return before, self.would_pass(), "spent the most for today"
-            if balance < FLOOR + FEE * len(counts):
+            if balance < FLOOR + pending_now + FEE * len(counts):
                 return before, self.would_pass(), "the wallet needs test SOL"
             result = self.send(counts)
             if result.other_failures:
