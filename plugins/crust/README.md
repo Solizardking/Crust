@@ -54,9 +54,9 @@
   | `crust_verify_receipt` | Compare the hash in a receipt JSON with the pinned target and with a fresh build. A match identifies the bytes; it proves nothing about them. |
   | `crust_lean_check_receipt` | Inspect and optionally run the Lean 4 kernel over a curated pinned Lean target, rejecting sorry/admit/native_decide and reporting #print axioms. |
   | `crust_verify_solana_program` | Check a known catalog Solana program against its pinned ELF receipt; unknown targets or ELFs return unsupported with local verification workflow. |
-  | `crust_verify_prepare` | Local Studio only: record a verification job for a curated target. No worker is connected yet, so nothing is run or checked. |
+  | `crust_verify_prepare` | Local Studio only: record a verification job for a curated target. It runs only where the owner started Studio with --verify-worker; until then nothing is checked. |
   | `crust_verify_job_status` | Local Studio only: read one of your verification jobs. A queued job has checked nothing. |
-  | `crust_verify_artifact` | Local Studio only: read the recorded request of one of your verification jobs. It is not a proof. |
+  | `crust_verify_artifact` | Local Studio only: read the recorded request or the run manifest of one of your verification jobs. Neither is a proof by itself. |
   | `crust_passport_search` | Search canonical Proof Explorer records. Status is recorded evidence, not a fresh proof or live claim. |
   | `crust_passport_get` | Get one exact passport, claims, assumptions, receipts and limitations by full ID. |
   | `crust_passport_verify` | Rehash the canonical identity and referenced public receipt bytes. Does NOT rerun the proof. |

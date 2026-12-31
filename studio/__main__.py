@@ -889,12 +889,19 @@ def main():
     parser.add_argument("--public", action="store_true", default=public_env)
     parser.add_argument("--site", choices=gateway.SITES,
                         help="always serve this site, instead of choosing by host name")
+    parser.add_argument("--verify-worker", action="store_true",
+                        help="run verification jobs here, one at a time, in Linux namespaces (local Studio only)")
     args = parser.parse_args()
+    if args.verify_worker and (args.public or args.host != "127.0.0.1"):
+        parser.error("--verify-worker is only for a local Studio on 127.0.0.1")
     if not 1 <= args.port <= 65535:
         parser.error("port must be between 1 and 65535")
     with StudioServer((args.host, args.port), LocalHandler) as server:
         server.public_mode = bool(args.public)
         server.site = args.site
+        if args.verify_worker:
+            from studio import isolated
+            verification_jobs.DEFAULT_MANAGER.connect(isolated.runner)
         mode = "public cloud" if server.public_mode else "local loopback"
         print(f"Crust Studio ({mode}): http://{args.host}:{server.server_port}", flush=True)
         try:
