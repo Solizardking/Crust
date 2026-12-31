@@ -20,10 +20,12 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="/studio.css">
 <link rel="stylesheet" href="/proof_studio.css">
+<link rel="stylesheet" href="/factory_workspace.css">
 <script src="/web3_client.js" defer></script>
 <script src="/studio.js" defer></script>
 <script src="/lab.js" defer></script>
 <script src="/proof_studio.js" defer></script>
+<script src="/factory_workspace.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#source">Skip to editor</a>
@@ -838,6 +840,16 @@ cd Crust
     </div>
   </div>
 
+  <div id="section-factory" class="studio-section ps-section" hidden>
+    <div class="ps-head"><div><h2 id="factory-title">Software Factory (M2 Preview)</h2><p class="muted">Read-only workspace for Crust, the Solana Software Factory. Inspect pinned templates, pipeline gates, and proof passports. Mainnet, Devnet deployment, signing, and voting are disabled.</p></div><button id="fw-refresh" class="outline" type="button">Refresh</button></div>
+    <div id="fw-content" aria-live="polite"></div>
+    <section class="fw-card" aria-labelledby="fw-verify-title" style="margin-top:1rem">
+      <h3 id="fw-verify-title">Verify a Factory Passport (Offline Schema &amp; Digest Check)</h3>
+      <textarea id="fw-receipt-input" class="fw-verify-box" aria-label="Paste crust/factory-passport/v1 JSON" placeholder="Paste crust/factory-passport/v1 JSON here..."></textarea>
+      <div class="ps-actions"><button id="fw-verify-btn" class="outline" type="button">Validate Passport</button></div>
+      <pre id="fw-verify-output" class="mono" role="status" aria-live="polite"></pre>
+    </section>
+  </div>
   <div id="section-agents" class="studio-section ps-section" hidden>
     <div class="ps-head"><div><h2 id="agents-title">Agent workspace</h2><p class="muted">The Agent Kit runs on your own machine. It prepares unsigned actions only: it cannot sign, send or deploy.</p></div></div>
     <div class="ps-cols">
