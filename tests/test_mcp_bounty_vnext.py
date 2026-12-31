@@ -72,15 +72,15 @@ class CompatibilityTests(Base):
         names = set(toolchain.TOOL_NAMES)
         self.assertTrue(EXISTING_TOOLCHAIN <= names)
         MCP2_P0_TOOLS = {"crust_capabilities", "crust_stack_status", "crust_epoch_stakes_evidence", "crust_ecosystem_discovery", "crust_verification_targets", "crust_program_evidence", "crust_verify_receipt", "crust_lean_check_receipt", "crust_verify_solana_program", "crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact", "crust_index_status", "crust_index_get_block", "crust_index_get_transaction", "crust_index_get_program_activity", "crust_index_verify_query", "crust_index_get_checkpoint"}
-        self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS | M2_TOOLS | AMM_TOOLS | MCP2_P0_TOOLS)
+        self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS | M2_TOOLS | AMM_TOOLS | MCP2_P0_TOOLS | {"crust_passport_search", "crust_passport_get", "crust_passport_verify", "crust_passport_receipt", "crust_passport_reproduce_plan", "crust_passport_card"})
         self.assertEqual(len(EXISTING_TOOLCHAIN), 24)
-        self.assertEqual(len(toolchain.TOOL_NAMES), 64)
+        self.assertEqual(len(toolchain.TOOL_NAMES), 70)
         for tool in toolchain.TOOLS:
             self.assertTrue(tool["annotations"]["readOnlyHint"], tool["name"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"], tool["name"])
         hub_names = {t["name"] for t in hub.MCP_TOOLS}
         self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 6)  # hosted tools/list = toolchain + 5 hub + faucet
-        self.assertEqual(len(hub_names), 70)
+        self.assertEqual(len(hub_names), 76)
         self.assertIn("crust_faucet_claim", hub_names)
 
     def test_existing_schemas_unchanged(self):

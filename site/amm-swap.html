@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#000000">
 <title>Crust AMM | Swap test tokens on Devnet</title>
+<link rel="stylesheet" href="/routes.css">
+<link rel="canonical" href="https://amm.crust.trade/">
 <meta name="description" content="A constant-product pool on Solana Devnet. Swap test tokens, add liquidity and take it out again, from your own wallet.">
 <link rel="icon" href="/brand/favicon.svg">
 <link rel="stylesheet" href="/tokens.css">
@@ -13,6 +15,18 @@
 </head>
 <body>
 <a class="skip" href="#main">Skip to the swap</a>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/proofs">Proof Passport Explorer</a><a href="https://crust.trade/mint">Passport cards <small>devnet</small></a><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://amm.crust.trade/" aria-current="page">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
 <header class="frame top">
   <a href="https://crust.trade" aria-label="Crust home"><img src="/brand/crust-logo.svg" alt="Crust" width="119" height="22"></a>
   <nav aria-label="Main"><a href="/research">Research</a><a href="https://launch.crust.trade">Launchpad</a><button type="button" class="btn" id="connect">Connect wallet</button></nav>

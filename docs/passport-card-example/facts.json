@@ -1,0 +1,14 @@
+{
+ "title": "My vault never pays twice",
+ "claim": "The vault pays each ticket at most once.",
+ "result": "Lean accepted the proof of the model. The compiled program was not checked.",
+ "kind": "model",
+ "repository": "https://github.com/you/your-program",
+ "revision": "0123456789abcdef0123456789abcdef01234567",
+ "url": "https://example.com/proof",
+ "program": "program.so",
+ "receipts": ["receipt.json"],
+ "assumptions": ["The model matches the program."],
+ "tool": {"lean": "4.36.0"},
+ "not_shown": ["That the program is safe.", "That the compiled bytes follow the model."]
+}

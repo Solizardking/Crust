@@ -1,0 +1,61 @@
+{
+ "schema": "crust/site-routes/v1",
+ "about": "The one list behind the All pages menu and sitemap.xml. Edit it, then run: python3 tools/site_routes.py --write",
+ "status": {
+  "live": "Works and is linked.",
+  "devnet": "Works on Solana Devnet with test tokens only.",
+  "preview": "Can be opened, but is not finished. Not in the sitemap, and search engines are asked to skip it.",
+  "down": "Did not answer at the last check. Not linked."
+ },
+ "groups": [
+  {"name": "Home", "routes": [
+   {"title": "Home", "url": "https://crust.trade/", "file": "index.html"},
+   {"title": "Start here", "url": "https://crust.trade/start", "file": "start.html"},
+   {"title": "Brand", "url": "https://crust.trade/brand.html", "file": "brand.html"}
+  ]},
+  {"name": "Build", "routes": [
+   {"title": "Studio", "url": "https://studio.crust.trade/"},
+   {"title": "Playground", "url": "https://crust.trade/compiler.html", "file": "compiler.html", "bar": false, "why_no_bar": "fills the whole screen"},
+   {"title": "Program library", "url": "https://crust.trade/program-library.html", "file": "program-library.html"},
+   {"title": "Docs", "url": "https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md"}
+  ]},
+  {"name": "Verify", "routes": [
+   {"title": "Proof Passport Explorer", "url": "https://crust.trade/proofs", "file": "proofs.html"},
+   {"title": "Passport cards", "url": "https://crust.trade/mint", "file": "mint.html", "status": "devnet"},
+   {"title": "Evidence", "url": "https://crust.trade/evidence.html", "file": "evidence.html"},
+   {"title": "Research library", "url": "https://crust.trade/research.html", "file": "research.html", "bar": false, "why_no_bar": "written by svm-notes/scripts/build_portal.py"},
+   {"title": "Crust-C", "url": "https://crust.trade/c", "file": "c.html"},
+   {"title": "Crust Anything", "url": "https://crust.trade/anything", "file": "anything.html", "bar": false, "why_no_bar": "written by scripts/build_anything_catalog.py"}
+  ]},
+  {"name": "Agents", "routes": [
+   {"title": "Agent tools (MCP)", "url": "https://crust.trade/mcp-portal.html", "file": "mcp-portal.html"},
+   {"title": "Terminal", "url": "https://crust.trade/terminal", "file": "terminal.html"},
+   {"title": "Agent guide", "url": "https://crust.trade/CRUST.md", "file": "CRUST.md"},
+   {"title": "MCP 2.0 draft", "url": "https://crust.trade/mcp2-portal-preview.html", "file": "mcp2-portal-preview.html", "status": "preview"}
+  ]},
+  {"name": "Markets", "routes": [
+   {"title": "Perps", "url": "https://crust.trade/perps", "file": "perps.html"},
+   {"title": "Percolator", "url": "https://percolator.crust.trade/", "status": "devnet"},
+   {"title": "Swap", "url": "https://amm.crust.trade/", "file": "amm-swap.html", "status": "devnet"},
+   {"title": "AMM research", "url": "https://amm.crust.trade/research", "file": "amm.html", "bar": false, "why_no_bar": "written by its own preview build"},
+   {"title": "Launch app", "url": "https://launch.crust.trade/", "status": "devnet"},
+   {"title": "Launchpad example", "url": "https://crust.trade/launchpad", "file": "launchpad.html"},
+   {"title": "Institutional", "url": "https://crust.trade/institutional.html", "file": "institutional.html"}
+  ]},
+  {"name": "Network", "routes": [
+   {"title": "Observer", "url": "https://observer.crust.trade/"},
+   {"title": "Devnet programs", "url": "https://crust.trade/devnet-programs.html", "file": "devnet-programs.html"}
+  ]},
+  {"name": "Performance", "routes": [
+   {"title": "Benchmarks", "url": "https://benchmarks.crust.trade/", "file": "benchmarks.html"},
+   {"title": "Competition", "url": "https://crust.trade/competition", "file": "competition.html"},
+   {"title": "Competition rules", "url": "https://crust.trade/competition.md", "file": "competition.md", "menu": false}
+  ]},
+  {"name": "Community", "routes": [
+   {"title": "Bounties", "url": "https://bounty.crust.trade/"},
+   {"title": "Contributors", "url": "https://crust.trade/contributors.html", "file": "contributors.html", "bar": false, "why_no_bar": "written by scripts/build_contributors.py"},
+   {"title": "GitHub", "url": "https://github.com/Solizardking/Crust"},
+   {"title": "Anton", "url": "https://anton.crust.trade/", "status": "down", "note": "502 on 2026-12-31"}
+  ]}
+ ]
+}

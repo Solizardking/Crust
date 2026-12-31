@@ -65,7 +65,7 @@ class RegistryTests(Base):
             "crust_verify_solana_program", "crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact",
             "crust_index_status", "crust_index_get_block", "crust_index_get_transaction", "crust_index_get_program_activity", "crust_index_verify_query", "crust_index_get_checkpoint",
         }
-        self.assertEqual(names - M1_AND_EARLIER, {"crust_compiler_info", "crust_launch_discovery", "crust_amm_pool", "crust_amm_quote", "crust_amm_build"} | EVIDENCE_TOOLS)
+        self.assertEqual(names - M1_AND_EARLIER, {"crust_compiler_info", "crust_launch_discovery", "crust_amm_pool", "crust_amm_quote", "crust_amm_build"} | EVIDENCE_TOOLS | {"crust_passport_" + x for x in ("search", "get", "verify", "receipt", "reproduce_plan", "card")})
         specs = {t["name"]: t for t in toolchain.TOOLS}
         for name in ("crust_compiler_info", "crust_launch_discovery"):
             self.assertTrue(specs[name]["annotations"]["readOnlyHint"])

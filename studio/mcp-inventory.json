@@ -1,0 +1,623 @@
+{
+ "schema": "crust/mcp-inventory/v1",
+ "made_by": "tools/mcp_inventory.py",
+ "merges": {
+  "1271": {
+   "commit": "e3bf2dc18085e1a49cb6b52f270a73b74a9b006e",
+   "head": null,
+   "at": "2026-12-30T18:57:33-05:00"
+  },
+  "1282": {
+   "commit": "4cca678fa0be5093ef5b261843c70c2bafc5845a",
+   "head": null,
+   "at": "2026-12-30T17:39:39-05:00"
+  },
+  "1288": {
+   "commit": "8d1262f7ea37b4c1b054ba0c40e8f0bce330a567",
+   "head": null,
+   "at": "2026-12-30T17:40:06-05:00"
+  },
+  "1304": {
+   "commit": "89a26c6cc63f596abe0beee549fc0b81dff47cad",
+   "head": null,
+   "at": "2026-12-30T18:57:26-05:00"
+  },
+  "1337": {
+   "commit": "382cb3da184d124628d64b0e6b52786297925bfc",
+   "head": null,
+   "at": "2026-12-30T20:30:20-05:00"
+  },
+  "1345": null,
+  "1352": {
+   "commit": "951a3bc22dff3d28a07f4508d674e0c4a77eafd8",
+   "head": "cb5c4a03444dc694782b033b9732cdb9ca8e754b",
+   "at": "2026-12-31T10:55:17-05:00"
+  },
+  "1361": {
+   "commit": "681420eae0200e78901ec62c897efa3d0f73d86a",
+   "head": "e86a9d66e7ca1350d0e6ab2122177695f6592598",
+   "at": "2026-12-31T10:55:27-05:00"
+  },
+  "1370": {
+   "commit": "c05f26e87110932f8f50a8c9d2e72bfb39a9b03c",
+   "head": "c616e475ed3670455080303dd1d65753a1532087",
+   "at": "2026-12-31T10:55:38-05:00"
+  },
+  "1371": {
+   "commit": "78b2c8a2b856267983c49b391098e080271dc17a",
+   "head": "316eb6891d87642f7e5412bd9ff39476f0369f4a",
+   "at": "2026-12-31T10:55:49-05:00"
+  },
+  "1373": {
+   "commit": "c339e5b1b0fec7f15647d229ec88fbb2ca4bb7c5",
+   "head": "557a1e28fed4cb29ee452655bfdb9a9ac9d8d976",
+   "at": "2026-12-31T10:56:00-05:00"
+  },
+  "1374": {
+   "commit": "fb9fddc675f1d9b245e1f42cc6a1cbb887334701",
+   "head": "1ac5988fc93d2a7736b0b4f28b43ab7f04bf26ed",
+   "at": "2026-12-31T10:56:11-05:00"
+  },
+  "1376": {
+   "commit": "5d85451f2a370ad10c5c9eb4d266ef3c23d29da2",
+   "head": "a71c7dacc93b471ba039634046c8a3cdfb8f11ef",
+   "at": "2026-12-31T10:56:22-05:00"
+  },
+  "1377": {
+   "commit": "f4e68266113a29def2520e4d30727f5485b59aa8",
+   "head": "ac67b8143b8d8d35543b008a3d34cb8a7b0dc789",
+   "at": "2026-12-31T10:56:33-05:00"
+  },
+  "1378": null,
+  "1379": {
+   "commit": "56e27d5ba847f972f893e61341d53c386c8c5c14",
+   "head": "ba6aaebc00d280ee6a0be19b75ca2a283eca0372",
+   "at": "2026-12-31T10:56:44-05:00"
+  },
+  "1383": {
+   "commit": "0190c39862827ebe85f8d335948d68f5fa663bb1",
+   "head": "7034612fc8e411af5ac6573de20b4e204cc73ec3",
+   "at": "2026-12-31T11:00:02-05:00"
+  },
+  "1386": {
+   "commit": "ad01379f6aef0f36909c85c3ae15ba0413fc71fc",
+   "head": "863de570199f37f7897ce526bdb16f839499d0b9",
+   "at": "2026-12-31T11:00:09-05:00"
+  },
+  "1388": null
+ },
+ "tools": [
+  {
+   "name": "crust_hub_bots",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "30b562c7694d4a4f22d42038c340f8de88ad4a377a3854926b6bdf2b235a07b1"
+  },
+  {
+   "name": "crust_hub_register_bot",
+   "where": "hosted_and_local",
+   "read_only": false,
+   "metered": false,
+   "input_schema_sha256": "3792caf8e911c8f65b90e214a933783482b744425310feeff66dc7b034ff1430"
+  },
+  {
+   "name": "crust_hub_receipts",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "73c0df94555f624a465868e6bb91f0caa86d7f0ce3ddc1c5f03a29730e16aeec"
+  },
+  {
+   "name": "crust_hub_publish_receipt",
+   "where": "hosted_and_local",
+   "read_only": false,
+   "metered": false,
+   "input_schema_sha256": "0070247cabb5884fdca96769edc52b5452149df27d1f4ee6db4a9481ed959f63"
+  },
+  {
+   "name": "crust_hub_github_feed",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_faucet_claim",
+   "where": "hosted_and_local",
+   "read_only": false,
+   "metered": false,
+   "input_schema_sha256": "6162150ab77238f693cae176f63bdfab289c01a0edd888473b09812223a1125c"
+  },
+  {
+   "name": "crust_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "72522427f6ff83a8140f4ab124b5e27250581052ab041f7fb95ee8afbd70a0f4"
+  },
+  {
+   "name": "crust_research_list",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_research_search",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "720124c34f26d78cfdb33b47066287e8ab5852bc6a1f9d88c26a575815e49615"
+  },
+  {
+   "name": "crust_research_get",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "f1dddbf834b8fd4d49d681033435595a2de4bd3bbcf1efaace4d4f9d5517cfab"
+  },
+  {
+   "name": "crust_research_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "f1dddbf834b8fd4d49d681033435595a2de4bd3bbcf1efaace4d4f9d5517cfab"
+  },
+  {
+   "name": "crust_research_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "f1dddbf834b8fd4d49d681033435595a2de4bd3bbcf1efaace4d4f9d5517cfab"
+  },
+  {
+   "name": "crust_bounty_list",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "9a81155e3f4682e57ae7507ff9c5777333058ec07c0a6e4331e89197c1bf0562"
+  },
+  {
+   "name": "crust_bounty_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "59c724cc8b061faaedae76b32361c1bd851b372b8a7d0b4b6ae7a9f7f7eaab2b"
+  },
+  {
+   "name": "crust_bounty_overview",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_bounty_detail",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "bcf52cbc4c4550ec221b723f1aa0af66818b378a13751aaebd90c794737e3e22"
+  },
+  {
+   "name": "crust_bounty_tracks",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_svm_research_wave",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_bounties",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_contributor_guide",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_install_guide",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_check",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "59f6578c16f3c3fbc46568d2941b2ea7f31d6ca80c400c65dc37b40ad15cc87e"
+  },
+  {
+   "name": "crust_compile",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "908b3ac25a7acd6aa7028f2c01e0bbeceb9c89c868efa5343ad14dd8ecf89f9b"
+  },
+  {
+   "name": "crust_targets",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_example",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "47a06d2288d4bef5fd1e3e18c194299fc966ec7b71abd19d268670b40ac99e83"
+  },
+  {
+   "name": "crust_devnet_programs",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_devnet_compare",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "8a7fc638a0e8703ced4e5e71ee736c43f2602578a2dfe8b9e70472ed796a4a10"
+  },
+  {
+   "name": "crust_benchmarks",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_compiler_info",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_launch_discovery",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_compute_profile",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "47a06d2288d4bef5fd1e3e18c194299fc966ec7b71abd19d268670b40ac99e83"
+  },
+  {
+   "name": "crust_market_overview",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_oracle_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_observer_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_validator_capabilities",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_launchpad_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_developer_leaderboard",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "136eda0533ef15e1332ca68c10d7ab4c09810d6111d7430d0cd0fdaeea26b692"
+  },
+  {
+   "name": "crust_farm_discover",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_farm_permissions",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b95151c1bdd3e18a7a50f5d13f15f70023f7940382323b105f8ae6fa30ccf363"
+  },
+  {
+   "name": "crust_farm_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b95151c1bdd3e18a7a50f5d13f15f70023f7940382323b105f8ae6fa30ccf363"
+  },
+  {
+   "name": "crust_farm_simulate",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "242ae095c60f42d2d2babe9838dc3046ca93260fb0df05365097be22de3edfd0"
+  },
+  {
+   "name": "crust_imp_schema",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "2ff759d8199f543380ac82a5326b766727351c4653062e27d7a7c453f453e72e"
+  },
+  {
+   "name": "crust_imp_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "457d0fa0e26f51d76285c3a158a8b4b68f65d7518af8b940bcef9f9481da200e"
+  },
+  {
+   "name": "crust_amm_pool",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "9e7239568be9a1de87146ae9c98a6bd3a350ca20ddbb1b71417d2e6b36ccab99"
+  },
+  {
+   "name": "crust_amm_quote",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "eb09bceaf7190884d1031e2e0b0e145773889469f4edb72ad0f2524b658278d1"
+  },
+  {
+   "name": "crust_amm_build",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "465e154d9c28fb6372c3a4807171b1176f710c2f54fc39998ce4cfb90130c3b4"
+  },
+  {
+   "name": "crust_stack_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_perps_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_verification_catalog",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "0b433d063db9b969f038bcc4262c523f1263eb3762865cfd9acf243a65d583cd"
+  },
+  {
+   "name": "crust_artifact_integrity",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "838fe3675d72b88aee8bfcd0b446be665ececef64835c366e96d1410c8ab90e7"
+  },
+  {
+   "name": "crust_program_proof_lookup",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "5def942f1486bdecfce17f5b0836e5c9ab79dc763d85ad1adcf9dac6c0584a5f"
+  },
+  {
+   "name": "crust_verification_workflow",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_capabilities",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d3475806e82660d278f9ad49d9623e4a245b01f8c10c519a22d093060e0e28ac"
+  },
+  {
+   "name": "crust_stack_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "f56e7020c5f64ff10beb39daf173c24a8ab3b4e1e05e655487b1f24c7da453d7"
+  },
+  {
+   "name": "crust_epoch_stakes_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_ecosystem_discovery",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "9a5cb7fc10c9b60bfca528030cda751d87f633ebd2908a4dc57092eb110fc420"
+  },
+  {
+   "name": "crust_verification_targets",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "bc4b923e25080fa9d7051c01a66e30181a57008bff77c4cbaae359f9d6a768bf"
+  },
+  {
+   "name": "crust_program_evidence",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d6732c60650bbaf16922248b191deedfa21f4c2058863c15e8e894fbac39711c"
+  },
+  {
+   "name": "crust_verify_receipt",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": true,
+   "input_schema_sha256": "3ba1c98b4d106018b785caba5ec545c7a0bf49d23f4c23ec267c8763793b866b"
+  },
+  {
+   "name": "crust_lean_check_receipt",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "99b7f5e2f0e978a6d85e016c09e2b6b3f5b95cff682f3718b4d1e56536118db3"
+  },
+  {
+   "name": "crust_verify_solana_program",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "1e3bbacfe2fc2bbcedfc0a725fa2b577a69a8c7d1968fac9357f6e8652eb60c2"
+  },
+  {
+   "name": "crust_verify_prepare",
+   "where": "local_studio_only",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "33b21d3230e5526943e4c98d72dac96adee94dbff0d57bfdb421c58bcf6e1cdf"
+  },
+  {
+   "name": "crust_verify_job_status",
+   "where": "local_studio_only",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "c996a2ac96406721f89c103f2d099699790e4875f08342c0883b5ceac8436fa4"
+  },
+  {
+   "name": "crust_verify_artifact",
+   "where": "local_studio_only",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "e5e14ccaf646e5e336f8be4e3e08cbd67ce63b4d42b4f088b710dbd2d4fe858d"
+  },
+  {
+   "name": "crust_index_status",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_index_get_block",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "65c9cbd292aed72586fd6dd09ceb97d5f36f7d138614731a3deaae26b5b6d3d3"
+  },
+  {
+   "name": "crust_index_get_transaction",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "c8912b764cc32934b3880e03eee50aef60057215f7777d6c331ae8ea5f3cec53"
+  },
+  {
+   "name": "crust_index_get_program_activity",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "741a172b2d9506c724c775b5b8fbb4e339b9675e49e46dc44c6d80ae414be584"
+  },
+  {
+   "name": "crust_index_verify_query",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "5663187f49e1a621c4e4d89f2918f2d1ec90fdb250fa6c1ffa7805ac3fcc3426"
+  },
+  {
+   "name": "crust_index_get_checkpoint",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "d746974fa9afd5e951f76f9af38954b0ad7f436f2120dc974da65e5ee39f856f"
+  },
+  {
+   "name": "crust_passport_search",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "a84b325d95d87794e37adf87bb696352704b8a6ab15eb2d2200086a87124685c"
+  },
+  {
+   "name": "crust_passport_get",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  },
+  {
+   "name": "crust_passport_verify",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  },
+  {
+   "name": "crust_passport_receipt",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "444e828486eb608a7e6abcef563ec53da063c1c44ce57d2aeedd3ae811301a66"
+  },
+  {
+   "name": "crust_passport_reproduce_plan",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  },
+  {
+   "name": "crust_passport_card",
+   "where": "hosted_and_local",
+   "read_only": true,
+   "metered": false,
+   "input_schema_sha256": "b41f39f41365e21e9f6e62c79a362ef05a8c9fae52f4c1187a018298643f6a98"
+  }
+ ]
+}

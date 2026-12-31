@@ -2,6 +2,7 @@
 
 All tools here are strictly read-only. They never accept caller-supplied URLs,
 filesystem paths, shell commands, or arbitrary source/code to execute.
+What is merged, hosted or recorded comes from ``studio.release_inventory``, not from text typed here.
 External observations use fixed HTTPS allowlisted origins, refuse redirects,
 cap response size and timeout, and treat stale/unknown data as non-fresh.
 """
@@ -10,13 +11,15 @@ from __future__ import annotations
 from datetime import datetime, timezone
 import hashlib
 import json
+import math
 from pathlib import Path
 import time
 import urllib.error
 import urllib.request
 
+from studio import evidence, release_inventory
+
 ROOT = Path(__file__).resolve().parents[1]
-BASE_MAIN_PIN = "31c35699e5093505beaadfaff3e763d7faff19b1"
 MAX_FETCH_BYTES = 256_000
 FETCH_TIMEOUT_SEC = 5
 STALE_GUARD_SECONDS = 30
@@ -61,170 +64,104 @@ REPO_ARTIFACTS = {
     "amm-evidence": "site/amm-evidence.json",
 }
 
-ECOSYSTEM_COMPONENTS = {
-    "sdk": {
-        "component": "sdk",
-        "title": "Crust Python & TypeScript SDK",
-        "status": "deployed",
-        "source_pr": "#1295 (merged)",
-        "cluster": "devnet / local",
-        "scope": "Typed client helpers, address validation, and read-only evidence wrappers.",
-        "caveats": ["No custody or automatic signing; callers control their own wallets."],
-    },
-    "proof-studio": {
-        "component": "proof-studio",
-        "title": "Crust Proof Studio",
-        "status": "deployed",
-        "source_pr": "#1304 (merged)",
-        "cluster": "local / hosted studio.crust.trade",
-        "scope": "Committed .crust starter templates, compile/check/replay, and pinned Lean scope.",
-        "caveats": ["Model proofs are not automatically compiled-ELF equivalence proofs."],
-    },
-    "agent-kit": {
-        "component": "agent-kit",
-        "title": "Crust Agent Kit (M0/M2 research)",
-        "status": "local_only",
-        "source_pr": "#1282 / #1288 (research)",
-        "cluster": "local",
-        "scope": "Solana-native agent kit combining Lean and .crust constitution models.",
-        "caveats": ["Research prototype; local CLI only, not a hosted signing agent."],
-    },
-    "crust-das": {
-        "component": "crust-das",
-        "title": "crustDAS (SPL Token & Token-2022 vertical slice)",
-        "status": "draft",
-        "source_pr": "#1370 (draft, owner-signed c616e475)",
-        "cluster": "local offline",
-        "scope": "Offline SPL Token and Token-2022 mints/accounts; 17 tests and 14 Lean theorems.",
-        "caveats": [
-            "Draft PR only; not merged or deployed.",
-            "Metaplex Token Metadata/Core and Bubblegum are not yet included.",
-        ],
-    },
-    "privacy-rings": {
-        "component": "privacy-rings",
-        "title": "Crust Privacy Rings (reference model)",
-        "status": "draft",
-        "source_pr": "#1371 (draft, owner-signed 316eb689)",
-        "cluster": "local offline",
-        "scope": "Scoped asset membership, bounded balance threshold, policy authorization; 18 tests and 12 Lean theorems.",
-        "caveats": [
-            "Draft PR only; not merged or deployed.",
-            "Non-ZK reference model only — privacy hashes are NOT zero-knowledge proofs.",
-        ],
-    },
-    "defai-connect": {
-        "component": "defai-connect",
-        "title": "DeFAI CONNECT (C0/C1 unsigned action plans)",
-        "status": "draft",
-        "source_pr": "#1373 (draft, owner-signed 557a1e28)",
-        "cluster": "local offline",
-        "scope": "Read-only asset/stake discovery, DEFAI-01/02/04/05 checks, unsigned action plan previews; 22 tests and 11 Lean theorems.",
-        "caveats": [
-            "Draft PR only; not merged or deployed.",
-            "Produces unsigned action previews only — never builds, signs, or broadcasts transactions.",
-            "Oracle M30 attachment is REFERENCE_ONLY.",
-        ],
-    },
-    "pq-verifier": {
-        "component": "pq-verifier",
-        "title": "Post-Quantum Verifier Gates",
-        "status": "local_only",
-        "source_pr": "main (verify/pq_gate.py, verify/pq_registry_gate.py)",
-        "cluster": "local",
-        "scope": "Local verification gate checks for post-quantum registry receipts.",
-        "caveats": ["Local receipt verification only; not an on-chain mainnet verifier deployment."],
-    },
-    "firecrust": {
-        "component": "firecrust",
-        "title": "Firecrust / Crust Crawler Evidence",
-        "status": "draft",
-        "source_pr": "#1337 (merged hardening) / #1345 (draft F4 offline journal)",
-        "cluster": "local offline",
-        "scope": "Read-only crawler evidence discovery.",
-        "caveats": [
-            "Public arbitrary URL crawl/extract is disabled pending separate SSRF and resource review.",
-        ],
-    },
-    "lean-indexer": {
-        "component": "lean-indexer",
-        "title": "Crust Lean Indexer (I0-I2 vertical slice)",
-        "status": "draft",
-        "source_pr": "#1378 (M0 draft) / MCP 2.0 I0-I2 stack",
-        "cluster": "local offline",
-        "scope": "Offline block/transaction index over pinned CV-STATE-01 68-block fixture (162 included txs, 6 excluded simulations).",
-        "caveats": [
-            "Index Merkle root is NOT Solana consensus.",
-            "CV-STATE-01 capture used confirmed commitment and omitted previousBlockhash (labeled confirmed-local).",
-        ],
-    },
-    "launchpad": {
-        "component": "launchpad",
-        "title": "Crust Launchpad (Devnet test fair-launch)",
-        "status": "deployed",
-        "source_pr": "#1271 (merged)",
-        "cluster": "devnet (mainnet NO-GO)",
-        "scope": "Devnet test-only fair-launch discovery and research .crust artifacts.",
-        "caveats": ["Devnet test tokens only; mainnet is NO-GO; no signing or custody."],
-    },
-}
-
 CAPABILITY_CATALOG = [
     {
         "id": "compiler-sbpf",
         "category": "compiler",
-        "status": "deployed",
-        "cluster": "hosted / local",
-        "source_pin": f"main@{BASE_MAIN_PIN[:8]}",
+        "network": "none",
+        "components": [],
         "tools": ["crust_targets", "crust_example", "crust_check", "crust_compile", "crust_compiler_info", "crust_compute_profile"],
         "notes": "Bounded .crust syntax/type check and sBPF compilation (16,384 char cap).",
     },
     {
         "id": "formal-verification",
         "category": "verification",
-        "status": "local_only",
-        "cluster": "local / Proof Studio (#1304)",
-        "source_pin": f"main@{BASE_MAIN_PIN[:8]}",
-        "tools": ["crust_devnet_programs", "crust_devnet_compare", "crust_benchmarks"],
+        "network": "devnet, read only",
+        "components": ["proof-studio"],
+        "tools": ["crust_devnet_programs", "crust_devnet_compare", "crust_benchmarks", "crust_verification_targets", "crust_program_evidence",
+                  "crust_verify_receipt", "crust_lean_check_receipt", "crust_verify_solana_program", "crust_verification_catalog",
+                  "crust_artifact_integrity", "crust_program_proof_lookup", "crust_verification_workflow"],
         "notes": "Committed Z3 sBPF receipts and pinned Lean theorem sources; abstract model proof != compiled ELF proof.",
+    },
+    {
+        "id": "proof-passports",
+        "category": "verification",
+        "network": "none; recorded public evidence",
+        "components": [],
+        "tools": ["crust_passport_search", "crust_passport_get", "crust_passport_verify", "crust_passport_receipt", "crust_passport_reproduce_plan", "crust_passport_card"],
+        "notes": "Read-only canonical passport evidence and hash-checked card previews. No proof execution or NFT issuance.",
+    },
+    {
+        "id": "verification-jobs",
+        "category": "verification",
+        "network": "none",
+        "components": [],
+        "tools": ["crust_verify_prepare", "crust_verify_job_status", "crust_verify_artifact"],
+        "notes": "Only in a local Studio, never in the hosted list. No worker is connected, so a job has checked nothing.",
     },
     {
         "id": "markets-devnet",
         "category": "markets",
-        "status": "deployed",
-        "cluster": "devnet (mainnet NO-GO)",
-        "source_pin": f"main@{BASE_MAIN_PIN[:8]} (#1320, #1331)",
-        "tools": ["crust_market_overview", "crust_oracle_status", "crust_amm_pool", "crust_amm_quote", "crust_amm_build"],
-        "notes": "Devnet SOL/USD test market with 30s freshness guard and Devnet AMM test tokens. Existing unsigned Devnet build preserved; no new transaction capability.",
+        "network": "devnet (mainnet NO-GO)",
+        "components": ["percolator-m31"],
+        "tools": ["crust_market_overview", "crust_oracle_status", "crust_perps_evidence", "crust_amm_pool", "crust_amm_quote", "crust_amm_build"],
+        "notes": "Devnet SOL/USD test market with 30s freshness guard and Devnet AMM test tokens. Unsigned Devnet transactions only.",
     },
     {
         "id": "chain-and-stake-evidence",
         "category": "chain_evidence",
-        "status": "draft",
-        "cluster": "observer / local replay",
-        "source_pin": "main + drafts #1374/#1376/#1378",
+        "network": "public RPC observer, and recorded files",
+        "components": ["epoch-stakes"],
         "tools": ["crust_observer_status", "crust_validator_capabilities", "crust_epoch_stakes_evidence"],
-        "notes": "RPC observations are NOT Solana consensus. Observer currently degraded/stalled upstream (HTTP 402 at last check). Voting is NO-GO.",
+        "notes": "RPC observations are NOT Solana consensus. Ask crust_observer_status for the observer's state. Voting is NO-GO.",
+    },
+    {
+        "id": "chain-index",
+        "category": "chain_evidence",
+        "network": "none",
+        "components": ["lean-indexer"],
+        "tools": list(release_inventory.COMPONENTS["lean-indexer"]["tools"]),
+        "notes": "A recorded capture with Merkle witnesses. A root covers this dataset only; it is not a bank hash or finality.",
     },
     {
         "id": "ecosystem-discovery",
         "category": "ecosystem",
-        "status": "deployed",
-        "cluster": "mixed (see per-component status)",
-        "source_pin": f"main@{BASE_MAIN_PIN[:8]} + signed drafts #1370/#1371/#1373",
-        "tools": ["crust_capabilities", "crust_stack_status", "crust_ecosystem_discovery", "crust_launchpad_status", "crust_developer_leaderboard"],
-        "notes": "Unified read-only discovery with explicit deployed/local_only/draft/degraded labels.",
+        "network": "none",
+        "components": sorted(release_inventory.COMPONENTS),
+        "tools": ["crust_capabilities", "crust_stack_status", "crust_stack_evidence", "crust_ecosystem_discovery", "crust_launchpad_status",
+                  "crust_launch_discovery", "crust_developer_leaderboard", "crust_farm_discover", "crust_farm_permissions", "crust_farm_evidence",
+                  "crust_farm_simulate", "crust_imp_schema", "crust_imp_evidence"],
+        "notes": "Read-only discovery. Each component answers separately for source, deployment, evidence, network and freshness.",
+    },
+    {
+        "id": "bot-hub",
+        "category": "ecosystem",
+        "network": "devnet or edgenet, for the faucet",
+        "components": [],
+        "tools": ["crust_hub_bots", "crust_hub_register_bot", "crust_hub_receipts", "crust_hub_publish_receipt", "crust_hub_github_feed",
+                  "crust_faucet_claim"],
+        "notes": "The only tools that change something: a public bot card or receipt summary, and test SOL from the faucet. Cards are self-reported.",
     },
     {
         "id": "research-and-bounties",
         "category": "discovery",
-        "status": "deployed",
-        "cluster": "public ledger",
-        "source_pin": f"main@{BASE_MAIN_PIN[:8]}",
-        "tools": ["crust_evidence", "crust_research_list", "crust_research_search", "crust_research_get", "crust_research_evidence", "crust_research_status", "crust_bounty_list", "crust_bounty_status", "crust_bounty_overview", "crust_bounty_detail", "crust_bounty_tracks"],
+        "network": "none",
+        "components": [],
+        "tools": ["crust_evidence", "crust_research_list", "crust_research_search", "crust_research_get", "crust_research_evidence", "crust_research_status", "crust_bounty_list", "crust_bounty_status", "crust_bounty_overview", "crust_bounty_detail", "crust_bounty_tracks",
+                  "crust_svm_research_wave", "crust_bounties", "crust_contributor_guide", "crust_install_guide"],
         "notes": "Canonical public ledger only; no wallet collection, no claim approval or payout invocation.",
     },
 ]
+
+
+def _capability(item: dict) -> dict:
+    """One group of tools. The states come from the registry and the running commit."""
+    hosted, running = release_inventory.tool_names()[0], evidence.commit()
+    on_server = all(name in hosted for name in item["tools"])
+    return {**item, "status": "deployed" if on_server and running else "local_only", "cluster": item["network"],
+            "source_pin": f"running commit {running}" if running else "unknown: this server doesn't know its commit",
+            "deployment": {"state": "tools_on_this_server" if on_server else "local_studio_only", "running_commit": running}}
+
 
 _CACHE: dict[str, tuple[float, dict]] = {}
 
@@ -298,7 +235,7 @@ def tools(make_tool) -> list[dict]:
     return [
         make_tool(
             "crust_capabilities",
-            "Versioned MCP 2.0 capability manifest with explicit deployed/local_only/draft/degraded statuses, source pins, and non-claims.",
+            "What this server offers, grouped: its tools, the commit it runs, and whether each named pull request was merged. Merged is not deployed, and neither means verified.",
             {
                 "status": {
                     "type": "string",
@@ -324,15 +261,15 @@ def tools(make_tool) -> list[dict]:
         ),
         make_tool(
             "crust_epoch_stakes_evidence",
-            "Read-only Crust Stake (epoch-stakes S0-S3 & draft S5/S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO.",
+            "Read-only Crust Stake (epoch-stakes S0-S6) evidence separating structural canonical checks from runtime authentication; voting NO-GO.",
         ),
         make_tool(
             "crust_ecosystem_discovery",
-            "Read-only discovery for SDK, Proof Studio, Agent Kit, crustDAS, privacy rings (non-ZK), DeFAI connect, PQ verifier, Firecrust, Lean Indexer, and Launchpad.",
+            "Crust's components (SDK, Proof Studio, Agent Kit, crustDAS, non-ZK privacy rings, DeFAI connect, PQ verifier, Firecrust, Lean Indexer, epoch stakes, Percolator M31, Launchpad), each with separate source, deployment, evidence, network and freshness.",
             {
                 "component": {
                     "type": "string",
-                    "enum": sorted(ECOSYSTEM_COMPONENTS),
+                    "enum": sorted(release_inventory.COMPONENTS),
                     "description": "Optional component ID filter.",
                 },
             },
@@ -351,27 +288,24 @@ def capabilities(args: dict) -> dict:
     from studio import toolchain
 
     items = [
-        item for item in CAPABILITY_CATALOG
+        item for item in map(_capability, CAPABILITY_CATALOG)
         if (status_filter is None or item["status"] == status_filter)
         and (category_filter is None or item["category"] == category_filter)
     ]
+    hosted, local = release_inventory.tool_names()
+    pulls = [release_inventory.pull(n) for n in sorted({n for c in release_inventory.COMPONENTS.values() for n in c["pulls"]})]
     return {
         "schema": "crust/mcp-capabilities/v1",
         "read_only": True,
         "generated_at": _now_iso(),
-        "base_main_commit": BASE_MAIN_PIN,
+        "base_main_commit": evidence.commit(),
         "registered_tool_count": len(toolchain.TOOLS),
-        "reconciled_drafts": {
-            "#1352": {"status": "draft_owner_signed", "head": "cb5c4a03", "scope": "M31 local populated two-party lifecycle"},
-            "#1361": {"status": "draft_owner_signed", "head": "e86a9d66", "scope": "M31 stale reduce-only local candidate"},
-            "#1370": {"status": "draft_owner_signed", "head": "c616e475", "scope": "crustDAS SPL/Token-2022 offline vertical slice"},
-            "#1371": {"status": "draft_owner_signed", "head": "316eb689", "scope": "Privacy rings non-ZK reference model"},
-            "#1373": {"status": "draft_owner_signed", "head": "557a1e28", "scope": "DeFAI CONNECT C0/C1 unsigned previews"},
-            "#1374": {"status": "draft_owner_signed", "head": "1ac5988f", "scope": "Epoch stakes S0/S1 read-only adapter"},
-            "#1376": {"status": "draft_owner_signed", "head": "a71c7dac", "scope": "Epoch stakes S2/S3 Lean proofs & offline vote-intent WAL"},
-            "#1378": {"status": "draft", "head": "28ecff37", "scope": "Lean indexer M0 offline prototype"},
-            "#1380": {"status": "merged", "head": "31c35699", "scope": "Static stack & verification discovery catalog (merged on main)"},
-        },
+        "hosted_tool_count": len(hosted),
+        "local_studio_only_tools": local,
+        "tools_that_write": release_inventory.writing_tools(),
+        "pull_requests": pulls,
+        # Kept for v1 clients. The name is old: most of these are merged, as each one says.
+        "reconciled_drafts": {f"#{p['number']}": {"status": p["state"], "head": p["head"], "merge_commit": p["merge_commit"]} for p in pulls},
         "capabilities": items,
         "non_claims": [
             "An index Merkle root is not Solana consensus.",
@@ -381,6 +315,32 @@ def capabilities(args: dict) -> dict:
             "RPC status responses are observations, not consensus finality.",
         ],
     }
+
+
+def _whole(value) -> int | None:
+    """A plain non-negative whole number, or None. True, 1.5, NaN and "5" are not ages."""
+    return value if type(value) is int and value >= 0 else None
+
+
+def _market(seen: dict, now: datetime | None = None) -> dict:
+    """The Devnet market's freshness. The price's age counts from when the overview was made until now, cached or not."""
+    out = {"status": "unknown", "cluster": "devnet", "observed_at": seen.get("observed_at"), "freshness_guarded": True,
+           "source": "https://crust.trade/api/market-overview"}
+    if not seen.get("ok"):
+        return {**out, "error": seen.get("error", "observation unavailable")}
+    age = None
+    try:
+        data = seen["data"]
+        market = data["markets"]["percolator"]
+        stated = _whole(market["price_age_seconds"])
+        waited = ((now or datetime.now(timezone.utc)) - datetime.fromisoformat(data["checked_at"].replace("Z", "+00:00"))).total_seconds()
+        if stated is not None and waited >= -2 and market["status"] == "open":
+            age = stated + max(0, math.ceil(waited))  # rounded up, so 30.9 is never shown or judged as 30
+    except (KeyError, TypeError, ValueError, AttributeError):
+        pass
+    if age is not None and age <= STALE_GUARD_SECONDS:
+        return {**out, "status": "observed_fresh", "age_seconds": age}
+    return {**out, "status": "stale_or_unknown", "age_seconds": age, "note": "The age is missing or above the 30s guard, or the market is not open; price withheld."}
 
 
 def stack_status(args: dict, fetcher=safe_fetch_json) -> dict:
@@ -399,42 +359,14 @@ def stack_status(args: dict, fetcher=safe_fetch_json) -> dict:
             "note": "Call with include_live=true or use crust_market_overview for live Devnet observation; stale prices are never fabricated or reused.",
         },
         "observer": {
-            "status": "degraded_last_known",
-            "note": "RPC observer observations are not Solana consensus. Last check (Dec 31 10:01 ET) showed upstream HTTP 402 stall with 19 gaps.",
+            "status": "not_checked",
+            "note": "RPC observer observations are not Solana consensus. Call with include_live=true or use crust_observer_status.",
         },
     }
 
     if include_live:
         market_obs = fetcher("https://crust.trade/api/market-overview")
-        if market_obs["ok"] and isinstance(market_obs.get("data"), dict):
-            data = market_obs["data"]
-            age = data.get("age_seconds")
-            if isinstance(age, (int, float)) and age <= STALE_GUARD_SECONDS:
-                observations["markets"] = {
-                    "status": "observed_fresh",
-                    "cluster": "devnet",
-                    "observed_at": market_obs["observed_at"],
-                    "age_seconds": age,
-                    "freshness_guarded": True,
-                    "source": "https://crust.trade/api/market-overview",
-                }
-            else:
-                observations["markets"] = {
-                    "status": "stale_or_unknown",
-                    "cluster": "devnet",
-                    "observed_at": market_obs["observed_at"],
-                    "age_seconds": age,
-                    "freshness_guarded": True,
-                    "note": "Observed age missing or exceeds 30s guard; price withheld.",
-                }
-        else:
-            observations["markets"] = {
-                "status": "unknown",
-                "cluster": "devnet",
-                "observed_at": market_obs["observed_at"],
-                "freshness_guarded": True,
-                "error": market_obs.get("error", "observation unavailable"),
-            }
+        observations["markets"] = _market(market_obs)
 
         obs = fetcher("https://observer.crust.trade/api/status")
         observations["observer"] = {
@@ -449,7 +381,7 @@ def stack_status(args: dict, fetcher=safe_fetch_json) -> dict:
         "schema": "crust/mcp-stack-status/v1",
         "read_only": True,
         "generated_at": _now_iso(),
-        "base_main_commit": BASE_MAIN_PIN,
+        "base_main_commit": evidence.commit(),
         "artifacts": artifacts,
         "observations": observations,
         "preserved_existing_tools": [
@@ -473,45 +405,21 @@ def stack_status(args: dict, fetcher=safe_fetch_json) -> dict:
 
 
 def epoch_stakes_evidence() -> dict:
+    part = release_inventory.component("epoch-stakes")
     return {
         "schema": "crust/mcp-epoch-stakes-evidence/v1",
         "read_only": True,
         "generated_at": _now_iso(),
-        "status": "draft",
+        "status": part["status"],
         "voting_qualification": "NO-GO",
         "live_voting_enabled": False,
-        "draft_stack": [
-            {
-                "pr": "#1374",
-                "branch": "research/epoch-stakes-s0-s1",
-                "head": "1ac5988f",
-                "owner_signed": True,
-                "scope": "S0 source/ABI/license matrix + S1 strict read-only epoch-stakes adapter (independent build from public ABI; no upstream code copied).",
-            },
-            {
-                "pr": "#1376",
-                "branch": "research/epoch-stakes-s2-s3",
-                "head": "a71c7dac",
-                "owner_signed": True,
-                "scope": "S2 Lean 4.36.0 proofs (23 theorems, standard axioms only) + 10,000-case differential + S3 shadow monitor & offline unsigned vote-intent WAL.",
-            },
-            {
-                "pr": "#1377",
-                "branch": "research/epoch-stakes-s5-native",
-                "head": "8298cad5",
-                "owner_signed": False,
-                "scope": "Draft S5 native sBPF correspondence & LiteSVM differential (active workstream; not merged).",
-            },
-            {
-                "pr": "#1379",
-                "branch": "research/epoch-stakes-s6-observer",
-                "head": "1d98303c",
-                "owner_signed": False,
-                "scope": "Draft S6 Observer SQLite shadow wiring (active workstream; not merged).",
-            },
-        ],
+        "source": part["source"],
+        "deployment": part["deployment"],
+        "execution_evidence": part["execution_evidence"],
+        # Kept for v1 clients: the pull requests that are still not merged.
+        "draft_stack": [p for p in part["source"]["pull_requests"] if p["state"] != "merged"],
         "structural_vs_runtime_distinction": {
-            "structural_canonical_checks": "Verified offline on 10,000 generated cases and 224 truncated-input refusals; exact u64 threshold arithmetic.",
+            "structural_canonical_checks": "Compared offline with a reference on generated and truncated inputs; exact u64 threshold arithmetic. The receipts have the counts.",
             "runtime_authenticated_state": "NOT verified. Runtime stake map authentication, Clock sysvar binding, fork hash ancestry, WAL concurrent-writer rollback, and whole-bank consensus parity remain open gates.",
         },
         "remaining_gates": [
@@ -526,18 +434,18 @@ def epoch_stakes_evidence() -> dict:
 
 def ecosystem_discovery(args: dict) -> dict:
     comp = args.get("component")
-    if comp is not None and (type(comp) is not str or comp not in ECOSYSTEM_COMPONENTS):
+    if comp is not None and (type(comp) is not str or comp not in release_inventory.COMPONENTS):
         raise ValueError("Unknown ecosystem component.")
-    items = [ECOSYSTEM_COMPONENTS[comp]] if comp else list(ECOSYSTEM_COMPONENTS.values())
+    items = [release_inventory.component(name) for name in ([comp] if comp else release_inventory.COMPONENTS)]
     return {
         "schema": "crust/mcp-ecosystem-discovery/v1",
         "read_only": True,
         "generated_at": _now_iso(),
-        "base_main_commit": BASE_MAIN_PIN,
+        "base_main_commit": evidence.commit(),
         "count": len(items),
         "components": items,
         "non_claims": [
-            "Draft PRs are never live or deployed.",
+            "A merged pull request is not a deployment, and a deployment is not a verification.",
             "Privacy ring hashes are non-ZK reference models, not zero-knowledge proofs.",
             "Identity-only program ports are not full semantic ports.",
             "Abstract Lean model proofs are not compiled sBPF ELF proofs.",

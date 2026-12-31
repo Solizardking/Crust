@@ -316,6 +316,9 @@ from studio import formal_verify_mcp
 TOOLS += formal_verify_mcp.tools(_tool)
 from studio import indexer_mcp
 TOOLS += indexer_mcp.tools(_tool)
+from studio import passport_mcp
+PASSPORT_TOOLS = frozenset(t["name"] for t in passport_mcp.tools(_tool))
+TOOLS += passport_mcp.tools(_tool)
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_verify_receipt", "crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile",
                      "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview", "crust_perps_evidence"})
@@ -326,6 +329,8 @@ def call_tool(name: str, args: dict, caller=None) -> dict:
     spec = next(t for t in TOOLS if t["name"] == name)["inputSchema"]
     if set(args) - set(spec["properties"]) or set(spec["required"]) - set(args):
         raise ValueError("Unexpected or missing arguments for " + name + ".")
+    if name in PASSPORT_TOOLS:
+        return passport_mcp.call(name, args)
     if name in VERIFICATION_TOOLS:
         return verification_mcp.call(name, args)
     if name in ("crust_capabilities", "crust_stack_status", "crust_epoch_stakes_evidence", "crust_ecosystem_discovery"):

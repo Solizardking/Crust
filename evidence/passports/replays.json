@@ -1,0 +1,31 @@
+{
+  "schema": "crust/passport-replays/v1",
+  "policy": 1,
+  "replays": [
+    {
+      "record": "EV-0017",
+      "revision": "1a268b3f943ccaa91804e0ec528f9934c35918ec",
+      "receipts": [
+        "50cc8d6cae20f79cac891961e42b5c419e9067bcdb2325e8ff1cec654bc01903"
+      ],
+      "artifact_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+      "by": "TANGJIE-0212",
+      "review_url": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128",
+      "review_sha256": "a520e3ff7e5a698bb55029d5e7f8852100680272964474069d775e4768a0df0a",
+      "tools": [
+        "Node 24.19.0",
+        "Python 3.14.9",
+        "solders 0.29.0",
+        "Z3 5.5.0"
+      ],
+      "platform": "macOS 27.3",
+      "matched": [
+        "9/9 rules",
+        "12/12 adapter tests",
+        "The program uses 73 CU in every lane."
+      ],
+      "scope": "The program's 9 rules, its bytes, the transaction and bundle sizes, and the compute units. Timings were not compared.",
+      "withdrawn": null
+    }
+  ]
+}

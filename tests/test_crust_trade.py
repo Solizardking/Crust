@@ -154,7 +154,7 @@ class SiteFileTests(unittest.TestCase):
                 with self.subTest(page=page.name, link=link):
                     path = gateway.ALIASES.get(path, path)
                     self.assertTrue(path in gateway.files() or path + ".html" in gateway.files()
-                                    or path in site_app.ROUTES_GET or path in ("/claim", "/claim/"), "broken link")
+                                    or path in site_app.ROUTES_GET or path in ("/claim", "/claim/", "/api/stack-evidence", "/api/verification-catalog"), "broken link")
 
     def test_skill_lists_every_toolchain_tool(self):
         skill = (ROOT / "SKILL.md").read_text(encoding="utf-8")
@@ -188,6 +188,12 @@ class SiteFileTests(unittest.TestCase):
 
 
 class HostRoutingTests(unittest.TestCase):
+    def setUp(self):
+        # Isolate the rate limiter across test classes without changing its production limit.
+        limiter = patch.object(site_app, "READ_LIMIT", hub.SlidingWindowLimiter(60, 60.0))
+        limiter.start()
+        self.addCleanup(limiter.stop)
+
     @classmethod
     def setUpClass(cls):
         cls.server = ThreadingHTTPServer(("127.0.0.1", 0), LocalHandler)
@@ -250,6 +256,14 @@ class HostRoutingTests(unittest.TestCase):
             self.assertEqual(self.call(host, path, "POST", {}, Origin="https://amm.crust.trade")[0], 404)
         self.assertEqual(self.call("crust.trade", "/amm")[0], 200)
         self.assertEqual(self.call(host, "/", "HEAD")[1], b"")
+
+    def test_public_verification_api_links(self):
+        for path in ("/api/stack-evidence", "/api/verification-catalog"):
+            with self.subTest(path=path):
+                status, body, headers = self.call("crust.trade", path)
+                self.assertEqual(status, 200)
+                self.assertTrue(headers["Content-Type"].startswith("application/json"))
+                self.assertIsInstance(json.loads(body), dict)
 
     def test_claim_redirect(self):
         for host in ("crust.trade", "www.crust.trade"):

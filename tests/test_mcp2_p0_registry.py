@@ -5,6 +5,7 @@ import json
 import sys
 import time
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 from unittest.mock import patch
 
@@ -22,7 +23,7 @@ class P0CatalogToolsTest(unittest.TestCase):
         self.assertTrue(out["read_only"])
         self.assertEqual(out["registered_tool_count"], len(toolchain.TOOLS))
         self.assertIn("#1370", out["reconciled_drafts"])
-        self.assertIn("#1380", out["reconciled_drafts"])
+        self.assertEqual(out["reconciled_drafts"]["#1370"]["status"], "merged")
 
         drafts = toolchain.call_tool("crust_capabilities", {"status": "draft"})
         self.assertTrue(all(c["status"] == "draft" for c in drafts["capabilities"]))
@@ -38,10 +39,15 @@ class P0CatalogToolsTest(unittest.TestCase):
         self.assertEqual(offline["observations"]["mode"], "offline_repository_snapshot")
         self.assertEqual(offline["artifacts"]["program-proofs"]["state"], "available")
 
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        def overview(age: int) -> dict:  # the shape of /api/market-overview
+            return {"checked_at": now, "markets": {"percolator": {"status": "open", "price_age_seconds": age}}}
+
         # Stale price (>30s) must NEVER be labeled fresh
         def stale_fetcher(url: str) -> dict:
             if "market-overview" in url:
-                return {"ok": True, "url": url, "status_code": 200, "observed_at": "2026-12-31T15:00:00Z", "data": {"age_seconds": 95}}
+                return {"ok": True, "url": url, "status_code": 200, "observed_at": now, "data": overview(95)}
             return {"ok": False, "url": url, "status_code": 402, "observed_at": "2026-12-31T15:00:00Z", "error": "HTTP 402", "data": None}
 
         live_stale = mcp2_catalog.stack_status({"include_live": True}, fetcher=stale_fetcher)
@@ -50,7 +56,7 @@ class P0CatalogToolsTest(unittest.TestCase):
 
         # Fresh price (<=30s)
         def fresh_fetcher(url: str) -> dict:
-            return {"ok": True, "url": url, "status_code": 200, "observed_at": "2026-12-31T15:00:00Z", "data": {"age_seconds": 5}}
+            return {"ok": True, "url": url, "status_code": 200, "observed_at": now, "data": overview(5)}
 
         live_fresh = mcp2_catalog.stack_status({"include_live": True}, fetcher=fresh_fetcher)
         self.assertEqual(live_fresh["observations"]["markets"]["status"], "observed_fresh")
@@ -71,7 +77,7 @@ class P0CatalogToolsTest(unittest.TestCase):
 
         eco = toolchain.call_tool("crust_ecosystem_discovery", {"component": "privacy-rings"})
         self.assertEqual(eco["count"], 1)
-        self.assertEqual(eco["components"][0]["status"], "draft")
+        self.assertEqual(eco["components"][0]["status"], "local_only")
         self.assertTrue(any("NOT zero-knowledge" in c for c in eco["components"][0]["caveats"]))
 
         with self.assertRaises(ValueError):
