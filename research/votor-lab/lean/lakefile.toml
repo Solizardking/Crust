@@ -1,0 +1,14 @@
+name = "votor_lab"
+version = "0.1.0"
+defaultTargets = ["VotorLab", "votor-lab-check"]
+
+[[require]]
+name = "crust_afterglow"
+path = "../../afterglow/lean"
+
+[[lean_lib]]
+name = "VotorLab"
+
+[[lean_exe]]
+name = "votor-lab-check"
+root = "Main"
