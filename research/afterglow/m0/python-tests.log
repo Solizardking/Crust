@@ -1,0 +1,11 @@
+test_bad_candidate (test_evidence.Tests.test_bad_candidate) ... ok
+test_mutated_snapshot (test_evidence.Tests.test_mutated_snapshot) ... ok
+test_never_authenticates (test_evidence.Tests.test_never_authenticates) ... ok
+test_thresholds (test_evidence.Tests.test_thresholds) ... ok
+test_unknown_fields (test_evidence.Tests.test_unknown_fields) ... ok
+test_weighted_overlap_exhaustive (test_evidence.Tests.test_weighted_overlap_exhaustive) ... ok
+
+----------------------------------------------------------------------
+Ran 6 tests in 0.121s
+
+OK
