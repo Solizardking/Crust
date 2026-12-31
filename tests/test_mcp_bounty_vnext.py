@@ -30,6 +30,8 @@ M2_TOOLS = {
     "crust_compiler_info", "crust_launch_discovery",
     "crust_oracle_status", "crust_observer_status", "crust_validator_capabilities",
     "crust_launchpad_status", "crust_developer_leaderboard", "crust_market_overview",
+    "crust_stack_evidence", "crust_perps_evidence", "crust_verification_catalog",
+            "crust_artifact_integrity", "crust_program_proof_lookup", "crust_verification_workflow",
 }
 AMM_TOOLS = {"crust_amm_pool", "crust_amm_quote", "crust_amm_build"}
 VIEW_KEYS = {"slot_id", "title", "status", "reward_sol", "deadline", "issue_url"}
@@ -71,13 +73,13 @@ class CompatibilityTests(Base):
         self.assertTrue(EXISTING_TOOLCHAIN <= names)
         self.assertEqual(names, EXISTING_TOOLCHAIN | NEW_TOOLS | IMP_TOOLS | M2_TOOLS | AMM_TOOLS)
         self.assertEqual(len(EXISTING_TOOLCHAIN), 24)
-        self.assertEqual(len(toolchain.TOOL_NAMES), 40)
+        self.assertEqual(len(toolchain.TOOL_NAMES), 46)
         for tool in toolchain.TOOLS:
             self.assertTrue(tool["annotations"]["readOnlyHint"], tool["name"])
             self.assertFalse(tool["inputSchema"]["additionalProperties"], tool["name"])
         hub_names = {t["name"] for t in hub.MCP_TOOLS}
         self.assertEqual(len(hub_names), len(toolchain.TOOL_NAMES) + 6)  # hosted tools/list = toolchain + 5 hub + faucet
-        self.assertEqual(len(hub_names), 46)
+        self.assertEqual(len(hub_names), 52)
         self.assertIn("crust_faucet_claim", hub_names)
 
     def test_existing_schemas_unchanged(self):

@@ -208,6 +208,12 @@ Research tools read the bundled evidence. Bounty tools read the public board whe
 | `crust_validator_capabilities` | Read-only Crust Bank CV17 syscall and shadow execution evidence (NO-GO for voting; no node control). |
 | `crust_launchpad_status` | Read-only Launchpad evidence separating live devnet site, research `.crust` artifact, and prior mainnet curve (NO-GO mainnet). |
 | `crust_developer_leaderboard` | Read-only public GitHub developer leaderboard from `bounty.crust.trade` with dated snapshot fallback. |
+| `crust_stack_evidence` | Stack inventory and bundled evidence hashes; distinguishes Devnet tests, local replay and no-go voting. |
+| `crust_perps_evidence` | Fresh Devnet Percolator and separate external comparison, with scoped recorded receipts. |
+| `crust_verification_catalog` | Fixed repository proof and replay artifact discovery, optional component filter. No proof executed. |
+| `crust_artifact_integrity` | Compare a supplied digest with a fixed artifact ID. Digest match is not verification. |
+| `crust_program_proof_lookup` | Find recorded proof scope and results by exact ELF SHA-256; no checker runs. |
+| `crust_verification_workflow` | Local source-rule, exact-ELF/ABI and Lean workflows; existing Studio proof routes, no new remote proof execution. |
 | `crust_amm_pool` | Reads the AMM pool on Solana Devnet: reserves, price, addresses and, for a wallet, its balances. Test tokens only, not audited |
 | `crust_amm_quote` | Quotes a swap there: result, fee, price impact and least result at the slippage |
 | `crust_amm_build` | Builds an unsigned Devnet transaction for test tokens, a swap, an add or a remove. The caller's own wallet signs and sends it; the server never does |

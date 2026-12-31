@@ -307,15 +307,20 @@ TOOLS += farm_preview.tools()
 TOOLS += imp_preview.tools()
 from studio import amm_tools, discovery_preview, evidence_mcp
 TOOLS += amm_tools.tools(_tool)
+from studio import verification_mcp
+VERIFICATION_TOOLS = frozenset(t["name"] for t in verification_mcp.tools(_tool))
+TOOLS += verification_mcp.tools(_tool)
 TOOL_NAMES = frozenset(t["name"] for t in TOOLS)
 METERED = frozenset({"crust_check", "crust_compile", "crust_devnet_compare", "crust_compute_profile",
-                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview"})
+                     "crust_amm_pool", "crust_amm_quote", "crust_amm_build", "crust_market_overview", "crust_perps_evidence"})
 
 
 def call_tool(name: str, args: dict) -> dict:
     spec = next(t for t in TOOLS if t["name"] == name)["inputSchema"]
     if set(args) - set(spec["properties"]) or set(spec["required"]) - set(args):
         raise ValueError("Unexpected or missing arguments for " + name + ".")
+    if name in VERIFICATION_TOOLS:
+        return verification_mcp.call(name, args)
     if name == "crust_evidence":
         from studio import research_registry
         return research_registry.evidence(args)

@@ -385,6 +385,16 @@ class LocalHandler(BaseHTTPRequestHandler):
                 return self.json(200, benchmark_status.status())
             except Exception as exc:
                 return self._site_error(exc)
+        if site in ("landing", "mcp", "studio") and path in ("/api/verification-catalog", "/api/stack-evidence"):
+            from studio import verification_mcp
+            try:
+                site_app.READ_LIMIT.check(self._client())
+                if parsed_req.query:
+                    return self.json(422, {"error": "This endpoint accepts no query parameters."})
+                return self.json(200, verification_mcp.catalog() if path == "/api/verification-catalog"
+                                 else verification_mcp.stack_evidence())
+            except Exception as exc:
+                return self._site_error(exc)
         if site in ("landing", "mcp", "benchmarks", "studio") and path == "/api/market-overview":
             from studio import market_overview
             try:
