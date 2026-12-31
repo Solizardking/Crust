@@ -1,0 +1,8 @@
+<html><head><title>Malformed &amp; Unclosed Fixture</title>
+<body>
+  <h1>Broken Nesting Test
+  <p>First paragraph without closing tag
+  <p>Second paragraph with <b>bold <i>and overlap</b> italic</i> plus <!-- hidden comment --> visible text.
+  <script>var evil = "must not leak";</script>
+  <ul><li>Item one<li>Item two <a href="/rel/path">Relative</a></ul>
+  <div data-x="unclosed

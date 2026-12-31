@@ -1,0 +1,19 @@
+[package]
+name = "firecrust"
+version = "0.1.0"
+edition = "2021"
+license = "Apache-2.0"
+description = "Clean-room, local-first, proof-oriented web extraction engine for the Crust ecosystem"
+
+[dependencies]
+flate2 = "1.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10"
+ureq = { version = "2.10", default-features = false, features = ["tls", "gzip"] }
+url = "2.5"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
