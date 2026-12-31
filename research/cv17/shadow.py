@@ -21,6 +21,7 @@ from research.cv16 import instructions as isa, sbpf, syscalls
 from research.cv16.bank import Bank
 from research.cv17 import message
 from research.cv17.message import BUDGET, BUILT_IN, SIGNATURE_CHECKS, Unreadable
+from research.cv17.syscalls_parity import cv17_syscall_table
 
 URL, GENESIS = "https://api.devnet.solana.com", "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG"
 READS = {"getGenesisHash", "getSlot", "getBlocksWithLimit", "getBlock", "getMultipleAccounts", "getMinimumBalanceForRentExemption", "getVersion"}
@@ -69,7 +70,7 @@ def program_file(raw):
         if code[at] == isa.CALL and code[at + 1] >> 4 != isa.FUNCTION:
             called.add(known.get(struct.unpack_from("<I", code, at + 4)[0], "an unknown one"))
         at += 16 if code[at] == isa.CONSTANT else 8
-    lacks = {name for name in called if syscalls.identifier(name) not in syscalls.RUN}
+    lacks = {name for name in called if syscalls.identifier(name) not in cv17_syscall_table()}
     return "v3", sorted(called), "v3, with system calls that are not there yet" if lacks else ""
 
 
@@ -200,7 +201,7 @@ def summary(blocks, programs, config):
     return {"transactions": sum(results.values()), "crust_bank": {k: results[k] for k in ("same", "different", "unsupported")}, "fees": {k: fees[k] for k in ("same", "different", "not read")},
             "differences": wrong, "missing_for": dict(reasons.most_common()), "the_only_thing_missing_for": dict(alone.most_common()),
             "programs": {"count": len(used), "file_versions": dict(versions.most_common()), "programs_that_name_a_system_call": dict(calls.most_common()),
-                         "system_calls_not_there_yet": {k: n for k, n in calls.most_common() if k not in syscalls.NAMES or syscalls.identifier(k) not in syscalls.RUN}}}
+                         "system_calls_not_there_yet": {k: n for k, n in calls.most_common() if k not in syscalls.NAMES or syscalls.identifier(k) not in cv17_syscall_table()}}}
 
 
 def main():

@@ -8,11 +8,13 @@ Also provides restore_compute_budget reconciling #1222 snapshot restore & traili
 semantics into the canonical research.cv17.compute_budget.ComputeBudgetBank.
 """
 from contextlib import contextmanager
+import importlib.util
 import threading
+from types import FunctionType, MappingProxyType, SimpleNamespace
 
 from crust_sdk.app import address, address_bytes
 from research.cv14.m1.bank import Account, Config, Unsupported
-from research.cv16 import syscalls, sysvars
+from research.cv16 import bank as cv16_bank, instructions, sbpf, syscalls, sysvars
 from research.cv16.bank import Bank
 
 MAX_RETURN_DATA = 1024
@@ -94,7 +96,11 @@ def cv17_syscall_table():
 
 @contextmanager
 def cv17_syscall_profile():
-    """Temporarily expose the 3 CV-17 syscalls to CV-16's frozen v3 interpreter, restoring exact prior state on exit."""
+    """Temporarily expose the 3 CV-17 syscalls to CV-16's frozen v3 interpreter, restoring exact prior state on exit.
+
+    This changes the table of the whole process: a CV-16 bank in another thread sees it too. So no bank uses it. It is for
+    looking at one program in one thread. Banks use ``v3_interpreter``.
+    """
     with _PROFILE_LOCK:
         saved = {k: syscalls.RUN.get(k) for k in _CV17_EXTRA_BY_ID}
         missing = [k for k in _CV17_EXTRA_BY_ID if k not in syscalls.RUN]
@@ -109,18 +115,43 @@ def cv17_syscall_profile():
                     syscalls.RUN[k] = v
 
 
+def v3_interpreter(table):
+    """CV-16's frozen v3 interpreter as a private copy that finds its syscalls in ``table`` and nowhere else.
+
+    The files of CV-16 are read again and not changed. Both copies share the classes of the first one, because the bank and
+    ``invoke`` compare them. Nothing that a CV-16 bank uses is touched, so both can run at the same time.
+    """
+    def copy(module, **names):
+        spec = importlib.util.spec_from_file_location(f"research.cv17.private_{module.__name__.rpartition('.')[2]}", module.__file__)
+        private = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(private)
+        vars(private).update({name: value for name, value in vars(module).items() if isinstance(value, type)}, **names)
+        return private
+    known = SimpleNamespace(**{**vars(syscalls), "RUN": MappingProxyType(dict(table))})
+    return copy(sbpf, isa=copy(instructions, known=known), syscalls=known)
+
+
+def one_with(interpreter):
+    """CV-16's own ``Bank.one``, which finds ``interpreter`` where it looks for ``sbpf``."""
+    one = Bank.one
+    return FunctionType(one.__code__, {**vars(cv16_bank), "sbpf": interpreter}, one.__name__, one.__defaults__, one.__closure__)
+
+
 class CV17SyscallBank(Bank):
-    """CV-17 bank profile that exposes the 23-syscall table only within execution, leaving cv16.syscalls.RUN isolated."""
+    """A CV-17 bank with 23 syscalls. The table of CV-16 stays as it is, also while this bank runs.
+
+    Another CV-17 bank can name this one as its last parent. Then everything that it adds to ``one`` still comes first.
+    """
+    _v3_one = staticmethod(one_with(v3_interpreter(cv17_syscall_table())))
 
     def one(self, work, ins, signers, writable, left, above=None):
-        with cv17_syscall_profile():
-            return super().one(work, ins, signers, writable, left, above)
+        return self._v3_one(self, work, ins, signers, writable, left, above)
 
 
 def register_syscalls():
     """Return the three CV-17 syscall names without mutating cv16.syscalls.RUN.
 
-    Use cv17_syscall_table(), cv17_syscall_profile(), or CV17SyscallBank to run
+    Use cv17_syscall_table(), v3_interpreter(), or CV17SyscallBank to run
     under the 23-syscall CV-17 profile without affecting CV-16 runtime isolation.
     """
     return tuple(CV17_EXTRA_SYSCALLS)
