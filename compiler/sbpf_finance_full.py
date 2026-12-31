@@ -29,6 +29,7 @@ from .typecheck import check_module
 from .sbpf_finance import compile_finance
 from .sbpf_finance_wide import _shape
 from .sbpf_finance_wide import elf, emit_wallet, IX, MOVI, EXIT, JA, JEQI, JGTI, JLTI
+from .sbpf_finance_gp import compact_full_image
 from .sbpf_finance_amm import CallAsm, K, emit_swap, emit_add_liquidity, emit_remove_liquidity, \
     emit_pump, emit_schedule, emit_muldiv_fn, emit_claim_cs
 
@@ -199,3 +200,15 @@ def compile_finance_full(source):
     if _shape(module.items) != _shape(expected.items):
         raise CompileError("sbpf-finance-full requires the exact opcodes 3-8 source profile")
     return full_image()
+
+
+def compile_finance_compact(source):
+    """sbpf-finance-compact: the exact opcodes 3-8 profile in, the compact 14-op ELF out."""
+    module = parse_source(source)
+    if any(isinstance(f, A.FnDecl) and f.name in ("muldiv", "ceildiv") for f in module.items):
+        raise CompileError("muldiv and ceildiv are target intrinsics and cannot be redefined")
+    check_module(module)
+    expected = parse_source(AMM_PROFILE)
+    if _shape(module.items) != _shape(expected.items):
+        raise CompileError("sbpf-finance-compact requires the exact opcodes 3-8 source profile")
+    return compact_full_image()
