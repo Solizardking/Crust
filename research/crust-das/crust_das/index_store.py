@@ -536,8 +536,14 @@ class DasIndexStore:
 
     def latest_checkpoint(self) -> Checkpoint | None:
         r = self._conn.execute("SELECT * FROM checkpoints ORDER BY id DESC LIMIT 1").fetchone()
-        if r is None:
-            return None
+        return None if r is None else self._checkpoint(r)
+
+    def checkpoints(self) -> list[Checkpoint]:
+        """Every checkpoint, oldest first."""
+        return [self._checkpoint(r) for r in self._conn.execute("SELECT * FROM checkpoints ORDER BY id").fetchall()]
+
+    @staticmethod
+    def _checkpoint(r: sqlite3.Row) -> Checkpoint:
         return Checkpoint(
             schema_version=r["schema_version"],
             genesis_hash=r["genesis_hash"],

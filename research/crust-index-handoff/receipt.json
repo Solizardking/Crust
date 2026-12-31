@@ -1,0 +1,150 @@
+{
+ "agave_4_3_2_tokens": {
+  "answers": "refused: INCOMPLETE_COVERAGE",
+  "envelope": {
+   "assets": {
+    "index_root": "af5a6f853dbb84713ebe1b30afb81e1f9487f0d435d9bbc3a1c274d64282e941",
+    "mint_index_root": "01f1d68012ec2c8b36496eb8380d86cc7dcb286ec21672ac49861c29cb6e77bb",
+    "owner_index_root": "b8cc9847d28c564290c25fd8ff855f0d225c6ad7b2fa3c1869c53d60dca6eb8a",
+    "prev_checkpoint_root": "b76dc502b4fbe915dfff5e39d739510bf77d06c87ef98fa2d6c63d42f309e732",
+    "primary_root": "4ec4e0d1c9f8f2e1d316588b0a38eced4f233612e06732c8cb84c22a15ea0ceb",
+    "schema": "crust/das-index/v1"
+   },
+   "chain": {
+    "blocks": 0,
+    "blocks_without_parent": 10,
+    "dataset_root": "3a4513980a30525e64633254a89a044aa014ddd2c063df0a602a1908c3bfdb0c",
+    "schema": "crust/chain-index/v1",
+    "slots_without_transactions": [
+     3,
+     4,
+     5,
+     7,
+     8,
+     9,
+     10,
+     14,
+     17,
+     19
+    ],
+    "transactions": 0
+   },
+   "checkpoint_id": "e16265474425207b15b781cc08cf8283fbaa705b1035485de435899f50ec1876",
+   "claims": {
+    "consensus_verified": false,
+    "parents_verified": false,
+    "transactions_executed_here": false
+   },
+   "commitment_reported": "confirmed-local",
+   "coverage": {
+    "accounts_in_scope": 5,
+    "complete_for_its_scope": false,
+    "every_account_of_the_chain": false,
+    "gaps": [
+     {
+      "from_slot": 0,
+      "reason": "the source gave no accounts to start from",
+      "to_slot": 2
+     },
+     {
+      "from_slot": 6,
+      "reason": "slots without a word from the source",
+      "to_slot": 6
+     },
+     {
+      "from_slot": 11,
+      "reason": "slots without a word from the source",
+      "to_slot": 13
+     },
+     {
+      "from_slot": 15,
+      "reason": "slots without a word from the source",
+      "to_slot": 16
+     },
+     {
+      "from_slot": 18,
+      "reason": "slots without a word from the source",
+      "to_slot": 18
+     }
+    ],
+    "scope_sha256": "de5922e96beb4043cc3cd7dd4d1f5e2bdbf36864f520257efc1475dd736d0ac3"
+   },
+   "genesis": "3aJ72aeRKAsAkJFo1Fy5W1HbvyUdSqat2WuNRRKa5ueE",
+   "previous": "2e0d42ab2944cfc98c37a987c2426b895cca5ddf93f0f8fca16b462548585567",
+   "schema": "crust/index-envelope/v1",
+   "slot": 19,
+   "source": {
+    "journal_records": 35,
+    "journal_tip": "a087f3e3bbd420bf29c3c108f98fba58be492b0ba40ad6898fb7ae3ea1bda528",
+    "sessions": [
+     "local-agave-4.3.2-capture-1"
+    ],
+    "source_sha256": "b6d257097d9b0129758aff01543282a2784aa34d3f6b8491b4c0a81e261e8796",
+    "startup": null
+   }
+  },
+  "same_account_index_as_crustdas_alone": true
+ },
+ "agave_4_5_2_state": {
+  "account_writes": 267,
+  "accounts_at_the_start": 29,
+  "accounts_equal_to_the_snapshot_of_slot_72": 32,
+  "accounts_gone_there_too": 1,
+  "envelope": {
+   "assets": {
+    "index_root": "c93683c22b16b787dcc65478dfec351e633dd77bcaf26f8e908c0664237e9b69",
+    "mint_index_root": "2be5725b08da6f3f757292db8df21fb6bc9a32f2a9585d074f0d77e1aa208222",
+    "owner_index_root": "2be5725b08da6f3f757292db8df21fb6bc9a32f2a9585d074f0d77e1aa208222",
+    "prev_checkpoint_root": "4ac2cf7e66f4eae40d826a8b559a4be4736f65a27121ca467f33f16ca5338be7",
+    "primary_root": "99fde77e7bb30fec6ed50c64cc12acefbdb3532a8aefe2331403bfdb93b5e072",
+    "schema": "crust/das-index/v1"
+   },
+   "chain": {
+    "blocks": 68,
+    "blocks_without_parent": 68,
+    "dataset_root": "4c4511c345771df3c68d32dd5a5788760b8cdc29e62b7432572b88f7e912364e",
+    "schema": "crust/chain-index/v1",
+    "slots_without_transactions": [],
+    "transactions": 162
+   },
+   "checkpoint_id": "a63e98864d193bcba7a799cf6931564bccb7051f8c39b8e3e0ac66a0827bf72b",
+   "claims": {
+    "consensus_verified": false,
+    "parents_verified": false,
+    "transactions_executed_here": false
+   },
+   "commitment_reported": "confirmed-local",
+   "coverage": {
+    "accounts_in_scope": 35,
+    "complete_for_its_scope": true,
+    "every_account_of_the_chain": false,
+    "gaps": [],
+    "scope_sha256": "431c2518f6e5604a7aa60eaba85843cd022c6390318a9226a582bd2d396b31dd"
+   },
+   "genesis": "3GQYoiRybvtYxREf95GzeJiVRWZBVViWxg2WMVmkmBjN",
+   "previous": "13851784f797a19433c451bdd4e0c841875aa5c3fb4e18fecd98bacb28ed1d19",
+   "schema": "crust/index-envelope/v1",
+   "slot": 72,
+   "source": {
+    "journal_records": 434,
+    "journal_tip": "f240350337ef32a3864a017f7c1b31367b15bce5e4532d5ba9d611ba8d41d5a9",
+    "sessions": [
+     "cv-state-01"
+    ],
+    "source_sha256": "cf23056d74b1ba6664e2f99cf9d3edc47c30fcbb1d0bfd0ff885c731b2f17841",
+    "startup": {
+     "accounts": 29,
+     "accounts_sha256": "4516e9cc0b4177c0da06c985cd52efebaf3741cba143f284e4597ddc35598ed0",
+     "blockhash": "Eo7MSEzhn6pFffAzmwmumaeRCFk6wB6y3KFqGf6Wwavw",
+     "slot": 4
+    }
+   }
+  },
+  "envelopes": 69,
+  "equal_block_index_in_pull_request_1378": true,
+  "equal_block_index_in_research_crust_indexer": true,
+  "rent_epochs_that_differ_from_that_snapshot": [],
+  "writes_with_their_transaction": 71
+ },
+ "schema": "crust/index-handoff-receipt/v1"
+}
