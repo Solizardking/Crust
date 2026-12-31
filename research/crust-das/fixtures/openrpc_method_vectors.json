@@ -1,0 +1,234 @@
+{
+  "api_version": "1.1.0",
+  "methods": [
+    {
+      "all_params": [
+        "id"
+      ],
+      "name": "getAssetProof",
+      "required_params": [
+        "id"
+      ],
+      "result_name": "AssetProof",
+      "summary": "Get a merkle proof for a compressed asset by its ID"
+    },
+    {
+      "all_params": [
+        "ids"
+      ],
+      "name": "getAssetProofs",
+      "required_params": [
+        "ids"
+      ],
+      "result_name": "HashMap < String, Option < AssetProof > >",
+      "summary": "Get merkle proofs for compressed assets by their IDs"
+    },
+    {
+      "all_params": [
+        "id",
+        "options"
+      ],
+      "name": "getAsset",
+      "required_params": [
+        "id"
+      ],
+      "result_name": "Asset",
+      "summary": "Get an asset by its ID"
+    },
+    {
+      "all_params": [
+        "ids",
+        "options"
+      ],
+      "name": "getAssets",
+      "required_params": [
+        "ids"
+      ],
+      "result_name": "Vec < Option < Asset > >",
+      "summary": "Get assets by their IDs"
+    },
+    {
+      "all_params": [
+        "after",
+        "before",
+        "cursor",
+        "limit",
+        "options",
+        "ownerAddress",
+        "page",
+        "sortBy"
+      ],
+      "name": "getAssetsByOwner",
+      "required_params": [
+        "ownerAddress"
+      ],
+      "result_name": "AssetList",
+      "summary": "Get a list of assets owned by an address"
+    },
+    {
+      "all_params": [
+        "after",
+        "before",
+        "cursor",
+        "groupKey",
+        "groupValue",
+        "limit",
+        "options",
+        "page",
+        "sortBy"
+      ],
+      "name": "getAssetsByGroup",
+      "required_params": [
+        "groupKey",
+        "groupValue"
+      ],
+      "result_name": "AssetList",
+      "summary": "Get a list of assets by a group key and value"
+    },
+    {
+      "all_params": [
+        "after",
+        "before",
+        "creatorAddress",
+        "cursor",
+        "limit",
+        "onlyVerified",
+        "options",
+        "page",
+        "sortBy"
+      ],
+      "name": "getAssetsByCreator",
+      "required_params": [
+        "creatorAddress"
+      ],
+      "result_name": "AssetList",
+      "summary": "Get a list of assets created by an address"
+    },
+    {
+      "all_params": [
+        "after",
+        "authorityAddress",
+        "before",
+        "cursor",
+        "limit",
+        "options",
+        "page",
+        "sortBy"
+      ],
+      "name": "getAssetsByAuthority",
+      "required_params": [
+        "authorityAddress"
+      ],
+      "result_name": "AssetList",
+      "summary": "Get a list of assets with a specific authority"
+    },
+    {
+      "all_params": [
+        "after",
+        "agentToken",
+        "assetSigner",
+        "authorityAddress",
+        "before",
+        "burnt",
+        "compressed",
+        "compressible",
+        "conditionType",
+        "creatorAddress",
+        "creatorVerified",
+        "cursor",
+        "delegate",
+        "frozen",
+        "grouping",
+        "interface",
+        "isAgent",
+        "jsonUri",
+        "limit",
+        "name",
+        "negate",
+        "options",
+        "ownerAddress",
+        "ownerType",
+        "page",
+        "royaltyAmount",
+        "royaltyTarget",
+        "royaltyTargetType",
+        "sortBy",
+        "supply",
+        "supplyMint",
+        "tokenType"
+      ],
+      "name": "searchAssets",
+      "required_params": [],
+      "result_name": "AssetList",
+      "summary": "Search for assets by a variety of parameters"
+    },
+    {
+      "all_params": [
+        "after",
+        "before",
+        "cursor",
+        "id",
+        "leafIndex",
+        "limit",
+        "page",
+        "sortDirection",
+        "tree"
+      ],
+      "name": "getAssetSignatures",
+      "required_params": [],
+      "result_name": "TransactionSignatureList",
+      "summary": "Get transaction signatures for an asset"
+    },
+    {
+      "all_params": [
+        "groupKey",
+        "groupValue"
+      ],
+      "name": "getGrouping",
+      "required_params": [
+        "groupKey",
+        "groupValue"
+      ],
+      "result_name": "GetGroupingResponse",
+      "summary": "Get a list of assets grouped by a specific authority"
+    },
+    {
+      "all_params": [
+        "after",
+        "before",
+        "cursor",
+        "limit",
+        "mintAddress",
+        "options",
+        "ownerAddress",
+        "page"
+      ],
+      "name": "getTokenAccounts",
+      "required_params": [],
+      "result_name": "TokenAccountList",
+      "summary": "Get a list of token accounts by owner or mint"
+    },
+    {
+      "all_params": [
+        "after",
+        "before",
+        "cursor",
+        "limit",
+        "mintAddress",
+        "page"
+      ],
+      "name": "getNftEditions",
+      "required_params": [
+        "mintAddress"
+      ],
+      "result_name": "NftEditions",
+      "summary": "Get all printable editions for a master edition NFT mint"
+    }
+  ],
+  "openrpc_version": "1.2.6",
+  "schema_version": "crust/das-openrpc-vectors/v1",
+  "spec_sha256": "d34024c7834e5c913e77e9d79846072841803da8373eec3b0e0ec8ceb784213a",
+  "upstream_commit": "13b853f52a7236896e3adfdcff3f02810555788e",
+  "upstream_license": "Apache-2.0",
+  "upstream_repo": "https://github.com/metaplex-foundation/digital-asset-standard-api"
+}

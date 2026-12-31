@@ -1,0 +1,312 @@
+{
+  "schema_version": "crust/das-spec-coverage/v1",
+  "stage": "DAS-0 + DAS-1 vertical slice (offline lab)",
+  "upstream_pins": {
+    "metaplex_das_api": {
+      "repo": "https://github.com/metaplex-foundation/digital-asset-standard-api",
+      "commit": "13b853f52a7236896e3adfdcff3f02810555788e",
+      "license": "Apache-2.0",
+      "openrpc_path": "specification/metaplex-das-api.json",
+      "openrpc_version": "1.2.6",
+      "api_version": "1.1.0",
+      "openrpc_sha256": "d34024c7834e5c913e77e9d79846072841803da8373eec3b0e0ec8ceb784213a"
+    },
+    "spl_token": {
+      "repo": "https://github.com/solana-program/token",
+      "commit": "a33cf713bb4372a7fdfd530deb43d72db6c5b939",
+      "license": "Apache-2.0",
+      "program_id": "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+    },
+    "spl_token_2022": {
+      "repo": "https://github.com/solana-program/token-2022",
+      "commit": "23050008d15d60009e59f751df398b20ee801fa8",
+      "license": "Apache-2.0",
+      "program_id": "TokenzQdBNbLqP5VEhdkAS6EPFLC1PHnBqCXEpPxuEb"
+    },
+    "agave": {
+      "repo": "https://github.com/anza-xyz/agave",
+      "license": "Apache-2.0",
+      "lab_target_tag": "v4.5.2",
+      "lab_target_commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+      "local_capture_tag": "v4.3.2",
+      "local_capture_commit": "a203300045b405f86c9c84308b2eae76af69ac3b",
+      "note": "Local x86-64 fixture captured on Agave 4.3.2; Mac ARM64 4.5.2 replay is owner-run."
+    },
+    "metaplex_aura": {
+      "repo": "https://github.com/metaplex-foundation/aura",
+      "commit": "7e304b493d04a317320c593df918456423d565a4",
+      "license": "AGPL-3.0",
+      "usage": "architecture_reference_only_zero_code_copied"
+    },
+    "helius_das_docs": {
+      "url": "https://www.helius.dev/docs/das-api",
+      "usage": "method_and_alias_compatibility_reference_only_never_called"
+    }
+  },
+  "asset_kinds": {
+    "SPL_TOKEN_LEGACY_MINT": {
+      "status": "supported",
+      "stage": "DAS-1",
+      "exact_bytes": 82
+    },
+    "SPL_TOKEN_LEGACY_ACCOUNT": {
+      "status": "supported",
+      "stage": "DAS-1",
+      "exact_bytes": 165
+    },
+    "SPL_TOKEN_2022_MINT": {
+      "status": "supported_partial_extensions",
+      "stage": "DAS-1"
+    },
+    "SPL_TOKEN_2022_ACCOUNT": {
+      "status": "supported_partial_extensions",
+      "stage": "DAS-1"
+    },
+    "METAPLEX_TOKEN_METADATA": {
+      "status": "unsupported",
+      "planned_stage": "DAS-2"
+    },
+    "METAPLEX_CORE": {
+      "status": "unsupported",
+      "planned_stage": "DAS-2"
+    },
+    "BUBBLEGUM_V1": {
+      "status": "unsupported",
+      "planned_stage": "DAS-3"
+    },
+    "BUBBLEGUM_V2": {
+      "status": "unsupported",
+      "planned_stage": "DAS-3"
+    }
+  },
+  "token_2022_extensions": {
+    "supported_mint": [
+      {
+        "id": 1,
+        "name": "TransferFeeConfig",
+        "bytes": 108
+      },
+      {
+        "id": 3,
+        "name": "MintCloseAuthority",
+        "bytes": 32
+      },
+      {
+        "id": 9,
+        "name": "NonTransferable",
+        "bytes": 0
+      },
+      {
+        "id": 10,
+        "name": "InterestBearingConfig",
+        "bytes": 52
+      },
+      {
+        "id": 18,
+        "name": "MetadataPointer",
+        "bytes": 64
+      },
+      {
+        "id": 19,
+        "name": "TokenMetadata",
+        "bytes": "variable_borsh_checked_mint_identity"
+      },
+      {
+        "id": 20,
+        "name": "GroupPointer",
+        "bytes": 64
+      },
+      {
+        "id": 22,
+        "name": "GroupMemberPointer",
+        "bytes": 64
+      },
+      {
+        "id": 25,
+        "name": "ScaledUiAmount",
+        "bytes": 56
+      }
+    ],
+    "supported_account": [
+      {
+        "id": 2,
+        "name": "TransferFeeAmount",
+        "bytes": 8
+      },
+      {
+        "id": 7,
+        "name": "ImmutableOwner",
+        "bytes": 0
+      },
+      {
+        "id": 8,
+        "name": "MemoTransfer",
+        "bytes": 1
+      },
+      {
+        "id": 13,
+        "name": "NonTransferableAccount",
+        "bytes": 0
+      }
+    ],
+    "refused_confidential": [
+      4,
+      5,
+      16,
+      17,
+      24
+    ],
+    "unsupported_other": "marked_in_unsupported_extensions_and_refused_in_strict_mode"
+  },
+  "methods": {
+    "getAsset": {
+      "upstream": true,
+      "status": "supported",
+      "stage": "DAS-1",
+      "proof_types": [
+        "primary_membership",
+        "primary_nonmembership"
+      ],
+      "supported_params": [
+        "id",
+        "options"
+      ]
+    },
+    "getAssets": {
+      "upstream": true,
+      "status": "supported",
+      "stage": "DAS-1",
+      "compat_aliases": [
+        "getAssetBatch"
+      ],
+      "proof_types": [
+        "primary_batch"
+      ],
+      "supported_params": [
+        "ids",
+        "options"
+      ],
+      "limits": {
+        "max_ids": 100
+      }
+    },
+    "getAssetsByOwner": {
+      "upstream": true,
+      "status": "supported",
+      "stage": "DAS-1",
+      "proof_types": [
+        "owner_prefix_range"
+      ],
+      "supported_params": [
+        "ownerAddress",
+        "limit",
+        "page",
+        "cursor",
+        "sortBy",
+        "options"
+      ],
+      "unsupported_params": [
+        "before",
+        "after"
+      ],
+      "limits": {
+        "max_limit": 100,
+        "default_limit": 50,
+        "sort_only": "id_asc"
+      }
+    },
+    "getTokenAccounts": {
+      "upstream": true,
+      "status": "supported",
+      "stage": "DAS-1",
+      "proof_types": [
+        "owner_prefix_range",
+        "mint_prefix_range"
+      ],
+      "supported_params": [
+        "ownerAddress",
+        "mintAddress",
+        "limit",
+        "page",
+        "cursor",
+        "options"
+      ],
+      "unsupported_params": [
+        "before",
+        "after",
+        "composite_owner_and_mint"
+      ],
+      "limits": {
+        "max_limit": 100,
+        "default_limit": 50
+      }
+    },
+    "getCrustAssetEvidence": {
+      "upstream": false,
+      "extension": "crust/das-query/v1",
+      "status": "supported",
+      "stage": "DAS-0/DAS-1",
+      "description": "Returns {result, receipt} for any supported DAS-1 method without altering standard DAS response wire shapes."
+    },
+    "getAssetProof": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-3"
+    },
+    "getAssetProofs": {
+      "upstream": true,
+      "status": "unsupported",
+      "compat_aliases": [
+        "getAssetProofBatch"
+      ],
+      "error_code": -32051,
+      "planned_stage": "DAS-3"
+    },
+    "getAssetsByGroup": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-2"
+    },
+    "getAssetsByCreator": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-2"
+    },
+    "getAssetsByAuthority": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-2"
+    },
+    "searchAssets": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-2/DAS-4"
+    },
+    "getAssetSignatures": {
+      "upstream": true,
+      "status": "unsupported",
+      "compat_aliases": [
+        "getSignaturesForAsset"
+      ],
+      "error_code": -32051,
+      "planned_stage": "DAS-3"
+    },
+    "getGrouping": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-2"
+    },
+    "getNftEditions": {
+      "upstream": true,
+      "status": "unsupported",
+      "error_code": -32051,
+      "planned_stage": "DAS-2"
+    }
+  }
+}
