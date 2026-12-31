@@ -1,0 +1,14 @@
+import CrustPrivacy.Model
+
+#print axioms CrustPrivacy.admission_deterministic
+#print axioms CrustPrivacy.refusal_preserves_state
+#print axioms CrustPrivacy.no_authority_expansion
+#print axioms CrustPrivacy.no_replay_under_modeled_state
+#print axioms CrustPrivacy.budget_and_amount_bounded
+#print axioms CrustPrivacy.fictional_state_conservation
+#print axioms CrustPrivacy.policy_isolation
+#print axioms CrustPrivacy.minimum_disclosure_boundary
+#print axioms CrustPrivacy.expired_request_refused
+#print axioms CrustPrivacy.wrong_checkpoint_refused
+#print axioms CrustPrivacy.confidential_balance_refused
+#print axioms CrustPrivacy.threshold_sound_under_crypto_assumptions
