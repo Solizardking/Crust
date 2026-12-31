@@ -15,6 +15,7 @@ ROOT = Path(__file__).resolve().parent
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from crust_das.audit import audit_checkpoint
 from crust_das.index_store import DasIndexStore
 from crust_das.reference import reference_fold
 from crust_das.rpc_server import DasRpcHandler
@@ -62,6 +63,7 @@ def replay_fixture(fixture_path: Path) -> dict:
             # Independent reference fold comparison
             ref = reference_fold(store.event_log.iter_records(), genesis_hash=genesis, checkpoint_slot=cp1.slot)
             assert ref["index_root"] == cp1.index_root, "Reference comparator index_root mismatch!"
+            assert audit_checkpoint(store.primary_rows(), cp1).index_root == cp1.index_root, "The audit makes another root!"
             assert ref["accounts"] == state1["accounts"], "Reference comparator accounts mismatch!"
             assert ref["owner_index"] == state1["owner_index"], "Reference comparator owner_index mismatch!"
             assert ref["mint_index"] == state1["mint_index"], "Reference comparator mint_index mismatch!"
@@ -152,7 +154,7 @@ def main() -> None:
         "replays": replays,
         "lean": lean_info,
     }
-    out_path = ROOT / "receipt-v2.json"  # receipt.json is the record of the first version
+    out_path = ROOT / "receipt-v3.json"  # receipt.json and receipt-v2.json are the records of earlier versions
     out_path.write_text(json.dumps(receipt, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Wrote {out_path}")
     print(f"  synthetic_lifecycle index_root: {replays['synthetic_lifecycle']['index_root']}")

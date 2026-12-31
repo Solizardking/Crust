@@ -45,6 +45,10 @@ class TrustedCheckpointPolicy:
     `checkpoint_trust_level` and `checkpoint_complete` say what the supplier of the checkpoint knows about
     it. The index root does not commit to them, so a receipt cannot be asked: without them a receipt that
     needs them is refused.
+
+    `checkpoint_indexes_checked` says that somebody made the owner and mint index again from all the accounts
+    of the checkpoint (`audit.audit_checkpoint`). A receipt cannot show that an account is missing from an
+    index, so a list is only called complete, and with `require_complete_coverage` only accepted, if this is True.
     """
 
     genesis_hash: str
@@ -57,6 +61,7 @@ class TrustedCheckpointPolicy:
     require_complete_coverage: bool = True
     checkpoint_trust_level: str | None = None
     checkpoint_complete: bool | None = None
+    checkpoint_indexes_checked: bool | None = None
 
     def __post_init__(self) -> None:
         validate_hash_b58(self.genesis_hash, "genesis_hash")
@@ -79,7 +84,7 @@ class TrustedCheckpointPolicy:
             index_root=checkpoint.index_root,
             checkpoint_trust_level=checkpoint.trust_level,
             checkpoint_complete=checkpoint.complete_domain and checkpoint.gap_count == 0,
-            **options,
+            **{"checkpoint_indexes_checked": True, **options},      # `seal_checkpoint` compares them each time
         )
 
 
@@ -292,6 +297,11 @@ def verify_receipt(
     except RpcError as exc:
         return fail(f"invalid request in the receipt: {exc.message}")
 
+    # A page over an index speaks of all accounts only if the index does
+    indexes_checked = policy.checkpoint_indexes_checked is True
+    if query.index is not None and policy.require_complete_coverage and not indexes_checked:
+        return fail("INDEX_NOT_CHECKED: the policy does not say that the indexes hold every account of the checkpoint")
+
     # 7. The answer, computed again from the proved rows
     try:
         answer, statuses = _answer(query, receipt, policy)
@@ -312,7 +322,7 @@ def verify_receipt(
             "index_inclusion_verified": True,
             "answer_recomputed_from_account_bytes": True,
             "request_match_verified": request is not None,
-            "query_completeness_verified": complete,
+            "query_completeness_verified": complete and (query.index is None or indexes_checked),
             "consensus_finality_verified": False,
         },
         asset_status=statuses,

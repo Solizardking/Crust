@@ -9,6 +9,7 @@ import threading
 from typing import Any
 
 from .decoders import classify_account
+from .audit import index_items
 from .event_log import AppendOnlyEventLog
 from .merkle import (
     SortedMerkleTree,
@@ -41,15 +42,15 @@ class CrashInjectedError(RuntimeError):
     """Raised intentionally in crash-injection tests before atomic SQLite commit."""
 
 
-def _primary_record_bytes(row: dict[str, Any]) -> bytes:
-    """Canonical committed primary record for Merkle leaf hashing."""
+def _primary_record(row: dict[str, Any]) -> dict[str, Any]:
+    """The committed primary record, whose canonical JSON is the Merkle leaf."""
     exact = {
         "lamports": int(row["lamports"]),
         "executable": bool(row["executable"]),
         "rent_epoch": int(row["rent_epoch"]),
         "is_tombstone": bool(row["is_tombstone"]),
     }
-    return canonical_json_bytes({name: exact.get(name, row[name]) for name in PRIMARY_FIELDS})
+    return {name: exact.get(name, row[name]) for name in PRIMARY_FIELDS}
 
 
 def _owner_index_key(owner: str, asset_id: str) -> bytes:
@@ -421,12 +422,22 @@ class DasIndexStore:
         gap = GapMarker(from_slot=from_slot, to_slot=to_slot, reason=reason, detected_at_seq=self.event_log.offset)
         return self._apply(gap, None if append_to_log else self.event_log.offset - 1)
 
+    def primary_rows(self) -> list[tuple[dict[str, Any], str]]:
+        """Every account of the index with its bytes in base64: what `audit_checkpoint` needs."""
+        return [
+            (_primary_record({**dict(r), "decoded": json.loads(r["decoded_json"]) if r["decoded_json"] else None}), r["data_b64"])
+            for r in self._conn.execute("SELECT * FROM accounts ORDER BY pubkey ASC").fetchall()
+        ]
+
+    def _check_indexes(self, rows: list[dict[str, Any]], owner_items: list[tuple[bytes, bytes]], mint_items: list[tuple[bytes, bytes]]) -> None:
+        """The tables are kept together with the accounts. No root is made over tables that somebody or something else changed."""
+        for index, items in (("owner", owner_items), ("mint", mint_items)):
+            if items != index_items(rows, index):
+                raise IndexConflictError(f"the {index} index is not what the accounts say; rebuild it from the log")
+
     def build_trees(self) -> tuple[SortedMerkleTree, SortedMerkleTree, SortedMerkleTree]:
-        primary_items: list[tuple[bytes, bytes]] = []
-        for r in self._conn.execute("SELECT * FROM accounts ORDER BY pubkey ASC").fetchall():
-            d = dict(r)
-            d["decoded"] = json.loads(d["decoded_json"]) if d["decoded_json"] else None
-            primary_items.append((r["pubkey"].encode("utf-8"), _primary_record_bytes(d)))
+        rows = [row for row, _ in self.primary_rows()]
+        primary_items = [(row["pubkey"].encode("utf-8"), canonical_json_bytes(row)) for row in rows]
 
         owner_items: list[tuple[bytes, bytes]] = []
         for r in self._conn.execute(
@@ -440,6 +451,7 @@ class DasIndexStore:
         ).fetchall():
             mint_items.append((_mint_index_key(r["mint"], r["account_pubkey"]), r["entry_json"].encode("utf-8")))
 
+        self._check_indexes(rows, owner_items, mint_items)
         return (
             SortedMerkleTree(primary_items),
             SortedMerkleTree(owner_items),
