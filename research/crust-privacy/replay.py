@@ -119,7 +119,7 @@ def main() -> None:
         "receipts": receipts,
         "lean": lean_info,
     }
-    out_path = ROOT / "receipt.json"
+    out_path = ROOT / "receipt-das-v2.json"  # receipt.json is the record made with crustDAS v1
     out_path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
     print(f"Wrote {out_path}")
     print(f"  verifier_digest: {out['verifier_digest']}")

@@ -244,7 +244,7 @@ def prove_scoped_asset_membership(
         admitted, code, reason = False, "ERR_ASSET_OUT_OF_SCOPE", "asset not in policy allowed_assets"
     elif not time_valid:
         admitted, code, reason = False, "ERR_TIME_WINDOW", "invalid or expired time window"
-    elif das_result.get("id") != asset_id:
+    elif not isinstance(das_result, dict) or das_result.get("id") != asset_id:
         admitted, code, reason = False, "ERR_ASSET_MISMATCH", "crustDAS result id does not match requested asset_id"
     else:
         admitted, code, reason = True, "OK_ADMITTED", "scoped asset membership verified against crustDAS checkpoint"

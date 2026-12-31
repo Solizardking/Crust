@@ -14,6 +14,7 @@ Covers every negative control required by the brief:
 from __future__ import annotations
 
 import copy
+import dataclasses
 import io
 import json
 import logging
@@ -28,9 +29,13 @@ for p in (str(ROOT), str(DAS_ROOT)):
     if p not in sys.path:
         sys.path.insert(0, p)
 
-from crust_das.verifier import TrustedCheckpointPolicy
+from crust_das.index_store import DasIndexStore
+from crust_das.rpc_server import DasRpcHandler
+from crust_das.schema import AccountChangeEvent
+from crust_das.verifier import TrustedCheckpointPolicy, verify_receipt as verify_das_receipt
 
 from crust_privacy.schema import U64_MAX
+from crust_privacy import statements
 from crust_privacy.state import DurablePrivacyJournal, InMemoryPrivacyState
 from crust_privacy.statements import (
     PrivateBalanceWitness,
@@ -291,6 +296,51 @@ class TestNegativeControls(unittest.TestCase):
         )
         self.assertFalse(vr.ok)
         self.assertEqual(vr.code, "ERR_MISSING_DAS_EVIDENCE")
+
+    def test_a_crust_das_v1_receipt_is_refused(self):
+        _fx, cp, pol = load_vectors()
+        old = json.loads((ROOT / "fixtures" / "synthetic_vectors-das-v1.json").read_text(encoding="utf-8"))
+        vr = verify_privacy_receipt(
+            old["receipts"]["scoped_asset_membership"],
+            trusted_checkpoint=cp,
+            trusted_policy=pol,
+            now_ts=old["now_ts"],
+            das_evidence_bundle=(old["das_evidence_bundle"]["receipt"], old["das_evidence_bundle"]["asset"]),
+        )
+        self.assertFalse(vr.ok)
+
+    def test_a_proof_of_absence_is_no_membership(self):
+        fx, _cp, pol = load_vectors()
+        das_fx = json.loads((DAS_ROOT / "fixtures" / "synthetic_lifecycle.json").read_text(encoding="utf-8"))
+        missing = "FictionaLMintNowhere111111111111111111111111"
+        with tempfile.TemporaryDirectory() as tmp:
+            store = DasIndexStore(Path(tmp) / "i", Path(tmp) / "j", genesis_hash=das_fx["source"]["genesis_hash"],
+                                  cluster="localnet", trust_level="fixture_replay", complete_domain=True)
+            for event in das_fx["events"]:
+                store.ingest_event(AccountChangeEvent.from_dict(event))
+            sealed = store.seal_checkpoint()
+            ask = {"method": "getAsset", "params": {"id": missing}}
+            answer = DasRpcHandler(store).handle_single(
+                {"jsonrpc": "2.0", "id": 1, "method": "getCrustAssetEvidence", "params": ask})["result"]
+            store.close()
+        cp = TrustedCheckpointPolicy.for_checkpoint(sealed, "localnet", require_complete_coverage=True)
+        self.assertIsNone(answer["result"])
+        self.assertTrue(verify_das_receipt(answer["receipt"], None, cp).ok)
+        scoped = dataclasses.replace(pol, allowed_assets=frozenset({missing}))
+        made = prove_scoped_asset_membership(
+            asset_id=missing, das_receipt=answer["receipt"], das_result=None, trusted_checkpoint=cp,
+            policy=scoped,
+            challenge="chal-synthetic-absent-001", now_ts=fx["now_ts"], expires_at=fx["expires_at"])
+        self.assertFalse(made["result"]["admitted"])
+        # Nor does a receipt that claims it anyway, with every digest right.
+        claimed = statements._finalize_receipt(
+            statement_type="scoped_asset_membership", policy=scoped,
+            checkpoint={k: v for k, v in made["checkpoint"].items()}, challenge=made["challenge"],
+            public_inputs={**made["public_inputs"], "membership_verified": True}, admitted=True, code="OK_ADMITTED",
+            reason="claimed", issued_at=fx["now_ts"], expires_at=fx["expires_at"])
+        vr = verify_privacy_receipt(claimed, trusted_checkpoint=cp, trusted_policy=scoped, now_ts=fx["now_ts"],
+                                    das_evidence_bundle=(answer["receipt"], None))
+        self.assertEqual(vr.code, "ERR_ASSET_MISMATCH", vr.reason)
 
 
 if __name__ == "__main__":

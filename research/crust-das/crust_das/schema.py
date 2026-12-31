@@ -24,7 +24,7 @@ from solana_spl_types import (  # type: ignore  # noqa: E402
 )
 
 SCHEMA_VERSION = "crust/das-index/v1"
-RECEIPT_SCHEMA_VERSION = "crust/das-query/v1"
+RECEIPT_SCHEMA_VERSION = "crust/das-query/v2"
 EVENT_SCHEMA_VERSION = "crust/das-event/v1"
 
 SYSTEM_PROGRAM_ID = "11111111111111111111111111111111"
@@ -336,9 +336,28 @@ class Checkpoint:
         }
 
 
+def commitment_label(trust_level: str) -> str:
+    """Whether the source called the data rooted. It is the source's word, not a proof of finality."""
+    return "observed_unverified" if trust_level == "rpc_observed_unauthenticated" else "rooted_by_source"
+
+
+def receipt_claims(complete: bool) -> dict[str, bool]:
+    """All that a receipt may claim. Nothing here says that Solana's consensus vouched for the data."""
+    return {
+        "index_inclusion": True,
+        "query_completeness": bool(complete),
+        "source_authenticated_by_consensus": False,
+        "solana_bank_hash_bound": False,
+    }
+
+
 @dataclass(frozen=True)
 class QueryReceipt:
-    """Proof-carrying receipt schema: crust/das-query/v1."""
+    """Proof-carrying receipt schema: crust/das-query/v2.
+
+    v2 adds `rows`: for each account that the answer speaks of, the proof of its committed row (or of its
+    absence) and the account's bytes. The verifier computes the answer again from them.
+    """
 
     schema_version: str
     request_hash: str
@@ -363,6 +382,7 @@ class QueryReceipt:
     freshness: dict[str, Any]
     claims: dict[str, bool]
     limitations: list[str] = field(default_factory=list)
+    rows: dict[str, Any] = field(default_factory=dict)
 
     def to_dict(self) -> dict[str, Any]:
         return {
@@ -389,4 +409,5 @@ class QueryReceipt:
             "freshness": self.freshness,
             "claims": self.claims,
             "limitations": list(self.limitations),
+            "rows": self.rows,
         }

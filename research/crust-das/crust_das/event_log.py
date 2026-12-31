@@ -94,9 +94,14 @@ class AppendOnlyEventLog:
         }
         line = canonical_json_bytes(rec) + b"\n"
         with self.path.open("ab") as f:
-            f.write(line)
-            f.flush()
-            os.fsync(f.fileno())
+            start = f.tell()
+            try:
+                f.write(line)
+                f.flush()
+                os.fsync(f.fileno())
+            except OSError:  # a half-written line would make the whole journal unreadable
+                os.truncate(self.path, start)
+                raise
         self._seq = seq + 1
         self._last_hash = entry_hash
         return seq

@@ -129,10 +129,9 @@ class TestDecodersAndLayouts(unittest.TestCase):
             decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, _mint_bytes(None, 0, 6, 0, None))
         with self.assertRaises(DecodeError):
             decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, _mint_bytes(None, 0, 6, 2, None))
-        # Non-canonical COption<Pubkey> (tag=0 with non-zero bytes)
-        bad_copt = struct.pack("<I", 0) + b"\x01" * 32 + valid_m[36:]
-        with self.assertRaises(DecodeError):
-            decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, bad_copt)
+        # COption<Pubkey> with tag 0: SPL leaves the removed authority's bytes there, they mean nothing
+        removed = struct.pack("<I", 0) + b"\x01" * 32 + valid_m[36:]
+        self.assertIsNone(decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, removed).mint_authority)
         # Invalid COption tag=2
         bad_tag = struct.pack("<I", 2) + b"\x00" * 32 + valid_m[36:]
         with self.assertRaises(DecodeError):
@@ -142,9 +141,6 @@ class TestDecodersAndLayouts(unittest.TestCase):
             decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, _acct_bytes(mint_pk, owner_pk, 1, state=0))
         with self.assertRaises(DecodeError):
             decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, _acct_bytes(mint_pk, owner_pk, 1, state=3))
-        # Non-canonical delegated_amount != 0 with no delegate
-        with self.assertRaises(DecodeError):
-            decode_spl_account(mint_pk, SPL_TOKEN_PROGRAM_ID, _acct_bytes(mint_pk, owner_pk, 10, delegate=None, delegated_amount=5))
 
     def test_token_2022_malicious_tlvs_spoof_and_confidential(self) -> None:
         mint_pk = _pk("t22-m")

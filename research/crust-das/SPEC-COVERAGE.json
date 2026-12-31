@@ -243,7 +243,7 @@
     },
     "getCrustAssetEvidence": {
       "upstream": false,
-      "extension": "crust/das-query/v1",
+      "extension": "crust/das-query/v2",
       "status": "supported",
       "stage": "DAS-0/DAS-1",
       "description": "Returns {result, receipt} for any supported DAS-1 method without altering standard DAS response wire shapes."

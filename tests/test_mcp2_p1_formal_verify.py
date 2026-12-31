@@ -71,9 +71,10 @@ class FormalVerifySyncTests(unittest.TestCase):
         self.assertEqual(static_res["forbidden_tokens"], [])
 
         kernel_res = toolchain.call_tool("crust_lean_check_receipt", {"target_id": "lean-once", "run_kernel": True}, LOCAL)
-        # If lean is installed, must pass kernel check; if not, must report unknown (never fake pass)
-        self.assertIn(kernel_res["status"], ("verified_scoped", "unknown"))
-        if kernel_res["status"] == "verified_scoped":
+        # Without Lean the answer is unknown. With it, the kernel accepts this file, but the file
+        # prints no axioms, so the answer must not be verified_scoped.
+        self.assertIn(kernel_res["status"], ("accepted_axioms_not_shown", "unknown"))
+        if kernel_res["status"] == "accepted_axioms_not_shown":
             self.assertEqual(kernel_res["exit_code"], 0)
 
         with self.assertRaises(ValueError):

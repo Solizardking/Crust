@@ -13,7 +13,7 @@ Models:
 """
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 import hashlib
 import json
 import os
@@ -90,15 +90,21 @@ class UnsignedVoteIntent:
 class DurableVoteIntentWAL:
     """Hash-chained append-only WAL with fsync and fail-closed corruption detection."""
 
-    def __init__(self, path: Path) -> None:
+    def __init__(self, path: Path, *, expected_tip: str | None = None) -> None:
+        """`expected_tip`: the `tip_hash` that was kept somewhere else. Whole records missing from the
+        end leave a chain that is right in itself, so nothing in this file alone can show that."""
         self.path = Path(path)
         self._tip_hash = WAL_GENESIS_HASH
         self._records: list[dict[str, Any]] = []
         if self.path.exists():
             self._recover_or_fail_closed()
+        if expected_tip is not None and self._tip_hash != expected_tip:
+            raise WALCorruptionError("WAL does not end at the expected tip: records are missing or were added")
 
     def _recover_or_fail_closed(self) -> None:
         raw = self.path.read_text(encoding="utf-8")
+        if raw and not raw.endswith("\n"):
+            raise WALCorruptionError("torn last WAL record: it has no line end")
         prev = WAL_GENESIS_HASH
         loaded: list[dict[str, Any]] = []
         for lineno, line in enumerate(raw.splitlines(), start=1):
@@ -133,10 +139,17 @@ class DurableVoteIntentWAL:
         }
         line = canonical_json(envelope) + "\n"
         self.path.parent.mkdir(parents=True, exist_ok=True)
+        new = not self.path.exists()
         with open(self.path, "a", encoding="utf-8") as fh:
             fh.write(line)
             fh.flush()
             os.fsync(fh.fileno())
+        if new:  # the name of a new file is durable only once its directory is
+            directory = os.open(self.path.parent, os.O_RDONLY)
+            try:
+                os.fsync(directory)
+            finally:
+                os.close(directory)
         self._tip_hash = rec_hash
         self._records.append(payload)
         return rec_hash
@@ -153,9 +166,9 @@ class DurableVoteIntentWAL:
 class OfflineVoteIntentEngine:
     """Offline TowerBFT safety state machine emitting unsigned vote-intent vectors."""
 
-    def __init__(self, *, cluster_genesis: str, wal_path: Path) -> None:
+    def __init__(self, *, cluster_genesis: str, wal_path: Path, expected_tip: str | None = None) -> None:
         self.cluster_genesis = cluster_genesis
-        self.wal = DurableVoteIntentWAL(wal_path)
+        self.wal = DurableVoteIntentWAL(wal_path, expected_tip=expected_tip)
         self.root_slot: int | None = None
         self.tower: list[TowerLockout] = []
         self.voted_slots: dict[int, str] = {}  # slot -> bank_hash (equivocation table)
@@ -167,6 +180,8 @@ class OfflineVoteIntentEngine:
         for rec in self.wal.records:
             if rec.get("cluster_genesis") != self.cluster_genesis:
                 raise WALCorruptionError("WAL cluster_genesis mismatch on restart")
+            if rec.get("root_slot") != self.root_slot:
+                raise WALCorruptionError("WAL was written under another tower rule: its root differs")
             slot = int(rec["slot"])
             bhash = str(rec["bank_hash"])
             epoch = int(rec["epoch"])
@@ -177,24 +192,22 @@ class OfflineVoteIntentEngine:
             self._apply_tower_vote(slot, bhash)
 
     def _apply_tower_vote(self, slot: int, bank_hash: str) -> None:
+        """The same steps in the same order as `process_next_vote_slot` of solana-vote-program 4.5.2."""
         # Pop expired lockouts (strictly expired: expiration_slot < slot).
         while self.tower and self.tower[-1].expiration_slot < slot:
             self.tower.pop()
-        # Increment confirmation counts for remaining entries, then push new vote.
-        updated: list[TowerLockout] = []
-        for entry in self.tower:
-            updated.append(
-                TowerLockout(
-                    slot=entry.slot,
-                    confirmation_count=entry.confirmation_count + 1,
-                    bank_hash=entry.bank_hash,
-                )
-            )
-        updated.append(TowerLockout(slot=slot, confirmation_count=1, bank_hash=bank_hash))
-        if len(updated) > MAX_LOCKOUT_HISTORY:
-            rooted = updated.pop(0)
-            self.root_slot = rooted.slot
-        self.tower = updated
+        if len(self.tower) == MAX_LOCKOUT_HISTORY:
+            self.root_slot = self.tower.pop(0).slot
+        self.tower.append(TowerLockout(slot=slot, confirmation_count=1, bank_hash=bank_hash))
+        # A vote gains a confirmation only when more votes stand on it than ever before: after some
+        # votes on top have expired, the next ones first have to replace them.
+        depth = len(self.tower)
+        self.tower = [
+            replace(entry, confirmation_count=entry.confirmation_count + 1)
+            if depth > i + entry.confirmation_count
+            else entry
+            for i, entry in enumerate(self.tower)
+        ]
 
     def propose_vote_intent(
         self,
