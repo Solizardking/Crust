@@ -1,0 +1,10 @@
+name = "cv17_lean"
+version = "0.1.0"
+defaultTargets = ["Cv17Lean", "cv17_lean_diff"]
+
+[[lean_lib]]
+name = "Cv17Lean"
+
+[[lean_exe]]
+name = "cv17_lean_diff"
+root = "Cv17Lean.Main"
