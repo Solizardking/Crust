@@ -1,0 +1,6 @@
+'CrustAfterglow.weighted_intersection' depends on axioms: [propext, Quot.sound]
+'CrustAfterglow.fast_fast' depends on axioms: [propext, Quot.sound]
+'CrustAfterglow.fast_fallback' depends on axioms: [propext, Quot.sound]
+'CrustAfterglow.fallback_fallback' depends on axioms: [propext, Quot.sound]
+'CrustAfterglow.tower_strict_overlap' depends on axioms: [propext, Quot.sound]
+'CrustAfterglow.fast_fast_not_only_twenty_percent' depends on axioms: [propext, Quot.sound]
