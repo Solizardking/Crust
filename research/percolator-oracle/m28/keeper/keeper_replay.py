@@ -6,20 +6,26 @@ The account bytes are the recorded ones of Chainlink on Devnet. The network is a
 transaction lands after a random delay, sometimes late, sometimes never. So the result compares keepers. It is no measurement of Devnet.
 """
 import argparse
+from concurrent.futures import ProcessPoolExecutor
 import base64
 import importlib.util
 import json
+import os
 from pathlib import Path
 import random
 import sys
+import tempfile
+import time
 import types
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent)]
 import sources                                                                                                      # noqa: E402
+from solders.hash import Hash                                                                                       # noqa: E402
 from solders.transaction import Transaction                                                                         # noqa: E402
 
-SLOT, ASK, CONFIRMED = .24, .06, 2                                           # seconds of a slot and of a request, slots that "confirmed" is behind
+SLOT, ASK, CONFIRMED, FINAL = .24, .06, 2, 32                                # seconds of a slot and of a request, slots that "confirmed" and "finalized" are behind
+FEE, OPENING, VALID = 5_000, 10**9, 150                                      # lamports, and blocks that a transaction may still land
 
 
 def load(path):
@@ -35,7 +41,7 @@ class Network:
         self.link, self.desk, self.feed, _, self.at, self.rows = sources.opened(elf, json.loads(sources.RECORDS["chainlink-devnet"].read_text()))
         self.now, self.row, self.queue, self.errors, self.watch = 0.0, 0, [], {}, []
         self.first, self.next_look, self.real = self.rows[0][0], 0.0, self.link.step
-        self.sent = 0
+        self.sent, self.charged, self.block = 0, [], 0
         self.set()
         while self.desk.priced_at() < self.slot() or self.desk.price() != sources.price_e6(self.rows[self.row][2]):
             self.real("cranks", [*self.desk.budget, *[self.desk.crank_instruction(self.feed, 2)] * max(1, min(20, (self.slot() - self.desk.priced_at()) // 4))])
@@ -67,6 +73,7 @@ class Network:
             for _, number, name, raw in due:
                 self.set()
                 self.errors[name] = (self.run(raw), self.slot())
+                self.charged.append(self.slot())                             # a refused transaction pays too
             if self.now >= self.next_look:
                 self.next_look += .5
                 self.set()
@@ -83,15 +90,24 @@ class Network:
         self.sleep(ASK)
         if method == "sendTransaction":
             self.sent += 1
-            name, luck = f"tx{self.sent}", self.random.random()
+            raw = base64.b64decode(params[0])
+            name, luck = str(Transaction.from_bytes(raw).signatures[0]), self.random.random()
             delay = SLOT * self.random.uniform(1, 3.5) + (self.random.uniform(1, 8) if luck < self.late else 0)
             if luck < 1 - self.lost:
-                self.queue.append((self.now + delay, self.sent, name, base64.b64decode(params[0])))
+                self.queue.append((self.now + delay, self.sent, name, raw))
             return name
         if method == "getSignatureStatuses":
             done = [self.errors.get(name) for name in params[0]]
-            return {"value": [{"confirmationStatus": "confirmed", "err": x[0]} if x and x[1] <= self.slot() - CONFIRMED else None for x in done]}
-        return {"getSlot": self.slot() - CONFIRMED, "getLatestBlockhash": {"value": {"blockhash": "1" * 32}}, "getBalance": {"value": 10**9}}[method]
+            return {"context": {"slot": self.slot() - CONFIRMED}, "value": [{"confirmationStatus": "finalized" if x[1] <= self.slot() - FINAL else "confirmed", "err": x[0]} if x and x[1] <= self.slot() - CONFIRMED else None for x in done]}
+        if method == "getTransaction":
+            error, slot = self.errors[params[0]]
+            return {"slot": slot, "blockTime": int(time.time()), "transaction": {"signatures": [params[0]]}, "meta": {"fee": FEE, "err": error}} if slot <= self.slot() - FINAL else None
+        if method == "getBalance":
+            seen = self.slot() - (FINAL if params[1]["commitment"] == "finalized" else CONFIRMED)
+            return {"value": OPENING - FEE * sum(slot <= seen for slot in self.charged)}
+        self.block += method == "getLatestBlockhash"
+        return {"getSlot": self.slot() - CONFIRMED, "getFeeForMessage": {"value": FEE}, "getEpochInfo": {"absoluteSlot": self.slot() - FINAL, "blockHeight": self.slot() - FINAL},
+                "getLatestBlockhash": {"value": {"blockhash": str(Hash.from_bytes(self.block.to_bytes(32, "little"))), "lastValidBlockHeight": self.slot() + VALID}}}[method]
 
 
 def trial(module, elf, seed, rounds, late, lost, folder):
@@ -100,7 +116,10 @@ def trial(module, elf, seed, rounds, late, lost, folder):
 
     class Link(module.Link):
         rpc = staticmethod(net.rpc)
-    operator = module.Operator(Link(net.link.payer), json.loads((HERE / "market.json").read_text()))
+    names, book = json.loads((HERE / "market.json").read_text()), None
+    if hasattr(module, "Fees"):
+        book = module.Fees(Path(folder) / f"{seed}-{late}.sqlite3", "a model", module.MOST_A_DAY, new=True)
+    operator = module.Operator(Link(net.link.payer), names, *([book] if book else []))
 
     def priced_at():
         net.sleep(ASK)
@@ -120,8 +139,25 @@ def trial(module, elf, seed, rounds, late, lost, folder):
         begun = net.now
         before, after, why = operator.round()
         whys[str(why)] = whys.get(str(why), 0) + 1
+        if book:
+            operator.keep_books()
         net.sleep(max(0, begun + (module.EVERY if why is None and after is None else 60) - net.now))
-    return net.watch, net.sent, whys, net.now
+    watch, now = list(net.watch), net.now
+    if book:                                                                 # let everything land or run out, then the book has to know each fee
+        for _ in range(12):
+            net.sleep(20)
+            operator.keep_books()
+        report, wrote = operator.fees.report(), book.one("SUM(settled) FROM days")[0]
+        if (wrote, report["open"], report["received"], report["fault"]) != (FEE * len(net.charged), 0, 0, None) or report["landed"] + report["released"] != net.sent:
+            raise AssertionError((wrote, FEE * len(net.charged), net.sent, report))
+        whys["settled"], whys["released"] = report["landed"], report["released"]
+    return watch, net.sent, whys, now
+
+
+def one(job):
+    elf, keeper, seed, rounds, late, lost = job
+    with tempfile.TemporaryDirectory() as folder:
+        return trial(load(keeper), elf, seed, rounds, late, lost, folder)
 
 
 def main():
@@ -131,11 +167,12 @@ def main():
     parser.add_argument("--rounds", type=int, default=40)
     parser.add_argument("--seeds", type=int, default=4)
     args = parser.parse_args()
-    elf, module = sources.compare.known(args.elf, "v3"), load(args.keeper)
+    elf = sources.compare.known(args.elf, "v3")
     for name, late, lost in (("a good network", 0, 0), ("5% late by 1 to 8 seconds, 2% lost", .05, .02), ("20% late, 10% lost", .2, .1)):
         watch, sent, seconds, whys = [], 0, 0, {}
-        for seed in range(args.seeds):
-            found = trial(module, elf, seed, args.rounds, late, lost, None)
+        with ProcessPoolExecutor(min(4, os.cpu_count())) as pool:
+            tries = list(pool.map(one, [(elf, args.keeper, seed, args.rounds, late, lost) for seed in range(args.seeds)]))
+        for found in tries:
             watch, sent, seconds = watch + found[0], sent + found[1], seconds + found[3]
             for key, value in found[2].items():
                 whys[key] = whys.get(key, 0) + value

@@ -61,7 +61,7 @@ The program refused another owner, a copy at another address, another kind of ac
 
 [`keeper/`](keeper) is a small service that cranks the price all the time. It makes a Devnet wallet of its own at its first start. Anybody may crank, so that wallet holds fees and no other right: it cannot change the market or the program, and it cannot trade. It refuses every network but Devnet, spends at most 0.4 test SOL a day, and waits when its wallet is empty. After a pause of 4,000 slots it had the market open again in one round.
 
-It has run on Railway since Dec 30, 2026, 22:23 UTC, as `percolator-devnet-keeper` in the project `crust-landing`, from commit `a49c0c0a`, with no public address. Its wallet is `8WmanrF7WhxgmchRc18smXyC5cEYneqe2hnkNN2ZdsiN`. Measured from another machine after it had caught up, a trade would have passed in 41 of 41 checks over 100 seconds, and shortly after in 10 of 13 over 30 seconds; the other 3 fell into a round. That is a first look, not a long run. It used about 0.19 test SOL a day, so its 1.25 test SOL last about a week.
+It has run on Railway since Dec 30, 2026, 22:23 UTC, as `percolator-devnet-keeper` in the project `crust-landing`, at first from commit `a49c0c0a`, with no public address. Its wallet is `8WmanrF7WhxgmchRc18smXyC5cEYneqe2hnkNN2ZdsiN`. Measured from another machine after it had caught up, a trade would have passed in 41 of 41 checks over 100 seconds, and shortly after in 10 of 13 over 30 seconds; the other 3 fell into a round. That is a first look, not a long run. It used about 0.19 test SOL a day, so its 1.25 test SOL last about a week.
 
 ### Why the market still closed for 7% of the time
 
@@ -79,13 +79,34 @@ So the operator now sends seven copies with slightly too many cranks. They fail 
 
 [`keeper/keeper_replay.py`](keeper/keeper_replay.py) runs the real operator code against the real program file, with a model of the network:
 
-| Model of the network | The service that runs now | `main` before this change | Now |
+| Model of the network | The first service | `main` before this change | Now |
 |---|---:|---:|---:|
 | every transaction lands after 1 to 3.5 slots | 93.25% | 93.08% | **100%** |
 | 5% come 1 to 8 seconds late, 2% get lost | 75.79% | 80.50% | **98.88%** |
 | 20% come late, 10% get lost | 41.54% | 28.05% | **89.55%** |
 
-**This is a model, not a measurement of Devnet.** Its first row is close to what the status page saw, which is why we trust the comparison. Fees rise in it from about 0.17 to 0.20 test SOL a day, half of the limit. **The service on Railway still runs the old way** until the owner decides.
+**This is a model, not a measurement of Devnet.** Its first row is close to what the status page saw, which is why we trust the comparison. Fees rise in it from about 0.17 to 0.20 test SOL a day, half of the limit. The owner let the service switch on Dec 31, 2026, 01:14:41 UTC, to commit `22d37c79`.
+
+### The fee book
+
+The limit of 0.4 test SOL a day used to be a number in memory, and a restart set it to zero. [`keeper/fees.py`](keeper/fees.py) keeps it on the disk beside the wallet. It continues [#1293](https://github.com/Solizardking/Crust/pull/1293), which had the idea, the table of reservations and the rule that a failed transaction costs its fee too.
+
+| When | What the book does |
+|---|---|
+| before a refresh | asks once for the fee, signs all seven copies here, and writes all of them down together. If one does not fit the limit, none leaves |
+| after a refresh | takes the real fee of each finalized transaction, on the UTC day of its block |
+| a transaction got lost | keeps its reservation, on every day, until it can never land: its blockhash is over by 150 blocks at a finalized height, and a second look 150 blocks later does not find it either. A node that is behind that height does not count |
+| after each round | compares with the wallet's finalized balance. If it lacks a fee that the book does not know, the operator stops for good and only the owner can clear it |
+
+Two things differ from #1293. It asked for the fee and the balance before each copy, 14 more requests in a refresh that has to be quick; here they are asked once. And it kept lost transactions forever. Each round looks up the 256 oldest, so after 256 lost ones no new fee would ever have been settled, and the limit would have closed the market. The balance check is what makes the release safe: a wrong one shows up as a missing fee.
+
+The book does not hold up the market. It works in the pause after a refresh, has about 5 seconds, and what a busy server refuses comes later. A crash between the book and the network costs a reservation for a few minutes, never a fee that nobody knows. `/health` shows today's settled fees, the open ones, failed and released transactions, and a fault.
+
+**Not on Railway yet.** The wallet there has no book, and without one the service refuses to start. With the owner's yes: stop the old deployment, then start this one with `ADOPT_WALLET` set to the wallet's address. The book begins with one fee for everything that the chain shows for that wallet today, and 64 more for what may still come.
+
+In the model above, at the end of each of its 12 runs the book's sum was exactly what the network had charged, with 3,281 settled and 139 released transactions. The market was open as long as before in the first two networks. In the worst one it was 85.68% instead of 89.55% over those four runs, so we made 48: 78.5% (standard error 1.9) with the book and 79.7% (1.7) without. That is no difference that we can tell from chance.
+
+    python -m unittest research/percolator-oracle/m28/keeper/test_fees.py
 
 ## The operator on Devnet
 

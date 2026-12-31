@@ -5,6 +5,9 @@
 Anybody may crank, so this service has a wallet of its own, made at its start in FOLDER. It holds test SOL for fees and no other right:
 it cannot change the market or the program, and it cannot trade. It talks to Devnet only. It stops for the day after MOST_A_DAY and
 waits when its wallet is empty. The state is in the log and at http://localhost:PORT/health.
+
+Every fee is in the book FOLDER/fees.sqlite3 before its transaction leaves (see fees.py). A wallet that has no book yet, or lost it, needs
+the owner: set ADOPT_WALLET to its address for one start. Then the book begins with everything that the chain shows for today.
 """
 import argparse
 import base64
@@ -21,6 +24,7 @@ import urllib.request
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE), str(HERE.parent.parent / "m27")]
+from fees import BudgetError, Fees                                                                                  # noqa: E402
 import positions                                                                                                    # noqa: E402
 from solders.hash import Hash                                                                                       # noqa: E402
 from solders.keypair import Keypair                                                                                 # noqa: E402
@@ -33,6 +37,7 @@ EVERY, SINGLES, GAP, TURNS, CRANKS_IN_ONE = 15, 5, .3, 5, 20
 AHEAD, TRIES, MOST_IN_ONE = 12, 7, 36                                        # slots that a refresh may need to arrive, copies of it, cranks that fit into one
 MAX_ITERATIONS, CONFIRM_POLLS, CONFIRM_WAIT = 12, 10, 1.0
 FEE, FLOOR, MOST_A_DAY = 5_000, 5_000_000, 400_000_000                     # lamports: of a transaction, that stay in the wallet, of a day
+SETTLE, BOOK_SECONDS = 40, 5                                                 # transactions that the book looks up in a round, and its time for it
 
 
 class Refused(Exception):
@@ -61,14 +66,16 @@ def wallet(folder):
 
 
 class Link:
+    waits, timeout = (2, 5, 10, None), 15
+
     def __init__(self, payer):
         self.payer = payer
 
     def rpc(self, method, *params):
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
-        for wait in (2, 5, 10, None):
+        for wait in self.waits:
             try:
-                with urllib.request.urlopen(urllib.request.Request(DEVNET, body, {"content-type": "application/json", "user-agent": "python"}), timeout=15) as reply:
+                with urllib.request.urlopen(urllib.request.Request(DEVNET, body, {"content-type": "application/json", "user-agent": "python"}), timeout=self.timeout) as reply:
                     answer = json.load(reply)
                 break
             except OSError as error:                                          # the same bytes again; a signed transaction counts once
@@ -100,11 +107,16 @@ class Link:
 
 
 class Operator:
-    def __init__(self, link, names):
+    def __init__(self, link, names, fees):
+        self.fees, self.quoted, self.books = fees, None, "not yet"
         self.link, self.names, self.feed = link, names, Pubkey.from_string(names["feed"])
         traders = [(Public(names[side]), Public(names[f"{side}_book"]), None) for side in ("long", "short")] + [(link.payer, Public(names["keeper"]), None)]
         self.desk = positions.Desk(link, Pubkey.from_string(names["program"]), Pubkey.from_string(names["market"]), Pubkey.from_string(names["mint"]), traders)
-        self.spent, self.day = 0, None
+
+    @property
+    def spent(self):
+        """Today's fees and every open reservation."""
+        return sum(self.fees.totals())
 
     def check(self):
         if self.link.rpc("getGenesisHash") != GENESIS:
@@ -131,26 +143,69 @@ class Operator:
                 time.sleep(CONFIRM_WAIT)
         return confirmed
 
-    def send(self, counts):
-        """One transaction for each count. Counts spend only for confirmed transactions."""
+    def message(self, count, number, blockhash):
+        budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(min(1_400_000, 60_000 + 70_000 * count) - number)]    # the number makes each one another transaction
+        return Message.new_with_blockhash([*budget, *[self.desk.crank_instruction(self.feed, 2)] * count], self.link.payer.pubkey(), blockhash)
+
+    def quote(self):
+        """What the network takes for one of these transactions. All have one signature and no tip, so one answer holds for all."""
         latest = Hash.from_string(self.link.rpc("getLatestBlockhash", {"commitment": "confirmed"})["value"]["blockhash"])
-        signatures = []
-        for number, count in enumerate(counts):
-            budget = [positions.request_heap_frame(128 * 1024), positions.set_compute_unit_limit(min(1_400_000, 60_000 + 70_000 * count) - number)]    # the number makes each one another transaction
-            message = Message.new_with_blockhash([*budget, *[self.desk.crank_instruction(self.feed, 2)] * count], self.link.payer.pubkey(), latest)
-            tx = Transaction([self.link.payer], message, latest)
-            sig = self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True})
-            signatures.append(sig if isinstance(sig, str) else str(tx.signatures[0]))
+        fee = self.link.rpc("getFeeForMessage", base64.b64encode(bytes(self.message(1, 0, latest))).decode(), {"commitment": "confirmed"})["value"]
+        if type(fee) is not int or fee < 0:
+            raise Refused("no fee quote")
+        self.quoted = max(FEE, fee)
+
+    def send(self, counts):
+        """One transaction for each count. All are in the book before the first one leaves. Returns how many landed, failed ones too."""
+        value = self.link.rpc("getLatestBlockhash", {"commitment": "confirmed"})["value"]
+        latest = Hash.from_string(value["blockhash"])
+        ready = [Transaction([self.link.payer], message, latest) for message in (self.message(count, number, latest) for number, count in enumerate(counts))]
+        signatures = [str(tx.signatures[0]) for tx in ready]
+        self.fees.reserve(signatures, self.quoted, value["lastValidBlockHeight"])
+        for tx, signature in zip(ready, signatures):
+            if self.link.rpc("sendTransaction", base64.b64encode(bytes(tx)).decode(), {"encoding": "base64", "skipPreflight": True}) != signature:
+                raise BudgetError("the server answered with another signature")
             time.sleep(GAP)
-        confirmed = self.confirm(signatures)
-        self.spent += FEE * confirmed
-        return confirmed
+        return self.confirm(signatures)
+
+    def keep_books(self):
+        """Settles what is final, releases what can never land, and compares the wallet. The market does not wait for it: what a busy server refuses comes later."""
+        until, self.link.waits, self.link.timeout = time.monotonic() + BOOK_SECONDS, (None,), BOOK_SECONDS
+        try:
+            info = self.link.rpc("getEpochInfo", {"commitment": "finalized"})
+            height, looked = info["blockHeight"], self.fees.pending()
+            answer = self.link.rpc("getSignatureStatuses", [s for s, _ in looked], {"searchTransactionHistory": True}) if looked else {"context": {"slot": 0}, "value": []}
+            if len(answer["value"]) != len(looked):
+                raise Refused("not an answer for each signature")
+            final = []
+            for (signature, last), status in zip(looked, answer["value"]):
+                if status is not None:
+                    self.fees.seen(signature)
+                    final += [signature] * (status.get("confirmationStatus") == "finalized")
+                elif answer["context"]["slot"] >= info["absoluteSlot"]:      # a node that is behind the height proves nothing
+                    self.fees.absent(signature, height)
+            for signature in final[:SETTLE]:
+                if time.monotonic() > until:
+                    break
+                tx = self.link.rpc("getTransaction", signature, {"commitment": "finalized", "encoding": "json", "maxSupportedTransactionVersion": 0})
+                if tx is None or tx.get("blockTime") is None or not tx.get("meta"):
+                    continue
+                if tx["transaction"]["signatures"][0] != signature:
+                    raise Refused("another transaction")
+                self.fees.settle(signature, tx["meta"]["fee"], tx["meta"]["err"] is not None, tx["slot"], tx["blockTime"])
+            self.fees.audit(self.link.rpc("getBalance", str(self.link.payer.pubkey()), {"commitment": "finalized", "minContextSlot": self.fees.audited_slot()})["value"], height)
+            self.books = "ok"
+        except (OSError, Refused, KeyError, TypeError) as error:
+            self.books = f"{type(error).__name__}: {str(error)[:200]}"
+        finally:
+            del self.link.waits, self.link.timeout
 
     def round(self):
         """Cranks until a trade would pass. Returns what a trade got before and after, and why it stopped early, if it did."""
-        today = time.strftime("%Y-%m-%d", time.gmtime())
-        if today != self.day:
-            self.day, self.spent = today, 0
+        if self.fees.fault():
+            found = self.would_pass()
+            return found, found, f"the fee book has a fault: {self.fees.fault()}"
+        self.quote()
         before = now = self.would_pass()
         turn = 0
         for _ in range(MAX_ITERATIONS):
@@ -168,9 +223,9 @@ class Operator:
             counts = [CRANKS_IN_ONE] * min(full, 8) if full > 1 else [CRANKS_IN_ONE] * full + [rest] * (rest > 0) + [1] * SINGLES
             whole = whole_refresh(lag) if now is None else None
             counts = whole or counts                                         # an open market stays open meanwhile
-            if self.spent + FEE * len(counts) > MOST_A_DAY:
+            if self.spent + self.quoted * len(counts) > MOST_A_DAY:
                 return before, self.would_pass(), "spent the most for today"
-            if balance < FLOOR + FEE * len(counts):
+            if balance < FLOOR + self.fees.totals()[1] + self.quoted * len(counts):
                 return before, self.would_pass(), "the wallet needs test SOL"
             confirmed = self.send(counts)
             if confirmed == 0:
@@ -180,6 +235,31 @@ class Operator:
                 return before, self.would_pass(), "no progress"
             turn += bool(whole) or len(counts) != counts.count(CRANKS_IN_ONE)    # the way back from a pause does not count
         return before, self.would_pass(), "max iterations reached"
+
+
+def adopt(link):
+    """What the wallet may have spent today without a book: a fee for everything that the chain shows, strangers' payments too, and for what may still come."""
+    midnight, before, count = int(time.time()) // 86400 * 86400, None, 0
+    while True:
+        page = link.rpc("getSignaturesForAddress", str(link.payer.pubkey()), {"limit": 1000, "commitment": "confirmed", **({"before": before} if before else {})})
+        today = [row for row in page if row.get("blockTime") is None or row["blockTime"] >= midnight]
+        count += len(today)
+        if len(page) < 1000 or len(today) < len(page):
+            return min(MOST_A_DAY, FEE * (count + 64))
+        before = page[-1]["signature"]
+
+
+def book(folder, fresh, link):
+    """Opens the wallet's fee book. Only a wallet that was made just now gets a new one without the owner."""
+    path, owner = folder / "fees.sqlite3", GENESIS + ":" + str(link.payer.pubkey())
+    if path.exists():
+        return Fees(path, owner, MOST_A_DAY)
+    if fresh:
+        return Fees(path, owner, MOST_A_DAY, new=True)
+    if os.environ.get("ADOPT_WALLET") != str(link.payer.pubkey()):
+        raise SystemExit("the wallet has no fee book: stop every other keeper, then set ADOPT_WALLET to its address for one start")
+    height = link.rpc("getEpochInfo", {"commitment": "finalized"})["blockHeight"]
+    return Fees(path, owner, MOST_A_DAY, new=True, carry=adopt(link), audit_from=height + 400)      # by then nothing of an older keeper can still land
 
 
 def whole_refresh(lag):
@@ -213,8 +293,11 @@ def main():
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--rounds", type=int, help="stop after so many")
     args = parser.parse_args()
+    fresh = not (args.data / "wallet.json").exists()
     link = Link(wallet(args.data))
-    operator, say = Operator(link, json.loads((HERE / "market.json").read_text())), lambda **what: print(json.dumps(what), flush=True)
+    if link.rpc("getGenesisHash") != GENESIS:
+        raise SystemExit("this is not Devnet")
+    operator, say = Operator(link, json.loads((HERE / "market.json").read_text()), book(args.data, fresh, link)), lambda **what: print(json.dumps(what), flush=True)
     say(wallet=str(link.payer.pubkey()), market=operator.names["market"])
     state = {"wallet": str(link.payer.pubkey()), "tick": time.time(), "rounds": 0, "open_after": 0, "errors": 0}
     serve(state, int(os.environ.get("PORT", "8080")))
@@ -224,11 +307,16 @@ def main():
         begun, state["tick"] = time.monotonic(), time.time()
         try:
             before, after, why = operator.round()
-            state.update(rounds=state["rounds"] + 1, open_after=state["open_after"] + (after is None), last={"before": before, "after": after, "why": why}, spent_today=operator.spent)
+            state.update(rounds=state["rounds"] + 1, open_after=state["open_after"] + (after is None), last={"before": before, "after": after, "why": why})
             wait = EVERY if why is None and after is None else 60
         except (OSError, Refused, ValueError, KeyError, struct.error) as error:
             state.update(errors=state["errors"] + 1, last_error=f"{type(error).__name__}: {str(error)[:200]}")
             wait = min(300, 2 * wait)
+        try:
+            operator.keep_books()
+        except BudgetError as error:
+            operator.books = str(error)
+        state.update(spent_today=operator.spent, fees={**operator.fees.report(), "books": operator.books})
         if time.monotonic() - told > 300 or state["rounds"] <= 3 or wait > EVERY:
             told = time.monotonic()
             say(**state)

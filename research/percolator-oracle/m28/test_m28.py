@@ -207,24 +207,29 @@ class M28(unittest.TestCase):
 class Keeper(unittest.TestCase):
     """The service that keeps the Devnet market open, without a network."""
 
-    def make(self, folder, lag=0, balance=10**9, passes=lambda sent: None, statuses=None, priced_at=None):
+    def make(self, folder, lag=0, balance=10**9, passes=lambda sent: None, statuses=None, priced_at=None, carry=0):
         sent, polls = [], []
 
         class Fake(keeper.Link):
-            slot = 10**6
+            slot, blocks = 10**6, 0
 
             def rpc(self, method, *params):
                 if method == "sendTransaction":
                     sent.append(params[0])
-                    return f"sig-{len(sent)}"
+                    return str(keeper.Transaction.from_bytes(base64.b64decode(params[0])).signatures[0])
                 if method == "getSignatureStatuses":
                     polls.append(params[0])
                     if statuses is None:
                         return {"value": [{"confirmationStatus": "confirmed", "err": None} for _ in params[0]]}
                     return {"value": statuses(params[0], len(polls))}
-                return {"getSlot": self.slot, "getLatestBlockhash": {"value": {"blockhash": "1" * 32}}, "getBalance": {"value": balance}}[method]
+                self.blocks += method == "getLatestBlockhash"
+                return {"getSlot": self.slot, "getLatestBlockhash": {"value": {"blockhash": str(keeper.Hash.from_bytes(self.blocks.to_bytes(32, "little"))), "lastValidBlockHeight": 1000}},
+                        "getBalance": {"value": balance}, "getFeeForMessage": {"value": keeper.FEE}}[method]
 
-        operator = keeper.Operator(Fake(keeper.wallet(folder)), json.loads((HERE / "keeper/market.json").read_text()))
+        self.books += 1
+        fees = keeper.Fees(folder / f"{self.books}.sqlite3", "a test", keeper.MOST_A_DAY, new=True, carry=carry)
+        self.addCleanup(fees.close)
+        operator = keeper.Operator(Fake(keeper.wallet(folder)), json.loads((HERE / "keeper/market.json").read_text()), fees)
         operator.desk.priced_at = priced_at if priced_at is not None else (lambda: Fake.slot - (lag if not sent else 0))
         operator.would_pass = lambda: passes(sent)
         return operator, sent, polls
@@ -232,7 +237,7 @@ class Keeper(unittest.TestCase):
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
-        self.folder = Path(folder.name)
+        self.folder, self.books = Path(folder.name), 0
         quiet = mock.patch.object(keeper.time, "sleep")
         quiet.start()
         self.addCleanup(quiet.stop)
@@ -278,13 +283,11 @@ class Keeper(unittest.TestCase):
         self.assertEqual(self.cranks(sent), [20] * 8 + [1] * 5)
 
     def test_it_stops_at_the_cap_and_with_an_empty_wallet(self):
-        operator, sent, _ = self.make(self.folder)
-        operator.day, operator.spent = keeper.time.strftime("%Y-%m-%d", keeper.time.gmtime()), keeper.MOST_A_DAY
+        operator, sent, _ = self.make(self.folder, carry=keeper.MOST_A_DAY)
         self.assertEqual(operator.round()[2], "spent the most for today")
         self.assertEqual(sent, [])
         self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
-        operator, sent, _ = self.make(self.folder)
-        operator.day, operator.spent = keeper.time.strftime("%Y-%m-%d", keeper.time.gmtime()), keeper.MOST_A_DAY - keeper.FEE * 3
+        operator, sent, _ = self.make(self.folder, carry=keeper.MOST_A_DAY - keeper.FEE * 3)
         self.assertEqual(operator.round()[2], "spent the most for today")
         self.assertEqual(sent, [])
         self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
@@ -302,7 +305,7 @@ class Keeper(unittest.TestCase):
         )
         self.assertEqual(operator.round()[2], "transactions did not confirm")
         self.assertEqual(len(sent), 8)
-        self.assertEqual(operator.spent, 0)
+        self.assertEqual(operator.spent, 8 * keeper.FEE)                      # nobody knows yet whether they cost their fee
         self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
 
     def test_unconfirming_rpc_stops_without_spinning_or_breaching_cap(self):
@@ -316,7 +319,7 @@ class Keeper(unittest.TestCase):
         self.assertEqual(operator.round()[2], "transactions did not confirm")
         self.assertEqual(len(sent), 8)
         self.assertEqual(len(polls), keeper.CONFIRM_POLLS)
-        self.assertEqual(operator.spent, 0)
+        self.assertEqual(operator.spent, 8 * keeper.FEE)                      # nobody knows yet whether they cost their fee
         self.assertLessEqual(operator.spent, keeper.MOST_A_DAY)
 
     def test_matured_exit_window_stops_before_sending(self):
