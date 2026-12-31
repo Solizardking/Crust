@@ -1432,11 +1432,14 @@
     {
       "contributor": "Evan7452",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1242",
-      "references": [],
+      "references": [
+        "https://github.com/Solizardking/Crust/pull/1325",
+        "https://github.com/Solizardking/Crust/issues/1242#issuecomment-8239436905"
+      ],
       "reward_sol": 0.25,
       "slot_id": "DOCS-KO-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Korean onboarding quickstart and five-minute guide translation"
     },
     {
@@ -3111,5 +3114,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-30T23:56:52Z"
+  "snapshot": "2026-12-31T00:33:29Z"
 }

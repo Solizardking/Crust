@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-30T23:56:52Z",
+  "updated_at": "2026-12-31T00:33:29Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -9583,20 +9583,22 @@
       "contributor": "Evan7452",
       "contributor_id": 299494493,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": null,
       "activated_at": "2026-12-30T23:35:40Z",
-      "accepted_at": null,
+      "accepted_at": "2026-12-31T00:33:29Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner approved one 0.25 SOL-equivalent commitment and individual activation on 2026-12-30; unpaid, not escrowed. No work deadline imposed; earned rewards do not expire. Contributor scope and star self-attestation: https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237782643. Public fork confirmed by https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237894067 and independently verified public. Zero prior active slots; no work before merged activation ledger. No payout or private wallet details requested.",
-      "claim_require_star_and_fork": true
+      "note": "Owner approved one 0.25 SOL-equivalent commitment and individual activation on 2026-12-30; unpaid, not escrowed. No work deadline imposed; earned rewards do not expire. Contributor scope and star self-attestation: https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237782643. Public fork confirmed by https://github.com/Solizardking/Crust/issues/1242#issuecomment-8237894067 and independently verified public. Zero prior active slots; no work before merged activation ledger. No payout or private wallet details requested. Owner-approved scoped machine-assisted translation acceptance at exact head 112b72cb8347e52b204eeef72d106cc7778fef0d. Both pinned English source blobs match main; 20/20 heading levels, 12/12 fenced examples, 6/6 explicit anchors and inline code preserved, local links and safety notes checked; exactly two Korean manifest entries, DCO trailer and AI disclosure recorded. Author parity gate passed; independent mechanical review scoped to the two guides, not full repository CI; hosted CI action-required. Native-speaker review pending; retain machine status. No payment; no deadline or reward changes.",
+      "claim_require_star_and_fork": true,
+      "pr_url": "https://github.com/Solizardking/Crust/pull/1325",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/issues/1242#issuecomment-8239436905"
     }
   ],
   "sync_source": "github:Solizardking/Crust"

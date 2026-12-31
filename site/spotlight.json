@@ -1,7 +1,7 @@
 {
  "schema": "crust/creator-spotlight/v1",
- "ledger_updated_at": "2026-12-30T23:56:52Z",
- "directory_snapshot": "2026-12-30T23:56:52Z",
+ "ledger_updated_at": "2026-12-31T00:33:29Z",
+ "directory_snapshot": "2026-12-31T00:33:29Z",
  "sources": {
   "canonical_live": "https://bounty.crust.trade/api/contributors",
   "fallback_snapshot": "/contributors.json",
@@ -1432,12 +1432,19 @@
     {
      "slot_id": "DOCS-KO-01",
      "title": "Korean onboarding quickstart and five-minute guide translation",
-     "status": "active",
+     "status": "accepted",
      "track": "Documentation",
      "issue": "https://github.com/Solizardking/Crust/issues/1242",
-     "accepted_at": null,
-     "evidence": "documentary",
-     "references": []
+     "accepted_at": "2026-12-31T00:33:29Z",
+     "evidence": "implementation_pr",
+     "references": [
+      "https://github.com/Solizardking/Crust/pull/1325",
+      "https://github.com/Solizardking/Crust/issues/1242#issuecomment-8239436905"
+     ],
+     "pr": {
+      "url": "https://github.com/Solizardking/Crust/pull/1325",
+      "github": "unknown"
+     }
     }
    ],
    "community_entries": []
