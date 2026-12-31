@@ -1,0 +1,95 @@
+CL-03 | Windows x86-64 | clean PR base with the CL-03 files added
+
+Base revision        017fd0d2fcf77ad5d7bbff4c9098782df2e0d649
+Compiler tree        4467c37ea2eedf34245cd89f1fc4f0cf65f2201b
+Pinned input commit  0da10870f7006baf75f5c2c35e82e911b9ebaa64
+Git                  git version 2.56.0.windows.4
+Log line endings      LF (console CRLF converted for display)
+
+$ python -B -S -V
+Python 3.11.15
+[exit 0]
+
+$ python -B -S tools/crust-client-replay/test_compare.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.004s
+
+OK
+[exit 0]
+
+$ python -B -S tools/crust-client-replay/compare.py ../cl03-tree --check
+PASS 6 ordered steps, report SHA-256 3191b4431b7a9dbae699db10d588d45d99c737a85445f92b6615700ba8c99cea
+[exit 0]
+
+$ python -B -S -V
+Python 3.12.13
+[exit 0]
+
+$ python -B -S -m compiler check tools/crust-client-replay/transition.crust
+tools\crust-client-replay\transition.crust: ok
+[exit 0]
+
+$ python -B -S -m compiler compile tools/crust-client-replay/transition.crust --target ir-json --out ../transition.ir.json
+tools\crust-client-replay\transition.crust: compiled -> ..\transition.ir.json (ir-json)
+[exit 0]
+
+Windows CLI IR SHA-256, raw      7a5502d9ef5a4e666b197080492b8478e3ed6695507be9d1b2d6d16dfd5aab77
+Windows CLI IR SHA-256, UTF-8 LF 3dd63b82cc4c0e624a3ea40715ba78305a768a37949a7d802bf31e9995b01164
+CRLF pairs in raw CLI IR         159
+
+$ python -B -S tools/crust-client-replay/test_compare.py -v
+test_changed_value_names_the_step_and_field (__main__.ComparisonTests.test_changed_value_names_the_step_and_field) ... ok
+test_duplicate_keys_are_not_collapsed (__main__.ComparisonTests.test_duplicate_keys_are_not_collapsed) ... ok
+test_exact_normalized_record_not_just_a_stable_output (__main__.ComparisonTests.test_exact_normalized_record_not_just_a_stable_output) ... ok
+test_malformed_input_reports_which_source (__main__.ComparisonTests.test_malformed_input_reports_which_source) ... ok
+test_missing_extra_or_replaced_record (__main__.ComparisonTests.test_missing_extra_or_replaced_record) ... ok
+test_normalized_output_is_fixed_utf8_lf (__main__.ComparisonTests.test_normalized_output_is_fixed_utf8_lf) ... ok
+test_pin_rejects_changed_bytes_even_when_the_values_match (__main__.ComparisonTests.test_pin_rejects_changed_bytes_even_when_the_values_match) ... ok
+test_receipt_continuity_and_final_state (__main__.ComparisonTests.test_receipt_continuity_and_final_state) ... ok
+test_reference_is_checked_separately (__main__.ComparisonTests.test_reference_is_checked_separately) ... ok
+test_reformatting_is_semantic_only (__main__.ComparisonTests.test_reformatting_is_semantic_only) ... ok
+test_rejected_step_cannot_change_balance_even_in_all_sources (__main__.ComparisonTests.test_rejected_step_cannot_change_balance_even_in_all_sources) ... ok
+test_six_records_in_execution_order (__main__.ComparisonTests.test_six_records_in_execution_order) ... ok
+test_strict_json_types_and_amount_spelling (__main__.ComparisonTests.test_strict_json_types_and_amount_spelling) ... ok
+test_swapped_equal_balance_steps_are_still_distinct (__main__.ComparisonTests.test_swapped_equal_balance_steps_are_still_distinct) ... ok
+test_unanimous_but_wrong_zero_transition (__main__.ComparisonTests.test_unanimous_but_wrong_zero_transition) ... ok
+test_wrong_role_fixture_or_extra_field (__main__.ComparisonTests.test_wrong_role_fixture_or_extra_field) ... ok
+
+----------------------------------------------------------------------
+Ran 16 tests in 0.003s
+
+OK
+[exit 0]
+
+$ python -B -S tools/crust-client-replay/compare.py ../cl03-tree --check
+PASS 6 ordered steps, report SHA-256 3191b4431b7a9dbae699db10d588d45d99c737a85445f92b6615700ba8c99cea
+[exit 0]
+
+$ python -B -S -V
+Python 3.13.14
+[exit 0]
+
+$ python -B -S tools/crust-client-replay/test_compare.py
+................
+----------------------------------------------------------------------
+Ran 16 tests in 0.003s
+
+OK
+[exit 0]
+
+$ python -B -S tools/crust-client-replay/compare.py ../cl03-tree --check
+PASS 6 ordered steps, report SHA-256 3191b4431b7a9dbae699db10d588d45d99c737a85445f92b6615700ba8c99cea
+[exit 0]
+
+Negative control, Python 3.12.13. Appended one LF to a disposable copy of
+research/crust-client/candidate-transcript.json in <changed-tree>.
+$ python -B -S tools/crust-client-replay/compare.py <changed-tree> --check
+CL-03: research/crust-client/candidate-transcript.json: SHA-256 differs from the pin for 0da10870f7006baf75f5c2c35e82e911b9ebaa64
+[exit 1]
+
+Input selection check on the PR base, Python 3.12.13. The client.py file
+in this checkout differs from the pinned #556 input. Refusal is expected.
+$ python -B -S tools/crust-client-replay/compare.py . --check
+CL-03: research/crust-client/client.py: SHA-256 differs from the pin for 0da10870f7006baf75f5c2c35e82e911b9ebaa64
+[exit 1]
