@@ -34,7 +34,7 @@ from studio.playground import check_faucet_limits, crust_reference, studio_healt
 from studio.sandbox import SandboxBusy
 from studio.service import dispatch, examples
 from studio.workbench import load_benchmarks
-from studio import gateway, hub, lab, mcp_oauth, site_agent, site_app, verification_jobs
+from studio import gateway, hub, indexer_mcp, lab, mcp_oauth, site_agent, site_app, verification_jobs
 
 BASE = Path(__file__).resolve().parent
 ROOT = BASE.parent
@@ -403,6 +403,32 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self.json(400, {"error": str(exc)})
         return self.json(405, {"error": "Method not allowed."})
 
+
+    def _index_http_get(self, path: str, query_str: str):
+        try:
+            if path == "/api/v1/index/status":
+                return self.json(200, indexer_mcp.call("crust_index_status", {}))
+            if path.startswith("/api/v1/index/blocks/"):
+                slot_str = path.split("/api/v1/index/blocks/", 1)[1]
+                if not slot_str.isdigit():
+                    return self.json(400, {"error": "slot must be a non-negative integer."})
+                return self.json(200, indexer_mcp.call("crust_index_get_block", {"slot": int(slot_str)}))
+            if path.startswith("/api/v1/index/transactions/"):
+                sig = path.split("/api/v1/index/transactions/", 1)[1]
+                return self.json(200, indexer_mcp.call("crust_index_get_transaction", {"signature": sig}))
+            if path.startswith("/api/v1/index/programs/") and path.endswith("/activity"):
+                prog = path[len("/api/v1/index/programs/"):-len("/activity")]
+                qs = parse_qs(query_str)
+                args = {"program_id": prog}
+                if "limit" in qs and qs["limit"][0].isdigit():
+                    args["limit"] = int(qs["limit"][0])
+                if "cursor" in qs:
+                    args["cursor"] = qs["cursor"][0]
+                return self.json(200, indexer_mcp.call("crust_index_get_program_activity", args))
+        except ValueError as exc:
+            return self.json(400, {"error": str(exc)})
+        return self.json(404, {"error": "Unknown index route."})
+
     def do_GET(self):
         if not self.allowed():
             return self.json(403, {"error": "Localhost host required."})
@@ -415,6 +441,8 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self._mcp_get(site)
         if path == "/api/v1/verification/jobs" or path.startswith("/api/v1/verification/jobs/"):
             return self._verification_jobs_http("GET", path)
+        if path.startswith("/api/v1/index/"):
+            return self._index_http_get(path, parsed_req.query)
         if site != "studio" and path == "/api/health":
             return self.json(200, {"status": "ok", "service": f"crust-{site}"})
         if site in ("benchmarks", "landing", "mcp", "studio") and path == "/api/benchmark-status":
