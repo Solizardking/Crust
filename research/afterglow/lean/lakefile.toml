@@ -1,0 +1,10 @@
+name = "crust_afterglow"
+version = "0.1.0"
+defaultTargets = ["CrustAfterglow", "crust-afterglow-check"]
+
+[[lean_lib]]
+name = "CrustAfterglow"
+
+[[lean_exe]]
+name = "crust-afterglow-check"
+root = "Main"

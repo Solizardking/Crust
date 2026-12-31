@@ -1,0 +1,26 @@
+[package]
+name = "crust-afterglow-reference"
+version = "0.1.0"
+edition = "2021"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+agave-bls-cert-verify = { version = "=4.5.2", features = ["agave-unstable-api"] }
+agave-votor-messages = { version = "=4.5.2", features = ["agave-unstable-api"] }
+blst = "=0.3.17"
+bincode = "1"
+hex = "0.4"
+serde_json = "1"
+solana-bls-signatures = "=4.0.2"
+solana-signer-store = "=0.1.0"
+solana-epoch-schedule = "=3.4.0"
+solana-genesis-config = { version = "=5.0.2", features = ["serde"] }
+solana-shred-version = "=3.0.1"
+solana-sha256-hasher = "3"
+solana-stake-interface = { version = "=5.1.1", features = ["bincode"] }
+solana-vote-interface = { version = "=7.4.0", features = ["bincode"] }
+solana-hash = "4"
+wincode = "0.6"
+
+[workspace]

@@ -1,0 +1,57 @@
+{
+ "what": "What the local test node said about itself over its own RPC, for comparison only. The verifier does not read this.",
+ "command": "solana-test-validator --alpenglow --slots-per-epoch 64, 127.0.0.1 only",
+ "version": {
+  "feature-set": 3542326233,
+  "solana-core": "4.5.2"
+ },
+ "genesis": "4TR1NcA9gfPg4gDCzT2kDxBjYMUiGBHArwCkQ5BeQ4oz",
+ "shred_version": 52144,
+ "epoch": {
+  "absoluteSlot": 195,
+  "blockHeight": 195,
+  "epoch": 3,
+  "slotIndex": 3,
+  "slotsInEpoch": 64,
+  "transactionCount": 0
+ },
+ "schedule": {
+  "firstNormalEpoch": 0,
+  "firstNormalSlot": 0,
+  "leaderScheduleSlotOffset": 64,
+  "slotsPerEpoch": 64,
+  "warmup": false
+ },
+ "votes": {
+  "current": [
+   {
+    "activatedStake": 1000032641732160,
+    "commission": 0,
+    "epochCredits": [
+     [
+      1,
+      16322008448,
+      0
+     ],
+     [
+      2,
+      32644015040,
+      16322008448
+     ],
+     [
+      3,
+      33664140336,
+      32644015040
+     ]
+    ],
+    "epochVoteAccount": true,
+    "inflationRewardsCommissionBps": 0,
+    "lastVote": 194,
+    "nodePubkey": "CenmkS3gpi1ncBcLyoJWFmwM2hm8m5tpvXrdqrP92Euj",
+    "rootSlot": 194,
+    "votePubkey": "94CfuXZuMgdjN5HTqZMokwUf1nZSKtSFw4B7LkChB97"
+   }
+  ],
+  "delinquent": []
+ }
+}

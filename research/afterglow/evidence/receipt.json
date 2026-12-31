@@ -1,0 +1,53 @@
+{
+ "schema": "crust/afterglow/finality/v1",
+ "protocol": "alpenglow-votor",
+ "path": "fast",
+ "anchor": {
+  "kind": "genesis-hash",
+  "genesis_hash": "4TR1NcA9gfPg4gDCzT2kDxBjYMUiGBHArwCkQ5BeQ4oz",
+  "genesis_sha256": "33574e53a41b9274209ea694a7dbf72b29423fa51b4c0ae60071a990322bcab9",
+  "genesis_bytes": 1464148
+ },
+ "cluster": {
+  "shred_version": 52144,
+  "slots_per_epoch": 64
+ },
+ "epoch": {
+  "epoch": 1,
+  "total_stake": 999999997717120,
+  "validators": 1,
+  "table_sha256": "305ea80c7c52b480244490c50b9cfb1bb3c3ea5add528c47b6d6aff291933eb3"
+ },
+ "block": {
+  "slot": 100,
+  "block_id": "7afc5ffd91a891232bc637dec82494715829b4028637ad108cf033f0e0300aee"
+ },
+ "certificates": [
+  {
+   "kind": "FinalizeFast",
+   "threshold_percent": 80,
+   "signature": "9140038cbfe34437be83157b144aa9cb14cc74fa5624cd65cc147cc4cecb2e014b40d0cf90230577c75dc578d2b1e2ae003a84c7e770ea08a6926b3cb3ffd5328e77de321c8d3685ffe8b87ece7767c730cc5dc5b9991d81e1cce064ff74b87e",
+   "bitmap": "00010001",
+   "message": "0164000000000000007afc5ffd91a891232bc637dec82494715829b4028637ad108cf033f0e0300aeeb0cb",
+   "signers": [
+    0
+   ],
+   "weight": 999999997717120
+  }
+ ],
+ "certificate_sha256": "7c90c317584fe6c38076a4a6eedd4fe6117a25eea417148344a6b2b2459468ec",
+ "source": {
+  "agave_commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+  "agave_version": "4.5.2",
+  "lean_toolchain": "leanprover/lean4:v4.36.0",
+  "lean_function": "CrustAfterglow.admit"
+ },
+ "not_shown": [
+  "that the block is one that a public network finalized: the evidence is from a local node with one validator",
+  "the ancestors of the block, and that later blocks descend from it",
+  "any account, transaction or price in the block",
+  "that the validators' BLS keys were registered with a proof of possession: genesis is trusted for that",
+  "epochs whose stake genesis does not fix",
+  "a guarantee against 20% or more faulty stake"
+ ]
+}
