@@ -1,0 +1,53 @@
+{
+  "schema": "crust/votor-lab-pins/v1",
+  "agave": {
+    "repository": "https://github.com/anza-xyz/agave",
+    "commit": "cc3309b573fc46ea7e5beece3bcfb2b455cf3599",
+    "version": "4.5.2",
+    "license": "Apache-2.0"
+  },
+  "rust": "1.100.1",
+  "lean": "4.36.0",
+  "files": {
+    "lab/agave/LICENSE": {
+      "agave_path": "LICENSE",
+      "sha256": "048838ecab23173fe6db9b3a4f5d9e2f5480b8692dfca556fed4aa039ca06bc8"
+    },
+    "lab/agave/common.rs": {
+      "agave_path": "votor/src/common.rs",
+      "sha256": "d50fd8012dcfae408af24a9afc54bfeacd9e6d10dddd77ac3fc8ccd15bfbdf88"
+    },
+    "lab/agave/first_vote_filter.rs": {
+      "agave_path": "bls-sigverify/src/vote_pool.rs",
+      "sha256": "fae049c7e102afc1ca1238c24b3d5d547dacbd183f02a2a75a9e12275679a1b2"
+    },
+    "lab/agave/parent_ready_tracker.rs": {
+      "agave_path": "votor/src/consensus_pool/parent_ready_tracker.rs",
+      "sha256": "e4beb24475564ffcd88647e9e94f738b6452f51af8246a46083300ee06c9cd50"
+    },
+    "lab/agave/slot_stake_counters.rs": {
+      "agave_path": "votor/src/consensus_pool/slot_stake_counters.rs",
+      "sha256": "8adab9068ec0efa751b509064bdcd49fbd5d9e3396b4747df8d4b1411f5accf4"
+    },
+    "lab/agave/stats.rs": {
+      "agave_path": "votor/src/consensus_pool/stats.rs",
+      "sha256": "b035edc93382d15f7fdab4dde84d3b6cba3a573bd8f34ea5cd176a1bf9e00725"
+    },
+    "lab/agave/vote_history.rs": {
+      "agave_path": "votor/src/vote_history.rs",
+      "sha256": "f3e74997771e50393f6491ec3ded8545705c42f9348f49948ba6a042e1e64c59"
+    },
+    "lab/agave/vote_history_storage.rs": {
+      "agave_path": "votor/src/vote_history_storage.rs",
+      "sha256": "b535010d18760ab29d535f94d917cf00fddc0d0ed99e90fabb2c0c7477bc9c35"
+    }
+  },
+  "retold_by_hand": {
+    "votor/src/event_handler.rs": "a2b621af4f60901ac0c704065d19d27e9bb13e2f96a1adea36bd854138b6f8a2",
+    "votor/src/consensus_pool.rs": "2b4b0bf192464fde8245d06c6c8d15647a1e4ab088c580f375899131272d88c0",
+    "votor/src/consensus_pool/vote_pool.rs": "6d400ee201c6a91be097c30f8c7361ebef64db293534db9e79fd94d2714a7523",
+    "votor/src/consensus_pool_service.rs": "bb7c139198a19e9816f9326c3d4b044a0997acbe17fa2871883eeb7b51988639",
+    "votor/src/timer_manager/timers.rs": "585687329a06815d870fb4434047d05155a988dac94042b84e0fef471145ccca",
+    "runtime/src/block_component_processor.rs": "c39366ae69dbfe5f8763af5e4378629727587a157b21c15e51de1b2fcd48ccf2"
+  }
+}
