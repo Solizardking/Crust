@@ -35,6 +35,7 @@ from crust_das.schema import AccountChangeEvent
 from crust_das.verifier import TrustedCheckpointPolicy, verify_receipt as verify_das_receipt
 
 from crust_privacy.schema import U64_MAX
+from crust_privacy import statements
 from crust_privacy.state import DurablePrivacyJournal, InMemoryPrivacyState
 from crust_privacy.statements import (
     PrivateBalanceWitness,
@@ -325,11 +326,21 @@ class TestNegativeControls(unittest.TestCase):
         cp = TrustedCheckpointPolicy.for_checkpoint(sealed, "localnet", require_complete_coverage=True)
         self.assertIsNone(answer["result"])
         self.assertTrue(verify_das_receipt(answer["receipt"], None, cp).ok)
+        scoped = dataclasses.replace(pol, allowed_assets=frozenset({missing}))
         made = prove_scoped_asset_membership(
             asset_id=missing, das_receipt=answer["receipt"], das_result=None, trusted_checkpoint=cp,
-            policy=dataclasses.replace(pol, allowed_assets=frozenset({missing})),
+            policy=scoped,
             challenge="chal-synthetic-absent-001", now_ts=fx["now_ts"], expires_at=fx["expires_at"])
         self.assertFalse(made["result"]["admitted"])
+        # Nor does a receipt that claims it anyway, with every digest right.
+        claimed = statements._finalize_receipt(
+            statement_type="scoped_asset_membership", policy=scoped,
+            checkpoint={k: v for k, v in made["checkpoint"].items()}, challenge=made["challenge"],
+            public_inputs={**made["public_inputs"], "membership_verified": True}, admitted=True, code="OK_ADMITTED",
+            reason="claimed", issued_at=fx["now_ts"], expires_at=fx["expires_at"])
+        vr = verify_privacy_receipt(claimed, trusted_checkpoint=cp, trusted_policy=scoped, now_ts=fx["now_ts"],
+                                    das_evidence_bundle=(answer["receipt"], None))
+        self.assertEqual(vr.code, "ERR_ASSET_MISMATCH", vr.reason)
 
 
 if __name__ == "__main__":
