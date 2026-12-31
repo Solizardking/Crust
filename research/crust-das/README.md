@@ -20,10 +20,10 @@ Helius RPC/API or any hosted provider as a source of truth**.
 - `SPEC-COVERAGE.json` — Machine-readable method, parameter, asset-kind, extension, and upstream-pin manifest.
 - `TRUST-MODEL.md` — Separated inclusion, completeness, source-authenticity, and finality guarantees.
 - `crust_das/` — Core Python package: `schema.py`, `decoders.py`, `merkle.py`, `projection.py`, `query.py`, `event_log.py`, `index_store.py`, `verifier.py`, `reference.py`, `rpc_server.py`, `sdk_client.py`.
-- `lean/` — Lean 4.36.0 formal model (`CrustDas/Model.lean`, `CrustDas/TreeSize.lean`, `CrustDas/CheckAxioms.lean`, 16 kernel-checked theorems).
+- `lean/` — Lean 4.36.0 formal model (`CrustDas/Model.lean`, `CrustDas/TreeSize.lean`, `CrustDas/Consistency.lean`, `CrustDas/CheckAxioms.lean`, 19 kernel-checked theorems).
 - `fixtures/` — Immutable local fixtures (`synthetic_lifecycle.json`, `local_agave_fixture.json` captured from local Agave 4.3.2, `openrpc_method_vectors.json`, `FIXTURE-MANIFEST.json`).
 - `tests/` — Comprehensive offline test suite covering layouts, malicious TLVs, ordering/gaps/forks/tombstones/crash-injection vs reference, query negatives, fixture hash verification, Lean kernel check, JSON-RPC + SDK quotas and fallback badge policy.
-- `replay.py` — Deterministic offline replay & receipt generator (`receipt-v2.json`; `receipt.json` is the first version's, kept as it was).
+- `replay.py` — Deterministic offline replay & receipt generator (`receipt-v3.json`; `receipt.json` and `receipt-v2.json` are from earlier versions, kept as they were).
 - `spl-compare/` — The decoder against the published SPL crates on 400,000 generated accounts.
 
 ## Quickstart & Independent Replay
@@ -72,11 +72,16 @@ accounts were refused:
 | A multisig, an account not yet initialized, or a conflicting event was written to the journal and then refused, so that the journal could never be replayed again. | Such accounts are kept as `unsupported_layout`; a refused event never reaches the journal. |
 | Two rooted blocks in one slot, a checkpoint slot older than its accounts or than the last checkpoint, and an index reopened under a higher trust level were accepted. | All refused. |
 | An unknown mint showed supply 0 and 0 decimals. | `null`. |
+| Every proof of a list held even if an account had no entry in the owner or mint index at all. Lean: `range_checks_do_not_see_a_missing_entry`. | Sealing compares both indexes with all the accounts and refuses. `crust_das/audit.py` does the same from the raw accounts, for anybody who has them. A list is accepted as complete only under a policy that says this was done (`checkpoint_indexes_checked`); otherwise `INDEX_NOT_CHECKED`. |
 
 Still open: the captured local-Agave fixture repeats each block's own hash as its parent's
 (`unlinked_slots` lists them), so nothing shows that its blocks are on one chain, and its
-`complete_domain` covers only the accounts that were captured. `replay_idempotent` in `Model.lean` says only
-that a value equals itself; replay is checked by the tests, not by that theorem.
+`complete_domain` covers only the accounts that were captured.
+
+`replay_idempotent` in `Model.lean` says only that a value equals itself. `replay_again_changes_nothing` in
+`Consistency.lean` is the statement one would expect from the name: after a journal was taken, all of it or any part
+of it in any order changes nothing. It is about the Lean model of the fold; that the Python code does the same is
+tested, not proved.
 
 ## AI Disclosure
 

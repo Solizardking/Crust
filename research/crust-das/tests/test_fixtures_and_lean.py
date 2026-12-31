@@ -58,7 +58,7 @@ class TestFixturesAndLean(unittest.TestCase):
         )
         self.assertEqual(ax.returncode, 0, f"CheckAxioms failed:\n{ax.stdout}\n{ax.stderr}")
         theorem_lines = [ln.strip() for ln in ax.stdout.splitlines() if ln.strip().startswith("'CrustDas.")]
-        self.assertEqual(len(theorem_lines), 16)
+        self.assertEqual(len(theorem_lines), 19)
         for ln in theorem_lines:
             self.assertNotIn("sorryAx", ln, f"Theorem uses sorryAx: {ln}")
             if "depends on axioms: [" in ln:

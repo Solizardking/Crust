@@ -57,6 +57,7 @@ class TestQueriesProofsAndRpc(unittest.TestCase):
             index_root=self.cp.index_root,
             checkpoint_trust_level="fixture_replay",
             checkpoint_complete=True,
+            checkpoint_indexes_checked=True,
             min_trust_level="fixture_replay",
             max_slot_lag=10,
             current_reference_slot=self.cp.slot + 2,

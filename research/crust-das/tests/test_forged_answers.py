@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import copy
+from dataclasses import replace
 import hashlib
 import json
 from pathlib import Path
@@ -15,7 +16,8 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from crust_das.index_store import DasIndexStore
+from crust_das.audit import AuditError, audit_checkpoint
+from crust_das.index_store import DasIndexStore, IndexConflictError
 from crust_das.merkle import SortedMerkleTree, verify_inclusion, verify_nonmembership, verify_prefix_range
 from crust_das.rpc_server import DasRpcHandler
 from crust_das.schema import (
@@ -233,10 +235,54 @@ class TestForgedAnswers(unittest.TestCase):
         entry["amount"] = 10**12
         self.index.store._conn.execute("UPDATE idx_owner_assets SET entry_json=? WHERE asset_id=?", (canonical_json_bytes(entry).decode(), key("alice 3")))
         self.index.store._conn.commit()
+        with self.assertRaisesRegex(IndexConflictError, "the owner index is not what the accounts say"):
+            self.index.seal()
+        self.index.store._check_indexes = lambda *_: None           # a server that seals it all the same
         self.index.seal()
         got = self.index.client.query_verified("getTokenAccounts", {"ownerAddress": key("alice")}, self.index.policy)
         self.assertFalse(got.verified)
         self.assertIn("not what its committed row says", got.verification_reason)
+
+    def test_an_account_that_is_in_no_index(self) -> None:
+        """The case that no receipt can show: every proof holds, and an account of alice is on no page."""
+        rows = self.index.store.primary_rows()
+        self.assertEqual(audit_checkpoint(rows, self.index.checkpoint).index_root, self.index.checkpoint.index_root)
+        for table, column in (("idx_owner_assets", "asset_id"), ("idx_mint_accounts", "account_pubkey")):
+            self.index.store._conn.execute(f"DELETE FROM {table} WHERE {column}=?", (key("alice 3"),))
+        self.index.store._conn.commit()
+        with self.assertRaises(IndexConflictError):
+            self.index.seal()
+        self.index.store._check_indexes = lambda *_: None
+        self.index.seal()
+        with self.assertRaisesRegex(AuditError, "owner_index_root is not the one"):
+            audit_checkpoint(rows, self.index.checkpoint)
+        for method, params in (("getTokenAccounts", {"ownerAddress": key("alice")}), ("getTokenAccounts", {"mintAddress": key("mint")}),
+                               ("getAssetsByOwner", {"ownerAddress": key("alice")})):
+            for said in (None, False):
+                policy = replace(self.index.policy, checkpoint_indexes_checked=said)
+                got = self.index.client.query_verified(method, params, policy)
+                self.assertFalse(got.verified)
+                self.assertIn("INDEX_NOT_CHECKED", got.verification_reason)
+                result, receipt = self.index.ask(method, params)
+                loose = verify_receipt(receipt, result, replace(policy, require_complete_coverage=False), request=(method, params))
+                self.assertTrue(loose.ok, loose.reason)
+                self.assertFalse(loose.verified_claims["query_completeness_verified"])
+        one = self.index.client.query_verified("getAsset", {"id": key("alice 3")}, replace(self.index.policy, checkpoint_indexes_checked=None))
+        self.assertTrue(one.verified)                               # one account needs no index
+
+    def test_an_audit_believes_no_row(self) -> None:
+        rows, checkpoint = self.index.store.primary_rows(), self.index.checkpoint
+        at = next(n for n, (row, _) in enumerate(rows) if row["pubkey"] == key("alice 3"))
+        for why, changed in (("another amount", ({**rows[at][0], "decoded": {**rows[at][0]["decoded"], "amount": 8}}, rows[at][1])),
+                             ("not a token account", ({**rows[at][0], "asset_kind": "unsupported_layout", "decoded": None}, rows[at][1])),
+                             ("other bytes", (rows[at][0], rows[at - 1][1]))):
+            with self.assertRaises(AuditError, msg=why):
+                audit_checkpoint([*rows[:at], changed, *rows[at + 1:]], checkpoint)
+        for why, some in (("one left out", rows[:at] + rows[at + 1:]), ("one twice", [*rows, rows[at]])):
+            with self.assertRaises(AuditError, msg=why):
+                audit_checkpoint(some, checkpoint)
+        with self.assertRaises(AuditError):
+            audit_checkpoint(rows, replace(checkpoint, slot=checkpoint.slot + 1))
 
     def test_committed_fields_that_its_bytes_do_not_say(self) -> None:
         """The indexer decoded wrongly, or lied, before it sealed the checkpoint."""
