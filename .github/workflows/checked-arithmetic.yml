@@ -1,0 +1,82 @@
+name: Checked arithmetic differential
+# Recurring Linux+macOS differential for the SVMN-0334 portable checked
+# arithmetic harness (SVMN-B03, PR #411). Regenerates the deterministic
+# corpus, then checks the Python big-integer oracle, the independent
+# width-masking verifier and the Rust checked_add/checked_sub runner
+# (debug + release) against the note's pinned canonical hashes, plus the
+# fail-closed negative control. Host-build evidence only; no SBF claim.
+on:
+  pull_request:
+    paths: ['svm-notes/notes/svmn-0334-portable-checked-arithmetic/**', '.github/workflows/checked-arithmetic.yml']
+  push:
+    branches: [main]
+    paths: ['svm-notes/notes/svmn-0334-portable-checked-arithmetic/**', '.github/workflows/checked-arithmetic.yml']
+  schedule:
+    - cron: '23 6 * * 1'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: checked-arithmetic-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  differential:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: svm-notes/notes/svmn-0334-portable-checked-arithmetic
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31
+        with:
+          toolchain: "1.97.1"
+      - name: Regenerate the corpus and check its pinned hash
+        run: |
+          set -euo pipefail
+          python3 gen_corpus.py corpus.csv
+          python3 - <<'PY'
+          import hashlib
+          h = hashlib.sha256(open('corpus.csv', 'rb').read()).hexdigest()
+          assert h == '4958914a15b04cb23768355e1f699543a3695435e6ca3896644424348751d304', h
+          print('corpus sha256 OK:', h)
+          PY
+      - name: Independent Python verifier (any mismatch fails the job)
+        run: python3 verify.py corpus.csv
+      - name: Rust runner, debug and release, canonical output hash pinned
+        run: |
+          set -euo pipefail
+          rustc --edition 2021 -C debug-assertions=on -o runner-debug runner.rs
+          ./runner-debug corpus.csv out-debug.csv
+          rustc --edition 2021 -O -o runner-release runner.rs
+          ./runner-release corpus.csv out-release.csv
+          python3 - <<'PY'
+          import hashlib
+          want = '2c8830c17ebb8567cd316f79697712de1e8f4fac5dfbbb7e2377d722743fd334'
+          for name in ('out-debug.csv', 'out-release.csv'):
+              h = hashlib.sha256(open(name, 'rb').read()).hexdigest()
+              assert h == want, (name, h)
+              print(name, 'sha256 OK:', h)
+          PY
+      - name: Negative control must fail closed (corrupted corpus rejected)
+        run: |
+          set -euo pipefail
+          sed '2s/.*/u8,add,0,0,999/' corpus.csv > corpus-bad.csv
+          if python3 verify.py corpus-bad.csv; then
+            echo 'verify.py accepted a corrupted corpus' >&2
+            exit 1
+          fi
+          if ./runner-debug corpus-bad.csv out-bad.csv; then
+            echo 'runner accepted a corrupted corpus' >&2
+            exit 1
+          fi
+          echo 'negative control rejected by both verifiers, as required'
