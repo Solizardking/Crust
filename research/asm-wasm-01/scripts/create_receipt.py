@@ -35,7 +35,7 @@ def main():
         "source_blob_sha1": "7859ef5d75ea933b4526c7547540d24bd22b00d1",
         "artifact_count": len(files),
         "artifacts": files,
-        "receipt_note": "The receipt excludes itself, generated live logs, expanded per-case JSONL files, and the generated vector corpus. The full raw JSONL payloads are preserved in evidence/raw-differential-logs.tar.xz; the build regenerates vectors and expanded logs, then verifies the complete comparison matrix. Every listed deliverable path is checked against its SHA-256 digest by the test suite and standalone verifier."
+        "receipt_note": "The receipt excludes itself, the generated live test log, expanded per-case JSONL files, and the generated vector corpus. The expanded JSONL logs are generated under results/ by the reproducible build and are not committed as prebuilt files or stored in a separate archive. The build regenerates vectors and expanded logs, then verifies the complete comparison matrix. Every listed deliverable path is checked against its SHA-256 digest by the test suite and standalone verifier."
     }
     (ROOT / "results/deterministic-receipt.json").write_text(json.dumps(body, sort_keys=True, indent=2) + "\n", encoding="utf-8")
 
