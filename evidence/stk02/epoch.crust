@@ -1,0 +1,18 @@
+// Teaching model only. A position has a single activation and optional exit.
+// Entry and exit are the epochs in which the requests were made.
+fn earns(entry: u64, exiting: bool, exit_epoch: u64, epoch: u64) -> bool {
+    if epoch <= entry {
+        false
+    } else {
+        if exiting { epoch <= exit_epoch } else { true }
+    }
+}
+
+fn released(exiting: bool, exit_epoch: u64, epoch: u64) -> bool {
+    if exiting { epoch > exit_epoch } else { false }
+}
+
+// Exactly one fictional unit per complete ten, with no intermediate product.
+fn credit(principal: u64) -> u64 {
+    principal / 10
+}
