@@ -125,6 +125,24 @@ The second picture is [`usdc_checkout.crust`](chains/demos/usdc_checkout.crust),
 
 </details>
 
+<a id="shipped-or-research"></a>
+
+**What is ready, and what is research:**
+
+| Part | State | Start here |
+| --- | --- | --- |
+| Compiler, program prover, IDL and clients | **Developer preview.** Use it locally and on test networks | [Quickstart](#quickstart) |
+| Python and TypeScript SDK | **Developer preview,** from an install or a checkout. Not on PyPI or npm | [SDK](sdk/README.md) |
+| Studio and the MCP server | **Live.** They compile, prove and read. They hold no wallet | [studio.crust.trade](https://studio.crust.trade), `https://crust.trade/mcp` |
+| Ports of Solana programs | **Research.** Each one is replayed beside the original on listed cases | [Solana protocols](docs/solana-protocols.md) |
+| AMM | **Test network.** One pool with test tokens on Devnet | [amm.crust.trade](https://amm.crust.trade) |
+| Percolator markets and price checks | **Research.** One test market on Devnet. No market is open for real funds | [Milestones](research/percolator-oracle/MILESTONE-LEDGER.md), [percolator.crust.trade](https://percolator.crust.trade) |
+| Validator | **Research.** It replays saved blocks from a private test chain offline. It does not join a network, and it does not vote | [Evidence](research/VALIDATOR-EVIDENCE.md), [block replay](research/cv17/README.md) |
+| Reading and checking chain data (DAS) | **Research,** offline | [crustDAS](research/crust-das/README.md) |
+| Proof passports | **Live to read.** A card records which proof was checked. It is not an audit | [Passports](docs/passport-cards.md) |
+
+Nothing here is ready for real funds on Mainnet, and nothing here votes.
+
 ## Crust Model Check
 
 Run [Crust Model Check](https://github.com/marketplace/actions/crust-model-check) on each pull request. Save this as `.github/workflows/crust.yml` and point `spec` at your file:
