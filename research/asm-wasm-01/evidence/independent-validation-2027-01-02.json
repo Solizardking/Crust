@@ -1,0 +1,118 @@
+{
+  "schema": "crust-independent-validation/v3",
+  "date": "2027-01-02",
+  "repository": "Solizardking/Crust",
+  "pull_request": 1435,
+  "environment": {
+    "os": "Debian GNU/Linux 13 (Trixie)",
+    "platform": "linux-x86_64",
+    "engine": "Docker Desktop",
+    "llvm_debian_package_version": "1:17.0.6-22+b2",
+    "python_minimal_package_version": "3.13.5-2+deb13u4",
+    "python_minimal_package_sha256": "d86fb415db31273c8d98b42088c070b55094fa0bedb5d2daf34101195b78cf23",
+    "node": "v22.16.0",
+    "binutils": "2.44",
+    "bash": "5.2.37"
+  },
+  "toolchain_lock": {
+    "status": "all_exact_version_and_sha256_checks_passed",
+    "tools_total": 9,
+    "tools_passed": 9,
+    "sha256": "c4cc660026a206cfb9d9367ab545084899515fa1243d7d63be4e44bc815e3cef",
+    "revised_llvm_version": "17.0.6",
+    "wasm_targets_present": [
+      "wasm32",
+      "wasm64"
+    ],
+    "binaries": {
+      "python3": "17b78e0a93175e86f9ac03141924fd7a7f0c0c52e66b34bfa0de20ffef989df1",
+      "clang": "cbc21c059b30b7396e6f30929b3b201557d8604c1da2f69899148ac3b2251dc7",
+      "wasm-ld": "1ee7b6efe506f0f97d9ebf76b978945f18cf2e76f58d825584eea4339848ac62",
+      "node": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d",
+      "llvm-objdump": "e1151e61df18b7dbff5b65ac3931c25c45ac6b02432e9c5b9615c60533d3a2ec",
+      "objdump": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f",
+      "nm": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1",
+      "readelf": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de",
+      "bash": "223fe8564b60636bc738b6178d3ba9a50ef7d791266b0efae6363bb716e4c47f"
+    }
+  },
+  "official_build": {
+    "command": "cd research/asm-wasm-01 && ./build.sh",
+    "status": "passed",
+    "exit_code": 0,
+    "build_complete_marker": true
+  },
+  "vectors": {
+    "fixed": 20,
+    "deterministic_pseudorandom": 8192,
+    "total": 8212,
+    "parameter_permutations": 6,
+    "seed_hex": "0xa5c31d42e987b60f"
+  },
+  "differential": {
+    "native_vs_interpreter": {
+      "comparisons": 49272,
+      "mismatches": 0
+    },
+    "wasm_vs_interpreter": {
+      "comparisons": 49272,
+      "mismatches": 0
+    },
+    "total_comparisons": 98544,
+    "total_mismatches": 0
+  },
+  "artifact_inspection": {
+    "wasm_imports": 0,
+    "wasm_exports": [
+      "memory",
+      "checked_debit_bae",
+      "checked_debit_bea",
+      "checked_debit_abe",
+      "checked_debit_aeb",
+      "checked_debit_eba",
+      "checked_debit_eab"
+    ],
+    "native_elf": "ELF64 x86-64",
+    "native_expected_exports": 6,
+    "native_undefined_dynamic_symbols": 0,
+    "unsigned_underflow_branch": "jb"
+  },
+  "package_tests": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "reproducibility": {
+    "clean_builds": 2,
+    "compared_outputs": 11,
+    "all_identical": true,
+    "differences": []
+  },
+  "receipt": {
+    "verified_file_hashes": 45,
+    "status": "passed"
+  },
+  "maintainer_replay": "pending",
+  "hosted_ci": "not_claimed_as_passed",
+  "arm64": "not_run",
+  "maintainer_approval_of_revised_toolchain_lock": "pending",
+  "raw_logs": {
+    "native_differential_jsonl": {
+      "path": "research/asm-wasm-01/results/native-differential.jsonl",
+      "records": 49272,
+      "sha256": "2cbd0c1149a51a6dcb376c76615560599b6cd44f6d6b2c4c5c802cb2d6f7de51"
+    },
+    "wasm_differential_jsonl": {
+      "path": "research/asm-wasm-01/results/wasm-differential.jsonl",
+      "records": 49272,
+      "sha256": "2cbd0c1149a51a6dcb376c76615560599b6cd44f6d6b2c4c5c802cb2d6f7de51"
+    },
+    "deterministic_receipt": {
+      "path": "research/asm-wasm-01/results/deterministic-receipt.json"
+    }
+  },
+  "tested_base_commit": "468f49aa69274be0fed56e4774276e7ad14692fc",
+  "validation_scope": "Official build executed against the local working tree containing the proposed PR changes; this base commit alone was not tested in isolation."
+}

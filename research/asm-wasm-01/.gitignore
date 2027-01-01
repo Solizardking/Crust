@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+/results/*
+!/results/
+!/results/native-differential.jsonl
+!/results/wasm-differential.jsonl
+!/results/deterministic-receipt.json
+/native/*.o
+/native/*.so
+/wasm/*.wasm
