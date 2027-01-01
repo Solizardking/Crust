@@ -80,7 +80,7 @@ class NoRedirect(urllib.request.HTTPRedirectHandler):
 class Rpc:
     """The few read methods the observer needs, at a limited rate."""
 
-    def __init__(self, url, rate=RATE, tatum_key=None):
+    def __init__(self, url, rate=RATE, tatum_key=None, fallback_url=None, primary_retry_seconds=300):
         where = urllib.parse.urlsplit(url)
         if tatum_key and url != TATUM_DEVNET_RPC:
             raise Refused("Tatum credential requires the official devnet endpoint")
@@ -89,10 +89,29 @@ class Rpc:
         self.local = where.hostname in ("127.0.0.1", "localhost", "::1")
         if where.scheme != "https" and not self.local:
             raise Refused("the RPC address must use https")
+        self.fallback_url = None
+        self._fallback_name = None
+        if fallback_url and fallback_url != url:
+            fb = urllib.parse.urlsplit(fallback_url)
+            fb_local = fb.hostname in ("127.0.0.1", "localhost", "::1")
+            if fb.scheme != "https" and not fb_local:
+                raise Refused("the fallback RPC address must use https")
+            self.fallback_url = fallback_url
+            self._fallback_name = fb.hostname if fallback_url == PUBLIC else "a fallback server set by the operator"
         # Another server's address can contain an access key, so it is never shown or logged.
-        self.url, self.name = url, where.hostname if url == PUBLIC else "a server set by the operator"
+        self.url = url
+        self._primary_name = where.hostname if url == PUBLIC else "a server set by the operator"
+        self.primary_error = None
+        self._fallback_until = 0.0
+        self._primary_retry_seconds = max(1, int(primary_retry_seconds))
         self.most = self.rate = rate
         self.lock, self.next, self.pause = threading.Lock(), {}, 0.0
+
+    @property
+    def name(self):
+        if self.fallback_url and self.primary_error and time.monotonic() < self._fallback_until:
+            return f"{self._fallback_name} (fallback; primary {self.primary_error})"
+        return self._primary_name
 
     def _wait(self, method):
         """Each method has its own rate. A short pause between two rounds is made up."""
@@ -103,29 +122,47 @@ class Rpc:
         if at > now:
             time.sleep(at - now)
 
+    def _request(self, target_url, body, use_tatum_key):
+        headers = {"Content-Type": "application/json", "User-Agent": "crust-observer"}
+        if use_tatum_key and self.tatum_key:
+            headers["x-api-key"] = self.tatum_key
+        request = urllib.request.Request(target_url, body, headers)
+        open_request = self.opener.open if (use_tatum_key and self.opener) else urllib.request.urlopen
+        with open_request(request, timeout=20) as reply:
+            return json.load(reply)
+
     def __call__(self, method, *params):
         if method not in METHODS:
             raise ValueError(f"{method} is not allowed")
         body = json.dumps({"jsonrpc": "2.0", "id": 1, "method": method, "params": params}).encode()
         for attempt in range(6):
             self._wait(method)
+            now = time.monotonic()
+            using_fallback = bool(self.fallback_url and now < self._fallback_until)
+            target_url = self.fallback_url if using_fallback else self.url
             try:
-                headers = {"Content-Type": "application/json", "User-Agent": "crust-observer"}
-                if self.tatum_key:
-                    headers["x-api-key"] = self.tatum_key
-                request = urllib.request.Request(self.url, body, headers)
-                open_request = self.opener.open if self.opener else urllib.request.urlopen
-                with open_request(request, timeout=20) as reply:
-                    answer = json.load(reply)
+                answer = self._request(target_url, body, use_tatum_key=not using_fallback)
                 if "error" not in answer:
                     with self.lock:
-                        self.rate = min(self.rate * 1.0005, self.most)
+                        if not using_fallback and self.primary_error is not None:
+                            self.primary_error = None
+                            self._fallback_until = 0.0
+                        cap = min(self.most, 2.0) if (using_fallback and target_url == PUBLIC) else self.most
+                        self.rate = min(self.rate * 1.0005, cap)
                     return answer["result"]
-                problem, wait = (f"{method}: provider RPC error" if self.tatum_key else f"{method}: {answer['error']}"), 1
+                problem, wait = (f"{method}: provider RPC error" if (not using_fallback and self.tatum_key) else f"{method}: {answer['error']}"), 1
             except urllib.error.HTTPError as e:
                 after = e.headers.get("Retry-After", "")
                 problem, wait = f"{method}: HTTP {e.code}", min(int(after), 60) if after.isdigit() else 2 ** attempt
                 e.close()
+                if not using_fallback and self.fallback_url and e.code in (402, 403):
+                    with self.lock:
+                        self.primary_error = problem
+                        self._fallback_until = time.monotonic() + self._primary_retry_seconds
+                        if self.fallback_url == PUBLIC:
+                            self.rate = min(self.rate, 2.0)
+                    log.warning("primary RPC returned HTTP %d; failing over to %s for %d s", e.code, self._fallback_name, self._primary_retry_seconds)
+                    continue
                 if e.code == 429:           # nobody asks again before the server's time is over
                     with self.lock:
                         if self.pause < time.monotonic():       # one refusal, not every request under way
@@ -469,7 +506,10 @@ def main():
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(message)s")
     provider_key = os.environ.get("OBSERVER_TATUM_API_KEY")
     url = TATUM_DEVNET_RPC if provider_key else os.environ.get("OBSERVER_RPC_URL", PUBLIC)
-    startup = StartupStatus(Rpc(url, args.rate, tatum_key=provider_key))
+    fallback_url = os.environ.get("OBSERVER_FALLBACK_RPC_URL") or (
+        PUBLIC if os.environ.get("OBSERVER_FALLBACK_TO_PUBLIC") == "1" else None
+    )
+    startup = StartupStatus(Rpc(url, args.rate, tatum_key=provider_key, fallback_url=fallback_url))
     server = serve(startup, args.bind, args.port)
     for name in (signal.SIGTERM, signal.SIGINT):
         signal.signal(name, lambda *_: startup.stop.set())
