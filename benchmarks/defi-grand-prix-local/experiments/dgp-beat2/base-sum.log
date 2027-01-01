@@ -1,0 +1,35 @@
+== spl_transfer
+  crust      elf=   1528 pass=7/7 succ=3/3 refuse=4/4 primary_cu=1181 (1181-1181, n=3) all_ok_cu=1181 refusal_cu=82.25 (69-95)
+  anchor     elf=  79608 pass=7/7 succ=3/3 refuse=4/4 primary_cu=3053 (3053-3053, n=3) all_ok_cu=3053 refusal_cu=3023.5 (2918-3149)
+  native     elf=  24480 pass=7/7 succ=3/3 refuse=4/4 primary_cu=4910 (4910-4910, n=3) all_ok_cu=4910 refusal_cu=4004.25 (3210-4790)
+  pinocchio  elf=  10512 pass=7/7 succ=3/3 refuse=4/4 primary_cu=1247 (1247-1247, n=3) all_ok_cu=1247 refusal_cu=746.5 (120-1367)
+  rootbit    elf=   1584 pass=7/7 succ=3/3 refuse=4/4 primary_cu=1179 (1179-1179, n=3) all_ok_cu=1179 refusal_cu=684.75 (78-1299)
+  rattle     elf=  11024 pass=7/7 succ=3/3 refuse=4/4 primary_cu=2162 (2162-2162, n=3) all_ok_cu=2162 refusal_cu=1431.5 (577-2283)
+== escrow
+  crust      elf=   4656 pass=9/9 succ=4/4 refuse=5/5 primary_cu=133 (131-135, n=2) all_ok_cu=701.5 refusal_cu=76.2 (39-95)
+  anchor     elf= 131768 pass=9/9 succ=4/4 refuse=5/5 primary_cu=2198.5 (2118-2279, n=2) all_ok_cu=3348.25 refusal_cu=3832.8 (3401-4223)
+  native     elf=  22088 pass=9/9 succ=4/4 refuse=5/5 primary_cu=1149 (1130-1168, n=2) all_ok_cu=1930 refusal_cu=1001.2 (978-1025)
+  pinocchio  elf=  12088 pass=9/9 succ=4/4 refuse=5/5 primary_cu=152.5 (144-161, n=2) all_ok_cu=718.75 refusal_cu=113.2 (105-125)
+  rootbit: not run
+  rattle     elf=  14848 pass=9/9 succ=4/4 refuse=5/5 primary_cu=1453.5 (1443-1464, n=2) all_ok_cu=1757.75 refusal_cu=512.6 (503-529)
+== vesting
+  crust      elf=   2776 pass=12/12 succ=8/8 refuse=4/4 primary_cu=101.43 (88-135, n=7) all_ok_cu=97.88 refusal_cu=56.25 (35-77)
+  anchor     elf= 108680 pass=12/12 succ=8/8 refuse=4/4 primary_cu=2098.71 (2043-2238, n=7) all_ok_cu=2169.75 refusal_cu=3396.75 (3083-3811)
+  native     elf=  21232 pass=12/12 succ=8/8 refuse=4/4 primary_cu=815.57 (765-942, n=7) all_ok_cu=807.75 refusal_cu=708 (689-733)
+  pinocchio  elf=  11824 pass=12/12 succ=8/8 refuse=4/4 primary_cu=168.57 (118-295, n=7) all_ok_cu=159.88 refusal_cu=92.5 (79-110)
+  rootbit    elf=   2880 pass=12/12 succ=8/8 refuse=4/4 primary_cu=111 (95-151, n=7) all_ok_cu=107 refusal_cu=58 (43-82)
+  rattle     elf=  12968 pass=12/12 succ=8/8 refuse=4/4 primary_cu=433.29 (415-479, n=7) all_ok_cu=429.62 refusal_cu=367.75 (355-393)
+== staking
+  crust      elf=   2352 pass=13/13 succ=7/7 refuse=6/6 primary_cu=133.67 (126-143, n=6) all_ok_cu=123.57 refusal_cu=79 (42-131)
+  anchor     elf= 108928 pass=13/13 succ=7/7 refuse=6/6 primary_cu=2416 (2388-2426, n=6) all_ok_cu=2438.43 refusal_cu=3515.5 (3289-3751)
+  native     elf=  20936 pass=13/13 succ=7/7 refuse=6/6 primary_cu=930.67 (901-939, n=6) all_ok_cu=900.29 refusal_cu=790.5 (695-879)
+  pinocchio  elf=  11664 pass=13/13 succ=7/7 refuse=6/6 primary_cu=283.67 (255-293, n=6) all_ok_cu=254.29 refusal_cu=171.33 (81-256)
+  rootbit    elf=   2872 pass=13/13 succ=7/7 refuse=6/6 primary_cu=143 (136-150, n=6) all_ok_cu=131.43 refusal_cu=94.67 (46-138)
+  rattle     elf=  12920 pass=13/13 succ=7/7 refuse=6/6 primary_cu=469.67 (463-477, n=6) all_ok_cu=457 refusal_cu=405.83 (354-453)
+== lp
+  crust      elf=   8616 pass=18/18 succ=10/10 refuse=8/8 primary_cu=225.29 (170-237, n=7) all_ok_cu=182.1 refusal_cu=121 (83-208)
+  anchor     elf= 130240 pass=18/18 succ=10/10 refuse=8/8 primary_cu=4435.43 (3707-5165, n=7) all_ok_cu=3972.7 refusal_cu=4687.38 (4303-5835)
+  native     elf=  25872 pass=18/18 succ=10/10 refuse=8/8 primary_cu=1409 (1142-1483, n=7) all_ok_cu=1283.5 refusal_cu=1111.88 (1038-1381)
+  pinocchio  elf=  20624 pass=18/18 succ=10/10 refuse=8/8 primary_cu=487.71 (219-560, n=7) all_ok_cu=391.7 refusal_cu=223.5 (155-492)
+  rootbit    elf=   5216 pass=18/18 succ=10/10 refuse=8/8 primary_cu=239.43 (164-253, n=7) all_ok_cu=194.5 refusal_cu=119.38 (82-219)
+  rattle     elf=  20880 pass=18/18 succ=10/10 refuse=8/8 primary_cu=884.43 (806-906, n=7) all_ok_cu=808.5 refusal_cu=746.12 (690-860)

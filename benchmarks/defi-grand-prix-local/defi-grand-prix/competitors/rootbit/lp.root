@@ -1,0 +1,93 @@
+program lp
+input tag:u8 a:u64 b:u64 c:u64
+account pool mut owned initialized:u64 authority:pubkey reserve_a:u64 reserve_b:u64 lp_supply:u64 bucket_a:u64 bucket_b:u64 fee_bps:u64 protocol_bps:u64
+account position mut owned pinitialized:u64 pool_key:pubkey holder_key:pubkey shares:u64
+account holder signer
+if tag == 0
+require pool.initialized == 0 else 95
+require a <= 1000 else 910
+require b <= a else 911
+pool.initialized = 1
+pool.authority = holder.key
+pool.reserve_a = 0
+pool.reserve_b = 0
+pool.lp_supply = 0
+pool.bucket_a = 0
+pool.bucket_b = 0
+pool.fee_bps = a
+pool.protocol_bps = b
+else
+if tag == 1
+require position.pinitialized == 0 else 95
+require pool.initialized == 1 else 96
+position.pinitialized = 1
+position.pool_key = pool.key
+position.holder_key = holder.key
+position.shares = 0
+else
+require pool.initialized == 1 else 96
+require position.pinitialized == 1 else 96
+require position.pool_key == pool.key else 93
+require position.holder_key == holder.key else 93
+if tag == 2
+require pool.lp_supply == 0 else 920
+require pool.reserve_a == 0 else 920
+require pool.reserve_b == 0 else 920
+require a > 0 else 921
+require b > 0 else 921
+require a <= 4294967295 else 922
+require b <= 4294967295 else 922
+require c > 0 else 923
+require c <= 4294967295 else 923
+require position.shares == 0 else 924
+let prod = a * b
+require c * c <= prod else 925
+if c < 4294967295
+require (c + 1) * (c + 1) > prod else 926
+end
+pool.reserve_a = a
+pool.reserve_b = b
+pool.lp_supply = c
+position.shares = c
+else
+if tag == 3
+require pool.lp_supply > 0 else 920
+require pool.reserve_a > 0 else 920
+require pool.reserve_b > 0 else 920
+require a > 0 else 921
+require a <= 4294967295 else 921
+require b <= 4294967295 else 921
+let matched = (a * pool.reserve_b + pool.reserve_a - 1) / pool.reserve_a
+let minted = muldiv(a, pool.lp_supply, pool.reserve_a)
+require matched <= 4294967295 else 922
+require pool.reserve_a + a <= 4294967295 else 923
+require pool.reserve_b + matched <= 4294967295 else 923
+require pool.lp_supply + minted <= 4294967295 else 923
+require minted > 0 else 924
+require matched <= b else 925
+require position.shares <= pool.lp_supply else 926
+require position.shares + minted <= 4294967295 else 927
+pool.reserve_a = pool.reserve_a + a
+pool.reserve_b = pool.reserve_b + matched
+pool.lp_supply = pool.lp_supply + minted
+position.shares = position.shares + minted
+else
+require tag == 4 else 91
+require pool.lp_supply > 0 else 920
+require pool.reserve_a > 0 else 920
+require pool.reserve_b > 0 else 920
+require a > 0 else 921
+require a <= 4294967295 else 921
+require a <= position.shares else 922
+let out_a = muldiv(a, pool.reserve_a, pool.lp_supply)
+let out_b = muldiv(a, pool.reserve_b, pool.lp_supply)
+require out_a + out_b > 0 else 923
+pool.reserve_a = pool.reserve_a - out_a
+pool.reserve_b = pool.reserve_b - out_b
+pool.lp_supply = pool.lp_supply - a
+position.shares = position.shares - a
+end
+end
+end
+end
+accept

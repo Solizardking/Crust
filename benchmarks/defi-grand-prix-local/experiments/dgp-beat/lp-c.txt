@@ -1,0 +1,1164 @@
+100000000 ldxdw r2, [r1 + 0x0]
+100000008 jne r2, 0x2, +0x46 <PT_LOAD#0+0x240>
+100000010 ldxb r2, [r1 + 0x8]
+100000018 jne r2, 0xff, +0x44 <PT_LOAD#0+0x240>
+100000020 ldxdw r2, [r1 + 0x58]
+100000028 jne r2, 0x60, +0x42 <PT_LOAD#0+0x240>
+100000030 ldxb r2, [r1 + 0x28c8]
+100000038 jne r2, 0xff, +0x40 <PT_LOAD#0+0x240>
+100000040 ldxdw r2, [r1 + 0x2918]
+100000048 jne r2, 0x0, +0x3e <PT_LOAD#0+0x240>
+100000050 ldxdw r2, [r1 + 0x5128]
+100000058 jne r2, 0x18, +0x3c <PT_LOAD#0+0x240>
+100000060 ldxdw r2, [r1 + 0x5130]
+100000068 lddw r3, -0x43bf9730712e6d17
+100000078 jne r2, r3, +0x38 <PT_LOAD#0+0x240>
+100000080 ldxb r2, [r1 + 0x9]
+100000088 jne r2, 0x1, +0x3c4 <PT_LOAD#0+0x1eb0>
+100000090 ldxb r2, [r1 + 0xa]
+100000098 jne r2, 0x1, +0x3c2 <PT_LOAD#0+0x1eb0>
+1000000a0 ldxdw r2, [r1 + 0x30]
+1000000a8 ldxdw r3, [r1 + 0x5148]
+1000000b0 jne r2, r3, +0x3bf <PT_LOAD#0+0x1eb0>
+1000000b8 ldxdw r2, [r1 + 0x38]
+1000000c0 ldxdw r3, [r1 + 0x5150]
+1000000c8 jne r2, r3, +0x3bc <PT_LOAD#0+0x1eb0>
+1000000d0 ldxdw r2, [r1 + 0x40]
+1000000d8 ldxdw r3, [r1 + 0x5158]
+1000000e0 jne r2, r3, +0x3b9 <PT_LOAD#0+0x1eb0>
+1000000e8 ldxdw r2, [r1 + 0x48]
+1000000f0 ldxdw r3, [r1 + 0x5160]
+1000000f8 jne r2, r3, +0x3b6 <PT_LOAD#0+0x1eb0>
+100000100 ldxdw r2, [r1 + 0x60]
+100000108 jne r2, 0x0, +0x3b4 <PT_LOAD#0+0x1eb0>
+100000110 ldxb r2, [r1 + 0x28c9]
+100000118 jne r2, 0x1, +0x3b2 <PT_LOAD#0+0x1eb0>
+100000120 lddw r2, -0x43924eeefb92650f
+100000130 stxdw [r1 + 0x60], r2
+100000138 stdw [r1 + 0x68], 0x0
+100000140 stdw [r1 + 0x70], 0x0
+100000148 stdw [r1 + 0x78], 0x0
+100000150 stdw [r1 + 0x80], 0x0
+100000158 stdw [r1 + 0x88], 0x0
+100000160 stdw [r1 + 0x90], 0x0
+100000168 stdw [r1 + 0x98], 0x0
+100000170 stdw [r1 + 0xa0], 0x0
+100000178 stdw [r1 + 0xa8], 0x0
+100000180 stdw [r1 + 0xb0], 0x0
+100000188 stdw [r1 + 0xb8], 0x0
+100000190 ldxdw r2, [r1 + 0x5138]
+100000198 jgt r2, 0x3e8, +0x3a4 <PT_LOAD#0+0x1ec0>
+1000001a0 ldxdw r3, [r1 + 0x5140]
+1000001a8 jgt r3, r2, +0x3a4 <PT_LOAD#0+0x1ed0>
+1000001b0 ldxdw r4, [r1 + 0x28d0]
+1000001b8 ldxdw r5, [r1 + 0x28d8]
+1000001c0 ldxdw r6, [r1 + 0x28e0]
+1000001c8 ldxdw r7, [r1 + 0x28e8]
+1000001d0 stxdw [r1 + 0x68], r4
+1000001d8 stxdw [r1 + 0x70], r5
+1000001e0 stxdw [r1 + 0x78], r6
+1000001e8 stxdw [r1 + 0x80], r7
+1000001f0 stxdw [r1 + 0xb0], r2
+1000001f8 stxdw [r1 + 0xb8], r3
+100000200 mov64 r3, 0x0
+100000208 stxdw [r1 + 0x88], r3
+100000210 stxdw [r1 + 0x90], r3
+100000218 stxdw [r1 + 0x98], r3
+100000220 stxdw [r1 + 0xa0], r3
+100000228 stxdw [r1 + 0xa8], r3
+100000230 mov64 r0, 0x0
+100000238 exit
+100000240 ldxdw r2, [r1 + 0x0]
+100000248 jne r2, 0x3, +0x56 <PT_LOAD#0+0x500>
+100000250 ldxb r2, [r1 + 0x8]
+100000258 jne r2, 0xff, +0x54 <PT_LOAD#0+0x500>
+100000260 ldxdw r2, [r1 + 0x58]
+100000268 jne r2, 0x50, +0x52 <PT_LOAD#0+0x500>
+100000270 ldxb r2, [r1 + 0x28b8]
+100000278 jne r2, 0xff, +0x50 <PT_LOAD#0+0x500>
+100000280 ldxdw r2, [r1 + 0x2908]
+100000288 jne r2, 0x60, +0x4e <PT_LOAD#0+0x500>
+100000290 ldxb r2, [r1 + 0x5178]
+100000298 jne r2, 0xff, +0x4c <PT_LOAD#0+0x500>
+1000002a0 ldxdw r2, [r1 + 0x51c8]
+1000002a8 jne r2, 0x0, +0x4a <PT_LOAD#0+0x500>
+1000002b0 ldxdw r2, [r1 + 0x79d8]
+1000002b8 jne r2, 0x8, +0x48 <PT_LOAD#0+0x500>
+1000002c0 ldxdw r2, [r1 + 0x79e0]
+1000002c8 lddw r3, 0x31f0980f4d2f8087
+1000002d8 jne r2, r3, +0x44 <PT_LOAD#0+0x500>
+1000002e0 ldxb r2, [r1 + 0x9]
+1000002e8 jne r2, 0x1, +0x378 <PT_LOAD#0+0x1eb0>
+1000002f0 ldxb r2, [r1 + 0xa]
+1000002f8 jne r2, 0x1, +0x376 <PT_LOAD#0+0x1eb0>
+100000300 ldxdw r2, [r1 + 0x30]
+100000308 ldxdw r3, [r1 + 0x79e8]
+100000310 jne r2, r3, +0x373 <PT_LOAD#0+0x1eb0>
+100000318 ldxdw r2, [r1 + 0x38]
+100000320 ldxdw r3, [r1 + 0x79f0]
+100000328 jne r2, r3, +0x370 <PT_LOAD#0+0x1eb0>
+100000330 ldxdw r2, [r1 + 0x40]
+100000338 ldxdw r3, [r1 + 0x79f8]
+100000340 jne r2, r3, +0x36d <PT_LOAD#0+0x1eb0>
+100000348 ldxdw r2, [r1 + 0x48]
+100000350 ldxdw r3, [r1 + 0x7a00]
+100000358 jne r2, r3, +0x36a <PT_LOAD#0+0x1eb0>
+100000360 ldxdw r2, [r1 + 0x60]
+100000368 jne r2, 0x0, +0x368 <PT_LOAD#0+0x1eb0>
+100000370 ldxdw r2, [r1 + 0x28e0]
+100000378 ldxdw r3, [r1 + 0x79e8]
+100000380 jne r2, r3, +0x365 <PT_LOAD#0+0x1eb0>
+100000388 ldxdw r2, [r1 + 0x28e8]
+100000390 ldxdw r3, [r1 + 0x79f0]
+100000398 jne r2, r3, +0x362 <PT_LOAD#0+0x1eb0>
+1000003a0 ldxdw r2, [r1 + 0x28f0]
+1000003a8 ldxdw r3, [r1 + 0x79f8]
+1000003b0 jne r2, r3, +0x35f <PT_LOAD#0+0x1eb0>
+1000003b8 ldxdw r2, [r1 + 0x28f8]
+1000003c0 ldxdw r3, [r1 + 0x7a00]
+1000003c8 jne r2, r3, +0x35c <PT_LOAD#0+0x1eb0>
+1000003d0 ldxdw r2, [r1 + 0x2910]
+1000003d8 lddw r3, -0x43924eeefb92650f
+1000003e8 jne r2, r3, +0x358 <PT_LOAD#0+0x1eb0>
+1000003f0 ldxb r2, [r1 + 0x5179]
+1000003f8 jne r2, 0x1, +0x356 <PT_LOAD#0+0x1eb0>
+100000400 lddw r2, -0x2f08bf851b704356
+100000410 stxdw [r1 + 0x60], r2
+100000418 stdw [r1 + 0x68], 0x0
+100000420 stdw [r1 + 0x70], 0x0
+100000428 stdw [r1 + 0x78], 0x0
+100000430 stdw [r1 + 0x80], 0x0
+100000438 stdw [r1 + 0x88], 0x0
+100000440 stdw [r1 + 0x90], 0x0
+100000448 stdw [r1 + 0x98], 0x0
+100000450 stdw [r1 + 0xa0], 0x0
+100000458 stdw [r1 + 0xa8], 0x0
+100000460 ldxdw r2, [r1 + 0x28c0]
+100000468 ldxdw r3, [r1 + 0x28c8]
+100000470 ldxdw r4, [r1 + 0x28d0]
+100000478 ldxdw r5, [r1 + 0x28d8]
+100000480 stxdw [r1 + 0x68], r2
+100000488 stxdw [r1 + 0x70], r3
+100000490 stxdw [r1 + 0x78], r4
+100000498 stxdw [r1 + 0x80], r5
+1000004a0 ldxdw r2, [r1 + 0x5180]
+1000004a8 ldxdw r3, [r1 + 0x5188]
+1000004b0 ldxdw r4, [r1 + 0x5190]
+1000004b8 ldxdw r5, [r1 + 0x5198]
+1000004c0 stxdw [r1 + 0x88], r2
+1000004c8 stxdw [r1 + 0x90], r3
+1000004d0 stxdw [r1 + 0x98], r4
+1000004d8 stxdw [r1 + 0xa0], r5
+1000004e0 mov64 r2, 0x0
+1000004e8 stxdw [r1 + 0xa8], r2
+1000004f0 mov64 r0, 0x0
+1000004f8 exit
+100000500 ldxdw r2, [r1 + 0x0]
+100000508 jne r2, 0x3, +0xa0 <PT_LOAD#0+0xa10>
+100000510 ldxb r2, [r1 + 0x8]
+100000518 jne r2, 0xff, +0x9e <PT_LOAD#0+0xa10>
+100000520 ldxdw r2, [r1 + 0x58]
+100000528 jne r2, 0x60, +0x9c <PT_LOAD#0+0xa10>
+100000530 ldxb r2, [r1 + 0x28c8]
+100000538 jne r2, 0xff, +0x9a <PT_LOAD#0+0xa10>
+100000540 ldxdw r2, [r1 + 0x2918]
+100000548 jne r2, 0x50, +0x98 <PT_LOAD#0+0xa10>
+100000550 ldxb r2, [r1 + 0x5178]
+100000558 jne r2, 0xff, +0x96 <PT_LOAD#0+0xa10>
+100000560 ldxdw r2, [r1 + 0x51c8]
+100000568 jne r2, 0x0, +0x94 <PT_LOAD#0+0xa10>
+100000570 ldxdw r2, [r1 + 0x79d8]
+100000578 jne r2, 0x20, +0x92 <PT_LOAD#0+0xa10>
+100000580 ldxdw r2, [r1 + 0x79e0]
+100000588 lddw r3, -0x2bce856fc3f9e4c5
+100000598 jne r2, r3, +0x8e <PT_LOAD#0+0xa10>
+1000005a0 ldxb r2, [r1 + 0xa]
+1000005a8 jne r2, 0x1, +0x320 <PT_LOAD#0+0x1eb0>
+1000005b0 ldxdw r2, [r1 + 0x30]
+1000005b8 ldxdw r3, [r1 + 0x7a00]
+1000005c0 jne r2, r3, +0x31d <PT_LOAD#0+0x1eb0>
+1000005c8 ldxdw r2, [r1 + 0x38]
+1000005d0 ldxdw r3, [r1 + 0x7a08]
+1000005d8 jne r2, r3, +0x31a <PT_LOAD#0+0x1eb0>
+1000005e0 ldxdw r2, [r1 + 0x40]
+1000005e8 ldxdw r3, [r1 + 0x7a10]
+1000005f0 jne r2, r3, +0x317 <PT_LOAD#0+0x1eb0>
+1000005f8 ldxdw r2, [r1 + 0x48]
+100000600 ldxdw r3, [r1 + 0x7a18]
+100000608 jne r2, r3, +0x314 <PT_LOAD#0+0x1eb0>
+100000610 ldxdw r2, [r1 + 0x60]
+100000618 lddw r3, -0x43924eeefb92650f
+100000628 jne r2, r3, +0x310 <PT_LOAD#0+0x1eb0>
+100000630 ldxb r2, [r1 + 0x28ca]
+100000638 jne r2, 0x1, +0x30e <PT_LOAD#0+0x1eb0>
+100000640 ldxdw r2, [r1 + 0x28f0]
+100000648 ldxdw r3, [r1 + 0x7a00]
+100000650 jne r2, r3, +0x30b <PT_LOAD#0+0x1eb0>
+100000658 ldxdw r2, [r1 + 0x28f8]
+100000660 ldxdw r3, [r1 + 0x7a08]
+100000668 jne r2, r3, +0x308 <PT_LOAD#0+0x1eb0>
+100000670 ldxdw r2, [r1 + 0x2900]
+100000678 ldxdw r3, [r1 + 0x7a10]
+100000680 jne r2, r3, +0x305 <PT_LOAD#0+0x1eb0>
+100000688 ldxdw r2, [r1 + 0x2908]
+100000690 ldxdw r3, [r1 + 0x7a18]
+100000698 jne r2, r3, +0x302 <PT_LOAD#0+0x1eb0>
+1000006a0 ldxdw r2, [r1 + 0x2920]
+1000006a8 lddw r3, -0x2f08bf851b704356
+1000006b8 jne r2, r3, +0x2fe <PT_LOAD#0+0x1eb0>
+1000006c0 ldxb r2, [r1 + 0x5179]
+1000006c8 jne r2, 0x1, +0x2fc <PT_LOAD#0+0x1eb0>
+1000006d0 ldxdw r2, [r1 + 0x2928]
+1000006d8 ldxdw r3, [r1 + 0x10]
+1000006e0 jne r2, r3, +0x2ff <PT_LOAD#0+0x1ee0>
+1000006e8 ldxdw r2, [r1 + 0x2930]
+1000006f0 ldxdw r3, [r1 + 0x18]
+1000006f8 jne r2, r3, +0x2fc <PT_LOAD#0+0x1ee0>
+100000700 ldxdw r2, [r1 + 0x2938]
+100000708 ldxdw r3, [r1 + 0x20]
+100000710 jne r2, r3, +0x2f9 <PT_LOAD#0+0x1ee0>
+100000718 ldxdw r2, [r1 + 0x2940]
+100000720 ldxdw r3, [r1 + 0x28]
+100000728 jne r2, r3, +0x2f6 <PT_LOAD#0+0x1ee0>
+100000730 ldxdw r2, [r1 + 0x2948]
+100000738 ldxdw r3, [r1 + 0x5180]
+100000740 jne r2, r3, +0x2f3 <PT_LOAD#0+0x1ee0>
+100000748 ldxdw r2, [r1 + 0x2950]
+100000750 ldxdw r3, [r1 + 0x5188]
+100000758 jne r2, r3, +0x2f0 <PT_LOAD#0+0x1ee0>
+100000760 ldxdw r2, [r1 + 0x2958]
+100000768 ldxdw r3, [r1 + 0x5190]
+100000770 jne r2, r3, +0x2ed <PT_LOAD#0+0x1ee0>
+100000778 ldxdw r2, [r1 + 0x2960]
+100000780 ldxdw r3, [r1 + 0x5198]
+100000788 jne r2, r3, +0x2ea <PT_LOAD#0+0x1ee0>
+100000790 ldxdw r2, [r1 + 0x98]
+100000798 jne r2, 0x0, +0x2ea <PT_LOAD#0+0x1ef0>
+1000007a0 ldxdw r2, [r1 + 0x88]
+1000007a8 jne r2, 0x0, +0x2e8 <PT_LOAD#0+0x1ef0>
+1000007b0 ldxdw r2, [r1 + 0x90]
+1000007b8 jne r2, 0x0, +0x2e6 <PT_LOAD#0+0x1ef0>
+1000007c0 ldxdw r2, [r1 + 0x79e8]
+1000007c8 jle r2, 0x0, +0x2e6 <PT_LOAD#0+0x1f00>
+1000007d0 ldxdw r2, [r1 + 0x79f0]
+1000007d8 jle r2, 0x0, +0x2e4 <PT_LOAD#0+0x1f00>
+1000007e0 ldxdw r2, [r1 + 0x79e8]
+1000007e8 lddw r3, 0xffffffff
+1000007f8 jgt r2, r3, +0x2e2 <PT_LOAD#0+0x1f10>
+100000800 ldxdw r2, [r1 + 0x79f0]
+100000808 lddw r3, 0xffffffff
+100000818 jgt r2, r3, +0x2de <PT_LOAD#0+0x1f10>
+100000820 ldxdw r2, [r1 + 0x79f8]
+100000828 jle r2, 0x0, +0x2de <PT_LOAD#0+0x1f20>
+100000830 ldxdw r2, [r1 + 0x79f8]
+100000838 lddw r3, 0xffffffff
+100000848 jgt r2, r3, +0x2da <PT_LOAD#0+0x1f20>
+100000850 ldxdw r2, [r1 + 0x2968]
+100000858 jne r2, 0x0, +0x2da <PT_LOAD#0+0x1f30>
+100000860 ldxdw r2, [r1 + 0x79f8]
+100000868 ldxdw r3, [r1 + 0x79f8]
+100000870 mov64 r0, r2
+100000878 mul64 r2, r3
+100000880 jeq r3, 0x0, +0x3 <PT_LOAD#0+0x8a0>
+100000888 mov64 r4, r2
+100000890 div64 r4, r3
+100000898 jne r4, r0, +0x2d6 <PT_LOAD#0+0x1f50>
+1000008a0 ldxdw r3, [r1 + 0x79e8]
+1000008a8 ldxdw r4, [r1 + 0x79f0]
+1000008b0 mov64 r0, r3
+1000008b8 mul64 r3, r4
+1000008c0 jeq r4, 0x0, +0x3 <PT_LOAD#0+0x8e0>
+1000008c8 mov64 r5, r3
+1000008d0 div64 r5, r4
+1000008d8 jne r5, r0, +0x2ce <PT_LOAD#0+0x1f50>
+1000008e0 jgt r2, r3, +0x2cb <PT_LOAD#0+0x1f40>
+1000008e8 ldxdw r2, [r1 + 0x79f8]
+1000008f0 lddw r3, 0xffffffff
+100000900 jge r2, r3, +0x17 <PT_LOAD#0+0x9c0>
+100000908 ldxdw r2, [r1 + 0x79f8]
+100000910 mov64 r3, 0x1
+100000918 add64 r2, r3
+100000920 jlt r2, r3, +0x2c5 <PT_LOAD#0+0x1f50>
+100000928 ldxdw r3, [r1 + 0x79f8]
+100000930 mov64 r4, 0x1
+100000938 add64 r3, r4
+100000940 jlt r3, r4, +0x2c1 <PT_LOAD#0+0x1f50>
+100000948 mov64 r0, r2
+100000950 mul64 r2, r3
+100000958 jeq r3, 0x0, +0x3 <PT_LOAD#0+0x978>
+100000960 mov64 r4, r2
+100000968 div64 r4, r3
+100000970 jne r4, r0, +0x2bb <PT_LOAD#0+0x1f50>
+100000978 ldxdw r3, [r1 + 0x79e8]
+100000980 ldxdw r4, [r1 + 0x79f0]
+100000988 mov64 r0, r3
+100000990 mul64 r3, r4
+100000998 jeq r4, 0x0, +0x3 <PT_LOAD#0+0x9b8>
+1000009a0 mov64 r5, r3
+1000009a8 div64 r5, r4
+1000009b0 jne r5, r0, +0x2b3 <PT_LOAD#0+0x1f50>
+1000009b8 jle r2, r3, +0x2b4 <PT_LOAD#0+0x1f60>
+1000009c0 ldxdw r2, [r1 + 0x79e8]
+1000009c8 stxdw [r1 + 0x88], r2
+1000009d0 ldxdw r2, [r1 + 0x79f0]
+1000009d8 stxdw [r1 + 0x90], r2
+1000009e0 ldxdw r2, [r1 + 0x79f8]
+1000009e8 stxdw [r1 + 0x98], r2
+1000009f0 ldxdw r2, [r1 + 0x79f8]
+1000009f8 stxdw [r1 + 0x2968], r2
+100000a00 mov64 r0, 0x0
+100000a08 exit
+100000a10 ldxdw r2, [r1 + 0x0]
+100000a18 jne r2, 0x3, +0xc1 <PT_LOAD#0+0x1028>
+100000a20 ldxb r2, [r1 + 0x8]
+100000a28 jne r2, 0xff, +0xbf <PT_LOAD#0+0x1028>
+100000a30 ldxdw r2, [r1 + 0x58]
+100000a38 jne r2, 0x60, +0xbd <PT_LOAD#0+0x1028>
+100000a40 ldxb r2, [r1 + 0x28c8]
+100000a48 jne r2, 0xff, +0xbb <PT_LOAD#0+0x1028>
+100000a50 ldxdw r2, [r1 + 0x2918]
+100000a58 jne r2, 0x50, +0xb9 <PT_LOAD#0+0x1028>
+100000a60 ldxb r2, [r1 + 0x5178]
+100000a68 jne r2, 0xff, +0xb7 <PT_LOAD#0+0x1028>
+100000a70 ldxdw r2, [r1 + 0x51c8]
+100000a78 jne r2, 0x0, +0xb5 <PT_LOAD#0+0x1028>
+100000a80 ldxdw r2, [r1 + 0x79d8]
+100000a88 jne r2, 0x18, +0xb3 <PT_LOAD#0+0x1028>
+100000a90 ldxdw r2, [r1 + 0x79e0]
+100000a98 lddw r3, -0x490d1ead7639dc0e
+100000aa8 jne r2, r3, +0xaf <PT_LOAD#0+0x1028>
+100000ab0 ldxb r2, [r1 + 0xa]
+100000ab8 jne r2, 0x1, +0x27e <PT_LOAD#0+0x1eb0>
+100000ac0 ldxdw r2, [r1 + 0x30]
+100000ac8 ldxdw r3, [r1 + 0x79f8]
+100000ad0 jne r2, r3, +0x27b <PT_LOAD#0+0x1eb0>
+100000ad8 ldxdw r2, [r1 + 0x38]
+100000ae0 ldxdw r3, [r1 + 0x7a00]
+100000ae8 jne r2, r3, +0x278 <PT_LOAD#0+0x1eb0>
+100000af0 ldxdw r2, [r1 + 0x40]
+100000af8 ldxdw r3, [r1 + 0x7a08]
+100000b00 jne r2, r3, +0x275 <PT_LOAD#0+0x1eb0>
+100000b08 ldxdw r2, [r1 + 0x48]
+100000b10 ldxdw r3, [r1 + 0x7a10]
+100000b18 jne r2, r3, +0x272 <PT_LOAD#0+0x1eb0>
+100000b20 ldxdw r2, [r1 + 0x60]
+100000b28 lddw r3, -0x43924eeefb92650f
+100000b38 jne r2, r3, +0x26e <PT_LOAD#0+0x1eb0>
+100000b40 ldxb r2, [r1 + 0x28ca]
+100000b48 jne r2, 0x1, +0x26c <PT_LOAD#0+0x1eb0>
+100000b50 ldxdw r2, [r1 + 0x28f0]
+100000b58 ldxdw r3, [r1 + 0x79f8]
+100000b60 jne r2, r3, +0x269 <PT_LOAD#0+0x1eb0>
+100000b68 ldxdw r2, [r1 + 0x28f8]
+100000b70 ldxdw r3, [r1 + 0x7a00]
+100000b78 jne r2, r3, +0x266 <PT_LOAD#0+0x1eb0>
+100000b80 ldxdw r2, [r1 + 0x2900]
+100000b88 ldxdw r3, [r1 + 0x7a08]
+100000b90 jne r2, r3, +0x263 <PT_LOAD#0+0x1eb0>
+100000b98 ldxdw r2, [r1 + 0x2908]
+100000ba0 ldxdw r3, [r1 + 0x7a10]
+100000ba8 jne r2, r3, +0x260 <PT_LOAD#0+0x1eb0>
+100000bb0 ldxdw r2, [r1 + 0x2920]
+100000bb8 lddw r3, -0x2f08bf851b704356
+100000bc8 jne r2, r3, +0x25c <PT_LOAD#0+0x1eb0>
+100000bd0 ldxb r2, [r1 + 0x5179]
+100000bd8 jne r2, 0x1, +0x25a <PT_LOAD#0+0x1eb0>
+100000be0 ldxdw r2, [r1 + 0x2928]
+100000be8 ldxdw r3, [r1 + 0x10]
+100000bf0 jne r2, r3, +0x26f <PT_LOAD#0+0x1f70>
+100000bf8 ldxdw r2, [r1 + 0x2930]
+100000c00 ldxdw r3, [r1 + 0x18]
+100000c08 jne r2, r3, +0x26c <PT_LOAD#0+0x1f70>
+100000c10 ldxdw r2, [r1 + 0x2938]
+100000c18 ldxdw r3, [r1 + 0x20]
+100000c20 jne r2, r3, +0x269 <PT_LOAD#0+0x1f70>
+100000c28 ldxdw r2, [r1 + 0x2940]
+100000c30 ldxdw r3, [r1 + 0x28]
+100000c38 jne r2, r3, +0x266 <PT_LOAD#0+0x1f70>
+100000c40 ldxdw r2, [r1 + 0x2948]
+100000c48 ldxdw r3, [r1 + 0x5180]
+100000c50 jne r2, r3, +0x263 <PT_LOAD#0+0x1f70>
+100000c58 ldxdw r2, [r1 + 0x2950]
+100000c60 ldxdw r3, [r1 + 0x5188]
+100000c68 jne r2, r3, +0x260 <PT_LOAD#0+0x1f70>
+100000c70 ldxdw r2, [r1 + 0x2958]
+100000c78 ldxdw r3, [r1 + 0x5190]
+100000c80 jne r2, r3, +0x25d <PT_LOAD#0+0x1f70>
+100000c88 ldxdw r2, [r1 + 0x2960]
+100000c90 ldxdw r3, [r1 + 0x5198]
+100000c98 jne r2, r3, +0x25a <PT_LOAD#0+0x1f70>
+100000ca0 ldxdw r2, [r1 + 0x98]
+100000ca8 jle r2, 0x0, +0x25a <PT_LOAD#0+0x1f80>
+100000cb0 ldxdw r2, [r1 + 0x88]
+100000cb8 jle r2, 0x0, +0x258 <PT_LOAD#0+0x1f80>
+100000cc0 ldxdw r2, [r1 + 0x90]
+100000cc8 jle r2, 0x0, +0x256 <PT_LOAD#0+0x1f80>
+100000cd0 ldxdw r2, [r1 + 0x79e8]
+100000cd8 jle r2, 0x0, +0x256 <PT_LOAD#0+0x1f90>
+100000ce0 ldxdw r2, [r1 + 0x79e8]
+100000ce8 lddw r3, 0xffffffff
+100000cf8 jgt r2, r3, +0x252 <PT_LOAD#0+0x1f90>
+100000d00 ldxdw r2, [r1 + 0x79f0]
+100000d08 lddw r3, 0xffffffff
+100000d18 jgt r2, r3, +0x24e <PT_LOAD#0+0x1f90>
+100000d20 ldxdw r2, [r1 + 0x79e8]
+100000d28 ldxdw r3, [r1 + 0x90]
+100000d30 mov64 r0, r2
+100000d38 mul64 r2, r3
+100000d40 jeq r3, 0x0, +0x3 <PT_LOAD#0+0xd60>
+100000d48 mov64 r4, r2
+100000d50 div64 r4, r3
+100000d58 jne r4, r0, +0x23e <PT_LOAD#0+0x1f50>
+100000d60 stxdw [r10 - 0x8], r2
+100000d68 ldxdw r2, [r1 + 0x88]
+100000d70 stxdw [r10 - 0x10], r2
+100000d78 ldxdw r2, [r10 - 0x8]
+100000d80 ldxdw r3, [r10 - 0x10]
+100000d88 add64 r2, r3
+100000d90 jlt r2, r3, +0x237 <PT_LOAD#0+0x1f50>
+100000d98 mov64 r3, 0x1
+100000da0 jlt r2, r3, +0x235 <PT_LOAD#0+0x1f50>
+100000da8 sub64 r2, r3
+100000db0 ldxdw r3, [r10 - 0x10]
+100000db8 jeq r3, 0x0, +0x232 <PT_LOAD#0+0x1f50>
+100000dc0 div64 r2, r3
+100000dc8 stxdw [r10 - 0x18], r2
+100000dd0 ldxdw r2, [r1 + 0x79e8]
+100000dd8 stxdw [r10 - 0x20], r2
+100000de0 ldxdw r2, [r1 + 0x98]
+100000de8 stxdw [r10 - 0x28], r2
+100000df0 ldxdw r2, [r1 + 0x88]
+100000df8 stxdw [r10 - 0x30], r2
+100000e00 ldxdw r6, [r10 - 0x20]
+100000e08 ldxdw r7, [r10 - 0x28]
+100000e10 ldxdw r8, [r10 - 0x30]
+100000e18 call 0x262
+100000e20 jne r5, 0x0, +0x225 <PT_LOAD#0+0x1f50>
+100000e28 mov64 r2, r0
+100000e30 stxdw [r10 - 0x38], r2
+100000e38 ldxdw r2, [r10 - 0x18]
+100000e40 lddw r3, 0xffffffff
+100000e50 jgt r2, r3, +0x229 <PT_LOAD#0+0x1fa0>
+100000e58 ldxdw r2, [r1 + 0x88]
+100000e60 ldxdw r3, [r1 + 0x79e8]
+100000e68 add64 r2, r3
+100000e70 jlt r2, r3, +0x21b <PT_LOAD#0+0x1f50>
+100000e78 lddw r3, 0xffffffff
+100000e88 jgt r2, r3, +0x224 <PT_LOAD#0+0x1fb0>
+100000e90 ldxdw r2, [r1 + 0x90]
+100000e98 ldxdw r3, [r10 - 0x18]
+100000ea0 add64 r2, r3
+100000ea8 jlt r2, r3, +0x214 <PT_LOAD#0+0x1f50>
+100000eb0 lddw r3, 0xffffffff
+100000ec0 jgt r2, r3, +0x21f <PT_LOAD#0+0x1fc0>
+100000ec8 ldxdw r2, [r1 + 0x98]
+100000ed0 ldxdw r3, [r10 - 0x38]
+100000ed8 add64 r2, r3
+100000ee0 jlt r2, r3, +0x20d <PT_LOAD#0+0x1f50>
+100000ee8 lddw r3, 0xffffffff
+100000ef8 jgt r2, r3, +0x21a <PT_LOAD#0+0x1fd0>
+100000f00 ldxdw r2, [r10 - 0x38]
+100000f08 jle r2, 0x0, +0x21a <PT_LOAD#0+0x1fe0>
+100000f10 ldxdw r2, [r10 - 0x18]
+100000f18 ldxdw r3, [r1 + 0x79f0]
+100000f20 jgt r2, r3, +0x219 <PT_LOAD#0+0x1ff0>
+100000f28 ldxdw r2, [r1 + 0x2968]
+100000f30 ldxdw r3, [r1 + 0x98]
+100000f38 jgt r2, r3, +0x218 <PT_LOAD#0+0x2000>
+100000f40 ldxdw r2, [r1 + 0x2968]
+100000f48 ldxdw r3, [r10 - 0x38]
+100000f50 add64 r2, r3
+100000f58 jlt r2, r3, +0x1fe <PT_LOAD#0+0x1f50>
+100000f60 lddw r3, 0xffffffff
+100000f70 jgt r2, r3, +0x213 <PT_LOAD#0+0x2010>
+100000f78 ldxdw r2, [r1 + 0x88]
+100000f80 ldxdw r3, [r1 + 0x79e8]
+100000f88 add64 r2, r3
+100000f90 jlt r2, r3, +0x1f7 <PT_LOAD#0+0x1f50>
+100000f98 stxdw [r1 + 0x88], r2
+100000fa0 ldxdw r2, [r1 + 0x90]
+100000fa8 ldxdw r3, [r10 - 0x18]
+100000fb0 add64 r2, r3
+100000fb8 jlt r2, r3, +0x1f2 <PT_LOAD#0+0x1f50>
+100000fc0 stxdw [r1 + 0x90], r2
+100000fc8 ldxdw r2, [r1 + 0x98]
+100000fd0 ldxdw r3, [r10 - 0x38]
+100000fd8 add64 r2, r3
+100000fe0 jlt r2, r3, +0x1ed <PT_LOAD#0+0x1f50>
+100000fe8 stxdw [r1 + 0x98], r2
+100000ff0 ldxdw r2, [r1 + 0x2968]
+100000ff8 ldxdw r3, [r10 - 0x38]
+100001000 add64 r2, r3
+100001008 jlt r2, r3, +0x1e8 <PT_LOAD#0+0x1f50>
+100001010 stxdw [r1 + 0x2968], r2
+100001018 mov64 r0, 0x0
+100001020 exit
+100001028 ldxdw r2, [r1 + 0x0]
+100001030 jne r2, 0x3, +0x93 <PT_LOAD#0+0x14d0>
+100001038 ldxb r2, [r1 + 0x8]
+100001040 jne r2, 0xff, +0x91 <PT_LOAD#0+0x14d0>
+100001048 ldxdw r2, [r1 + 0x58]
+100001050 jne r2, 0x60, +0x8f <PT_LOAD#0+0x14d0>
+100001058 ldxb r2, [r1 + 0x28c8]
+100001060 jne r2, 0xff, +0x8d <PT_LOAD#0+0x14d0>
+100001068 ldxdw r2, [r1 + 0x2918]
+100001070 jne r2, 0x50, +0x8b <PT_LOAD#0+0x14d0>
+100001078 ldxb r2, [r1 + 0x5178]
+100001080 jne r2, 0xff, +0x89 <PT_LOAD#0+0x14d0>
+100001088 ldxdw r2, [r1 + 0x51c8]
+100001090 jne r2, 0x0, +0x87 <PT_LOAD#0+0x14d0>
+100001098 ldxdw r2, [r1 + 0x79d8]
+1000010a0 jne r2, 0x10, +0x85 <PT_LOAD#0+0x14d0>
+1000010a8 ldxdw r2, [r1 + 0x79e0]
+1000010b0 lddw r3, -0x1e9e3bb96aa9f348
+1000010c0 jne r2, r3, +0x81 <PT_LOAD#0+0x14d0>
+1000010c8 ldxb r2, [r1 + 0xa]
+1000010d0 jne r2, 0x1, +0x1bb <PT_LOAD#0+0x1eb0>
+1000010d8 ldxdw r2, [r1 + 0x30]
+1000010e0 ldxdw r3, [r1 + 0x79f0]
+1000010e8 jne r2, r3, +0x1b8 <PT_LOAD#0+0x1eb0>
+1000010f0 ldxdw r2, [r1 + 0x38]
+1000010f8 ldxdw r3, [r1 + 0x79f8]
+100001100 jne r2, r3, +0x1b5 <PT_LOAD#0+0x1eb0>
+100001108 ldxdw r2, [r1 + 0x40]
+100001110 ldxdw r3, [r1 + 0x7a00]
+100001118 jne r2, r3, +0x1b2 <PT_LOAD#0+0x1eb0>
+100001120 ldxdw r2, [r1 + 0x48]
+100001128 ldxdw r3, [r1 + 0x7a08]
+100001130 jne r2, r3, +0x1af <PT_LOAD#0+0x1eb0>
+100001138 ldxdw r2, [r1 + 0x60]
+100001140 lddw r3, -0x43924eeefb92650f
+100001150 jne r2, r3, +0x1ab <PT_LOAD#0+0x1eb0>
+100001158 ldxb r2, [r1 + 0x28ca]
+100001160 jne r2, 0x1, +0x1a9 <PT_LOAD#0+0x1eb0>
+100001168 ldxdw r2, [r1 + 0x28f0]
+100001170 ldxdw r3, [r1 + 0x79f0]
+100001178 jne r2, r3, +0x1a6 <PT_LOAD#0+0x1eb0>
+100001180 ldxdw r2, [r1 + 0x28f8]
+100001188 ldxdw r3, [r1 + 0x79f8]
+100001190 jne r2, r3, +0x1a3 <PT_LOAD#0+0x1eb0>
+100001198 ldxdw r2, [r1 + 0x2900]
+1000011a0 ldxdw r3, [r1 + 0x7a00]
+1000011a8 jne r2, r3, +0x1a0 <PT_LOAD#0+0x1eb0>
+1000011b0 ldxdw r2, [r1 + 0x2908]
+1000011b8 ldxdw r3, [r1 + 0x7a08]
+1000011c0 jne r2, r3, +0x19d <PT_LOAD#0+0x1eb0>
+1000011c8 ldxdw r2, [r1 + 0x2920]
+1000011d0 lddw r3, -0x2f08bf851b704356
+1000011e0 jne r2, r3, +0x199 <PT_LOAD#0+0x1eb0>
+1000011e8 ldxb r2, [r1 + 0x5179]
+1000011f0 jne r2, 0x1, +0x197 <PT_LOAD#0+0x1eb0>
+1000011f8 ldxdw r2, [r1 + 0x2928]
+100001200 ldxdw r3, [r1 + 0x10]
+100001208 jne r2, r3, +0x1c2 <PT_LOAD#0+0x2020>
+100001210 ldxdw r2, [r1 + 0x2930]
+100001218 ldxdw r3, [r1 + 0x18]
+100001220 jne r2, r3, +0x1bf <PT_LOAD#0+0x2020>
+100001228 ldxdw r2, [r1 + 0x2938]
+100001230 ldxdw r3, [r1 + 0x20]
+100001238 jne r2, r3, +0x1bc <PT_LOAD#0+0x2020>
+100001240 ldxdw r2, [r1 + 0x2940]
+100001248 ldxdw r3, [r1 + 0x28]
+100001250 jne r2, r3, +0x1b9 <PT_LOAD#0+0x2020>
+100001258 ldxdw r2, [r1 + 0x2948]
+100001260 ldxdw r3, [r1 + 0x5180]
+100001268 jne r2, r3, +0x1b6 <PT_LOAD#0+0x2020>
+100001270 ldxdw r2, [r1 + 0x2950]
+100001278 ldxdw r3, [r1 + 0x5188]
+100001280 jne r2, r3, +0x1b3 <PT_LOAD#0+0x2020>
+100001288 ldxdw r2, [r1 + 0x2958]
+100001290 ldxdw r3, [r1 + 0x5190]
+100001298 jne r2, r3, +0x1b0 <PT_LOAD#0+0x2020>
+1000012a0 ldxdw r2, [r1 + 0x2960]
+1000012a8 ldxdw r3, [r1 + 0x5198]
+1000012b0 jne r2, r3, +0x1ad <PT_LOAD#0+0x2020>
+1000012b8 ldxdw r2, [r1 + 0x98]
+1000012c0 jle r2, 0x0, +0x1ad <PT_LOAD#0+0x2030>
+1000012c8 ldxdw r2, [r1 + 0x88]
+1000012d0 jle r2, 0x0, +0x1ab <PT_LOAD#0+0x2030>
+1000012d8 ldxdw r2, [r1 + 0x90]
+1000012e0 jle r2, 0x0, +0x1a9 <PT_LOAD#0+0x2030>
+1000012e8 ldxdw r2, [r1 + 0x79e8]
+1000012f0 jle r2, 0x0, +0x1a9 <PT_LOAD#0+0x2040>
+1000012f8 ldxdw r2, [r1 + 0x79e8]
+100001300 lddw r3, 0xffffffff
+100001310 jgt r2, r3, +0x1a5 <PT_LOAD#0+0x2040>
+100001318 ldxdw r2, [r1 + 0x79e8]
+100001320 ldxdw r3, [r1 + 0x2968]
+100001328 jgt r2, r3, +0x1a4 <PT_LOAD#0+0x2050>
+100001330 ldxdw r2, [r1 + 0x79e8]
+100001338 stxdw [r10 - 0x8], r2
+100001340 ldxdw r2, [r1 + 0x88]
+100001348 stxdw [r10 - 0x10], r2
+100001350 ldxdw r2, [r1 + 0x98]
+100001358 stxdw [r10 - 0x18], r2
+100001360 ldxdw r6, [r10 - 0x8]
+100001368 ldxdw r7, [r10 - 0x10]
+100001370 ldxdw r8, [r10 - 0x18]
+100001378 call 0x1b6
+100001380 jne r5, 0x0, +0x179 <PT_LOAD#0+0x1f50>
+100001388 mov64 r2, r0
+100001390 stxdw [r10 - 0x20], r2
+100001398 ldxdw r2, [r1 + 0x79e8]
+1000013a0 stxdw [r10 - 0x28], r2
+1000013a8 ldxdw r2, [r1 + 0x90]
+1000013b0 stxdw [r10 - 0x30], r2
+1000013b8 ldxdw r2, [r1 + 0x98]
+1000013c0 stxdw [r10 - 0x38], r2
+1000013c8 ldxdw r6, [r10 - 0x28]
+1000013d0 ldxdw r7, [r10 - 0x30]
+1000013d8 ldxdw r8, [r10 - 0x38]
+1000013e0 call 0x1a9
+1000013e8 jne r5, 0x0, +0x16c <PT_LOAD#0+0x1f50>
+1000013f0 mov64 r2, r0
+1000013f8 stxdw [r10 - 0x40], r2
+100001400 ldxdw r2, [r10 - 0x20]
+100001408 jgt r2, 0x0, +0x2 <PT_LOAD#0+0x1420>
+100001410 ldxdw r2, [r10 - 0x40]
+100001418 jle r2, 0x0, +0x188 <PT_LOAD#0+0x2060>
+100001420 ldxdw r2, [r1 + 0x88]
+100001428 ldxdw r3, [r10 - 0x20]
+100001430 jlt r2, r3, +0x163 <PT_LOAD#0+0x1f50>
+100001438 sub64 r2, r3
+100001440 stxdw [r1 + 0x88], r2
+100001448 ldxdw r2, [r1 + 0x90]
+100001450 ldxdw r3, [r10 - 0x40]
+100001458 jlt r2, r3, +0x15e <PT_LOAD#0+0x1f50>
+100001460 sub64 r2, r3
+100001468 stxdw [r1 + 0x90], r2
+100001470 ldxdw r2, [r1 + 0x98]
+100001478 ldxdw r3, [r1 + 0x79e8]
+100001480 jlt r2, r3, +0x159 <PT_LOAD#0+0x1f50>
+100001488 sub64 r2, r3
+100001490 stxdw [r1 + 0x98], r2
+100001498 ldxdw r2, [r1 + 0x2968]
+1000014a0 ldxdw r3, [r1 + 0x79e8]
+1000014a8 jlt r2, r3, +0x154 <PT_LOAD#0+0x1f50>
+1000014b0 sub64 r2, r3
+1000014b8 stxdw [r1 + 0x2968], r2
+1000014c0 mov64 r0, 0x0
+1000014c8 exit
+1000014d0 ldxdw r2, [r1 + 0x0]
+1000014d8 jne r2, 0x1, +0x9b <PT_LOAD#0+0x19b8>
+1000014e0 ldxb r2, [r1 + 0x8]
+1000014e8 jne r2, 0xff, +0x99 <PT_LOAD#0+0x19b8>
+1000014f0 ldxdw r2, [r1 + 0x58]
+1000014f8 jne r2, 0x60, +0x97 <PT_LOAD#0+0x19b8>
+100001500 ldxdw r2, [r1 + 0x28c8]
+100001508 jne r2, 0x18, +0x95 <PT_LOAD#0+0x19b8>
+100001510 ldxdw r2, [r1 + 0x28d0]
+100001518 lddw r3, 0x607eecad9d530539
+100001528 jne r2, r3, +0x91 <PT_LOAD#0+0x19b8>
+100001530 ldxb r2, [r1 + 0xa]
+100001538 jne r2, 0x1, +0x12e <PT_LOAD#0+0x1eb0>
+100001540 ldxdw r2, [r1 + 0x30]
+100001548 ldxdw r3, [r1 + 0x28e8]
+100001550 jne r2, r3, +0x12b <PT_LOAD#0+0x1eb0>
+100001558 ldxdw r2, [r1 + 0x38]
+100001560 ldxdw r3, [r1 + 0x28f0]
+100001568 jne r2, r3, +0x128 <PT_LOAD#0+0x1eb0>
+100001570 ldxdw r2, [r1 + 0x40]
+100001578 ldxdw r3, [r1 + 0x28f8]
+100001580 jne r2, r3, +0x125 <PT_LOAD#0+0x1eb0>
+100001588 ldxdw r2, [r1 + 0x48]
+100001590 ldxdw r3, [r1 + 0x2900]
+100001598 jne r2, r3, +0x122 <PT_LOAD#0+0x1eb0>
+1000015a0 ldxdw r2, [r1 + 0x60]
+1000015a8 lddw r3, -0x43924eeefb92650f
+1000015b8 jne r2, r3, +0x11e <PT_LOAD#0+0x1eb0>
+1000015c0 ldxdw r2, [r1 + 0x98]
+1000015c8 jle r2, 0x0, +0x154 <PT_LOAD#0+0x2070>
+1000015d0 ldxdw r2, [r1 + 0x88]
+1000015d8 jle r2, 0x0, +0x152 <PT_LOAD#0+0x2070>
+1000015e0 ldxdw r2, [r1 + 0x90]
+1000015e8 jle r2, 0x0, +0x150 <PT_LOAD#0+0x2070>
+1000015f0 ldxdw r2, [r1 + 0xb0]
+1000015f8 jgt r2, 0x3e8, +0x150 <PT_LOAD#0+0x2080>
+100001600 ldxdw r2, [r1 + 0xb8]
+100001608 ldxdw r3, [r1 + 0xb0]
+100001610 jgt r2, r3, +0x14d <PT_LOAD#0+0x2080>
+100001618 ldxdw r2, [r1 + 0x28d8]
+100001620 jle r2, 0x0, +0x14d <PT_LOAD#0+0x2090>
+100001628 ldxdw r2, [r1 + 0x28d8]
+100001630 lddw r3, 0xffffffff
+100001640 jgt r2, r3, +0x149 <PT_LOAD#0+0x2090>
+100001648 ldxdw r2, [r1 + 0x28e0]
+100001650 lddw r3, 0xffffffff
+100001660 jgt r2, r3, +0x145 <PT_LOAD#0+0x2090>
+100001668 ldxdw r2, [r1 + 0xb0]
+100001670 jne r2, 0x0, +0x2 <PT_LOAD#0+0x1688>
+100001678 mov64 r2, 0x0
+100001680 ja +0x15 <PT_LOAD#0+0x1730>
+100001688 ldxdw r2, [r1 + 0x28d8]
+100001690 ldxdw r3, [r1 + 0xb0]
+100001698 mov64 r0, r2
+1000016a0 mul64 r2, r3
+1000016a8 jeq r3, 0x0, +0x3 <PT_LOAD#0+0x16c8>
+1000016b0 mov64 r4, r2
+1000016b8 div64 r4, r3
+1000016c0 jne r4, r0, +0x111 <PT_LOAD#0+0x1f50>
+1000016c8 stxdw [r10 - 0x8], r2
+1000016d0 mov64 r2, 0x2710
+1000016d8 stxdw [r10 - 0x10], r2
+1000016e0 ldxdw r2, [r10 - 0x8]
+1000016e8 ldxdw r3, [r10 - 0x10]
+1000016f0 add64 r2, r3
+1000016f8 jlt r2, r3, +0x10a <PT_LOAD#0+0x1f50>
+100001700 mov64 r3, 0x1
+100001708 jlt r2, r3, +0x108 <PT_LOAD#0+0x1f50>
+100001710 sub64 r2, r3
+100001718 ldxdw r3, [r10 - 0x10]
+100001720 jeq r3, 0x0, +0x105 <PT_LOAD#0+0x1f50>
+100001728 div64 r2, r3
+100001730 stxdw [r10 - 0x18], r2
+100001738 ldxdw r2, [r1 + 0xb0]
+100001740 jne r2, 0x0, +0x2 <PT_LOAD#0+0x1758>
+100001748 mov64 r2, 0x0
+100001750 ja +0xc <PT_LOAD#0+0x17b8>
+100001758 ldxdw r2, [r10 - 0x18]
+100001760 stxdw [r10 - 0x20], r2
+100001768 ldxdw r2, [r1 + 0xb8]
+100001770 stxdw [r10 - 0x28], r2
+100001778 ldxdw r2, [r1 + 0xb0]
+100001780 stxdw [r10 - 0x30], r2
+100001788 ldxdw r6, [r10 - 0x20]
+100001790 ldxdw r7, [r10 - 0x28]
+100001798 ldxdw r8, [r10 - 0x30]
+1000017a0 call 0x131
+1000017a8 jne r5, 0x0, +0xf4 <PT_LOAD#0+0x1f50>
+1000017b0 mov64 r2, r0
+1000017b8 stxdw [r10 - 0x38], r2
+1000017c0 ldxdw r2, [r1 + 0x28d8]
+1000017c8 ldxdw r3, [r10 - 0x18]
+1000017d0 jlt r2, r3, +0xef <PT_LOAD#0+0x1f50>
+1000017d8 sub64 r2, r3
+1000017e0 stxdw [r10 - 0x40], r2
+1000017e8 ldxdw r2, [r1 + 0x90]
+1000017f0 stxdw [r10 - 0x48], r2
+1000017f8 ldxdw r2, [r10 - 0x40]
+100001800 stxdw [r10 - 0x50], r2
+100001808 ldxdw r2, [r1 + 0x88]
+100001810 ldxdw r3, [r10 - 0x40]
+100001818 add64 r2, r3
+100001820 jlt r2, r3, +0xe5 <PT_LOAD#0+0x1f50>
+100001828 stxdw [r10 - 0x58], r2
+100001830 ldxdw r6, [r10 - 0x48]
+100001838 ldxdw r7, [r10 - 0x50]
+100001840 ldxdw r8, [r10 - 0x58]
+100001848 call 0x11c
+100001850 jne r5, 0x0, +0xdf <PT_LOAD#0+0x1f50>
+100001858 mov64 r2, r0
+100001860 stxdw [r10 - 0x60], r2
+100001868 ldxdw r2, [r1 + 0x88]
+100001870 ldxdw r3, [r1 + 0x28d8]
+100001878 add64 r2, r3
+100001880 jlt r2, r3, +0xd9 <PT_LOAD#0+0x1f50>
+100001888 ldxdw r3, [r10 - 0x38]
+100001890 jlt r2, r3, +0xd7 <PT_LOAD#0+0x1f50>
+100001898 sub64 r2, r3
+1000018a0 lddw r3, 0xffffffff
+1000018b0 jgt r2, r3, +0xfd <PT_LOAD#0+0x20a0>
+1000018b8 ldxdw r2, [r1 + 0xa0]
+1000018c0 ldxdw r3, [r10 - 0x38]
+1000018c8 add64 r2, r3
+1000018d0 jlt r2, r3, +0xcf <PT_LOAD#0+0x1f50>
+1000018d8 lddw r3, 0xffffffff
+1000018e8 jgt r2, r3, +0xf8 <PT_LOAD#0+0x20b0>
+1000018f0 ldxdw r2, [r10 - 0x60]
+1000018f8 jle r2, 0x0, +0xf8 <PT_LOAD#0+0x20c0>
+100001900 ldxdw r2, [r10 - 0x60]
+100001908 ldxdw r3, [r1 + 0x28e0]
+100001910 jlt r2, r3, +0xf5 <PT_LOAD#0+0x20c0>
+100001918 ldxdw r2, [r1 + 0x88]
+100001920 ldxdw r3, [r1 + 0x28d8]
+100001928 add64 r2, r3
+100001930 jlt r2, r3, +0xc3 <PT_LOAD#0+0x1f50>
+100001938 ldxdw r3, [r10 - 0x38]
+100001940 jlt r2, r3, +0xc1 <PT_LOAD#0+0x1f50>
+100001948 sub64 r2, r3
+100001950 stxdw [r1 + 0x88], r2
+100001958 ldxdw r2, [r1 + 0x90]
+100001960 ldxdw r3, [r10 - 0x60]
+100001968 jlt r2, r3, +0xbc <PT_LOAD#0+0x1f50>
+100001970 sub64 r2, r3
+100001978 stxdw [r1 + 0x90], r2
+100001980 ldxdw r2, [r1 + 0xa0]
+100001988 ldxdw r3, [r10 - 0x38]
+100001990 add64 r2, r3
+100001998 jlt r2, r3, +0xb6 <PT_LOAD#0+0x1f50>
+1000019a0 stxdw [r1 + 0xa0], r2
+1000019a8 mov64 r0, 0x0
+1000019b0 exit
+1000019b8 ldxdw r2, [r1 + 0x0]
+1000019c0 jne r2, 0x1, +0x9b <PT_LOAD#0+0x1ea0>
+1000019c8 ldxb r2, [r1 + 0x8]
+1000019d0 jne r2, 0xff, +0x99 <PT_LOAD#0+0x1ea0>
+1000019d8 ldxdw r2, [r1 + 0x58]
+1000019e0 jne r2, 0x60, +0x97 <PT_LOAD#0+0x1ea0>
+1000019e8 ldxdw r2, [r1 + 0x28c8]
+1000019f0 jne r2, 0x18, +0x95 <PT_LOAD#0+0x1ea0>
+1000019f8 ldxdw r2, [r1 + 0x28d0]
+100001a00 lddw r3, -0x5ddb7f9997b53655
+100001a10 jne r2, r3, +0x91 <PT_LOAD#0+0x1ea0>
+100001a18 ldxb r2, [r1 + 0xa]
+100001a20 jne r2, 0x1, +0x91 <PT_LOAD#0+0x1eb0>
+100001a28 ldxdw r2, [r1 + 0x30]
+100001a30 ldxdw r3, [r1 + 0x28e8]
+100001a38 jne r2, r3, +0x8e <PT_LOAD#0+0x1eb0>
+100001a40 ldxdw r2, [r1 + 0x38]
+100001a48 ldxdw r3, [r1 + 0x28f0]
+100001a50 jne r2, r3, +0x8b <PT_LOAD#0+0x1eb0>
+100001a58 ldxdw r2, [r1 + 0x40]
+100001a60 ldxdw r3, [r1 + 0x28f8]
+100001a68 jne r2, r3, +0x88 <PT_LOAD#0+0x1eb0>
+100001a70 ldxdw r2, [r1 + 0x48]
+100001a78 ldxdw r3, [r1 + 0x2900]
+100001a80 jne r2, r3, +0x85 <PT_LOAD#0+0x1eb0>
+100001a88 ldxdw r2, [r1 + 0x60]
+100001a90 lddw r3, -0x43924eeefb92650f
+100001aa0 jne r2, r3, +0x81 <PT_LOAD#0+0x1eb0>
+100001aa8 ldxdw r2, [r1 + 0x98]
+100001ab0 jle r2, 0x0, +0xc3 <PT_LOAD#0+0x20d0>
+100001ab8 ldxdw r2, [r1 + 0x88]
+100001ac0 jle r2, 0x0, +0xc1 <PT_LOAD#0+0x20d0>
+100001ac8 ldxdw r2, [r1 + 0x90]
+100001ad0 jle r2, 0x0, +0xbf <PT_LOAD#0+0x20d0>
+100001ad8 ldxdw r2, [r1 + 0xb0]
+100001ae0 jgt r2, 0x3e8, +0xbf <PT_LOAD#0+0x20e0>
+100001ae8 ldxdw r2, [r1 + 0xb8]
+100001af0 ldxdw r3, [r1 + 0xb0]
+100001af8 jgt r2, r3, +0xbc <PT_LOAD#0+0x20e0>
+100001b00 ldxdw r2, [r1 + 0x28d8]
+100001b08 jle r2, 0x0, +0xbc <PT_LOAD#0+0x20f0>
+100001b10 ldxdw r2, [r1 + 0x28d8]
+100001b18 lddw r3, 0xffffffff
+100001b28 jgt r2, r3, +0xb8 <PT_LOAD#0+0x20f0>
+100001b30 ldxdw r2, [r1 + 0x28e0]
+100001b38 lddw r3, 0xffffffff
+100001b48 jgt r2, r3, +0xb4 <PT_LOAD#0+0x20f0>
+100001b50 ldxdw r2, [r1 + 0xb0]
+100001b58 jne r2, 0x0, +0x2 <PT_LOAD#0+0x1b70>
+100001b60 mov64 r2, 0x0
+100001b68 ja +0x15 <PT_LOAD#0+0x1c18>
+100001b70 ldxdw r2, [r1 + 0x28d8]
+100001b78 ldxdw r3, [r1 + 0xb0]
+100001b80 mov64 r0, r2
+100001b88 mul64 r2, r3
+100001b90 jeq r3, 0x0, +0x3 <PT_LOAD#0+0x1bb0>
+100001b98 mov64 r4, r2
+100001ba0 div64 r4, r3
+100001ba8 jne r4, r0, +0x74 <PT_LOAD#0+0x1f50>
+100001bb0 stxdw [r10 - 0x8], r2
+100001bb8 mov64 r2, 0x2710
+100001bc0 stxdw [r10 - 0x10], r2
+100001bc8 ldxdw r2, [r10 - 0x8]
+100001bd0 ldxdw r3, [r10 - 0x10]
+100001bd8 add64 r2, r3
+100001be0 jlt r2, r3, +0x6d <PT_LOAD#0+0x1f50>
+100001be8 mov64 r3, 0x1
+100001bf0 jlt r2, r3, +0x6b <PT_LOAD#0+0x1f50>
+100001bf8 sub64 r2, r3
+100001c00 ldxdw r3, [r10 - 0x10]
+100001c08 jeq r3, 0x0, +0x68 <PT_LOAD#0+0x1f50>
+100001c10 div64 r2, r3
+100001c18 stxdw [r10 - 0x18], r2
+100001c20 ldxdw r2, [r1 + 0xb0]
+100001c28 jne r2, 0x0, +0x2 <PT_LOAD#0+0x1c40>
+100001c30 mov64 r2, 0x0
+100001c38 ja +0xc <PT_LOAD#0+0x1ca0>
+100001c40 ldxdw r2, [r10 - 0x18]
+100001c48 stxdw [r10 - 0x20], r2
+100001c50 ldxdw r2, [r1 + 0xb8]
+100001c58 stxdw [r10 - 0x28], r2
+100001c60 ldxdw r2, [r1 + 0xb0]
+100001c68 stxdw [r10 - 0x30], r2
+100001c70 ldxdw r6, [r10 - 0x20]
+100001c78 ldxdw r7, [r10 - 0x28]
+100001c80 ldxdw r8, [r10 - 0x30]
+100001c88 call 0x94
+100001c90 jne r5, 0x0, +0x57 <PT_LOAD#0+0x1f50>
+100001c98 mov64 r2, r0
+100001ca0 stxdw [r10 - 0x38], r2
+100001ca8 ldxdw r2, [r1 + 0x28d8]
+100001cb0 ldxdw r3, [r10 - 0x18]
+100001cb8 jlt r2, r3, +0x52 <PT_LOAD#0+0x1f50>
+100001cc0 sub64 r2, r3
+100001cc8 stxdw [r10 - 0x40], r2
+100001cd0 ldxdw r2, [r1 + 0x88]
+100001cd8 stxdw [r10 - 0x48], r2
+100001ce0 ldxdw r2, [r10 - 0x40]
+100001ce8 stxdw [r10 - 0x50], r2
+100001cf0 ldxdw r2, [r1 + 0x90]
+100001cf8 ldxdw r3, [r10 - 0x40]
+100001d00 add64 r2, r3
+100001d08 jlt r2, r3, +0x48 <PT_LOAD#0+0x1f50>
+100001d10 stxdw [r10 - 0x58], r2
+100001d18 ldxdw r6, [r10 - 0x48]
+100001d20 ldxdw r7, [r10 - 0x50]
+100001d28 ldxdw r8, [r10 - 0x58]
+100001d30 call 0x7f
+100001d38 jne r5, 0x0, +0x42 <PT_LOAD#0+0x1f50>
+100001d40 mov64 r2, r0
+100001d48 stxdw [r10 - 0x60], r2
+100001d50 ldxdw r2, [r1 + 0x90]
+100001d58 ldxdw r3, [r1 + 0x28d8]
+100001d60 add64 r2, r3
+100001d68 jlt r2, r3, +0x3c <PT_LOAD#0+0x1f50>
+100001d70 ldxdw r3, [r10 - 0x38]
+100001d78 jlt r2, r3, +0x3a <PT_LOAD#0+0x1f50>
+100001d80 sub64 r2, r3
+100001d88 lddw r3, 0xffffffff
+100001d98 jgt r2, r3, +0x6c <PT_LOAD#0+0x2100>
+100001da0 ldxdw r2, [r1 + 0xa8]
+100001da8 ldxdw r3, [r10 - 0x38]
+100001db0 add64 r2, r3
+100001db8 jlt r2, r3, +0x32 <PT_LOAD#0+0x1f50>
+100001dc0 lddw r3, 0xffffffff
+100001dd0 jgt r2, r3, +0x67 <PT_LOAD#0+0x2110>
+100001dd8 ldxdw r2, [r10 - 0x60]
+100001de0 jle r2, 0x0, +0x67 <PT_LOAD#0+0x2120>
+100001de8 ldxdw r2, [r10 - 0x60]
+100001df0 ldxdw r3, [r1 + 0x28e0]
+100001df8 jlt r2, r3, +0x64 <PT_LOAD#0+0x2120>
+100001e00 ldxdw r2, [r1 + 0x90]
+100001e08 ldxdw r3, [r1 + 0x28d8]
+100001e10 add64 r2, r3
+100001e18 jlt r2, r3, +0x26 <PT_LOAD#0+0x1f50>
+100001e20 ldxdw r3, [r10 - 0x38]
+100001e28 jlt r2, r3, +0x24 <PT_LOAD#0+0x1f50>
+100001e30 sub64 r2, r3
+100001e38 stxdw [r1 + 0x90], r2
+100001e40 ldxdw r2, [r1 + 0x88]
+100001e48 ldxdw r3, [r10 - 0x60]
+100001e50 jlt r2, r3, +0x1f <PT_LOAD#0+0x1f50>
+100001e58 sub64 r2, r3
+100001e60 stxdw [r1 + 0x88], r2
+100001e68 ldxdw r2, [r1 + 0xa8]
+100001e70 ldxdw r3, [r10 - 0x38]
+100001e78 add64 r2, r3
+100001e80 jlt r2, r3, +0x19 <PT_LOAD#0+0x1f50>
+100001e88 stxdw [r1 + 0xa8], r2
+100001e90 mov64 r0, 0x0
+100001e98 exit
+100001ea0 mov64 r0, 0x3
+100001ea8 exit
+100001eb0 mov64 r0, 0x1
+100001eb8 exit
+100001ec0 mov64 r0, 0x1770
+100001ec8 exit
+100001ed0 mov64 r0, 0x1771
+100001ed8 exit
+100001ee0 mov64 r0, 0x1772
+100001ee8 exit
+100001ef0 mov64 r0, 0x1773
+100001ef8 exit
+100001f00 mov64 r0, 0x1774
+100001f08 exit
+100001f10 mov64 r0, 0x1775
+100001f18 exit
+100001f20 mov64 r0, 0x1776
+100001f28 exit
+100001f30 mov64 r0, 0x1777
+100001f38 exit
+100001f40 mov64 r0, 0x1778
+100001f48 exit
+100001f50 mov64 r0, 0x2
+100001f58 exit
+100001f60 mov64 r0, 0x1779
+100001f68 exit
+100001f70 mov64 r0, 0x177a
+100001f78 exit
+100001f80 mov64 r0, 0x177b
+100001f88 exit
+100001f90 mov64 r0, 0x177c
+100001f98 exit
+100001fa0 mov64 r0, 0x177d
+100001fa8 exit
+100001fb0 mov64 r0, 0x177e
+100001fb8 exit
+100001fc0 mov64 r0, 0x177f
+100001fc8 exit
+100001fd0 mov64 r0, 0x1780
+100001fd8 exit
+100001fe0 mov64 r0, 0x1781
+100001fe8 exit
+100001ff0 mov64 r0, 0x1782
+100001ff8 exit
+100002000 mov64 r0, 0x1783
+100002008 exit
+100002010 mov64 r0, 0x1784
+100002018 exit
+100002020 mov64 r0, 0x1785
+100002028 exit
+100002030 mov64 r0, 0x1786
+100002038 exit
+100002040 mov64 r0, 0x1787
+100002048 exit
+100002050 mov64 r0, 0x1788
+100002058 exit
+100002060 mov64 r0, 0x1789
+100002068 exit
+100002070 mov64 r0, 0x178a
+100002078 exit
+100002080 mov64 r0, 0x178b
+100002088 exit
+100002090 mov64 r0, 0x178c
+100002098 exit
+1000020a0 mov64 r0, 0x178d
+1000020a8 exit
+1000020b0 mov64 r0, 0x178e
+1000020b8 exit
+1000020c0 mov64 r0, 0x178f
+1000020c8 exit
+1000020d0 mov64 r0, 0x1790
+1000020d8 exit
+1000020e0 mov64 r0, 0x1791
+1000020e8 exit
+1000020f0 mov64 r0, 0x1792
+1000020f8 exit
+100002100 mov64 r0, 0x1793
+100002108 exit
+100002110 mov64 r0, 0x1794
+100002118 exit
+100002120 mov64 r0, 0x1795
+100002128 exit
+100002130 jeq r8, 0x0, +0x89 <PT_LOAD#0+0x2580>
+100002138 mov64 r4, -0x1
+100002140 rsh64 r4, 0x20
+100002148 mov64 r2, r6
+100002150 and64 r2, r4
+100002158 mov64 r3, r6
+100002160 rsh64 r3, 0x20
+100002168 mov64 r0, r7
+100002170 and64 r0, r4
+100002178 mov64 r9, r7
+100002180 rsh64 r9, 0x20
+100002188 mov64 r5, r6
+100002190 mul64 r5, r7
+100002198 mov64 r6, r2
+1000021a0 mul64 r6, r0
+1000021a8 rsh64 r6, 0x20
+1000021b0 mul64 r0, r3
+1000021b8 add64 r0, r6
+1000021c0 mov64 r6, r0
+1000021c8 and64 r6, r4
+1000021d0 rsh64 r0, 0x20
+1000021d8 mul64 r2, r9
+1000021e0 add64 r2, r6
+1000021e8 rsh64 r2, 0x20
+1000021f0 mul64 r9, r3
+1000021f8 add64 r9, r0
+100002200 add64 r9, r2
+100002208 mov64 r2, r8
+100002210 jne r9, 0x0, +0x3 <PT_LOAD#0+0x2230>
+100002218 div64 r5, r2
+100002220 mov64 r0, r5
+100002228 ja +0x68 <PT_LOAD#0+0x2570>
+100002230 jge r9, r2, +0x69 <PT_LOAD#0+0x2580>
+100002238 jgt r2, r4, +0xf <PT_LOAD#0+0x22b8>
+100002240 lsh64 r9, 0x20
+100002248 mov64 r0, r5
+100002250 rsh64 r0, 0x20
+100002258 or64 r9, r0
+100002260 mov64 r6, r9
+100002268 div64 r6, r2
+100002270 mod64 r9, r2
+100002278 lsh64 r9, 0x20
+100002280 and64 r5, r4
+100002288 or64 r9, r5
+100002290 div64 r9, r2
+100002298 lsh64 r6, 0x20
+1000022a0 add64 r6, r9
+1000022a8 mov64 r0, r6
+1000022b0 ja +0x57 <PT_LOAD#0+0x2570>
+1000022b8 jslt r2, 0x0, +0x21 <PT_LOAD#0+0x23c8>
+1000022c0 mov64 r8, 0x0
+1000022c8 mov64 r0, r2
+1000022d0 rsh64 r0, 0x30
+1000022d8 jne r0, 0x0, +0x2 <PT_LOAD#0+0x22f0>
+1000022e0 lsh64 r2, 0x10
+1000022e8 add64 r8, 0x10
+1000022f0 mov64 r0, r2
+1000022f8 rsh64 r0, 0x38
+100002300 jne r0, 0x0, +0x2 <PT_LOAD#0+0x2318>
+100002308 lsh64 r2, 0x8
+100002310 add64 r8, 0x8
+100002318 mov64 r0, r2
+100002320 rsh64 r0, 0x3c
+100002328 jne r0, 0x0, +0x2 <PT_LOAD#0+0x2340>
+100002330 lsh64 r2, 0x4
+100002338 add64 r8, 0x4
+100002340 mov64 r0, r2
+100002348 rsh64 r0, 0x3e
+100002350 jne r0, 0x0, +0x2 <PT_LOAD#0+0x2368>
+100002358 lsh64 r2, 0x2
+100002360 add64 r8, 0x2
+100002368 mov64 r0, r2
+100002370 rsh64 r0, 0x3f
+100002378 jne r0, 0x0, +0x2 <PT_LOAD#0+0x2390>
+100002380 lsh64 r2, 0x1
+100002388 add64 r8, 0x1
+100002390 mov64 r0, 0x40
+100002398 sub64 r0, r8
+1000023a0 mov64 r7, r5
+1000023a8 rsh64 r7, r0
+1000023b0 lsh64 r9, r8
+1000023b8 or64 r9, r7
+1000023c0 lsh64 r5, r8
+1000023c8 mov64 r3, r2
+1000023d0 rsh64 r3, 0x20
+1000023d8 mov64 r8, r2
+1000023e0 and64 r8, r4
+1000023e8 mov64 r6, r5
+1000023f0 rsh64 r6, 0x20
+1000023f8 and64 r5, r4
+100002400 mov64 r7, r9
+100002408 div64 r7, r3
+100002410 mov64 r2, r9
+100002418 mod64 r2, r3
+100002420 jeq r7, 0x0, +0x26 <PT_LOAD#0+0x2558>
+100002428 jgt r7, r4, +0x16 <PT_LOAD#0+0x24e0>
+100002430 mov64 r9, r2
+100002438 lsh64 r9, 0x20
+100002440 or64 r9, r6
+100002448 mov64 r0, r8
+100002450 mul64 r0, r7
+100002458 jgt r0, r9, +0x10 <PT_LOAD#0+0x24e0>
+100002460 sub64 r9, r0
+100002468 lsh64 r7, 0x20
+100002470 mov64 r6, r9
+100002478 div64 r6, r3
+100002480 mov64 r2, r9
+100002488 mod64 r2, r3
+100002490 jgt r6, r4, +0x14 <PT_LOAD#0+0x2538>
+100002498 mov64 r9, r2
+1000024a0 lsh64 r9, 0x20
+1000024a8 or64 r9, r5
+1000024b0 mov64 r0, r8
+1000024b8 mul64 r0, r6
+1000024c0 jgt r0, r9, +0xe <PT_LOAD#0+0x2538>
+1000024c8 add64 r7, r6
+1000024d0 mov64 r0, r7
+1000024d8 ja +0x12 <PT_LOAD#0+0x2570>
+1000024e0 add64 r7, -0x1
+1000024e8 add64 r2, r3
+1000024f0 jgt r2, r4, +0x1 <PT_LOAD#0+0x2500>
+1000024f8 ja -0x1b <PT_LOAD#0+0x2428>
+100002500 mov64 r9, r2
+100002508 lsh64 r9, 0x20
+100002510 or64 r9, r6
+100002518 mov64 r0, r8
+100002520 mul64 r0, r7
+100002528 sub64 r9, r0
+100002530 ja -0x1a <PT_LOAD#0+0x2468>
+100002538 add64 r6, -0x1
+100002540 add64 r2, r3
+100002548 jgt r2, r4, -0x11 <PT_LOAD#0+0x24c8>
+100002550 ja -0x19 <PT_LOAD#0+0x2490>
+100002558 lsh64 r9, 0x20
+100002560 or64 r9, r6
+100002568 ja -0x21 <PT_LOAD#0+0x2468>
+100002570 mov64 r5, 0x0
+100002578 exit
+100002580 mov64 r5, 0x1
+100002588 exit

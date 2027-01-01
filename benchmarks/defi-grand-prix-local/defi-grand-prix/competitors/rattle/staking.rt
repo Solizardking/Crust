@@ -1,0 +1,110 @@
+#![dialect(Rust)]
+//! Track G staking reward accounting, Rattle. State: initialized u64 | owner [32] | staked | rewards | last_epoch | pool.
+use sol::*;
+#[path = "lib/cpi.rt"]
+mod cpi;
+use cpi::*;
+
+const BAD_INPUT: u64 = 1;
+const NOT_OWNED: u64 = 2;
+const WRONG_SIGNER: u64 = 3;
+const NOT_SIGNER: u64 = 4;
+const ALREADY_INIT: u64 = 5;
+const NOT_INIT: u64 = 6;
+const REQUIRE: u64 = 10;
+
+fn muldiv(a: u64, b: u64, c: u64) -> u64 {
+    ((a as u128) * (b as u128) / (c as u128)) as u64
+}
+
+fn key_eq_at(p: u64, q: u64) -> bool {
+    load_u64(p) == load_u64(q) && load_u64(p + 8) == load_u64(q + 8) && load_u64(p + 16) == load_u64(q + 16) && load_u64(p + 24) == load_u64(q + 24)
+}
+
+#[entrypoint]
+fn entrypoint(input: u64) -> u64 {
+    if !accounts_ok(input, load_u64(input)) {
+        return 1;
+    }
+    if load_u64(input) != 2 {
+        return BAD_INPUT;
+    }
+    let s = account(input, 0);
+    let who = account(input, 1);
+    let data = ix_data_at(input);
+    if load_u64(data - 8) != 17 {
+        return BAD_INPUT;
+    }
+    if load_u8(s + ACC_IS_WRITABLE) == 0 {
+        return BAD_INPUT;
+    }
+    if !key_eq(s + ACC_OWNER, program_id_at(input)) {
+        return NOT_OWNED;
+    }
+    if load_u64(s + ACC_DATA_LEN) != 72 {
+        return BAD_INPUT;
+    }
+    if load_u8(who + ACC_IS_SIGNER) == 0 {
+        return NOT_SIGNER;
+    }
+    let d = s + ACC_DATA;
+    let tag = load_u8(data);
+    let amount = load_u64(data + 1);
+    let epoch = load_u64(data + 9);
+    if tag == 0 {
+        if load_u64(d) != 0 {
+            return ALREADY_INIT;
+        }
+        store_u64(d, 1);
+        memcpy(d + 8, who + ACC_KEY, 32);
+        store_u64(d + 40, 0);
+        store_u64(d + 48, 0);
+        store_u64(d + 56, epoch);
+        store_u64(d + 64, amount);
+        return 0;
+    }
+    if load_u64(d) != 1 {
+        return NOT_INIT;
+    }
+    if !key_eq_at(d + 8, who + ACC_KEY) {
+        return WRONG_SIGNER;
+    }
+    if amount == 0 {
+        return REQUIRE;
+    }
+    let last = load_u64(d + 56);
+    if epoch < last {
+        return REQUIRE + 1;
+    }
+    let staked = load_u64(d + 40);
+    let rewards = load_u64(d + 48);
+    let pool = load_u64(d + 64);
+    let w = muldiv(staked, epoch - last, 1000);
+    if tag == 1 {
+        store_u64(d + 40, staked + amount);
+        store_u64(d + 48, rewards + w);
+    } else {
+        if tag == 2 {
+            if amount > staked {
+                return REQUIRE + 2;
+            }
+            store_u64(d + 40, staked - amount);
+            store_u64(d + 48, rewards + w);
+        } else {
+            if tag != 3 {
+                return BAD_INPUT;
+            }
+            let acc = rewards + w;
+            if acc < amount {
+                return REQUIRE + 3;
+            }
+            if pool < amount {
+                return REQUIRE + 4;
+            }
+            store_u64(d + 48, acc - amount);
+            store_u64(d + 64, pool - amount);
+        }
+    }
+    store_u64(d + 56, epoch);
+    0
+}

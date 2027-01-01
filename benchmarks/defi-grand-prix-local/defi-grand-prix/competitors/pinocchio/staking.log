@@ -1,0 +1,27 @@
+[2026-12-26T21:50:12.916021482Z WARN  cargo_build_sbf] Package 'pinocchio-staking' has two crate types defined: cdylib and lib. This setting precludes link-time optimizations (LTO). Use cdylib for programs to be deployed and rlib for packages to be imported by other programs as libraries.
+   Compiling solana-define-syscall v4.0.1
+   Compiling solana-hash v4.7.0
+   Compiling sha2-const-stable v0.1.0
+   Compiling solana-define-syscall v5.4.0
+   Compiling solana-program-error v3.0.1
+   Compiling solana-sha256-hasher v3.1.0
+   Compiling solana-address v2.10.0
+   Compiling solana-account-view v2.1.0
+   Compiling pinocchio v0.11.2
+   Compiling pinocchio-staking v0.0.0 (/tmp/dgp-progs/pinocchio/staking)
+warning: function `sub` is never used
+  --> src/../../common_pinocchio.rs:28:8
+   |
+28 | pub fn sub(a: u64, b: u64) -> Result<u64, ProgramError> { a.checked_sub(b).ok_or(err(OVERFLOW)) }
+   |        ^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `mul` is never used
+  --> src/../../common_pinocchio.rs:29:8
+   |
+29 | pub fn mul(a: u64, b: u64) -> Result<u64, ProgramError> { a.checked_mul(b).ok_or(err(OVERFLOW)) }
+   |        ^^^
+
+warning: `pinocchio-staking` (lib) generated 2 warnings
+    Finished `release` profile [optimized] target(s) in 0.83s

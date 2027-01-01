@@ -1,0 +1,86 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "vesting",
+  "network": "both",
+  "source_sha256": "d59b55f213841ed98dba28af78c9bb882e808b41b83091500a4d31f1aab6a124",
+  "elf_sha256": "19e3eb3100f958eadd423ec45aeb50884cfe2f69bab40af02f17c0ebc409f7cf",
+  "elf_bytes": 2824,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 68,
+    "queries": 1181,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure v.withdrawn == 0",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always withdrawn <= total (v: Vest)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure v.withdrawn == old(v.withdrawn) + amount",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always beneficiary == old(beneficiary) (v: Vest)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always total == old(total) (v: Vest)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always start == old(start) && cliff == old(cliff) && duration == old(duration) (v: Vest)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always withdrawn <= total (v: Vest)",
+      "line": 17,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 9.7
+}

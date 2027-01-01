@@ -1,0 +1,28 @@
+== spl_transfer
+  crust: 7/7 cases pass
+  anchor: 7/7 cases pass
+  native: 7/7 cases pass
+  pinocchio: 7/7 cases pass
+  rootbit: 7/7 cases pass
+  rattle: 7/7 cases pass
+== vesting
+  crust: 12/12 cases pass
+  anchor: 12/12 cases pass
+  native: 12/12 cases pass
+  pinocchio: 12/12 cases pass
+  rootbit: 12/12 cases pass
+  rattle: 12/12 cases pass
+== staking
+  crust: 13/13 cases pass
+  anchor: 13/13 cases pass
+  native: 13/13 cases pass
+  pinocchio: 13/13 cases pass
+  rootbit: 13/13 cases pass
+  rattle: 13/13 cases pass
+== lp
+  crust: 18/18 cases pass
+  anchor: 18/18 cases pass
+  native: 18/18 cases pass
+  pinocchio: 18/18 cases pass
+  rootbit: 18/18 cases pass
+  rattle: 18/18 cases pass

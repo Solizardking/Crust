@@ -1,0 +1,224 @@
+#![dialect(Rust)]
+//! Track G liquidity pool deposits and withdrawals, Rattle. Accounting ledger only; same rules as the other lanes.
+//! Pool (96 B): initialized | authority [32] | reserve_a | reserve_b | lp_supply | bucket_a | bucket_b | fee_bps | protocol_bps
+//! Position (80 B): initialized | pool [32] | holder [32] | shares
+use sol::*;
+#[path = "lib/cpi.rt"]
+mod cpi;
+use cpi::*;
+
+const BAD_INPUT: u64 = 1;
+const NOT_OWNED: u64 = 2;
+const WRONG_SIGNER: u64 = 3;
+const NOT_SIGNER: u64 = 4;
+const ALREADY_INIT: u64 = 5;
+const NOT_INIT: u64 = 6;
+const REQUIRE: u64 = 10;
+const MAX: u64 = 4294967295;
+
+fn muldiv(a: u64, b: u64, c: u64) -> u64 {
+    ((a as u128) * (b as u128) / (c as u128)) as u64
+}
+fn ceil_div(x: u64, d: u64) -> u64 {
+    x / d + (if x % d != 0 { 1 } else { 0 })
+}
+fn key_eq_at(p: u64, q: u64) -> bool {
+    load_u64(p) == load_u64(q) && load_u64(p + 8) == load_u64(q + 8) && load_u64(p + 16) == load_u64(q + 16) && load_u64(p + 24) == load_u64(q + 24)
+}
+fn owned_sized(a: u64, input: u64, size: u64) -> bool {
+    key_eq(a + ACC_OWNER, program_id_at(input)) && load_u64(a + ACC_DATA_LEN) == size
+}
+
+#[entrypoint]
+fn entrypoint(input: u64) -> u64 {
+    if !accounts_ok(input, load_u64(input)) {
+        return 1;
+    }
+    let n = load_u64(input);
+    let data = ix_data_at(input);
+    let len = load_u64(data - 8);
+    if len == 0 {
+        return BAD_INPUT;
+    }
+    let tag = load_u8(data);
+    if tag == 0 {
+        if n != 2 || len != 17 {
+            return BAD_INPUT;
+        }
+        let pool = account(input, 0);
+        let auth = account(input, 1);
+        if load_u8(pool + ACC_IS_WRITABLE) == 0 || !owned_sized(pool, input, 96) {
+            return NOT_OWNED;
+        }
+        if load_u8(auth + ACC_IS_SIGNER) == 0 {
+            return NOT_SIGNER;
+        }
+        let d = pool + ACC_DATA;
+        let fee = load_u64(data + 1);
+        let protocol = load_u64(data + 9);
+        if load_u64(d) != 0 {
+            return ALREADY_INIT;
+        }
+        if fee > 1000 {
+            return REQUIRE;
+        }
+        if protocol > fee {
+            return REQUIRE + 1;
+        }
+        let mut z = 0;
+        while z < 96 {
+            store_u64(d + z, 0);
+            z = z + 8;
+        }
+        store_u64(d, 1);
+        memcpy(d + 8, auth + ACC_KEY, 32);
+        store_u64(d + 80, fee);
+        store_u64(d + 88, protocol);
+        return 0;
+    }
+    if tag == 1 {
+        if n != 3 || len != 1 {
+            return BAD_INPUT;
+        }
+        let pos = account(input, 0);
+        let pool = account(input, 1);
+        let holder = account(input, 2);
+        if load_u8(pos + ACC_IS_WRITABLE) == 0 || !owned_sized(pos, input, 80) || !owned_sized(pool, input, 96) {
+            return NOT_OWNED;
+        }
+        if load_u8(holder + ACC_IS_SIGNER) == 0 {
+            return NOT_SIGNER;
+        }
+        if load_u64(pool + ACC_DATA) != 1 {
+            return NOT_INIT;
+        }
+        let d = pos + ACC_DATA;
+        if load_u64(d) != 0 {
+            return ALREADY_INIT;
+        }
+        store_u64(d, 1);
+        memcpy(d + 8, pool + ACC_KEY, 32);
+        memcpy(d + 40, holder + ACC_KEY, 32);
+        store_u64(d + 72, 0);
+        return 0;
+    }
+    if tag == 2 || tag == 3 || tag == 4 {
+        let want = if tag == 2 { 25 } else { if tag == 3 { 17 } else { 9 } };
+        if n != 3 || len != want {
+            return BAD_INPUT;
+        }
+        let pool = account(input, 0);
+        let pos = account(input, 1);
+        let holder = account(input, 2);
+        if load_u8(pool + ACC_IS_WRITABLE) == 0 || load_u8(pos + ACC_IS_WRITABLE) == 0 || !owned_sized(pool, input, 96) || !owned_sized(pos, input, 80) {
+            return NOT_OWNED;
+        }
+        if load_u8(holder + ACC_IS_SIGNER) == 0 {
+            return NOT_SIGNER;
+        }
+        let dd = pool + ACC_DATA;
+        let sd = pos + ACC_DATA;
+        if load_u64(dd) != 1 || load_u64(sd) != 1 {
+            return NOT_INIT;
+        }
+        if !key_eq_at(sd + 8, pool + ACC_KEY) || !key_eq_at(sd + 40, holder + ACC_KEY) {
+            return WRONG_SIGNER;
+        }
+        let ra = load_u64(dd + 40);
+        let rb = load_u64(dd + 48);
+        let supply = load_u64(dd + 56);
+        let shares = load_u64(sd + 72);
+        if tag == 2 {
+            let a = load_u64(data + 1);
+            let b = load_u64(data + 9);
+            let claimed = load_u64(data + 17);
+            if supply != 0 || ra != 0 || rb != 0 {
+                return REQUIRE;
+            }
+            if a == 0 || b == 0 {
+                return REQUIRE + 1;
+            }
+            if a > MAX || b > MAX {
+                return REQUIRE + 2;
+            }
+            if claimed == 0 || claimed > MAX {
+                return REQUIRE + 3;
+            }
+            if shares != 0 {
+                return REQUIRE + 4;
+            }
+            let prod = a * b;
+            if claimed * claimed > prod {
+                return REQUIRE + 5;
+            }
+            if claimed < MAX && (claimed + 1) * (claimed + 1) <= prod {
+                return REQUIRE + 6;
+            }
+            store_u64(dd + 40, a);
+            store_u64(dd + 48, b);
+            store_u64(dd + 56, claimed);
+            store_u64(sd + 72, claimed);
+            return 0;
+        }
+        if tag == 3 {
+            let a = load_u64(data + 1);
+            let max_b = load_u64(data + 9);
+            if supply == 0 || ra == 0 || rb == 0 {
+                return REQUIRE;
+            }
+            if a == 0 || a > MAX || max_b > MAX {
+                return REQUIRE + 1;
+            }
+            let matched_b = ceil_div(a * rb, ra);
+            let minted = muldiv(a, supply, ra);
+            if matched_b > MAX {
+                return REQUIRE + 2;
+            }
+            let nra = ra + a;
+            let nrb = rb + matched_b;
+            let nsup = supply + minted;
+            if nra > MAX || nrb > MAX || nsup > MAX {
+                return REQUIRE + 3;
+            }
+            if minted == 0 {
+                return REQUIRE + 4;
+            }
+            if matched_b > max_b {
+                return REQUIRE + 5;
+            }
+            if shares > supply {
+                return REQUIRE + 6;
+            }
+            let nsh = shares + minted;
+            if nsh > MAX {
+                return REQUIRE + 7;
+            }
+            store_u64(dd + 40, nra);
+            store_u64(dd + 48, nrb);
+            store_u64(dd + 56, nsup);
+            store_u64(sd + 72, nsh);
+            return 0;
+        }
+        let sh = load_u64(data + 1);
+        if supply == 0 || ra == 0 || rb == 0 {
+            return REQUIRE;
+        }
+        if sh == 0 || sh > MAX {
+            return REQUIRE + 1;
+        }
+        if sh > shares {
+            return REQUIRE + 2;
+        }
+        let out_a = muldiv(sh, ra, supply);
+        let out_b = muldiv(sh, rb, supply);
+        if out_a == 0 && out_b == 0 {
+            return REQUIRE + 3;
+        }
+        store_u64(dd + 40, ra - out_a);
+        store_u64(dd + 48, rb - out_b);
+        store_u64(dd + 56, supply - sh);
+        store_u64(sd + 72, shares - sh);
+        return 0;
+    }
+    BAD_INPUT
+}

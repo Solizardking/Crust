@@ -1,0 +1,10 @@
+program spl_transfer
+input amount:u64
+account source mut token
+account destination mut token
+account owner signer
+callee spl "TokenkegQfeZyiNwAJbNbGKPFXCWuBvf9Ss623VQ5DA"
+require amount > 0 else 910
+require source.mint == destination.mint else 911
+solana.token_transfer(spl, source, destination, owner, amount)
+accept

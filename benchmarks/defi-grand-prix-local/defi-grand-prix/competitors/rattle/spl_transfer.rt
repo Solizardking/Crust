@@ -1,0 +1,71 @@
+#![dialect(Rust)]
+//! Track G SPL token transfer with CPI, Rattle. transfer(amount) [source w, destination w, owner s, token program]
+use sol::*;
+#[path = "lib/cpi.rt"]
+mod cpi;
+use cpi::*;
+
+const BAD_INPUT: u64 = 1;
+const NOT_OWNED: u64 = 2;
+const NOT_SIGNER: u64 = 4;
+const REQUIRE: u64 = 10;
+
+fn token_id() -> u64 {
+    b"\x06\xdd\xf6\xe1\xd7\x65\xa1\x93\xd9\xcb\xe1\x46\xce\xeb\x79\xac\x1c\xb4\x85\xed\x5f\x5b\x37\x91\x3a\x8c\xf5\x85\x7e\xff\x00\xa9".as_ptr()
+}
+fn key_eq_at(p: u64, q: u64) -> bool {
+    load_u64(p) == load_u64(q) && load_u64(p + 8) == load_u64(q + 8) && load_u64(p + 16) == load_u64(q + 16) && load_u64(p + 24) == load_u64(q + 24)
+}
+
+#[entrypoint]
+fn entrypoint(input: u64) -> u64 {
+    if !accounts_ok(input, load_u64(input)) {
+        return 1;
+    }
+    if load_u64(input) != 4 {
+        return BAD_INPUT;
+    }
+    let source = account(input, 0);
+    let dest = account(input, 1);
+    let owner = account(input, 2);
+    let token = account(input, 3);
+    let data = ix_data_at(input);
+    if load_u64(data - 8) != 8 {
+        return BAD_INPUT;
+    }
+    let amount = load_u64(data);
+    if !key_eq(token + ACC_KEY, token_id()) {
+        return BAD_INPUT;
+    }
+    if load_u8(source + ACC_IS_WRITABLE) == 0 || load_u8(dest + ACC_IS_WRITABLE) == 0 {
+        return BAD_INPUT;
+    }
+    if !key_eq(source + ACC_OWNER, token_id()) || !key_eq(dest + ACC_OWNER, token_id()) {
+        return NOT_OWNED;
+    }
+    if load_u64(source + ACC_DATA_LEN) != 165 || load_u64(dest + ACC_DATA_LEN) != 165 {
+        return BAD_INPUT;
+    }
+    if load_u8(owner + ACC_IS_SIGNER) == 0 {
+        return NOT_SIGNER;
+    }
+    if amount == 0 {
+        return REQUIRE;
+    }
+    if load_u8(source + ACC_DATA + 108) != 1 || load_u8(dest + ACC_DATA + 108) != 1 {
+        return BAD_INPUT;
+    }
+    if !key_eq_at(source + ACC_DATA, dest + ACC_DATA) {
+        return REQUIRE + 1;
+    }
+    store_u8(CPI_DATA, 3);
+    store_u64(CPI_DATA + 1, amount);
+    cpi_meta(0, source + ACC_KEY, true, false);
+    cpi_meta(1, dest + ACC_KEY, true, false);
+    cpi_meta(2, owner + ACC_KEY, false, true);
+    cpi_info(0, source);
+    cpi_info(1, dest);
+    cpi_info(2, owner);
+    cpi_info(3, token);
+    cpi_call(token + ACC_KEY, 3, 9, 4, 0)
+}

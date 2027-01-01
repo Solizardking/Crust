@@ -1,0 +1,19 @@
+== lp
+  crust: 6/18 cases pass
+     FAIL deposit alice 100000 max_b 400000 expect True ok False code 2 cu 135 state_ok False unchanged True
+     FAIL deposit bob 250000 max_b 1000000 expect True ok False code 2 cu 135 state_ok False unchanged True
+     FAIL deposit alice 50000 max_b too low expect False ok False code 2 cu 135 state_ok False unchanged True
+     FAIL deposit bob 0 expect False ok False code 6012 cu 113 state_ok False unchanged True
+     FAIL deposit by wrong holder (bob on alice position) expect False ok False code 6002 cu 89 state_ok False unchanged True
+     FAIL deposit alice 333333 max_b 2000000 expect True ok False code 2 cu 135 state_ok False unchanged True
+     FAIL redeem alice 500000 expect True ok True code 0 cu 223 state_ok False unchanged None
+     FAIL redeem bob more than held expect False ok False code 6024 cu 122 state_ok False unchanged True
+     FAIL redeem 0 expect False ok False code 6023 cu 116 state_ok False unchanged True
+     FAIL redeem by wrong holder (alice on bob position) expect False ok False code 6002 cu 90 state_ok False unchanged True
+     FAIL redeem bob 250000 expect True ok False code 6024 cu 122 state_ok False unchanged True
+     FAIL redeem alice all remaining expect True ok False code 6024 cu 122 state_ok False unchanged True
+  anchor: 18/18 cases pass
+  native: 18/18 cases pass
+  pinocchio: 18/18 cases pass
+  rootbit: 18/18 cases pass
+  rattle: 18/18 cases pass

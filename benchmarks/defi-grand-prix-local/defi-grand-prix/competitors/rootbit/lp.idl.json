@@ -1,0 +1,132 @@
+{
+  "format": "rootbit-abi-1",
+  "program": "lp",
+  "accounts": [
+    {
+      "name": "pool",
+      "signer": false,
+      "writable": true,
+      "flags": [
+        "mut",
+        "owned"
+      ],
+      "address": null,
+      "size": 96,
+      "fields": [
+        {
+          "name": "initialized",
+          "offset": 0,
+          "type": "u64"
+        },
+        {
+          "name": "authority",
+          "offset": 8,
+          "type": "pubkey"
+        },
+        {
+          "name": "reserve_a",
+          "offset": 40,
+          "type": "u64"
+        },
+        {
+          "name": "reserve_b",
+          "offset": 48,
+          "type": "u64"
+        },
+        {
+          "name": "lp_supply",
+          "offset": 56,
+          "type": "u64"
+        },
+        {
+          "name": "bucket_a",
+          "offset": 64,
+          "type": "u64"
+        },
+        {
+          "name": "bucket_b",
+          "offset": 72,
+          "type": "u64"
+        },
+        {
+          "name": "fee_bps",
+          "offset": 80,
+          "type": "u64"
+        },
+        {
+          "name": "protocol_bps",
+          "offset": 88,
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "position",
+      "signer": false,
+      "writable": true,
+      "flags": [
+        "mut",
+        "owned"
+      ],
+      "address": null,
+      "size": 80,
+      "fields": [
+        {
+          "name": "pinitialized",
+          "offset": 0,
+          "type": "u64"
+        },
+        {
+          "name": "pool_key",
+          "offset": 8,
+          "type": "pubkey"
+        },
+        {
+          "name": "holder_key",
+          "offset": 40,
+          "type": "pubkey"
+        },
+        {
+          "name": "shares",
+          "offset": 72,
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "holder",
+      "signer": true,
+      "writable": false,
+      "flags": [
+        "signer"
+      ],
+      "address": null,
+      "size": null,
+      "fields": []
+    }
+  ],
+  "inputs": [
+    {
+      "name": "tag",
+      "offset": 0,
+      "type": "u8"
+    },
+    {
+      "name": "a",
+      "offset": 1,
+      "type": "u64"
+    },
+    {
+      "name": "b",
+      "offset": 9,
+      "type": "u64"
+    },
+    {
+      "name": "c",
+      "offset": 17,
+      "type": "u64"
+    }
+  ],
+  "instructionBytes": 25,
+  "pdas": []
+}

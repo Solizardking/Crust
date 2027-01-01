@@ -1,0 +1,11 @@
+// Track G lane: SPL token transfer with CPI. The owner signs; tokens move through the
+// SPL Token program. Offline synthetic only.
+program spl_transfer;
+
+instruction transfer(source: mut tokens of owner, destination: mut tokens, owner: signer, amount: u64) {
+    require amount > 0;
+    require source.mint == destination.mint;
+    send amount from source to destination;
+    ensure source.amount == old(source.amount) - amount;
+    ensure destination.amount == old(destination.amount) + amount;
+}

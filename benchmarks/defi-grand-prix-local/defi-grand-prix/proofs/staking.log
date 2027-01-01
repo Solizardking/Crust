@@ -1,0 +1,10 @@
+proved      the compiled bytes do what the source says
+proved      open: ensure s.staked == 0 && s.rewards == 0
+proved      stake: ensure s.staked == old(s.staked) + amount
+proved      stake: always owner == old(owner) (s: Stake)
+proved      unstake: ensure s.staked == old(s.staked) - amount
+proved      unstake: always owner == old(owner) (s: Stake)
+proved      claim: ensure old(s.pool) - s.pool == amount
+proved      claim: always owner == old(owner) (s: Stake)
+staking: PROVED. 7 of 7 rules, 4104 bytes, 9.0 s
+Wrote staking.idl.json, staking.proof.json, staking.so to ../proofs/staking

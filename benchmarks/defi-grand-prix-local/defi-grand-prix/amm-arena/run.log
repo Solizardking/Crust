@@ -1,0 +1,31 @@
+== pinned inputs
+corpus-expect.txt: OK
+runner/raw/Cargo.toml: OK
+runner/raw/Cargo.lock: OK
+runner/raw/src/main.rs: OK
+runner/anchor/Cargo.toml: OK
+runner/anchor/Cargo.lock: OK
+runner/anchor/src/main.rs: OK
+artifacts/anchor_amm.so: OK
+artifacts/crust_baseline_646_amm.so: OK
+artifacts/crust_optimized_amm.so: OK
+artifacts/native_amm.so: OK
+artifacts/pinocchio_amm.so: OK
+artifacts/rattle_35110d3c_amm.so: OK
+artifacts/rattle_f3051535_amm.so: OK
+results/lanes/anchor.json: OK
+results/lanes/crust_baseline_646.json: OK
+results/lanes/crust_optimized.json: OK
+results/lanes/native_rust.json: OK
+results/lanes/pinocchio.json: OK
+results/lanes/rattle_35110d3c.json: OK
+results/lanes/rattle_f3051535.json: OK
+results/matched-5way-litesvm0184-receipt.json: OK
+results/matched-5way-litesvm0184-receipt.portable.json: OK
+../../native/examples/arena_amm.crust: OK
+== oracle expectations regenerate to the pinned corpus-expect.txt
+== rebuild runners (cargo +1.97.1, --locked --offline)
+error: failed to download `aead v0.5.2`
+
+Caused by:
+  attempting to make an HTTP request, but --offline was specified

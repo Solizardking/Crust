@@ -1,0 +1,12 @@
+proved      the compiled bytes do what the source says
+proved      open: ensure buyer.lamports == old(buyer.lamports) - amount
+proved      open: always available >= amount (deal: Deal)
+proved      release: ensure seller.lamports == old(seller.lamports) + old(deal.amount)
+proved      release: always available >= amount (deal: Deal)
+proved      release: always buyer == old(buyer) && seller == old(seller) (deal: Deal)
+proved      refund: ensure buyer.lamports >= old(buyer.lamports) + old(deal.amount)
+proved      refund: always available >= amount (deal: Deal)
+proved      refund: always buyer == old(buyer) && seller == old(seller) (deal: Deal)
+proved      anyone sends SOL to it: always available >= amount (Deal)
+escrow: PROVED. 9 of 9 rules, 4656 bytes, 3.3 s
+Wrote escrow.idl.json, escrow.proof.json, escrow.so to ../proofs/escrow

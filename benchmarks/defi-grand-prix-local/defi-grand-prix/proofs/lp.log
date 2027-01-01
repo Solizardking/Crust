@@ -1,0 +1,77 @@
+proved      the compiled bytes do what the source says
+proved      create_pool: ensure pool.reserve_a == 0 && pool.reserve_b == 0 && pool.lp_supply == 0
+proved      create_pool: ensure pool.bucket_a == 0 && pool.bucket_b == 0
+proved      create_pool: always reserve_a <= 4294967295 && reserve_b <= 4294967295 (pool: Pool)
+proved      create_pool: always lp_supply <= 4294967295 (pool: Pool)
+proved      create_pool: always bucket_a <= 4294967295 && bucket_b <= 4294967295 (pool: Pool)
+proved      create_pool: always fee_bps <= 1000 && protocol_bps <= fee_bps (pool: Pool)
+proved      open_position: ensure position.shares == 0
+proved      open_position: always shares <= 4294967295 (position: Position)
+proved      initial_deposit: ensure pool.lp_supply == claimed_shares && position.shares == claimed_shares
+proved      initial_deposit: ensure pool.reserve_a == amount_a && pool.reserve_b == amount_b
+proved      initial_deposit: always authority == old(authority) (pool: Pool)
+proved      initial_deposit: always fee_bps == old(fee_bps) (pool: Pool)
+proved      initial_deposit: always protocol_bps == old(protocol_bps) (pool: Pool)
+proved      initial_deposit: always reserve_a <= 4294967295 && reserve_b <= 4294967295 (pool: Pool)
+proved      initial_deposit: always lp_supply <= 4294967295 (pool: Pool)
+proved      initial_deposit: always bucket_a <= 4294967295 && bucket_b <= 4294967295 (pool: Pool)
+proved      initial_deposit: always fee_bps <= 1000 && protocol_bps <= fee_bps (pool: Pool)
+proved      initial_deposit: always pool == old(pool) (position: Position)
+proved      initial_deposit: always holder == old(holder) (position: Position)
+proved      initial_deposit: always shares <= 4294967295 (position: Position)
+proved      deposit: ensure pool.reserve_a == old(pool.reserve_a) + amount_a
+proved      deposit: ensure pool.reserve_b >= old(pool.reserve_b)
+proved      deposit: ensure pool.lp_supply == old(pool.lp_supply) + minted
+proved      deposit: ensure position.shares == old(position.shares) + minted
+proved      deposit: ensure pool.lp_supply > old(pool.lp_supply)
+proved      deposit: always authority == old(authority) (pool: Pool)
+proved      deposit: always fee_bps == old(fee_bps) (pool: Pool)
+proved      deposit: always protocol_bps == old(protocol_bps) (pool: Pool)
+proved      deposit: always reserve_a <= 4294967295 && reserve_b <= 4294967295 (pool: Pool)
+proved      deposit: always lp_supply <= 4294967295 (pool: Pool)
+proved      deposit: always bucket_a <= 4294967295 && bucket_b <= 4294967295 (pool: Pool)
+proved      deposit: always fee_bps <= 1000 && protocol_bps <= fee_bps (pool: Pool)
+proved      deposit: always pool == old(pool) (position: Position)
+proved      deposit: always holder == old(holder) (position: Position)
+proved      deposit: always shares <= 4294967295 (position: Position)
+proved      redeem: ensure old(pool.reserve_a) - pool.reserve_a == out_a
+proved      redeem: ensure old(pool.reserve_b) - pool.reserve_b == out_b
+proved      redeem: ensure old(pool.lp_supply) - pool.lp_supply == shares
+proved      redeem: ensure position.shares == old(position.shares) - shares
+proved      redeem: ensure pool.reserve_a <= old(pool.reserve_a) && pool.reserve_b <= old(pool.reserve_b)
+proved      redeem: always authority == old(authority) (pool: Pool)
+proved      redeem: always fee_bps == old(fee_bps) (pool: Pool)
+proved      redeem: always protocol_bps == old(protocol_bps) (pool: Pool)
+proved      redeem: always reserve_a <= 4294967295 && reserve_b <= 4294967295 (pool: Pool)
+proved      redeem: always lp_supply <= 4294967295 (pool: Pool)
+proved      redeem: always bucket_a <= 4294967295 && bucket_b <= 4294967295 (pool: Pool)
+proved      redeem: always fee_bps <= 1000 && protocol_bps <= fee_bps (pool: Pool)
+proved      redeem: always pool == old(pool) (position: Position)
+proved      redeem: always holder == old(holder) (position: Position)
+proved      redeem: always shares <= 4294967295 (position: Position)
+proved      swap_a_to_b: ensure pool.reserve_a == old(pool.reserve_a) + amount_in - protocol
+proved      swap_a_to_b: ensure old(pool.reserve_b) - pool.reserve_b == out
+proved      swap_a_to_b: ensure pool.bucket_a == old(pool.bucket_a) + protocol
+proved      swap_a_to_b: ensure pool.lp_supply == old(pool.lp_supply)
+proved      swap_a_to_b: ensure pool.reserve_b < old(pool.reserve_b)
+proved      swap_a_to_b: always authority == old(authority) (pool: Pool)
+proved      swap_a_to_b: always fee_bps == old(fee_bps) (pool: Pool)
+proved      swap_a_to_b: always protocol_bps == old(protocol_bps) (pool: Pool)
+proved      swap_a_to_b: always reserve_a <= 4294967295 && reserve_b <= 4294967295 (pool: Pool)
+proved      swap_a_to_b: always lp_supply <= 4294967295 (pool: Pool)
+proved      swap_a_to_b: always bucket_a <= 4294967295 && bucket_b <= 4294967295 (pool: Pool)
+proved      swap_a_to_b: always fee_bps <= 1000 && protocol_bps <= fee_bps (pool: Pool)
+proved      swap_b_to_a: ensure pool.reserve_b == old(pool.reserve_b) + amount_in - protocol
+proved      swap_b_to_a: ensure old(pool.reserve_a) - pool.reserve_a == out
+proved      swap_b_to_a: ensure pool.bucket_b == old(pool.bucket_b) + protocol
+proved      swap_b_to_a: ensure pool.lp_supply == old(pool.lp_supply)
+proved      swap_b_to_a: ensure pool.reserve_a < old(pool.reserve_a)
+proved      swap_b_to_a: always authority == old(authority) (pool: Pool)
+proved      swap_b_to_a: always fee_bps == old(fee_bps) (pool: Pool)
+proved      swap_b_to_a: always protocol_bps == old(protocol_bps) (pool: Pool)
+proved      swap_b_to_a: always reserve_a <= 4294967295 && reserve_b <= 4294967295 (pool: Pool)
+proved      swap_b_to_a: always lp_supply <= 4294967295 (pool: Pool)
+proved      swap_b_to_a: always bucket_a <= 4294967295 && bucket_b <= 4294967295 (pool: Pool)
+proved      swap_b_to_a: always fee_bps <= 1000 && protocol_bps <= fee_bps (pool: Pool)
+fictional_lp_pool: PROVED. 74 of 74 rules, 9792 bytes, 47.6 s
+Wrote fictional_lp_pool.idl.json, fictional_lp_pool.proof.json, fictional_lp_pool.so to ../proofs/lp

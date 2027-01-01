@@ -1,0 +1,27 @@
+program escrow
+input tag:u8 seller_key:pubkey amount:u64
+account deal mut owned initialized:u64 buyer_key:pubkey seller_saved:pubkey locked:u64
+account second signer mut
+account third mut
+callee system "11111111111111111111111111111111"
+if tag == 0
+require deal.initialized == 0 else 95
+require amount > 0 else 910
+require deal.lamports + amount >= 1447680 + amount else 911
+deal.initialized = 1
+deal.buyer_key = second.key
+deal.seller_saved = seller_key
+deal.locked = amount
+invoke(system, [write(second), write(deal)], [u8(2), u8(0), u8(0), u8(0), u64(amount)])
+else
+require deal.initialized == 1 else 96
+if tag == 1
+require second.key == deal.buyer_key else 912
+require third.key == deal.seller_saved else 913
+else
+require tag == 2 else 91
+require second.key == deal.seller_saved else 914
+require third.key == deal.buyer_key else 915
+end
+end
+accept

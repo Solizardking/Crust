@@ -1,0 +1,60 @@
+// Track G lane: staking reward accounting (ledger only, moves nothing). The epoch is an
+// instruction argument because Crust programs cannot read the clock. Rewards accrue at
+// floor(staked * elapsed_epochs / 1000) per settlement, the Rootbit defi staking rule.
+// Offline synthetic only.
+program staking;
+
+account Stake {
+    owner: key,
+    staked: u64,
+    rewards: u64,
+    last_epoch: u64,
+    pool: u64,
+
+    always owner == old(owner);
+}
+
+instruction open(s: new Stake, owner: signer, pool: u64, epoch: u64) {
+    s.owner = owner;
+    s.staked = 0;
+    s.rewards = 0;
+    s.last_epoch = epoch;
+    s.pool = pool;
+    ensure s.staked == 0 && s.rewards == 0;
+}
+
+instruction stake(s: mut Stake, owner: signer, amount: u64, epoch: u64) {
+    require owner == s.owner;
+    require amount > 0;
+    require epoch >= s.last_epoch;
+    let w = muldiv(s.staked, epoch - s.last_epoch, 1000);
+    s.staked = s.staked + amount;
+    s.rewards = s.rewards + w;
+    s.last_epoch = epoch;
+    ensure s.staked == old(s.staked) + amount;
+}
+
+instruction unstake(s: mut Stake, owner: signer, amount: u64, epoch: u64) {
+    require owner == s.owner;
+    require amount > 0;
+    require epoch >= s.last_epoch;
+    require amount <= s.staked;
+    let w = muldiv(s.staked, epoch - s.last_epoch, 1000);
+    s.staked = s.staked - amount;
+    s.rewards = s.rewards + w;
+    s.last_epoch = epoch;
+    ensure s.staked == old(s.staked) - amount;
+}
+
+instruction claim(s: mut Stake, owner: signer, amount: u64, epoch: u64) {
+    require owner == s.owner;
+    require amount > 0;
+    require epoch >= s.last_epoch;
+    let w = s.rewards + muldiv(s.staked, epoch - s.last_epoch, 1000);
+    require w >= amount;
+    require s.pool >= amount;
+    s.rewards = w - amount;
+    s.pool = s.pool - amount;
+    s.last_epoch = epoch;
+    ensure old(s.pool) - s.pool == amount;
+}

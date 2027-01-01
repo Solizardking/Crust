@@ -1,0 +1,120 @@
+#![dialect(Rust)]
+//! Track G vesting withdrawal, Rattle. Raw layout: initialized u64 | beneficiary [32] | total | withdrawn | start | cliff | duration.
+//! ix 0 open(total,start,cliff,duration) [v writable, beneficiary signer]; ix 1 withdraw(now,amount) [v writable, beneficiary signer].
+
+use sol::*;
+#[path = "lib/cpi.rt"]
+mod cpi;
+use cpi::*;
+
+const BAD_INPUT: u64 = 1;
+const NOT_OWNED: u64 = 2;
+const WRONG_SIGNER: u64 = 3;
+const NOT_SIGNER: u64 = 4;
+const ALREADY_INIT: u64 = 5;
+const NOT_INIT: u64 = 6;
+const REQUIRE: u64 = 10;
+
+fn muldiv(a: u64, b: u64, c: u64) -> u64 {
+    ((a as u128) * (b as u128) / (c as u128)) as u64
+}
+
+fn key_eq_at(p: u64, q: u64) -> bool {
+    load_u64(p) == load_u64(q) && load_u64(p + 8) == load_u64(q + 8) && load_u64(p + 16) == load_u64(q + 16) && load_u64(p + 24) == load_u64(q + 24)
+}
+
+#[entrypoint]
+fn entrypoint(input: u64) -> u64 {
+    if !accounts_ok(input, load_u64(input)) {
+        return 1;
+    }
+    if load_u64(input) != 2 {
+        return BAD_INPUT;
+    }
+    let v = account(input, 0);
+    let who = account(input, 1);
+    let data = ix_data_at(input);
+    let len = load_u64(data - 8);
+    if len == 0 {
+        return BAD_INPUT;
+    }
+    if load_u8(v + ACC_IS_WRITABLE) == 0 {
+        return BAD_INPUT;
+    }
+    if !key_eq(v + ACC_OWNER, program_id_at(input)) {
+        return NOT_OWNED;
+    }
+    if load_u64(v + ACC_DATA_LEN) != 80 {
+        return BAD_INPUT;
+    }
+    if load_u8(who + ACC_IS_SIGNER) == 0 {
+        return NOT_SIGNER;
+    }
+    let d = v + ACC_DATA;
+    let tag = load_u8(data);
+    if tag == 0 {
+        if len != 33 {
+            return BAD_INPUT;
+        }
+        let total = load_u64(data + 1);
+        let start = load_u64(data + 9);
+        let cliff = load_u64(data + 17);
+        let duration = load_u64(data + 25);
+        if load_u64(d) != 0 {
+            return ALREADY_INIT;
+        }
+        if total == 0 {
+            return REQUIRE;
+        }
+        if duration == 0 {
+            return REQUIRE + 1;
+        }
+        if cliff < start {
+            return REQUIRE + 2;
+        }
+        if cliff > start + duration {
+            return REQUIRE + 3;
+        }
+        store_u64(d, 1);
+        memcpy(d + 8, who + ACC_KEY, 32);
+        store_u64(d + 40, total);
+        store_u64(d + 48, 0);
+        store_u64(d + 56, start);
+        store_u64(d + 64, cliff);
+        store_u64(d + 72, duration);
+        return 0;
+    }
+    if tag == 1 {
+        if len != 17 {
+            return BAD_INPUT;
+        }
+        let now = load_u64(data + 1);
+        let amount = load_u64(data + 9);
+        if load_u64(d) != 1 {
+            return NOT_INIT;
+        }
+        if !key_eq_at(d + 8, who + ACC_KEY) {
+            return WRONG_SIGNER;
+        }
+        if amount == 0 {
+            return REQUIRE + 4;
+        }
+        let total = load_u64(d + 40);
+        let withdrawn = load_u64(d + 48);
+        let start = load_u64(d + 56);
+        let cliff = load_u64(d + 64);
+        let duration = load_u64(d + 72);
+        let vested = if now < cliff { 0 } else {
+            if now >= start + duration { total } else { muldiv(total, now - start, duration) }
+        };
+        if vested < withdrawn {
+            return REQUIRE + 5;
+        }
+        if amount > vested - withdrawn {
+            return REQUIRE + 6;
+        }
+        store_u64(d + 48, withdrawn + amount);
+        return 0;
+    }
+    BAD_INPUT
+}

@@ -1,0 +1,5 @@
+proved      the compiled bytes do what the source says
+proved      transfer: ensure source.amount == old(source.amount) - amount
+proved      transfer: ensure destination.amount == old(destination.amount) + amount
+spl_transfer: PROVED. 2 of 2 rules, 2048 bytes, 0.9 s
+Wrote spl_transfer.idl.json, spl_transfer.proof.json, spl_transfer.so to ../proofs/spl_transfer

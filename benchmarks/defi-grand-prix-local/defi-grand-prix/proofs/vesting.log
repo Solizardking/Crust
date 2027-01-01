@@ -1,0 +1,10 @@
+proved      the compiled bytes do what the source says
+proved      open: ensure v.withdrawn == 0
+proved      open: always withdrawn <= total (v: Vest)
+proved      withdraw: ensure v.withdrawn == old(v.withdrawn) + amount
+proved      withdraw: always beneficiary == old(beneficiary) (v: Vest)
+proved      withdraw: always total == old(total) (v: Vest)
+proved      withdraw: always start == old(start) && cliff == old(cliff) && duration == old(duration) (v: Vest)
+proved      withdraw: always withdrawn <= total (v: Vest)
+vesting: PROVED. 7 of 7 rules, 2824 bytes, 9.7 s
+Wrote vesting.idl.json, vesting.proof.json, vesting.so to ../proofs/vesting

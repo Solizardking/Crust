@@ -1,0 +1,43 @@
+corpus-expect.txt: OK
+runner/raw/Cargo.toml: OK
+runner/raw/Cargo.lock: OK
+runner/raw/src/main.rs: OK
+runner/anchor/Cargo.toml: OK
+runner/anchor/Cargo.lock: OK
+runner/anchor/src/main.rs: OK
+artifacts/anchor_amm.so: OK
+artifacts/crust_baseline_646_amm.so: OK
+artifacts/crust_optimized_amm.so: OK
+artifacts/native_amm.so: OK
+artifacts/pinocchio_amm.so: OK
+artifacts/rattle_35110d3c_amm.so: OK
+artifacts/rattle_f3051535_amm.so: OK
+results/lanes/anchor.json: OK
+results/lanes/crust_baseline_646.json: OK
+results/lanes/crust_optimized.json: OK
+results/lanes/native_rust.json: OK
+results/lanes/pinocchio.json: OK
+results/lanes/rattle_35110d3c.json: OK
+results/lanes/rattle_f3051535.json: OK
+results/matched-5way-litesvm0184-receipt.json: OK
+results/matched-5way-litesvm0184-receipt.portable.json: OK
+../../native/examples/arena_amm.crust: OK
+d9e5bb18b5885a4a76af095cbb8ea2e1c13a395d21214e6dfde6319059ac71f2  /workspace/amm-arena-matched-audit/fixture_runner/target/release/arena_litesvm0184
+9f9475eddf349161c5b9415c1c91a70a0449028220ea70260e17ec1cd74477fd  /workspace/amm-arena-matched-audit/fixture_runner/target/release/anchor_litesvm0184
+Local fixture only. Do not deploy or fund.
+/workspace/defi-grand-prix/amm-arena/crust_optimized_rebuilt.so: 3288 bytes (experimental sBPF v3: sbpf-arena-amm)
+crust_optimized rebuilt byte-identical
+crust_optimized: corpus 105/105 fixtures 19/19 elf=3288B init=247 swap_logged mean=295.50 median=295.5 min=295 max=296 nolog mean=95.50
+crust_optimized: byte-identical to results/lanes/crust_optimized.json
+crust_baseline_646: corpus 105/105 fixtures 19/19 elf=5424B init=261 swap_logged mean=401.84 median=399.5 min=384 max=414 nolog mean=201.84
+crust_baseline_646: byte-identical to results/lanes/crust_baseline_646.json
+rattle_35110d3c: corpus 105/105 fixtures 19/19 elf=7480B init=271 swap_logged mean=511.82 median=508.0 min=504 max=527 nolog mean=311.82
+rattle_35110d3c: byte-identical to results/lanes/rattle_35110d3c.json
+rattle_f3051535: corpus 105/105 fixtures 19/19 elf=7480B init=271 swap_logged mean=511.82 median=508.0 min=504 max=527 nolog mean=311.82
+rattle_f3051535: byte-identical to results/lanes/rattle_f3051535.json
+pinocchio: corpus 105/105 fixtures 19/19 elf=12104B init=272 swap_logged mean=743.48 median=745.0 min=672 max=760 nolog mean=543.48
+pinocchio: byte-identical to results/lanes/pinocchio.json
+native_rust: corpus 105/105 fixtures 19/19 elf=19344B init=634 swap_logged mean=1111.48 median=1113.0 min=1040 max=1128 nolog mean=911.48
+native_rust: byte-identical to results/lanes/native_rust.json
+anchor: corpus 105/105 fixtures 19/19 (incl. Anchor remaining-accounts/trailing-bytes behavior) elf=102616B init=2224 swap_logged mean=2099.98 median=2100.0 min=2030 max=2118 nolog mean=1799.98 log_lines_per_swap=3..3
+anchor: byte-identical to results/lanes/anchor.json

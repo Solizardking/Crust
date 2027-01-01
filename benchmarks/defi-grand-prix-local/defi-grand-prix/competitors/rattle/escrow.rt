@@ -1,0 +1,134 @@
+#![dialect(Rust)]
+//! Track G escrow settlement (SOL), Rattle. State: initialized | buyer [32] | seller [32] | amount.
+//! 0 open(seller [32], amount) [deal w, buyer w s, system]; 1 release [deal w, buyer w s, seller w]; 2 refund [deal w, seller s, buyer w]
+use sol::*;
+#[path = "lib/cpi.rt"]
+mod cpi;
+use cpi::*;
+
+const BAD_INPUT: u64 = 1;
+const NOT_OWNED: u64 = 2;
+const NOT_SIGNER: u64 = 4;
+const ALREADY_INIT: u64 = 5;
+const NOT_INIT: u64 = 6;
+const REQUIRE: u64 = 10;
+const RESERVE: u64 = 1447680; // 6960 * (80 + 128)
+
+fn key_eq_at(p: u64, q: u64) -> bool {
+    load_u64(p) == load_u64(q) && load_u64(p + 8) == load_u64(q + 8) && load_u64(p + 16) == load_u64(q + 16) && load_u64(p + 24) == load_u64(q + 24)
+}
+fn system_id() -> u64 {
+    b"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00".as_ptr()
+}
+
+#[entrypoint]
+fn entrypoint(input: u64) -> u64 {
+    if !accounts_ok(input, load_u64(input)) {
+        return 1;
+    }
+    if load_u64(input) != 3 {
+        return BAD_INPUT;
+    }
+    let deal = account(input, 0);
+    let second = account(input, 1);
+    let third = account(input, 2);
+    let data = ix_data_at(input);
+    let len = load_u64(data - 8);
+    if len == 0 {
+        return BAD_INPUT;
+    }
+    let tag = load_u8(data);
+    if load_u8(deal + ACC_IS_WRITABLE) == 0 {
+        return BAD_INPUT;
+    }
+    if !key_eq(deal + ACC_OWNER, program_id_at(input)) {
+        return NOT_OWNED;
+    }
+    if load_u64(deal + ACC_DATA_LEN) != 80 {
+        return BAD_INPUT;
+    }
+    let d = deal + ACC_DATA;
+    if tag == 0 {
+        if len != 41 {
+            return BAD_INPUT;
+        }
+        let amount = load_u64(data + 33);
+        if load_u8(second + ACC_IS_SIGNER) == 0 || load_u8(second + ACC_IS_WRITABLE) == 0 {
+            return NOT_SIGNER;
+        }
+        if !key_eq(third + ACC_KEY, system_id()) {
+            return BAD_INPUT;
+        }
+        if load_u64(d) != 0 {
+            return ALREADY_INIT;
+        }
+        if amount == 0 {
+            return REQUIRE;
+        }
+        store_u32(CPI_DATA, 2);
+        store_u64(CPI_DATA + 4, amount);
+        cpi_meta(0, second + ACC_KEY, true, true);
+        cpi_meta(1, deal + ACC_KEY, true, false);
+        cpi_info(0, second);
+        cpi_info(1, deal);
+        cpi_info(2, third);
+        let r = cpi_call(third + ACC_KEY, 2, 12, 3, 0);
+        if r != 0 {
+            return r;
+        }
+        if load_u64(deal + ACC_LAMPORTS) < RESERVE + amount {
+            return REQUIRE + 1;
+        }
+        store_u64(d, 1);
+        memcpy(d + 8, second + ACC_KEY, 32);
+        memcpy(d + 40, data + 1, 32);
+        store_u64(d + 72, amount);
+        return 0;
+    }
+    if tag == 1 || tag == 2 {
+        if len != 1 {
+            return BAD_INPUT;
+        }
+        if load_u64(d) != 1 {
+            return NOT_INIT;
+        }
+        let amount = load_u64(d + 72);
+        let total = load_u64(deal + ACC_LAMPORTS);
+        if load_u8(second + ACC_IS_SIGNER) == 0 {
+            return NOT_SIGNER;
+        }
+        if tag == 1 {
+            if !key_eq_at(second + ACC_KEY, d + 8) {
+                return REQUIRE + 2;
+            }
+            if !key_eq_at(third + ACC_KEY, d + 40) {
+                return REQUIRE + 3;
+            }
+            if load_u8(second + ACC_IS_WRITABLE) == 0 || load_u8(third + ACC_IS_WRITABLE) == 0 {
+                return BAD_INPUT;
+            }
+            store_u64(deal + ACC_LAMPORTS, 0);
+            store_u64(third + ACC_LAMPORTS, load_u64(third + ACC_LAMPORTS) + amount);
+            store_u64(second + ACC_LAMPORTS, load_u64(second + ACC_LAMPORTS) + total - amount);
+        } else {
+            if !key_eq_at(second + ACC_KEY, d + 40) {
+                return REQUIRE + 4;
+            }
+            if !key_eq_at(third + ACC_KEY, d + 8) {
+                return REQUIRE + 5;
+            }
+            if load_u8(third + ACC_IS_WRITABLE) == 0 {
+                return BAD_INPUT;
+            }
+            store_u64(deal + ACC_LAMPORTS, 0);
+            store_u64(third + ACC_LAMPORTS, load_u64(third + ACC_LAMPORTS) + total);
+        }
+        let mut z = 0;
+        while z < 80 {
+            store_u8(d + z, 0);
+            z = z + 1;
+        }
+        return 0;
+    }
+    BAD_INPUT
+}

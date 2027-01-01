@@ -1,0 +1,37 @@
+program vesting
+input tag:u8 a:u64 b:u64 c:u64 d:u64
+account v mut owned initialized:u64 beneficiary:pubkey total:u64 withdrawn:u64 start:u64 cliff:u64 duration:u64
+account who signer
+if tag == 0
+require v.initialized == 0 else 95
+require a > 0 else 910
+require d > 0 else 911
+require c >= b else 912
+require c <= b + d else 913
+v.initialized = 1
+v.beneficiary = who.key
+v.total = a
+v.withdrawn = 0
+v.start = b
+v.cliff = c
+v.duration = d
+else
+require tag == 1 else 91
+require v.initialized == 1 else 96
+require v.beneficiary == who.key else 93
+require b > 0 else 914
+var vested = 0
+if a < v.cliff
+vested = 0
+else
+if a >= v.start + v.duration
+vested = v.total
+else
+vested = muldiv(v.total, a - v.start, v.duration)
+end
+end
+require vested >= v.withdrawn else 915
+require b <= vested - v.withdrawn else 916
+v.withdrawn = v.withdrawn + b
+end
+accept

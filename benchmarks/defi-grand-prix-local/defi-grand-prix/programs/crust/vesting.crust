@@ -1,0 +1,44 @@
+// Track G lane: vesting withdrawal (accounting ledger; `now` is an instruction argument because
+// Crust programs cannot read the clock). Linear vesting from `start` over `duration`, nothing
+// vested before `cliff`. Offline synthetic only.
+program vesting;
+
+account Vest {
+    beneficiary: key,
+    total: u64,
+    withdrawn: u64,
+    start: u64,
+    cliff: u64,
+    duration: u64,
+
+    always beneficiary == old(beneficiary);
+    always total == old(total);
+    always start == old(start) && cliff == old(cliff) && duration == old(duration);
+    always withdrawn <= total;
+}
+
+instruction open(v: new Vest, beneficiary: signer, total: u64, start: u64, cliff: u64, duration: u64) {
+    require total > 0;
+    require duration > 0;
+    require cliff >= start;
+    require cliff <= start + duration;
+    v.beneficiary = beneficiary;
+    v.total = total;
+    v.withdrawn = 0;
+    v.start = start;
+    v.cliff = cliff;
+    v.duration = duration;
+    ensure v.withdrawn == 0;
+}
+
+instruction withdraw(v: mut Vest, beneficiary: signer, now: u64, amount: u64) {
+    require beneficiary == v.beneficiary;
+    require amount > 0;
+    let vested = if now < v.cliff { 0 } else {
+        if now >= v.start + v.duration { v.total } else { muldiv(v.total, now - v.start, v.duration) }
+    };
+    require vested >= v.withdrawn;
+    require amount <= vested - v.withdrawn;
+    v.withdrawn = v.withdrawn + amount;
+    ensure v.withdrawn == old(v.withdrawn) + amount;
+}

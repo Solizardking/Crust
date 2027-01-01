@@ -1,0 +1,3414 @@
+{
+ "spl_transfer": {
+  "crust": {
+   "status": "measured",
+   "elf": "dgp-beat2/spl.so",
+   "elf_bytes": 1504,
+   "elf_sha256": "10294359c015676a512c39b7de47cb2eab838998c1563c7cbd78dcd1886cfb92",
+   "cases": 7,
+   "passed": 7,
+   "expected_success": 3,
+   "success_ok": 3,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 1181,
+   "primary_action_cu_min": 1181,
+   "primary_action_cu_max": 1181,
+   "primary_action_calls": 3,
+   "all_success_cu_mean": 1181,
+   "refusal_cu_mean": 82.25,
+   "refusal_cu_min": 69,
+   "refusal_cu_max": 95,
+   "per_case": [
+    {
+     "case": "transfer 250",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1181,
+     "pass": true
+    },
+    {
+     "case": "transfer 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6000,
+     "cu": 81,
+     "pass": true
+    },
+    {
+     "case": "transfer by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 69,
+     "pass": true
+    },
+    {
+     "case": "transfer to different mint",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6001,
+     "cu": 84,
+     "pass": true
+    },
+    {
+     "case": "transfer more than balance",
+     "expect_ok": false,
+     "ok": false,
+     "code": 4,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "transfer 100",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1181,
+     "pass": true
+    },
+    {
+     "case": "transfer remaining 650",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1181,
+     "pass": true
+    }
+   ]
+  },
+  "anchor": {
+   "status": "measured",
+   "elf": "dgp-progs/anchor/spl_transfer/target/deploy/anchor_spl_transfer.so",
+   "elf_bytes": 79608,
+   "elf_sha256": "d612b0c46585ada9819259e4d5ad8574a5c33a7efc0f97b234a32599438f8d1e",
+   "cases": 7,
+   "passed": 7,
+   "expected_success": 3,
+   "success_ok": 3,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 3053,
+   "primary_action_cu_min": 3053,
+   "primary_action_cu_max": 3053,
+   "primary_action_calls": 3,
+   "all_success_cu_mean": 3053,
+   "refusal_cu_mean": 3023.5,
+   "refusal_cu_min": 2918,
+   "refusal_cu_max": 3149,
+   "per_case": [
+    {
+     "case": "transfer 250",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 3053,
+     "pass": true
+    },
+    {
+     "case": "transfer 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6000,
+     "cu": 3091,
+     "pass": true
+    },
+    {
+     "case": "transfer by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 4,
+     "cu": 2936,
+     "pass": true
+    },
+    {
+     "case": "transfer to different mint",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 3149,
+     "pass": true
+    },
+    {
+     "case": "transfer more than balance",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 2918,
+     "pass": true
+    },
+    {
+     "case": "transfer 100",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 3053,
+     "pass": true
+    },
+    {
+     "case": "transfer remaining 650",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 3053,
+     "pass": true
+    }
+   ]
+  },
+  "native": {
+   "status": "measured",
+   "elf": "dgp-progs/native/spl_transfer/target/deploy/native_spl_transfer.so",
+   "elf_bytes": 24480,
+   "elf_sha256": "bffff99c5b2b801c79659a25c1383d3450f9d8e3bf28729dcee4f062ea13b604",
+   "cases": 7,
+   "passed": 7,
+   "expected_success": 3,
+   "success_ok": 3,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 4910,
+   "primary_action_cu_min": 4910,
+   "primary_action_cu_max": 4910,
+   "primary_action_calls": 3,
+   "all_success_cu_mean": 4910,
+   "refusal_cu_mean": 4004.25,
+   "refusal_cu_min": 3210,
+   "refusal_cu_max": 4790,
+   "per_case": [
+    {
+     "case": "transfer 250",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 4910,
+     "pass": true
+    },
+    {
+     "case": "transfer 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 3210,
+     "pass": true
+    },
+    {
+     "case": "transfer by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 4,
+     "cu": 4790,
+     "pass": true
+    },
+    {
+     "case": "transfer to different mint",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 3245,
+     "pass": true
+    },
+    {
+     "case": "transfer more than balance",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 4772,
+     "pass": true
+    },
+    {
+     "case": "transfer 100",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 4910,
+     "pass": true
+    },
+    {
+     "case": "transfer remaining 650",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 4910,
+     "pass": true
+    }
+   ]
+  },
+  "pinocchio": {
+   "status": "measured",
+   "elf": "dgp-progs/pinocchio/spl_transfer/target/deploy/pinocchio_spl_transfer.so",
+   "elf_bytes": 10512,
+   "elf_sha256": "fc3b53ab960e9dc8aa1c51e3e25e525041f51af996aadfa38b783f787617076d",
+   "cases": 7,
+   "passed": 7,
+   "expected_success": 3,
+   "success_ok": 3,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 1247,
+   "primary_action_cu_min": 1247,
+   "primary_action_cu_max": 1247,
+   "primary_action_calls": 3,
+   "all_success_cu_mean": 1247,
+   "refusal_cu_mean": 746.5,
+   "refusal_cu_min": 120,
+   "refusal_cu_max": 1367,
+   "per_case": [
+    {
+     "case": "transfer 250",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1247,
+     "pass": true
+    },
+    {
+     "case": "transfer 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 120,
+     "pass": true
+    },
+    {
+     "case": "transfer by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 4,
+     "cu": 1367,
+     "pass": true
+    },
+    {
+     "case": "transfer to different mint",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 150,
+     "pass": true
+    },
+    {
+     "case": "transfer more than balance",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 1349,
+     "pass": true
+    },
+    {
+     "case": "transfer 100",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1247,
+     "pass": true
+    },
+    {
+     "case": "transfer remaining 650",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1247,
+     "pass": true
+    }
+   ]
+  },
+  "rootbit": {
+   "status": "measured",
+   "elf": "dgp-progs/rootbit/spl_transfer.so",
+   "elf_bytes": 1584,
+   "elf_sha256": "059c4fe5e08b5aed5e9407946fae6ea85caf23d984cc98c1427d3e4b5d968f54",
+   "cases": 7,
+   "passed": 7,
+   "expected_success": 3,
+   "success_ok": 3,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 1179,
+   "primary_action_cu_min": 1179,
+   "primary_action_cu_max": 1179,
+   "primary_action_calls": 3,
+   "all_success_cu_mean": 1179,
+   "refusal_cu_mean": 684.75,
+   "refusal_cu_min": 78,
+   "refusal_cu_max": 1299,
+   "per_case": [
+    {
+     "case": "transfer 250",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1179,
+     "pass": true
+    },
+    {
+     "case": "transfer 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 910,
+     "cu": 78,
+     "pass": true
+    },
+    {
+     "case": "transfer by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 4,
+     "cu": 1299,
+     "pass": true
+    },
+    {
+     "case": "transfer to different mint",
+     "expect_ok": false,
+     "ok": false,
+     "code": 911,
+     "cu": 81,
+     "pass": true
+    },
+    {
+     "case": "transfer more than balance",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 1281,
+     "pass": true
+    },
+    {
+     "case": "transfer 100",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1179,
+     "pass": true
+    },
+    {
+     "case": "transfer remaining 650",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1179,
+     "pass": true
+    }
+   ]
+  },
+  "rattle": {
+   "status": "measured",
+   "elf": "dgp-progs/rattle/spl_transfer.so",
+   "elf_bytes": 11024,
+   "elf_sha256": "3f43ab719bae991550eaff606ed3bec29cdbf2cb98b7ec3612d2e87a29a1b510",
+   "cases": 7,
+   "passed": 7,
+   "expected_success": 3,
+   "success_ok": 3,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 2162,
+   "primary_action_cu_min": 2162,
+   "primary_action_cu_max": 2162,
+   "primary_action_calls": 3,
+   "all_success_cu_mean": 2162,
+   "refusal_cu_mean": 1431.5,
+   "refusal_cu_min": 577,
+   "refusal_cu_max": 2283,
+   "per_case": [
+    {
+     "case": "transfer 250",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2162,
+     "pass": true
+    },
+    {
+     "case": "transfer 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 577,
+     "pass": true
+    },
+    {
+     "case": "transfer by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 4,
+     "cu": 2283,
+     "pass": true
+    },
+    {
+     "case": "transfer to different mint",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 601,
+     "pass": true
+    },
+    {
+     "case": "transfer more than balance",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 2265,
+     "pass": true
+    },
+    {
+     "case": "transfer 100",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2162,
+     "pass": true
+    },
+    {
+     "case": "transfer remaining 650",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2162,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "escrow": {
+  "crust": {
+   "status": "measured",
+   "elf": "../../workspace/defi-grand-prix/build/escrow/escrow.so",
+   "elf_bytes": 4656,
+   "elf_sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
+   "cases": 9,
+   "passed": 9,
+   "expected_success": 4,
+   "success_ok": 4,
+   "expected_refusal": 5,
+   "refusal_ok": 5,
+   "primary_action_cu_mean": 133,
+   "primary_action_cu_min": 131,
+   "primary_action_cu_max": 135,
+   "primary_action_calls": 2,
+   "all_success_cu_mean": 701.5,
+   "refusal_cu_mean": 76.2,
+   "refusal_cu_min": 39,
+   "refusal_cu_max": 95,
+   "per_case": [
+    {
+     "case": "open deal1 amount 5 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1270,
+     "pass": true
+    },
+    {
+     "case": "open deal1 again",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 39,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6000,
+     "cu": 72,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 2 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1270,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 83,
+     "pass": true
+    },
+    {
+     "case": "release deal1 to wrong seller",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6003,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by buyer",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 135,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6004,
+     "cu": 92,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by seller",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 131,
+     "pass": true
+    }
+   ]
+  },
+  "anchor": {
+   "status": "measured",
+   "elf": "dgp-progs/anchor/escrow/target/deploy/anchor_escrow.so",
+   "elf_bytes": 131768,
+   "elf_sha256": "ac9b68a83cf7c1bda43c75a3336baa46c9346297b4d6eaac4eb9a5560ab26f0b",
+   "cases": 9,
+   "passed": 9,
+   "expected_success": 4,
+   "success_ok": 4,
+   "expected_refusal": 5,
+   "refusal_ok": 5,
+   "primary_action_cu_mean": 2198.5,
+   "primary_action_cu_min": 2118,
+   "primary_action_cu_max": 2279,
+   "primary_action_calls": 2,
+   "all_success_cu_mean": 3348.25,
+   "refusal_cu_mean": 3832.8,
+   "refusal_cu_min": 3401,
+   "refusal_cu_max": 4223,
+   "per_case": [
+    {
+     "case": "open deal1 amount 5 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 4498,
+     "pass": true
+    },
+    {
+     "case": "open deal1 again",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2013,
+     "cu": 3401,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6000,
+     "cu": 4223,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 2 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 4498,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2001,
+     "cu": 3821,
+     "pass": true
+    },
+    {
+     "case": "release deal1 to wrong seller",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2001,
+     "cu": 3858,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by buyer",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2279,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2001,
+     "cu": 3861,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by seller",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2118,
+     "pass": true
+    }
+   ]
+  },
+  "native": {
+   "status": "measured",
+   "elf": "dgp-progs/native/escrow/target/deploy/native_escrow.so",
+   "elf_bytes": 22088,
+   "elf_sha256": "30497d264dcf98e177d1530e3711f45a5cf5e4fbb2cd6401293da76948b5933e",
+   "cases": 9,
+   "passed": 9,
+   "expected_success": 4,
+   "success_ok": 4,
+   "expected_refusal": 5,
+   "refusal_ok": 5,
+   "primary_action_cu_mean": 1149,
+   "primary_action_cu_min": 1130,
+   "primary_action_cu_max": 1168,
+   "primary_action_calls": 2,
+   "all_success_cu_mean": 1930,
+   "refusal_cu_mean": 1001.2,
+   "refusal_cu_min": 978,
+   "refusal_cu_max": 1025,
+   "per_case": [
+    {
+     "case": "open deal1 amount 5 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2711,
+     "pass": true
+    },
+    {
+     "case": "open deal1 again",
+     "expect_ok": false,
+     "ok": false,
+     "code": 5,
+     "cu": 978,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 982,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 2 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2711,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 1010,
+     "pass": true
+    },
+    {
+     "case": "release deal1 to wrong seller",
+     "expect_ok": false,
+     "ok": false,
+     "code": 13,
+     "cu": 1025,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by buyer",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1168,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 1011,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by seller",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1130,
+     "pass": true
+    }
+   ]
+  },
+  "pinocchio": {
+   "status": "measured",
+   "elf": "dgp-progs/pinocchio/escrow/target/deploy/pinocchio_escrow.so",
+   "elf_bytes": 12088,
+   "elf_sha256": "f2266e7bdbc0b8652e7f8b8660dae3930d6f53616984e82e53bae885dd473675",
+   "cases": 9,
+   "passed": 9,
+   "expected_success": 4,
+   "success_ok": 4,
+   "expected_refusal": 5,
+   "refusal_ok": 5,
+   "primary_action_cu_mean": 152.5,
+   "primary_action_cu_min": 144,
+   "primary_action_cu_max": 161,
+   "primary_action_calls": 2,
+   "all_success_cu_mean": 718.75,
+   "refusal_cu_mean": 113.2,
+   "refusal_cu_min": 105,
+   "refusal_cu_max": 125,
+   "per_case": [
+    {
+     "case": "open deal1 amount 5 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1285,
+     "pass": true
+    },
+    {
+     "case": "open deal1 again",
+     "expect_ok": false,
+     "ok": false,
+     "code": 5,
+     "cu": 105,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 108,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 2 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1285,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 114,
+     "pass": true
+    },
+    {
+     "case": "release deal1 to wrong seller",
+     "expect_ok": false,
+     "ok": false,
+     "code": 13,
+     "cu": 125,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by buyer",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 161,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 114,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by seller",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 144,
+     "pass": true
+    }
+   ]
+  },
+  "rootbit": {
+   "status": "not run",
+   "reason": "not run: Rootbit can only move a program account's lamports with close(), which sends them all to one recipient and requires the state account to sign; it cannot split a release between seller and buyer, so no equivalent escrow settlement was built"
+  },
+  "rattle": {
+   "status": "measured",
+   "elf": "dgp-progs/rattle/escrow.so",
+   "elf_bytes": 14848,
+   "elf_sha256": "ea7f5d41a1995fe5ef0cfba44100c397ca41b4b8ac6f7f4e6eaa0ffd264c4b98",
+   "cases": 9,
+   "passed": 9,
+   "expected_success": 4,
+   "success_ok": 4,
+   "expected_refusal": 5,
+   "refusal_ok": 5,
+   "primary_action_cu_mean": 1453.5,
+   "primary_action_cu_min": 1443,
+   "primary_action_cu_max": 1464,
+   "primary_action_calls": 2,
+   "all_success_cu_mean": 1757.75,
+   "refusal_cu_mean": 512.6,
+   "refusal_cu_min": 503,
+   "refusal_cu_max": 529,
+   "per_case": [
+    {
+     "case": "open deal1 amount 5 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2062,
+     "pass": true
+    },
+    {
+     "case": "open deal1 again",
+     "expect_ok": false,
+     "ok": false,
+     "code": 5,
+     "cu": 512,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 514,
+     "pass": true
+    },
+    {
+     "case": "open deal2 amount 2 SOL",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2062,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 503,
+     "pass": true
+    },
+    {
+     "case": "release deal1 to wrong seller",
+     "expect_ok": false,
+     "ok": false,
+     "code": 13,
+     "cu": 529,
+     "pass": true
+    },
+    {
+     "case": "release deal1 by buyer",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1464,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by thief",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 505,
+     "pass": true
+    },
+    {
+     "case": "refund deal2 by seller",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1443,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "vesting": {
+  "crust": {
+   "status": "measured",
+   "elf": "dgp-beat2/vesting.so",
+   "elf_bytes": 2776,
+   "elf_sha256": "691504565eb9a22fbe91e7ad7484958b3d35e8da9dfafdbcca703226288075de",
+   "cases": 12,
+   "passed": 12,
+   "expected_success": 8,
+   "success_ok": 8,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 101.43,
+   "primary_action_cu_min": 88,
+   "primary_action_cu_max": 135,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 97.88,
+   "refusal_cu_mean": 56.25,
+   "refusal_cu_min": 35,
+   "refusal_cu_max": 77,
+   "per_case": [
+    {
+     "case": "open",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 73,
+     "pass": true
+    },
+    {
+     "case": "withdraw before cliff (now=1200, 1)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6007,
+     "cu": 77,
+     "pass": true
+    },
+    {
+     "case": "withdraw 100 at now=1500",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 135,
+     "pass": true
+    },
+    {
+     "case": "withdraw 400 at now=2000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "withdraw 250 at now=1750",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 135,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 by non-beneficiary",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6004,
+     "cu": 51,
+     "pass": true
+    },
+    {
+     "case": "withdraw 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6005,
+     "cu": 62,
+     "pass": true
+    },
+    {
+     "case": "withdraw 300 at now=2500 (fully vested)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 more (nothing left)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "withdraw 200 at now=9000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 after full withdrawal",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "open again (already initialized)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 1,
+     "cu": 35,
+     "pass": true
+    }
+   ]
+  },
+  "anchor": {
+   "status": "measured",
+   "elf": "dgp-progs/anchor/vesting/target/deploy/anchor_vesting.so",
+   "elf_bytes": 108680,
+   "elf_sha256": "4cc8e03cd3f148efd29fb799a44609b1bdaa89f3df3f03a6f7c61175cbb17994",
+   "cases": 12,
+   "passed": 12,
+   "expected_success": 8,
+   "success_ok": 8,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 2098.71,
+   "primary_action_cu_min": 2043,
+   "primary_action_cu_max": 2238,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 2169.75,
+   "refusal_cu_mean": 3396.75,
+   "refusal_cu_min": 3083,
+   "refusal_cu_max": 3811,
+   "per_case": [
+    {
+     "case": "open",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2667,
+     "pass": true
+    },
+    {
+     "case": "withdraw before cliff (now=1200, 1)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6006,
+     "cu": 3358,
+     "pass": true
+    },
+    {
+     "case": "withdraw 100 at now=1500",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2238,
+     "pass": true
+    },
+    {
+     "case": "withdraw 400 at now=2000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2043,
+     "pass": true
+    },
+    {
+     "case": "withdraw 250 at now=1750",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2238,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 by non-beneficiary",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6007,
+     "cu": 3811,
+     "pass": true
+    },
+    {
+     "case": "withdraw 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6004,
+     "cu": 3335,
+     "pass": true
+    },
+    {
+     "case": "withdraw 300 at now=2500 (fully vested)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2043,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 more (nothing left)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2043,
+     "pass": true
+    },
+    {
+     "case": "withdraw 200 at now=9000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2043,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 after full withdrawal",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2043,
+     "pass": true
+    },
+    {
+     "case": "open again (already initialized)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2013,
+     "cu": 3083,
+     "pass": true
+    }
+   ]
+  },
+  "native": {
+   "status": "measured",
+   "elf": "dgp-progs/native/vesting/target/deploy/native_vesting.so",
+   "elf_bytes": 21232,
+   "elf_sha256": "c0ff7e702717357434915fc675d37e80e2328b807016dd2a985f7240448f5ecb",
+   "cases": 12,
+   "passed": 12,
+   "expected_success": 8,
+   "success_ok": 8,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 815.57,
+   "primary_action_cu_min": 765,
+   "primary_action_cu_max": 942,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 807.75,
+   "refusal_cu_mean": 708,
+   "refusal_cu_min": 689,
+   "refusal_cu_max": 733,
+   "per_case": [
+    {
+     "case": "open",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 753,
+     "pass": true
+    },
+    {
+     "case": "withdraw before cliff (now=1200, 1)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 16,
+     "cu": 733,
+     "pass": true
+    },
+    {
+     "case": "withdraw 100 at now=1500",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 942,
+     "pass": true
+    },
+    {
+     "case": "withdraw 400 at now=2000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 765,
+     "pass": true
+    },
+    {
+     "case": "withdraw 250 at now=1750",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 942,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 by non-beneficiary",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 696,
+     "pass": true
+    },
+    {
+     "case": "withdraw 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 714,
+     "pass": true
+    },
+    {
+     "case": "withdraw 300 at now=2500 (fully vested)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 765,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 more (nothing left)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 765,
+     "pass": true
+    },
+    {
+     "case": "withdraw 200 at now=9000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 765,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 after full withdrawal",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 765,
+     "pass": true
+    },
+    {
+     "case": "open again (already initialized)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 5,
+     "cu": 689,
+     "pass": true
+    }
+   ]
+  },
+  "pinocchio": {
+   "status": "measured",
+   "elf": "dgp-progs/pinocchio/vesting/target/deploy/pinocchio_vesting.so",
+   "elf_bytes": 11824,
+   "elf_sha256": "57eade0a6a87202cd8953a80fa4d6423f31eb7f162c44c7aae2b1b958c53c4db",
+   "cases": 12,
+   "passed": 12,
+   "expected_success": 8,
+   "success_ok": 8,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 168.57,
+   "primary_action_cu_min": 118,
+   "primary_action_cu_max": 295,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 159.88,
+   "refusal_cu_mean": 92.5,
+   "refusal_cu_min": 79,
+   "refusal_cu_max": 110,
+   "per_case": [
+    {
+     "case": "open",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 99,
+     "pass": true
+    },
+    {
+     "case": "withdraw before cliff (now=1200, 1)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 16,
+     "cu": 110,
+     "pass": true
+    },
+    {
+     "case": "withdraw 100 at now=1500",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 295,
+     "pass": true
+    },
+    {
+     "case": "withdraw 400 at now=2000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 118,
+     "pass": true
+    },
+    {
+     "case": "withdraw 250 at now=1750",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 295,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 by non-beneficiary",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 84,
+     "pass": true
+    },
+    {
+     "case": "withdraw 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 97,
+     "pass": true
+    },
+    {
+     "case": "withdraw 300 at now=2500 (fully vested)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 118,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 more (nothing left)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 118,
+     "pass": true
+    },
+    {
+     "case": "withdraw 200 at now=9000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 118,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 after full withdrawal",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 118,
+     "pass": true
+    },
+    {
+     "case": "open again (already initialized)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 5,
+     "cu": 79,
+     "pass": true
+    }
+   ]
+  },
+  "rootbit": {
+   "status": "measured",
+   "elf": "dgp-progs/rootbit/vesting.so",
+   "elf_bytes": 2880,
+   "elf_sha256": "6a77c52cb2cffc95fe800eb94b1a380420e6f0f6887713fe4687924a134ef90a",
+   "cases": 12,
+   "passed": 12,
+   "expected_success": 8,
+   "success_ok": 8,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 111,
+   "primary_action_cu_min": 95,
+   "primary_action_cu_max": 151,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 107,
+   "refusal_cu_mean": 58,
+   "refusal_cu_min": 43,
+   "refusal_cu_max": 82,
+   "per_case": [
+    {
+     "case": "open",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 79,
+     "pass": true
+    },
+    {
+     "case": "withdraw before cliff (now=1200, 1)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 916,
+     "cu": 82,
+     "pass": true
+    },
+    {
+     "case": "withdraw 100 at now=1500",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 151,
+     "pass": true
+    },
+    {
+     "case": "withdraw 400 at now=2000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "withdraw 250 at now=1750",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 151,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 by non-beneficiary",
+     "expect_ok": false,
+     "ok": false,
+     "code": 93,
+     "cu": 48,
+     "pass": true
+    },
+    {
+     "case": "withdraw 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 914,
+     "cu": 59,
+     "pass": true
+    },
+    {
+     "case": "withdraw 300 at now=2500 (fully vested)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 more (nothing left)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "withdraw 200 at now=9000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 after full withdrawal",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "open again (already initialized)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 95,
+     "cu": 43,
+     "pass": true
+    }
+   ]
+  },
+  "rattle": {
+   "status": "measured",
+   "elf": "dgp-progs/rattle/vesting.so",
+   "elf_bytes": 12968,
+   "elf_sha256": "a026e6b2717abbd1ab0daaa227c4dbc85ab135f93db851676b9872e5cef4927e",
+   "cases": 12,
+   "passed": 12,
+   "expected_success": 8,
+   "success_ok": 8,
+   "expected_refusal": 4,
+   "refusal_ok": 4,
+   "primary_action_cu_mean": 433.29,
+   "primary_action_cu_min": 415,
+   "primary_action_cu_max": 479,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 429.62,
+   "refusal_cu_mean": 367.75,
+   "refusal_cu_min": 355,
+   "refusal_cu_max": 393,
+   "per_case": [
+    {
+     "case": "open",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 404,
+     "pass": true
+    },
+    {
+     "case": "withdraw before cliff (now=1200, 1)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 16,
+     "cu": 393,
+     "pass": true
+    },
+    {
+     "case": "withdraw 100 at now=1500",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 479,
+     "pass": true
+    },
+    {
+     "case": "withdraw 400 at now=2000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 415,
+     "pass": true
+    },
+    {
+     "case": "withdraw 250 at now=1750",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 479,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 by non-beneficiary",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 356,
+     "pass": true
+    },
+    {
+     "case": "withdraw 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 367,
+     "pass": true
+    },
+    {
+     "case": "withdraw 300 at now=2500 (fully vested)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 415,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 more (nothing left)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 415,
+     "pass": true
+    },
+    {
+     "case": "withdraw 200 at now=9000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 415,
+     "pass": true
+    },
+    {
+     "case": "withdraw 1 after full withdrawal",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 415,
+     "pass": true
+    },
+    {
+     "case": "open again (already initialized)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 5,
+     "cu": 355,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "staking": {
+  "crust": {
+   "status": "measured",
+   "elf": "dgp-beat2/staking.so",
+   "elf_bytes": 2352,
+   "elf_sha256": "83e41f9db4ffbcf348fc3b4bfa8d4565adac05c12e63988b998a2abc241443c0",
+   "cases": 13,
+   "passed": 13,
+   "expected_success": 7,
+   "success_ok": 7,
+   "expected_refusal": 6,
+   "refusal_ok": 6,
+   "primary_action_cu_mean": 133.67,
+   "primary_action_cu_min": 126,
+   "primary_action_cu_max": 143,
+   "primary_action_calls": 6,
+   "all_success_cu_mean": 123.57,
+   "refusal_cu_mean": 79,
+   "refusal_cu_min": 42,
+   "refusal_cu_max": 131,
+   "per_case": [
+    {
+     "case": "open(pool=1000, epoch=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 63,
+     "pass": true
+    },
+    {
+     "case": "stake 100000 epoch 5",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 126,
+     "pass": true
+    },
+    {
+     "case": "stake 50000 epoch 15",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 126,
+     "pass": true
+    },
+    {
+     "case": "claim 500 epoch 25",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 143,
+     "pass": true
+    },
+    {
+     "case": "claim 100000 (exceeds rewards)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6010,
+     "cu": 128,
+     "pass": true
+    },
+    {
+     "case": "unstake 30000 epoch 30",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 132,
+     "pass": true
+    },
+    {
+     "case": "unstake too much",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6006,
+     "cu": 64,
+     "pass": true
+    },
+    {
+     "case": "stake 1 by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6000,
+     "cu": 42,
+     "pass": true
+    },
+    {
+     "case": "stake 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6001,
+     "cu": 53,
+     "pass": true
+    },
+    {
+     "case": "stake 1 at earlier epoch 20",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 56,
+     "pass": true
+    },
+    {
+     "case": "claim 1 epoch 40",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 143,
+     "pass": true
+    },
+    {
+     "case": "unstake 120000 epoch 45",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 132,
+     "pass": true
+    },
+    {
+     "case": "claim all remaining rewards (4549) epoch 50",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6011,
+     "cu": 131,
+     "pass": true
+    }
+   ]
+  },
+  "anchor": {
+   "status": "measured",
+   "elf": "dgp-progs/anchor/staking/target/deploy/anchor_staking.so",
+   "elf_bytes": 108928,
+   "elf_sha256": "097a02c95fb2cd1f6b6a57f2ca4fa6a81c3bbc62fe386bdeed4570282c09de42",
+   "cases": 13,
+   "passed": 13,
+   "expected_success": 7,
+   "success_ok": 7,
+   "expected_refusal": 6,
+   "refusal_ok": 6,
+   "primary_action_cu_mean": 2416,
+   "primary_action_cu_min": 2388,
+   "primary_action_cu_max": 2426,
+   "primary_action_calls": 6,
+   "all_success_cu_mean": 2438.43,
+   "refusal_cu_mean": 3515.5,
+   "refusal_cu_min": 3289,
+   "refusal_cu_max": 3751,
+   "per_case": [
+    {
+     "case": "open(pool=1000, epoch=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2573,
+     "pass": true
+    },
+    {
+     "case": "stake 100000 epoch 5",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2388,
+     "pass": true
+    },
+    {
+     "case": "stake 50000 epoch 15",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2426,
+     "pass": true
+    },
+    {
+     "case": "claim 500 epoch 25",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2420,
+     "pass": true
+    },
+    {
+     "case": "claim 100000 (exceeds rewards)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6003,
+     "cu": 3716,
+     "pass": true
+    },
+    {
+     "case": "unstake 30000 epoch 30",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2421,
+     "pass": true
+    },
+    {
+     "case": "unstake too much",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 3310,
+     "pass": true
+    },
+    {
+     "case": "stake 1 by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6005,
+     "cu": 3751,
+     "pass": true
+    },
+    {
+     "case": "stake 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6000,
+     "cu": 3289,
+     "pass": true
+    },
+    {
+     "case": "stake 1 at earlier epoch 20",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6001,
+     "cu": 3316,
+     "pass": true
+    },
+    {
+     "case": "claim 1 epoch 40",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2420,
+     "pass": true
+    },
+    {
+     "case": "unstake 120000 epoch 45",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2421,
+     "pass": true
+    },
+    {
+     "case": "claim all remaining rewards (4549) epoch 50",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6004,
+     "cu": 3711,
+     "pass": true
+    }
+   ]
+  },
+  "native": {
+   "status": "measured",
+   "elf": "dgp-progs/native/staking/target/deploy/native_staking.so",
+   "elf_bytes": 20936,
+   "elf_sha256": "c80b66c34aa89c9ba3310084a500e74148dd3325d3b1d504a747ab6793cc5efd",
+   "cases": 13,
+   "passed": 13,
+   "expected_success": 7,
+   "success_ok": 7,
+   "expected_refusal": 6,
+   "refusal_ok": 6,
+   "primary_action_cu_mean": 930.67,
+   "primary_action_cu_min": 901,
+   "primary_action_cu_max": 939,
+   "primary_action_calls": 6,
+   "all_success_cu_mean": 900.29,
+   "refusal_cu_mean": 790.5,
+   "refusal_cu_min": 695,
+   "refusal_cu_max": 879,
+   "per_case": [
+    {
+     "case": "open(pool=1000, epoch=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 718,
+     "pass": true
+    },
+    {
+     "case": "stake 100000 epoch 5",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 901,
+     "pass": true
+    },
+    {
+     "case": "stake 50000 epoch 15",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 939,
+     "pass": true
+    },
+    {
+     "case": "claim 500 epoch 25",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 938,
+     "pass": true
+    },
+    {
+     "case": "claim 100000 (exceeds rewards)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 13,
+     "cu": 875,
+     "pass": true
+    },
+    {
+     "case": "unstake 30000 epoch 30",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 934,
+     "pass": true
+    },
+    {
+     "case": "unstake too much",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 868,
+     "pass": true
+    },
+    {
+     "case": "stake 1 by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 695,
+     "pass": true
+    },
+    {
+     "case": "stake 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 711,
+     "pass": true
+    },
+    {
+     "case": "stake 1 at earlier epoch 20",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 715,
+     "pass": true
+    },
+    {
+     "case": "claim 1 epoch 40",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 938,
+     "pass": true
+    },
+    {
+     "case": "unstake 120000 epoch 45",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 934,
+     "pass": true
+    },
+    {
+     "case": "claim all remaining rewards (4549) epoch 50",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 879,
+     "pass": true
+    }
+   ]
+  },
+  "pinocchio": {
+   "status": "measured",
+   "elf": "dgp-progs/pinocchio/staking/target/deploy/pinocchio_staking.so",
+   "elf_bytes": 11664,
+   "elf_sha256": "a62dd5d874504022d3cdb3c8717cb8d9fe56c07fda49d2c22b70f1028f8e5a48",
+   "cases": 13,
+   "passed": 13,
+   "expected_success": 7,
+   "success_ok": 7,
+   "expected_refusal": 6,
+   "refusal_ok": 6,
+   "primary_action_cu_mean": 283.67,
+   "primary_action_cu_min": 255,
+   "primary_action_cu_max": 293,
+   "primary_action_calls": 6,
+   "all_success_cu_mean": 254.29,
+   "refusal_cu_mean": 171.33,
+   "refusal_cu_min": 81,
+   "refusal_cu_max": 256,
+   "per_case": [
+    {
+     "case": "open(pool=1000, epoch=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 78,
+     "pass": true
+    },
+    {
+     "case": "stake 100000 epoch 5",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 255,
+     "pass": true
+    },
+    {
+     "case": "stake 50000 epoch 15",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 293,
+     "pass": true
+    },
+    {
+     "case": "claim 500 epoch 25",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 289,
+     "pass": true
+    },
+    {
+     "case": "claim 100000 (exceeds rewards)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 13,
+     "cu": 253,
+     "pass": true
+    },
+    {
+     "case": "unstake 30000 epoch 30",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 288,
+     "pass": true
+    },
+    {
+     "case": "unstake too much",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 246,
+     "pass": true
+    },
+    {
+     "case": "stake 1 by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 81,
+     "pass": true
+    },
+    {
+     "case": "stake 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "stake 1 at earlier epoch 20",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 97,
+     "pass": true
+    },
+    {
+     "case": "claim 1 epoch 40",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 289,
+     "pass": true
+    },
+    {
+     "case": "unstake 120000 epoch 45",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 288,
+     "pass": true
+    },
+    {
+     "case": "claim all remaining rewards (4549) epoch 50",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 256,
+     "pass": true
+    }
+   ]
+  },
+  "rootbit": {
+   "status": "measured",
+   "elf": "dgp-progs/rootbit/staking.so",
+   "elf_bytes": 2872,
+   "elf_sha256": "995e29e8e8d2f89fee9ca8fee0705d44367479b239b484c58215e16c3f98430b",
+   "cases": 13,
+   "passed": 13,
+   "expected_success": 7,
+   "success_ok": 7,
+   "expected_refusal": 6,
+   "refusal_ok": 6,
+   "primary_action_cu_mean": 143,
+   "primary_action_cu_min": 136,
+   "primary_action_cu_max": 150,
+   "primary_action_calls": 6,
+   "all_success_cu_mean": 131.43,
+   "refusal_cu_mean": 94.67,
+   "refusal_cu_min": 46,
+   "refusal_cu_max": 138,
+   "per_case": [
+    {
+     "case": "open(pool=1000, epoch=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 62,
+     "pass": true
+    },
+    {
+     "case": "stake 100000 epoch 5",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 136,
+     "pass": true
+    },
+    {
+     "case": "stake 50000 epoch 15",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 136,
+     "pass": true
+    },
+    {
+     "case": "claim 500 epoch 25",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 150,
+     "pass": true
+    },
+    {
+     "case": "claim 100000 (exceeds rewards)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 913,
+     "cu": 135,
+     "pass": true
+    },
+    {
+     "case": "unstake 30000 epoch 30",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 143,
+     "pass": true
+    },
+    {
+     "case": "unstake too much",
+     "expect_ok": false,
+     "ok": false,
+     "code": 912,
+     "cu": 130,
+     "pass": true
+    },
+    {
+     "case": "stake 1 by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 93,
+     "cu": 46,
+     "pass": true
+    },
+    {
+     "case": "stake 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 910,
+     "cu": 57,
+     "pass": true
+    },
+    {
+     "case": "stake 1 at earlier epoch 20",
+     "expect_ok": false,
+     "ok": false,
+     "code": 911,
+     "cu": 62,
+     "pass": true
+    },
+    {
+     "case": "claim 1 epoch 40",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 150,
+     "pass": true
+    },
+    {
+     "case": "unstake 120000 epoch 45",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 143,
+     "pass": true
+    },
+    {
+     "case": "claim all remaining rewards (4549) epoch 50",
+     "expect_ok": false,
+     "ok": false,
+     "code": 914,
+     "cu": 138,
+     "pass": true
+    }
+   ]
+  },
+  "rattle": {
+   "status": "measured",
+   "elf": "dgp-progs/rattle/staking.so",
+   "elf_bytes": 12920,
+   "elf_sha256": "b827f529185c329a7c67505cf6354e28c36782b7ae633fe4d5fcf4bed6f2ecb7",
+   "cases": 13,
+   "passed": 13,
+   "expected_success": 7,
+   "success_ok": 7,
+   "expected_refusal": 6,
+   "refusal_ok": 6,
+   "primary_action_cu_mean": 469.67,
+   "primary_action_cu_min": 463,
+   "primary_action_cu_max": 477,
+   "primary_action_calls": 6,
+   "all_success_cu_mean": 457,
+   "refusal_cu_mean": 405.83,
+   "refusal_cu_min": 354,
+   "refusal_cu_max": 453,
+   "per_case": [
+    {
+     "case": "open(pool=1000, epoch=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 381,
+     "pass": true
+    },
+    {
+     "case": "stake 100000 epoch 5",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 463,
+     "pass": true
+    },
+    {
+     "case": "stake 50000 epoch 15",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 463,
+     "pass": true
+    },
+    {
+     "case": "claim 500 epoch 25",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 477,
+     "pass": true
+    },
+    {
+     "case": "claim 100000 (exceeds rewards)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 13,
+     "cu": 450,
+     "pass": true
+    },
+    {
+     "case": "unstake 30000 epoch 30",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 469,
+     "pass": true
+    },
+    {
+     "case": "unstake too much",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 445,
+     "pass": true
+    },
+    {
+     "case": "stake 1 by non-owner",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 354,
+     "pass": true
+    },
+    {
+     "case": "stake 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 365,
+     "pass": true
+    },
+    {
+     "case": "stake 1 at earlier epoch 20",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 368,
+     "pass": true
+    },
+    {
+     "case": "claim 1 epoch 40",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 477,
+     "pass": true
+    },
+    {
+     "case": "unstake 120000 epoch 45",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 469,
+     "pass": true
+    },
+    {
+     "case": "claim all remaining rewards (4549) epoch 50",
+     "expect_ok": false,
+     "ok": false,
+     "code": 14,
+     "cu": 453,
+     "pass": true
+    }
+   ]
+  }
+ },
+ "lp": {
+  "crust": {
+   "status": "measured",
+   "elf": "dgp-beat2/lp.so",
+   "elf_bytes": 8616,
+   "elf_sha256": "88a4120a178fc2abee4b13f4e247fb620e84162887f7e07ae98bc2f5052aec83",
+   "cases": 18,
+   "passed": 18,
+   "expected_success": 10,
+   "success_ok": 10,
+   "expected_refusal": 8,
+   "refusal_ok": 8,
+   "primary_action_cu_mean": 225.29,
+   "primary_action_cu_min": 170,
+   "primary_action_cu_max": 237,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 182.1,
+   "refusal_cu_mean": 121,
+   "refusal_cu_min": 83,
+   "refusal_cu_max": 208,
+   "per_case": [
+    {
+     "case": "create_pool(fee=30, protocol=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 70,
+     "pass": true
+    },
+    {
+     "case": "open_position alice",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 87,
+     "pass": true
+    },
+    {
+     "case": "open_position bob",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 87,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit wrong claimed shares (1_999_999)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6009,
+     "cu": 162,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit 1e6/4e6 claimed 2e6",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 170,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit again (already funded)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6003,
+     "cu": 98,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 100000 max_b 400000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 237,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 250000 max_b 1000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 237,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 50000 max_b too low",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6018,
+     "cu": 208,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6012,
+     "cu": 107,
+     "pass": true
+    },
+    {
+     "case": "deposit by wrong holder (bob on alice position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 83,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 333333 max_b 2000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 237,
+     "pass": true
+    },
+    {
+     "case": "redeem alice 500000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 232,
+     "pass": true
+    },
+    {
+     "case": "redeem bob more than held",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6024,
+     "cu": 116,
+     "pass": true
+    },
+    {
+     "case": "redeem 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6023,
+     "cu": 110,
+     "pass": true
+    },
+    {
+     "case": "redeem by wrong holder (alice on bob position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 84,
+     "pass": true
+    },
+    {
+     "case": "redeem bob 250000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 232,
+     "pass": true
+    },
+    {
+     "case": "redeem alice all remaining",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 232,
+     "pass": true
+    }
+   ]
+  },
+  "anchor": {
+   "status": "measured",
+   "elf": "dgp-progs/anchor/lp/target/deploy/anchor_lp.so",
+   "elf_bytes": 130240,
+   "elf_sha256": "2e3786628a4b1392cd13b32de7326576f2542a75c7276b177e508e294ab2a429",
+   "cases": 18,
+   "passed": 18,
+   "expected_success": 10,
+   "success_ok": 10,
+   "expected_refusal": 8,
+   "refusal_ok": 8,
+   "primary_action_cu_mean": 4435.43,
+   "primary_action_cu_min": 3707,
+   "primary_action_cu_max": 5165,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 3972.7,
+   "refusal_cu_mean": 4687.38,
+   "refusal_cu_min": 4303,
+   "refusal_cu_max": 5835,
+   "per_case": [
+    {
+     "case": "create_pool(fee=30, protocol=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2747,
+     "pass": true
+    },
+    {
+     "case": "open_position alice",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2966,
+     "pass": true
+    },
+    {
+     "case": "open_position bob",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 2966,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit wrong claimed shares (1_999_999)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6008,
+     "cu": 5431,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit 1e6/4e6 claimed 2e6",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 4432,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit again (already funded)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6002,
+     "cu": 4318,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 100000 max_b 400000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 5165,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 250000 max_b 1000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 5165,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 50000 max_b too low",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6011,
+     "cu": 5835,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6004,
+     "cu": 4314,
+     "pass": true
+    },
+    {
+     "case": "deposit by wrong holder (bob on alice position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2001,
+     "cu": 4489,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 333333 max_b 2000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 5165,
+     "pass": true
+    },
+    {
+     "case": "redeem alice 500000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 3707,
+     "pass": true
+    },
+    {
+     "case": "redeem bob more than held",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6013,
+     "cu": 4325,
+     "pass": true
+    },
+    {
+     "case": "redeem 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 6005,
+     "cu": 4303,
+     "pass": true
+    },
+    {
+     "case": "redeem by wrong holder (alice on bob position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 2001,
+     "cu": 4484,
+     "pass": true
+    },
+    {
+     "case": "redeem bob 250000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 3707,
+     "pass": true
+    },
+    {
+     "case": "redeem alice all remaining",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 3707,
+     "pass": true
+    }
+   ]
+  },
+  "native": {
+   "status": "measured",
+   "elf": "dgp-progs/native/lp/target/deploy/native_lp.so",
+   "elf_bytes": 25872,
+   "elf_sha256": "600ca1d37c09fae3eb3ddbaf54a251cb81f209be42045d66886206ba5c0b89f0",
+   "cases": 18,
+   "passed": 18,
+   "expected_success": 10,
+   "success_ok": 10,
+   "expected_refusal": 8,
+   "refusal_ok": 8,
+   "primary_action_cu_mean": 1409,
+   "primary_action_cu_min": 1142,
+   "primary_action_cu_max": 1483,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 1283.5,
+   "refusal_cu_mean": 1111.88,
+   "refusal_cu_min": 1038,
+   "refusal_cu_max": 1381,
+   "per_case": [
+    {
+     "case": "create_pool(fee=30, protocol=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 900,
+     "pass": true
+    },
+    {
+     "case": "open_position alice",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1036,
+     "pass": true
+    },
+    {
+     "case": "open_position bob",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1036,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit wrong claimed shares (1_999_999)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 16,
+     "cu": 1116,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit 1e6/4e6 claimed 2e6",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1142,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit again (already funded)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 1073,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 100000 max_b 400000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1424,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 250000 max_b 1000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1424,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 50000 max_b too low",
+     "expect_ok": false,
+     "ok": false,
+     "code": 15,
+     "cu": 1381,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 1081,
+     "pass": true
+    },
+    {
+     "case": "deposit by wrong holder (bob on alice position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 1038,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 333333 max_b 2000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1424,
+     "pass": true
+    },
+    {
+     "case": "redeem alice 500000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1483,
+     "pass": true
+    },
+    {
+     "case": "redeem bob more than held",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 1086,
+     "pass": true
+    },
+    {
+     "case": "redeem 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 1081,
+     "pass": true
+    },
+    {
+     "case": "redeem by wrong holder (alice on bob position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 1039,
+     "pass": true
+    },
+    {
+     "case": "redeem bob 250000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1483,
+     "pass": true
+    },
+    {
+     "case": "redeem alice all remaining",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 1483,
+     "pass": true
+    }
+   ]
+  },
+  "pinocchio": {
+   "status": "measured",
+   "elf": "dgp-progs/pinocchio/lp/target/deploy/pinocchio_lp.so",
+   "elf_bytes": 20624,
+   "elf_sha256": "40270e87c8ab7ba8b6233683ac2ad4bc6b94be06e61049ae93f92666a35fe5a9",
+   "cases": 18,
+   "passed": 18,
+   "expected_success": 10,
+   "success_ok": 10,
+   "expected_refusal": 8,
+   "refusal_ok": 8,
+   "primary_action_cu_mean": 487.71,
+   "primary_action_cu_min": 219,
+   "primary_action_cu_max": 560,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 391.7,
+   "refusal_cu_mean": 223.5,
+   "refusal_cu_min": 155,
+   "refusal_cu_max": 492,
+   "per_case": [
+    {
+     "case": "create_pool(fee=30, protocol=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 261,
+     "pass": true
+    },
+    {
+     "case": "open_position alice",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 121,
+     "pass": true
+    },
+    {
+     "case": "open_position bob",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 121,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit wrong claimed shares (1_999_999)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 16,
+     "cu": 224,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit 1e6/4e6 claimed 2e6",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 219,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit again (already funded)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 183,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 100000 max_b 400000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 505,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 250000 max_b 1000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 505,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 50000 max_b too low",
+     "expect_ok": false,
+     "ok": false,
+     "code": 15,
+     "cu": 492,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 191,
+     "pass": true
+    },
+    {
+     "case": "deposit by wrong holder (bob on alice position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 155,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 333333 max_b 2000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 505,
+     "pass": true
+    },
+    {
+     "case": "redeem alice 500000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 560,
+     "pass": true
+    },
+    {
+     "case": "redeem bob more than held",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 196,
+     "pass": true
+    },
+    {
+     "case": "redeem 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 191,
+     "pass": true
+    },
+    {
+     "case": "redeem by wrong holder (alice on bob position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 156,
+     "pass": true
+    },
+    {
+     "case": "redeem bob 250000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 560,
+     "pass": true
+    },
+    {
+     "case": "redeem alice all remaining",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 560,
+     "pass": true
+    }
+   ]
+  },
+  "rootbit": {
+   "status": "measured",
+   "elf": "dgp-progs/rootbit/lp.so",
+   "elf_bytes": 5216,
+   "elf_sha256": "56bab82b5fb0ab81fbf03a8a0826885308673dcfd77fda76da8bfaf15a081e5a",
+   "cases": 18,
+   "passed": 18,
+   "expected_success": 10,
+   "success_ok": 10,
+   "expected_refusal": 8,
+   "refusal_ok": 8,
+   "primary_action_cu_mean": 239.43,
+   "primary_action_cu_min": 164,
+   "primary_action_cu_max": 253,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 194.5,
+   "refusal_cu_mean": 119.38,
+   "refusal_cu_min": 82,
+   "refusal_cu_max": 219,
+   "per_case": [
+    {
+     "case": "create_pool(fee=30, protocol=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 93,
+     "pass": true
+    },
+    {
+     "case": "open_position alice",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "open_position bob",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 88,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit wrong claimed shares (1_999_999)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 926,
+     "cu": 155,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit 1e6/4e6 claimed 2e6",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 164,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit again (already funded)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 920,
+     "cu": 95,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 100000 max_b 400000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 253,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 250000 max_b 1000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 253,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 50000 max_b too low",
+     "expect_ok": false,
+     "ok": false,
+     "code": 925,
+     "cu": 219,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 921,
+     "cu": 103,
+     "pass": true
+    },
+    {
+     "case": "deposit by wrong holder (bob on alice position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 93,
+     "cu": 82,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 333333 max_b 2000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 253,
+     "pass": true
+    },
+    {
+     "case": "redeem alice 500000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 251,
+     "pass": true
+    },
+    {
+     "case": "redeem bob more than held",
+     "expect_ok": false,
+     "ok": false,
+     "code": 922,
+     "cu": 114,
+     "pass": true
+    },
+    {
+     "case": "redeem 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 921,
+     "cu": 105,
+     "pass": true
+    },
+    {
+     "case": "redeem by wrong holder (alice on bob position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 93,
+     "cu": 82,
+     "pass": true
+    },
+    {
+     "case": "redeem bob 250000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 251,
+     "pass": true
+    },
+    {
+     "case": "redeem alice all remaining",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 251,
+     "pass": true
+    }
+   ]
+  },
+  "rattle": {
+   "status": "measured",
+   "elf": "dgp-progs/rattle/lp.so",
+   "elf_bytes": 20880,
+   "elf_sha256": "42ffbb8f90019e3c8d5010d5a2eeb5b4559ff242a86eae4bb86a65376594ec4b",
+   "cases": 18,
+   "passed": 18,
+   "expected_success": 10,
+   "success_ok": 10,
+   "expected_refusal": 8,
+   "refusal_ok": 8,
+   "primary_action_cu_mean": 884.43,
+   "primary_action_cu_min": 806,
+   "primary_action_cu_max": 906,
+   "primary_action_calls": 7,
+   "all_success_cu_mean": 808.5,
+   "refusal_cu_mean": 746.12,
+   "refusal_cu_min": 690,
+   "refusal_cu_max": 860,
+   "per_case": [
+    {
+     "case": "create_pool(fee=30, protocol=5)",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 534,
+     "pass": true
+    },
+    {
+     "case": "open_position alice",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 680,
+     "pass": true
+    },
+    {
+     "case": "open_position bob",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 680,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit wrong claimed shares (1_999_999)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 16,
+     "cu": 785,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit 1e6/4e6 claimed 2e6",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 806,
+     "pass": true
+    },
+    {
+     "case": "initial_deposit again (already funded)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 10,
+     "cu": 734,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 100000 max_b 400000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 889,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 250000 max_b 1000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 889,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 50000 max_b too low",
+     "expect_ok": false,
+     "ok": false,
+     "code": 15,
+     "cu": 860,
+     "pass": true
+    },
+    {
+     "case": "deposit bob 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 738,
+     "pass": true
+    },
+    {
+     "case": "deposit by wrong holder (bob on alice position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 690,
+     "pass": true
+    },
+    {
+     "case": "deposit alice 333333 max_b 2000000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 889,
+     "pass": true
+    },
+    {
+     "case": "redeem alice 500000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 906,
+     "pass": true
+    },
+    {
+     "case": "redeem bob more than held",
+     "expect_ok": false,
+     "ok": false,
+     "code": 12,
+     "cu": 739,
+     "pass": true
+    },
+    {
+     "case": "redeem 0",
+     "expect_ok": false,
+     "ok": false,
+     "code": 11,
+     "cu": 733,
+     "pass": true
+    },
+    {
+     "case": "redeem by wrong holder (alice on bob position)",
+     "expect_ok": false,
+     "ok": false,
+     "code": 3,
+     "cu": 690,
+     "pass": true
+    },
+    {
+     "case": "redeem bob 250000",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 906,
+     "pass": true
+    },
+    {
+     "case": "redeem alice all remaining",
+     "expect_ok": true,
+     "ok": true,
+     "code": 0,
+     "cu": 906,
+     "pass": true
+    }
+   ]
+  }
+ }
+}

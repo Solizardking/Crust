@@ -1,0 +1,38 @@
+program staking
+input tag:u8 amount:u64 epoch:u64
+account s mut owned initialized:u64 holder:pubkey staked:u64 rewards:u64 last_epoch:u64 pool:u64
+account who signer
+if tag == 0
+require s.initialized == 0 else 95
+s.initialized = 1
+s.holder = who.key
+s.staked = 0
+s.rewards = 0
+s.last_epoch = epoch
+s.pool = amount
+else
+require s.initialized == 1 else 96
+require s.holder == who.key else 93
+require amount > 0 else 910
+require epoch >= s.last_epoch else 911
+let w = muldiv(s.staked, epoch - s.last_epoch, 1000)
+if tag == 1
+s.staked = s.staked + amount
+s.rewards = s.rewards + w
+else
+if tag == 2
+require amount <= s.staked else 912
+s.staked = s.staked - amount
+s.rewards = s.rewards + w
+else
+require tag == 3 else 91
+let acc = s.rewards + w
+require acc >= amount else 913
+require s.pool >= amount else 914
+s.rewards = acc - amount
+s.pool = s.pool - amount
+end
+end
+s.last_epoch = epoch
+end
+accept
