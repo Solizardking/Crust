@@ -99,6 +99,34 @@ class LanguageTest(unittest.TestCase):
         self.refuse("program t; account A { a: u64 }", "at least one instruction")
         self.refuse(tiny("cell.a = " + "1 + (" * 9 + "x" + ")" * 9 + ";"), "nested too deeply")
 
+    def test_missing_separator_is_reported_on_the_previous_line(self):
+        def position(source):
+            with self.assertRaises(CompileError) as caught:
+                parse_program(source)
+            return caught.exception.line, caught.exception.col
+        # Issue #568: a missing ';' points where it belongs, not at the next declaration.
+        budget = BUDGET.replace("program agent_budget;\n", "program agent_budget\n", 1)
+        self.assertNotEqual(budget, BUDGET)
+        self.assertEqual(position(budget), (4, 21))
+        self.assertEqual(position(
+            "program t;\naccount Cell { a: u64 }\n"
+            "instruction go(cell: mut Cell) {\n    cell.a = 1\n    require true;\n}\n"), (4, 15))
+        self.assertEqual(position(
+            "program t;\naccount Cell {\n    a: u64\n    k: key\n}\n"
+            "instruction go(cell: mut Cell) { require true; }\n"), (3, 11))
+
+    def test_separator_errors_on_one_line_stay_at_the_next_token(self):
+        def position(source):
+            with self.assertRaises(CompileError) as caught:
+                parse_program(source)
+            return caught.exception.line, caught.exception.col
+        self.assertEqual(position(
+            "program t account Cell { a: u64 }\n"
+            "instruction go(cell: mut Cell) { require true; }\n"), (1, 11))
+        self.assertEqual(position(
+            "program t;\naccount Cell { a: u64 k: key }\n"
+            "instruction go(cell: mut Cell) { require true; }\n"), (2, 23))
+
     def test_layout_and_idl_follow_anchor(self):
         program = parse_program(BUDGET)
         out = idl(program)
