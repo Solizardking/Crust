@@ -5,7 +5,7 @@
   "payout_deadline": "2026-12-30",
   "payout_channel": "https://crust.trade/claim (automated claim form; no DMs)",
   "reward_note": "Each slot pays 0.25 SOL or the USDC equivalent on Solana mainnet-beta. Payout addresses are shared privately and never posted publicly.",
-  "updated_at": "2026-12-31T06:07:18Z",
+  "updated_at": "2027-01-01T04:26:26Z",
   "synced_at": "2026-12-26T04:45:27Z",
   "issues": {
     "108": {
@@ -9482,21 +9482,23 @@
       "contributor": "GalleylaCryptoCurrancy",
       "contributor_id": 176512575,
       "contributor_x": null,
-      "status": "active",
-      "stage": "activated_pr_pending",
+      "status": "accepted",
+      "stage": "accepted_awaiting_address",
       "reward_sol": 0.25,
       "reward_usdc_equivalent": true,
       "reward_label": "0.25 SOL (or USDC equivalent)",
       "deadline": "2027-01-06",
       "activated_at": "2026-12-31T00:54:00Z",
-      "accepted_at": null,
+      "accepted_at": "2027-01-01T04:26:26Z",
       "tx_signature": null,
       "paid_at": null,
       "paid_asset": null,
       "paid_amount": null,
-      "note": "Owner-approved Road to Persistent Markets, master #1197. Existing terms preserved; unpaid and not escrowed; open unassigned. One active slot per contributor, explicit selection after star and public fork; DCO, original distinct work and independent review. Offline fixture-only scope. No deployment, live market activity, signing, spending or payment. Owner-approved individual selection 2026-12-30 ET, sole next assignment; public fork confirmed, star self-attested, zero pre-existing active slots. Request: https://github.com/Solizardking/Crust/issues/1203#issuecomment-8205829716. Wait until merged activation ledger before work; withdraw mutually exclusive alternatives. Existing reward and target preserved; no payout.",
+      "note": "Owner-approved Road to Persistent Markets, master #1197. Existing terms preserved; unpaid and not escrowed; open unassigned. One active slot per contributor, explicit selection after star and public fork; DCO, original distinct work and independent review. Offline fixture-only scope. No deployment, live market activity, signing, spending or payment. Owner-approved individual selection 2026-12-30 ET, sole next assignment; public fork confirmed, star self-attested, zero pre-existing active slots. Request: https://github.com/Solizardking/Crust/issues/1203#issuecomment-8205829716. Wait until merged activation ledger before work; withdraw mutually exclusive alternatives. Existing reward and target preserved; no payout. Owner-approved scoped technical acceptance: exact head cd11f30192d5a7c8573fc304a7bd5a297c766b12; independent 13/13 dossier and 5/5 M15 tests, 10/10 original files byte-identical and SHA-256 matched, all five frozen verdicts preserved, all three contribution DCO sign-offs matched. Offline historical snapshot only; hosted CI unverified, Devnet NO-GO, no merge or payment claimed. Original terms unchanged.",
       "claim_require_star_and_fork": true,
-      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910"
+      "activation_comment_url": "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910",
+      "pr_url": "https://github.com/Solizardking/Crust/pull/1333",
+      "acceptance_comment_url": "https://github.com/Solizardking/Crust/pull/1333#issuecomment-8273006826"
     },
     {
       "slot_id": "PO-M24-REPLAY-01",

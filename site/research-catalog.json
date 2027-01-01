@@ -2299,12 +2299,14 @@
       "contributor": "GalleylaCryptoCurrancy",
       "issue_url": "https://github.com/Solizardking/Crust/issues/1203",
       "references": [
+        "https://github.com/Solizardking/Crust/pull/1333",
+        "https://github.com/Solizardking/Crust/pull/1333#issuecomment-8273006826",
         "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910"
       ],
       "reward_sol": 0.25,
       "slot_id": "PO-READY-01",
-      "stage": "activated_pr_pending",
-      "status": "active",
+      "stage": "accepted_awaiting_address",
+      "status": "accepted",
       "title": "Independent Devnet readiness dossier"
     },
     {
@@ -3122,5 +3124,5 @@
       "title": "Round 2: close one core PR #2 limit (optimizer speedup, u128, or duplicate accounts)"
     }
   ],
-  "snapshot": "2026-12-31T06:07:18Z"
+  "snapshot": "2027-01-01T04:26:26Z"
 }
