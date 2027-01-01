@@ -1,0 +1,32 @@
+BOT-02 CTC1 preview attempt 1 (failed)
+date_utc: 2026-12-27T05:00:37Z
+command: RUSTUP_AUTO_INSTALL=0 python3 -m crustcli ctc1-preview --out-dir /tmp/ctc1-out
+active_rustc: rustc 1.83.0 (90b35a623 2024-11-26)
+pinned_toolchain_1.97.1_installed: no
+exit_code: 1
+
+=== stderr ===
+crust ctc1-preview: ctc1-client tests failed; see /tmp/ctc1-out/ctc1-client-tests.log
+
+=== stdout ===
+
+=== /tmp/ctc1-out listing ===
+total 16
+drwxr-xr-x   2 <redacted-user> <redacted-user> 4096 Dec 27 05:00 .
+drwxrwxrwt. 10 root   root   4096 Dec 27 05:00 ..
+-rw-r--r--   1 <redacted-user> <redacted-user>  119 Dec 27 05:00 ctc1-client-tests.log
+-rw-r--r--   1 <redacted-user> <redacted-user>  880 Dec 27 05:00 ctc1-transfer.so
+
+=== ctc1-transfer.so ===
+880 /tmp/ctc1-out/ctc1-transfer.so
+3dcd429c04de41885be6747ee3b79aa0c55a5a2dd14e0aae2d3753dea1f20793  /tmp/ctc1-out/ctc1-transfer.so
+
+=== ctc1-client-tests.log ===
+error: toolchain '1.97.1-x86_64-unknown-linux-gnu' is not installed
+help: run `rustup toolchain install` to install it
+
+=== receipt.json ===
+receipt.json: not written
+
+=== litesvm-fixtures.log ===
+litesvm-fixtures.log: not written

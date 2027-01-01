@@ -1,0 +1,87 @@
+BOT-02 preflight doctor
+date_utc: 2026-12-27T05:00:31Z
+RUSTUP_AUTO_INSTALL=0
+cwd: /workspace
+git_HEAD: fb7b280972e45027cd8baeeda3a9b907497d1bf0
+git_status_short:
+git_status_porcelain_empty: yes
+
+=== OS ===
+Linux <redacted-host> 6.12.120+ #1 SMP PREEMPT_DYNAMIC Wed Dec 23 00:59:52 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+NAME="Ubuntu"
+VERSION_ID="24.04"
+VERSION="24.04.5 LTS (Noble Numbat)"
+VERSION_CODENAME=noble
+ID=ubuntu
+ID_LIKE=debian
+HOME_URL="https://www.ubuntu.com/"
+SUPPORT_URL="https://help.ubuntu.com/"
+BUG_REPORT_URL="https://bugs.launchpad.net/ubuntu/"
+PRIVACY_POLICY_URL="https://www.ubuntu.com/legal/terms-and-policies/privacy-policy"
+UBUNTU_CODENAME=noble
+LOGO=ubuntu-logo
+
+=== git ===
+/usr/bin/git
+git version 2.43.0
+
+=== python3 ===
+/usr/bin/python3
+Python 3.12.3
+
+=== rustc ===
+/usr/local/cargo/bin/rustc
+rustc 1.83.0 (90b35a623 2024-11-26)
+
+=== cargo ===
+/usr/local/cargo/bin/cargo
+cargo 1.83.0 (5ffbef321 2024-10-29)
+
+=== rustup ===
+/usr/local/cargo/bin/rustup
+rustup 1.29.3 (edbc831ce 2026-11-02)
+info: This is the version for the rustup toolchain manager, not the rustc compiler.
+info: the currently active `rustc` version is `rustc 1.83.0 (90b35a623 2024-11-26)`
+--- rustup show ---
+Default host: x86_64-unknown-linux-gnu
+rustup home:  /usr/local/rustup
+
+installed toolchains
+--------------------
+1.83.0-x86_64-unknown-linux-gnu (active, default)
+
+active toolchain
+----------------
+name: 1.83.0-x86_64-unknown-linux-gnu
+active because: it's the default toolchain
+installed targets:
+  x86_64-unknown-linux-gnu
+--- rustup toolchain list ---
+1.83.0-x86_64-unknown-linux-gnu (active, default)
+
+=== elan ===
+elan: not found
+
+=== lean ===
+lean: not found
+
+=== lake ===
+lake: not found
+
+=== solana-test-validator ===
+solana-test-validator: not found
+
+=== solana ===
+solana: not found
+
+=== z3 ===
+z3: not found
+
+=== rust-toolchain pin ===
+[toolchain]
+channel = "1.97.1"
+profile = "minimal"
+
+=== lean-toolchain pin ===
+leanprover/lean4:v4.36.0
