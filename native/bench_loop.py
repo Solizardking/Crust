@@ -6,6 +6,8 @@ search  compile every target, rewrite each ELF to a fixed point, and replay
         any changed ELF before reporting it as a candidate.
 gate    merge the shards and the search, compare with the committed baseline,
         and fail on a wrong result, a larger ELF or a higher fixed-lane CU.
+dgp01   rebuild the DGP-01 liquidity pool from its pinned snapshot and
+        replay the 18-case harness (8 refusals) against both builds.
 update  rewrite the committed baseline after an intended change.
 
 Everything runs in local LiteSVM on synthetic accounts. Nothing here opens a
@@ -38,6 +40,18 @@ STEP, LOAD_CAP, SHARD, PR_LOAD = 100_000, 2_000_000, 125_000, 50_000
 TRADING = {n.replace("_", "-"): (module, n) for module, names in (
     (swap_route, swap_route.PROGRAMS), (rise_margin, rise_margin.PROGRAMS)) for n in names}
 FIXED = {"draft-amm": (42, 10_000), "finance-full": (20261220, 28_000), **dict.fromkeys(TRADING, (20261222, 2_000))}
+
+# The DGP-01 lane replays the fictional LP pool of PR #808 from a pinned
+# snapshot of this repository. The pin is a commit, never a branch: moving it
+# is a reviewed baseline change, like any other ratchet step. DGP01_REF is
+# only the transport used to fetch that commit; the checkout and every file
+# in it are verified against the pin and the harness's recorded digests.
+DGP01_PIN = "aafafdc7a7a5a01b29b4c164b0478b1b996f6158"
+DGP01_URL = "https://github.com/Solizardking/Crust.git"
+DGP01_REF = "refs/pull/808/head"
+DGP01_DEPS = ("solders==0.29.0", "z3-solver==5.5.0.0")
+DGP01_SRC = "research/liquidity-pools/program/fictional_lp_pool.crust"
+DGP01_HARNESS = ROOT / "benchmarks/dgp01_lp_replay.py"
 
 TARGETS = {
     "canary": "native/examples/checked_debit.crust",
@@ -285,21 +299,101 @@ def search():
     return {"schema": SCHEMA, "kind": "search", "targets": {name: search_one(name) for name in TARGETS}}
 
 
+# --- DGP-01 pinned-snapshot lane ------------------------------------------
+
+def dgp01_lane(workdir, pin=DGP01_PIN):
+    """Build the pinned snapshot's LP pool both ways and replay the harness.
+
+    Everything happens under `workdir`: a detached worktree at `pin`, a venv
+    with the harness's pinned dependencies, and the two native builds. The
+    harness itself refuses a snapshot whose files differ from its recorded
+    digests, and refuses a refusal that changed an account. Its 18 cases are
+    the lane's positive cases and negative controls.
+    """
+    workdir = Path(workdir)
+    workdir.mkdir(parents=True, exist_ok=True)
+    snapshot, venv = workdir / "snapshot", workdir / "venv"
+    python = venv / "bin" / "python"
+
+    def run(*args, cwd=ROOT):
+        return subprocess.run(args, cwd=cwd, check=True, capture_output=True, text=True).stdout
+
+    run("git", "fetch", DGP01_URL, DGP01_REF)
+    fetched = run("git", "rev-parse", "FETCH_HEAD").strip()
+    if fetched != pin:
+        raise AssertionError(f"{DGP01_REF} is at {fetched}, not the pinned {pin}")
+    run("git", "worktree", "add", "--detach", str(snapshot), pin)
+    try:
+        run(sys.executable, "-m", "venv", str(venv))
+        run(str(python), "-m", "pip", "install", "--only-binary=:all:", *DGP01_DEPS)
+        builds = {}
+        for name, extra in (("standard", ()), ("optimized", ("--optimize",))):
+            builds[name] = workdir / name
+            run(str(python), "crust", "program", DGP01_SRC, "--jobs", "4",
+                *extra, "--out-dir", str(builds[name]), cwd=snapshot)
+        replay = run(str(python), str(DGP01_HARNESS), str(builds["standard"]),
+                     str(builds["optimized"]), cwd=snapshot)
+    finally:
+        subprocess.run(["git", "worktree", "remove", "--force", str(snapshot)],
+                       cwd=ROOT, capture_output=True)
+    found = json.loads(replay)
+    if found["snapshot"] != pin:
+        raise AssertionError(f"harness replayed {found['snapshot']}, not the pinned {pin}")
+    runs = {name: {"elf_bytes": r["size"], "elf_sha256": r["sha256"], "cu_mean": r["mean"],
+                   "cu_total": r["total"], "cu_refused": r["refused"]}
+            for name, r in found["runs"].items()}
+    return {"schema": SCHEMA, "kind": "dgp01", "snapshot": pin, "runs": runs}
+
+
+def dgp01_baseline(result):
+    """The baseline section for one lane result, without the ELF digests."""
+    return {"snapshot": result["snapshot"],
+            "runs": {name: {k: r[k] for k in ("elf_bytes", "cu_mean", "cu_total", "cu_refused")}
+                     for name, r in result["runs"].items()}}
+
+
+def compare_dgp01(found, base):
+    """(regressions, improvements) for the pinned-snapshot lane."""
+    worse, better = [], []
+    if found is None:
+        return ["dgp01: lane result missing"], better
+    if found["snapshot"] != base["snapshot"]:
+        worse.append(f"dgp01: snapshot {found['snapshot'][:9]} is not the pinned {base['snapshot'][:9]}")
+    for name in base["runs"].keys() - found["runs"].keys():
+        worse.append(f"dgp01 {name}: run disappeared")
+    for name, now in found["runs"].items():
+        old = base["runs"].get(name)
+        if old is None:
+            worse.append(f"dgp01 {name}: no baseline")
+            continue
+        for label, key in (("ELF bytes", "elf_bytes"), ("mean CU", "cu_mean"),
+                           ("total CU", "cu_total"), ("refusal CU", "cu_refused")):
+            was, is_now = old[key], now[key]
+            if is_now != was:
+                (worse if is_now > was else better).append(f"dgp01 {name}: {label} {was:,} -> {is_now:,}")
+    return worse, better
+
+
 # --- gate ----------------------------------------------------------------
 
 def fixed_lanes():
     return {k: {"seed": s, "transactions": n} for k, (s, n) in FIXED.items()}
 
 
-def baseline_from(found):
+def baseline_from(found, keep=None, dgp01=None):
     wrong = [n for n, t in found["targets"].items() if t.get("fixed", {}).get("mismatches")]
     if wrong:
         raise SystemExit(f"refusing a baseline with wrong results: {', '.join(wrong)}")
-    return {"schema": SCHEMA, "fixed_lanes": fixed_lanes(),
+    base = {"schema": SCHEMA, "fixed_lanes": fixed_lanes(),
             "targets": {name: dict(elf_bytes=t["elf_bytes"],
                                    **({"cu_mean": t["fixed"]["cu_mean"], "cu_max": t["fixed"]["cu_max"]}
                                       if "fixed" in t else {}))
                         for name, t in found["targets"].items()}}
+    if dgp01 is not None:
+        base["dgp01"] = dgp01_baseline(dgp01)
+    elif keep and "dgp01" in keep:
+        base["dgp01"] = keep["dgp01"]
+    return base
 
 
 def compare(found, base):
@@ -342,8 +436,11 @@ def merge(loads):
     return lanes
 
 
-def gate(found, loads, base, expected=None):
+def gate(found, loads, base, expected=None, dgp01=None):
     worse, better = compare(found, base)
+    if "dgp01" in base:
+        w, b = compare_dgp01(dgp01, base["dgp01"])
+        worse, better = worse + w, better + b
     lanes = merge(loads)
     for name, t in lanes.items():
         if t["mismatches"]:
@@ -351,9 +448,12 @@ def gate(found, loads, base, expected=None):
     done = sum(t["transactions"] for t in lanes.values())
     if expected is not None and done != expected:
         worse.append(f"load incomplete: {done:,} of {expected:,} transactions")
-    return {"schema": SCHEMA, "kind": "report", "passed": not worse, "regressions": worse,
-            "improvements": better, "shards": len(loads), "transactions": done, "load": lanes,
-            "targets": found["targets"]}
+    report = {"schema": SCHEMA, "kind": "report", "passed": not worse, "regressions": worse,
+              "improvements": better, "shards": len(loads), "transactions": done, "load": lanes,
+              "targets": found["targets"]}
+    if dgp01 is not None:
+        report["dgp01"] = dgp01
+    return report
 
 
 def markdown(r):
@@ -366,6 +466,11 @@ def markdown(r):
             "| --- | ---: | ---: | ---: | ---: | ---: |"]
     out += [f"| {n} | {t['transactions']:,} | {t['mismatches']} | {t['cu_mean']} | {t['cu_max']} | {t['per_second']:,} |"
             for n, t in r["load"].items()]
+    if "dgp01" in r:
+        out += ["", f"### DGP-01 pinned snapshot: {r['dgp01']['snapshot'][:9]}", "",
+                "| Build | ELF bytes | Mean CU | Total CU | Refusal CU |", "| --- | ---: | ---: | ---: | ---: |"]
+        out += [f"| {n} | {t['elf_bytes']:,} | {t['cu_mean']} | {t['cu_total']:,} | {t['cu_refused']:,} |"
+                for n, t in r["dgp01"]["runs"].items()]
     out += ["", "### Compile and search", "", "| Target | ELF bytes | Compile ms | Search | Candidate |",
             "| --- | ---: | ---: | --- | --- |"]
     for n, t in r["targets"].items():
@@ -391,7 +496,11 @@ def main(argv=None):
     q.add_argument("--results", type=Path, required=True)
     q.add_argument("--transactions", type=int)
     q.add_argument("--markdown", type=Path)
-    sub.add_parser("update")
+    q = sub.add_parser("dgp01")
+    q.add_argument("--workdir", type=Path, required=True)
+    q.add_argument("--pin", default=DGP01_PIN)
+    q = sub.add_parser("update")
+    q.add_argument("--dgp01", type=Path, help="a dgp01 lane result to record in the baseline")
     a = p.parse_args(argv)
     if a.cmd == "plan":
         print(json.dumps(plan(a.run_number, a.event), separators=(",", ":")))
@@ -399,15 +508,24 @@ def main(argv=None):
         print(json.dumps(load(a.transactions, a.shards, a.index, a.seed), indent=1))
     elif a.cmd == "search":
         print(json.dumps(search(), indent=1))
+    elif a.cmd == "dgp01":
+        print(json.dumps(dgp01_lane(a.workdir, a.pin), indent=1))
     elif a.cmd == "update":
-        BASELINE.write_text(json.dumps(baseline_from(search()), indent=1) + "\n", encoding="utf-8")
+        keep = json.loads(BASELINE.read_text(encoding="utf-8")) if BASELINE.exists() else None
+        lane = json.loads(a.dgp01.read_text(encoding="utf-8")) if a.dgp01 else None
+        BASELINE.write_text(json.dumps(baseline_from(search(), keep, lane), indent=1) + "\n",
+                            encoding="utf-8")
     else:
         parts = [json.loads(f.read_text(encoding="utf-8")) for f in sorted(a.results.rglob("*.json"))]
         found = [x for x in parts if x["kind"] == "search"]
         if len(found) != 1:
             raise SystemExit("expected exactly one search result")
+        lanes = [x for x in parts if x.get("kind") == "dgp01"]
+        if len(lanes) > 1:
+            raise SystemExit("expected at most one dgp01 result")
         report = gate(found[0], [x for x in parts if x["kind"] == "load"],
-                      json.loads(BASELINE.read_text(encoding="utf-8")), a.transactions)
+                      json.loads(BASELINE.read_text(encoding="utf-8")), a.transactions,
+                      lanes[0] if lanes else None)
         if a.markdown:
             with a.markdown.open("a", encoding="utf-8") as f:
                 f.write(markdown(report))

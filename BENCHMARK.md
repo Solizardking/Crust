@@ -194,6 +194,17 @@ The gate fails on any wrong result, a larger ELF, a higher mean or maximum CU on
 the fixed lanes, or a missing shard. Compile time is reported but never fails a
 run, because shared runners are noisy.
 
+The gate also covers the **DGP-01 lane**. `python -m native.bench_loop dgp01`
+rebuilds the fictional LP pool of PR #808 from a pinned snapshot of this
+repository (commit `aafafdc7…`, never a branch) with and without `--optimize`,
+then replays [`benchmarks/dgp01_lp_replay.py`](benchmarks/dgp01_lp_replay.py):
+18 cases, 8 of them refusals that must change no account. The harness refuses
+any snapshot file whose digest differs from its recorded pins, so an altered
+input fails before the first case runs. The gate fails on a larger ELF, higher
+CU, a missing lane result, or a snapshot that is not the pinned commit. Moving
+the pin is a reviewed baseline change, like any other ratchet step, and
+`update --dgp01` records a lane result in the baseline.
+
 ### How it scales
 
 | Workflow run number | Transactions | Parallel jobs |
@@ -232,6 +243,7 @@ python -m pip install --only-binary=:all: -r native/requirements-replay.txt
 mkdir -p /tmp/loop
 python -m native.bench_loop load --transactions 100000 --shards 1 --index 0 --seed 1 > /tmp/loop/load.json
 python -m native.bench_loop search > /tmp/loop/search.json
+python -m native.bench_loop dgp01 --workdir /tmp/dgp01 > /tmp/loop/dgp01.json
 python -m native.bench_loop gate --results /tmp/loop --transactions 100000
 ```
 
