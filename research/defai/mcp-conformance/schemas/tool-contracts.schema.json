@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://crust.trade/schemas/defai-farm-preview-contracts/v2",
+  "title": "Crust DeFAI Read-Only MCP Tool Contracts & Provenance Card (DEFAI-06)",
+  "description": "Closed read-only schemas aligned 1:1 with the four runtime crust_farm_* input schemas and their provenance cards. No order placement, strategies, credentials, wallet access, or automatic signing.",
+  "contract_version": "crust-defai-farm-preview/v2",
+  "error_codes": [
+    "UNKNOWN_TOOL",
+    "FORBIDDEN_OPERATION",
+    "UNEXPECTED_ARGUMENTS",
+    "MISSING_ARGUMENTS",
+    "UNKNOWN_PROVIDER",
+    "UNKNOWN_CLUSTER",
+    "UNKNOWN_FIXTURE",
+    "STALE_EVIDENCE",
+    "CLOCK_SKEW",
+    "MISSING_EVIDENCE",
+    "ALTERED_EVIDENCE",
+    "OFFLINE_FAILURE",
+    "INVALID_SYNTHETIC_AMOUNT",
+    "INVALID_TIMESTAMP"
+  ],
+  "allowed_providers": ["raydium", "orca"],
+  "allowed_clusters": ["local_fixture", "documentation_only"],
+  "freshness_semantics": {
+    "documentation_mode": "Advisory: crust_farm_discover, crust_farm_permissions, and crust_farm_evidence (without fixture_id) compute provenance.freshness against PINNED_DOCS_CAPTURED_UTC (2026-12-27T00:00:00Z, 86400s window) while keeping static curated documentation readable for #343 backward compatibility.",
+    "local_fixture_mode": "Fail-closed: crust_farm_evidence with fixture_id refuses stale fixtures (status=refused_stale, error_code=STALE_EVIDENCE, evidence=[]) and clock skew (status=refused_clock_skew, error_code=CLOCK_SKEW, evidence=[]), never presenting expired or future-dated fixture evidence as current."
+  },
+  "hash_scope": "provenance.evidence_sha256 verifies local curated metadata/index JSON or local synthetic fixture payload bytes, NOT fetched upstream documentation web pages or live on-chain state.",
+  "tools": [
+    {
+      "name": "crust_farm_discover",
+      "description": "Browse supported provider documentation with provenance card. Not a live farm or yield list.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cluster": { "type": "string", "enum": ["local_fixture", "documentation_only"] },
+          "as_of_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+        },
+        "required": [],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "crust_farm_permissions",
+      "description": "Read a general permission-review checklist for a provider with provenance card. No live account verification.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": { "type": "string", "enum": ["raydium", "orca"] },
+          "cluster": { "type": "string", "enum": ["local_fixture", "documentation_only"] },
+          "as_of_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+        },
+        "required": ["provider"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "crust_farm_evidence",
+      "description": "Review scope, freshness, and provenance of research receipts or pinned local fixtures. Not a deployed farm proof.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "provider": { "type": "string", "enum": ["raydium", "orca"] },
+          "cluster": { "type": "string", "enum": ["local_fixture", "documentation_only"] },
+          "as_of_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" },
+          "fixture_id": { "type": "string", "pattern": "^[a-z0-9_]{1,64}$" }
+        },
+        "required": ["provider"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    },
+    {
+      "name": "crust_farm_simulate",
+      "description": "Hypothetical educational ledger deposit or withdrawal; no blockchain simulation, signing or execution.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "position": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$", "description": "Synthetic integer units, as a decimal string." },
+          "amount": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,19})$", "description": "Synthetic integer units, as a decimal string." },
+          "operation": { "type": "string", "enum": ["deposit", "withdraw"] },
+          "cluster": { "type": "string", "enum": ["local_fixture", "documentation_only"] },
+          "as_of_utc": { "type": "string", "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$" }
+        },
+        "required": ["position", "amount", "operation"],
+        "additionalProperties": false
+      },
+      "annotations": { "readOnlyHint": true, "openWorldHint": false }
+    }
+  ],
+  "provenance_card_schema": {
+    "type": "object",
+    "additionalProperties": false,
+    "required": [
+      "contract",
+      "source",
+      "provider",
+      "cluster",
+      "captured_at_utc",
+      "as_of_utc",
+      "max_age_seconds",
+      "freshness",
+      "evidence_sha256",
+      "proof_status",
+      "live_network_called",
+      "scope_limitations"
+    ],
+    "properties": {
+      "contract": { "const": "crust-defai-provenance/v1" },
+      "source": { "type": "string", "minLength": 1 },
+      "provider": { "type": "string", "minLength": 1 },
+      "cluster": { "type": "string", "minLength": 1 },
+      "captured_at_utc": { "type": "string", "minLength": 1 },
+      "as_of_utc": { "type": "string", "minLength": 1 },
+      "max_age_seconds": { "type": "integer", "minimum": 1 },
+      "freshness": { "type": "string", "enum": ["fresh", "stale", "clock_skew", "unknown"] },
+      "evidence_sha256": { "type": "string", "minLength": 1 },
+      "proof_status": { "type": "string", "enum": ["documentation_only", "not_established", "unknown"] },
+      "live_network_called": { "const": false },
+      "scope_limitations": { "type": "string", "minLength": 1 }
+    }
+  }
+}
