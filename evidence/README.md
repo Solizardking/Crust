@@ -3,6 +3,10 @@
 To see every result and who checked it, start with the [evidence catalog](catalog/README.md). This page is about the
 file format for a single record.
 
+For the separate offline format for **fictional catalog labels and public source citations only**, see
+[`catalog-export/README.md`](catalog-export/README.md). It is not an execution-evidence record and does not
+change the `solana-evidence/v1` format below.
+
 One format for Crust and PQai: [`evidence-v1.schema.json`](evidence-v1.schema.json),
 `solana-evidence/v1`. Crust keeps a byte-identical copy.
 
