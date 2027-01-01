@@ -1,0 +1,33 @@
+// Original fictional catalog metadata; no Phoenix code or market execution.
+program catalog_summary;
+
+account CatalogSummary {
+    entries: u64,
+    crypto: u64,
+    equity: u64,
+    other: u64,
+    always crypto <= entries;
+    always equity <= entries;
+    always other <= entries;
+}
+
+instruction open(report: new CatalogSummary) {
+    ensure report.entries == 0;
+    ensure report.crypto == 0;
+    ensure report.equity == 0;
+    ensure report.other == 0;
+}
+
+instruction display_counts(report: mut CatalogSummary, c: u64, e: u64, o: u64) {
+    require c <= 1000;
+    require e <= 1000;
+    require o <= 1000;
+    report.entries = c + e + o;
+    report.crypto = c;
+    report.equity = e;
+    report.other = o;
+    ensure report.entries == c + e + o;
+    ensure report.crypto == c;
+    ensure report.equity == e;
+    ensure report.other == o;
+}
