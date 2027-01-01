@@ -1,0 +1,833 @@
+{
+  "schema": "crust/cv17-hash-reference/v1",
+  "reference": "Agave 4.5.2",
+  "reference_executable_sha256": "7445daac404aed06cdd8e450cb28d1bcab78f81d3f92aa315dfdba2731f092c4",
+  "system_calls": [
+    "sol_keccak256",
+    "sol_sha512"
+  ],
+  "named_cases": 116,
+  "random_programs": 600,
+  "account_comparisons": 1447,
+  "differences": 0,
+  "transactions": 716,
+  "failed": 142,
+  "facts_sha256": "6e42c8647758e3be84d0bf810daa34b772484ae8711c0ab1816c35321ae43336",
+  "cases": [
+    {
+      "case": "sol_keccak256: nothing",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 93
+    },
+    {
+      "case": "sol_keccak256: nothing, from a list at no address",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 93
+    },
+    {
+      "case": "sol_keccak256: an empty piece at no address",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: 0 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: 1 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: 19 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: 20 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: 21 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: 22 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 110
+    },
+    {
+      "case": "sol_keccak256: 64 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 131
+    },
+    {
+      "case": "sol_keccak256: 111 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 154
+    },
+    {
+      "case": "sol_keccak256: 112 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 155
+    },
+    {
+      "case": "sol_keccak256: 127 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 162
+    },
+    {
+      "case": "sol_keccak256: 128 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 163
+    },
+    {
+      "case": "sol_keccak256: 129 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 163
+    },
+    {
+      "case": "sol_keccak256: 135 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 166
+    },
+    {
+      "case": "sol_keccak256: 136 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 167
+    },
+    {
+      "case": "sol_keccak256: 137 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 167
+    },
+    {
+      "case": "sol_keccak256: 271 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 234
+    },
+    {
+      "case": "sol_keccak256: 272 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 235
+    },
+    {
+      "case": "sol_keccak256: 273 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 235
+    },
+    {
+      "case": "sol_keccak256: 500 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 349
+    },
+    {
+      "case": "sol_keccak256: one piece in many",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 303
+    },
+    {
+      "case": "sol_keccak256: the same bytes in one piece",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 253
+    },
+    {
+      "case": "sol_keccak256: pieces of four places",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 578
+    },
+    {
+      "case": "sol_keccak256: its own result",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 227
+    },
+    {
+      "case": "sol_keccak256: its own list",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: to an odd address",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: over its own list",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 123
+    },
+    {
+      "case": "sol_keccak256: to the last bytes of the account",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: into the room behind the account",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_keccak256: one byte past that room",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_keccak256: to read-only data",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_keccak256: to the code",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_keccak256: to nowhere",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_keccak256: a piece past read-only data",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 113
+    },
+    {
+      "case": "sol_keccak256: a piece past the room behind the account",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 113
+    },
+    {
+      "case": "sol_keccak256: a piece past the end of all numbers",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 113
+    },
+    {
+      "case": "sol_keccak256: a piece of far too much",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_keccak256: a list at an odd address",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_keccak256: a list past the heap",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_keccak256: 20,000 pieces, but no such list",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_keccak256: 20,001 pieces",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 6
+    },
+    {
+      "case": "sol_keccak256: 20,001 pieces without any units",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 199994
+    },
+    {
+      "case": "sol_keccak256: a bad list and a bad result",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_keccak256: 2,000 empty pieces",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 20093
+    },
+    {
+      "case": "sol_keccak256: a short piece with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: a short piece with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: a short piece with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: a longer piece with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: a longer piece with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: a longer piece with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: two pieces with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: two pieces with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: two pieces with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: nothing with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: nothing with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_keccak256: nothing with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: nothing",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 93
+    },
+    {
+      "case": "sol_sha512: nothing, from a list at no address",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 93
+    },
+    {
+      "case": "sol_sha512: an empty piece at no address",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: 0 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: 1 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: 19 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: 20 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: 21 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: 22 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 110
+    },
+    {
+      "case": "sol_sha512: 64 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 131
+    },
+    {
+      "case": "sol_sha512: 111 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 154
+    },
+    {
+      "case": "sol_sha512: 112 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 155
+    },
+    {
+      "case": "sol_sha512: 127 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 162
+    },
+    {
+      "case": "sol_sha512: 128 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 163
+    },
+    {
+      "case": "sol_sha512: 129 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 163
+    },
+    {
+      "case": "sol_sha512: 135 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 166
+    },
+    {
+      "case": "sol_sha512: 136 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 167
+    },
+    {
+      "case": "sol_sha512: 137 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 167
+    },
+    {
+      "case": "sol_sha512: 271 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 234
+    },
+    {
+      "case": "sol_sha512: 272 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 235
+    },
+    {
+      "case": "sol_sha512: 273 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 235
+    },
+    {
+      "case": "sol_sha512: 500 bytes",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 349
+    },
+    {
+      "case": "sol_sha512: one piece in many",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 303
+    },
+    {
+      "case": "sol_sha512: the same bytes in one piece",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 253
+    },
+    {
+      "case": "sol_sha512: pieces of four places",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 578
+    },
+    {
+      "case": "sol_sha512: its own result",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 259
+    },
+    {
+      "case": "sol_sha512: its own list",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: to an odd address",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: over its own list",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 123
+    },
+    {
+      "case": "sol_sha512: to the last bytes of the account",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: into the room behind the account",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 109
+    },
+    {
+      "case": "sol_sha512: one byte past that room",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_sha512: to read-only data",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_sha512: to the code",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_sha512: to nowhere",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_sha512: a piece past read-only data",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 113
+    },
+    {
+      "case": "sol_sha512: a piece past the room behind the account",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 113
+    },
+    {
+      "case": "sol_sha512: a piece past the end of all numbers",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 113
+    },
+    {
+      "case": "sol_sha512: a piece of far too much",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 97
+    },
+    {
+      "case": "sol_sha512: a list at an odd address",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_sha512: a list past the heap",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_sha512: 20,000 pieces, but no such list",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_sha512: 20,001 pieces",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 6
+    },
+    {
+      "case": "sol_sha512: 20,001 pieces without any units",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 199994
+    },
+    {
+      "case": "sol_sha512: a bad list and a bad result",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 91
+    },
+    {
+      "case": "sol_sha512: 2,000 empty pieces",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 20093
+    },
+    {
+      "case": "sol_sha512: a short piece with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: a short piece with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: a short piece with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: a longer piece with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: a longer piece with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: a longer piece with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: two pieces with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: two pieces with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: two pieces with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: nothing with the last units",
+      "status": "processed",
+      "error": null,
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: nothing with one unit too few to finish",
+      "status": "failed",
+      "error": "InstructionError(0, ProgramFailedToComplete)",
+      "fee": 5000,
+      "units": 200000
+    },
+    {
+      "case": "sol_sha512: nothing with one unit too few",
+      "status": "failed",
+      "error": "InstructionError(0, ComputationalBudgetExceeded)",
+      "fee": 5000,
+      "units": 200000
+    }
+  ],
+  "signatures_checked": false,
+  "full_runtime_execution": false,
+  "voting": false
+}
