@@ -1,0 +1,626 @@
+// CQ Full — 04_parser.crust: non-recursive jq parser -> flat AST in prog[ast_base..].
+// Uses explicit frame stack in stk[aux..] so there is zero host recursion and 100k defs parse in O(N).
+//
+// AST node (6 words, node id = offset from ast_base; node id 0 means NONE):
+//   [0]=op, [1]=a, [2]=b, [3]=c, [4]=d, [5]=e
+//   1=ID, 2=NULL, 3=BOOL(a), 4=INT(a=biased), 5=STR(a=str_handle), 6=VAR(a=off,b=len)
+//   7=FIELD(a=target,b=str_handle), 8=INDEX(a=target,b=idx), 9=SLICE(a=target,b=s,c=e)
+//   10=ITER(a=target), 11=DOTDOT, 12=NEG(a=expr), 13=BINOP(a=tok_kind,b=l,c=r)
+//   14=PIPE(a=l,b=r), 15=COMMA(a=l,b=r), 16=BIND(a=expr,b=voff,c=vlen,d=body)
+//   17=ARRAY(a=expr_or_0), 18=OBJ(a=list_off,b=count), 19=IF(a=cond,b=then,c=else)
+//   20=TRY(a=body,b=catch_or_0), 21=REDUCE(a=src,b=voff,c=vlen,d=init,e=upd)
+//   22=FOREACH(a=src,b=meta_off,c=init,d=upd,e=ext_or_0), 23=CALL(a=noff,b=nlen,c=args_off,d=argc)
+//   24=UPDATE(a=tok_kind,b=lhs,c=rhs), 25=BLOCK(a=defs_head,b=defs_cnt,c=body)
+//   26=ALT(a=l,b=r)
+
+fn cq_tok_k(hdr: words, prog: words, idx: u64) -> u64 { prog[hdr[48] + idx * 3] }
+fn cq_tok_a(hdr: words, prog: words, idx: u64) -> u64 { prog[hdr[48] + idx * 3 + 1] }
+fn cq_tok_b(hdr: words, prog: words, idx: u64) -> u64 { prog[hdr[48] + idx * 3 + 2] }
+
+fn cq_ast_words(hdr: mut words, prog: mut words, n: u64) -> u64 {
+    let off = hdr[8];
+    let abs = hdr[49] + off;
+    assert(abs + n <= hdr[50]);
+    hdr[8] = off + n;
+    abs
+}
+
+fn cq_ast_node(hdr: mut words, prog: mut words, op: u64, a: u64, b: u64, c: u64, d: u64, e: u64) -> u64 {
+    let id = hdr[8];
+    let abs = hdr[49] + id;
+    assert(abs + 6 <= hdr[50]);
+    prog[abs] = op;
+    prog[abs + 1] = a;
+    prog[abs + 2] = b;
+    prog[abs + 3] = c;
+    prog[abs + 4] = d;
+    prog[abs + 5] = e;
+    hdr[8] = id + 6;
+    id
+}
+
+fn cq_ast_get(hdr: words, prog: words, id: u64, field: u64) -> u64 {
+    prog[hdr[49] + id + field]
+}
+
+fn cq_prec(k: u64) -> u64 {
+    if k == 10 { 1 }
+    else if k == 11 { 2 }
+    else if k >= 37 && k <= 40 { 3 }
+    else if k == 36 { 4 }
+    else if k == 62 { 5 }
+    else if k == 61 { 6 }
+    else if k >= 30 && k <= 35 { 7 }
+    else if k == 22 || k == 23 { 8 }
+    else if k == 24 || k == 25 || k == 26 { 9 }
+    else { 0 }
+}
+
+fn cq_is_right_assoc(k: u64) -> u64 { if k == 36 || (k >= 37 && k <= 40) { 1 } else { 0 } }
+
+fn cq_make_binop(hdr: mut words, prog: mut words, k: u64, l: u64, r: u64) -> u64 {
+    if k == 10 { cq_ast_node(hdr, prog, 14, l, r, 0, 0, 0) }
+    else if k == 11 { cq_ast_node(hdr, prog, 15, l, r, 0, 0, 0) }
+    else if k == 36 { cq_ast_node(hdr, prog, 26, l, r, 0, 0, 0) }
+    else if k >= 37 && k <= 40 { cq_ast_node(hdr, prog, 24, k, l, r, 0, 0) }
+    else { cq_ast_node(hdr, prog, 13, k, l, r, 0, 0) }
+}
+
+fn cq_ident_lit(sbuf: bytes, off: u64, slen: u64) -> u64 {
+    if slen == 4 && sbuf[off] == 110 && sbuf[off + 1] == 117 && sbuf[off + 2] == 108 && sbuf[off + 3] == 108 { 1 }
+    else if slen == 5 && sbuf[off] == 102 && sbuf[off + 1] == 97 && sbuf[off + 2] == 108 && sbuf[off + 3] == 115 && sbuf[off + 4] == 101 { 2 }
+    else if slen == 4 && sbuf[off] == 116 && sbuf[off + 1] == 114 && sbuf[off + 2] == 117 && sbuf[off + 3] == 101 { 3 }
+    else { 0 }
+}
+
+fn cq_parse(hdr: mut words, heap: mut words, sbuf: bytes, prog: mut words, stk: mut words) -> u64 {
+    hdr[8] = 6;
+    let sp0 = hdr[60];
+    let mut sp = sp0;
+    let mut pos = 0;
+    let mut has_val = false;
+    let mut val = 0;
+    let tmp0 = hdr[60] + 500000;
+    let mut tsp = tmp0;
+
+    stk[sp] = 29; sp = sp + 8;
+    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+
+    while sp > sp0 limit 20000000 {
+        let f = sp - 8;
+        let st = stk[f];
+        if !has_val {
+            if st == 1 {
+                let min_prec = stk[f + 1];
+                let tk = cq_tok_k(hdr, prog, pos);
+                if tk == 50 {
+                    pos = pos + 1;
+                    assert(cq_tok_k(hdr, prog, pos) == 1);
+                    let noff = cq_tok_a(hdr, prog, pos);
+                    let nlen = cq_tok_b(hdr, prog, pos);
+                    pos = pos + 1;
+                    let pstart = tsp;
+                    let mut pcnt = 0;
+                    if cq_tok_k(hdr, prog, pos) == 16 {
+                        pos = pos + 1;
+                        let mut pgo = true;
+                        while pgo limit 64 {
+                            let pk = cq_tok_k(hdr, prog, pos);
+                            assert(pk == 1 || pk == 2);
+                            stk[tsp] = if pk == 2 { 1 } else { 0 };
+                            stk[tsp + 1] = cq_tok_a(hdr, prog, pos);
+                            stk[tsp + 2] = cq_tok_b(hdr, prog, pos);
+                            tsp = tsp + 3;
+                            pcnt = pcnt + 1;
+                            pos = pos + 1;
+                            if cq_tok_k(hdr, prog, pos) == 12 { pos = pos + 1; } else { pgo = false; }
+                        }
+                        assert(cq_tok_k(hdr, prog, pos) == 17);
+                        pos = pos + 1;
+                    }
+                    assert(cq_tok_k(hdr, prog, pos) == 13);
+                    pos = pos + 1;
+                    let poff = cq_ast_words(hdr, prog, pcnt * 3);
+                    for i in 0 to pcnt * 3 { prog[poff + i] = stk[pstart + i]; }
+                    tsp = pstart;
+                    let mut reuse_dlist = 0;
+                    let mut reuse_dcnt = 0;
+                    let mut reused = false;
+                    if f >= sp0 + 8 && stk[f - 8] == 28 {
+                        reuse_dlist = stk[f - 7];
+                        reuse_dcnt = stk[f - 6];
+                        reused = true;
+                    } else {
+                        let dhead = cq_ast_words(hdr, prog, 2);
+                        prog[dhead] = 0; prog[dhead + 1] = 0;
+                        reuse_dlist = dhead;
+                        reuse_dcnt = 0;
+                    }
+                    if !reused {
+                        stk[f] = 28; stk[f + 1] = reuse_dlist; stk[f + 2] = 0; stk[f + 3] = min_prec;
+                        stk[sp] = 24; stk[sp + 1] = noff; stk[sp + 2] = nlen; stk[sp + 3] = poff; stk[sp + 4] = pcnt; stk[sp + 5] = reuse_dlist; stk[sp + 6] = 0;
+                        sp = sp + 8;
+                    } else {
+                        stk[f] = 24; stk[f + 1] = noff; stk[f + 2] = nlen; stk[f + 3] = poff; stk[f + 4] = pcnt; stk[f + 5] = reuse_dlist; stk[f + 6] = reuse_dcnt;
+                    }
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                } else if tk == 14 {
+                    pos = pos + 1;
+                    let nk = cq_tok_k(hdr, prog, pos);
+                    if nk == 1 {
+                        let sv = cq_str_alloc_hdr(hdr, heap, cq_tok_a(hdr, prog, pos), cq_tok_b(hdr, prog, pos));
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 7, cq_ast_node(hdr, prog, 1, 0, 0, 0, 0, 0), sv, 0, 0, 0);
+                    } else if nk == 4 {
+                        let sv = cq_tok_a(hdr, prog, pos);
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 7, cq_ast_node(hdr, prog, 1, 0, 0, 0, 0, 0), sv, 0, 0, 0);
+                    } else {
+                        val = cq_ast_node(hdr, prog, 1, 0, 0, 0, 0, 0);
+                    }
+                    stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                    has_val = true;
+                } else if tk == 15 {
+                    pos = pos + 1;
+                    val = cq_ast_node(hdr, prog, 11, 0, 0, 0, 0, 0);
+                    stk[f] = 2; stk[f + 1] = min_prec; stk[f + 2] = val;
+                    has_val = true;
+                } else if tk == 3 {
+                    let n = cq_tok_a(hdr, prog, pos);
+                    pos = pos + 1;
+                    val = cq_ast_node(hdr, prog, 4, cq_bias() + n, 0, 0, 0, 0);
+                    stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                    has_val = true;
+                } else if tk == 4 {
+                    let sv = cq_tok_a(hdr, prog, pos);
+                    pos = pos + 1;
+                    val = cq_ast_node(hdr, prog, 5, sv, 0, 0, 0, 0);
+                    stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                    has_val = true;
+                } else if tk == 2 {
+                    let vo = cq_tok_a(hdr, prog, pos);
+                    let vl = cq_tok_b(hdr, prog, pos);
+                    pos = pos + 1;
+                    val = cq_ast_node(hdr, prog, 6, vo, vl, 0, 0, 0);
+                    stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                    has_val = true;
+                } else if tk == 1 {
+                    let noff = cq_tok_a(hdr, prog, pos);
+                    let nlen = cq_tok_b(hdr, prog, pos);
+                    pos = pos + 1;
+                    let lit = cq_ident_lit(sbuf, noff, nlen);
+                    if lit > 0 && cq_tok_k(hdr, prog, pos) != 16 {
+                        val = if lit == 1 { cq_ast_node(hdr, prog, 2, 0, 0, 0, 0, 0) }
+                              else { cq_ast_node(hdr, prog, 3, lit - 2, 0, 0, 0, 0) };
+                        stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                        has_val = true;
+                    } else if cq_tok_k(hdr, prog, pos) == 16 {
+                        pos = pos + 1;
+                        stk[f] = 2; stk[f + 1] = min_prec;
+                        stk[sp] = 4; stk[sp + 1] = 0; stk[sp + 2] = min_prec; sp = sp + 8;
+                        stk[sp] = 5; stk[sp + 1] = noff; stk[sp + 2] = nlen; stk[sp + 3] = tsp; stk[sp + 4] = 0; sp = sp + 8;
+                        stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                    } else {
+                        val = cq_ast_node(hdr, prog, 23, noff, nlen, 0, 0, 0);
+                        stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                        has_val = true;
+                    }
+                } else if tk == 23 {
+                    pos = pos + 1;
+                    stk[f] = 2; stk[f + 1] = min_prec;
+                    stk[sp] = 27; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 10; sp = sp + 8;
+                } else if tk == 16 {
+                    pos = pos + 1;
+                    stk[f] = 2; stk[f + 1] = min_prec;
+                    stk[sp] = 4; stk[sp + 1] = 0; stk[sp + 2] = min_prec; sp = sp + 8;
+                    stk[sp] = 7; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                } else if tk == 18 {
+                    pos = pos + 1;
+                    if cq_tok_k(hdr, prog, pos) == 19 {
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 17, 0, 0, 0, 0, 0);
+                        stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                        has_val = true;
+                    } else {
+                        stk[f] = 2; stk[f + 1] = min_prec;
+                        stk[sp] = 4; stk[sp + 1] = 0; stk[sp + 2] = min_prec; sp = sp + 8;
+                        stk[sp] = 6; sp = sp + 8;
+                        stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                    }
+                } else if tk == 20 {
+                    pos = pos + 1;
+                    if cq_tok_k(hdr, prog, pos) == 21 {
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 18, 0, 0, 0, 0, 0);
+                        stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                        has_val = true;
+                    } else {
+                        stk[f] = 2; stk[f + 1] = min_prec;
+                        stk[sp] = 4; stk[sp + 1] = 0; stk[sp + 2] = min_prec; sp = sp + 8;
+                        stk[sp] = 8; stk[sp + 1] = tsp; stk[sp + 2] = 0; sp = sp + 8;
+                        has_val = false;
+                    }
+                } else if tk == 51 {
+                    pos = pos + 1;
+                    stk[f] = 2; stk[f + 1] = min_prec;
+                    stk[sp] = 4; stk[sp + 1] = 0; stk[sp + 2] = min_prec; sp = sp + 8;
+                    stk[sp] = 11; stk[sp + 1] = 0; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                } else if tk == 59 {
+                    pos = pos + 1;
+                    stk[f] = 2; stk[f + 1] = min_prec;
+                    stk[sp] = 4; stk[sp + 1] = 0; stk[sp + 2] = min_prec; sp = sp + 8;
+                    stk[sp] = 14; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 4; sp = sp + 8;
+                } else if tk == 57 {
+                    pos = pos + 1;
+                    stk[f] = 2; stk[f + 1] = min_prec;
+                    stk[sp] = 16; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 4; sp = sp + 8;
+                } else if tk == 58 {
+                    pos = pos + 1;
+                    stk[f] = 2; stk[f + 1] = min_prec;
+                    stk[sp] = 19; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 4; sp = sp + 8;
+                } else {
+                    assert(false);
+                }
+            } else if st == 8 {
+                let lstart = stk[f + 1];
+                let cnt = stk[f + 2];
+                let tk = cq_tok_k(hdr, prog, pos);
+                if tk == 16 {
+                    pos = pos + 1;
+                    stk[f] = 10; stk[f + 1] = lstart; stk[f + 2] = cnt;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                } else if tk == 4 {
+                    let sv = cq_tok_a(hdr, prog, pos);
+                    pos = pos + 1;
+                    assert(cq_tok_k(hdr, prog, pos) == 13);
+                    pos = pos + 1;
+                    stk[f] = 9; stk[f + 1] = lstart; stk[f + 2] = cnt; stk[f + 3] = 0; stk[f + 4] = sv;
+                    stk[sp] = 1; stk[sp + 1] = 101; sp = sp + 8;
+                } else {
+                    assert(tk == 1 || (tk >= 50 && tk <= 62));
+                    let sv = cq_str_alloc_hdr(hdr, heap, cq_tok_a(hdr, prog, pos), cq_tok_b(hdr, prog, pos));
+                    pos = pos + 1;
+                    if cq_tok_k(hdr, prog, pos) == 13 {
+                        pos = pos + 1;
+                        stk[f] = 9; stk[f + 1] = lstart; stk[f + 2] = cnt; stk[f + 3] = 0; stk[f + 4] = sv;
+                        stk[sp] = 1; stk[sp + 1] = 101; sp = sp + 8;
+                    } else {
+                        val = cq_ast_node(hdr, prog, 7, cq_ast_node(hdr, prog, 1, 0, 0, 0, 0, 0), sv, 0, 0, 0);
+                        stk[f] = 9; stk[f + 1] = lstart; stk[f + 2] = cnt; stk[f + 3] = 0; stk[f + 4] = sv;
+                        has_val = true;
+                    }
+                }
+            } else {
+                assert(false);
+            }
+        } else {
+            if st == 29 {
+                assert(cq_tok_k(hdr, prog, pos) == 0);
+                return val;
+            } else if st == 28 {
+                let dhead = stk[f + 1];
+                let dcnt = stk[f + 2];
+                val = cq_ast_node(hdr, prog, 25, dhead, dcnt, val, 0, 0);
+                sp = sp - 8;
+            } else if st == 24 {
+                let noff = stk[f + 1];
+                let nlen = stk[f + 2];
+                let poff = stk[f + 3];
+                let pcnt = stk[f + 4];
+                let dhead = stk[f + 5];
+                let dcnt = stk[f + 6];
+                assert(cq_tok_k(hdr, prog, pos) == 12);
+                pos = pos + 1;
+                let dnode = cq_ast_words(hdr, prog, 6);
+                prog[dnode] = noff;
+                prog[dnode + 1] = nlen;
+                prog[dnode + 2] = poff;
+                prog[dnode + 3] = pcnt;
+                prog[dnode + 4] = val;
+                prog[dnode + 5] = 0;
+                if prog[dhead] == 0 {
+                    prog[dhead] = dnode;
+                    prog[dhead + 1] = dnode;
+                } else {
+                    let tail = prog[dhead + 1];
+                    prog[tail + 5] = dnode;
+                    prog[dhead + 1] = dnode;
+                }
+                if f >= sp0 + 8 && stk[f - 8] == 28 {
+                    stk[f - 6] = dcnt + 1;
+                }
+                stk[f] = 1; stk[f + 1] = 1;
+                has_val = false;
+            } else if st == 27 {
+                val = cq_ast_node(hdr, prog, 12, val, 0, 0, 0, 0);
+                sp = sp - 8;
+            } else if st == 4 {
+                let min_prec = stk[f + 2];
+                let tk = cq_tok_k(hdr, prog, pos);
+                if tk == 14 {
+                    pos = pos + 1;
+                    let nk = cq_tok_k(hdr, prog, pos);
+                    if nk == 4 {
+                        let sv = cq_tok_a(hdr, prog, pos);
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 7, val, sv, 0, 0, 0);
+                    } else {
+                        assert(nk == 1 || (nk >= 50 && nk <= 62));
+                        let sv = cq_str_alloc_hdr(hdr, heap, cq_tok_a(hdr, prog, pos), cq_tok_b(hdr, prog, pos));
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 7, val, sv, 0, 0, 0);
+                    }
+                } else if tk == 18 {
+                    pos = pos + 1;
+                    if cq_tok_k(hdr, prog, pos) == 19 {
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 10, val, 0, 0, 0, 0);
+                    } else if cq_tok_k(hdr, prog, pos) == 13 {
+                        pos = pos + 1;
+                        stk[f] = 25; stk[f + 1] = val; stk[f + 2] = 0; stk[f + 3] = min_prec;
+                        stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                        has_val = false;
+                    } else {
+                        stk[f] = 26; stk[f + 1] = val; stk[f + 2] = min_prec;
+                        stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                        has_val = false;
+                    }
+                } else if tk == 27 {
+                    pos = pos + 1;
+                    val = cq_ast_node(hdr, prog, 20, val, 0, 0, 0, 0);
+                } else {
+                    stk[f] = 2; stk[f + 1] = min_prec; stk[f + 2] = val;
+                }
+            } else if st == 26 {
+                let lhs = stk[f + 1];
+                let min_prec = stk[f + 2];
+                if cq_tok_k(hdr, prog, pos) == 13 {
+                    pos = pos + 1;
+                    if cq_tok_k(hdr, prog, pos) == 19 {
+                        pos = pos + 1;
+                        val = cq_ast_node(hdr, prog, 9, lhs, val, 0, 0, 0);
+                        stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                    } else {
+                        stk[f] = 25; stk[f + 1] = lhs; stk[f + 2] = val; stk[f + 3] = min_prec;
+                        stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                        has_val = false;
+                    }
+                } else {
+                    assert(cq_tok_k(hdr, prog, pos) == 19);
+                    pos = pos + 1;
+                    val = cq_ast_node(hdr, prog, 8, lhs, val, 0, 0, 0);
+                    stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+                }
+            } else if st == 25 {
+                let lhs = stk[f + 1];
+                let s_ast = stk[f + 2];
+                let min_prec = stk[f + 3];
+                assert(cq_tok_k(hdr, prog, pos) == 19);
+                pos = pos + 1;
+                val = cq_ast_node(hdr, prog, 9, lhs, s_ast, val, 0, 0);
+                stk[f] = 4; stk[f + 1] = val; stk[f + 2] = min_prec;
+            } else if st == 2 {
+                let min_prec = stk[f + 1];
+                let tk = cq_tok_k(hdr, prog, pos);
+                if tk == 56 && (min_prec <= 3 || min_prec == 101) {
+                    pos = pos + 1;
+                    assert(cq_tok_k(hdr, prog, pos) == 2);
+                    let vo = cq_tok_a(hdr, prog, pos);
+                    let vl = cq_tok_b(hdr, prog, pos);
+                    pos = pos + 1;
+                    assert(cq_tok_k(hdr, prog, pos) == 10);
+                    pos = pos + 1;
+                    stk[f] = 23; stk[f + 1] = val; stk[f + 2] = vo; stk[f + 3] = vl; stk[f + 4] = min_prec;
+                    stk[sp] = 1; stk[sp + 1] = if min_prec == 101 { 101 } else { 1 }; sp = sp + 8;
+                    has_val = false;
+                } else {
+                    let p = cq_prec(tk);
+                    let allow = if min_prec == 101 { p == 1 || p >= 3 } else { p >= min_prec && p > 0 };
+                    if allow {
+                        pos = pos + 1;
+                        let nxt_prec = if min_prec == 101 && tk == 10 { 101 } else if (cq_is_right_assoc(tk) == 1) { p } else { p + 1 };
+                        stk[f] = 3; stk[f + 1] = tk; stk[f + 2] = val; stk[f + 3] = min_prec;
+                        stk[sp] = 1; stk[sp + 1] = nxt_prec; sp = sp + 8;
+                        has_val = false;
+                    } else {
+                        sp = sp - 8;
+                    }
+                }
+            } else if st == 3 {
+                let opk = stk[f + 1];
+                let lhs = stk[f + 2];
+                let outer_prec = stk[f + 3];
+                val = cq_make_binop(hdr, prog, opk, lhs, val);
+                stk[f] = 2; stk[f + 1] = outer_prec; stk[f + 2] = val;
+            } else if st == 23 {
+                let src = stk[f + 1];
+                let vo = stk[f + 2];
+                let vl = stk[f + 3];
+                val = cq_ast_node(hdr, prog, 16, src, vo, vl, val, 0);
+                sp = sp - 8;
+            } else if st == 5 {
+                let noff = stk[f + 1];
+                let nlen = stk[f + 2];
+                let astart = stk[f + 3];
+                let argc = stk[f + 4];
+                stk[tsp] = val;
+                tsp = tsp + 1;
+                let nargc = argc + 1;
+                if cq_tok_k(hdr, prog, pos) == 12 {
+                    pos = pos + 1;
+                    stk[f + 4] = nargc;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                    has_val = false;
+                } else {
+                    assert(cq_tok_k(hdr, prog, pos) == 17);
+                    pos = pos + 1;
+                    let aoff = cq_ast_words(hdr, prog, nargc);
+                    for i in 0 to nargc { prog[aoff + i] = stk[astart + i]; }
+                    tsp = astart;
+                    val = cq_ast_node(hdr, prog, 23, noff, nlen, aoff, nargc, 0);
+                    sp = sp - 8;
+                }
+            } else if st == 6 {
+                assert(cq_tok_k(hdr, prog, pos) == 19);
+                pos = pos + 1;
+                val = cq_ast_node(hdr, prog, 17, val, 0, 0, 0, 0);
+                sp = sp - 8;
+            } else if st == 7 {
+                assert(cq_tok_k(hdr, prog, pos) == 17);
+                pos = pos + 1;
+                sp = sp - 8;
+            } else if st == 10 {
+                assert(cq_tok_k(hdr, prog, pos) == 17);
+                pos = pos + 1;
+                assert(cq_tok_k(hdr, prog, pos) == 13);
+                pos = pos + 1;
+                stk[f] = 9; stk[f + 3] = 1; stk[f + 4] = val;
+                stk[sp] = 1; stk[sp + 1] = 101; sp = sp + 8;
+                has_val = false;
+            } else if st == 9 {
+                let lstart = stk[f + 1];
+                let cnt = stk[f + 2];
+                let kk = stk[f + 3];
+                let ka = stk[f + 4];
+                stk[tsp] = kk; stk[tsp + 1] = ka; stk[tsp + 2] = val;
+                tsp = tsp + 3;
+                let ncnt = cnt + 1;
+                if cq_tok_k(hdr, prog, pos) == 11 {
+                    pos = pos + 1;
+                    stk[f] = 8; stk[f + 2] = ncnt;
+                    has_val = false;
+                } else {
+                    assert(cq_tok_k(hdr, prog, pos) == 21);
+                    pos = pos + 1;
+                    let loff = cq_ast_words(hdr, prog, ncnt * 3);
+                    for i in 0 to ncnt * 3 { prog[loff + i] = stk[lstart + i]; }
+                    tsp = lstart;
+                    val = cq_ast_node(hdr, prog, 18, loff, ncnt, 0, 0, 0);
+                    sp = sp - 8;
+                }
+            } else if st == 11 {
+                assert(cq_tok_k(hdr, prog, pos) == 52);
+                pos = pos + 1;
+                stk[f] = 12; stk[f + 1] = val; stk[f + 2] = stk[f + 1];
+                stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                has_val = false;
+            } else if st == 12 {
+                let cond = stk[f + 1];
+                let tk = cq_tok_k(hdr, prog, pos);
+                if tk == 53 {
+                    pos = pos + 1;
+                    stk[f] = 13; stk[f + 1] = cond; stk[f + 2] = val; stk[f + 3] = 1;
+                    stk[sp] = 11; stk[sp + 1] = 1; sp = sp + 8;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                    has_val = false;
+                } else if tk == 54 {
+                    pos = pos + 1;
+                    stk[f] = 13; stk[f + 1] = cond; stk[f + 2] = val; stk[f + 3] = 0;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                    has_val = false;
+                } else {
+                    assert(tk == 55);
+                    pos = pos + 1;
+                    let els = cq_ast_node(hdr, prog, 1, 0, 0, 0, 0, 0);
+                    val = cq_ast_node(hdr, prog, 19, cond, val, els, 0, 0);
+                    sp = sp - 8;
+                }
+            } else if st == 13 {
+                let cond = stk[f + 1];
+                let thn = stk[f + 2];
+                let is_elif = stk[f + 3];
+                if is_elif == 0 {
+                    assert(cq_tok_k(hdr, prog, pos) == 55);
+                    pos = pos + 1;
+                }
+                val = cq_ast_node(hdr, prog, 19, cond, thn, val, 0, 0);
+                sp = sp - 8;
+            } else if st == 14 {
+                if cq_tok_k(hdr, prog, pos) == 60 {
+                    pos = pos + 1;
+                    stk[f] = 15; stk[f + 1] = val;
+                    stk[sp] = 1; stk[sp + 1] = 4; sp = sp + 8;
+                    has_val = false;
+                } else {
+                    val = cq_ast_node(hdr, prog, 20, val, 0, 0, 0, 0);
+                    sp = sp - 8;
+                }
+            } else if st == 15 {
+                let body = stk[f + 1];
+                val = cq_ast_node(hdr, prog, 20, body, val, 0, 0, 0);
+                sp = sp - 8;
+            } else if st == 16 {
+                assert(cq_tok_k(hdr, prog, pos) == 56);
+                pos = pos + 1;
+                assert(cq_tok_k(hdr, prog, pos) == 2);
+                let vo = cq_tok_a(hdr, prog, pos);
+                let vl = cq_tok_b(hdr, prog, pos);
+                pos = pos + 1;
+                assert(cq_tok_k(hdr, prog, pos) == 16);
+                pos = pos + 1;
+                stk[f] = 17; stk[f + 1] = val; stk[f + 2] = vo; stk[f + 3] = vl;
+                stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                has_val = false;
+            } else if st == 17 {
+                assert(cq_tok_k(hdr, prog, pos) == 12);
+                pos = pos + 1;
+                stk[f] = 18; stk[f + 4] = val;
+                stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                has_val = false;
+            } else if st == 18 {
+                assert(cq_tok_k(hdr, prog, pos) == 17);
+                pos = pos + 1;
+                val = cq_ast_node(hdr, prog, 21, stk[f + 1], stk[f + 2], stk[f + 3], stk[f + 4], val);
+                sp = sp - 8;
+            } else if st == 19 {
+                assert(cq_tok_k(hdr, prog, pos) == 56);
+                pos = pos + 1;
+                assert(cq_tok_k(hdr, prog, pos) == 2);
+                let vo = cq_tok_a(hdr, prog, pos);
+                let vl = cq_tok_b(hdr, prog, pos);
+                pos = pos + 1;
+                assert(cq_tok_k(hdr, prog, pos) == 16);
+                pos = pos + 1;
+                stk[f] = 20; stk[f + 1] = val; stk[f + 2] = vo; stk[f + 3] = vl;
+                stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                has_val = false;
+            } else if st == 20 {
+                assert(cq_tok_k(hdr, prog, pos) == 12);
+                pos = pos + 1;
+                stk[f] = 21; stk[f + 4] = val;
+                stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                has_val = false;
+            } else if st == 21 {
+                if cq_tok_k(hdr, prog, pos) == 12 {
+                    pos = pos + 1;
+                    stk[f] = 22; stk[f + 5] = val;
+                    stk[sp] = 1; stk[sp + 1] = 1; sp = sp + 8;
+                    has_val = false;
+                } else {
+                    assert(cq_tok_k(hdr, prog, pos) == 17);
+                    pos = pos + 1;
+                    let m = cq_ast_words(hdr, prog, 2);
+                    prog[m] = stk[f + 2]; prog[m + 1] = stk[f + 3];
+                    val = cq_ast_node(hdr, prog, 22, stk[f + 1], m, stk[f + 4], val, 0);
+                    sp = sp - 8;
+                }
+            } else if st == 22 {
+                assert(cq_tok_k(hdr, prog, pos) == 17);
+                pos = pos + 1;
+                let m = cq_ast_words(hdr, prog, 2);
+                prog[m] = stk[f + 2]; prog[m + 1] = stk[f + 3];
+                val = cq_ast_node(hdr, prog, 22, stk[f + 1], m, stk[f + 4], stk[f + 5], val);
+                sp = sp - 8;
+            } else {
+                assert(false);
+            }
+        }
+    }
+    val
+}

@@ -1,0 +1,33 @@
+"""Pinned toolchains for the Crust x C++ x Zig host experiment.
+
+One Zig 0.14.1 binary supplies Zig, Clang 19.1.7 and LLD 19.1.7, so all three
+languages share a single LLVM. Nothing is taken from the host's PATH.
+"""
+module(name = "crust_llvm_host_hermetic")
+
+http_archive = use_repo_rule("@bazel_tools//tools/build_defs/repo:http.bzl", "http_archive")
+new_local_repository = use_repo_rule("@bazel_tools//tools/build_defs/repo:local.bzl", "new_local_repository")
+
+http_archive(
+    name = "zig",
+    build_file = "//toolchain:zig.BUILD",
+    patch_cmds = ["chmod +x ziglang/zig"],
+    sha256 = "6eb9d4d759b292c83810dbee2e9e8e3fbfbf01d864e6e9811bae711fd74e1c2f",
+    type = "zip",
+    url = "https://files.pythonhosted.org/packages/9d/ef/494f128ea7ec3345850bbd75d2cb7b987006fb5601c37543e8fa83e5e3d4/ziglang-0.14.1-py3-none-manylinux_2_12_x86_64.manylinux2010_x86_64.musllinux_1_1_x86_64.whl",
+)
+
+http_archive(
+    name = "python",
+    build_file = "//toolchain:python.BUILD",
+    sha256 = "3a4d53a7ba3916c0c1f35cbbe57068e2571b138389f29cf5c35367fec8f4c617",
+    strip_prefix = "python",
+    url = "https://github.com/astral-sh/python-build-standalone/releases/download/20241016/cpython-3.12.7%2B20241016-x86_64-unknown-linux-gnu-install_only_stripped.tar.gz",
+)
+
+# The Crust compiler from this checkout. An edit to it invalidates Crust modules.
+new_local_repository(
+    name = "crust",
+    build_file = "//toolchain:crust.BUILD",
+    path = "../../..",
+)

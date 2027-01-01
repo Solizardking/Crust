@@ -1,0 +1,29 @@
+{
+  "schema": "crust/cq-stream/v2",
+  "build": {
+    "build_seconds": 16.55,
+    "binary_sha256": "61651c7cbc30de8a5e2098a4802320afe5ad333d817090444accfaed00c2c13c",
+    "binary_bytes": 56000,
+    "zig_sha256": "2858dc89dbbfdd08cceda1b841e7fd0a793a1a67b49f150bc3d0d1de44ed7f51"
+  },
+  "correctness_gate": [
+    {
+      "jq": "1.8.2, built from the race's pinned source",
+      "seed": 20261225,
+      "clean": 9880,
+      "refused": 10410,
+      "clean_with_output": 4992,
+      "jq_agreements": 9880,
+      "distinct_filters": 12768
+    },
+    {
+      "jq": "1.7, Ubuntu package",
+      "seed": 7,
+      "clean": 9884,
+      "refused": 10406,
+      "clean_with_output": 5053,
+      "jq_agreements": 9884,
+      "distinct_filters": 12696
+    }
+  ]
+}
