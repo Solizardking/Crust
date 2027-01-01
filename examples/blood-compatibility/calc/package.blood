@@ -1,0 +1,6 @@
+Package {
+    name: "calc"
+    version: "0.1.0"
+    entry: "calc.main"
+    caps: [.Stdio, .Env]
+}

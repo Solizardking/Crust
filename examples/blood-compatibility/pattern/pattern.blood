@@ -1,0 +1,26 @@
+/// One ordinary program that 0.0.22 builds and 0.0.26 refuses. The pattern in it changed.
+namespace pattern
+
+const LIMIT: u64 = 10
+
+@derive(Copy)
+struct Order { LIMIT: u64 }
+
+/// 0.0.22 compares the field with the constant. 0.0.26 binds a new local name instead, so it refuses the second arm.
+/// `Order { LIMIT: LIMIT }` compares in both.
+fn at_limit(o: Order) -> bool {
+    match o {
+        Order { LIMIT } => true
+        _ => false
+    }
+}
+
+/// Prints the answer for an order below the limit.
+pub fn main() -> u8 needs { std.sys.Stdio } {
+    try {
+        std.sys.Stdio.write_out("${at_limit(Order { LIMIT: 3 })}\n")?
+        0
+    } catch {
+        std.sys.IoError { .. } => 1
+    }
+}
