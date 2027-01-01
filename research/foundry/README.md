@@ -52,7 +52,7 @@ git clone https://github.com/Solizardking/Crust.git crust-foundry
 ```
 
 ```bash
-cd crust-foundry && python3 -m venv .venv && .venv/bin/pip install z3-solver==5.5.0
+cd crust-foundry && python3 -m venv .venv && .venv/bin/pip install z3-solver==5.5.0 solders==0.29.0
 ```
 
 ```bash
