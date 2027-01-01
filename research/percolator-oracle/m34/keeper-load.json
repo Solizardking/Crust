@@ -1,0 +1,152 @@
+{
+ "schema": "crust/percolator-oracle-m34-keeper-load/v1",
+ "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+ "runtime": "Solders LiteSVM 0.29.0",
+ "machine": "x86_64",
+ "price_changes_each": 5,
+ "rows": [
+  {
+   "traders": 2,
+   "cranks for one price change": 3,
+   "units of the price crank": 54242,
+   "units of one settlement": [
+    95649,
+    127504
+   ],
+   "units for one price change": 274128,
+   "milliseconds of one settlement, half are faster": 0.79,
+   "slowest": 0.93,
+   "lamports for one price change": 15000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 19126
+  },
+  {
+   "traders": 4,
+   "cranks for one price change": 5,
+   "units of the price crank": 54242,
+   "units of one settlement": [
+    95649,
+    127744
+   ],
+   "units for one price change": 495964,
+   "milliseconds of one settlement, half are faster": 0.8,
+   "slowest": 0.91,
+   "lamports for one price change": 25000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 38252
+  },
+  {
+   "traders": 8,
+   "cranks for one price change": 9,
+   "units of the price crank": 54242,
+   "units of one settlement": [
+    95649,
+    127745
+   ],
+   "units for one price change": 939640,
+   "milliseconds of one settlement, half are faster": 0.84,
+   "slowest": 1.13,
+   "lamports for one price change": 45000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 76504
+  },
+  {
+   "traders": 16,
+   "cranks for one price change": 17,
+   "units of the price crank": 54242,
+   "units of one settlement": [
+    95649,
+    127745
+   ],
+   "units for one price change": 1826990,
+   "milliseconds of one settlement, half are faster": 0.8,
+   "slowest": 0.98,
+   "lamports for one price change": 85000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 153008
+  },
+  {
+   "traders": 32,
+   "cranks for one price change": 33,
+   "units of the price crank": 54242,
+   "units of one settlement": [
+    95649,
+    127768
+   ],
+   "units for one price change": 3601705,
+   "milliseconds of one settlement, half are faster": 0.79,
+   "slowest": 0.94,
+   "lamports for one price change": 165000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 306016
+  },
+  {
+   "traders": 64,
+   "cranks for one price change": 65,
+   "units of the price crank": 54594,
+   "units of one settlement": [
+    96178,
+    128750
+   ],
+   "units for one price change": 7184229,
+   "milliseconds of one settlement, half are faster": 0.8,
+   "slowest": 0.96,
+   "lamports for one price change": 325000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 612032
+  },
+  {
+   "traders": 80,
+   "cranks for one price change": 81,
+   "units of the price crank": 54594,
+   "units of one settlement": [
+    96178,
+    128754
+   ],
+   "units for one price change": 8972324,
+   "milliseconds of one settlement, half are faster": 0.79,
+   "slowest": 0.96,
+   "lamports for one price change": 405000,
+   "bytes of the market account": 3082,
+   "bytes of all trader accounts": 765040
+  }
+ ],
+ "several settlements in one transaction": [
+  {
+   "settlements": 1,
+   "bytes": 330,
+   "units": 97077,
+   "lamports for each": 5000.0
+  },
+  {
+   "settlements": 2,
+   "bytes": 382,
+   "units": 194585,
+   "lamports for each": 2500.0
+  },
+  {
+   "settlements": 4,
+   "bytes": 486,
+   "units": 391129,
+   "lamports for each": 1250.0
+  },
+  {
+   "settlements": 8,
+   "bytes": 694,
+   "units": 784217,
+   "lamports for each": 625.0
+  },
+  {
+   "settlements": 12,
+   "bytes": 902,
+   "units": 1177305,
+   "lamports for each": 416.6666666666667
+  },
+  {
+   "settlements": 16,
+   "units": null,
+   "why": "more compute units than one transaction may use"
+  }
+ ],
+ "most memory of the whole process, megabytes": 79
+}

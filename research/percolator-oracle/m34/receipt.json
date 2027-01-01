@@ -1,0 +1,614 @@
+{
+ "schema": "crust/percolator-oracle-m34-economics/v1",
+ "programs": {
+  "M27 v3": {
+   "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+   "bytes": 1361688
+  },
+  "M27 v0": {
+   "sha256": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f",
+   "bytes": 1458760
+  },
+  "upstream v0": {
+   "sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+   "bytes": 1456680
+  }
+ },
+ "runtime": "Solders LiteSVM 0.29.0",
+ "machine": "x86_64",
+ "lifetime_slots": 216000,
+ "rows": [
+  {
+   "story": "feed",
+   "program": "M27 v3",
+   "lives": 120,
+   "different": 0,
+   "steps": 48183,
+   "comparisons": 29664,
+   "what happened": {
+    "all money, less a fee that was due": 2,
+    "at the limit, and one more refused": 149,
+    "cranks": 15478,
+    "gains taken": 1260,
+    "longer than 100 slots": 108,
+    "looks renewed": 873,
+    "markets closed": 120,
+    "price changes": 5136,
+    "rounds": 387,
+    "settled": 17160,
+    "sides turned": 1475,
+    "trades": 4894,
+    "trades refused, others are late": 868,
+    "trades while others are late, both smaller": 284,
+    "withdrawals": 181,
+    "withdrawals refused, still in a position": 754
+   },
+   "sums": {
+    "account fees": 3520724,
+    "funding paid": 51443136,
+    "funding received": 51439697,
+    "slots": 55184,
+    "trade fees": 13681358882
+   },
+   "steps by name and answer": {
+    "close the account": {
+     "done": 600
+    },
+    "close the market": {
+     "done": 360
+    },
+    "configure the exit": {
+     "done": 120
+    },
+    "crank": {
+     "done": 15478
+    },
+    "deposit": {
+     "done": 480
+    },
+    "feed": {
+     "done": 120
+    },
+    "keeper: empty portfolio": {
+     "done": 120
+    },
+    "keeper: portfolio account": {
+     "done": 120
+    },
+    "look": {
+     "done": 873
+    },
+    "market": {
+     "done": 120
+    },
+    "market account": {
+     "done": 120
+    },
+    "mint": {
+     "done": 120
+    },
+    "one more than the fees": {
+     "refused, 21": 110
+    },
+    "portfolio": {
+     "done": 480
+    },
+    "portfolio account": {
+     "done": 480
+    },
+    "purse of the authority": {
+     "done": 120
+    },
+    "resolve the market": {
+     "done": 120
+    },
+    "settle": {
+     "done": 17160
+    },
+    "take the gain": {
+     "done": 1260,
+     "refused, 19": 873
+    },
+    "test tokens": {
+     "done": 480
+    },
+    "the fees": {
+     "done": 110
+    },
+    "trade": {
+     "done": 5327,
+     "refused, 14": 149,
+     "refused, 21": 868
+    },
+    "vault": {
+     "done": 120
+    },
+    "withdraw": {
+     "done": 661,
+     "refused, 19": 754,
+     "refused, 21": 480
+    }
+   },
+   "most units in one step": 469176,
+   "most left by rounding": 258,
+   "least left by rounding": 11,
+   "states_sha256": "ae9696df3a23ffdaded9586098f86259b306c9b8b7fe62875fc0dd056cbdfe29"
+  },
+  {
+   "story": "feed",
+   "program": "M27 v0",
+   "lives": 120,
+   "different": 0,
+   "steps": 48183,
+   "comparisons": 29664,
+   "what happened": {
+    "all money, less a fee that was due": 2,
+    "at the limit, and one more refused": 149,
+    "cranks": 15478,
+    "gains taken": 1260,
+    "longer than 100 slots": 108,
+    "looks renewed": 873,
+    "markets closed": 120,
+    "price changes": 5136,
+    "rounds": 387,
+    "settled": 17160,
+    "sides turned": 1475,
+    "trades": 4894,
+    "trades refused, others are late": 868,
+    "trades while others are late, both smaller": 284,
+    "withdrawals": 181,
+    "withdrawals refused, still in a position": 754
+   },
+   "sums": {
+    "account fees": 3520724,
+    "funding paid": 51443136,
+    "funding received": 51439697,
+    "slots": 55184,
+    "trade fees": 13681358882
+   },
+   "steps by name and answer": {
+    "close the account": {
+     "done": 600
+    },
+    "close the market": {
+     "done": 360
+    },
+    "configure the exit": {
+     "done": 120
+    },
+    "crank": {
+     "done": 15478
+    },
+    "deposit": {
+     "done": 480
+    },
+    "feed": {
+     "done": 120
+    },
+    "keeper: empty portfolio": {
+     "done": 120
+    },
+    "keeper: portfolio account": {
+     "done": 120
+    },
+    "look": {
+     "done": 873
+    },
+    "market": {
+     "done": 120
+    },
+    "market account": {
+     "done": 120
+    },
+    "mint": {
+     "done": 120
+    },
+    "one more than the fees": {
+     "refused, 21": 110
+    },
+    "portfolio": {
+     "done": 480
+    },
+    "portfolio account": {
+     "done": 480
+    },
+    "purse of the authority": {
+     "done": 120
+    },
+    "resolve the market": {
+     "done": 120
+    },
+    "settle": {
+     "done": 17160
+    },
+    "take the gain": {
+     "done": 1260,
+     "refused, 19": 873
+    },
+    "test tokens": {
+     "done": 480
+    },
+    "the fees": {
+     "done": 110
+    },
+    "trade": {
+     "done": 5327,
+     "refused, 14": 149,
+     "refused, 21": 868
+    },
+    "vault": {
+     "done": 120
+    },
+    "withdraw": {
+     "done": 661,
+     "refused, 19": 754,
+     "refused, 21": 480
+    }
+   },
+   "most units in one step": 522891,
+   "most left by rounding": 258,
+   "least left by rounding": 11,
+   "states_sha256": "ae9696df3a23ffdaded9586098f86259b306c9b8b7fe62875fc0dd056cbdfe29"
+  },
+  {
+   "story": "mark",
+   "program": "upstream v0",
+   "lives": 120,
+   "different": 0,
+   "steps": 38215,
+   "comparisons": 14961,
+   "what happened": {
+    "all money, less a fee that was due": 39,
+    "at the limit, and one more refused": 151,
+    "bigger positions refused, the price still walks": 2048,
+    "cranks": 17345,
+    "gains taken": 784,
+    "longer than 100 slots": 113,
+    "looks renewed": 425,
+    "markets closed": 120,
+    "rounds": 377,
+    "settled": 6319,
+    "sides turned": 570,
+    "trades": 2378,
+    "trades refused, others are late": 395,
+    "trades while others are late, both smaller": 71,
+    "walks toward the mark": 3079,
+    "withdrawals": 362,
+    "withdrawals refused, still in a position": 517
+   },
+   "sums": {
+    "account fees": 3084384,
+    "funding paid": 92250132,
+    "funding received": 92249116,
+    "slots": 62418,
+    "trade fees": 4272248896
+   },
+   "steps by name and answer": {
+    "close the account": {
+     "done": 600
+    },
+    "close the market": {
+     "done": 339
+    },
+    "configure the exit": {
+     "done": 120
+    },
+    "crank": {
+     "done": 17345
+    },
+    "deposit": {
+     "done": 480
+    },
+    "feed": {
+     "done": 120
+    },
+    "keeper: empty portfolio": {
+     "done": 120
+    },
+    "keeper: portfolio account": {
+     "done": 120
+    },
+    "look": {
+     "done": 425
+    },
+    "mark": {
+     "done": 1611
+    },
+    "market": {
+     "done": 120
+    },
+    "market account": {
+     "done": 120
+    },
+    "mint": {
+     "done": 120
+    },
+    "one more than the fees": {
+     "refused, 11": 1,
+     "refused, 21": 106
+    },
+    "portfolio": {
+     "done": 480
+    },
+    "portfolio account": {
+     "done": 480
+    },
+    "purse of the authority": {
+     "done": 120
+    },
+    "resolve the market": {
+     "done": 120
+    },
+    "settle": {
+     "done": 6319
+    },
+    "take the gain": {
+     "done": 784,
+     "refused, 19": 425
+    },
+    "test tokens": {
+     "done": 480
+    },
+    "the fees": {
+     "done": 107
+    },
+    "trade": {
+     "done": 2600,
+     "refused, 14": 151,
+     "refused, 21": 2443
+    },
+    "vault": {
+     "done": 120
+    },
+    "withdraw": {
+     "done": 842,
+     "refused, 19": 517,
+     "refused, 21": 480
+    }
+   },
+   "most units in one step": 444198,
+   "most left by rounding": 107,
+   "least left by rounding": 0,
+   "states_sha256": "af41fe7d4ae86e398d40594e2a83615bac91f859d4be642d7b9104bf105733ac"
+  },
+  {
+   "story": "liquidation",
+   "program": "M27 v3",
+   "lives": 120,
+   "different": 0,
+   "steps": 10707,
+   "comparisons": 3384,
+   "what happened": {
+    "covered, and nothing done": 980,
+    "cranks": 1340,
+    "liquidations": 360,
+    "looks renewed": 224,
+    "one more than the money allows, refused": 120
+   },
+   "sums": {
+    "closed by liquidation": 4384628454,
+    "liquidation fees": 1747257256,
+    "slots": 5360
+   },
+   "steps by name and answer": {
+    "configure the exit": {
+     "done": 120
+    },
+    "crank": {
+     "done": 1340
+    },
+    "deposit": {
+     "done": 480
+    },
+    "feed": {
+     "done": 120
+    },
+    "keeper: empty portfolio": {
+     "done": 120
+    },
+    "keeper: portfolio account": {
+     "done": 120
+    },
+    "liquidation": {
+     "done": 360
+    },
+    "look": {
+     "done": 224
+    },
+    "market": {
+     "done": 120
+    },
+    "market account": {
+     "done": 120
+    },
+    "mint": {
+     "done": 120
+    },
+    "nothing to do": {
+     "done": 645,
+     "refused, 22": 695
+    },
+    "portfolio": {
+     "done": 480
+    },
+    "portfolio account": {
+     "done": 480
+    },
+    "settle": {
+     "done": 4191
+    },
+    "test tokens": {
+     "done": 480
+    },
+    "trade": {
+     "done": 252,
+     "refused, 14": 120
+    },
+    "vault": {
+     "done": 120
+    }
+   },
+   "most units in one step": 266183,
+   "most left by rounding": 53,
+   "least left by rounding": 6,
+   "states_sha256": "9f784d57ca6b8e2edca1832b4366896339e5f2fa0ba53a649b73828a0b2d94d6"
+  },
+  {
+   "story": "liquidation",
+   "program": "M27 v0",
+   "lives": 120,
+   "different": 0,
+   "steps": 10707,
+   "comparisons": 3384,
+   "what happened": {
+    "covered, and nothing done": 980,
+    "cranks": 1340,
+    "liquidations": 360,
+    "looks renewed": 224,
+    "one more than the money allows, refused": 120
+   },
+   "sums": {
+    "closed by liquidation": 4384628454,
+    "liquidation fees": 1747257256,
+    "slots": 5360
+   },
+   "steps by name and answer": {
+    "configure the exit": {
+     "done": 120
+    },
+    "crank": {
+     "done": 1340
+    },
+    "deposit": {
+     "done": 480
+    },
+    "feed": {
+     "done": 120
+    },
+    "keeper: empty portfolio": {
+     "done": 120
+    },
+    "keeper: portfolio account": {
+     "done": 120
+    },
+    "liquidation": {
+     "done": 360
+    },
+    "look": {
+     "done": 224
+    },
+    "market": {
+     "done": 120
+    },
+    "market account": {
+     "done": 120
+    },
+    "mint": {
+     "done": 120
+    },
+    "nothing to do": {
+     "done": 645,
+     "refused, 22": 695
+    },
+    "portfolio": {
+     "done": 480
+    },
+    "portfolio account": {
+     "done": 480
+    },
+    "settle": {
+     "done": 4191
+    },
+    "test tokens": {
+     "done": 480
+    },
+    "trade": {
+     "done": 252,
+     "refused, 14": 120
+    },
+    "vault": {
+     "done": 120
+    }
+   },
+   "most units in one step": 291556,
+   "most left by rounding": 53,
+   "least left by rounding": 6,
+   "states_sha256": "9f784d57ca6b8e2edca1832b4366896339e5f2fa0ba53a649b73828a0b2d94d6"
+  },
+  {
+   "story": "two",
+   "program": "upstream v0",
+   "lives": 120,
+   "different": 0,
+   "steps": 22706,
+   "comparisons": 11247,
+   "what happened": {
+    "a trader in both instruments": 1235,
+    "bigger positions refused, the price still walks": 1579,
+    "cranks": 9189,
+    "settled": 5127,
+    "trades": 2118,
+    "walks toward the marks": 2183
+   },
+   "sums": {
+    "slots": 33215,
+    "trade fees": 472537670
+   },
+   "steps by name and answer": {
+    "configure the exit": {
+     "done": 120
+    },
+    "crank": {
+     "done": 9189
+    },
+    "deposit": {
+     "done": 480
+    },
+    "feed": {
+     "done": 120
+    },
+    "keeper: empty portfolio": {
+     "done": 120
+    },
+    "keeper: portfolio account": {
+     "done": 120
+    },
+    "mark": {
+     "done": 1538
+    },
+    "market": {
+     "done": 120
+    },
+    "market account": {
+     "done": 120
+    },
+    "mint": {
+     "done": 120
+    },
+    "portfolio": {
+     "done": 480
+    },
+    "portfolio account": {
+     "done": 480
+    },
+    "settle": {
+     "done": 5402
+    },
+    "test tokens": {
+     "done": 480
+    },
+    "trade": {
+     "done": 2118,
+     "refused, 21": 1579
+    },
+    "vault": {
+     "done": 120
+    }
+   },
+   "most units in one step": 419744,
+   "most left by rounding": 96,
+   "least left by rounding": 4,
+   "states_sha256": "e67d8dbe713fd932a5bebb5a292e9ed0b98c6661d1c432fa5b232e3091f2d823"
+  }
+ ]
+}
