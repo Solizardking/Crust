@@ -1,0 +1,62 @@
+{
+  "schema": "crust/simd-split-sum/v1",
+  "cpu": "AMD EPYC 9V74 80-Core Processor",
+  "gcc": "gcc (Debian 14.2.0-19) 14.2.0",
+  "flags": "-O3 -mavx2 -march=x86-64",
+  "arch": "x86_64",
+  "cases": 70,
+  "repeats": 21,
+  "proof": {
+    "solver": "5.5.0",
+    "results": {
+      "u32_decomposition": "unsat",
+      "u32_lane_inductive_step": "unsat",
+      "tile_reconstruction_fits_u64": "unsat",
+      "safe_global_sum": "unsat",
+      "oversized_lane_negative_control": "sat"
+    }
+  },
+  "measurements": [
+    {
+      "n": 1024,
+      "split_us": 251.513,
+      "c_widen_us": 249.049,
+      "c_auto_us": 242.239,
+      "widen_over_split": 0.9902032896907913,
+      "auto_over_split": 0.9631271544612008
+    },
+    {
+      "n": 65536,
+      "split_us": 216.862,
+      "c_widen_us": 253.986,
+      "c_auto_us": 252.354,
+      "widen_over_split": 1.1711872066106557,
+      "auto_over_split": 1.1636616834669053
+    },
+    {
+      "n": 1048576,
+      "split_us": 236.951,
+      "c_widen_us": 242.079,
+      "c_auto_us": 248.458,
+      "widen_over_split": 1.021641605226397,
+      "auto_over_split": 1.0485627830226503
+    },
+    {
+      "n": 4194304,
+      "split_us": 435.475,
+      "c_widen_us": 472.941,
+      "c_auto_us": 499.34,
+      "widen_over_split": 1.0860347895975657,
+      "auto_over_split": 1.1466559503989895
+    }
+  ],
+  "hashes": {
+    "split.crust": "fefd2ca019f8e19b5ade547e23148773583c92eb5b128b185616ebcb0a2a0aa6",
+    "prove.py": "09ef915d3bec93e8a5d659f768736805c1f4334dbbecab9d4d486c8f61775851",
+    "bench.c": "2a169ba7bbd4aaf782d6c323c07d7d9ef76a513db4fb511cab20a2c27efaa853",
+    "lower.py": "0a7846ebb9c5752dfc7597d7a4e02f6dff085262e55ddabd7d47a68fa689183d",
+    "raw.csv": "b7db400ed23d3297c93c6fdc3bd3da06784f988cb7997a58577a694d61a84a7f",
+    "proof.json": "974033dae80d43809dbbe90f7867d6d256a409cf437ce4bd81f8e071b230c796"
+  },
+  "scope": "AST-gated experimental C intrinsic template, not production compiler; no machine code proof"
+}

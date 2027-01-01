@@ -1,0 +1,8 @@
+// Scalar specification of the reduction step. Host array lowering is experimental.
+fn add_u32(acc: u64, x: u64) -> u64 {
+    assert(x <= 4294967295);
+    acc + x
+}
+fn low16(x: u64) -> u64 { assert(x <= 4294967295); x % 65536 }
+fn high16(x: u64) -> u64 { assert(x <= 4294967295); x / 65536 }
+fn reconstruct(lo: u64, hi: u64) -> u64 { lo + hi * 65536 }

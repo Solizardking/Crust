@@ -1,0 +1,10 @@
+{
+  "solver": "5.5.0",
+  "results": {
+    "u32_decomposition": "unsat",
+    "u32_lane_inductive_step": "unsat",
+    "tile_reconstruction_fits_u64": "unsat",
+    "safe_global_sum": "unsat",
+    "oversized_lane_negative_control": "sat"
+  }
+}
