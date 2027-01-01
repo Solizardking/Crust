@@ -45,7 +45,7 @@ def phases(text: str) -> list[dict[str, Any]]:
     new = lambda name: {"phase": name, "votes": dict.fromkeys("nFsNS", 0), "final_fast": 0, "final_slow": 0}  # noqa: E731
     out = [new("start")]
     for line in text.splitlines():
-        if (m := re.search(r"CRUST (phase (\w+) from (\d+)|cut$)", line)):
+        if (m := re.search(r"CRUST (phase (\w+)|cut$)", line)):
             out.append(new(m[2] or "cut"))
         elif (m := re.search(r"Voting ([a-z-]+)", line)):
             out[-1]["votes"][{"notarize": "n", "finalize": "F", "skip": "s", "notarize-fallback": "N", "skip-fallback": "S"}[m[1]]] += 1
@@ -58,7 +58,8 @@ def damaged(text: str, blocks: int) -> dict[str, str]:
     """Traces with one change that breaks a rule. Each must be refused at a vote."""
     head, body = text.split("events\n")
     lines = body.splitlines()
-    at = lambda kind, n=0: [i for i, x in enumerate(lines) if x.startswith(kind + " ")][n]  # noqa: E731
+    free = set(next(x for x in head.splitlines() if x.startswith("faulty")).split()[1:])
+    at = lambda kind, n=0: [i for i, x in enumerate(lines) if x.startswith(kind + " ") and x.split()[1] not in free][n]  # noqa: E731
     make = lambda new: head + "events\n" + "\n".join(new) + "\n"  # noqa: E731
     first, final = at("n", 8), at("F", 4)
     node = lines[first].split()[1]
@@ -87,7 +88,7 @@ def main() -> int:
 
     text = lzma.decompress((folder / "log.txt.xz").read_bytes()).decode()
     log = convert.read(text)
-    trace, order = convert.trace(log)
+    trace, order = convert.trace(log, log["forgets"])
     said = replay(args.votor, trace)
     must(f"the proved checker refuses the trace: {said}", said["verdict"] == "accepted")
 
@@ -102,6 +103,8 @@ def main() -> int:
         f.write(chain.finality.genesis)
         f.flush()
         table = json.loads(v1.run(args.agave.resolve(), ["verify", f.name, genesis_hash], lines[0].decode() + "\n")[0])["table"]
+    weight = [next((r["stake"] for r in table if log["nodes"].get(r["node"]) == i), 0) for i in range(len(log["nodes"]))]
+    must("the stake in the log is not the stake in genesis", all(a * log["stakes"][0] == b * weight[0] for a, b in zip(weight, log["stakes"])))
     cast = {(k, node, slot, block) for k, node, *rest in log["events"] if k != "x" for slot, block in [rest]}
     signatures = 0
     for r in receipts:
@@ -148,6 +151,18 @@ def main() -> int:
         "phases": phases(text), "changed_traces_refused": {n: r.get("why", r["verdict"]) for n, r in refused.items()},
         "public_network": False, "voting_authorized": False,
     }
+    if log["forgets"]:
+        twice = convert.double(log)
+        must(f"double votes of another validator: {twice}", set(twice) <= set(log["forgets"]))
+        strict = replay(args.votor, convert.trace(log, [])[0])
+        must("the checker does not see the double votes", not twice or strict["verdict"] == "refused")
+        where = re.search(r"crust_local_votor\] CRUST small side (.*)", text)
+        out["stress"] = {
+            "stake_percent": log["stakes"], "forgetful_validator": log["forgets"], "slots_with_contradicting_votes": {str(k): v for k, v in twice.items()},
+            "if_it_had_to_keep_the_rules": {k: strict[k] for k in ("verdict", "line", "why") if k in strict},
+            "killed_with_sigkill": len(re.findall(r"CRUST killed ", text)), "started_again": len(re.findall(r"CRUST restart ", text)),
+            "votes_restored_from_disk_and_sent_again": len(re.findall(r"Initializing consensus pool with restored vote", text)),
+            "final_slots_on_the_small_side_of_the_cut": where[1] if where else None}
     print(json.dumps(out, indent=1))
     return bool(problems)
 

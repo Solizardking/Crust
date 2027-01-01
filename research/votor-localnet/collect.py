@@ -23,7 +23,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "afterglow-v2"))
 import capture  # noqa: E402
 
-KEEP = re.compile(r"CRUST |event_handler\] \w+: (Block Block|Voting |Finalized Block)")
+KEEP = re.compile(r"CRUST |event_handler\] \w+: (Block Block|Voting |Finalized Block|Initializing consensus pool)")
 
 
 def dump(line: object) -> str:
