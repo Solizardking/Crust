@@ -47,18 +47,33 @@ Lakukan [panduan lima minit](../FIVE-MINUTES.md). Anda menulis peraturan, mengko
 
 Gunakan Python 3.10 atau lebih baharu. Jalankan setiap perintah dari akar repositori. Anda tidak memerlukan wallet atau titik akhir RPC.
 
-Pasang Lean 4.36.0 untuk langkah 2 dan langkah 3. Versi ada dalam [`lean-toolchain`](../../lean-toolchain).
-
-Pasang pakej ini untuk langkah 4 dan langkah 6:
+Pasang pakej ini untuk langkah 2, langkah 5 dan langkah 7:
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+Anda hanya memerlukan Lean 4.36.0 untuk langkah spec pilihan (langkah 3 dan langkah 4). Versi ada dalam [`lean-toolchain`](../../lean-toolchain).
+
+<a id="new-program"></a>
+
+## 2. Cipta dan buktikan program
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+Anda tidak memerlukan Lean untuk langkah ini. Crust menyusun program, membuktikan peraturannya, dan menulis fail `.so`, IDL serta receipt bukti ke dalam `/tmp/hello`.
+
+Crust juga boleh membina 14 bentuk program tetap. Untuk melihatnya, jalankan `./crust build --list-targets`.
+
 <a id="prove"></a>
 
-## 2. Buktikan spec
+## 3. Buktikan spec (Lean)
+
+Pasang Lean 4.36.0 dahulu jika anda ingin membuktikan spec `.crust`.
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ Baris terakhir mesti menyebut `VERIFIED: 3/3 obligations proved (model-level)`. 
 
 <a id="verify"></a>
 
-## 3. Sahkan receipt
+## 4. Sahkan receipt (Lean)
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ Perintah ini menjalankan semakan Lean sekali lagi. Kod keluar 0 bermaksud receip
 
 <a id="artifact"></a>
 
-## 4. Bina program dan semak baitnya
+## 5. Bina program dan semak baitnya
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust boleh membina 14 bentuk program. Untuk melihatnya, jalankan `./crust build
 
 <a id="export"></a>
 
-## 5. Jana client
+## 6. Jana client
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust juga membaca IDL Anchor dan manifest Rootbit. Lihat [Import dan eksport ID
 
 <a id="benchmark"></a>
 
-## 6. Ukur unit pengiraan
+## 7. Ukur unit pengiraan
 
 ```bash
 ./crust bench draft-amm

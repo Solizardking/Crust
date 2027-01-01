@@ -47,18 +47,33 @@ Crust 做三件互不相同的工作：
 
 使用 Python 3.10 或更新版本。所有命令都从仓库根目录运行。不需要钱包或 RPC 端点。
 
-第 2 步和第 3 步需要安装 Lean 4.36.0。版本写在 [`lean-toolchain`](../../lean-toolchain) 中。
-
-第 4 步和第 6 步需要安装这些包：
+第 2 步、第 5 步和第 7 步需要安装这些包：
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+只有可选的规格步骤（第 3 步和第 4 步）才需要 Lean 4.36.0。版本写在 [`lean-toolchain`](../../lean-toolchain) 中。
+
+<a id="new-program"></a>
+
+## 2. 创建并证明一个程序
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+这一步不需要 Lean。Crust 会编译程序、证明其规则，并将 `.so` 文件、IDL 和证明收据写入 `/tmp/hello`。
+
+Crust 还可以构建 14 种固定程序形态。要查看它们，运行 `./crust build --list-targets`。
+
 <a id="prove"></a>
 
-## 2. 证明一份规格
+## 3. 证明一份规格（Lean）
+
+如果要证明 `.crust` 规格，请先安装 Lean 4.36.0。
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ python3 -m pip install z3-solver==5.5.0
 
 <a id="verify"></a>
 
-## 3. 验证收据
+## 4. 验证收据（Lean）
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 
 <a id="artifact"></a>
 
-## 4. 构建程序并检查它的字节
+## 5. 构建程序并检查它的字节
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust 可以构建 14 种程序形态。要查看它们，运行 `./crust build 
 
 <a id="export"></a>
 
-## 5. 生成客户端
+## 6. 生成客户端
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust 也能读取 Anchor IDL 和 Rootbit 清单。见 [IDL 的导入与导出](
 
 <a id="benchmark"></a>
 
-## 6. 测量计算单元
+## 7. 测量计算单元
 
 ```bash
 ./crust bench draft-amm

@@ -47,18 +47,33 @@ Rules का proof program का proof नहीं है। Program को �
 
 Python 3.10 या उससे नया उपयोग करें। हर command repository root से चलाएँ। आपको किसी wallet या RPC endpoint की ज़रूरत नहीं।
 
-Step 2 और step 3 के लिए Lean 4.36.0 install करें। Version [`lean-toolchain`](../../lean-toolchain) में है।
-
-Step 4 और step 6 के लिए ये packages install करें:
+Step 2, step 5 और step 7 के लिए ये packages install करें:
 
 ```bash
 python3 -m pip install --only-binary=:all: -r native/requirements-replay.txt
 python3 -m pip install z3-solver==5.5.0
 ```
 
+Lean 4.36.0 की ज़रूरत केवल optional spec steps (step 3 और step 4) के लिए है। Version [`lean-toolchain`](../../lean-toolchain) में है।
+
+<a id="new-program"></a>
+
+## 2. एक program बनाएँ और prove करें
+
+```bash
+./crust new solana-program --out /tmp/hello.crust
+./crust program /tmp/hello.crust --out-dir /tmp/hello
+```
+
+इस step के लिए Lean की ज़रूरत नहीं है। Crust program को compile करता है, उसके rules prove करता है, और `.so` file, IDL व proof receipt `/tmp/hello` में लिख देता है।
+
+Crust 14 fixed program shapes भी build कर सकता है। उन्हें देखने के लिए `./crust build --list-targets` चलाएँ।
+
 <a id="prove"></a>
 
-## 2. एक spec prove करें
+## 3. एक spec prove करें (Lean)
+
+अगर आप कोई `.crust` spec prove करना चाहते हैं, तो पहले Lean 4.36.0 install करें।
 
 ```bash
 ./crust prove chains/demos/usdc_checkout.crust --out /tmp/usdc.json
@@ -68,7 +83,7 @@ python3 -m pip install z3-solver==5.5.0
 
 <a id="verify"></a>
 
-## 3. Receipt verify करें
+## 4. Receipt verify करें (Lean)
 
 ```bash
 ./crust verify /tmp/usdc.json
@@ -78,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 
 <a id="artifact"></a>
 
-## 4. एक program build करें और उसके bytes जाँचें
+## 5. एक program build करें और उसके bytes जाँचें
 
 ```bash
 ./crust compile native/examples/counter.crust --target sbpf-counter --out /tmp/counter.so
@@ -91,7 +106,7 @@ Crust 14 program shapes build कर सकता है। उन्हें �
 
 <a id="export"></a>
 
-## 5. Clients generate करें
+## 6. Clients generate करें
 
 ```bash
 ./crust idl-export sdk/x402-settlement/abi.json --format anchor --out /tmp/x402.idl.json
@@ -104,7 +119,7 @@ Crust Anchor IDLs और Rootbit manifests भी पढ़ता है। द�
 
 <a id="benchmark"></a>
 
-## 6. Compute units मापें
+## 7. Compute units मापें
 
 ```bash
 ./crust bench draft-amm
