@@ -1,0 +1,25 @@
+// pantry_counter: a bounded pantry inventory.
+// Stock can be added only up to the chosen capacity, and removed
+// only down to zero. Both refusals are explicit `require` guards,
+// and the account invariant `stock <= capacity` holds at all times.
+program pantry_counter;
+
+account Pantry {
+    capacity: u64,
+    stock: u64,
+    always stock <= capacity;
+}
+
+instruction open(pantry: new Pantry, capacity: u64) {
+    pantry.capacity = capacity;
+}
+
+instruction add(pantry: mut Pantry, amount: u64) {
+    require pantry.stock + amount <= pantry.capacity;
+    pantry.stock = pantry.stock + amount;
+}
+
+instruction remove(pantry: mut Pantry, amount: u64) {
+    require amount <= pantry.stock;
+    pantry.stock = pantry.stock - amount;
+}

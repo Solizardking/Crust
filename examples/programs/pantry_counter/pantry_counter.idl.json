@@ -1,0 +1,131 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "pantry_counter",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open",
+      "discriminator": [
+        228,
+        220,
+        155,
+        71,
+        199,
+        189,
+        60,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "pantry",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "capacity",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "add",
+      "discriminator": [
+        41,
+        249,
+        249,
+        146,
+        197,
+        111,
+        56,
+        181
+      ],
+      "accounts": [
+        {
+          "name": "pantry",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "remove",
+      "discriminator": [
+        199,
+        186,
+        9,
+        79,
+        96,
+        129,
+        24,
+        106
+      ],
+      "accounts": [
+        {
+          "name": "pantry",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "amount",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Pantry",
+      "discriminator": [
+        205,
+        111,
+        234,
+        209,
+        56,
+        179,
+        140,
+        250
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Pantry",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "capacity",
+            "type": "u64"
+          },
+          {
+            "name": "stock",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: pantry.stock + amount <= pantry.capacity"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: amount <= pantry.stock"
+    }
+  ]
+}
