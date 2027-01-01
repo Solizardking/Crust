@@ -1,0 +1,259 @@
+{
+ "python": "3.13.18",
+ "cores": 4,
+ "load_at_the_end": 0.85,
+ "most_memory_of_one_process_mib": 77,
+ "commits": {
+  "main": "1b43b79427ae4cd02219707df2546585517fdd97",
+  "before_1264": "d03be5ccc471da7c0149c392cf87e4b7e533d8f5",
+  "with_1264": "6cbc14c5bac3d443db4789fffc7d36c29452157c"
+ },
+ "times": {
+  "main": {
+   "crust --version": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 258.5,
+     "p50_ms": 317.1,
+     "p95_ms": 325.9,
+     "most_ms": 325.9
+    },
+    "warm": {
+     "runs": 20,
+     "least_ms": 52.9,
+     "p50_ms": 68.6,
+     "p95_ms": 71.5,
+     "most_ms": 71.5
+    }
+   },
+   "crust --help": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 175.5,
+     "p50_ms": 224.3,
+     "p95_ms": 225.8,
+     "most_ms": 225.8
+    },
+    "warm": {
+     "runs": 20,
+     "least_ms": 40.1,
+     "p50_ms": 49.8,
+     "p95_ms": 56.9,
+     "most_ms": 56.9
+    }
+   },
+   "crust check": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 325.7,
+     "p50_ms": 335.3,
+     "p95_ms": 360.6,
+     "most_ms": 360.6
+    },
+    "warm": {
+     "runs": 15,
+     "least_ms": 63.9,
+     "p50_ms": 79.9,
+     "p95_ms": 86.4,
+     "most_ms": 86.4
+    }
+   },
+   "crust program, compile only": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 321.0,
+     "p50_ms": 387.1,
+     "p95_ms": 391.8,
+     "most_ms": 391.8
+    },
+    "warm": {
+     "runs": 10,
+     "least_ms": 86.0,
+     "p50_ms": 89.0,
+     "p95_ms": 94.4,
+     "most_ms": 94.4
+    }
+   },
+   "crust program, with all proofs": {
+    "cold": {
+     "runs": 2,
+     "least_ms": 791.1,
+     "p50_ms": 824.2,
+     "p95_ms": 824.2,
+     "most_ms": 824.2
+    },
+    "warm": {
+     "runs": 3,
+     "least_ms": 358.7,
+     "p50_ms": 362.0,
+     "p95_ms": 375.9,
+     "most_ms": 375.9
+    }
+   }
+  },
+  "before_1264": {
+   "crust --version": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 305.7,
+     "p50_ms": 312.9,
+     "p95_ms": 428.9,
+     "most_ms": 428.9
+    },
+    "warm": {
+     "runs": 20,
+     "least_ms": 53.8,
+     "p50_ms": 68.2,
+     "p95_ms": 71.2,
+     "most_ms": 71.2
+    }
+   },
+   "crust --help": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 181.4,
+     "p50_ms": 220.6,
+     "p95_ms": 225.2,
+     "most_ms": 225.2
+    },
+    "warm": {
+     "runs": 20,
+     "least_ms": 37.9,
+     "p50_ms": 48.1,
+     "p95_ms": 50.9,
+     "most_ms": 50.9
+    }
+   },
+   "crust check": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 258.2,
+     "p50_ms": 323.0,
+     "p95_ms": 331.7,
+     "most_ms": 331.7
+    },
+    "warm": {
+     "runs": 15,
+     "least_ms": 61.5,
+     "p50_ms": 78.2,
+     "p95_ms": 86.3,
+     "most_ms": 86.3
+    }
+   },
+   "crust program, compile only": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 378.5,
+     "p50_ms": 385.6,
+     "p95_ms": 392.5,
+     "most_ms": 392.5
+    },
+    "warm": {
+     "runs": 10,
+     "least_ms": 74.9,
+     "p50_ms": 86.0,
+     "p95_ms": 113.5,
+     "most_ms": 113.5
+    }
+   },
+   "crust program, with all proofs": {
+    "cold": {
+     "runs": 2,
+     "least_ms": 867.1,
+     "p50_ms": 870.8,
+     "p95_ms": 870.8,
+     "most_ms": 870.8
+    },
+    "warm": {
+     "runs": 3,
+     "least_ms": 308.7,
+     "p50_ms": 323.2,
+     "p95_ms": 342.2,
+     "most_ms": 342.2
+    }
+   }
+  },
+  "with_1264": {
+   "crust --version": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 133.9,
+     "p50_ms": 138.7,
+     "p95_ms": 144.3,
+     "most_ms": 144.3
+    },
+    "warm": {
+     "runs": 20,
+     "least_ms": 22.0,
+     "p50_ms": 27.8,
+     "p95_ms": 39.3,
+     "most_ms": 39.3
+    }
+   },
+   "crust --help": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 167.1,
+     "p50_ms": 168.6,
+     "p95_ms": 169.3,
+     "most_ms": 169.3
+    },
+    "warm": {
+     "runs": 20,
+     "least_ms": 29.8,
+     "p50_ms": 38.8,
+     "p95_ms": 41.4,
+     "most_ms": 41.4
+    }
+   },
+   "crust check": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 274.7,
+     "p50_ms": 280.2,
+     "p95_ms": 287.4,
+     "most_ms": 287.4
+    },
+    "warm": {
+     "runs": 15,
+     "least_ms": 58.5,
+     "p50_ms": 71.5,
+     "p95_ms": 75.6,
+     "most_ms": 75.6
+    }
+   },
+   "crust program, compile only": {
+    "cold": {
+     "runs": 4,
+     "least_ms": 333.1,
+     "p50_ms": 337.0,
+     "p95_ms": 344.9,
+     "most_ms": 344.9
+    },
+    "warm": {
+     "runs": 10,
+     "least_ms": 62.1,
+     "p50_ms": 79.0,
+     "p95_ms": 83.0,
+     "most_ms": 83.0
+    }
+   },
+   "crust program, with all proofs": {
+    "cold": {
+     "runs": 2,
+     "least_ms": 817.8,
+     "p50_ms": 850.3,
+     "p95_ms": 850.3,
+     "most_ms": 850.3
+    },
+    "warm": {
+     "runs": 3,
+     "least_ms": 289.5,
+     "p50_ms": 358.5,
+     "p95_ms": 375.2,
+     "most_ms": 375.2
+    }
+   }
+  }
+ }
+}

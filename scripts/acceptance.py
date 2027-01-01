@@ -47,7 +47,10 @@ def run(*command, code=0, timeout=900, **more):
 
 
 def text(path):
-    return (ROOT / path).read_text(encoding="utf-8")
+    # Some fixtures intentionally declare legacy encodings (for example
+    # windows-1252 HTML). The repository-wide scanners search ASCII tokens;
+    # replacing undecodable bytes preserves those tokens without aborting CI.
+    return (ROOT / path).read_text(encoding="utf-8", errors="replace")
 
 
 def tracked(*patterns):

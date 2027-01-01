@@ -1,0 +1,2459 @@
+{
+ "format": "crust/offline-baseline/v1",
+ "commit": "1b43b79427ae4cd02219707df2546585517fdd97",
+ "machine": "Linux x86_64",
+ "python": "3.13.18",
+ "network": "loopback only: unshare -n",
+ "files": {
+  "passed": 293,
+  "failed": 8,
+  "not run": 1
+ },
+ "tests": 2418,
+ "skipped": 13,
+ "rows": [
+  {
+   "file": "research/agent-kit/test_harness.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 9.3,
+   "why": []
+  },
+  {
+   "file": "research/agent-kit/test_m1.py",
+   "result": "failed",
+   "tests": 0,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": [
+    "ERROR: setUpClass (test_m1.M1VerificationTest)",
+    "RuntimeError: Lean kernel check failed on Constitution.lean: "
+   ]
+  },
+  {
+   "file": "research/agent-kit/test_m2.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 37.9,
+   "why": []
+  },
+  {
+   "file": "research/amm-pool/test_agent.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/amm-pool/test_pool.py",
+   "result": "passed",
+   "tests": 17,
+   "skipped": 0,
+   "seconds": 8.2,
+   "why": []
+  },
+  {
+   "file": "research/bot06-typed-data-guide/test_guide.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/bs01/test_snapshot.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/bs03/test_weight_summary.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.7,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/ca05-ryu/test_ca05.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 108.7,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/ca07-log/test_ca07.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/ca08-json/test_ca08.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/ca09-image/test_layout.py",
+   "result": "failed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": [
+    "ERROR: setUpClass (test_layout.LayoutTests)",
+    "FileNotFoundError: [Errno 2] No such file or directory: 'imageflat.rs'"
+   ]
+  },
+  {
+   "file": "research/crust-anything/imageproc/test_geometry.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/imageproc/test_inventory.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/imageproc/test_pixels.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/crust-anything/test_bootstrap.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/crust-bitcoin/test_amount.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/crust-client/bench/test_bench.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 180.5,
+   "why": []
+  },
+  {
+   "file": "research/crust-client/test_client.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 8.6,
+   "why": []
+  },
+  {
+   "file": "research/crust-client/test_transcripts.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 3.7,
+   "why": []
+  },
+  {
+   "file": "research/crust-das/tests/test_decoders_and_layouts.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/crust-das/tests/test_fixtures_and_lean.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 1.4,
+   "why": []
+  },
+  {
+   "file": "research/crust-das/tests/test_forged_answers.py",
+   "result": "passed",
+   "tests": 19,
+   "skipped": 0,
+   "seconds": 8.0,
+   "why": []
+  },
+  {
+   "file": "research/crust-das/tests/test_ingestion_and_reference.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "research/crust-das/tests/test_queries_proofs_and_rpc.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 1.3,
+   "why": []
+  },
+  {
+   "file": "research/crust-indexer/tests/test_indexer_10k.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 1.0,
+   "why": []
+  },
+  {
+   "file": "research/crust-net/p1/test_net_h2_account.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "research/crust-net/test_net_account.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "research/crust-perps/test_perps.py",
+   "result": "passed",
+   "tests": 16,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/crust-privacy/tests/test_agent_tools.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/crust-privacy/tests/test_negative_controls.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "research/crust-privacy/tests/test_statements_and_verifier.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/cv09/m1/test_doc.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv09/test_replay.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/cv10/test_replay.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/cv11/test_replay.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 2.5,
+   "why": []
+  },
+  {
+   "file": "research/cv12/test_replay.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.7,
+   "why": []
+  },
+  {
+   "file": "research/cv13/m2/test_replay.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv13/m3/test_replay.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/cv13/test_ingest.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv14/m1/test_bank.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 2.2,
+   "why": []
+  },
+  {
+   "file": "research/cv14/m2/test_store.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 15.3,
+   "why": []
+  },
+  {
+   "file": "research/cv14/m3/test_bank.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 9.5,
+   "why": []
+  },
+  {
+   "file": "research/cv14/m4/test_blocks.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 16.8,
+   "why": []
+  },
+  {
+   "file": "research/cv14/test_replay.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_account_state.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_bounded_hash_sysvars.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_bounded_sysvar_bytes.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_durable_checkpoint.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_initial_snapshot_replay.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_local_signature_canary.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_local_signed_sequence.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_runtime_config.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_runtime_state_inventory.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_runtime_sysvars.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/cv15/test_signature_gate.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_accounts.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 56.1,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_calls.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 6.0,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_faults.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 10.1,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_instructions.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 23.6,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_invoke.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 247.8,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_memory.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 210.8,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_return_failures.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "research/cv16/test_syscalls.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 59.4,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_block_replay.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 4.8,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_clock.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 28.7,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_clock_account.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 2.2,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_compute_budget.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 2.6,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_cv17.py",
+   "result": "passed",
+   "tests": 14,
+   "skipped": 0,
+   "seconds": 0.7,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_stake_activation.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.9,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_stake_inventory.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 1.3,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_state_integration.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 16.2,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_syscall_profile_isolation.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_syscalls_parity.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_system_allocate.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 1.8,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_v0_alt.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 1.7,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_vote_stake_cases.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 1.1,
+   "why": []
+  },
+  {
+   "file": "research/cv17/test_vote_state_inventory.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "research/cv_state_01/test_pilot.py",
+   "result": "failed",
+   "tests": 21,
+   "skipped": 0,
+   "seconds": 49.1,
+   "why": [
+    "AssertionError: {'sch[6198 chars]y': 'd8f4bc708dfb8dc288fe5bcfb19740db78ce26e43[1391 chars]lse}} != {'sch[6198 chars]y': '0bdcc80fae481249b766b06078b9580762fd6a",
+    "FAIL: test_the_receipt_is_what_the_pilot_gives (research.cv_state_01.test_pilot.Receipt.test_the_receipt_is_what_the_pilot_gives)"
+   ]
+  },
+  {
+   "file": "research/cvgp05-agave-release-note-crosswalk/test_crosswalk.py",
+   "result": "failed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 9.6,
+   "why": [
+    "AssertionError: Lists differ: ['inventory drift: recomputed 296 citation[565 chars]:52'] != []",
+    "FAIL: test_real_crosswalk_passes (test_crosswalk.CrosswalkTests.test_real_crosswalk_passes)"
+   ]
+  },
+  {
+   "file": "research/defai-connect/tests/test_negative_controls.py",
+   "result": "passed",
+   "tests": 18,
+   "skipped": 0,
+   "seconds": 1.2,
+   "why": []
+  },
+  {
+   "file": "research/defai-connect/tests/test_positive_and_differential.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 1.1,
+   "why": []
+  },
+  {
+   "file": "research/defai/lp-accounting/test_lp_accounting.py",
+   "result": "passed",
+   "tests": 13,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/epoch-stakes/tests/test_s1_adapter.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/epoch-stakes/tests/test_s2_differential.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 1.0,
+   "why": []
+  },
+  {
+   "file": "research/epoch-stakes/tests/test_s3_shadow_and_vote_intent.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/epoch-stakes/tests/test_s3_tower_parity.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 1.8,
+   "why": []
+  },
+  {
+   "file": "research/epoch-stakes/tests/test_s5_native_correspondence.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 9.3,
+   "why": []
+  },
+  {
+   "file": "research/epoch-stakes/tests/test_s6_observer_and_diff_cli.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "research/firecrust/scripts/test_parity.py",
+   "result": "failed",
+   "tests": 0,
+   "skipped": 0,
+   "seconds": 1.9,
+   "why": []
+  },
+  {
+   "file": "research/imperial-crust/tests/test_imp.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "research/lib-02-solana-spl-types/test_solana_spl_types.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/lib03/test_lib03.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/lib04/test_quote_display.py",
+   "result": "passed",
+   "tests": 13,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/liquidity-pools/program/test_program.py",
+   "result": "failed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 341.7,
+   "why": [
+    "AssertionError: 1 != 0 : {\"builds\": {\"default\": {\"elf_bytes\": 9792, \"rules_proved\": 74, \"rules_total\": 74, \"status\": \"proved\"}, \"optimized\": {\"elf_bytes\": 9736,",
+    "FAIL: test_check_program_reproduces_saved_outputs (test_program.FullRebuild.test_check_program_reproduces_saved_outputs)"
+   ]
+  },
+  {
+   "file": "research/liquidity-pools/test_lp.py",
+   "result": "passed",
+   "tests": 21,
+   "skipped": 0,
+   "seconds": 1.1,
+   "why": []
+  },
+  {
+   "file": "research/native-library-m1/test_arrays.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/native-library-m3/test_typed_instruction.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m11/test_qualify.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m12/test_qualification.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m15/test_manifest.py",
+   "result": "failed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": [
+    "AssertionError: Lists differ: ['MILESTONE-LEDGER.md: not in the manifest[647 chars]est'] != []",
+    "FAIL: test_the_real_manifest_holds (test_manifest.Manifest.test_the_real_manifest_holds)"
+   ]
+  },
+  {
+   "file": "research/percolator-oracle/m18/test_check_core.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m22/test_m22.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 11.7,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m23/test_m23.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m24/test_m24.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m25/test_preflight.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m26/test_m26.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m27/test_m27.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m28/test_m28.py",
+   "result": "passed",
+   "tests": 26,
+   "skipped": 0,
+   "seconds": 11.0,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m31-stale/test_m31_stale.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 1,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/percolator-oracle/m31/test_m31.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 1,
+   "seconds": 0.2,
+   "why": [
+    "run again with the Percolator program of M27"
+   ]
+  },
+  {
+   "file": "research/po-gp-03-catalog-provenance/test_manifest.py",
+   "result": "passed",
+   "tests": 35,
+   "skipped": 0,
+   "seconds": 3.0,
+   "why": []
+  },
+  {
+   "file": "research/software-factory/tests/test_factory.py",
+   "result": "passed",
+   "tests": 12,
+   "skipped": 0,
+   "seconds": 19.7,
+   "why": []
+  },
+  {
+   "file": "research/solana-usage/test_build_inventory.py",
+   "result": "passed",
+   "tests": 17,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "research/solanabench-race/test_stage0.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/contract/test_backends.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/contract/test_contract.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_agave_lifecycle.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_agave_receipt.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_agave_suite.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_agave_visibility.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_agent_permit.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 1.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_alpha.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_amm_arena.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_amm_preview.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_amm_tools.py",
+   "result": "passed",
+   "tests": 12,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_anchor_idl.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_anton_certificate.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_anything_catalog.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_axiom_stream.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_beginner.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 1.7,
+   "why": []
+  },
+  {
+   "file": "tests/test_bench_loop.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 2.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_bench_publish.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_benchmark_graphics.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_benchmark_status.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_bitcoin_policy.py",
+   "result": "passed",
+   "tests": 14,
+   "skipped": 0,
+   "seconds": 40.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_bitcoin_scope_review.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_build_receipt.py",
+   "result": "passed",
+   "tests": 12,
+   "skipped": 0,
+   "seconds": 1.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_chains.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 1.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_claim_wording.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_clean_room_certificate.py",
+   "result": "passed",
+   "tests": 20,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_cli_start.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_client_gen.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 1.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_codegen_lean_checked.py",
+   "result": "passed",
+   "tests": 16,
+   "skipped": 0,
+   "seconds": 38.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_codex_correctness.py",
+   "result": "passed",
+   "tests": 15,
+   "skipped": 0,
+   "seconds": 3.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_committed_writers.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_compact.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 2.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_compiler.py",
+   "result": "passed",
+   "tests": 17,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_contributor_preview.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_contributor_watch.py",
+   "result": "passed",
+   "tests": 53,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_core.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_creator_spotlight_browser.py",
+   "result": "not run",
+   "tests": 0,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": [
+    "needs Playwright for Python, which this machine does not have"
+   ]
+  },
+  {
+   "file": "tests/test_crust.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_bench.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_build.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_c.py",
+   "result": "passed",
+   "tests": 58,
+   "skipped": 0,
+   "seconds": 112.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_eval.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_md.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_studio_live.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 1.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_token.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_trade.py",
+   "result": "passed",
+   "tests": 25,
+   "skipped": 0,
+   "seconds": 4.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_crust_workflow.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 1,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_crustcli.py",
+   "result": "passed",
+   "tests": 19,
+   "skipped": 0,
+   "seconds": 30.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_crustium_receipt_preview.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_crypto_notes.py",
+   "result": "passed",
+   "tests": 34,
+   "skipped": 0,
+   "seconds": 77.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_ctc1_certificate.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_ctc1_developer_preview.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_ctc1_lifecycle_walk.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_ctc1_lock.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 1.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_cu_report.py",
+   "result": "passed",
+   "tests": 23,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_cv06.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_cv07.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_cv08.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_docs_parity_gate.py",
+   "result": "passed",
+   "tests": 14,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_draft_amm_edits.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_draft_amm_muldiv.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_draft_amm_rivals.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_draft_amm_source.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_edgenet_genesis_pins.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_effects_preview.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_evidence.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_evidence_catalog.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_evidence_set.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 6.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_fair_launch.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 2.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_farm_preview.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_fellowship.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_idl_export.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_lab.py",
+   "result": "passed",
+   "tests": 21,
+   "skipped": 0,
+   "seconds": 24.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_launchpad.py",
+   "result": "passed",
+   "tests": 26,
+   "skipped": 0,
+   "seconds": 143.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_launchpad_devnet.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 48.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_lean_audit.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 53.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_lean_axioms_gate.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_line_endings.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_market_overview.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp2_p0_registry.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp2_p1_formal_verify.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 1.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp2_p2_indexer_api.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_bounty_vnext.py",
+   "result": "passed",
+   "tests": 22,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_compute_profile.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.7,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_discovery_m2.py",
+   "result": "passed",
+   "tests": 18,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_evidence.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_inventory.py",
+   "result": "passed",
+   "tests": 15,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_oauth.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 1.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_mcp_plugin_sync.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_ml.py",
+   "result": "passed",
+   "tests": 12,
+   "skipped": 0,
+   "seconds": 28.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_anton.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_canary.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_dot.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 1.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_draft_amm.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_draft_amm_anchor_client.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_finance.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_finance_builtins.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_finance_full.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.7,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_finance_regression.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_finance_wide.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 4.7,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_ownership_integration.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_payment.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_pda_cpi.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_performance.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_supply.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 1.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_token.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_vault_pinned.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_native_wide_expr.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 1.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_negative_tests.py",
+   "result": "passed",
+   "tests": 18,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_network_target.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 23.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_observer.py",
+   "result": "passed",
+   "tests": 14,
+   "skipped": 0,
+   "seconds": 5.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_observer_startup.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_observer_tatum.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_omnichain.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_ownership_preview.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_passport_card.py",
+   "result": "passed",
+   "tests": 17,
+   "skipped": 0,
+   "seconds": 18.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_passport_mcp.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_attestation.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_conformance.py",
+   "result": "passed",
+   "tests": 24,
+   "skipped": 5,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_gate.py",
+   "result": "passed",
+   "tests": 18,
+   "skipped": 0,
+   "seconds": 2.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_gate_registry_link.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_registry_gate.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 2,
+   "seconds": 1.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_registry_verifier.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_pq_shield.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_program.py",
+   "result": "passed",
+   "tests": 32,
+   "skipped": 0,
+   "seconds": 797,
+   "why": [
+    "run test by test, three at a time; together it takes longer than 600 s"
+   ]
+  },
+  {
+   "file": "tests/test_program_examples.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_program_fast.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 123.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_program_modules.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_program_opt.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 4.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_program_proofs.py",
+   "result": "passed",
+   "tests": 12,
+   "skipped": 0,
+   "seconds": 80.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_program_tight.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 93.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_proof_explorer.py",
+   "result": "passed",
+   "tests": 21,
+   "skipped": 0,
+   "seconds": 1.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_proof_passport.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_proof_studio.py",
+   "result": "passed",
+   "tests": 23,
+   "skipped": 0,
+   "seconds": 5.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_prover.py",
+   "result": "passed",
+   "tests": 22,
+   "skipped": 0,
+   "seconds": 40.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_raydium_quote.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 4.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_rebrand.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_release.py",
+   "result": "failed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 11.9,
+   "why": [
+    "ERROR: test_the_quick_checks_pass (test_release.AcceptanceTest.test_the_quick_checks_pass) [pins]",
+    "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xe9 in position 76: invalid continuation byte"
+   ]
+  },
+  {
+   "file": "tests/test_research_catalog.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_research_registry.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_research_snapshot_pins.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_research_wave.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_resource_native.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_rise_margin.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_rootbit_abi.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_rootbit_abi10_parity.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 1,
+   "seconds": 1.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_rootbit_abi_fixture.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 4.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_rootbit_abi_v2_fixture.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 1,
+   "seconds": 4.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_rootbit_bridge.py",
+   "result": "passed",
+   "tests": 25,
+   "skipped": 0,
+   "seconds": 0.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_sbpf_peep_join.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_schedule_b.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_sdk.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 34.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_sdk_fee_rounding.py",
+   "result": "passed",
+   "tests": 1,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_sdk_sandbox.py",
+   "result": "passed",
+   "tests": 19,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_security_hardening.py",
+   "result": "passed",
+   "tests": 13,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_shield_edgenet.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_site_app.py",
+   "result": "passed",
+   "tests": 37,
+   "skipped": 0,
+   "seconds": 4.6,
+   "why": []
+  },
+  {
+   "file": "tests/test_site_routes.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_size_gate.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_skill_sync.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_solana_deploy_guard.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_solana_practice.py",
+   "result": "passed",
+   "tests": 4,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_solana_zcash_bridge.py",
+   "result": "passed",
+   "tests": 12,
+   "skipped": 0,
+   "seconds": 46.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_solana_zcash_bridge_v2.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 65.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_solanabench_media.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_spotlight_generator.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_standalone_program.py",
+   "result": "passed",
+   "tests": 18,
+   "skipped": 0,
+   "seconds": 2.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_stdlib.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_stdlib_bounded_state.py",
+   "result": "passed",
+   "tests": 6,
+   "skipped": 0,
+   "seconds": 0.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 0.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio_crust_faucet.py",
+   "result": "passed",
+   "tests": 33,
+   "skipped": 0,
+   "seconds": 3.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio_github_access.py",
+   "result": "passed",
+   "tests": 5,
+   "skipped": 0,
+   "seconds": 2.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio_hub.py",
+   "result": "passed",
+   "tests": 33,
+   "skipped": 0,
+   "seconds": 0.8,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio_prove.py",
+   "result": "passed",
+   "tests": 15,
+   "skipped": 0,
+   "seconds": 24.4,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio_safety.py",
+   "result": "passed",
+   "tests": 27,
+   "skipped": 0,
+   "seconds": 12.9,
+   "why": []
+  },
+  {
+   "file": "tests/test_studio_web3_client.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 1,
+   "seconds": 87.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_sub100.py",
+   "result": "passed",
+   "tests": 2,
+   "skipped": 0,
+   "seconds": 1.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_svm_notes.py",
+   "result": "passed",
+   "tests": 3,
+   "skipped": 0,
+   "seconds": 0.1,
+   "why": []
+  },
+  {
+   "file": "tests/test_swap_route.py",
+   "result": "passed",
+   "tests": 11,
+   "skipped": 0,
+   "seconds": 1.7,
+   "why": []
+  },
+  {
+   "file": "tests/test_token2022_payout.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 1.0,
+   "why": []
+  },
+  {
+   "file": "tests/test_verification_access.py",
+   "result": "passed",
+   "tests": 17,
+   "skipped": 0,
+   "seconds": 2.3,
+   "why": []
+  },
+  {
+   "file": "tests/test_verification_mcp.py",
+   "result": "passed",
+   "tests": 7,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_verify.py",
+   "result": "passed",
+   "tests": 9,
+   "skipped": 0,
+   "seconds": 1.7,
+   "why": []
+  },
+  {
+   "file": "tests/test_verify_artifact.py",
+   "result": "passed",
+   "tests": 33,
+   "skipped": 0,
+   "seconds": 0.5,
+   "why": []
+  },
+  {
+   "file": "tests/test_verify_bounty_claim.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 0.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_x402_release.py",
+   "result": "passed",
+   "tests": 8,
+   "skipped": 0,
+   "seconds": 20.2,
+   "why": []
+  },
+  {
+   "file": "tests/test_x402_settlement.py",
+   "result": "passed",
+   "tests": 10,
+   "skipped": 0,
+   "seconds": 105.1,
+   "why": []
+  }
+ ]
+}
