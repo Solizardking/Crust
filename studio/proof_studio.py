@@ -31,6 +31,18 @@ STARTERS = (
     ("task_status", "Task status", "A task moves through its states only in the allowed order."),
     ("pay_once", "Pay each invoice once", "A fund pays each invoice at most once."),
     ("escrow", "SOL escrow", "A buyer's SOL goes to the seller or back to the buyer."),
+    ("attendance", "Attendance", "Research starter: Each person checks in once per session, and never more than the seats"),
+    ("classroom_poll", "Classroom poll", "Research starter: One wallet, one ballot, and the three sums are always all ballots. Not for elections"),
+    ("counter", "Counter", "Research starter: Counts up. Only its owner can, and a reset is counted too"),
+    ("document_versions", "Document versions", "Research starter: The newest hash of a text. Nobody overwrites a version they did not see"),
+    ("evidence_status", "Evidence status", "Research starter: Recorded, repeated or withdrawn. The author can never be the reviewer"),
+    ("lab_quota", "Lab quota", "Research starter: Minutes on a shared machine, never more than the cap in one window"),
+    ("library_loan", "Library loan", "Research starter: One thing that is with one person or with nobody"),
+    ("price_quote", "Price quote", "Research starter: Amount times price, rounded down and up. No orders, no market"),
+    ("score_card", "Score card", "Research starter: Count, sum, best, worst and mean of some marks. Fictional"),
+    ("tournament", "Tournament", "Research starter: A knockout for four. Only winners get to the last match"),
+    ("two_person_rule", "Two-person rule", "Research starter: Nothing is agreed until a second person says yes to the same text"),
+    ("unit_converter", "Unit converter", "Research starter: Changes the decimals of an amount, and keeps what does not fit"),
 )
 ERROR_AT = re.compile(r":(\d+):(\d+): error: (.*)")
 
