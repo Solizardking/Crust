@@ -1,0 +1,55 @@
+{
+  "schema": "crust/independent-validation/v1",
+  "date": "2027-01-01",
+  "repository": "Solizardking/Crust",
+  "pull_request": 1435,
+  "tested_head": "14f1c73eb38f3e5b15e255b288d104e70670a74b",
+  "status": "partial-independent-validation",
+  "parser_reference_tests": {
+    "passed": 5,
+    "failed": 0,
+    "tests": [
+      "test_01_pinned_source_and_upstream_reference_files",
+      "test_02_all_six_signature_permutations",
+      "test_03_vector_set_is_fixed_and_reproducible",
+      "test_04_unsupported_source_mutations_fail_closed",
+      "test_05_reference_guard_rejects_invalid_u64_values"
+    ]
+  },
+  "vectors": {
+    "fixed": 20,
+    "deterministic_pseudorandom": 8192,
+    "total": 8212,
+    "parameter_permutations": 6
+  },
+  "native": {
+    "compiler": "GCC in public.ecr.aws/docker/library/rust:1.95-bookworm Linux x86_64 container; exact GCC version not recorded",
+    "comparisons": 49272,
+    "mismatches": 0,
+    "elf": "ELF64",
+    "expected_function_exports": 6,
+    "undefined_dynamic_symbols": 0,
+    "unsigned_branch": "jb"
+  },
+  "wasm_semantic_equivalent": {
+    "wat_assembler": "Wasmtime 51.0.0",
+    "runtime": "Node WebAssembly API",
+    "comparisons": 49272,
+    "mismatches": 0,
+    "imports": 0,
+    "function_exports": 6,
+    "memory_export": true,
+    "unsigned_comparison": "i64.lt_u",
+    "qualification": "WAT semantic-equivalent; not compilation of submitted C with pinned Clang/wasm-ld"
+  },
+  "not_run": [
+    "official build.sh using all exact toolchain-lock.json binary hashes",
+    "full final-head package suite consuming generated build artifacts",
+    "two-clean-build reproducibility verification on final head",
+    "final-head deterministic receipt verification",
+    "ARM64 qualification",
+    "maintainer fresh replay"
+  ],
+  "hosted_ci": "not passed; hosted runners unavailable under billing restriction",
+  "approval": "not a maintainer review or acceptance"
+}
