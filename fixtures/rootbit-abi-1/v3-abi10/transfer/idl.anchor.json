@@ -1,0 +1,170 @@
+{
+  "address": "11111111111111111111111111111111",
+  "metadata": {
+    "name": "transfer",
+    "version": "0.1.0",
+    "spec": "0.1.0",
+    "description": "Anchor IDL mapped from rootbit-abi-1 for Rootbit program transfer. Native Rootbit instruction data is packed inputs with no leading discriminator; account data is the declared fields with no Anchor account discriminator. The discriminator arrays below are an Anchor mapping only.",
+    "origin": "rootbit-abi-1"
+  },
+  "instructions": [
+    {
+      "name": "transfer",
+      "discriminator": [
+        163,
+        52,
+        200,
+        231,
+        140,
+        3,
+        69,
+        186
+      ],
+      "accounts": [
+        {
+          "name": "payer",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "operator",
+          "writable": false,
+          "signer": true
+        },
+        {
+          "name": "ledger",
+          "writable": true,
+          "signer": false
+        },
+        {
+          "name": "asset",
+          "writable": false,
+          "signer": false
+        }
+      ],
+      "args": [
+        {
+          "name": "quantity",
+          "type": "u64"
+        },
+        {
+          "name": "nonce",
+          "type": "u8"
+        },
+        {
+          "name": "recipient",
+          "type": "pubkey"
+        }
+      ],
+      "docs": [
+        "Mapped from rootbit-abi-1. Native Rootbit instruction bytes are the packed inputs; there is no leading Anchor discriminator."
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "payer",
+      "discriminator": [
+        140,
+        176,
+        86,
+        228,
+        136,
+        175,
+        8,
+        28
+      ]
+    },
+    {
+      "name": "operator",
+      "discriminator": [
+        123,
+        77,
+        158,
+        55,
+        134,
+        190,
+        148,
+        212
+      ]
+    },
+    {
+      "name": "ledger",
+      "discriminator": [
+        80,
+        47,
+        100,
+        67,
+        2,
+        231,
+        31,
+        109
+      ]
+    },
+    {
+      "name": "asset",
+      "discriminator": [
+        113,
+        180,
+        172,
+        144,
+        157,
+        139,
+        176,
+        170
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "payer",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    },
+    {
+      "name": "operator",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    },
+    {
+      "name": "ledger",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    },
+    {
+      "name": "asset",
+      "type": {
+        "kind": "struct",
+        "fields": []
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 16,
+      "name": "MissingApproval",
+      "msg": "MissingApproval"
+    },
+    {
+      "code": 17,
+      "name": "LimitExceeded",
+      "msg": "LimitExceeded"
+    },
+    {
+      "code": 18,
+      "name": "ZeroQuantity",
+      "msg": "ZeroQuantity"
+    }
+  ],
+  "rootbit": {
+    "instructionBytes": 41,
+    "instructionDiscriminator": false,
+    "accountDiscriminator": false
+  }
+}
