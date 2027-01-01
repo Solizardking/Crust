@@ -1,0 +1,44 @@
+// Single-owner demonstration ledger for an isolated local Stake lifecycle.
+// Accounting units only. The host pairs each transition with a native Stake
+// instruction. This is neither an SPL mint nor a custody or staking protocol.
+program lifecycle;
+account Position {
+    owner: key,
+    principal: u64,
+    shares: u64,
+    phase: u64,
+    always owner == old(owner);
+    always phase <= 3;
+    always shares <= principal;
+}
+instruction deposit(position: new Position, owner: signer, amount: u64) {
+    require amount > 0;
+    position.owner = owner;
+    position.principal = amount;
+    position.shares = amount;
+    position.phase = 0;
+    ensure position.shares == amount && position.principal == amount;
+    ensure position.phase == 0;
+}
+instruction delegate(position: mut Position, owner: signer) {
+    require owner == position.owner;
+    require position.phase == 0;
+    position.phase = 1;
+    ensure position.phase == 1;
+    ensure position.shares == old(position.shares) && position.principal == old(position.principal);
+}
+instruction deactivate(position: mut Position, owner: signer) {
+    require owner == position.owner;
+    require position.phase == 1;
+    position.phase = 2;
+    ensure position.phase == 2;
+    ensure position.shares == old(position.shares) && position.principal == old(position.principal);
+}
+instruction redeem(position: mut Position, owner: signer) {
+    require owner == position.owner;
+    require position.phase == 2;
+    position.shares = 0;
+    position.phase = 3;
+    ensure position.shares == 0 && position.phase == 3;
+    ensure position.principal == old(position.principal);
+}

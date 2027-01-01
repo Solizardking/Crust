@@ -1,0 +1,78 @@
+{
+  "elf_bytes": 193600,
+  "elf_sha256": "c51052f3ba2b349c89064eade95acac02f5a4d1fa5b5cb748bc5b51b2c302bcb",
+  "rows": [
+    {
+      "assets": 100000,
+      "cu": 1979,
+      "step": "initialize",
+      "supply": 100000,
+      "units": 100000
+    },
+    {
+      "assets": 100111,
+      "cu": 1167,
+      "step": "credit_units",
+      "supply": 100000,
+      "units": 111
+    },
+    {
+      "assets": 100333,
+      "cu": 1434,
+      "step": "deposit",
+      "supply": 100221,
+      "units": 222
+    },
+    {
+      "assets": 103333,
+      "cu": 1167,
+      "step": "credit_units",
+      "supply": 100221,
+      "units": 3000
+    },
+    {
+      "assets": 109333,
+      "cu": 1434,
+      "step": "deposit",
+      "supply": 106040,
+      "units": 6000
+    },
+    {
+      "assets": 109424,
+      "cu": 1167,
+      "step": "credit_units",
+      "supply": 106040,
+      "units": 91
+    },
+    {
+      "assets": 109606,
+      "cu": 1434,
+      "step": "deposit",
+      "supply": 106216,
+      "units": 182
+    },
+    {
+      "assets": 134606,
+      "cu": 1167,
+      "step": "credit_units",
+      "supply": 106216,
+      "units": 25000
+    },
+    {
+      "assets": 184606,
+      "cu": 1434,
+      "step": "deposit",
+      "supply": 145670,
+      "units": 50000
+    },
+    {
+      "assets": 0,
+      "cu": 1131,
+      "step": "exit_all",
+      "supply": 0,
+      "units": null
+    }
+  ],
+  "scope": "single-owner fictional share unit ledger; no token mint, stake protocol or funds",
+  "solders": "0.29.0"
+}

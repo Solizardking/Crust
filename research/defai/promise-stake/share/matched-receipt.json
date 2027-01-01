@@ -1,0 +1,87 @@
+{
+  "anchor": {
+    "elf_bytes": 193600,
+    "elf_sha256": "c51052f3ba2b349c89064eade95acac02f5a4d1fa5b5cb748bc5b51b2c302bcb"
+  },
+  "cargo_lock_sha256": "f52933b6d568368b8eb57345bcdbbdae7b42925a58651beea3505fa3c7281c49",
+  "crust": {
+    "elf_bytes": 3536,
+    "elf_sha256": "c20a21d92742c5fa86930ae02c56e5a68ea81fc759ed9681a1ae01ab8f27123f"
+  },
+  "devnet_deployed": false,
+  "independent_reviewer": false,
+  "matched_success_rows": 10,
+  "rows": [
+    {
+      "anchor_cu": 1979,
+      "assets": 100000,
+      "crust_cu": 209,
+      "step": "initialize",
+      "supply": 100000
+    },
+    {
+      "anchor_cu": 1167,
+      "assets": 100111,
+      "crust_cu": 72,
+      "step": "credit_units",
+      "supply": 100000
+    },
+    {
+      "anchor_cu": 1434,
+      "assets": 100333,
+      "crust_cu": 147,
+      "step": "deposit",
+      "supply": 100221
+    },
+    {
+      "anchor_cu": 1167,
+      "assets": 103333,
+      "crust_cu": 72,
+      "step": "credit_units",
+      "supply": 100221
+    },
+    {
+      "anchor_cu": 1434,
+      "assets": 109333,
+      "crust_cu": 147,
+      "step": "deposit",
+      "supply": 106040
+    },
+    {
+      "anchor_cu": 1167,
+      "assets": 109424,
+      "crust_cu": 72,
+      "step": "credit_units",
+      "supply": 106040
+    },
+    {
+      "anchor_cu": 1434,
+      "assets": 109606,
+      "crust_cu": 147,
+      "step": "deposit",
+      "supply": 106216
+    },
+    {
+      "anchor_cu": 1167,
+      "assets": 134606,
+      "crust_cu": 72,
+      "step": "credit_units",
+      "supply": 106216
+    },
+    {
+      "anchor_cu": 1434,
+      "assets": 184606,
+      "crust_cu": 147,
+      "step": "deposit",
+      "supply": 145670
+    },
+    {
+      "anchor_cu": 1131,
+      "assets": 0,
+      "crust_cu": 88,
+      "step": "exit_all",
+      "supply": 0
+    }
+  ],
+  "scope": "fictional single-owner accounting; accepted outcomes only; logs not normalized; local LiteSVM 0.29.0"
+}

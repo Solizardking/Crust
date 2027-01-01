@@ -1,0 +1,43 @@
+// Fictional, single-owner unit ledger; no custody, no mint, no protocol.
+program share_model;
+account Pool {
+    owner: key,
+    assets: u64,
+    supply: u64,
+    always owner == old(owner);
+    always assets >= supply;
+}
+instruction initialize(pool: new Pool, owner: signer, units: u64) {
+    require units > 0;
+    pool.owner = owner;
+    pool.assets = units;
+    pool.supply = units;
+    ensure pool.assets == pool.supply;
+}
+instruction credit_units(pool: mut Pool, owner: signer, units: u64) {
+    require owner == pool.owner;
+    require units > 0;
+    require pool.supply > 0;
+    pool.assets = pool.assets + units;
+    ensure pool.assets == old(pool.assets) + units;
+    ensure pool.supply == old(pool.supply);
+}
+instruction deposit(pool: mut Pool, owner: signer, units: u64) {
+    require owner == pool.owner;
+    require units > 0;
+    require pool.supply > 0;
+    require pool.assets >= pool.supply;
+    let minted = muldiv(units, pool.supply, pool.assets);
+    require minted > 0;
+    require minted <= units;
+    pool.assets = pool.assets + units;
+    pool.supply = pool.supply + minted;
+    ensure pool.assets == old(pool.assets) + units;
+    ensure pool.supply == old(pool.supply) + minted;
+}
+instruction exit_all(pool: mut Pool, owner: signer) {
+    require owner == pool.owner;
+    pool.assets = 0;
+    pool.supply = 0;
+    ensure pool.assets == 0 && pool.supply == 0;
+}
