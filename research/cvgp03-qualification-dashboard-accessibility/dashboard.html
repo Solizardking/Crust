@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock qualification dashboard — fictional records only (CV-GP-03)</title>
+<meta name="description" content="Static offline mock qualification dashboard using fictional status records only. No network, no operational controls, no runtime or consensus claims.">
+<style>
+  :root { color-scheme: light dark; }
+  * { box-sizing: border-box; }
+  body { font-family: system-ui, sans-serif; line-height: 1.55; margin: 0 auto; max-width: 62rem; padding: 1rem; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: #000; color: #fff; padding: .6rem 1rem; z-index: 10; }
+  .skip-link:focus { left: 0; }
+  :focus-visible { outline: 3px solid currentColor; outline-offset: 3px; }
+  .notice { border: 2px dashed currentColor; padding: .8rem 1rem; }
+  .filters { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; list-style: none; }
+  .filters button { font: inherit; padding: .45rem .9rem; border: 2px solid currentColor; background: transparent; color: inherit; cursor: pointer; border-radius: .4rem; }
+  .filters button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: .25em; font-weight: 700; }
+  table { border-collapse: collapse; width: 100%; }
+  caption { text-align: left; font-weight: 700; padding: .5rem 0; }
+  th, td { border: 1px solid currentColor; padding: .5rem .7rem; text-align: left; vertical-align: top; }
+  .status { font-weight: 700; white-space: nowrap; }
+  .status-pass::before { content: "\2713  "; }
+  .status-fail::before { content: "\2717  "; }
+  .status-unknown::before { content: "?  "; }
+  .status-not-run::before { content: "\2014  "; }
+  .legend dt { font-weight: 700; }
+  @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+  @media print { .filters { display: none; } }
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<header>
+  <h1>Mock qualification dashboard</h1>
+  <p class="notice"><strong>Fictional records only.</strong> Every name, value and
+  status on this page is invented for an accessibility mock-up. This page makes
+  no claim about any real validator, runtime, network or consensus state, and it
+  has no operational controls. It works fully offline: it loads no external
+  resources and sends nothing anywhere.</p>
+  <nav aria-label="Page sections">
+    <ul>
+      <li><a href="#records">Fictional status records</a></li>
+      <li><a href="#legend">Status legend</a></li>
+      <li><a href="#keyboard">Keyboard use</a></li>
+      <li><a href="#limitations">Limitations</a></li>
+    </ul>
+  </nav>
+</header>
+<main id="main" tabindex="-1">
+  <section id="records" aria-labelledby="records-heading">
+    <h2 id="records-heading">Fictional status records</h2>
+    <p>Use the filter buttons to show one status at a time. Status is always
+    written as text with a symbol, never by colour alone. “Unknown” means a
+    fictional check produced no verdict; “Not run” means it was never started.
+    Neither is a pass.</p>
+    <ul class="filters" aria-label="Filter records by status">
+      <li><button type="button" data-filter="all" aria-pressed="true">All records</button></li>
+      <li><button type="button" data-filter="pass" aria-pressed="false">Pass only</button></li>
+      <li><button type="button" data-filter="fail" aria-pressed="false">Fail only</button></li>
+      <li><button type="button" data-filter="unknown" aria-pressed="false">Unknown only</button></li>
+      <li><button type="button" data-filter="not-run" aria-pressed="false">Not run only</button></li>
+    </ul>
+    <p id="filter-summary" role="status" aria-live="polite">Showing all 8 fictional records.</p>
+    <table>
+      <caption>Eight fictional qualification records with explicit pass, fail, unknown and not-run states</caption>
+      <thead>
+        <tr>
+          <th scope="col">Fictional record</th>
+          <th scope="col">Fictional check</th>
+          <th scope="col">Status</th>
+          <th scope="col">What the status means here</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr data-status="pass">
+          <th scope="row">Example Alpha</th><td>Label completeness (mock)</td>
+          <td><span class="status status-pass">Pass</span></td>
+          <td>Fictional check ran and met its fictional criterion.</td>
+        </tr>
+        <tr data-status="pass">
+          <th scope="row">Example Bravo</th><td>Keyboard path (mock)</td>
+          <td><span class="status status-pass">Pass</span></td>
+          <td>Fictional check ran and met its fictional criterion.</td>
+        </tr>
+        <tr data-status="fail">
+          <th scope="row">Example Charlie</th><td>Focus visibility (mock)</td>
+          <td><span class="status status-fail">Fail</span></td>
+          <td>Fictional check ran and did not meet its criterion. A fail is a result, not missing data.</td>
+        </tr>
+        <tr data-status="fail">
+          <th scope="row">Example Delta</th><td>Contrast sample (mock)</td>
+          <td><span class="status status-fail">Fail</span></td>
+          <td>Fictional check ran and did not meet its criterion.</td>
+        </tr>
+        <tr data-status="unknown">
+          <th scope="row">Example Echo</th><td>Screen-reader pass (mock)</td>
+          <td><span class="status status-unknown">Unknown</span></td>
+          <td>No verdict exists. Unknown must never be read as pass or fail.</td>
+        </tr>
+        <tr data-status="unknown">
+          <th scope="row">Example Foxtrot</th><td>Zoom reflow (mock)</td>
+          <td><span class="status status-unknown">Unknown</span></td>
+          <td>No verdict exists; a human still has to decide.</td>
+        </tr>
+        <tr data-status="not-run">
+          <th scope="row">Example Golf</th><td>Reduced-motion review (mock)</td>
+          <td><span class="status status-not-run">Not run</span></td>
+          <td>The fictional check was never started, so there is nothing to interpret.</td>
+        </tr>
+        <tr data-status="not-run">
+          <th scope="row">Example Hotel</th><td>Print layout review (mock)</td>
+          <td><span class="status status-not-run">Not run</span></td>
+          <td>The fictional check was never started.</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+  <section id="legend" aria-labelledby="legend-heading">
+    <h2 id="legend-heading">Status legend</h2>
+    <dl class="legend">
+      <dt><span class="status status-pass">Pass</span></dt>
+      <dd>Ran, criterion met (fictional).</dd>
+      <dt><span class="status status-fail">Fail</span></dt>
+      <dd>Ran, criterion not met (fictional).</dd>
+      <dt><span class="status status-unknown">Unknown</span></dt>
+      <dd>No verdict. Distinct from both pass and fail.</dd>
+      <dt><span class="status status-not-run">Not run</span></dt>
+      <dd>Never started. Distinct from unknown: unknown was attempted or expected, not-run was not begun.</dd>
+    </dl>
+  </section>
+  <section id="keyboard" aria-labelledby="keyboard-heading">
+    <h2 id="keyboard-heading">Keyboard use</h2>
+    <p>Tab moves through the skip link, section links and filter buttons in
+    reading order; Shift+Tab moves back. Enter activates a focused link; Enter or Space
+    activates a focused button. The focused element always shows a thick outline
+    (<code>:focus-visible</code>). Nothing on this page requires a pointer,
+    hover, drag, or timing, and there are no keyboard traps: every stop can be
+    left with Tab. Filtering hides rows with the <code>hidden</code> attribute,
+    so hidden rows also leave the accessibility tree, and the polite live
+    region announces how many records are showing.</p>
+  </section>
+  <section id="limitations" aria-labelledby="limitations-heading">
+    <h2 id="limitations-heading">Limitations</h2>
+    <ul>
+      <li>All records are fictional; nothing here qualifies or disqualifies anything real.</li>
+      <li>Automated checks in this package verify markup properties only. They do not replace testing with real assistive technology or disabled users.</li>
+      <li>The filter is a presentation aid; with JavaScript disabled all records simply stay visible.</li>
+    </ul>
+  </section>
+</main>
+<footer>
+  <p>CV-GP-03 mock dashboard. Static, offline, fictional. No network calls, no
+  operational controls, no runtime or consensus claims.</p>
+</footer>
+<script>
+(function () {
+  "use strict";
+  var buttons = Array.prototype.slice.call(document.querySelectorAll("[data-filter]"));
+  var rows = Array.prototype.slice.call(document.querySelectorAll("tbody tr[data-status]"));
+  var summary = document.getElementById("filter-summary");
+  function apply(filter) {
+    var shown = 0;
+    rows.forEach(function (row) {
+      var show = filter === "all" || row.getAttribute("data-status") === filter;
+      row.hidden = !show;
+      if (show) { shown += 1; }
+    });
+    buttons.forEach(function (button) {
+      button.setAttribute("aria-pressed", String(button.getAttribute("data-filter") === filter));
+    });
+    summary.textContent = filter === "all"
+      ? "Showing all " + shown + " fictional records."
+      : "Showing " + shown + " fictional records with status " + filter + ".";
+  }
+  buttons.forEach(function (button) {
+    button.addEventListener("click", function () { apply(button.getAttribute("data-filter")); });
+  });
+}());
+</script>
+</body>
+</html>
