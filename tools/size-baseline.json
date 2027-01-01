@@ -23,6 +23,90 @@
     },
     {
       "artifact": "elf",
+      "id": "program:attendance",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/attendance.crust",
+      "targets": {
+        "both": {
+          "sha256": "b5188d1f211a80d67be1164c507d1150ac29d8f1f289f1922dd5db0692d69d13",
+          "size": 6440
+        },
+        "devnet": {
+          "sha256": "b094c8afb7a827cc6fef7a43c326745b8ca869d72d7ac56bada4c646fd17d539",
+          "size": 3808
+        },
+        "mainnet": {
+          "sha256": "3467b528eadb571a483c91cf9e04c3e94701aef56224d15bb649d1acc2449969",
+          "size": 3808
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:classroom_poll",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/classroom_poll.crust",
+      "targets": {
+        "both": {
+          "sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0",
+          "size": 7048
+        },
+        "devnet": {
+          "sha256": "8d3ee7ac92e17d9e9fe8fce10e03f29f478e2a5bbe71ae3500c956c5054d0396",
+          "size": 4112
+        },
+        "mainnet": {
+          "sha256": "9c37fd22ad725345f02539afe6acd58c8c3697a43e17c71707752ba893bce12f",
+          "size": 4112
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:counter",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/counter.crust",
+      "targets": {
+        "both": {
+          "sha256": "01f83b0cc1144c1f2703b710f69d0fd0a8355cccd0318e010fedc2464268c1f8",
+          "size": 1568
+        },
+        "devnet": {
+          "sha256": "01f83b0cc1144c1f2703b710f69d0fd0a8355cccd0318e010fedc2464268c1f8",
+          "size": 1568
+        },
+        "mainnet": {
+          "sha256": "01f83b0cc1144c1f2703b710f69d0fd0a8355cccd0318e010fedc2464268c1f8",
+          "size": 1568
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:document_versions",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/document_versions.crust",
+      "targets": {
+        "both": {
+          "sha256": "06da8a2ca01a0717a787060c539b80597fbdbebe8bc5be1c9eb050aec94aea5b",
+          "size": 1856
+        },
+        "devnet": {
+          "sha256": "06da8a2ca01a0717a787060c539b80597fbdbebe8bc5be1c9eb050aec94aea5b",
+          "size": 1856
+        },
+        "mainnet": {
+          "sha256": "06da8a2ca01a0717a787060c539b80597fbdbebe8bc5be1c9eb050aec94aea5b",
+          "size": 1856
+        }
+      }
+    },
+    {
+      "artifact": "elf",
       "id": "program:escrow",
       "kind": "program",
       "network_scoped": true,
@@ -39,6 +123,27 @@
         "mainnet": {
           "sha256": "3d0519f85ed1821e2f7e76570cf014943623855447382e33016079ffbc946dc0",
           "size": 3248
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:evidence_status",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/evidence_status.crust",
+      "targets": {
+        "both": {
+          "sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+          "size": 2176
+        },
+        "devnet": {
+          "sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+          "size": 2176
+        },
+        "mainnet": {
+          "sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+          "size": 2176
         }
       }
     },
@@ -65,6 +170,27 @@
     },
     {
       "artifact": "elf",
+      "id": "program:lab_quota",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/lab_quota.crust",
+      "targets": {
+        "both": {
+          "sha256": "93278052bd762aa960c0f3806075d640cdc98870a78781ba9dee4d809b94e713",
+          "size": 1792
+        },
+        "devnet": {
+          "sha256": "93278052bd762aa960c0f3806075d640cdc98870a78781ba9dee4d809b94e713",
+          "size": 1792
+        },
+        "mainnet": {
+          "sha256": "93278052bd762aa960c0f3806075d640cdc98870a78781ba9dee4d809b94e713",
+          "size": 1792
+        }
+      }
+    },
+    {
+      "artifact": "elf",
       "id": "program:launch_curve",
       "kind": "program",
       "network_scoped": true,
@@ -81,6 +207,27 @@
         "mainnet": {
           "sha256": "5ff0ff3287038f4b997b3ec3f9c02dd51316fa7fee134f99469b18bf8179141b",
           "size": 12872
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:library_loan",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/library_loan.crust",
+      "targets": {
+        "both": {
+          "sha256": "43b5cc5783cc2a93936d62668adb688bd705c4ccf24de9813cd891eba9b6efdc",
+          "size": 1832
+        },
+        "devnet": {
+          "sha256": "43b5cc5783cc2a93936d62668adb688bd705c4ccf24de9813cd891eba9b6efdc",
+          "size": 1832
+        },
+        "mainnet": {
+          "sha256": "43b5cc5783cc2a93936d62668adb688bd705c4ccf24de9813cd891eba9b6efdc",
+          "size": 1832
         }
       }
     },
@@ -128,6 +275,27 @@
     },
     {
       "artifact": "elf",
+      "id": "program:price_quote",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/price_quote.crust",
+      "targets": {
+        "both": {
+          "sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39",
+          "size": 952
+        },
+        "devnet": {
+          "sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39",
+          "size": 952
+        },
+        "mainnet": {
+          "sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39",
+          "size": 952
+        }
+      }
+    },
+    {
+      "artifact": "elf",
       "id": "program:rescue_refund",
       "kind": "program",
       "network_scoped": true,
@@ -144,6 +312,27 @@
         "mainnet": {
           "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77",
           "size": 7744
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:score_card",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/score_card.crust",
+      "targets": {
+        "both": {
+          "sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+          "size": 1440
+        },
+        "devnet": {
+          "sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+          "size": 1440
+        },
+        "mainnet": {
+          "sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+          "size": 1440
         }
       }
     },
@@ -249,6 +438,69 @@
         "mainnet": {
           "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
           "size": 9880
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:tournament",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/tournament.crust",
+      "targets": {
+        "both": {
+          "sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+          "size": 2200
+        },
+        "devnet": {
+          "sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+          "size": 2200
+        },
+        "mainnet": {
+          "sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+          "size": 2200
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:two_person_rule",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/two_person_rule.crust",
+      "targets": {
+        "both": {
+          "sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+          "size": 2816
+        },
+        "devnet": {
+          "sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+          "size": 2816
+        },
+        "mainnet": {
+          "sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+          "size": 2816
+        }
+      }
+    },
+    {
+      "artifact": "elf",
+      "id": "program:unit_converter",
+      "kind": "program",
+      "network_scoped": true,
+      "source": "examples/programs/unit_converter.crust",
+      "targets": {
+        "both": {
+          "sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa",
+          "size": 1848
+        },
+        "devnet": {
+          "sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa",
+          "size": 1848
+        },
+        "mainnet": {
+          "sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa",
+          "size": 1848
         }
       }
     },
