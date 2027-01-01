@@ -1,0 +1,24 @@
+// Pure arithmetic over fictional service-job credits. No wallet or chain state.
+fn valid_quote(jobs: u64, price: u64, cost: u64) -> bool {
+    jobs <= 1000000 && price <= 1000000 && cost <= 1000000
+}
+
+fn gross(jobs: u64, price: u64, cost: u64) -> u64 {
+    assert(valid_quote(jobs, price, cost));
+    jobs * price
+}
+
+fn expenses(jobs: u64, price: u64, cost: u64) -> u64 {
+    assert(valid_quote(jobs, price, cost));
+    jobs * cost
+}
+
+fn surplus(jobs: u64, price: u64, cost: u64) -> u64 {
+    assert(valid_quote(jobs, price, cost));
+    if price >= cost { jobs * (price - cost) } else { 0 }
+}
+
+fn shortfall(jobs: u64, price: u64, cost: u64) -> u64 {
+    assert(valid_quote(jobs, price, cost));
+    if price < cost { jobs * (cost - price) } else { 0 }
+}
