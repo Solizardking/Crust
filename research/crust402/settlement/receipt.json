@@ -1,0 +1,72 @@
+{
+ "schema": "crust/crust402-settlement/v1",
+ "label": "simulated, test only",
+ "checker": "Lean 4.36.0",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "files": {
+  "Settlement.lean": "d847ec8d7d8d32a145853edf2ffb8b4daa4dee616f066cd670ed5bea8b6aea7c",
+  "Replay.lean": "1ac89ebd5086962a28d0f288f31d58f5f1e848d821667d7a3659088cd57f2220",
+  "settlement.py": "92ed32c167e156f8307586a5519f5c9292907fc0e08ef024aa3e7baa9ca26763"
+ },
+ "theorems": {
+  "always": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "never_over_the_permission": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "one_transfer_one_invoice": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "delivered_was_seen": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "refusal_changes_nothing": [
+   "propext"
+  ],
+  "not_released_early": [
+   "propext"
+  ],
+  "the_story": [
+   "propext"
+  ]
+ },
+ "runs": 400,
+ "events": 16000,
+ "different": 0,
+ "answers_sha256": "064cb03f1035d4ab685c98dc65c5099d0dce5f6840c45c3f95b1825c91c4d56f",
+ "reasons": {
+  "done": 3739,
+  "another network": 180,
+  "another service than the one that was allowed": 162,
+  "another asset": 167,
+  "an invoice for nothing": 164,
+  "more than one invoice may be": 808,
+  "this invoice number was used before": 87,
+  "this transfer belongs to another invoice": 99,
+  "more than the permission has left": 338,
+  "the transfer does not fit the invoice, failed, or is not final": 339,
+  "this invoice is closed or already paid": 5892,
+  "no such invoice": 1747,
+  "looked on another network": 16,
+  "the transaction can still arrive": 313,
+  "already delivered": 794,
+  "not paid yet, or released": 1155
+ },
+ "not_run": [
+  "a payment on any network",
+  "a signature check",
+  "another person's repeat",
+  "ARM64",
+  "hosted CI"
+ ]
+}

@@ -41,6 +41,8 @@ Lean 4.36.0, without `sorry` and without new axioms (only `propext`, `Classical.
 **A model is not a program.** These theorems are about numbers on paper. To narrow that gap, the simulator [`crust402.py`](crust402.py) and Lean itself walk through the same 400 random runs: 16,000 events, every
 answer and every balance the same, and all 14 reasons to refuse came up. 17 wrong rules were put into the simulator one at a time, and each was noticed. That is a test, not a proof about the Python code.
 
+The step after the payment, which transfer really paid which invoice, has its own model in [`settlement`](settlement/README.md).
+
 ## What Crust has on x402
 
 [`evidence.json`](evidence.json) lists every piece with its files, hashes, checker, assumptions and limits. `python evidence.py` checks that it still matches. All of it was run by its author.
@@ -49,6 +51,8 @@ answer and every balance the same, and all 14 reasons to refuse came up. 17 wron
 |---|---|---|
 | A whole run keeps to the permission | Lean model | 10 theorems: all money stays, never over the permission, one receipt for one quote, a delivery was paid, no step goes back. |
 | The simulator answers like the Lean model | Run locally | 16,000 events in 400 random runs, 0 different, every one of the 14 reasons to refuse seen. |
+| Hand over only what a final transfer paid | Lean model | 7 theorems: never over the permission, one transfer for one invoice, nothing handed over without a fitting final transfer, money not released while the transfer can still arrive. |
+| The gate in Python answers like Lean | Run locally | 16,000 events in 400 random runs, 0 different, every one of the 15 reasons to refuse seen. |
 | Escrow and exact payment, one step each | Lean model | An escrow pays out exactly what it holds, a payment number works once, a refund only after the time limit. |
 | One payment against an allowance | Lean model | A payment keeps the money and never raises the allowance, and a failed one changes nothing. |
 | The compiled escrow release | These exact bytes | 8/8 rules proved, and the 6,776 bytes follow them on all 59 paths. |
@@ -63,6 +67,7 @@ Not done. Nothing may be concluded about these:
 | A payment with a real x402 service | A legal and security review, and the owner's yes |
 | Who signed a payment | A reviewed signature check, joined to the model |
 | A receipt made from a real transfer | Authenticated chain data, not an answer of one server |
+| One genuine payment on a test network | A payer's tool that signs the exact invoice, an outside review, and the owner's yes |
 | Hiding who paid whom, or how much | A design with reviewed, standard cryptography. Nothing here hides anything |
 | All of this on an ARM64 Mac | One run on such a machine |
 | A review by somebody else | A volunteer with time |

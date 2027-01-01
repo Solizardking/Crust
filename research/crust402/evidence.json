@@ -66,6 +66,61 @@
    "live": false
   },
   {
+   "id": "settlement-gate",
+   "kind": "model",
+   "title": "Hand over only what a final transfer paid",
+   "checker": "Lean 4.36.0",
+   "says": "7 theorems: never over the permission, one transfer for one invoice, nothing handed over without a fitting final transfer, money not released while the transfer can still arrive.",
+   "assumes": [
+    "What is said about the network is true",
+    "The ID of the one right transfer is known when the invoice is made"
+   ],
+   "not_covered": [
+    "Reading a real network",
+    "Signatures",
+    "What happens when the service crashes"
+   ],
+   "files": [
+    {
+     "path": "research/crust402/settlement/Settlement.lean",
+     "sha256": "d847ec8d7d8d32a145853edf2ffb8b4daa4dee616f066cd670ed5bea8b6aea7c"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "settlement-gate-runs",
+   "kind": "local_test",
+   "title": "The gate in Python answers like Lean",
+   "checker": "Lean 4.36.0",
+   "says": "16,000 events in 400 random runs, 0 different, every one of the 15 reasons to refuse seen.",
+   "assumes": [
+    "The random runs are a sample"
+   ],
+   "not_covered": [
+    "A payment on any network"
+   ],
+   "files": [
+    {
+     "path": "research/crust402/settlement/settlement.py",
+     "sha256": "92ed32c167e156f8307586a5519f5c9292907fc0e08ef024aa3e7baa9ca26763"
+    },
+    {
+     "path": "research/crust402/settlement/receipt.json",
+     "sha256": "38caf71dbf0851c20ef04d73f337f8720a9eba735dd41d8f0c9aa122e9e55acc"
+    },
+    {
+     "path": "research/crust402/settlement/Replay.lean",
+     "sha256": "1ac89ebd5086962a28d0f288f31d58f5f1e848d821667d7a3659088cd57f2220"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
    "id": "x402-settlement-model",
    "kind": "model",
    "title": "Escrow and exact payment, one step each",
@@ -262,6 +317,20 @@
    "assumes": [],
    "not_covered": [],
    "needs": "Authenticated chain data, not an answer of one server",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "test-payment",
+   "kind": "not_run",
+   "title": "One genuine payment on a test network",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "A payer's tool that signs the exact invoice, an outside review, and the owner's yes",
    "files": [],
    "status": "not_run",
    "independent": false,
