@@ -1,0 +1,54 @@
+{
+  "scope": "fictional local weights, not stake accounts or consensus",
+  "source_sha256": "9c374b9674287ee0f92f68e36235e5770dc6b89b8497d4d4d09d4fc40176bde7",
+  "elf_sha256": "12f55363be4ef94f070440885e6eb4740753d38e047b62ec8b0be36520ee47ba",
+  "elf_bytes": 952,
+  "rules": 9,
+  "local_cases": [
+    {
+      "step": "initialize",
+      "cu": 192,
+      "state": {
+        "limit": 100,
+        "counted": 0,
+        "entries": 0
+      }
+    },
+    {
+      "step": "record 40",
+      "cu": 59,
+      "state": {
+        "limit": 100,
+        "counted": 40,
+        "entries": 1
+      }
+    },
+    {
+      "step": "record 30",
+      "cu": 59,
+      "state": {
+        "limit": 100,
+        "counted": 70,
+        "entries": 2
+      }
+    },
+    {
+      "step": "record 20",
+      "cu": 59,
+      "state": {
+        "limit": 100,
+        "counted": 90,
+        "entries": 3
+      }
+    },
+    {
+      "step": "record 10",
+      "cu": 59,
+      "state": {
+        "limit": 100,
+        "counted": 100,
+        "entries": 4
+      }
+    }
+  ]
+}

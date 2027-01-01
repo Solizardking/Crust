@@ -1,0 +1,110 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "epoch_weights",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "open",
+      "discriminator": [
+        228,
+        220,
+        155,
+        71,
+        199,
+        189,
+        60,
+        45
+      ],
+      "accounts": [
+        {
+          "name": "summary",
+          "writable": true,
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "limit",
+          "type": "u64"
+        }
+      ]
+    },
+    {
+      "name": "record",
+      "discriminator": [
+        222,
+        57,
+        201,
+        216,
+        199,
+        90,
+        247,
+        136
+      ],
+      "accounts": [
+        {
+          "name": "summary",
+          "writable": true
+        }
+      ],
+      "args": [
+        {
+          "name": "weight",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "WeightSummary",
+      "discriminator": [
+        99,
+        37,
+        200,
+        128,
+        180,
+        184,
+        59,
+        245
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "WeightSummary",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "limit",
+            "type": "u64"
+          },
+          {
+            "name": "counted",
+            "type": "u64"
+          },
+          {
+            "name": "entries",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: weight > 0"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: weight <= summary.limit - summary.counted"
+    }
+  ]
+}
