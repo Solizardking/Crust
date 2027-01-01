@@ -38,6 +38,8 @@ other bytes, by the author, or accepted by the reviewer. The page shows green fo
 
 `site/factory.json` is the list for the page. `docs/factory-lines.json` holds the words about the seven lines. After you change it, run `python3 tools/factory.py list`.
 
+[Who checked which program](factory-coverage.md) is one table of all 25.
+
 ## For a reviewer
 
 1. Use your own machine. Run `make` for one program or all of them.

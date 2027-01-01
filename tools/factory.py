@@ -209,8 +209,26 @@ def write(names):
     relist()
 
 
+def coverage(manifests):
+    """Who checked what, one row for each program. A reviewer has a row only with an accepted receipt."""
+    revision = json.loads(CATALOG.read_text())["evidence_revision"]
+    repeated = sum(m["stations"]["review"]["fact"] == "repeated_by_someone_else" for m in manifests.values())
+    out = ["# Who checked which program", "", "Written by `python3 tools/factory.py list`. Do not edit it.", "",
+           f"Revision of the sources: `{revision}`. The author ran all of it on one Linux x86-64 machine. **Repeated by somebody else: {repeated} of {len(manifests)}.** Nothing was run on ARM64 yet, and no program was audited.", "",
+           "A result of somebody else gets in only after a maintainer accepted its receipt. A receipt that does not match stays visible in the discussion where it was sent, and is not counted here.", "",
+           "| Program | Bytes of the program | Rules proved on them | Calls beside a second model | Repeated by |", "|---|---|---|---|---|"]
+    for name, m in manifests.items():
+        at = m["stations"]
+        replay = f"{at['replay']['calls']:,}, {at['replay']['different']} different" if at["replay"]["fact"] == "checked_by_author" else "not run: no second model"
+        by = "; ".join(f"[{r['by']}]({r['url']}), {r['where']}" for r in at["review"]["receipts"]) or "nobody yet"
+        out.append(f"| `{name}` | `{at['build']['elf_sha256'][:16]}` | {at['verification']['proved']} of {at['verification']['stated']} | {replay} | {by} |")
+    return ("\n".join(out) + "\n").encode()
+
+
 def relist():
-    (ROOT / "site/factory.json").write_bytes(dump(index({n: json.loads((SITE / f"{n}.json").read_text()) for n in rows()})))
+    manifests = {n: json.loads((SITE / f"{n}.json").read_text()) for n in rows()}
+    (ROOT / "site/factory.json").write_bytes(dump(index(manifests)))
+    (ROOT / "docs/factory-coverage.md").write_bytes(coverage(manifests))
 
 
 def verify():
@@ -230,6 +248,8 @@ def verify():
                 raise ValueError(f"{name}: {file} has changed since. Run: python3 tools/factory.py write")
     if {p.name.split(".")[0] for p in SITE.iterdir()} != set(listed) or (ROOT / "site/factory.json").read_bytes() != dump(index(manifests)):
         raise ValueError("site/factory.json is not the list of these manifests")
+    if (ROOT / "docs/factory-coverage.md").read_bytes() != coverage(manifests):
+        raise ValueError("docs/factory-coverage.md is not the table of these manifests")
     return manifests
 
 
