@@ -48,10 +48,13 @@ raw="runner/raw/target/release/arena_litesvm0184"
 anchor="runner/anchor/target/release/anchor_litesvm0184"
 sha256sum "$raw" "$anchor"
 
-echo "== rebuild the optimized Crust ELF from source"
+echo "== rebuild the current Crust ELF from source"
 (cd "$root" && ./crust build native/examples/arena_amm.crust --target sbpf-arena-amm \
-  --out "$out/crust_optimized_rebuilt.so" > /dev/null)
-cmp "$out/crust_optimized_rebuilt.so" artifacts/crust_optimized_amm.so
+  --out "$out/crust_current_rebuilt.so" > /dev/null)
+# The matched receipt below replays the frozen #674 optimized ELF. Later
+# compiler follow-ups emit a different image; that image is gated by
+# benchmarks/amm-arena/replay.py, not by this historical receipt.
+sha256sum "$out/crust_current_rebuilt.so" artifacts/crust_optimized_amm.so
 
 echo "== matched replay"
 mkdir -p "$out/lanes"
@@ -64,7 +67,7 @@ replay() { # runner, label, elf
     exit 1
   fi
 }
-replay "$raw" crust_optimized "$out/crust_optimized_rebuilt.so"
+replay "$raw" crust_optimized artifacts/crust_optimized_amm.so
 replay "$raw" crust_baseline_646 artifacts/crust_baseline_646_amm.so
 replay "$raw" rattle_35110d3c artifacts/rattle_35110d3c_amm.so
 replay "$raw" rattle_f3051535 artifacts/rattle_f3051535_amm.so

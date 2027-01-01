@@ -8,7 +8,10 @@ u64 quotient is accepted.  Two lowerings are emitted:
   a hi == 0 fast path, then a normalized two-digit (base 2^32) long division
   with the standard quotient-digit correction (Knuth D, as in Hacker's
   Delight ``divlu``).  Loop free except for the bounded digit correction,
-  which runs at most twice per digit.
+  which runs at most twice per digit.  ``emit_div_u128`` is the same divider
+  starting from a precomputed ``(hi, lo)`` product.
+* ``emit_muldiv_tiered``: optional base-2^20 Tier 1, then one 128-bit product,
+  the ``2^64 mod d`` Tier 2 identity, then Knuth D on that same product.
 * the Claim small-divisor path.  When 0 < a <= d < 2^42 the quotient is exact
   with three u64 divisions:  b = bq*d + br, a = ah*2^21 + al, and
   floor(a*b/d) = a*bq + floor(ah*br/d)*2^21
@@ -37,9 +40,10 @@ LDX, LDXB, STX, ST = 0x79, 0x71, 0x7b, 0x7a
 ADD, ADDI, SUB, MUL, DIV, MOD = 0x0f, 0x07, 0x1f, 0x2f, 0x3f, 0x9f
 OR, AND, ANDI, LSH, LSHI, RSH, RSHI = 0x4f, 0x5f, 0x57, 0x6f, 0x67, 0x7f, 0x77
 MOV, MOVI = 0xbf, 0xb7
-JA, JEQI, JNEI, JNE, JGT, JGTI, JGE, JLTI = 0x05, 0x15, 0x55, 0x5d, 0x2d, 0x25, 0x3d, 0xa5
+JA, JEQI, JNEI, JNE, JGT, JGTI, JGE, JLT, JLTI = 0x05, 0x15, 0x55, 0x5d, 0x2d, 0x25, 0x3d, 0xad, 0xa5
 JSLTI = 0xc5
 EXIT = 0x95
+MULI, DIVI, MODI = 0x27, 0x37, 0x97
 
 
 class Asm:
@@ -149,15 +153,10 @@ def emit_knuth_fn(asm, name):
     asm.op(EXIT)
 
 
-def emit_muldiv(asm, reject, slot=-8, knuth=None, short=False, nonzero=False):
-    """General helper: r6 = floor(r6 * r7 / r8).  Jumps to ``reject`` if
-    r8 == 0 or the quotient exceeds u64.  Clobbers r0 and r2-r9 and the stack
-    word at r10+slot; r1 is preserved.  Falls through on success."""
-    op, jmp = asm.op, asm.jmp
-    done, wide, top = asm.fresh("md.done"), asm.fresh("md.wide"), asm.fresh("md.top")
-    if not nonzero:                                       # else the caller guarantees r8 != 0
-        jmp(JEQI, 8, 0, reject, 0)
-    op(MOVI, 4, i=-1); op(RSHI, 4, i=32)                  # M
+def emit_wide_product(asm):
+    """Schoolbook 64x64->128: r6 * r7 -> hi = r9, lo = r5. Requires M in r4.
+    Clobbers r0, r2, r3, r5-r9. Does not read r8."""
+    op = asm.op
     op(MOV, 2, 6); op(AND, 2, 4); op(MOV, 3, 6); op(RSHI, 3, i=32)   # a0, a1
     op(MOV, 0, 7); op(AND, 0, 4); op(MOV, 9, 7); op(RSHI, 9, i=32)   # b0, b1
     op(MOV, 5, 6); op(MUL, 5, 7)                          # lo
@@ -166,6 +165,16 @@ def emit_muldiv(asm, reject, slot=-8, knuth=None, short=False, nonzero=False):
     op(MOV, 6, 0); op(AND, 6, 4); op(RSHI, 0, i=32)       # w1, w2
     op(MUL, 2, 9); op(ADD, 2, 6); op(RSHI, 2, i=32)       # k2
     op(MUL, 9, 3); op(ADD, 9, 0); op(ADD, 9, 2)           # hi
+
+
+def emit_div_u128(asm, reject, slot=-8, knuth=None, short=False):
+    """Divide a precomputed 128-bit product by r8: hi = r9, lo = r5, M in r4.
+
+    Result in r6. Jumps to ``reject`` if the quotient exceeds u64. Does not
+    recompute the 64x64->128 multiply. Clobbers r0 and r2-r9 and r10+slot.
+    Falls through on success. Caller guarantees r8 != 0."""
+    op, jmp = asm.op, asm.jmp
+    done, wide, top = asm.fresh("md.done"), asm.fresh("md.wide"), asm.fresh("md.top")
     op(MOV, 2, 8)
     jmp(JNEI, 9, 0, wide, 0)
     op(DIV, 5, 2); op(MOV, 6, 5); jmp(JA, 0, 0, done)
@@ -197,6 +206,95 @@ def emit_muldiv(asm, reject, slot=-8, knuth=None, short=False, nonzero=False):
     else:
         op(STX, 10, 0, slot)
         _knuth_tail(asm, lambda r: op(MOV, 6, r), slot)
+    asm.label(done)
+
+
+def emit_muldiv(asm, reject, slot=-8, knuth=None, short=False, nonzero=False):
+    """General helper: r6 = floor(r6 * r7 / r8).  Jumps to ``reject`` if
+    r8 == 0 or the quotient exceeds u64.  Clobbers r0 and r2-r9 and the stack
+    word at r10+slot; r1 is preserved.  Falls through on success."""
+    if not nonzero:                                       # else the caller guarantees r8 != 0
+        asm.jmp(JEQI, 8, 0, reject, 0)
+    asm.op(MOVI, 4, i=-1); asm.op(RSHI, 4, i=32)           # M
+    emit_wide_product(asm)
+    emit_div_u128(asm, reject, slot=slot, knuth=knuth, short=short)
+
+
+def emit_muldiv_tiered(asm, reject, slot=-8, nonzero=False, tier1=True):
+    """Exact 3-tier floor(r6 * r7 / r8) -> r6.
+
+    Tier 1 (optional): ``r6 < 2^40``, ``r8 < 2^43`` and ``r6 <= r8`` — base-2^20
+    three-division quotient, no 128-bit multiply.
+    Tier 2: 64x64->128 product once; if ``hi < floor((2^64-1)/d)`` use the
+    exact ``2^64 mod d`` identity.
+    Tier 3: Knuth D / ``emit_div_u128`` on that same ``(hi, lo)`` pair.
+
+    Jumps to ``reject`` if r8 == 0 or the quotient exceeds u64. Clobbers r0
+    and r2-r9 and stack words at r10-8 through r10-48. r1 is preserved.
+    """
+    op, jmp = asm.op, asm.jmp
+    done = asm.fresh("mt.done")
+    t2 = asm.fresh("mt.t2")
+    t3 = asm.fresh("mt.t3")
+    if not nonzero:
+        jmp(JEQI, 8, 0, reject, 0)
+
+    if tier1:
+        skip1 = asm.fresh("mt.skip1")
+        # Combined bound: r6 < 2^40 and r8 < 2^43, plus r6 <= r8.
+        op(MOV, 0, 8); op(RSHI, 0, i=3); op(OR, 0, 6); op(RSHI, 0, i=40)
+        jmp(JNEI, 0, 0, skip1, 0)
+        jmp(JGT, 6, 8, skip1)
+        # b = bq*d + br, a = ah*2^20 + al. Preserve r1 (ABI input pointer).
+        op(MOV, 4, 7); op(DIV, 4, 8)                     # r4 = bq
+        op(MOV, 2, 7); op(MOD, 2, 8)                     # r2 = br
+        op(MOV, 3, 6); op(RSHI, 3, i=20)                 # r3 = ah
+        op(MUL, 3, 2)                                    # t1 = ah * br
+        op(MOV, 0, 3); op(DIV, 0, 8)                     # q1 = t1 / d
+        op(MOD, 3, 8); op(LSHI, 3, i=20)                 # (t1 % d) << 20
+        op(MUL, 4, 6)                                    # a * bq
+        op(MOV, 5, 6); op(ANDI, 5, i=0xFFFFF); op(MUL, 5, 2)  # al * br
+        op(ADD, 3, 5); op(DIV, 3, 8)                     # q2
+        op(LSHI, 0, i=20); op(ADD, 0, 4); op(ADD, 0, 3)
+        op(MOV, 6, 0)
+        jmp(JA, 0, 0, done)
+        asm.label(skip1)
+
+    # Save a, b, d; compute the 128-bit product once.
+    op(STX, 10, 6, -16)
+    op(STX, 10, 7, -24)
+    op(STX, 10, 8, -40)
+    op(MOVI, 4, i=-1); op(RSHI, 4, i=32)
+    emit_wide_product(asm)
+    op(STX, 10, 5, -32)                                  # lo
+    op(STX, 10, 9, -48)                                  # hi
+    op(LDX, 8, 10, -40)                                  # d
+    jmp(JGE, 9, 8, reject)                               # hi >= d -> q >= 2^64
+    jmp(JNEI, 9, 0, t2, 0)
+    op(MOV, 6, 5); op(DIV, 6, 8)
+    jmp(JA, 0, 0, done)
+
+    asm.label(t2)
+    op(MOVI, 6, i=-1); op(DIV, 6, 8)                     # qb = floor((2^64-1)/d)
+    jmp(JGE, 9, 6, t3)
+    # q = hi*qb + lo/d + (hi*(2^64 - qb*d) + lo%d) / d
+    op(LDX, 5, 10, -32)                                  # lo
+    op(MOV, 2, 6); op(MUL, 2, 8)                         # qb * d
+    op(MOVI, 7, i=0); op(SUB, 7, 2)                      # r24 = 2^64 - qb*d
+    op(MUL, 7, 9)                                        # hi * r24
+    op(MOV, 2, 5); op(MOD, 2, 8); op(ADD, 7, 2)
+    op(DIV, 7, 8)
+    op(MOV, 0, 5); op(DIV, 0, 8)
+    op(MUL, 9, 6); op(ADD, 0, 9); op(ADD, 0, 7)
+    op(MOV, 6, 0)
+    jmp(JA, 0, 0, done)
+
+    asm.label(t3)
+    op(LDX, 9, 10, -48)                                  # hi
+    op(LDX, 5, 10, -32)                                  # lo
+    op(LDX, 8, 10, -40)                                  # d
+    op(MOVI, 4, i=-1); op(RSHI, 4, i=32)
+    emit_div_u128(asm, reject, slot=slot, short=True)
     asm.label(done)
 
 
@@ -321,6 +419,19 @@ def muldiv_probe_image():
     prelude(asm, "reject")
     asm.op(LDX, 6, 1, IX + 16); asm.op(LDX, 7, 1, IX + 24); asm.op(LDX, 8, 1, IX + 32)
     emit_muldiv(asm, "reject")
+    asm.op(ST, 1, 0, OUT, 1); asm.op(STX, 1, 6, OUT + 8)
+    asm.op(MOVI, 0, i=0); asm.op(EXIT)
+    asm.label("reject")
+    asm.op(MOVI, 0, i=1); asm.op(EXIT)
+    return elf(asm.code())
+
+
+def muldiv_tiered_probe_image():
+    """Development probe for the 3-tier lowering; same ABI as ``muldiv_probe_image``."""
+    asm = Asm()
+    prelude(asm, "reject")
+    asm.op(LDX, 6, 1, IX + 16); asm.op(LDX, 7, 1, IX + 24); asm.op(LDX, 8, 1, IX + 32)
+    emit_muldiv_tiered(asm, "reject")
     asm.op(ST, 1, 0, OUT, 1); asm.op(STX, 1, 6, OUT + 8)
     asm.op(MOVI, 0, i=0); asm.op(EXIT)
     asm.label("reject")

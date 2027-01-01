@@ -51,13 +51,17 @@ class Expressions:
     are spilled while compiling siblings and inlined call arguments.
     """
 
-    def __init__(self, asm, functions):
+    def __init__(self, asm, functions, tiered_muldiv=False,
+                 overflow_error="arithmetic_error", muldiv_error="arithmetic_error"):
         self.asm, self.functions = asm, functions
         self.depth = 3  # ABI scratch at -8, -16, -24
         self.r0_loc = None  # the scope location whose value r0 holds
         self.live = {}  # register -> ("mem", base, offset)
         self.clobbering = {}  # function name -> whether it may overwrite r3-r9
         self.arrivals = {}  # label -> cache states recorded at jumps to it
+        self.tiered_muldiv = tiered_muldiv
+        self.overflow_error = overflow_error
+        self.muldiv_error = muldiv_error
 
     def slot(self):
         self.depth += 1
@@ -249,11 +253,16 @@ class Expressions:
                         a.op(LDX, reg, *loc)
                     else:
                         self.load(reg, loc[0], loc[1])
+            if self.tiered_muldiv:
+                a.call("muldiv")
+                a.jmp(JNEI, 5, 0, self.muldiv_error, 0)
+                self.forget()
+                return
             slow_full, done = a.fresh("md.slow"), a.fresh("md.fast.done")
             slow_a, slow_b = a.fresh("md.slowa"), a.fresh("md.slowb")
             fit32 = a.fresh("md.fit32")
             fit64_a, fit64_b = a.fresh("md.fit64a"), a.fresh("md.fit64b")
-            a.jmp(JEQI, 8, 0, "arithmetic_error", 0)
+            a.jmp(JEQI, 8, 0, self.muldiv_error, 0)
             # 32-bit factors: wrapping mul is exact, then one div64.
             a.op(MOV, 0, 6); a.op(OR, 0, 7); a.op(RSHI, 0, i=32)
             a.jmp(JEQI, 0, 0, fit32, 0)
@@ -296,7 +305,7 @@ class Expressions:
             a.label(slow_full)
             _emit_wide_product(a, "full")
             a.label(wide)
-            emit_draft_divide(a, "arithmetic_error", result_reg=0)
+            emit_draft_divide(a, self.muldiv_error, result_reg=0)
             a.label(done)
             self.forget()
             return
@@ -337,7 +346,7 @@ class Expressions:
             self.r0_loc = None
 
     def lower(self, e, scope, active):
-        a, error = self.asm, "arithmetic_error"
+        a, error = self.asm, self.overflow_error
         if isinstance(e, A.Ident):
             if e.name in scope:
                 if self.r0_loc == scope[e.name]:
@@ -570,7 +579,7 @@ class Expressions:
                 self.asm.op(MOV, 0, loc[1])
         else:
             self.load(0, loc[0], loc[1])
-        self.asm.jmp(JLT, 0, right_reg, "arithmetic_error")
+        self.asm.jmp(JLT, 0, right_reg, self.overflow_error)
         self.asm.op(SUB, 0, right_reg)
         return True
 
