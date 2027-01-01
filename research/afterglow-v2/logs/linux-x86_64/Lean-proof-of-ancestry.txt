@@ -1,0 +1,16 @@
+✔ [12/28] Built CrustAncestry.Sha256 (352ms)
+✔ [14/28] Built CrustAncestry.Sha256:c.o (153ms)
+✔ [15/28] Built CrustAncestry.Parent (892ms)
+✔ [17/28] Built CrustAncestry.Checkpoint (303ms)
+✔ [19/28] Built CrustAncestry.Parent:c.o (209ms)
+✔ [20/28] Built CrustAncestry.Checkpoint:c.o (79ms)
+✔ [21/28] Built CrustAncestry (161ms)
+✔ [24/28] Built CrustAncestry:c.o (46ms)
+✔ [25/28] Built Main (232ms)
+✔ [27/28] Built Main:c.o (244ms)
+✔ [28/28] Built «crust-ancestry-check»:exe (171ms)
+Build completed successfully (28 jobs).
+39 theorems, axioms within [propext, Classical.choice, Quot.sound]
+'CrustAncestry.accept_sound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'CrustAncestry.block_names' depends on axioms: [propext, Quot.sound]
+'CrustAncestry.checker_sound' depends on axioms: [propext, Classical.choice, Quot.sound]

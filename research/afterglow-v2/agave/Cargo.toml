@@ -1,0 +1,15 @@
+[package]
+name = "crust-ancestry-reference"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+agave-shred-wire-format = { version = "=4.5.2", features = ["agave-unstable-api"] }
+hex = "0.4"
+solana-hash = "4"
+solana-sha256-hasher = { version = "3", features = ["sha2"] }
+static_assertions = "1"
+
+[workspace]
