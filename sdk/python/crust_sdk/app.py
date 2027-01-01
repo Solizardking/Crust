@@ -69,7 +69,7 @@ class App:
         self._fields = {t["name"]: [(f["name"], f["type"]) for f in t["type"]["fields"]] for t in idl["types"]}
 
     def instruction(self, name: str, accounts: dict[str, str], args: dict | None = None) -> Instruction:
-        """Fixed programs and the vault authority are filled in. Everything else must be given, and nothing extra."""
+        """Fixed programs, the vault authority and the accounts for `mark` are filled in. Everything else must be given, and nothing extra."""
         ins, args, given = _find(self._instructions, name, "instruction"), args or {}, dict(accounts)
         metas, own = [], []
         for a in ins["accounts"]:
@@ -78,11 +78,8 @@ class App:
                 if key != a["address"]:
                     raise ValueError(f"{name}: {a['name']} is always {a['address']}")
             elif "pda" in a:
-                holder = a["pda"]["seeds"][0]["path"]
-                if holder not in accounts:
-                    raise ValueError(f"{name}: missing account {holder}")
                 own.append(a["name"])
-                key = self.authority(accounts[holder])
+                key = self._derived(*(self._seed(name, seed, ins, accounts, args) for seed in a["pda"]["seeds"]))
                 if given.pop(a["name"], key) != key:
                     raise ValueError(f"{name}: {a['name']} must be {key}")
             elif a["name"] in given:
@@ -118,10 +115,24 @@ class App:
 
     def authority(self, holder: str) -> str:
         """The address that owns the token vaults of ``holder``. Only the program can approve its transfers."""
+        return self._derived(address_bytes(holder))
+
+    @staticmethod
+    def _seed(name, seed, ins, accounts, args) -> bytes:
+        """One part of a derived address, as the IDL describes it: an account, fixed bytes, or a value sent along."""
+        if seed["kind"] == "const":
+            return bytes(seed["value"])
+        given, what = (accounts, "account") if seed["kind"] == "account" else (args, "value") if seed["kind"] == "arg" else ({}, "seed")
+        if seed["path"] not in given:
+            raise ValueError(f"{name}: missing {what} {seed['path']}")
+        kind = next(a["type"] for a in ins["args"] if a["name"] == seed["path"]) if what == "value" else "pubkey"
+        return _encode(seed["path"], kind, given[seed["path"]])
+
+    def _derived(self, *seeds: bytes) -> str:
         p = 2**255 - 19
         d = -121665 * pow(121666, -1, p) % p
         for bump in range(255, -1, -1):
-            raw = hashlib.sha256(address_bytes(holder) + bytes([bump]) + address_bytes(self.program_id)
+            raw = hashlib.sha256(b"".join(seeds) + bytes([bump]) + address_bytes(self.program_id)
                                  + b"ProgramDerivedAddress").digest()
             y = int.from_bytes(raw, "little") & (1 << 255) - 1
             square = (y * y - 1) * pow(d * y * y + 1, -1, p) % p

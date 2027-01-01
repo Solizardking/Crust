@@ -13,7 +13,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 sys.path[0:0] = [str(HERE), str(HERE / "examples")]
 VECTORS = HERE.parent / "vectors"
-EXAMPLES = {"payments": "Deal", "token_accounting": "Deal", "agent_policy": "Budget"}
+EXAMPLES = {"payments": "Deal", "token_accounting": "Deal", "agent_policy": "Budget", "invoices": "Fund"}
 
 
 def vector(example: str) -> dict:
@@ -28,7 +28,7 @@ def vector(example: str) -> dict:
                 "name": names[i.data[:8]] if ours else "create", "program_id": i.program_id, "data": i.data.hex(),
                 "accounts": [{"address": a.address, "signer": a.signer, "writable": a.writable} for a in i.accounts],
                 "code": (result.code or 0) if ours else None, "error": result.error if ours else None})
-    holder = vm.address({"payments": "deal", "token_accounting": "deal", "agent_policy": "budget"}[example])
+    holder = vm.address({"payments": "deal", "token_accounting": "deal", "agent_policy": "budget", "invoices": "fund"}[example])
     fields = {name: str(n + 1) if typ == "u64" else vm.address(name) for n, (name, typ) in enumerate(app._fields[account])}
     raw = app._tags[account] + b"".join(int(v).to_bytes(8, "little") if v.isdigit() else _raw(v) for v in fields.values())
     return {"schema": "crust/sdk-vector/v1", "example": example, "program_id": app.program_id, "idl": app.idl,
