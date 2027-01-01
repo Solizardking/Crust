@@ -1,0 +1,18 @@
+{
+ "schema": "crust/client-lookup-recording/v1",
+ "genesis": "EtWTRABZaYq6iMfeYKouRu166VU2xqa1wcaWoxPkrZBG",
+ "server": "https://api.devnet.solana.com",
+ "taken_unix": 1798819412,
+ "asset": {
+  "slot": 539524015,
+  "account": {
+   "owner": "CoREENxT6tW1HoK8ypY1SxRMZTcVPm7R94rH4PZNhX7d",
+   "data": "AWbyy2lVkWN8Z7BQx27nskLwmnG5cgku1IN2hpIomOHrAWbyy2lVkWN8Z7BQx27nskLwmnG5cgku1IN2hpIomOHrMAAAAFByb29mIFBhc3Nwb3J0OiBEZWJpdCBjaGVjaywgZXhhY3QgYnl0ZXMgaW4gTGVhbl8AAABodHRwczovL2NydXN0LnRyYWRlL2NhcmRzLzUwZjJlZmFlNjM4YWVjMjJlNThmZjc3YjcwM2FmMTYyOTUyM2RlMjYyYTcyYWJkOTc2NWM3YjcyOTU0MzYzZTcuanNvbgA="
+  }
+ },
+ "transaction": {
+  "slot": 539262707,
+  "bytes": "AujpO8IVpWUFy+D+74HTKRgCLFZVQZ4PL9tqGEy0qMrouaLKHRJV6tNsgtbLsO2xP3AjzEcEgIVd7WHA6SWqfQ2kzT7xqoZDd7DAEOh+NrSsKr0KUGLH4XkkbpFG/PZn3cF/F+7qYdoLkwV4EMexwca1HWZG+UyCQoqqX/kTrs4MAgADBWbyy2lVkWN8Z7BQx27nskLwmnG5cgku1IN2hpIomOHr5azDGm7eo77ijLjJVyLcKGmJO7IszFtDB1alizNLB40DBkZv5SEXMv/srbpyw5vnvIzlu8X3EmssQ5s6QAAAAK9UqxC9l6VCoJ73s5iJ3QzTlKTM6d+mzcl+vi0jW6dIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAC21as3dEReW+aLshbR5KlCbaV9G8eXtD2bizQ21FnMigICAAUCYOoAAAMIAQMDAAMDBAOeAQAAMAAAAFByb29mIFBhc3Nwb3J0OiBEZWJpdCBjaGVjaywgZXhhY3QgYnl0ZXMgaW4gTGVhbl8AAABodHRwczovL2NydXN0LnRyYWRlL2NhcmRzLzUwZjJlZmFlNjM4YWVjMjJlNThmZjc3YjcwM2FmMTYyOTUyM2RlMjYyYTcyYWJkOTc2NWM3YjcyOTU0MzYzZTcuanNvbgEAAAAA",
+  "error": null
+ }
+}

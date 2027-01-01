@@ -8,6 +8,7 @@ import tempfile
 import unittest
 
 import look
+import lookup
 
 HERE = Path(__file__).resolve().parent
 RAW = (HERE / "recording.json").read_bytes()
@@ -109,6 +110,32 @@ class Compared(unittest.TestCase):
             self.assertLessEqual(set(kinds), {"Token account", "Token mint", "Token-2022 account", "Token-2022 mint"})       # a difference would have a name of its own
             self.assertIn(f"| {name.capitalize()} | {sum(kinds.values()):,} | 0 |", page)
             self.assertEqual(sum(got["compared"].values()), got["asked"])
+
+
+class Lookup(unittest.TestCase):
+    """One asset and the transaction that made it, against the receipt of another day."""
+    def setUp(self):
+        self.raw, self.known = (HERE / "lookup.json").read_bytes(), lookup.KNOWN.read_bytes()
+        self.taken = json.loads(self.raw)
+
+    def words(self, taken):
+        got = lookup.check(json.dumps(taken).encode(), self.known)
+        self.assertFalse(got["final"])
+        return [r["status"] for r in got["rows"]]
+
+    def test_both_are_what_the_receipt_says(self):
+        self.assertEqual(lookup.check(self.raw, self.known), json.loads((HERE / "lookup-receipt.json").read_text()))
+        self.assertEqual(self.words(self.taken), ["recomputed", "recomputed", "observed", "unsupported"])
+
+    def test_a_changed_answer_is_refused_and_a_missing_one_is_not_a_no(self):
+        flipped = lambda text: base64_of(bytes([*look.base64.b64decode(text)[:-1], look.base64.b64decode(text)[-1] ^ 1]))
+        self.taken["asset"]["account"]["data"] = flipped(self.taken["asset"]["account"]["data"])
+        self.taken["transaction"]["bytes"] = flipped(self.taken["transaction"]["bytes"])
+        self.assertEqual(self.words(self.taken), ["refused", "refused", "observed", "unsupported"])
+        self.taken["asset"]["account"] = self.taken["transaction"] = None
+        self.assertEqual(self.words(self.taken), ["unsupported"] * 3)
+        self.taken["genesis"] = look.GENESIS[look.MAINNET]
+        self.assertRaises(SystemExit, self.words, self.taken)
 
 
 class Proof(unittest.TestCase):

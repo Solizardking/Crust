@@ -45,6 +45,19 @@ The totals are in `compare-mainnet.json` and `compare-devnet.json`.
 
 Extensions such as `TransferHook` or `ConfidentialTransferMint` are named but not read. We compare how many there are, not what is in them. One server gave both readings, so this tests our decoder and not the server.
 
+## Two lookups against an older receipt
+
+`lookup.py` asks for one asset and for the transaction that made it: our first Proof Passport card on Devnet. It compares both with the [receipt](../../passport-nft/evidence/devnet-mint.json) from the day before.
+
+| Asked on January 1, 2027 | Answer |
+|---|---|
+| The asset today | recomputed: the same bytes and the same program as in the receipt |
+| The transaction | recomputed: the same bytes as in the receipt, and both signatures are valid |
+| Its slot and result | observed: only the server says it |
+| Finality | unsupported |
+
+If the server has nothing, the answer is "unsupported", not "it does not exist".
+
 ## Repeat it
 
 ```bash
@@ -52,6 +65,7 @@ python3 -m pip install solders==0.29.0
 cd research/crust-client/look
 python3 look.py check recording.json | cmp - receipt.json
 python3 look.py screen recording.json
+python3 lookup.py check lookup.json | cmp - lookup-receipt.json
 python3 -m unittest test_look
 ```
 
