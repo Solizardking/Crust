@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Crust claim options — offline preview</title>
+<style>
+:root{color-scheme:dark;--bg:#101019;--card:#1b1b26;--text:#f2f2f4;--muted:#bfc0cb;--accent:#ff9857;--line:#77778a}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,sans-serif}main{max-width:48rem;margin:auto;padding:2rem 1rem;overflow-wrap:anywhere}h1{font-size:clamp(1.9rem,5vw,3rem);line-height:1.25}fieldset,section{background:var(--card);border:1px solid var(--line);border-radius:1rem;padding:1rem 1.25rem;margin:1rem 0}fieldset{min-inline-size:0}legend{font-weight:700;padding:0 .4rem}label{display:block;padding:.6rem;cursor:pointer}label:has(input:disabled){cursor:default}input{accent-color:var(--accent)}strong,.badge{color:var(--accent)}.badge{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.8rem}.muted{color:var(--muted)}:focus-visible{outline:3px solid var(--accent);outline-offset:4px}
+</style>
+</head>
+<body><main>
+<p class="badge">Crust · offline design preview · not a claim form</p>
+<h1>Choose a payout option</h1>
+<p>This mockup illustrates how a future Base USDC option might appear. It cannot submit a claim, collect an address or initiate any payment.</p>
+<fieldset><legend>Existing payout options</legend>
+<label><input type="radio" name="preview-option" checked> Solana · SOL</label>
+<label><input type="radio" name="preview-option"> Solana · USDC equivalent</label>
+<p class="muted">Availability depends on the official claim window and eligibility.</p>
+</fieldset>
+<section aria-labelledby="proposed"><h2 id="proposed">Proposed additional option</h2>
+<p><strong>Base · USDC equivalent — not available</strong></p>
+<label><input type="radio" disabled name="preview-option"> Base · USDC equivalent (unavailable)</label>
+<p>Base support requires separate owner approval, eligibility review and a network-aware payout record. Existing accepted rewards and approved addresses remain unchanged.</p></section>
+<section aria-labelledby="privacy"><h2 id="privacy">Protect your claim</h2><p>Never post payout addresses in GitHub comments, send them by DM, share private keys or seed phrases, or pay a fee to unlock a bounty. Use the official claim portal only when your claim window opens.</p></section>
+<p class="muted">No real addresses, authentication, wallet connection, transaction controls, JavaScript, API calls or external assets are present.</p>
+</main></body></html>
