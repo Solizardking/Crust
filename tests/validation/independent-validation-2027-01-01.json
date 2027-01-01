@@ -1,0 +1,57 @@
+{
+  "schema": "crust/independent-validation/v1",
+  "date": "2027-01-01",
+  "repository": "Solizardking/Crust",
+  "pull_request": 1436,
+  "tested_head": "9162cd4cb385a30c1b0e273b5f18d8cb50fd4094",
+  "status": "focused-independent-validation",
+  "browser": {
+    "command": "python -m unittest -v tests.test_creator_spotlight_browser",
+    "playwright": "1.66.1",
+    "browser": "installed Google Chrome channel",
+    "tests": 16,
+    "passed": 16,
+    "failed": 0,
+    "errors": 0,
+    "seconds": 25.979
+  },
+  "selected_release_tests": {
+    "classes": [
+      "AcceptanceTest",
+      "InstallerTest",
+      "CommandTest"
+    ],
+    "python": "3.12 in Linux container",
+    "tests": 10,
+    "passed": 9,
+    "skipped": 1,
+    "failed": 0,
+    "skip_reason": "test_a_receipt_from_the_command_line requires z3-solver; Z3 was not installed in that container",
+    "archive_test_included": false,
+    "full_module_claim": false
+  },
+  "focused_commands": [
+    {
+      "command": "python scripts/acceptance.py pins",
+      "result": "PASS",
+      "detail": "Z3 5.5.0 pin scan found 55 references and verified lock hashes"
+    },
+    {
+      "command": "python scripts/acceptance.py installer (Linux)",
+      "result": "PASS"
+    },
+    {
+      "command": "InstallerTest",
+      "result": "PASS",
+      "passed": 2,
+      "failed": 0
+    }
+  ],
+  "not_run": [
+    "ArchiveTest.test_the_archive_is_repeatable_and_its_manifest_is_right",
+    "full repository-wide unit suite",
+    "Z3-backed receipt CLI test (skipped)"
+  ],
+  "hosted_ci": "not passed or confirmed; upstream and fork runs produced no jobs under the billing restriction",
+  "approval": "not a maintainer review or acceptance"
+}
