@@ -32,9 +32,25 @@ def b58(text: str) -> str:
     return "1" * (len(raw) - len(raw.lstrip(b"\0"))) + out
 
 
+def double(log: dict[str, Any]) -> dict[int, list[int]]:
+    """Per validator the slots where its votes contradict each other: two blocks, a block and a skip, or a finalize
+    vote together with a skip or a fallback vote. A vote repeated word for word is no contradiction."""
+    cast: dict[tuple[int, int], set[tuple[str, Any]]] = {}
+    for kind, node, *rest in log["events"]:
+        if kind != "x":
+            cast.setdefault((node, rest[0]), set()).add((kind, rest[1]))
+    out: dict[int, list[int]] = {}
+    for (node, slot), votes in sorted(cast.items()):
+        kinds = {k for k, _ in votes}
+        if sum(k in "ns" for k, _ in votes) > 1 or ("F" in kinds and kinds & set("sNS")):
+            out.setdefault(node, []).append(slot)
+    return out
+
+
 def read(text: str) -> dict[str, Any]:
     """Nodes, blocks, votes, final blocks and phases of a log."""
-    nodes = {m[2]: int(m[1]) for m in re.finditer(r"CRUST node (\d+) (\w+)", text)}
+    found = list(re.finditer(r"CRUST node (\d+) (\w+)(?: stake (\d+))?( forgets)?", text))
+    nodes = {m[2]: int(m[1]) for m in found}
     blocks: dict[tuple[int, str], tuple[int, str]] = {}
     events: list[tuple[Any, ...]] = []
     final: dict[tuple[int, str], set[tuple[int, bool]]] = {}
@@ -59,15 +75,15 @@ def read(text: str) -> dict[str, Any]:
                     break
             else:
                 raise SystemExit(f"a vote of another form: {said}")
-    return {"nodes": nodes, "blocks": blocks, "events": events, "final": final}
+    return {"nodes": nodes, "stakes": [int(m[3] or 1) for m in found], "forgets": [int(m[1]) for m in found if m[4]], "blocks": blocks, "events": events, "final": final}
 
 
-def trace(log: dict[str, Any]) -> tuple[str, list[tuple[int, str]]]:
-    """The trace, and the block that each number in it stands for."""
+def trace(log: dict[str, Any], faulty: list[int]) -> tuple[str, list[tuple[int, str]]]:
+    """The trace, and the block that each number in it stands for. `faulty` validators may do anything."""
     order: list[tuple[int, str]] = [(0, "genesis"), *sorted(k for k in log["blocks"] if k[0] > 0)]
     at = {key: i for i, key in enumerate(order)}
     n = len(log["nodes"])
-    lines = ["crust/votor-trace/v1", f"voters {n}", "faulty", "table" + " 1" * n, "block 0 0"]
+    lines = ["crust/votor-trace/v1", f"voters {n}", " ".join(["faulty", *map(str, faulty)]), "table " + " ".join(map(str, log["stakes"])), "block 0 0"]
     for key in order[1:]:
         parent = log["blocks"][key]
         lines.append(f"block {key[0]} {0 if parent[0] == 0 else at[parent]}")
@@ -87,7 +103,8 @@ def trace(log: dict[str, Any]) -> tuple[str, list[tuple[int, str]]]:
 
 
 def main() -> None:
-    text, _ = trace(read(Path(sys.argv[1]).read_text()))
+    log = read(Path(sys.argv[1]).read_text())
+    text, _ = trace(log, log["forgets"])
     Path(sys.argv[2]).write_text(text)
 
 

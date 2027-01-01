@@ -1,0 +1,170 @@
+{
+ "result": "PASS",
+ "problems": [],
+ "validators": 5,
+ "genesis_hash": "DDBFxFtpcLzq4yFGXeSbHiqsKPvuxCjq6EgoBbRKdywT",
+ "votes": {
+  "replayed_by_the_proved_checker": 1917,
+  "n": 926,
+  "F": 764,
+  "s": 181,
+  "N": 37,
+  "S": 9
+ },
+ "checker": {
+  "verdict": "accepted",
+  "events": 42113,
+  "votes": 1917,
+  "under_20_percent_faulty": true,
+  "one_chain": true,
+  "two_final_in_a_slot": false
+ },
+ "blocks": {
+  "in_ledgers": 210,
+  "same_as_in_the_log": 208,
+  "final_by_the_votes": 187,
+  "final_in_the_log": 187,
+  "skipped_slots": 34,
+  "slots_known_final_only_as_a_parent": [
+   89,
+   90,
+   91,
+   112,
+   113,
+   114,
+   115,
+   206
+  ]
+ },
+ "certificates": {
+  "verified": 180,
+  "fast": 142,
+  "slow": 38,
+  "signers": [
+   3,
+   4,
+   5
+  ],
+  "signatures_also_in_the_log": 831
+ },
+ "chain": {
+  "from": 4,
+  "to": 228,
+  "links": 193
+ },
+ "phases": [
+  {
+   "phase": "start",
+   "votes": {
+    "n": 0,
+    "F": 0,
+    "s": 0,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 0,
+   "final_slow": 0
+  },
+  {
+   "phase": "all",
+   "votes": {
+    "n": 113,
+    "F": 90,
+    "s": 3,
+    "N": 3,
+    "S": 0
+   },
+   "final_fast": 81,
+   "final_slow": 27
+  },
+  {
+   "phase": "uneven",
+   "votes": {
+    "n": 243,
+    "F": 216,
+    "s": 18,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 80,
+   "final_slow": 181
+  },
+  {
+   "phase": "kills",
+   "votes": {
+    "n": 267,
+    "F": 209,
+    "s": 86,
+    "N": 16,
+    "S": 2
+   },
+   "final_fast": 168,
+   "final_slow": 92
+  },
+  {
+   "phase": "outage",
+   "votes": {
+    "n": 99,
+    "F": 87,
+    "s": 26,
+    "N": 5,
+    "S": 1
+   },
+   "final_fast": 73,
+   "final_slow": 47
+  },
+  {
+   "phase": "forgets",
+   "votes": {
+    "n": 204,
+    "F": 162,
+    "s": 48,
+    "N": 13,
+    "S": 6
+   },
+   "final_fast": 138,
+   "final_slow": 68
+  }
+ ],
+ "changed_traces_refused": {
+  "the same notarize vote twice": "the node program refuses this vote",
+  "skip after notarize": "the node program refuses this vote",
+  "finalize a slot without a vote for it": "the node program refuses this vote",
+  "fallback skip without a reason": "the node program refuses this vote",
+  "finalize before notarize": "the node program refuses this vote",
+  "a block out of its chain": "the node program refuses this vote"
+ },
+ "public_network": false,
+ "voting_authorized": false,
+ "stress": {
+  "stake_percent": [
+   30,
+   25,
+   18,
+   15,
+   12
+  ],
+  "forgetful_validator": [
+   3
+  ],
+  "slots_with_contradicting_votes": {
+   "3": [
+    181,
+    193,
+    205,
+    217,
+    218,
+    219
+   ]
+  },
+  "if_it_had_to_keep_the_rules": {
+   "verdict": "refused",
+   "line": "s 3 181",
+   "why": "the node program refuses this vote"
+  },
+  "killed_with_sigkill": 31,
+  "started_again": 26,
+  "votes_restored_from_disk_and_sent_again": 61,
+  "final_slots_on_the_small_side_of_the_cut": "[24, 24] then [24, 24]"
+ }
+}

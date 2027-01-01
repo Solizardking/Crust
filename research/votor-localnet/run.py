@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Starts the four validators on a loopback device and nothing else.
+"""Starts the test validators on a loopback device and nothing else.
 
-    unshare -rn python3 run.py NODE_PROGRAM NEW_FOLDER [SLOTS_PER_PHASE]
+    unshare -rn python3 run.py NODE_PROGRAM NEW_FOLDER [ARGUMENTS OF THE PROGRAM]
 
 It refuses to start if there is any other device. The folder gets the log, the ledgers and run.json.
 """
@@ -33,8 +33,11 @@ resource.setrlimit(resource.RLIMIT_NOFILE, (hard, hard))
 env = {"FARF_DIR": str((folder / "farf").resolve()), "HOME": str((folder / "home").resolve()), "TMPDIR": str((folder / "tmp").resolve()), "PATH": os.environ["PATH"]}
 start = time.monotonic()
 with (folder / "log.txt").open("w") as log:
-    code = subprocess.run([program, *sys.argv[3:4]], stdout=log, stderr=subprocess.STDOUT, env=env, cwd=folder, timeout=420).returncode
+    code = subprocess.run([program, *sys.argv[3:]], stdout=log, stderr=subprocess.STDOUT, env=env, cwd=folder, timeout=1200).returncode
 seconds = time.monotonic() - start
+if others := sorted(folder.glob("node-*.log")):             # one log per process: put them in the order of time
+    text = (folder / "log.txt").read_text() + "".join(f.read_text(errors="replace") + "\n" for f in others)
+    (folder / "log.txt").write_text("".join(x + "\n" for x in sorted((x for x in text.splitlines() if re.match(r"\[20[\d:TZ.-]+ ", x)), key=lambda x: x.split(" ", 1)[0])))
 raw = (folder / "log.txt").read_bytes()
 # Agave names a test ledger after its own source file, so the ledgers land next to that file. They move here.
 for m in re.finditer(r"CRUST node (\d+) \w+ ledger (\S+)", raw.decode()):

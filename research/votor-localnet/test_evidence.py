@@ -14,6 +14,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 RUNS = sorted((HERE / "evidence").glob("run-*"))
+HARD = sorted((HERE / "evidence").glob("crash-*"))
 NAMES = ("votor", "agave", "lean", "agave-tree", "lean-chain")
 TOOLS = os.environ.get("CRUST_VOTOR_TOOLS", "").split()
 
@@ -26,26 +27,26 @@ def judge(folder):
 @unittest.skipUnless(len(TOOLS) == 5, "needs the five programs in CRUST_VOTOR_TOOLS")
 class Evidence(unittest.TestCase):
     def test_recorded_runs(self):
-        for run in RUNS:
+        for run in RUNS + HARD:
             with self.subTest(run=run.name):
                 done = judge(run)
                 self.assertEqual(done.returncode, 0, done.stderr)
                 self.assertEqual(json.loads(done.stdout), json.loads((run / "result.json").read_text()))
 
-    def damaged(self, change):
+    def damaged(self, change, run=RUNS[0]):
         with tempfile.TemporaryDirectory() as t:
             copy = Path(t) / "run"
-            shutil.copytree(RUNS[0], copy)
+            shutil.copytree(run, copy)
             change(copy)
             done = judge(copy)
             self.assertNotEqual(done.returncode, 0)
             return done.stdout + done.stderr
 
-    def log(self, change):
+    def log(self, change, source=RUNS[0]):
         def run(folder):
             file = folder / "log.txt.xz"
             file.write_bytes(lzma.compress(change(lzma.decompress(file.read_bytes()).decode().splitlines(True)).encode()))
-        return self.damaged(run)
+        return self.damaged(run, source)
 
     def certificate(self, change):
         def run(folder):
@@ -68,6 +69,17 @@ class Evidence(unittest.TestCase):
             lines[a] = lines[a].rsplit(" ", 1)[0] + " " + lines[b].rsplit(" ", 1)[1]
             return "".join(lines)
         self.log(swap)
+
+    def test_double_votes_of_a_validator_that_must_not(self):
+        said = self.log(lambda lines: "".join(lines).replace(" forgets\n", "\n"), HARD[0])
+        self.assertIn("the proved checker refuses the trace", said)
+
+    def test_another_validator_is_the_forgetful_one(self):
+        self.log(lambda lines: "".join(lines).replace(" forgets\n", "\n").replace(" stake 12\n", " stake 12 forgets\n"), HARD[0])
+
+    def test_another_stake(self):
+        said = self.log(lambda lines: "".join(lines).replace(" stake 25\n", " stake 26\n"), HARD[0])
+        self.assertIn("the stake in the log is not the stake in genesis", said)
 
     def test_another_slot(self):
         self.certificate(lambda c: c.update(slot=c["slot"] + 1))
