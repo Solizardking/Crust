@@ -35,7 +35,9 @@ Nothing here is published, and nobody was invited. Every number comes from
 
 ## The Crust Proof Challenge, a proposal
 
-Free and voluntary. No prize, no token, no promise.
+Free and voluntary. No prize, no token, no promise. It does not replace the Independent Replay Challenge that the owner
+opened on [#1453](https://github.com/Solizardking/Crust/pull/1453) (with a form for results in
+[#1455](https://github.com/Solizardking/Crust/pull/1455)). That one repeats our 25 programs. This one would be about your own.
 
 1. Bring a small program that is yours and open source.
 2. Write one rule in it that matters, in one sentence and in Crust.
