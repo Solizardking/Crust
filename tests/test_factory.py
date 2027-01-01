@@ -87,6 +87,19 @@ console.log(JSON.stringify([fact('verified'), fact('__proto__'), fact('checked_b
         self.assertEqual(got[6][1:3], ["All 14 rules hold for every input, on the compiled bytes.", "6,000 calls beside a separate model. None came out different."])
 
     @unittest.skipUnless(READY, "needs z3-solver and solders")
+    def test_the_pictures_are_what_the_script_draws(self):
+        folder = ROOT / "marketing/factory"
+        spec = importlib.util.spec_from_file_location("factory_pictures", folder / "make.py")
+        draw = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(draw)
+        listed = {row["file"]: row for row in json.loads((folder / "manifest.json").read_text())["files"]}
+        for name, svg, alt in [draw.poster(), draw.banner(), draw.square(), draw.mobile(), draw.pipeline(), draw.receipt(), *draw.six()]:
+            row = listed.pop(name + ".svg")
+            self.assertEqual((folder / row["file"]).read_text(), svg, name)
+            self.assertEqual(row["alt"], alt)
+            self.assertTrue((folder / row["also"]).is_file())
+        self.assertEqual(listed, {})
+
     def test_a_line_runs_from_the_source_to_the_passport(self):
         files = factory.line("piggy_bank")
         made, kept = json.loads(files["manifest.json"]), json.loads((ROOT / "site/factory-runs/piggy_bank.json").read_text())
