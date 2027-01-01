@@ -506,7 +506,7 @@ def _import_rootbit_abi(args) -> int:
         return 2
     try:
         args.out_dir.mkdir(parents=True, exist_ok=True)
-        out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        out.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n")
     except OSError as exc:
         print(f"crust: {exc}", file=sys.stderr)
         return 3
@@ -587,7 +587,7 @@ def _cmd_idl_export(args) -> int:
             if args.out.exists() and not args.force:
                 print(f"crust: refusing to overwrite {args.out}", file=sys.stderr)
                 return 2
-            args.out.write_text(text, encoding="utf-8")
+            args.out.write_text(text, encoding="utf-8", newline="\n")
         except OSError as exc:
             print(f"crust: {exc}", file=sys.stderr)
             return 3

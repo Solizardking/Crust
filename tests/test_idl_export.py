@@ -1,5 +1,7 @@
 """Anchor IDL and Codama export from crust/anchor-abi/v1, plus round-trip."""
 import json
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -73,6 +75,21 @@ class ExportTests(unittest.TestCase):
 
 
 class CliExportTests(unittest.TestCase):
+    def test_generated_bytes_do_not_depend_on_the_platform(self):
+        crust = lambda *args: subprocess.run(
+            [sys.executable, "-m", "crustcli", *map(str, args)],
+            cwd=ROOT, check=True, capture_output=True).stdout
+        self.assertFalse(b"\r" in crust("idl-import", MODERN, "--json"))
+        self.assertFalse(b"\r" in crust("idl-export", MODERN, "--format", "anchor"))
+        with tempfile.TemporaryDirectory() as tmp:
+            out = Path(tmp)
+            crust("idl-import", MODERN, "--out-dir", out / "import")
+            crust("idl-export", MODERN, "--format", "codama", "--out", out / "codama.json")
+            crust("client-gen", MODERN, "--out-dir", out / "clients")
+            files = [path for path in out.rglob("*") if path.is_file()]
+            self.assertGreater(len(files), 8)
+            self.assertEqual([p.name for p in files if b"\r" in p.read_bytes()], [])
+
     def test_idl_export_cli_round_trip(self):
         from crustcli.main import main
         import contextlib

@@ -193,8 +193,8 @@ def write_skeleton(abi: AnchorAbi, out_dir: Path, force: bool = False) -> dict[s
         if existing:
             raise AnchorIdlError(
                 "refusing to overwrite existing files: " + ", ".join(existing))
-    files["crust"].write_text(emit_crust(abi), encoding="utf-8")
-    files["abi"].write_text(json.dumps(abi.to_manifest(), indent=2) + "\n", encoding="utf-8")
-    files["replay"].write_text(emit_harness(abi), encoding="utf-8")
-    files["readme"].write_text(emit_readme(abi), encoding="utf-8")
+    files["crust"].write_text(emit_crust(abi), encoding="utf-8", newline="\n")
+    files["abi"].write_text(json.dumps(abi.to_manifest(), indent=2) + "\n", encoding="utf-8", newline="\n")
+    files["replay"].write_text(emit_harness(abi), encoding="utf-8", newline="\n")
+    files["readme"].write_text(emit_readme(abi), encoding="utf-8", newline="\n")
     return files
