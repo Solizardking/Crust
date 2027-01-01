@@ -1,0 +1,777 @@
+{
+  "cases": [
+    {
+      "args": [],
+      "crust": {
+        "kind": "value",
+        "value": "1000000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1000000"
+      },
+      "fn": "scale",
+      "id": "scale_constant",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1000000"
+      }
+    },
+    {
+      "args": [],
+      "crust": {
+        "kind": "value",
+        "value": "500000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "500000"
+      },
+      "fn": "scale_half",
+      "id": "scale_half_constant",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "500000"
+      }
+    },
+    {
+      "args": [],
+      "crust": {
+        "kind": "value",
+        "value": "10000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "10000"
+      },
+      "fn": "bps_denom",
+      "id": "bps_denom_constant",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "10000"
+      }
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "to_base",
+      "id": "to_base_zero",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "1"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1000000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1000000"
+      },
+      "fn": "to_base",
+      "id": "to_base_one",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1000000"
+      }
+    },
+    {
+      "args": [
+        "500000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "500000000000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "500000000000"
+      },
+      "fn": "to_base",
+      "id": "to_base_half_unit",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "500000000000"
+      }
+    },
+    {
+      "args": [
+        "18446744073709"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "18446744073709000000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "18446744073709000000"
+      },
+      "fn": "to_base",
+      "id": "to_base_max_safe_human",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "18446744073709000000"
+      }
+    },
+    {
+      "args": [
+        "18446744073710"
+      ],
+      "crust": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      },
+      "expected": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      },
+      "fn": "to_base",
+      "id": "to_base_overflow_refused",
+      "pass": true,
+      "reference": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      }
+    },
+    {
+      "args": [
+        "0"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "from_base_floor",
+      "id": "floor_zero",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "999999"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "from_base_floor",
+      "id": "floor_just_below_scale",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "1000000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1"
+      },
+      "fn": "from_base_floor",
+      "id": "floor_at_scale",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        "1000001"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1"
+      },
+      "fn": "from_base_floor",
+      "id": "floor_just_above_scale",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        "18446744073709551615"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "18446744073709"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "18446744073709"
+      },
+      "fn": "from_base_floor",
+      "id": "floor_u64_max",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "18446744073709"
+      }
+    },
+    {
+      "args": [
+        "499999"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "from_base_round",
+      "id": "round_just_below_tie",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "500000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1"
+      },
+      "fn": "from_base_round",
+      "id": "round_at_tie",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        "500001"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1"
+      },
+      "fn": "from_base_round",
+      "id": "round_just_above_tie",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        "1500000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "2"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "2"
+      },
+      "fn": "from_base_round",
+      "id": "round_one_and_a_half",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "2"
+      }
+    },
+    {
+      "args": [
+        "18446744073709551615"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "18446744073710"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "18446744073710"
+      },
+      "fn": "from_base_round",
+      "id": "round_u64_max",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "18446744073710"
+      }
+    },
+    {
+      "args": [
+        "1234567",
+        "0"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_zero_bps",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "1234567",
+        "10000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1234567"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1234567"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_100_percent",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1234567"
+      }
+    },
+    {
+      "args": [
+        "1000001",
+        "5000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "500000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "500000"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_half_of_odd",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "500000"
+      }
+    },
+    {
+      "args": [
+        "1000000",
+        "15000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1500000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1500000"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_150_percent",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1500000"
+      }
+    },
+    {
+      "args": [
+        "999999",
+        "15000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1499998"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1499998"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_150_percent_odd",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1499998"
+      }
+    },
+    {
+      "args": [
+        "18446744073709551615",
+        "10000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "18446744073709551615"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "18446744073709551615"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_100_percent_of_u64_max",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "18446744073709551615"
+      }
+    },
+    {
+      "args": [
+        "18446744073709551615",
+        "10001"
+      ],
+      "crust": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      },
+      "expected": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_overflow_refused",
+      "pass": true,
+      "reference": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      }
+    },
+    {
+      "args": [
+        "1000000",
+        "65535"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "6553500"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "6553500"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_max_supported_bps",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "6553500"
+      }
+    },
+    {
+      "args": [
+        "1",
+        "65536"
+      ],
+      "crust": {
+        "code": "CSB-E012",
+        "kind": "trap"
+      },
+      "expected": {
+        "code": "CSB-E012",
+        "kind": "trap"
+      },
+      "fn": "bps_floor",
+      "id": "bps_floor_bps_above_cap_refused",
+      "pass": true,
+      "reference": {
+        "code": "CSB-E012",
+        "kind": "trap"
+      }
+    },
+    {
+      "args": [
+        "0",
+        "65535"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_zero_bps",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "1000001",
+        "5000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "500001"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "500001"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_exact_half_up",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "500001"
+      }
+    },
+    {
+      "args": [
+        "1000000",
+        "5000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "500000"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "500000"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_exact_no_fraction",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "500000"
+      }
+    },
+    {
+      "args": [
+        "1",
+        "5000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_one_unit_half",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1"
+      }
+    },
+    {
+      "args": [
+        "1",
+        "4999"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "0"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "0"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_just_below_half",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "0"
+      }
+    },
+    {
+      "args": [
+        "999999",
+        "15000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "1499999"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "1499999"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_150_percent_tie",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "1499999"
+      }
+    },
+    {
+      "args": [
+        "18446744073709551615",
+        "5000"
+      ],
+      "crust": {
+        "kind": "value",
+        "value": "9223372036854775808"
+      },
+      "expected": {
+        "kind": "value",
+        "value": "9223372036854775808"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_half_of_u64_max",
+      "pass": true,
+      "reference": {
+        "kind": "value",
+        "value": "9223372036854775808"
+      }
+    },
+    {
+      "args": [
+        "18446744073709551615",
+        "10001"
+      ],
+      "crust": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      },
+      "expected": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_overflow_refused",
+      "pass": true,
+      "reference": {
+        "code": "CSB-E005",
+        "kind": "trap"
+      }
+    },
+    {
+      "args": [
+        "1",
+        "65536"
+      ],
+      "crust": {
+        "code": "CSB-E012",
+        "kind": "trap"
+      },
+      "expected": {
+        "code": "CSB-E012",
+        "kind": "trap"
+      },
+      "fn": "bps_round",
+      "id": "bps_round_bps_above_cap_refused",
+      "pass": true,
+      "reference": {
+        "code": "CSB-E012",
+        "kind": "trap"
+      }
+    }
+  ],
+  "checks": {
+    "controls_detected": 3,
+    "controls_total": 3,
+    "crust_check_model": "ok",
+    "fixture_cases": 36,
+    "fixture_cases_passed": 36,
+    "vendored_bodies": "match"
+  },
+  "controls": [
+    {
+      "detected": true,
+      "disagreement_count": 11,
+      "first_disagreement": "to_base_overflow_refused",
+      "name": "round_half_down"
+    },
+    {
+      "detected": true,
+      "disagreement_count": 17,
+      "first_disagreement": "scale_constant",
+      "name": "scale_1e5"
+    },
+    {
+      "detected": true,
+      "disagreement_count": 5,
+      "first_disagreement": "to_base_overflow_refused",
+      "name": "bounds_ignored"
+    }
+  ],
+  "note": "TEST ONLY. Deterministic: no timestamps, repo-relative paths only.",
+  "schema": "crust/fixed-point-results/v1",
+  "sha256": {
+    "check.py": "adaee56a86ccc9390552c376a364d443a4bf75d70331bb6d69faceb1f6be429b",
+    "fixed_point.crust": "527f8f8956a7b7b4792b59098b10cb6ff2c5a575194c6293bc9b994648b89bf5",
+    "fixed_point_rules.crust": "7c55ef056702832c9f5dd1213e86d1692aaa0eae8e2d6efe0a6123810646a482",
+    "fixtures.json": "acaa9810b6c304cd65f77c86ab125fca4b29cb8c685d69baea0b7d929ab43ff9",
+    "reference.py": "7e45761e0817e2fdf1597b4b319955aa1838078f27774dbf2cac65ee2233b9a8"
+  },
+  "toolchain": {
+    "crust": "crust 0.1.0",
+    "python": "3.14.10"
+  }
+}
