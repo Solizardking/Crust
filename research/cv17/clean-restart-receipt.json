@@ -1,0 +1,34 @@
+{
+ "schema": "crust/cv17-clean-restart/receipt/v1",
+ "reference": "Agave 4.5.2, one private node: its log for each block, and its snapshots of slots 4 and 72",
+ "blocks": 68,
+ "processes": 68,
+ "processes_that_read_a_snapshot": 1,
+ "bank_hashes_same_as_agave": 68,
+ "different": 0,
+ "last_bank_hash": "8hzfpe4j5HjJnkwJbVwp7ZgEvWWVbx1rF7GuLk89hzt7",
+ "ancestry": {
+  "links_checked_at_a_start": 67,
+  "from_slot": 5,
+  "to_slot": 72
+ },
+ "recovery_from_the_last_agave_snapshot": {
+  "accounts": 385,
+  "accounts_same_as_after_all_restarts": 385,
+  "empty_blocks_after_it": 200,
+  "same_hashes_from_both": 200,
+  "those_blocks_were_also_run_by_agave": false
+ },
+ "state_sha256": "6a5db7d0f64f24f32eaceda53b4372e6b392ab2b52c983b97aab5c6e6302d673",
+ "claims": {
+  "clean_stop_only": true,
+  "crash_or_power_loss": false,
+  "clock_value_read_by_a_transaction": false,
+  "snapshot_authenticated_by_votes": false,
+  "epoch_boundary": false,
+  "more_than_one_validator": false,
+  "public_cluster_readiness": false,
+  "voting_authorized": false,
+  "reviewed_by_someone_else": false
+ }
+}

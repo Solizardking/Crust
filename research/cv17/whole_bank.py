@@ -124,8 +124,8 @@ def voted(data, slot, time):
 # ---- the transactions, as block_replay runs them
 
 @contextmanager
-def replay(evidence, before):
-    """A run of block_replay's bank from the first snapshot, one event at a time."""
+def replay(evidence, before, saved=None):
+    """A run of block_replay's bank from the first snapshot, or from what a run saved, one event at a time."""
     held = {sysvars.CLOCK: before.accounts[sysvars.CLOCK].data, sysvars.RENT: before.accounts[sysvars.RENT].data}
     memo = {block_replay.MEMO_V0: before.accounts[block_replay.MEMO_V0].data}
     tables = {k: state.represent(v) for k, v in before.accounts.items() if v.owner == ALT_PROGRAM}
@@ -133,6 +133,16 @@ def replay(evidence, before):
     class Bank(block_replay.FullReplayBank):
         def __init__(self, accounts, config, programs, sv=None):
             super().__init__(accounts, config, programs, sv or held, memo)
+
+        @classmethod
+        def restore(cls, saved):
+            if saved.get("schema") != cls.schema:
+                raise ValueError("a checkpoint of another bank")
+            bank = cls({k: state.Account(int(a["lamports"]), bytes.fromhex(a["data"]), a["owner"], a["executable"]) for k, a in saved["accounts"].items()},
+                       state.Config(**saved["config"]), *({k: bytes.fromhex(v) for k, v in saved[what].items()} for what in ("programs", "sysvars")))
+            if bank.digest() != saved["state_sha256"]:
+                raise ValueError("the checkpoint does not match its digest")
+            return bank
 
     class Run(state.Run):
         def __init__(self, *args):
@@ -144,7 +154,7 @@ def replay(evidence, before):
 
     kept, state.Bank = state.Bank, Bank
     try:
-        yield Run(before, evidence.manifest["scope"])
+        yield Run.load(saved) if saved else Run(before, evidence.manifest["scope"])
     finally:
         state.Bank = kept
 
