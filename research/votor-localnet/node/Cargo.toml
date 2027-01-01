@@ -10,6 +10,7 @@ agave-feature-set = { version = "=4.5.2", features = ["agave-unstable-api"] }
 agave-logger = { version = "=4.5.2", features = ["agave-unstable-api"] }
 agave-votor = { version = "=4.5.2", features = ["agave-unstable-api"] }
 arc-swap = "1"
+libc = "0.2"
 log = "0.4"
 solana-account = "5"
 solana-accounts-db = { version = "=4.5.2", features = ["agave-unstable-api"] }

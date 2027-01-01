@@ -23,7 +23,7 @@ import sys
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "afterglow-v2"))
 import capture  # noqa: E402
 
-KEEP = re.compile(r"CRUST |event_handler\] \w+: (Block Block|Voting |Finalized Block|Initializing consensus pool)")
+KEEP = re.compile(r"CRUST |event_handler\] \w+: (Block Block|Voting |Finalized Block|Initializing consensus pool|ProduceWindow)")
 
 
 def dump(line: object) -> str:
@@ -38,7 +38,7 @@ def main() -> None:
     kept = "".join(re.sub(r" ledger /\S*", "", line) + "\n" for line in log.splitlines() if KEEP.search(line))
     (out / "log.txt.xz").write_bytes(lzma.compress(kept.encode()))
     (out / "run.json").write_bytes((run / "run.json").read_bytes())
-    blocks, certificates, nodes, genesis = {}, {}, {}, set()
+    blocks, certificates, nodes, complete, genesis = {}, {}, {}, {}, set()
     for m in re.finditer(r"CRUST node (\d+)", log):
         ledger = run / f"ledger-{m[1]}"
         genesis.add((ledger / "genesis.bin").read_bytes())
@@ -61,6 +61,9 @@ def main() -> None:
                 if c not in certificates.setdefault(c["slot"], []):
                     certificates[c["slot"]].append(c)
         nodes[m[1]] = {"blocks": len(have), "first": have[0], "last": have[-1], "incomplete": left}
+        complete[m[1]] = set(have)
+    for i, have in complete.items():         # blocks that every other validator has
+        nodes[i]["missing"] = sorted(set.intersection(*(x for j, x in complete.items() if j != i)) - have)
     if len(genesis) != 1:
         raise SystemExit("the ledgers have different genesis files")
     (out / "blocks.jsonl").write_text("".join(dump(blocks[s]) for s in sorted(blocks)))

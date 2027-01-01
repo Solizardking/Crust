@@ -1,0 +1,135 @@
+{
+ "result": "PASS",
+ "problems": [],
+ "validators": 5,
+ "genesis_hash": "DoWpYucbyAVB3pSyRFp7GuogpnKe9J9HuqsMYYHXDRNY",
+ "votes": {
+  "replayed_by_the_proved_checker": 1297,
+  "n": 629,
+  "F": 509,
+  "s": 114,
+  "N": 29,
+  "S": 16
+ },
+ "checker": {
+  "verdict": "accepted",
+  "events": 14280,
+  "votes": 1297,
+  "under_20_percent_faulty": true,
+  "one_chain": true,
+  "two_final_in_a_slot": false
+ },
+ "blocks": {
+  "in_ledgers": 143,
+  "same_as_in_the_log": 143,
+  "final_by_the_votes": 127,
+  "final_in_the_log": 127,
+  "skipped_slots": 24,
+  "slots_known_final_only_as_a_parent": []
+ },
+ "certificates": {
+  "verified": 126,
+  "fast": 123,
+  "slow": 3,
+  "signers": [
+   4,
+   5
+  ],
+  "signatures_also_in_the_log": 537
+ },
+ "chain": {
+  "from": 1,
+  "to": 150,
+  "links": 125
+ },
+ "phases": [
+  {
+   "phase": "start",
+   "votes": {
+    "n": 0,
+    "F": 0,
+    "s": 0,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 0,
+   "final_slow": 0
+  },
+  {
+   "phase": "all",
+   "votes": {
+    "n": 117,
+    "F": 98,
+    "s": 3,
+    "N": 3,
+    "S": 0
+   },
+   "final_fast": 77,
+   "final_slow": 45
+  },
+  {
+   "phase": "power",
+   "votes": {
+    "n": 336,
+    "F": 292,
+    "s": 47,
+    "N": 2,
+    "S": 0
+   },
+   "final_fast": 261,
+   "final_slow": 123
+  },
+  {
+   "phase": "powercut",
+   "votes": {
+    "n": 176,
+    "F": 119,
+    "s": 64,
+    "N": 24,
+    "S": 16
+   },
+   "final_fast": 139,
+   "final_slow": 25
+  }
+ ],
+ "changed_traces_refused": {
+  "the same notarize vote twice": "the node program refuses this vote",
+  "skip after notarize": "the node program refuses this vote",
+  "finalize a slot without a vote for it": "the node program refuses this vote",
+  "fallback skip without a reason": "the node program refuses this vote",
+  "finalize before notarize": "the node program refuses this vote",
+  "a block out of its chain": "the node program refuses this vote"
+ },
+ "public_network": false,
+ "voting_authorized": false,
+ "stress": {
+  "stake_percent": [
+   30,
+   25,
+   18,
+   15,
+   12
+  ],
+  "forgetful_validator": [],
+  "slots_with_contradicting_votes": {},
+  "if_it_had_to_keep_the_rules": {
+   "verdict": "accepted"
+  },
+  "killed_with_sigkill": 5,
+  "started_again": 8,
+  "votes_restored_from_disk_and_sent_again": 34,
+  "final_slots_on_the_small_side_of_the_cut": null,
+  "power_cuts": 8,
+  "vote_history_lost_ms": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "votes_repeated_word_for_word": 0
+ }
+}

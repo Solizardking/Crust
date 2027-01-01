@@ -1,0 +1,142 @@
+{
+ "result": "PASS",
+ "problems": [],
+ "validators": 5,
+ "genesis_hash": "DnmvXEj6Ldqwa3pdyX2cuEKm235kGFhi4SQFaYZCiEp2",
+ "votes": {
+  "replayed_by_the_proved_checker": 1051,
+  "n": 452,
+  "F": 378,
+  "s": 167,
+  "N": 54,
+  "S": 0
+ },
+ "checker": {
+  "verdict": "accepted",
+  "events": 6531,
+  "votes": 1051,
+  "under_20_percent_faulty": true,
+  "one_chain": true,
+  "two_final_in_a_slot": false
+ },
+ "blocks": {
+  "in_ledgers": 111,
+  "same_as_in_the_log": 110,
+  "final_by_the_votes": 110,
+  "final_in_the_log": 110,
+  "skipped_slots": 15,
+  "slots_known_final_only_as_a_parent": []
+ },
+ "certificates": {
+  "verified": 109,
+  "fast": 101,
+  "slow": 8,
+  "signers": [
+   3,
+   4,
+   5
+  ],
+  "signatures_also_in_the_log": 457
+ },
+ "chain": {
+  "from": 4,
+  "to": 124,
+  "links": 108
+ },
+ "phases": [
+  {
+   "phase": "start",
+   "votes": {
+    "n": 0,
+    "F": 0,
+    "s": 0,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 0,
+   "final_slow": 0
+  },
+  {
+   "phase": "all",
+   "votes": {
+    "n": 93,
+    "F": 84,
+    "s": 16,
+    "N": 2,
+    "S": 0
+   },
+   "final_fast": 45,
+   "final_slow": 60
+  },
+  {
+   "phase": "disk",
+   "votes": {
+    "n": 359,
+    "F": 294,
+    "s": 151,
+    "N": 52,
+    "S": 0
+   },
+   "final_fast": 379,
+   "final_slow": 138
+  }
+ ],
+ "changed_traces_refused": {
+  "the same notarize vote twice": "the node program refuses this vote",
+  "skip after notarize": "the node program refuses this vote",
+  "finalize a slot without a vote for it": "the node program refuses this vote",
+  "fallback skip without a reason": "the node program refuses this vote",
+  "finalize before notarize": "the node program refuses this vote",
+  "a block out of its chain": "the node program refuses this vote"
+ },
+ "public_network": false,
+ "voting_authorized": false,
+ "stress": {
+  "stake_percent": [
+   30,
+   25,
+   18,
+   15,
+   12
+  ],
+  "forgetful_validator": [
+   3
+  ],
+  "slots_with_contradicting_votes": {
+   "3": [
+    25,
+    26,
+    27
+   ]
+  },
+  "if_it_had_to_keep_the_rules": {
+   "verdict": "refused",
+   "line": "s 3 25",
+   "why": "the node program refuses this vote"
+  },
+  "killed_with_sigkill": 5,
+  "started_again": 1,
+  "votes_restored_from_disk_and_sent_again": 4,
+  "final_slots_on_the_small_side_of_the_cut": null,
+  "power_cuts": 1,
+  "vote_history_lost_ms": [
+   904
+  ],
+  "whole_disk": {
+   "after_20_s": "validator 3 has replayed up to final slot 0, the others 125: stuck",
+   "blocks_it_never_got_back": [
+    12,
+    13,
+    14,
+    15
+   ],
+   "of_them_its_own": [
+    12,
+    13,
+    14,
+    15
+   ]
+  },
+  "votes_repeated_word_for_word": 0
+ }
+}

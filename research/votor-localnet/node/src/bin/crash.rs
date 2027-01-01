@@ -6,10 +6,20 @@
 //! Validator 3 also loses its saved vote history, so it can vote twice for a slot. That is the only way to a double
 //! vote here: no vote is made, changed or sent by this program, and nothing in it can reach another machine.
 //!
+//! A third argument asks for a round with power cuts instead. Linux stops an ext4 file system of validator 3 in one moment,
+//! without writing what is still in memory (`EXT4_IOC_SHUTDOWN`, made for such tests), and the process is killed.
+//!   disk    the file system holds its whole ledger. One cut.
+//!   power   it holds only the saved votes. Eight cuts.
+//!   synced  the same, with a validator that waits for the disk before a vote leaves.
+//! They need root for the mount: `unshare -nm` in place of `unshare -rn`.
+//!
 //! The keys are made here. Each goes to its own process through a pipe, lives in memory and is never written.
 use {
     agave_feature_set::FeatureSet,
-    agave_votor::vote_history_storage::FileVoteHistoryStorage,
+    agave_votor::{
+        vote_history::VoteHistory,
+        vote_history_storage::{FileVoteHistoryStorage, Result as VoteResult, SavedVoteHistoryVersions, VoteHistoryStorage},
+    },
     arc_swap::ArcSwap,
     log::info,
     solana_account::Account,
@@ -35,10 +45,11 @@ use {
     solana_signer::Signer,
     std::{
         collections::HashMap,
-        fs::{File, create_dir_all, remove_file},
+        fs::{File, create_dir_all, remove_dir, remove_file, rename},
         io::{BufRead, BufReader, Write},
         net::{IpAddr, Ipv4Addr, SocketAddr, UdpSocket},
         num::NonZero,
+        os::fd::AsRawFd,
         path::{Path, PathBuf},
         process::{Child, ChildStdin, Command, Stdio},
         sync::{Arc, RwLock},
@@ -53,6 +64,31 @@ const FORGETS: usize = 3;
 /// Each start of a process gets this many ports of its own.
 const PORTS: u16 = 64;
 
+/// What validator 3 loses.
+#[derive(Clone, Copy, PartialEq)]
+enum Loss {
+    /// The file with its votes is deleted.
+    History,
+    Disk,
+    Power,
+    Synced,
+}
+
+/// Agave's own storage, and then it waits until the disk has the file and its name. The vote leaves only after that.
+struct Synced(FileVoteHistoryStorage, Pubkey);
+
+impl VoteHistoryStorage for Synced {
+    fn load(&self, node: &Pubkey) -> VoteResult<VoteHistory> {
+        self.0.load(node)
+    }
+
+    fn store(&self, history: &SavedVoteHistoryVersions) -> VoteResult<()> {
+        self.0.store(history)?;
+        File::open(self.0.filename(&self.1))?.sync_all()?;
+        Ok(File::open(&self.0.vote_history_path)?.sync_all()?)
+    }
+}
+
 macro_rules! note { ($($x:tt)*) => { info!(target: "crust_local_votor", "CRUST {}", format!($($x)*)) } }
 
 fn alone() {
@@ -61,7 +97,7 @@ fn alone() {
 }
 
 /// One validator. The first line on stdin holds its keys, and later lines cut and join its network.
-fn node(ledger: PathBuf, shred_version: u16, port: u16, first_start: bool) {
+fn node(ledger: PathBuf, votes: PathBuf, shred_version: u16, port: u16, first_start: bool, synced: bool) {
     let mut lines = BufReader::new(std::io::stdin()).lines();
     let first = lines.next().unwrap().unwrap();
     let mut words = first.split(' ');
@@ -98,7 +134,7 @@ fn node(ledger: PathBuf, shred_version: u16, port: u16, first_start: bool) {
         rpc_addrs: Some((node.info.rpc().unwrap(), node.info.rpc_pubsub().unwrap())),
         account_paths: vec![create_accounts_run_dir(ledger.join("accounts")).unwrap()],
         tower_storage: Arc::new(FileTowerStorage::new(ledger.clone())),
-        vote_history_storage: Arc::new(FileVoteHistoryStorage::new(ledger.clone())),
+        vote_history_storage: if synced { Arc::new(Synced(FileVoteHistoryStorage::new(votes), identity.pubkey())) } else { Arc::new(FileVoteHistoryStorage::new(votes)) },
         ..ValidatorConfig::default_for_test()
     };
     config.accounts_db_config.bank_hash_details_dir = ledger.clone();
@@ -166,6 +202,7 @@ struct Network {
     seed: u64,
     /// The highest final slot reported so far. A validator that replays its ledger reports older ones for a while.
     best: u64,
+    loss: Loss,
 }
 
 impl Network {
@@ -182,7 +219,7 @@ impl Network {
         let log = File::create(self.folder.join(format!("node-{i}-{}.log", self.starts[i]))).unwrap();
         let port = 20000 + PORTS * self.starts.iter().sum::<usize>() as u16;
         let mut child = Command::new(std::env::current_exe().unwrap())
-            .args(["node", self.ledger(i).to_str().unwrap(), &self.shred_version.to_string(), &port.to_string(), &(self.starts[i] == 0).to_string()])
+            .args(["node", self.ledger(i).to_str().unwrap(), self.votes(i).to_str().unwrap(), &self.shred_version.to_string(), &port.to_string(), &(self.starts[i] == 0).to_string(), &(self.loss == Loss::Synced).to_string()])
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
             .stderr(log)
@@ -207,6 +244,42 @@ impl Network {
         p.child.kill().unwrap();
         p.child.wait().unwrap();
         note!("killed {i}");
+    }
+
+    fn disk(&self) -> String {
+        self.folder.join("disk").to_str().unwrap().to_string()
+    }
+
+    fn mount(&self) {
+        run("mount", &["-t", "ext4", "-o", "loop", &self.disk(), self.votes(FORGETS).to_str().unwrap()]);
+    }
+
+    /// Where its saved votes are.
+    fn votes(&self, i: usize) -> PathBuf {
+        if i == FORGETS && matches!(self.loss, Loss::Power | Loss::Synced) { self.folder.join("votes") } else { self.ledger(i) }
+    }
+
+    fn history(&self, i: usize) -> PathBuf {
+        self.votes(i).join(format!("vote_history-{}.bin", self.keys[i].node_keypair.pubkey()))
+    }
+
+    /// The file system of this validator stops in one moment, and nothing that is still in memory reaches the disk.
+    fn power_cut(&mut self, i: usize) {
+        let written = |p: PathBuf| std::fs::metadata(p).and_then(|m| m.modified()).ok();
+        let root = File::open(self.votes(i)).unwrap();
+        let before = written(self.history(i)).unwrap();
+        let flag: u32 = 2; // EXT4_GOING_FLAGS_NOLOGFLUSH
+        assert_eq!(unsafe { libc::ioctl(root.as_raw_fd(), 0x8004587d, &flag) }, 0, "{}", std::io::Error::last_os_error());
+        let mut p = self.running[i].take().unwrap();
+        p.child.kill().unwrap();
+        p.child.wait().unwrap();
+        drop(root);
+        run("umount", &[self.votes(i).to_str().unwrap()]);
+        self.mount();
+        match written(self.history(i)) {
+            Some(t) => note!("power cut {i}: the vote history is {} ms older than it was", before.duration_since(t).map_or(0, |d| d.as_millis())),
+            None => note!("power cut {i}: there is no vote history"),
+        }
     }
 
     fn order(&mut self, i: usize) {
@@ -269,15 +342,28 @@ fn genesis(keys: &[ValidatorVoteKeypairs]) -> solana_genesis_config::GenesisConf
     g
 }
 
-fn supervise(folder: &Path, slots: u64, seed: u64) {
+fn run(program: &str, args: &[&str]) {
+    assert!(Command::new(program).args(args).status().unwrap().success(), "{program} {args:?}");
+}
+
+fn supervise(folder: &Path, slots: u64, seed: u64, loss: Loss) {
     let keys: Vec<_> = std::iter::repeat_with(ValidatorVoteKeypairs::new_rand).take(STAKES.len()).collect();
     let genesis = genesis(&keys);
     let all = [0, 1, 2, 3, 4];
-    let mut net = Network { folder: folder.to_path_buf(), shred_version: compute_shred_version(&genesis.hash(), None), keys, running: all.map(|_| None).into(), starts: vec![0; 5], cut: vec![None; 5], seed, best: 0 };
+    let mut net = Network { folder: folder.to_path_buf(), shred_version: compute_shred_version(&genesis.hash(), None), keys, running: all.map(|_| None).into(), starts: vec![0; 5], cut: vec![None; 5], seed, best: 0, loss };
     for i in all {
         create_dir_all(net.ledger(i)).unwrap();
+        if i == FORGETS && loss != Loss::History {
+            create_dir_all(net.votes(i)).unwrap();
+            File::create(net.disk()).unwrap().set_len(4 << 30).unwrap();
+            run("mkfs.ext4", &["-q", &net.disk()]);
+            net.mount();
+        }
         create_new_ledger(&net.ledger(i), &genesis, 64 << 20, LedgerColumnOptions::default()).unwrap();
-        note!("node {i} {} stake {}{}", net.keys[i].node_keypair.pubkey(), STAKES[i], if i == FORGETS { " forgets" } else { "" });
+        note!("node {i} {} stake {}{}", net.keys[i].node_keypair.pubkey(), STAKES[i], if i == FORGETS && loss != Loss::Synced { " forgets" } else { "" });
+    }
+    if loss != Loss::History {
+        run("sync", &["-f", net.votes(FORGETS).to_str().unwrap()]);
     }
     note!("seed {seed}");
     for i in all {
@@ -286,7 +372,53 @@ fn supervise(folder: &Path, slots: u64, seed: u64) {
 
     note!("phase all");
     net.advance(&all, slots);
+    if loss == Loss::History {
+        kills(&mut net, slots);
+    } else if loss == Loss::Disk {
+        note!("phase disk");
+        let wait = net.random(5000);
+        pause(wait);
+        net.power_cut(FORGETS);
+        net.start(FORGETS);
+        pause(20000);
+        net.advance(&[0, 1, 2, 4], slots);
+        let (mine, best) = (net.finals(&[FORGETS])[0], net.best);
+        note!("20 s later validator {FORGETS} has replayed up to final slot {mine}, the others {best}: {}", if mine + 10 < best { "stuck" } else { "follows" });
+    } else {
+        // With the network in order, and then in the same cut as below.
+        for cut in [false, true] {
+            note!("phase power{}", if cut { "cut" } else { "" });
+            for _ in 0..4 {
+                if cut {
+                    net.cut(&[(&[0], true), (&[1, 4], true), (&[2, 3], true)]);
+                }
+                let wait = 500 + net.random(3000);
+                pause(wait);
+                net.power_cut(FORGETS);
+                net.start(FORGETS);
+                if cut {
+                    pause(5000);
+                    net.join();
+                }
+                net.advance(&all, slots / 2);
+            }
+        }
+    }
+    for i in all {
+        net.kill(i);
+    }
+    if loss == Loss::Disk {
+        let (ledger, copy) = (net.ledger(FORGETS), folder.join("copy"));
+        run("cp", &["-a", ledger.to_str().unwrap(), copy.to_str().unwrap()]);
+        run("umount", &[ledger.to_str().unwrap()]);
+        remove_dir(&ledger).unwrap();
+        rename(copy, ledger).unwrap();
+    }
+    note!("end");
+}
 
+fn kills(net: &mut Network, slots: u64) {
+    let all = [0, 1, 2, 3, 4];
     // 67% against 33%. Only the large side may go on.
     note!("phase uneven");
     net.cut(&[(&[0, 1, 4], false), (&[2, 3], true)]);
@@ -333,17 +465,13 @@ fn supervise(folder: &Path, slots: u64, seed: u64) {
         let wait = 500 + net.random(1500);
         pause(wait);
         net.kill(FORGETS);
-        remove_file(net.ledger(FORGETS).join(format!("vote_history-{}.bin", net.keys[FORGETS].node_keypair.pubkey()))).unwrap();
+        remove_file(net.history(FORGETS)).unwrap();
         note!("forgot {FORGETS}");
         net.start(FORGETS);
         pause(5000);
         net.join();
         net.advance(&all, slots / 2);
     }
-    for i in all {
-        net.kill(i);
-    }
-    note!("end");
 }
 
 fn main() {
@@ -351,8 +479,15 @@ fn main() {
     agave_logger::setup_with_default(LOG);
     let args: Vec<String> = std::env::args().collect();
     if args[1] == "node" {
-        node(PathBuf::from(&args[2]), args[3].parse().unwrap(), args[4].parse().unwrap(), args[5].parse().unwrap());
+        node(args[2].clone().into(), args[3].clone().into(), args[4].parse().unwrap(), args[5].parse().unwrap(), args[6].parse().unwrap(), args[7].parse().unwrap());
     } else {
-        supervise(&std::env::current_dir().unwrap(), args[1].parse().unwrap(), args[2].parse().unwrap());
+        let loss = match args.get(3).map(String::as_str) {
+            None => Loss::History,
+            Some("disk") => Loss::Disk,
+            Some("power") => Loss::Power,
+            Some("synced") => Loss::Synced,
+            Some(other) => panic!("unknown round {other}"),
+        };
+        supervise(&std::env::current_dir().unwrap(), args[1].parse().unwrap(), args[2].parse().unwrap(), loss);
     }
 }

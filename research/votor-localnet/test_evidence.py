@@ -15,6 +15,7 @@ import unittest
 HERE = Path(__file__).resolve().parent
 RUNS = sorted((HERE / "evidence").glob("run-*"))
 HARD = sorted((HERE / "evidence").glob("crash-*"))
+POWER = [HERE / "evidence" / f"{name}-{n}" for name in ("power", "synced", "disk") for n in (1, 2)]
 NAMES = ("votor", "agave", "lean", "agave-tree", "lean-chain")
 TOOLS = os.environ.get("CRUST_VOTOR_TOOLS", "").split()
 
@@ -27,7 +28,7 @@ def judge(folder):
 @unittest.skipUnless(len(TOOLS) == 5, "needs the five programs in CRUST_VOTOR_TOOLS")
 class Evidence(unittest.TestCase):
     def test_recorded_runs(self):
-        for run in RUNS + HARD:
+        for run in RUNS + HARD + POWER:
             with self.subTest(run=run.name):
                 done = judge(run)
                 self.assertEqual(done.returncode, 0, done.stderr)
@@ -72,6 +73,10 @@ class Evidence(unittest.TestCase):
 
     def test_double_votes_of_a_validator_that_must_not(self):
         said = self.log(lambda lines: "".join(lines).replace(" forgets\n", "\n"), HARD[0])
+        self.assertIn("the proved checker refuses the trace", said)
+
+    def test_double_votes_after_a_power_cut(self):
+        said = self.log(lambda lines: "".join(lines).replace(" forgets\n", "\n"), POWER[0])
         self.assertIn("the proved checker refuses the trace", said)
 
     def test_another_validator_is_the_forgetful_one(self):

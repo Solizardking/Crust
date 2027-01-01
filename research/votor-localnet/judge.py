@@ -151,7 +151,8 @@ def main() -> int:
         "phases": phases(text), "changed_traces_refused": {n: r.get("why", r["verdict"]) for n, r in refused.items()},
         "public_network": False, "voting_authorized": False,
     }
-    if log["forgets"]:
+    cuts = re.findall(r"CRUST power cut \d+: (?:the vote history is (\d+) ms older|there is no)", text)
+    if log["forgets"] or cuts:
         twice = convert.double(log)
         must(f"double votes of another validator: {twice}", set(twice) <= set(log["forgets"]))
         strict = replay(args.votor, convert.trace(log, [])[0])
@@ -163,6 +164,16 @@ def main() -> int:
             "killed_with_sigkill": len(re.findall(r"CRUST killed ", text)), "started_again": len(re.findall(r"CRUST restart ", text)),
             "votes_restored_from_disk_and_sent_again": len(re.findall(r"Initializing consensus pool with restored vote", text)),
             "final_slots_on_the_small_side_of_the_cut": where[1] if where else None}
+        if cuts:
+            out["stress"]["power_cuts"] = len(cuts)
+            out["stress"]["vote_history_lost_ms"] = [int(ms) if ms else None for ms in cuts]
+            if later := re.search(r"CRUST 20 s later (.*)", text):
+                i = log["forgets"][0]
+                name = next(k for k, v in log["nodes"].items() if v == i)
+                missing = json.loads((folder / "nodes.json").read_text())[str(i)]["missing"]
+                own = [int(s) for s in re.findall(rf"{name}: ProduceWindow LeaderWindowInfo {{ start_slot: (\d+)", text)]
+                out["stress"]["whole_disk"] = {"after_20_s": later[1], "blocks_it_never_got_back": missing, "of_them_its_own": [s for s in missing if s // 4 * 4 in own]}
+            out["stress"]["votes_repeated_word_for_word"] = len(votes) - len(set(votes))
     print(json.dumps(out, indent=1))
     return bool(problems)
 

@@ -1,6 +1,6 @@
 # Real validators, judged by the proved checker
 
-Until now the [Votor lab](../votor-lab/README.md) replayed votes from our own simulator. Here the votes come from four real Agave 4.5.2 validators on one machine, in a network that reaches nothing. They voted with keys made for the test, which lived only in memory. The repository owner approved both rounds.
+Until now the [Votor lab](../votor-lab/README.md) replayed votes from our own simulator. Here the votes come from four real Agave 4.5.2 validators on one machine, in a network that reaches nothing. They voted with keys made for the test, which lived only in memory. The repository owner approved each round.
 
 | | Run 1 | Run 2 | Run 3 | Total |
 |---|---|---|---|---|
@@ -53,7 +53,25 @@ Three things to know when you read the results:
 - In 24 slots the votes were split between the block and a skip, right after a kill or a cut, so the block never got its own certificate. They are final only as ancestors of later final blocks, and `result.json` lists them.
 - 5 of the 638 blocks are in a ledger and in no log. None of them has a certificate.
 
-**What a killed process does not test: a power cut.** Agave 4.5.2 writes the vote history to a new file and renames it, before the vote leaves. It doesn't wait until the disk has it, and says so in a comment (`vote_history_storage.rs:189`, for speed). The system keeps such a write when the process dies, but it can be lost when the machine does. We didn't test that case. A vote that left but was not saved is exactly what makes a validator forget.
+## The power cut
+
+A killed process keeps what it gave to the system. A machine without power doesn't. Agave 4.5.2 writes the vote history to a new file and renames it before the vote leaves, but it doesn't wait until the disk has it. Its own comment says so, and names speed as the reason (`vote_history_storage.rs:189`).
+
+So here validator 3 (15%) has an ext4 file system of its own, which Linux stops in one moment without writing what is still in memory. Then it starts again with what the disk had.
+
+| | Agave as it is | Waits for the disk |
+|---|---|---|
+| Runs, power cuts | 2, 16 | 2, 16 |
+| Saved votes lost per cut | 0 to 14 seconds | **nothing** |
+| Slots where validator 3 contradicted itself | **15** | **0** |
+| The checker, if validator 3 has to keep the rules | refuses | **accepts** |
+| Votes replayed, final blocks | 2,630, 265 | 2,653, 262 |
+
+In half of the cuts the network was in order, and in half it was cut three ways. Finality stayed on one chain, never two blocks in a slot, as the theorem says for less than 20% faulty stake. But **an honest validator counts as faulty after a power cut**.
+
+The right column is a small wrapper around Agave's own storage (`Synced` in `crash.rs`): after the rename it syncs the file and the folder, and only then the vote leaves. We didn't measure what that costs on a real disk, and Agave left it out for speed. So this is a result to discuss, not a patch.
+
+**With the whole disk** (two runs, one cut each) the validator also lost blocks, and it didn't come back in 20 seconds. In both runs it got everything again from the others except the four blocks that it had made itself. Agave drops every shred that the node itself signed as leader (`sigverify_shreds.rs:465`), also when it asks for a repair. It contradicted itself in 14 and 3 slots. A real operator would load a newer snapshot, which we didn't test.
 
 ## What this shows, and what not
 
@@ -62,7 +80,7 @@ It shows that the decisions of these real validators, in these runs, keep the ru
 - **One machine, one operator.** This is not decentralized agreement. Real delay, loss and hostile nodes are missing.
 - **The trace gives a node every vote that was logged before.** Agave does not log who received what. So the checker says that each vote had a reason among the votes really cast, and not that the node had seen them. The theorem needs no more than that.
 - **The double voter is forgetful, not hostile.** It doesn't choose its votes to do harm, and no leader sent two blocks for one slot. Hostile nodes are covered by the simulator only.
-- **No power cut**, see above, and no damaged file.
+- **The power cut is one of the file system.** The disk itself is memory and loses nothing that it has confirmed. Real disks can. Only ext4 with its normal settings was tried, and only one validator at a time.
 - **20% or more faulty stake** was not tried. The theorem promises nothing there.
 - **Each block was replayed by Agave only.** Crust's own replay took no part.
 - **No epoch boundary**, so the stake never changes.
@@ -79,7 +97,7 @@ This builds the checkers and judges the recorded runs again. It starts no node a
 sh research/votor-localnet/replay.sh /tmp/votor-localnet
 ```
 
-Fourteen tests. They judge all six runs, and damage copies: a missing vote, a vote for another block, a signer more, another slot, another parent, another stake, the double voter declared honest, or another validator declared faulty in its place. Each must fail. **Not run yet on a Mac, on ARM64, in hosted CI, or by anyone else.**
+Fifteen tests. They judge all twelve runs, and damage copies: a missing vote, a vote for another block, a signer more, another slot, another parent, another stake, the double voter declared honest, or another validator declared faulty in its place. Each must fail. **Not run yet on a Mac, on ARM64, in hosted CI, or by anyone else.**
 
 ## Start the network again
 
@@ -99,6 +117,12 @@ The harder round takes 3 minutes and about 2.5 GB. The last number is the seed o
 unshare -rn python3 research/votor-localnet/run.py /tmp/votor-node/release/crash /tmp/votor-crash 24 101
 ```
 
+The power cuts need root, for the mount. `power`, `synced` or `disk`, 45 to 100 seconds:
+
+```bash
+unshare -nm python3 research/votor-localnet/run.py /tmp/votor-node/release/crash /tmp/votor-power 24 401 power
+```
+
 ```bash
 python3 research/votor-localnet/collect.py /tmp/votor-run AGAVE_LEDGER_TOOL /tmp/votor-evidence
 ```
@@ -108,12 +132,12 @@ All 907 dependencies have the version in Agave's own lockfile, with Agave's four
 | File | |
 |---|---|
 | `node/src/main.rs` | four validators in one process |
-| `node/src/bin/crash.rs` | five validators in five processes, and the kills |
+| `node/src/bin/crash.rs` | five validators in five processes, the kills and the power cuts |
 | `run.py` | the isolation |
 | `collect.py` | log and ledgers to evidence |
 | `convert.py` | Agave's vote lines to the trace of the Votor lab |
 | `judge.py` | every check |
-| `evidence/run-*/`, `evidence/crash-*/` | the evidence, and `result.json` |
+| `evidence/*/` | the evidence, and `result.json` |
 
 ## Third-party material and licenses
 
