@@ -1,0 +1,427 @@
+{
+  "schema": "crust/stk04-elf-harness/v2",
+  "elf_path": "research/crust-stake/stk04-evidence/stake_model.elf",
+  "elf_size": 1704,
+  "elf_sha256": "a345411dfc02d1cc5db6bcab27114fe87e3085a061e05314cd90a3c7a5ffe952",
+  "vm": "verify/sbpf.py Engine (pinned local sBPF interpreter)",
+  "abi": "verify/abi.py serialize_input (ACCOUNT_HEADER=88)",
+  "timing_method": "3 warmup + 5 iterations per fixture",
+  "fixtures_total": 19,
+  "fixtures_matched": 19,
+  "fixtures_mismatched": 0,
+  "match_rate": "100.0%",
+  "timing_python": {
+    "samples": 95,
+    "median_ms": 0.015377000181615585,
+    "mean_ms": 0.01568778946564539,
+    "stdev_ms": 0.004993444707606201
+  },
+  "timing_elf": {
+    "samples": 95,
+    "median_ms": 4.165914999703091,
+    "mean_ms": 4.344131684248216,
+    "stdev_ms": 0.5674098590895047
+  },
+  "timing_ratio_median": 270.91857647786014,
+  "results": [
+    {
+      "name": "open_total_0",
+      "action": "open",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 0,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 0,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "open_total_1",
+      "action": "open",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 1,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 1,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "open_total_100",
+      "action": "open",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "open_total_1000",
+      "action": "open",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 1000,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 1000,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "open_total_18446744073709551615",
+      "action": "open",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 18446744073709551615,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 18446744073709551615,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "delegate_from_0",
+      "action": "delegate",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 1
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 1
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "release_from_0_exceeds",
+      "action": "release",
+      "expected_error": 6005,
+      "python": {
+        "accepted": false,
+        "error": 6005,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": false,
+        "error": 6005,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "both_reject(6005)+state_unchanged"
+    },
+    {
+      "name": "delegate_from_1",
+      "action": "delegate",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 2
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 2
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "release_from_1",
+      "action": "release",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 0
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 0
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "delegate_from_50",
+      "action": "delegate",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 51
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 51
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "release_from_50",
+      "action": "release",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 49
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 49
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "delegate_from_99",
+      "action": "delegate",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 100
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 100
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "release_from_99",
+      "action": "release",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 98
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 98
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "delegate_from_100_exceeds",
+      "action": "delegate",
+      "expected_error": 6002,
+      "python": {
+        "accepted": false,
+        "error": 6002,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 100
+      },
+      "elf": {
+        "accepted": false,
+        "error": 6002,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 100
+      },
+      "match": true,
+      "detail": "both_reject(6002)+state_unchanged"
+    },
+    {
+      "name": "release_from_100",
+      "action": "release",
+      "expected_error": null,
+      "python": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 99
+      },
+      "elf": {
+        "accepted": true,
+        "error": 0,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 99
+      },
+      "match": true,
+      "detail": "state_match"
+    },
+    {
+      "name": "delegate_owner_mismatch",
+      "action": "delegate",
+      "expected_error": 6000,
+      "python": {
+        "accepted": false,
+        "error": 6000,
+        "owner": 20433898100702858015924291472121395503518232588054217183433691295514081701165,
+        "total": 100,
+        "delegated": 50
+      },
+      "elf": {
+        "accepted": false,
+        "error": 6000,
+        "owner": 20433898100702858015924291472121395503518232588054217183433691295514081701165,
+        "total": 100,
+        "delegated": 50
+      },
+      "match": true,
+      "detail": "both_reject(6000)+state_unchanged"
+    },
+    {
+      "name": "release_owner_mismatch",
+      "action": "release",
+      "expected_error": 6003,
+      "python": {
+        "accepted": false,
+        "error": 6003,
+        "owner": 20433898100702858015924291472121395503518232588054217183433691295514081701165,
+        "total": 100,
+        "delegated": 50
+      },
+      "elf": {
+        "accepted": false,
+        "error": 6003,
+        "owner": 20433898100702858015924291472121395503518232588054217183433691295514081701165,
+        "total": 100,
+        "delegated": 50
+      },
+      "match": true,
+      "detail": "both_reject(6003)+state_unchanged"
+    },
+    {
+      "name": "delegate_units_zero",
+      "action": "delegate",
+      "expected_error": 6001,
+      "python": {
+        "accepted": false,
+        "error": 6001,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 50
+      },
+      "elf": {
+        "accepted": false,
+        "error": 6001,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 50
+      },
+      "match": true,
+      "detail": "both_reject(6001)+state_unchanged"
+    },
+    {
+      "name": "release_units_zero",
+      "action": "release",
+      "expected_error": 6004,
+      "python": {
+        "accepted": false,
+        "error": 6004,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 50
+      },
+      "elf": {
+        "accepted": false,
+        "error": 6004,
+        "owner": 19979811476242794504459307217185364492328938530541901246024053711169324330028,
+        "total": 100,
+        "delegated": 50
+      },
+      "match": true,
+      "detail": "both_reject(6004)+state_unchanged"
+    }
+  ]
+}
