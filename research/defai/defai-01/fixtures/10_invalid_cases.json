@@ -1,0 +1,113 @@
+[
+  {
+    "schema_version": "defai-01.stake-account.v1",
+    "fixture_id": "invalid-unknown-cluster",
+    "cluster": "custom-fork",
+    "observed_epoch": 715,
+    "observed_unix_timestamp": 1799164000,
+    "account": {
+      "pubkey": "Bad1",
+      "owner": "Stake11111111111111111111111111111111111111",
+      "lamports": 2282880,
+      "state_type": "uninitialized"
+    }
+  },
+  {
+    "schema_version": "defai-01.stake-account.v1",
+    "fixture_id": "invalid-wrong-owner",
+    "cluster": "devnet",
+    "observed_epoch": 715,
+    "observed_unix_timestamp": 1799164000,
+    "account": {
+      "pubkey": "Bad2",
+      "owner": "11111111111111111111111111111111",
+      "lamports": 2282880,
+      "state_type": "uninitialized"
+    }
+  },
+  {
+    "schema_version": "defai-01.stake-account.v1",
+    "fixture_id": "invalid-balance-invariant",
+    "cluster": "devnet",
+    "observed_epoch": 715,
+    "observed_unix_timestamp": 1799164000,
+    "account": {
+      "pubkey": "Bad3",
+      "owner": "Stake11111111111111111111111111111111111111",
+      "lamports": 5000000000,
+      "state_type": "stake",
+      "meta": {
+        "rent_exempt_reserve": 2282880,
+        "authorized": {
+          "staker": "S1",
+          "withdrawer": "W1"
+        },
+        "lockup": {
+          "unix_timestamp": 0,
+          "epoch": 0,
+          "custodian": "11111111111111111111111111111111"
+        }
+      },
+      "stake": {
+        "delegation": {
+          "voter": "V1",
+          "stake": 5000000000,
+          "activation_epoch": 710,
+          "deactivation_epoch": 18446744073709552000,
+          "warmup_cooldown_rate": 0.09
+        },
+        "credits_observed": 0
+      }
+    }
+  },
+  {
+    "schema_version": "defai-01.stake-account.v1",
+    "fixture_id": "invalid-epoch-order",
+    "cluster": "devnet",
+    "observed_epoch": 715,
+    "observed_unix_timestamp": 1799164000,
+    "account": {
+      "pubkey": "Bad4",
+      "owner": "Stake11111111111111111111111111111111111111",
+      "lamports": 10002282880,
+      "state_type": "stake",
+      "meta": {
+        "rent_exempt_reserve": 2282880,
+        "authorized": {
+          "staker": "S1",
+          "withdrawer": "W1"
+        },
+        "lockup": {
+          "unix_timestamp": 0,
+          "epoch": 0,
+          "custodian": "11111111111111111111111111111111"
+        }
+      },
+      "stake": {
+        "delegation": {
+          "voter": "V1",
+          "stake": 10000000000,
+          "activation_epoch": 715,
+          "deactivation_epoch": 710,
+          "warmup_cooldown_rate": 0.09
+        },
+        "credits_observed": 0
+      }
+    }
+  },
+  {
+    "schema_version": "defai-01.stake-account.v1",
+    "fixture_id": "invalid-stale-fixture",
+    "cluster": "mainnet-beta",
+    "observed_epoch": 720,
+    "fixture_epoch": 710,
+    "max_staleness_epochs": 2,
+    "observed_unix_timestamp": 1799164000,
+    "account": {
+      "pubkey": "Bad5",
+      "owner": "Stake11111111111111111111111111111111111111",
+      "lamports": 2282880,
+      "state_type": "uninitialized"
+    }
+  }
+]

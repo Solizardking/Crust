@@ -1,0 +1,13 @@
+{
+  "schema_version": "defai-01.stake-account.v1",
+  "fixture_id": "uninitialized-01",
+  "cluster": "devnet",
+  "observed_epoch": 710,
+  "observed_unix_timestamp": 1798300000,
+  "account": {
+    "pubkey": "StakeUninit111111111111111111111111111111111",
+    "owner": "Stake11111111111111111111111111111111111111",
+    "lamports": 2282880,
+    "state_type": "uninitialized"
+  }
+}

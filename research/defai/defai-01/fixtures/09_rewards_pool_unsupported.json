@@ -1,0 +1,13 @@
+{
+  "schema_version": "defai-01.stake-account.v1",
+  "fixture_id": "rewards-pool-09",
+  "cluster": "localnet",
+  "observed_epoch": 715,
+  "observed_unix_timestamp": 1799164000,
+  "account": {
+    "pubkey": "RewardsPool111111111111111111111111111111111",
+    "owner": "Stake11111111111111111111111111111111111111",
+    "lamports": 1000000000,
+    "state_type": "rewardsPool"
+  }
+}

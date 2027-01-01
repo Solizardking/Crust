@@ -1,0 +1,25 @@
+{
+  "schema_version": "defai-01.stake-account.v1",
+  "fixture_id": "initialized-unlocked-02",
+  "cluster": "devnet",
+  "observed_epoch": 710,
+  "observed_unix_timestamp": 1798300000,
+  "account": {
+    "pubkey": "StakeInit11111111111111111111111111111111111",
+    "owner": "Stake11111111111111111111111111111111111111",
+    "lamports": 5002282880,
+    "state_type": "initialized",
+    "meta": {
+      "rent_exempt_reserve": 2282880,
+      "authorized": {
+        "staker": "StakerAuth1111111111111111111111111111111111",
+        "withdrawer": "Withdrawer1111111111111111111111111111111111"
+      },
+      "lockup": {
+        "unix_timestamp": 0,
+        "epoch": 0,
+        "custodian": "11111111111111111111111111111111"
+      }
+    }
+  }
+}

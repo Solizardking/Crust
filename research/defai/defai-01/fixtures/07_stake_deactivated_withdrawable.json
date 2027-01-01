@@ -1,0 +1,35 @@
+{
+  "schema_version": "defai-01.stake-account.v1",
+  "fixture_id": "stake-deactivated-withdrawable-07",
+  "cluster": "devnet",
+  "observed_epoch": 717,
+  "observed_unix_timestamp": 1799509600,
+  "account": {
+    "pubkey": "StakeDone11111111111111111111111111111111111",
+    "owner": "Stake11111111111111111111111111111111111111",
+    "lamports": 10052282880,
+    "state_type": "stake",
+    "meta": {
+      "rent_exempt_reserve": 2282880,
+      "authorized": {
+        "staker": "StakerAuth1111111111111111111111111111111111",
+        "withdrawer": "Withdrawer1111111111111111111111111111111111"
+      },
+      "lockup": {
+        "unix_timestamp": 0,
+        "epoch": 0,
+        "custodian": "11111111111111111111111111111111"
+      }
+    },
+    "stake": {
+      "delegation": {
+        "voter": "VoteValidator1111111111111111111111111111111",
+        "stake": 10000000000,
+        "activation_epoch": 710,
+        "deactivation_epoch": 716,
+        "warmup_cooldown_rate": 0.09
+      },
+      "credits_observed": 140000
+    }
+  }
+}

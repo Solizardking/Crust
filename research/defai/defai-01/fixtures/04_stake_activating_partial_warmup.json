@@ -1,0 +1,43 @@
+{
+  "schema_version": "defai-01.stake-account.v1",
+  "fixture_id": "stake-activating-partial-warmup-04",
+  "cluster": "mainnet-beta",
+  "observed_epoch": 711,
+  "observed_unix_timestamp": 1798472800,
+  "epoch_history": [
+    {
+      "epoch": 710,
+      "cluster_effective": 100000000000,
+      "cluster_activating": 20000000000,
+      "cluster_deactivating": 0
+    }
+  ],
+  "account": {
+    "pubkey": "StakeWarm11111111111111111111111111111111111",
+    "owner": "Stake11111111111111111111111111111111111111",
+    "lamports": 10002282880,
+    "state_type": "stake",
+    "meta": {
+      "rent_exempt_reserve": 2282880,
+      "authorized": {
+        "staker": "StakerAuth1111111111111111111111111111111111",
+        "withdrawer": "Withdrawer1111111111111111111111111111111111"
+      },
+      "lockup": {
+        "unix_timestamp": 0,
+        "epoch": 0,
+        "custodian": "11111111111111111111111111111111"
+      }
+    },
+    "stake": {
+      "delegation": {
+        "voter": "VoteValidator1111111111111111111111111111111",
+        "stake": 10000000000,
+        "activation_epoch": 710,
+        "deactivation_epoch": 18446744073709552000,
+        "warmup_cooldown_rate": 0.09
+      },
+      "credits_observed": 120500
+    }
+  }
+}
