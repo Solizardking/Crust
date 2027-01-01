@@ -196,7 +196,7 @@ Las recompensas pagan por reproducciones independientes, revisiones e investigac
 
 1. **Pregunta primero.** Lee los términos en el issue de la recompensa y comenta con el espacio y tu plan. Algunos espacios también piden que des una estrella a este repositorio y hagas un fork. Espera a que un mantenedor te active. El trabajo empezado antes de la activación no cuenta para el pago.
 2. **Envía evidencia.** Un mantenedor la revisa y publica la aceptación en el issue.
-3. **Reclama.** Los pagos se podrán reclamar cuando Crust llegue a 100 recompensas aceptadas. Hasta entonces, el trabajo aceptado sigue aceptado y no tienes que enviar ninguna dirección. Después, envíala en privado en la [página de reclamación](https://bounty.crust.trade/claim). Nunca publiques direcciones de monedero, claves o frases semilla en público.
+3. **Reclama.** El único canal es el formulario en [crust.trade/claim](https://crust.trade/claim); no se reclama por mensaje directo. Llegar a 100 recompensas aceptadas es un hito y no abre las reclamaciones. Los plazos se abren solo tras un anuncio expreso del propietario. A 1 de enero de 2027 no hay ninguno abierto para todos y no hay ninguna nueva fecha de pago confirmada. El trabajo aceptado sigue aceptado, y los compromisos originales con fecha no cambian. Nunca publiques direcciones de monedero, claves o frases semilla en público.
 
 Aceptado significa aprobado, no pagado. Un PR fusionado no es por sí solo un pago, y no hay depósito en garantía. Las entregas de la ronda 3 vencen el **2027-01-06**.
 
