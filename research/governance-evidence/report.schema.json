@@ -1,0 +1,172 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gov02-report.schema.json",
+  "title": "GOV-02 governance evidence report",
+  "type": "object",
+  "required": [
+    "report_id",
+    "slot",
+    "generated",
+    "sources",
+    "entries",
+    "limitations"
+  ],
+  "properties": {
+    "report_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "slot": {
+      "type": "string",
+      "const": "GOV-02"
+    },
+    "generated": {
+      "type": "string",
+      "format": "date"
+    },
+    "sources": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "kind",
+          "locator",
+          "pin",
+          "accessed"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "repo",
+              "docs",
+              "fixture"
+            ]
+          },
+          "locator": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pin": {
+            "type": "string",
+            "minLength": 1
+          },
+          "accessed": {
+            "type": "string",
+            "format": "date"
+          },
+          "status": {
+            "enum": [
+              "draft",
+              "merged",
+              "published",
+              "fixture",
+              "unknown"
+            ]
+          },
+          "files": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "path",
+                "sha256"
+              ],
+              "properties": {
+                "path": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[0-9a-f]{64}$"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "entries": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "claim_id",
+          "statement",
+          "class",
+          "evidence",
+          "does_not_establish",
+          "status"
+        ],
+        "properties": {
+          "claim_id": {
+            "type": "string",
+            "pattern": "^GOV02-[0-9]{3}$"
+          },
+          "statement": {
+            "type": "string",
+            "minLength": 1
+          },
+          "class": {
+            "enum": [
+              "VERIFIED_CLAIM",
+              "SCOPED_PROOF",
+              "DOCUMENTED",
+              "UNVERIFIED_ASSERTION",
+              "FICTIONAL_FIXTURE",
+              "UNKNOWN"
+            ]
+          },
+          "evidence": {
+            "type": "object",
+            "required": [
+              "kind",
+              "detail"
+            ],
+            "properties": {
+              "kind": {
+                "enum": [
+                  "reproduction",
+                  "proof",
+                  "documentation",
+                  "attribution",
+                  "fixture",
+                  "missing"
+                ]
+              },
+              "detail": {
+                "type": "string"
+              },
+              "assumptions": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "does_not_establish": {
+            "type": "string",
+            "minLength": 1
+          },
+          "status": {
+            "enum": [
+              "passed",
+              "failed",
+              "not_run"
+            ]
+          }
+        }
+      }
+    },
+    "limitations": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    }
+  }
+}

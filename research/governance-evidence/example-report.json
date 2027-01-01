@@ -1,0 +1,96 @@
+{
+  "report_id": "gov02-fictional-example-1",
+  "slot": "GOV-02",
+  "generated": "2026-12-27",
+  "sources": [
+    {
+      "kind": "docs",
+      "locator": "https://developers.squads.so/squads-api/api-reference/v1/policies",
+      "pin": "accessed-version-unknown",
+      "accessed": "2026-12-27"
+    },
+    {
+      "kind": "fixture",
+      "locator": "this report, fictional advisory fixture",
+      "pin": "n/a-fixture",
+      "accessed": "2026-12-27"
+    },
+    {
+      "kind": "repo",
+      "locator": "https://github.com/Solizardking/percolator-crust/pull/41",
+      "pin": "b52ebca693586ebba8f1c7ddb6f96cde0b59176f",
+      "accessed": "2026-12-27",
+      "status": "draft",
+      "files": [
+        {
+          "path": "research/governance-lean/Governance.lean",
+          "sha256": "35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764"
+        },
+        {
+          "path": "research/governance-lean/README.md",
+          "sha256": "4c3c9955492aebfbf7ff208bc0d2e8f5b2f6820c9ce8a5fef0225d73cfa53eaa"
+        },
+        {
+          "path": "research/governance-lean/REPLAY.md",
+          "sha256": "a587e125f6792fd7aa40303bd69166d0cb0753b3c33f0d08aa67ae88a353a54f"
+        },
+        {
+          "path": "research/governance-lean/Review.lean",
+          "sha256": "5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a"
+        }
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "claim_id": "GOV02-001",
+      "statement": "Fictional fixture: a 2-of-3 advisory panel recommends action A.",
+      "class": "FICTIONAL_FIXTURE",
+      "evidence": {
+        "kind": "fixture",
+        "detail": "Invented panel defined here; no real people or accounts."
+      },
+      "does_not_establish": "Anything about a real multisig, member set, or authority.",
+      "status": "passed"
+    },
+    {
+      "claim_id": "GOV02-002",
+      "statement": "Documented Squads behaviour separates initiate, vote, and execute signer permissions, with threshold and time-lock rules.",
+      "class": "DOCUMENTED",
+      "evidence": {
+        "kind": "documentation",
+        "detail": "Official Squads developer docs, URL in sources, accessed 2026-12-27."
+      },
+      "does_not_establish": "Configuration of any live account; none was inspected.",
+      "status": "passed"
+    },
+    {
+      "claim_id": "GOV02-003",
+      "statement": "The advisory model in PR #41 proves the fictional recommendation is safe to execute.",
+      "class": "UNVERIFIED_ASSERTION",
+      "evidence": {
+        "kind": "attribution",
+        "detail": "Asserted for illustration; source now pinned at b52ebca693586ebba8f1c7ddb6f96cde0b59176f (draft PR #41), but no reproduction of any safety claim is attached here."
+      },
+      "does_not_establish": "Safety, correctness, or executability of anything.",
+      "status": "not_run"
+    },
+    {
+      "claim_id": "GOV02-004",
+      "statement": "Pinned source of the fictional advisory model: percolator-crust PR #41 head b52ebca693586ebba8f1c7ddb6f96cde0b59176f, four governance-lean files with SHA-256 in sources.",
+      "class": "VERIFIED_CLAIM",
+      "evidence": {
+        "kind": "reproduction",
+        "detail": "git fetch origin pull/41/head; rev-parse = b52ebca693586ebba8f1c7ddb6f96cde0b59176f; sha256sum of the four files matches sources[].files (Governance.lean 35a04585...). Draft/unmerged PR; hashes identify content only."
+      },
+      "does_not_establish": "That the draft model is correct, safe, merged, deployed, or connected to any real multisig.",
+      "status": "passed"
+    }
+  ],
+  "limitations": [
+    "Wholly fictional example; no real wallet or authority inspected.",
+    "Documentation describes documented behaviour at access date only.",
+    "Taxonomy classifies evidence; it is not an audit or approval.",
+    "Pinned PR #41 source is a draft (unmerged) fictional model; pinning identifies it, it does not endorse it."
+  ]
+}
