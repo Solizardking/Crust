@@ -61,9 +61,9 @@ def compile_wide_expr(source, spill_params=False, cuts=None, split=False):
     A list given as ``cuts`` receives (instruction, stack slot) after each let:
     hints for ``verify.wide_expr``, which checks them. The bytes do not change.
 
-    ``split`` changes only what ``muldiv(a, b, D)`` does when a * b passes u64 and D is a small
+    ``split`` changes only what ``muldiv`` and ``ceildiv`` of (a, b, D) do when a * b passes u64 and D is a small
     literal: it adds (a / D) * b and (a % D) * b / D instead of calling the 128-bit helper.
-    ``research/math-lab/FeeSplit.lean`` proves the identity. Off by default."""
+    ``FeeSplit.lean`` and ``CeilSplit.lean`` in ``research/math-lab`` prove it. Off by default."""
     mod = parse_source(source)
     check_module(mod)
     if len(mod.items) != 1 or not isinstance(mod.items[0], A.FnDecl):
@@ -150,7 +150,7 @@ def compile_wide_expr(source, spill_params=False, cuts=None, split=False):
         for reg, off in spilled.items():
             asm.op(LDX, reg, 10, off)
         wide, back = asm.fresh("ratio.wide"), asm.fresh("ratio.back")
-        halves = split and not up and _small(d) and d.value > 1
+        halves = split and _small(d) and d.value > 1
         if halves:
             apart, fits = asm.fresh("ratio.split"), asm.fresh("ratio.fits")
         # a * b fits u64 iff a <= MAX / b.  b == 0 takes the helper.
@@ -180,14 +180,15 @@ def compile_wide_expr(source, spill_params=False, cuts=None, split=False):
         if halves:
             known = b.value if isinstance(b, A.IntLit) else None
             if known != 1:
-                cold.append((emit_split, apart, wide, back, d.value, known))
+                cold.append((emit_split, apart, wide, back, up, d.value, known))
             if known is None or known > U64 // (d.value - 1):
                 cold.append((emit_cold, wide, back, up))
         else:
             cold.append((emit_cold, wide, back, up))
 
-    def emit_split(apart, wide, back, d, known):
-        """r6 = floor(r6 * r7 / d), entered with r0 = MAX / r7 and r6 above it.  Clobbers r5."""
+    def emit_split(apart, wide, back, up, d, known):
+        """r6 = floor or ceiling of r6 * r7 / d, entered with r0 = MAX / r7 and r6 above it.
+        Clobbers r0 and r5."""
         asm.label(apart)
         limit = U64 // (d - 1)                  # up to here (a % d) * b fits u64
         if known is None:
@@ -202,7 +203,15 @@ def compile_wide_expr(source, spill_params=False, cuts=None, split=False):
         asm.op(MUL, 5, 7)
         asm.op(MODI, 6, i=d)
         asm.op(MUL, 6, 7)
+        if up:
+            exact = asm.fresh("split.exact")
+            asm.op(MOV, 0, 6)
+            asm.op(MODI, 0, i=d)
         asm.op(DIVI, 6, i=d)
+        if up:                                  # below MAX here, because d > 1
+            asm.jmp(JEQI, 0, 0, exact, 0)
+            asm.op(ADDI, 6, i=1)
+            asm.label(exact)
         asm.op(ADD, 6, 5)
         asm.jmp(JGT, 5, 6, "reject")            # the sum wrapped
         asm.jmp(JA, 0, 0, back)

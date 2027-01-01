@@ -7,8 +7,9 @@ bytes and the source disagree; ``unsat`` on every path means there is none in th
 The source is evaluated from its syntax tree by ``Spec`` below, which shares only the parser with
 the compiler. Products and quotients of two unknowns are uninterpreted. Six facts about them are
 given to Z3, and Lean proves each one: ``fact_mul_comm`` in ``native/SwapRoute.lean`` and the other
-``fact_*`` in ``native/RaydiumQuote.lean``. ``prove(split=True)`` gives two more, for a literal
-divisor: ``fact_split`` and ``fact_remainder_fits`` in ``research/math-lab/FeeSplit.lean``.
+``fact_*`` in ``native/RaydiumQuote.lean``. ``prove(split=True)`` gives three more, for a literal
+divisor: ``fact_split`` and ``fact_remainder_fits`` in ``research/math-lab/FeeSplit.lean``, and
+``fact_split_exact`` in ``research/math-lab/CeilSplit.lean``.
 
 Assumed, not proved: the sBPF semantics in this file, the loader, the serialized input layout, and
 the contract of the 128-bit ``muldiv`` subroutine: r0 = floor(r6 * r7 / r8), or r5 != 0 when r8 is
@@ -113,7 +114,9 @@ class Terms:
                 high, low = self.mul(self.div(x, d), y), self.mul(self.mod(x, d), y)
                 # fact_split: x * y / k = (x / k) * y + (x % k) * y / k, for k > 0.
                 # fact_remainder_fits: (x % k) * y <= (k - 1) * y.
-                self.given(("split", high.sexpr()), q == high + self.div(low, d), low <= (k - 1) * y)
+                # fact_split_exact: (x * y) % k = ((x % k) * y) % k.
+                self.given(("split", high.sexpr()), q == high + self.div(low, d), low <= (k - 1) * y,
+                           r == self.mod(low, d))
         return q
 
 

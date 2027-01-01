@@ -6,4 +6,4 @@ Question: does splitting a checked floor-product ratio reduce compute units unde
 
 Sources: [baseline](../../../research/math-lab/fee_baseline.crust), [split](../../../research/math-lab/fee_split.crust), [VM replay](../../../research/math-lab/replay.py), [receipt](../../../research/math-lab/receipt.json). No bounty activation or payment claim.
 
-Follow-up: [Math Lab M1](../../../research/math-lab/M1.md) keeps the ordinary path and splits only the slow one, with a Lean proof of the identity and a check of the compiled bytes.
+Follow-up: [Math Lab M1](../../../research/math-lab/M1.md) keeps the ordinary path and splits only the slow one, with a Lean proof of the identity and a check of the compiled bytes. [M2](../../../research/math-lab/M2.md) does the same for rounding up and tries it on the real quote and margin programs.
