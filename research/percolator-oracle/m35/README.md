@@ -83,6 +83,8 @@ If the schedule does not matter, a keeper may choose the cheapest one. 48 trader
 - If the first of the twelve was settled already, the whole transaction is refused (22) and nobody is settled. The other eleven work without it. If it is the sixth, all goes through.
 - A priority fee is paid for compute units, and those stay the same. So that part does not get cheaper.
 - There is almost no room left. A larger account or another build may need eleven.
+- **Corrected on January 1, 2027.** The last row of the table looks at the last of the ten price changes only. Over all ten the most is 127,779 for one and **1,392,246** for twelve together, so
+  0.6% is left and not 4.5%. Ten together is the better choice. Everything else in the table stands. See [M36](../m36/README.md#how-many-together).
 
 Our Devnet keeper only moves the price and settles no traders. Nothing was changed in it, and using this there needs the owner's yes.
 

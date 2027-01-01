@@ -1,0 +1,28 @@
+{
+ "schema": "crust/percolator-oracle-m36-widths/v1",
+ "engine": "7a712baa792667be0dc99bdba779effb97108508",
+ "sha256": {
+  "src/v16.rs": "cf1daaff388f52e009e9a4a816f6c50912671493312c8eb4bde1c32c366b4536",
+  "src/wide_math.rs": "5c3c47f5d99cb0dd986d8abb59fa16e2a2f03c0a26b80bca5c27242ef0281872",
+  "the lines taken out of v16.rs": "427ab66b2b8262877d29ee1396849ce332db167ee83f82eed9ece7262cc1a39c",
+  "Widths.lean": "f904c9318bec510c4c6a7131db29dc7f5a981758a26ab959e2f5723b74b65e42"
+ },
+ "cases": 188621,
+ "cases_sha256": "a01276ed3b9cf9c06fa0fd65d96ac273d26945ba713ece239c1fbe61324a8f97",
+ "answered": 166068,
+ "an error": 13519,
+ "a panic": 9034,
+ "different": 0,
+ "the first ones": [],
+ "within the limits of fixed_answers": {
+  "cases": 130895,
+  "refused": 0
+ },
+ "mistakes, and how many cases notice": {
+  "a loss is rounded toward zero": 90883,
+  "the long way rounds a loss toward zero": 31370,
+  "the funding mark moves one too little": 37853,
+  "the funding mark goes all the way to now": 134722,
+  "numbers that do not fit are taken": 17399
+ }
+}

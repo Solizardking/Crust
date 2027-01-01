@@ -1,0 +1,39 @@
+{
+ "schema": "crust/percolator-oracle-m36-clean-repeat/v1",
+ "date": "2027-01-01",
+ "who": "the author",
+ "independent": false,
+ "machine": "Linux x86_64, 4 cores, the one M35 was made on",
+ "crust": "cbb701a507f977fb724bddab002ea7dccaf0d212",
+ "percolator-prog": "121d73ae4320e5539832b96e4b8eb1d0f6c7965d",
+ "new": [
+  "clone",
+  "Python environment",
+  "program files"
+ ],
+ "already there": [
+  "Lean 4.36.0",
+  "Rust",
+  "cargo-build-sbf with tools v1.58 and v1.52"
+ ],
+ "programs": {
+  "M27 v3": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "M27 v0": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f",
+  "upstream v0, x86-64": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c"
+ },
+ "m35/receipt.json": {
+  "sha256": "bcbab94f42f77b4dc54b2145cc7a384ecb1715519d4e2bb41eafedc1fac6c0ec",
+  "made again": "the same bytes"
+ },
+ "tests": {
+  "test_m35": "8 of 8",
+  "test_economics of m34": "6 of 6"
+ },
+ "m35/Schedules.lean": "accepted",
+ "m35/batch.json": "not repeated byte for byte, it holds times. See batch-sizes.json",
+ "python packages": {
+  "solders": "0.29.0",
+  "pycryptodome": "3.23.0",
+  "cryptography": "51.0.1"
+ }
+}
