@@ -241,4 +241,4 @@ Report security problems privately through [SECURITY.md](SECURITY.md). Reviewers
 
 Copyright © 2026 Solana Clawd. The language and tools are licensed under [Apache 2.0](LICENSES/Apache-2.0.txt). The Crust name, logo, websites and hosted Studio are not. [LICENSING.md](LICENSING.md) explains the split. Crust is independent of the Solana Foundation and Solana Labs.
 
-**Other languages:** [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [中文](docs/i18n/README.zh-CN.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Tiếng Việt](docs/i18n/README.vi.md) · [हिन्दी](docs/i18n/README.hi.md) · [Bahasa Melayu](docs/i18n/README.ms.md). Translations may lag behind this page.
+**Other languages:** [Deutsch](docs/i18n/README.de.md) · [Español](docs/i18n/README.es.md) · [Français](docs/i18n/README.fr.md) · [中文](docs/i18n/README.zh-CN.md) · [繁體中文（台灣）](docs/i18n/README.zh-TW.md) · [日本語](docs/i18n/README.ja.md) · [한국어](docs/i18n/README.ko.md) · [Tiếng Việt](docs/i18n/README.vi.md) · [हिन्दी](docs/i18n/README.hi.md) · [Bahasa Melayu](docs/i18n/README.ms.md). Translations may lag behind this page.
