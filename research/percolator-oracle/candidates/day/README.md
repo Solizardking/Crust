@@ -9,6 +9,8 @@
 
 **A second server.** The plan [`plan-second.json`](plan-second.json) asks the public server of PublicNode for the same two accounts, as often and as long, but from 16:30 UTC. It too was published before its first read. Two servers that say the same are still two servers, not a proof.
 
+**Our own traffic.** Between 16:28 and 16:35 UTC on January 1 we asked both servers for large blocks, from the same machine, for another comparison. In that time each server refused one planned read (number 130 and number 7, error 429). Both count as misses, like any other. We stopped the other comparison, and it waits until both watches are over.
+
 Whatever the numbers are, a market for real money stays shut: one server's word is not proof, and the signatures of the providers are not checked here.
 
 ```bash
