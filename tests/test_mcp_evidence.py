@@ -32,6 +32,7 @@ class McpEvidenceTests(unittest.TestCase):
         out = toolchain.call_tool("crust_validator_capabilities", {})
         self.assertEqual(out["voting_status"], "NO-GO")
         self.assertEqual(out["syscalls_supported"], 20)
+        self.assertEqual((out["reading"]["state"], out["reading"]["not_checked"]), ("incomplete", ["the hash of the whole bank"]))
         self.assertEqual(out["syscalls_total"], 44)
         self.assertEqual(out["independent_public_sampled_executions"], {"matched": 1, "total": 521})
 
@@ -48,16 +49,19 @@ class McpEvidenceTests(unittest.TestCase):
         out = evidence_mcp.observer_status(fetcher=fake_fetch)
         self.assertEqual(out["status"], "degraded")
         self.assertEqual(out["health_http_status"], 503)
+        self.assertEqual(out["reading"]["state"], "unavailable")
         self.assertEqual(out["trust_model"], "rpc_observer_not_independent_consensus")
 
     def test_observer_status_reports_ok_on_200(self):
         def fake_fetch(url):
             if url.endswith("/health"):
                 return 200, {"status": "ok"}
-            return 200, {"last_stored_block": 123456, "lag_seconds": 2}
+            return 200, {"schema": "crust/observer-status/v1", "cluster": "devnet", "server": "a server", "slot": 123456, "slots_behind": 3,
+                         "seconds_since_block": 2, "healthy": True}
         out = evidence_mcp.observer_status(fetcher=fake_fetch)
         self.assertEqual(out["status"], "ok")
-        self.assertEqual(out["last_stored_block"], 123456)
+        self.assertEqual((out["last_stored_block"], out["lag_seconds"]), (123456, 2))
+        self.assertEqual((out["reading"]["state"], out["reading"]["lag_slots"]), ("reported", 3))
 
     def test_leaderboard_live_and_snapshot_fallback_and_bounds(self):
         def ok_fetch(url):

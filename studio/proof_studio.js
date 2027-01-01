@@ -292,7 +292,6 @@
       }
       if (c.id === "observer") {
         card.append(kv([["Status HTTP", c.status_http ?? "none"], ["Health HTTP", c.health_http ?? "none"], ["Cluster", c.cluster],
-                        ["Slot", c.slot], ["Slots behind", c.slots_behind], ["Seconds since block", c.seconds_since_block],
                         ["Last error", c.last_error], ["Trust model", c.trust_model]]));
         if (c.note) card.append(el("p", { class: "hint", text: c.note }));
       }
@@ -300,6 +299,13 @@
         card.append(kv([["Contributors listed", c.contributors], ["Accepted slots", c.accepted_slots], ["Paid slots", c.paid_slots],
                         ["Last sync", c.last_sync ? when(c.last_sync) : c.snapshot]]));
         if (c.note) card.append(el("p", { class: "hint", text: c.note }));
+      }
+      if (c.reading) {
+        const r = c.reading;
+        card.append(kv([["What it means", r.state_text], ["Evidence", r.evidence_text], ["Compared with", r.reference],
+                        ["Last slot", r.slot ?? "unknown"], ["Slots behind the reference", r.lag_slots ?? "unknown"],
+                        ["Age of the reading", r.evidence === "recorded_replay" ? "none, it is a recording" : r.age_seconds === null ? "unknown" : r.age_seconds + " s"],
+                        ["Not checked", r.complete ? "nothing left out" : r.not_checked.join(", ")], ["Voting", r.voting]]));
       }
       if (c.shown && c.shown.length) card.append(kv(c.shown.map((s) => [s.label, s.value])));
       if (c.gate) card.append(el("p", { class: "hint", text: "Gate: " + c.gate + (c.evidence ? " · " + c.evidence : "") }));
