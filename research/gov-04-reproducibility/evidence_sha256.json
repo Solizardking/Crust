@@ -1,0 +1,18 @@
+{
+  "DecisionTable.lean": "dcbc84d667f5f9bb836b78cd5b8cb74c38500d847a8c0b30fe2ec95d358a9988",
+  "antt/GovernanceDecision.antt": "e6ee637f95e2f9f94e3a0d5a71f9f955ce052a2c34b77c5734c5a76fe13dc5f4",
+  "antt/Lib.antt": "b2dac6ff48477da3bd7c516a9b2bb1187b88ad72ad19701a43ff5dbab6087202",
+  "antt/antt-project.json": "6db53c3bcecc9516dc623798ed3b4998216a0e81f4334387f876717b79c67964",
+  "decision_table.csv": "cacd26faf718c650fa200c47d22034d4dbdf4424490573c1216f8ac835de65f1",
+  "governance_decision.crust": "2ae306e78ed9182a1eab4672f886a75a44fda7c6fc6b235271498a7250eec240",
+  "logs/antt-check.log": "4e28524bc17a2101b2b551dcab325b8e8c0c071cf2986363ab40380aa8e29dbc",
+  "logs/crust-check.log": "110bdcea5be9963323d0ccfec9c2b78d3424074438af91aa896742a46015dbd1",
+  "logs/crust-py-compile.log": "8333497e920b3cc2f41a7d24931021ca0ff9066bcbde02ebb4ec70023bc2f9f5",
+  "logs/crust-to-lean.log": "a98a43993237274051a8e13ef0029f5a26d03ec572430ac7e3749fcd8b8d4c95",
+  "logs/decision-table-lean.log": "9de2fc0f2552f904922aa9be53b3c83fb7b71c342c71dac361d4d18aeeb435ed",
+  "logs/governance-lean.log": "d93fb01a9929a4d1e430ae0db1e20a8aec0b2f914e90b55340c98a8ea466b6ea",
+  "logs/lean-version.log": "01f8629898949bce2261924a9749745e5434241a5957e710f418ad7aff6dc7a2",
+  "logs/leanchecker.log": "19eaf43821a7660ec323a87c8457bf74823beb296c39f5e01aa8a683aa50f061",
+  "logs/review-lean.log": "0024f31e3b916fe622893b5c7335a32339d6139d12db8b358d15ae3899f51a43",
+  "results.json": "2a4bb2345e7c7500ec7f36a2709109daca69031608203d2d61f0f9c2cebfc03c"
+}

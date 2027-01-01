@@ -1,0 +1,414 @@
+-- GOV-04: Fictional governance advisory decision table in AnTT.
+-- Research only: no signatures, keys, accounts, transactions, or authority changes.
+-- Self-contained (zero external library dependencies); verifies all 162 fictional cases
+-- plus 3 controlled negative mutation boundary checks under `antt check --no-cache`.
+
+pub data Bool : Type 0 where
+  false true : Bool
+
+pub data Vote : Type 0 where
+  abstain yes no : Vote
+
+pub data Time : Type 0 where
+  t9 t10 t11 : Time
+
+pub data ReviewStatus : Type 0 where
+  withdrawn pendingEndorsement pendingReviewWindow readyForHumanReview : ReviewStatus
+
+pub data Pair : Type 0 where
+  mkPair : Bool → ReviewStatus → Pair
+
+abbrev pub not : Bool → Bool
+not true = false
+not false = true
+
+abbrev pub and : Bool → Bool → Bool
+and true b = b
+and false b = false
+
+abbrev pub or : Bool → Bool → Bool
+or true b = true
+or false b = b
+
+abbrev pub isYes : Vote → Bool
+isYes abstain = false
+isYes yes = true
+isYes no = false
+
+-- 2-of-3 advisory endorsement (pairwise agreement, matching Governance.lean)
+abbrev pub endorsed : Vote → Vote → Vote → Bool
+endorsed a b c = or (and (isYes a) (isYes b)) (or (and (isYes a) (isYes c)) (and (isYes b) (isYes c)))
+
+-- reviewAfter = 10: now >= 10 iff t10 or t11
+abbrev pub windowOpen : Time → Bool
+windowOpen t9 = false
+windowOpen t10 = true
+windowOpen t11 = true
+
+abbrev pub reviewReady : Vote → Vote → Vote → Time → Bool → Bool
+reviewReady a b c t w = and (endorsed a b c) (and (windowOpen t) (not w))
+
+abbrev pub statusAfterNotWithdrawn : Bool → Bool → ReviewStatus
+statusAfterNotWithdrawn false _ = pendingEndorsement
+statusAfterNotWithdrawn true false = pendingReviewWindow
+statusAfterNotWithdrawn true true = readyForHumanReview
+
+abbrev pub status : Vote → Vote → Vote → Time → Bool → ReviewStatus
+status a b c t true = withdrawn
+status a b c t false = statusAfterNotWithdrawn (endorsed a b c) (windowOpen t)
+
+abbrev pub evalCase : Vote → Vote → Vote → Time → Bool → Pair
+evalCase a b c t w = mkPair (reviewReady a b c t w) (status a b c t w)
+
+-- Controlled negative mutation variants (for divergence verification)
+abbrev pub windowStrict : Time → Bool
+windowStrict t9 = false
+windowStrict t10 = false
+windowStrict t11 = true
+
+abbrev pub reviewReadyStrictWindow : Vote → Vote → Vote → Time → Bool → Bool
+reviewReadyStrictWindow a b c t w = and (endorsed a b c) (and (windowStrict t) (not w))
+
+abbrev pub reviewReadyThreshold3 : Vote → Vote → Vote → Time → Bool → Bool
+reviewReadyThreshold3 a b c t w = and (and (isYes a) (and (isYes b) (isYes c))) (and (windowOpen t) (not w))
+
+abbrev pub reviewReadyIgnoreWithdrawn : Vote → Vote → Vote → Time → Bool → Bool
+reviewReadyIgnoreWithdrawn a b c t w = and (endorsed a b c) (windowOpen t)
+
+-- Definitional equality witness type (identity type)
+pub data Eq {A : Type 0} (x : A) : A → Type 0 where
+  refl : Eq x x
+
+-- Exhaustive verification of all 162 fictional cases (3 x 3 x 3 x 2 x 3)
+pub case_000 : Eq (evalCase abstain abstain abstain t9 false) (mkPair false pendingEndorsement)
+case_000 = refl
+pub case_001 : Eq (evalCase abstain abstain abstain t10 false) (mkPair false pendingEndorsement)
+case_001 = refl
+pub case_002 : Eq (evalCase abstain abstain abstain t11 false) (mkPair false pendingEndorsement)
+case_002 = refl
+pub case_003 : Eq (evalCase abstain abstain abstain t9 true) (mkPair false withdrawn)
+case_003 = refl
+pub case_004 : Eq (evalCase abstain abstain abstain t10 true) (mkPair false withdrawn)
+case_004 = refl
+pub case_005 : Eq (evalCase abstain abstain abstain t11 true) (mkPair false withdrawn)
+case_005 = refl
+pub case_006 : Eq (evalCase abstain abstain yes t9 false) (mkPair false pendingEndorsement)
+case_006 = refl
+pub case_007 : Eq (evalCase abstain abstain yes t10 false) (mkPair false pendingEndorsement)
+case_007 = refl
+pub case_008 : Eq (evalCase abstain abstain yes t11 false) (mkPair false pendingEndorsement)
+case_008 = refl
+pub case_009 : Eq (evalCase abstain abstain yes t9 true) (mkPair false withdrawn)
+case_009 = refl
+pub case_010 : Eq (evalCase abstain abstain yes t10 true) (mkPair false withdrawn)
+case_010 = refl
+pub case_011 : Eq (evalCase abstain abstain yes t11 true) (mkPair false withdrawn)
+case_011 = refl
+pub case_012 : Eq (evalCase abstain abstain no t9 false) (mkPair false pendingEndorsement)
+case_012 = refl
+pub case_013 : Eq (evalCase abstain abstain no t10 false) (mkPair false pendingEndorsement)
+case_013 = refl
+pub case_014 : Eq (evalCase abstain abstain no t11 false) (mkPair false pendingEndorsement)
+case_014 = refl
+pub case_015 : Eq (evalCase abstain abstain no t9 true) (mkPair false withdrawn)
+case_015 = refl
+pub case_016 : Eq (evalCase abstain abstain no t10 true) (mkPair false withdrawn)
+case_016 = refl
+pub case_017 : Eq (evalCase abstain abstain no t11 true) (mkPair false withdrawn)
+case_017 = refl
+pub case_018 : Eq (evalCase abstain yes abstain t9 false) (mkPair false pendingEndorsement)
+case_018 = refl
+pub case_019 : Eq (evalCase abstain yes abstain t10 false) (mkPair false pendingEndorsement)
+case_019 = refl
+pub case_020 : Eq (evalCase abstain yes abstain t11 false) (mkPair false pendingEndorsement)
+case_020 = refl
+pub case_021 : Eq (evalCase abstain yes abstain t9 true) (mkPair false withdrawn)
+case_021 = refl
+pub case_022 : Eq (evalCase abstain yes abstain t10 true) (mkPair false withdrawn)
+case_022 = refl
+pub case_023 : Eq (evalCase abstain yes abstain t11 true) (mkPair false withdrawn)
+case_023 = refl
+pub case_024 : Eq (evalCase abstain yes yes t9 false) (mkPair false pendingReviewWindow)
+case_024 = refl
+pub case_025 : Eq (evalCase abstain yes yes t10 false) (mkPair true readyForHumanReview)
+case_025 = refl
+pub case_026 : Eq (evalCase abstain yes yes t11 false) (mkPair true readyForHumanReview)
+case_026 = refl
+pub case_027 : Eq (evalCase abstain yes yes t9 true) (mkPair false withdrawn)
+case_027 = refl
+pub case_028 : Eq (evalCase abstain yes yes t10 true) (mkPair false withdrawn)
+case_028 = refl
+pub case_029 : Eq (evalCase abstain yes yes t11 true) (mkPair false withdrawn)
+case_029 = refl
+pub case_030 : Eq (evalCase abstain yes no t9 false) (mkPair false pendingEndorsement)
+case_030 = refl
+pub case_031 : Eq (evalCase abstain yes no t10 false) (mkPair false pendingEndorsement)
+case_031 = refl
+pub case_032 : Eq (evalCase abstain yes no t11 false) (mkPair false pendingEndorsement)
+case_032 = refl
+pub case_033 : Eq (evalCase abstain yes no t9 true) (mkPair false withdrawn)
+case_033 = refl
+pub case_034 : Eq (evalCase abstain yes no t10 true) (mkPair false withdrawn)
+case_034 = refl
+pub case_035 : Eq (evalCase abstain yes no t11 true) (mkPair false withdrawn)
+case_035 = refl
+pub case_036 : Eq (evalCase abstain no abstain t9 false) (mkPair false pendingEndorsement)
+case_036 = refl
+pub case_037 : Eq (evalCase abstain no abstain t10 false) (mkPair false pendingEndorsement)
+case_037 = refl
+pub case_038 : Eq (evalCase abstain no abstain t11 false) (mkPair false pendingEndorsement)
+case_038 = refl
+pub case_039 : Eq (evalCase abstain no abstain t9 true) (mkPair false withdrawn)
+case_039 = refl
+pub case_040 : Eq (evalCase abstain no abstain t10 true) (mkPair false withdrawn)
+case_040 = refl
+pub case_041 : Eq (evalCase abstain no abstain t11 true) (mkPair false withdrawn)
+case_041 = refl
+pub case_042 : Eq (evalCase abstain no yes t9 false) (mkPair false pendingEndorsement)
+case_042 = refl
+pub case_043 : Eq (evalCase abstain no yes t10 false) (mkPair false pendingEndorsement)
+case_043 = refl
+pub case_044 : Eq (evalCase abstain no yes t11 false) (mkPair false pendingEndorsement)
+case_044 = refl
+pub case_045 : Eq (evalCase abstain no yes t9 true) (mkPair false withdrawn)
+case_045 = refl
+pub case_046 : Eq (evalCase abstain no yes t10 true) (mkPair false withdrawn)
+case_046 = refl
+pub case_047 : Eq (evalCase abstain no yes t11 true) (mkPair false withdrawn)
+case_047 = refl
+pub case_048 : Eq (evalCase abstain no no t9 false) (mkPair false pendingEndorsement)
+case_048 = refl
+pub case_049 : Eq (evalCase abstain no no t10 false) (mkPair false pendingEndorsement)
+case_049 = refl
+pub case_050 : Eq (evalCase abstain no no t11 false) (mkPair false pendingEndorsement)
+case_050 = refl
+pub case_051 : Eq (evalCase abstain no no t9 true) (mkPair false withdrawn)
+case_051 = refl
+pub case_052 : Eq (evalCase abstain no no t10 true) (mkPair false withdrawn)
+case_052 = refl
+pub case_053 : Eq (evalCase abstain no no t11 true) (mkPair false withdrawn)
+case_053 = refl
+pub case_054 : Eq (evalCase yes abstain abstain t9 false) (mkPair false pendingEndorsement)
+case_054 = refl
+pub case_055 : Eq (evalCase yes abstain abstain t10 false) (mkPair false pendingEndorsement)
+case_055 = refl
+pub case_056 : Eq (evalCase yes abstain abstain t11 false) (mkPair false pendingEndorsement)
+case_056 = refl
+pub case_057 : Eq (evalCase yes abstain abstain t9 true) (mkPair false withdrawn)
+case_057 = refl
+pub case_058 : Eq (evalCase yes abstain abstain t10 true) (mkPair false withdrawn)
+case_058 = refl
+pub case_059 : Eq (evalCase yes abstain abstain t11 true) (mkPair false withdrawn)
+case_059 = refl
+pub case_060 : Eq (evalCase yes abstain yes t9 false) (mkPair false pendingReviewWindow)
+case_060 = refl
+pub case_061 : Eq (evalCase yes abstain yes t10 false) (mkPair true readyForHumanReview)
+case_061 = refl
+pub case_062 : Eq (evalCase yes abstain yes t11 false) (mkPair true readyForHumanReview)
+case_062 = refl
+pub case_063 : Eq (evalCase yes abstain yes t9 true) (mkPair false withdrawn)
+case_063 = refl
+pub case_064 : Eq (evalCase yes abstain yes t10 true) (mkPair false withdrawn)
+case_064 = refl
+pub case_065 : Eq (evalCase yes abstain yes t11 true) (mkPair false withdrawn)
+case_065 = refl
+pub case_066 : Eq (evalCase yes abstain no t9 false) (mkPair false pendingEndorsement)
+case_066 = refl
+pub case_067 : Eq (evalCase yes abstain no t10 false) (mkPair false pendingEndorsement)
+case_067 = refl
+pub case_068 : Eq (evalCase yes abstain no t11 false) (mkPair false pendingEndorsement)
+case_068 = refl
+pub case_069 : Eq (evalCase yes abstain no t9 true) (mkPair false withdrawn)
+case_069 = refl
+pub case_070 : Eq (evalCase yes abstain no t10 true) (mkPair false withdrawn)
+case_070 = refl
+pub case_071 : Eq (evalCase yes abstain no t11 true) (mkPair false withdrawn)
+case_071 = refl
+pub case_072 : Eq (evalCase yes yes abstain t9 false) (mkPair false pendingReviewWindow)
+case_072 = refl
+pub case_073 : Eq (evalCase yes yes abstain t10 false) (mkPair true readyForHumanReview)
+case_073 = refl
+pub case_074 : Eq (evalCase yes yes abstain t11 false) (mkPair true readyForHumanReview)
+case_074 = refl
+pub case_075 : Eq (evalCase yes yes abstain t9 true) (mkPair false withdrawn)
+case_075 = refl
+pub case_076 : Eq (evalCase yes yes abstain t10 true) (mkPair false withdrawn)
+case_076 = refl
+pub case_077 : Eq (evalCase yes yes abstain t11 true) (mkPair false withdrawn)
+case_077 = refl
+pub case_078 : Eq (evalCase yes yes yes t9 false) (mkPair false pendingReviewWindow)
+case_078 = refl
+pub case_079 : Eq (evalCase yes yes yes t10 false) (mkPair true readyForHumanReview)
+case_079 = refl
+pub case_080 : Eq (evalCase yes yes yes t11 false) (mkPair true readyForHumanReview)
+case_080 = refl
+pub case_081 : Eq (evalCase yes yes yes t9 true) (mkPair false withdrawn)
+case_081 = refl
+pub case_082 : Eq (evalCase yes yes yes t10 true) (mkPair false withdrawn)
+case_082 = refl
+pub case_083 : Eq (evalCase yes yes yes t11 true) (mkPair false withdrawn)
+case_083 = refl
+pub case_084 : Eq (evalCase yes yes no t9 false) (mkPair false pendingReviewWindow)
+case_084 = refl
+pub case_085 : Eq (evalCase yes yes no t10 false) (mkPair true readyForHumanReview)
+case_085 = refl
+pub case_086 : Eq (evalCase yes yes no t11 false) (mkPair true readyForHumanReview)
+case_086 = refl
+pub case_087 : Eq (evalCase yes yes no t9 true) (mkPair false withdrawn)
+case_087 = refl
+pub case_088 : Eq (evalCase yes yes no t10 true) (mkPair false withdrawn)
+case_088 = refl
+pub case_089 : Eq (evalCase yes yes no t11 true) (mkPair false withdrawn)
+case_089 = refl
+pub case_090 : Eq (evalCase yes no abstain t9 false) (mkPair false pendingEndorsement)
+case_090 = refl
+pub case_091 : Eq (evalCase yes no abstain t10 false) (mkPair false pendingEndorsement)
+case_091 = refl
+pub case_092 : Eq (evalCase yes no abstain t11 false) (mkPair false pendingEndorsement)
+case_092 = refl
+pub case_093 : Eq (evalCase yes no abstain t9 true) (mkPair false withdrawn)
+case_093 = refl
+pub case_094 : Eq (evalCase yes no abstain t10 true) (mkPair false withdrawn)
+case_094 = refl
+pub case_095 : Eq (evalCase yes no abstain t11 true) (mkPair false withdrawn)
+case_095 = refl
+pub case_096 : Eq (evalCase yes no yes t9 false) (mkPair false pendingReviewWindow)
+case_096 = refl
+pub case_097 : Eq (evalCase yes no yes t10 false) (mkPair true readyForHumanReview)
+case_097 = refl
+pub case_098 : Eq (evalCase yes no yes t11 false) (mkPair true readyForHumanReview)
+case_098 = refl
+pub case_099 : Eq (evalCase yes no yes t9 true) (mkPair false withdrawn)
+case_099 = refl
+pub case_100 : Eq (evalCase yes no yes t10 true) (mkPair false withdrawn)
+case_100 = refl
+pub case_101 : Eq (evalCase yes no yes t11 true) (mkPair false withdrawn)
+case_101 = refl
+pub case_102 : Eq (evalCase yes no no t9 false) (mkPair false pendingEndorsement)
+case_102 = refl
+pub case_103 : Eq (evalCase yes no no t10 false) (mkPair false pendingEndorsement)
+case_103 = refl
+pub case_104 : Eq (evalCase yes no no t11 false) (mkPair false pendingEndorsement)
+case_104 = refl
+pub case_105 : Eq (evalCase yes no no t9 true) (mkPair false withdrawn)
+case_105 = refl
+pub case_106 : Eq (evalCase yes no no t10 true) (mkPair false withdrawn)
+case_106 = refl
+pub case_107 : Eq (evalCase yes no no t11 true) (mkPair false withdrawn)
+case_107 = refl
+pub case_108 : Eq (evalCase no abstain abstain t9 false) (mkPair false pendingEndorsement)
+case_108 = refl
+pub case_109 : Eq (evalCase no abstain abstain t10 false) (mkPair false pendingEndorsement)
+case_109 = refl
+pub case_110 : Eq (evalCase no abstain abstain t11 false) (mkPair false pendingEndorsement)
+case_110 = refl
+pub case_111 : Eq (evalCase no abstain abstain t9 true) (mkPair false withdrawn)
+case_111 = refl
+pub case_112 : Eq (evalCase no abstain abstain t10 true) (mkPair false withdrawn)
+case_112 = refl
+pub case_113 : Eq (evalCase no abstain abstain t11 true) (mkPair false withdrawn)
+case_113 = refl
+pub case_114 : Eq (evalCase no abstain yes t9 false) (mkPair false pendingEndorsement)
+case_114 = refl
+pub case_115 : Eq (evalCase no abstain yes t10 false) (mkPair false pendingEndorsement)
+case_115 = refl
+pub case_116 : Eq (evalCase no abstain yes t11 false) (mkPair false pendingEndorsement)
+case_116 = refl
+pub case_117 : Eq (evalCase no abstain yes t9 true) (mkPair false withdrawn)
+case_117 = refl
+pub case_118 : Eq (evalCase no abstain yes t10 true) (mkPair false withdrawn)
+case_118 = refl
+pub case_119 : Eq (evalCase no abstain yes t11 true) (mkPair false withdrawn)
+case_119 = refl
+pub case_120 : Eq (evalCase no abstain no t9 false) (mkPair false pendingEndorsement)
+case_120 = refl
+pub case_121 : Eq (evalCase no abstain no t10 false) (mkPair false pendingEndorsement)
+case_121 = refl
+pub case_122 : Eq (evalCase no abstain no t11 false) (mkPair false pendingEndorsement)
+case_122 = refl
+pub case_123 : Eq (evalCase no abstain no t9 true) (mkPair false withdrawn)
+case_123 = refl
+pub case_124 : Eq (evalCase no abstain no t10 true) (mkPair false withdrawn)
+case_124 = refl
+pub case_125 : Eq (evalCase no abstain no t11 true) (mkPair false withdrawn)
+case_125 = refl
+pub case_126 : Eq (evalCase no yes abstain t9 false) (mkPair false pendingEndorsement)
+case_126 = refl
+pub case_127 : Eq (evalCase no yes abstain t10 false) (mkPair false pendingEndorsement)
+case_127 = refl
+pub case_128 : Eq (evalCase no yes abstain t11 false) (mkPair false pendingEndorsement)
+case_128 = refl
+pub case_129 : Eq (evalCase no yes abstain t9 true) (mkPair false withdrawn)
+case_129 = refl
+pub case_130 : Eq (evalCase no yes abstain t10 true) (mkPair false withdrawn)
+case_130 = refl
+pub case_131 : Eq (evalCase no yes abstain t11 true) (mkPair false withdrawn)
+case_131 = refl
+pub case_132 : Eq (evalCase no yes yes t9 false) (mkPair false pendingReviewWindow)
+case_132 = refl
+pub case_133 : Eq (evalCase no yes yes t10 false) (mkPair true readyForHumanReview)
+case_133 = refl
+pub case_134 : Eq (evalCase no yes yes t11 false) (mkPair true readyForHumanReview)
+case_134 = refl
+pub case_135 : Eq (evalCase no yes yes t9 true) (mkPair false withdrawn)
+case_135 = refl
+pub case_136 : Eq (evalCase no yes yes t10 true) (mkPair false withdrawn)
+case_136 = refl
+pub case_137 : Eq (evalCase no yes yes t11 true) (mkPair false withdrawn)
+case_137 = refl
+pub case_138 : Eq (evalCase no yes no t9 false) (mkPair false pendingEndorsement)
+case_138 = refl
+pub case_139 : Eq (evalCase no yes no t10 false) (mkPair false pendingEndorsement)
+case_139 = refl
+pub case_140 : Eq (evalCase no yes no t11 false) (mkPair false pendingEndorsement)
+case_140 = refl
+pub case_141 : Eq (evalCase no yes no t9 true) (mkPair false withdrawn)
+case_141 = refl
+pub case_142 : Eq (evalCase no yes no t10 true) (mkPair false withdrawn)
+case_142 = refl
+pub case_143 : Eq (evalCase no yes no t11 true) (mkPair false withdrawn)
+case_143 = refl
+pub case_144 : Eq (evalCase no no abstain t9 false) (mkPair false pendingEndorsement)
+case_144 = refl
+pub case_145 : Eq (evalCase no no abstain t10 false) (mkPair false pendingEndorsement)
+case_145 = refl
+pub case_146 : Eq (evalCase no no abstain t11 false) (mkPair false pendingEndorsement)
+case_146 = refl
+pub case_147 : Eq (evalCase no no abstain t9 true) (mkPair false withdrawn)
+case_147 = refl
+pub case_148 : Eq (evalCase no no abstain t10 true) (mkPair false withdrawn)
+case_148 = refl
+pub case_149 : Eq (evalCase no no abstain t11 true) (mkPair false withdrawn)
+case_149 = refl
+pub case_150 : Eq (evalCase no no yes t9 false) (mkPair false pendingEndorsement)
+case_150 = refl
+pub case_151 : Eq (evalCase no no yes t10 false) (mkPair false pendingEndorsement)
+case_151 = refl
+pub case_152 : Eq (evalCase no no yes t11 false) (mkPair false pendingEndorsement)
+case_152 = refl
+pub case_153 : Eq (evalCase no no yes t9 true) (mkPair false withdrawn)
+case_153 = refl
+pub case_154 : Eq (evalCase no no yes t10 true) (mkPair false withdrawn)
+case_154 = refl
+pub case_155 : Eq (evalCase no no yes t11 true) (mkPair false withdrawn)
+case_155 = refl
+pub case_156 : Eq (evalCase no no no t9 false) (mkPair false pendingEndorsement)
+case_156 = refl
+pub case_157 : Eq (evalCase no no no t10 false) (mkPair false pendingEndorsement)
+case_157 = refl
+pub case_158 : Eq (evalCase no no no t11 false) (mkPair false pendingEndorsement)
+case_158 = refl
+pub case_159 : Eq (evalCase no no no t9 true) (mkPair false withdrawn)
+case_159 = refl
+pub case_160 : Eq (evalCase no no no t10 true) (mkPair false withdrawn)
+case_160 = refl
+pub case_161 : Eq (evalCase no no no t11 true) (mkPair false withdrawn)
+case_161 = refl
+
+-- Controlled mutation divergence witnesses (boundary examples)
+pub mut_strict_boundary : Eq (reviewReadyStrictWindow abstain yes yes t10 false) false
+mut_strict_boundary = refl
+pub mut_threshold3_2of3 : Eq (reviewReadyThreshold3 abstain yes yes t10 false) false
+mut_threshold3_2of3 = refl
+pub mut_ignore_withdrawn : Eq (reviewReadyIgnoreWithdrawn abstain yes yes t10 true) true
+mut_ignore_withdrawn = refl
