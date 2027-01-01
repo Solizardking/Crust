@@ -1,0 +1,45 @@
+// Who was here? Each person checks in once per session, and the count is the number of check-ins.
+// A check-in leaves a permanent mark, which costs the person 0.00089088 SOL.
+program attendance;
+
+account Session {
+    host: key,
+    seats: u64,
+    here: u64,
+    closed: u64,
+
+    always here <= seats;
+    always closed <= 1;
+    always closed >= old(closed);
+    always here >= old(here);
+    // After closing, nobody is added.
+    always old(closed) == 0 || here == old(here);
+    always host == old(host) && seats == old(seats);
+}
+
+instruction open(session: new Session, host: signer, seats: u64) {
+    session.host = host;
+    session.seats = seats;
+    ensure session.here == 0 && session.closed == 0;
+}
+
+instruction check_in(session: mut Session, person: mut signer, badge: key) {
+    require badge == person;
+    require session.closed == 0;
+    require session.here < session.seats;
+    mark badge per session from person;
+    session.here = session.here + 1;
+
+    once badge per session;
+    ensure session.here == old(session.here) + 1;
+    ensure badge == person;
+}
+
+instruction finish(session: mut Session, host: signer) {
+    require host == session.host;
+    require session.closed == 0;
+    session.closed = 1;
+    ensure session.here == old(session.here);
+    ensure old(session.closed) == 0 && session.closed == 1;
+    ensure host == session.host;
+}

@@ -1,0 +1,27 @@
+// What does this amount cost? Price and amount are whole numbers, and the price is for 1,000,000 units.
+// The exact answer lies between `least` and `most`, which are at most one apart.
+// If amount times price does not fit in 64 bits, it refuses.
+// It calculates only. There is no order, no market and no live price.
+program price_quote;
+
+account Quote {
+    least: u64,
+    most: u64,
+
+    always least <= most;
+    always most <= least + 1;
+}
+
+instruction open(quote: new Quote) {
+    ensure quote.least == 0 && quote.most == 0;
+}
+
+instruction ask(quote: mut Quote, amount: u64, price: u64) {
+    let exact = amount * price;
+    quote.least = exact / 1000000;
+    quote.most = exact / 1000000 + (if exact % 1000000 == 0 { 0 } else { 1 });
+    ensure quote.least * 1000000 <= amount * price;
+    ensure quote.most * 1000000 >= amount * price;
+    ensure quote.least * 1000000 + 1000000 > amount * price;
+    ensure amount * price + 1000000 > quote.most * 1000000;
+}

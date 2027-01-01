@@ -1,0 +1,51 @@
+// Something happens only if two different people agree on the same text, named by its hash.
+program two_person_rule;
+
+account Desk {
+    first: key,
+    second: key,
+    proposal: key,
+    waiting: u64,   // 0 nothing, 1 the second has to agree, 2 the first has to agree
+    agreed: u64,
+
+    always waiting <= 2;
+    always agreed >= old(agreed);
+    always first == old(first) && second == old(second);
+    // Something is agreed only while a proposal waits, and it is that proposal.
+    always agreed == old(agreed) || (agreed == old(agreed) + 1 && old(waiting) != 0 && waiting == 0 && proposal == old(proposal));
+}
+
+instruction open(desk: new Desk, first: signer, second: signer) {
+    desk.first = first;
+    desk.second = second;
+    ensure desk.agreed == 0 && desk.waiting == 0;
+}
+
+instruction propose(desk: mut Desk, who: signer, text: key) {
+    require desk.waiting == 0;
+    require who == desk.first || who == desk.second;
+    desk.proposal = text;
+    desk.waiting = if who == desk.first { 1 } else { 2 };
+    ensure desk.proposal == text;
+    ensure old(desk.waiting) == 0;
+    ensure who == desk.first || who == desk.second;
+    ensure desk.agreed == old(desk.agreed);
+}
+
+instruction agree(desk: mut Desk, who: signer, text: key) {
+    require (desk.waiting == 1 && who == desk.second) || (desk.waiting == 2 && who == desk.first);
+    require text == desk.proposal;
+    desk.waiting = 0;
+    desk.agreed = desk.agreed + 1;
+    ensure desk.agreed == old(desk.agreed) + 1;
+    ensure text == old(desk.proposal);
+    // The one who agrees is never the one who proposed.
+    ensure (old(desk.waiting) == 1 && who == desk.second) || (old(desk.waiting) == 2 && who == desk.first);
+}
+
+instruction take_away(desk: mut Desk, who: signer) {
+    require (desk.waiting == 1 && who == desk.first) || (desk.waiting == 2 && who == desk.second);
+    desk.waiting = 0;
+    ensure desk.agreed == old(desk.agreed);
+    ensure (old(desk.waiting) == 1 && who == desk.first) || (old(desk.waiting) == 2 && who == desk.second);
+}

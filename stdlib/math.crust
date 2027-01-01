@@ -25,7 +25,7 @@ fn abs_diff(a: u64, b: u64) -> u64 {
     if a >= b { a - b } else { b - a }
 }
 
-// x limited to [lo, hi]. Requires lo <= hi; if lo > hi the lower bound wins.
+// x limited to [lo, hi]. It needs lo <= hi and does not check it: with lo > hi, an x below lo gives lo and any other x gives hi.
 fn clamp(x: u64, lo: u64, hi: u64) -> u64 {
     if x < lo { lo } else { if x > hi { hi } else { x } }
 }
