@@ -1,0 +1,11 @@
+// Numeric index checks, no claim of cryptographic or consensus verification.
+fn require_next(parent: u64, child: u64) -> u64 {
+    assert(parent < child);
+    child - parent
+}
+
+fn next_ordinal(current: u64, count: u64) -> u64 {
+    assert(current < count);
+    current + 1
+}
+
