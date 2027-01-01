@@ -1,0 +1,47 @@
+{
+  "antt": {
+    "reason": "no AnTT binary or dependency in the pinned Crust tree (docs/crust-toolchain.md: Crust is not Rattle/AnTT)",
+    "status": "not_run"
+  },
+  "cases": 162,
+  "crust_generated_lean": {
+    "matched": 162,
+    "ready_true": 14,
+    "unmatched": 0,
+    "unmatched_rows": []
+  },
+  "crust_interpreter": {
+    "matched": 162,
+    "ready_true": 14,
+    "traps": 0,
+    "unmatched": 0,
+    "unmatched_rows": []
+  },
+  "lean": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+  "lean_ready_true": 14,
+  "pins": {
+    "PR41:Governance.lean": "35a0458538a1c00762b6b141ce6e737b3bf3de92da8f49ac9487da9ccd50c764",
+    "PR41:Review.lean": "5d6650ee97a2a3e54375901dd6d15fe7fd4d38e0ffa8257715c2c10548628f6a",
+    "decision.crust": "4ae5f2a72e66552cf28b01f6038268c845937923db754c04d2b57af1ebe3666e",
+    "emit_lean_cases.lean": "7c58d5a61a823a2c88d16c47ada8ae6d7613d566392619d94ce12fb55d96201f",
+    "governance_cases.csv": "a33b26c78e3dd97c319816d74b2998a56a2d5af412b12854be9e2a43df34ad48"
+  },
+  "python": {
+    "python_pairwise_vs_lean_oracle": {
+      "matched": 162,
+      "unmatched": 0,
+      "unmatched_rows": []
+    },
+    "python_status_vs_lean_status": {
+      "matched": 162,
+      "unmatched": 0,
+      "unmatched_rows": []
+    },
+    "python_sum_vs_lean_reviewReady": {
+      "matched": 162,
+      "unmatched": 0,
+      "unmatched_rows": []
+    }
+  },
+  "python_ready_true": 14
+}
