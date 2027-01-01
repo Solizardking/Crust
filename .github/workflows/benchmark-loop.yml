@@ -98,8 +98,9 @@ jobs:
           path: results/
           retention-days: 7
 
+  # Search uses no plan outputs; start it alongside the planner.
   search:
-    needs: plan
+    if: github.event_name != 'schedule' || github.repository == 'Solizardking/Crust'
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
