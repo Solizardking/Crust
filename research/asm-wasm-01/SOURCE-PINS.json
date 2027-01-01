@@ -1,0 +1,11 @@
+{
+  "repository": "https://github.com/Solizardking/Crust",
+  "commit": "c6cca119e4ade44472b2cafcabd8febe999e191e",
+  "source_path": "native/examples/checked_debit.crust",
+  "source_blob_sha1": "7859ef5d75ea933b4526c7547540d24bd22b00d1",
+  "reference_files": {
+    "compiler/interp.py": "b7b3c320122086ef3dc4657d20cb04bcafe117a7",
+    "compiler/ast_nodes.py": "9ade824d1138e57298209146d4266505f92364ee"
+  },
+  "verification": "Git blob identifiers were verified against the pinned upstream commit before copying these files."
+}
