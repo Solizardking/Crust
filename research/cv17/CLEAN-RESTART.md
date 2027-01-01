@@ -32,7 +32,7 @@ Crust has the same accounts and the same hash after 68 restarts as Agave's own s
 
 ## The clock that programs see
 
-The replay so far gave programs the clock of slot 4 in every block. **None of the 168 transactions noticed: with every byte of that clock changed, all outcomes stay the same.** So 168 of 168 says nothing about the clock. Here programs see the slot of their block and the time of the block before, as in Agave 4.5.2 (`update_clock_slot_for_alpenglow` in `runtime/src/bank.rs`). A test checks the values. That rule comes from reading the source. A chain with a transaction that reads the clock is **not run** yet.
+The replay so far gave programs the clock of slot 4 in every block. **None of the 168 transactions noticed: with every byte of that clock changed, all outcomes stay the same.** So 168 of 168 says nothing about the clock. Here programs see the slot of their block and the time of the block before, as in Agave 4.5.2 (`update_clock_slot_for_alpenglow` in `runtime/src/bank.rs`). A test checks the values. [CLOCK-EPOCHS.md](CLOCK-EPOCHS.md) compares it with Agave's bank.
 
 ## Not covered
 

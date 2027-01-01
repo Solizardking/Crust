@@ -20,6 +20,10 @@ from research.cv16.bank import Bank
 MAX_RETURN_DATA = 1024
 SYSVAR_OK, SYSVAR_OOB, SYSVAR_NOT_FOUND = 0, 1, 2
 KNOWN_SYSVARS = frozenset(sysvars.SIZES)
+#: Agave gives a program these too. This bank does not hold them, so it refuses a program that asks, and never says "not found".
+OTHER_SYSVARS = frozenset({
+    "SysvarEpochSchedu1e111111111111111111111111", "SysvarEpochRewards1111111111111111111111111", "SysvarS1otHashes111111111111111111111111111",
+    "SysvarStakeHistory1111111111111111111111111", "SysvarLastRestartS1ot1111111111111111111111"})
 
 
 def _sysvar_cost(length):
@@ -30,9 +34,15 @@ def sol_get_sysvar(m):
     """sol_get_sysvar(sysvar_id_addr, result_addr, offset, length) -> u64."""
     sysvar_id_addr, result_addr, offset, length = m.get(1), m.get(2), m.get(3), m.get(4)
     m.pay(_sysvar_cost(length))
-    sysvar_id = address(m.read(sysvar_id_addr, 32))
+    if result_addr >= sysvars.INPUT:
+        raise syscalls.Fault(syscalls.FAILED, "a sysvar into the input")
     if length:
         m.place(result_addr, length, store=True)
+    sysvar_id = address(m.read(sysvar_id_addr, 32))
+    if offset + length >= 1 << 64:
+        raise syscalls.Fault("ArithmeticOverflow", "a part of a sysvar past the end of all numbers")
+    if sysvar_id in OTHER_SYSVARS:
+        raise Unsupported(f"a program that asks for a sysvar that this bank does not have: {sysvar_id}")
     if sysvar_id not in KNOWN_SYSVARS:
         return SYSVAR_NOT_FOUND
     held = m.frame.bank.sysvars if m.frame else {}
