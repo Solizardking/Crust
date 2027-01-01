@@ -1,0 +1,431 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "task_status",
+ "title": "Task status",
+ "summary": "A task moves from draft to done, and only along allowed steps",
+ "group": "People and work",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/task_status.crust",
+   "sha256": "76cf037628ecc1b587ecadf2eacb6e1933c52d1ba41040fbe0a4cb1f3cfd9676",
+   "bytes": 3174,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "task_status/1",
+    "instruction": "create_board",
+    "rule": "ensure board.task_count == 0",
+    "line": 33,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/2",
+    "instruction": "create_board",
+    "rule": "always task_count <= 16 (board: Board)",
+    "line": 18,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/3",
+    "instruction": "create_task",
+    "rule": "ensure task.state == 0",
+    "line": 42,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/4",
+    "instruction": "create_task",
+    "rule": "ensure task.transitions == 0",
+    "line": 43,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/5",
+    "instruction": "create_task",
+    "rule": "ensure board.task_count == old(board.task_count) + 1",
+    "line": 44,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/6",
+    "instruction": "create_task",
+    "rule": "always task_count <= 16 (board: Board)",
+    "line": 18,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/7",
+    "instruction": "create_task",
+    "rule": "always owner == old(owner) (board: Board)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/8",
+    "instruction": "create_task",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/9",
+    "instruction": "publish",
+    "rule": "ensure old(task.state) == 0",
+    "line": 52,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/10",
+    "instruction": "publish",
+    "rule": "ensure task.state == 1",
+    "line": 53,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/11",
+    "instruction": "publish",
+    "rule": "ensure task.transitions == old(task.transitions) + 1",
+    "line": 54,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/12",
+    "instruction": "publish",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/13",
+    "instruction": "publish",
+    "rule": "always owner == old(owner) (task: Task)",
+    "line": 28,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/14",
+    "instruction": "start",
+    "rule": "ensure old(task.state) == 1",
+    "line": 62,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/15",
+    "instruction": "start",
+    "rule": "ensure task.state == 2",
+    "line": 63,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/16",
+    "instruction": "start",
+    "rule": "ensure task.transitions == old(task.transitions) + 1",
+    "line": 64,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/17",
+    "instruction": "start",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/18",
+    "instruction": "start",
+    "rule": "always owner == old(owner) (task: Task)",
+    "line": 28,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/19",
+    "instruction": "submit",
+    "rule": "ensure old(task.state) == 2",
+    "line": 72,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/20",
+    "instruction": "submit",
+    "rule": "ensure task.state == 3",
+    "line": 73,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/21",
+    "instruction": "submit",
+    "rule": "ensure task.transitions == old(task.transitions) + 1",
+    "line": 74,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/22",
+    "instruction": "submit",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/23",
+    "instruction": "submit",
+    "rule": "always owner == old(owner) (task: Task)",
+    "line": 28,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/24",
+    "instruction": "approve",
+    "rule": "ensure old(task.state) == 3",
+    "line": 82,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/25",
+    "instruction": "approve",
+    "rule": "ensure task.state == 4",
+    "line": 83,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/26",
+    "instruction": "approve",
+    "rule": "ensure task.transitions == old(task.transitions) + 1",
+    "line": 84,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/27",
+    "instruction": "approve",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/28",
+    "instruction": "approve",
+    "rule": "always owner == old(owner) (task: Task)",
+    "line": 28,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/29",
+    "instruction": "request_changes",
+    "rule": "ensure old(task.state) == 3",
+    "line": 92,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/30",
+    "instruction": "request_changes",
+    "rule": "ensure task.state == 2",
+    "line": 93,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/31",
+    "instruction": "request_changes",
+    "rule": "ensure task.transitions == old(task.transitions) + 1",
+    "line": 94,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/32",
+    "instruction": "request_changes",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/33",
+    "instruction": "request_changes",
+    "rule": "always owner == old(owner) (task: Task)",
+    "line": 28,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/34",
+    "instruction": "cancel",
+    "rule": "ensure old(task.state) <= 3",
+    "line": 102,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/35",
+    "instruction": "cancel",
+    "rule": "ensure task.state == 5",
+    "line": 103,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/36",
+    "instruction": "cancel",
+    "rule": "ensure task.transitions == old(task.transitions) + 1",
+    "line": 104,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/37",
+    "instruction": "cancel",
+    "rule": "always state <= 5 (task: Task)",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "task_status/38",
+    "instruction": "cancel",
+    "rule": "always owner == old(owner) (task: Task)",
+    "line": 28,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "fc495971cf46b1548ed3d9318b061c43dcbdaf6b297a92ede81e838f644475e6",
+   "elf_bytes": 4392,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 38,
+   "stated": 38,
+   "paths": 242,
+   "proof_sha256": "f019959a6786cb9fe58ef4a24a3dc0af6aec60cf1a25bc6cdb0718da77f81790",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 3873,
+   "refused": 2127,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "ea2ee50a57d3743ab715ebf13a930b572862f79b803b24243a2d4ed8b4c81a8e"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "approve": {
+     "lowest": 110,
+     "middle": 110,
+     "highest": 110
+    },
+    "cancel": {
+     "lowest": 140,
+     "middle": 140,
+     "highest": 140
+    },
+    "create_board": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    },
+    "create_task": {
+     "lowest": 92,
+     "middle": 92,
+     "highest": 92
+    },
+    "publish": {
+     "lowest": 64,
+     "middle": 64,
+     "highest": 64
+    },
+    "request_changes": {
+     "lowest": 125,
+     "middle": 125,
+     "highest": 125
+    },
+    "start": {
+     "lowest": 80,
+     "middle": 80,
+     "highest": 80
+    },
+    "submit": {
+     "lowest": 95,
+     "middle": 95,
+     "highest": 95
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "27a0c19373a9ad7178d9effbfea9b565df000bde7e7f3fda6419edf3597f9f72"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "76cf037628ecc1b587ecadf2eacb6e1933c52d1ba41040fbe0a4cb1f3cfd9676",
+    "bytes": 3174
+   },
+   "program.so": {
+    "sha256": "fc495971cf46b1548ed3d9318b061c43dcbdaf6b297a92ede81e838f644475e6",
+    "bytes": 4392
+   },
+   "proof.json": {
+    "sha256": "f019959a6786cb9fe58ef4a24a3dc0af6aec60cf1a25bc6cdb0718da77f81790",
+    "bytes": 5947
+   },
+   "replay.json": {
+    "sha256": "ea2ee50a57d3743ab715ebf13a930b572862f79b803b24243a2d4ed8b4c81a8e",
+    "bytes": 1035
+   },
+   "passport.json": {
+    "sha256": "27a0c19373a9ad7178d9effbfea9b565df000bde7e7f3fda6419edf3597f9f72",
+    "bytes": 1841
+   }
+  }
+ }
+}

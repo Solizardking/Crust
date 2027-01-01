@@ -1,0 +1,238 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "counter",
+ "title": "Counter",
+ "summary": "Counts up. Only its owner can, and a reset is counted too",
+ "group": "Counting and arithmetic",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/counter.crust",
+   "sha256": "98e44200f8b63135f2cc465465f6872bff444c8063ffa9a1f10cea004e085160",
+   "bytes": 1141,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "counter/1",
+    "instruction": "open",
+    "rule": "ensure counter.value == 0 && counter.resets == 0",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "counter/2",
+    "instruction": "add",
+    "rule": "ensure counter.value == old(counter.value) + amount",
+    "line": 24,
+    "result": "proved"
+   },
+   {
+    "id": "counter/3",
+    "instruction": "add",
+    "rule": "ensure counter.resets == old(counter.resets)",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "counter/4",
+    "instruction": "add",
+    "rule": "ensure counter.value > old(counter.value)",
+    "line": 26,
+    "result": "proved"
+   },
+   {
+    "id": "counter/5",
+    "instruction": "add",
+    "rule": "ensure owner == counter.owner",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "counter/6",
+    "instruction": "add",
+    "rule": "always owner == old(owner) (counter: Counter)",
+    "line": 9,
+    "result": "proved"
+   },
+   {
+    "id": "counter/7",
+    "instruction": "add",
+    "rule": "always resets >= old(resets) (counter: Counter)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "counter/8",
+    "instruction": "add",
+    "rule": "always value >= old(value) || resets == old(resets) + 1 (counter: Counter)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "counter/9",
+    "instruction": "reset",
+    "rule": "ensure counter.value == 0",
+    "line": 34,
+    "result": "proved"
+   },
+   {
+    "id": "counter/10",
+    "instruction": "reset",
+    "rule": "ensure counter.resets == old(counter.resets) + 1",
+    "line": 35,
+    "result": "proved"
+   },
+   {
+    "id": "counter/11",
+    "instruction": "reset",
+    "rule": "ensure owner == counter.owner",
+    "line": 36,
+    "result": "proved"
+   },
+   {
+    "id": "counter/12",
+    "instruction": "reset",
+    "rule": "always owner == old(owner) (counter: Counter)",
+    "line": 9,
+    "result": "proved"
+   },
+   {
+    "id": "counter/13",
+    "instruction": "reset",
+    "rule": "always resets >= old(resets) (counter: Counter)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "counter/14",
+    "instruction": "reset",
+    "rule": "always value >= old(value) || resets == old(resets) + 1 (counter: Counter)",
+    "line": 12,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "31cdd356542fea3143c6074848880dac0c96dc439a2c1bb1f105d25dd5583775",
+   "elf_bytes": 1560,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 14,
+   "stated": 14,
+   "paths": 80,
+   "proof_sha256": "47b6a5acea71d22ace9ca57c42a64460879c2ab74d3cb2b8396bcc1f9f4139bb",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 4651,
+   "refused": 1349,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "c624f7b2d518fff082a81a4997dabba22734bf9ec9d41ca7962908ed51390040"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "add": {
+     "lowest": 66,
+     "middle": 66,
+     "highest": 66
+    },
+    "open": {
+     "lowest": 53,
+     "middle": 53,
+     "highest": 53
+    },
+    "reset": {
+     "lowest": 82,
+     "middle": 82,
+     "highest": 82
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "c6b8d0ad2e7a95b685d2855d071dc101a378c02675c6c9c7dae5faec62395019"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "98e44200f8b63135f2cc465465f6872bff444c8063ffa9a1f10cea004e085160",
+    "bytes": 1141
+   },
+   "program.so": {
+    "sha256": "31cdd356542fea3143c6074848880dac0c96dc439a2c1bb1f105d25dd5583775",
+    "bytes": 1560
+   },
+   "proof.json": {
+    "sha256": "47b6a5acea71d22ace9ca57c42a64460879c2ab74d3cb2b8396bcc1f9f4139bb",
+    "bytes": 3030
+   },
+   "replay.json": {
+    "sha256": "c624f7b2d518fff082a81a4997dabba22734bf9ec9d41ca7962908ed51390040",
+    "bytes": 644
+   },
+   "passport.json": {
+    "sha256": "c6b8d0ad2e7a95b685d2855d071dc101a378c02675c6c9c7dae5faec62395019",
+    "bytes": 1553
+   }
+  }
+ }
+}

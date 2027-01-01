@@ -1,0 +1,274 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "rescue_refund",
+ "title": "Refund",
+ "summary": "A refund: not too early, the exact sum, at most once",
+ "group": "Money, on a test network only",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/rescue_refund.crust",
+   "sha256": "3dd7f098cca4c223cb35ac1cda7c1c4034b612d73a633114b590ed8ba790a4a5",
+   "bytes": 4659,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "rescue_refund/1",
+    "instruction": "open_clock",
+    "rule": "ensure clock.now == start",
+    "line": 56,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/2",
+    "instruction": "tick",
+    "rule": "ensure clock.now == now",
+    "line": 64,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/3",
+    "instruction": "tick",
+    "rule": "ensure clock.now >= old(clock.now)",
+    "line": 65,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/4",
+    "instruction": "tick",
+    "rule": "always now >= old(now) (clock: Clock)",
+    "line": 29,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/5",
+    "instruction": "tick",
+    "rule": "always scheduler == old(scheduler) (clock: Clock)",
+    "line": 30,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/6",
+    "instruction": "open_position",
+    "rule": "ensure position.deadline == expires_at + 60",
+    "line": 86,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/7",
+    "instruction": "open_position",
+    "rule": "ensure vault.amount == old(vault.amount) + collateral",
+    "line": 87,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/8",
+    "instruction": "open_position",
+    "rule": "ensure pays.amount == old(pays.amount) - collateral",
+    "line": 88,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/9",
+    "instruction": "open_position",
+    "rule": "ensure position.refunded == 0",
+    "line": 89,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/10",
+    "instruction": "open_position",
+    "rule": "ensure position.paid == 0",
+    "line": 90,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/11",
+    "instruction": "open_position",
+    "rule": "always refunded <= 1 (position: Position)",
+    "line": 44,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/12",
+    "instruction": "open_position",
+    "rule": "always paid == refunded * collateral (position: Position)",
+    "line": 46,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/13",
+    "instruction": "refund",
+    "rule": "ensure clock.now >= old(position.deadline)",
+    "line": 108,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/14",
+    "instruction": "refund",
+    "rule": "ensure to.address == old(position.escrow)",
+    "line": 109,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/15",
+    "instruction": "refund",
+    "rule": "ensure to.owner == old(position.escrow_owner)",
+    "line": 110,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/16",
+    "instruction": "refund",
+    "rule": "ensure to.amount == old(to.amount) + old(position.collateral)",
+    "line": 111,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/17",
+    "instruction": "refund",
+    "rule": "ensure vault.amount == old(vault.amount) - old(position.collateral)",
+    "line": 112,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/18",
+    "instruction": "refund",
+    "rule": "ensure old(position.refunded) == 0",
+    "line": 113,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/19",
+    "instruction": "refund",
+    "rule": "ensure position.refunded == 1",
+    "line": 114,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/20",
+    "instruction": "refund",
+    "rule": "ensure position.paid == old(position.collateral)",
+    "line": 115,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/21",
+    "instruction": "refund",
+    "rule": "always refunded <= 1 (position: Position)",
+    "line": 44,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/22",
+    "instruction": "refund",
+    "rule": "always refunded >= old(refunded) (position: Position)",
+    "line": 45,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/23",
+    "instruction": "refund",
+    "rule": "always paid == refunded * collateral (position: Position)",
+    "line": 46,
+    "result": "proved"
+   },
+   {
+    "id": "rescue_refund/24",
+    "instruction": "refund",
+    "rule": "always owner == old(owner) && escrow == old(escrow) && escrow_owner == old(escrow_owner) && vault == old(vault) && mint == old(mint) && collateral == old(collateral) && deadline == old(deadline) (position: Position)",
+    "line": 47,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": null
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "59f85758e15ff34ab500251b6e719bf760d293aefd0dba2b3f4d10f3fb0c56c2",
+   "elf_bytes": 7736,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 24,
+   "stated": 24,
+   "paths": 369,
+   "proof_sha256": "ad025b1dd4bb2d9dc28b7d7095f6da2508dff7a5ce0d80c8ff161d15ea24f859",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "performance": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "6954a7b48add2eb3dee93303265d89f6bc77d8d1abbbafb5d28ac587762b3a59"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "3dd7f098cca4c223cb35ac1cda7c1c4034b612d73a633114b590ed8ba790a4a5",
+    "bytes": 4659
+   },
+   "program.so": {
+    "sha256": "59f85758e15ff34ab500251b6e719bf760d293aefd0dba2b3f4d10f3fb0c56c2",
+    "bytes": 7736
+   },
+   "proof.json": {
+    "sha256": "ad025b1dd4bb2d9dc28b7d7095f6da2508dff7a5ce0d80c8ff161d15ea24f859",
+    "bytes": 4565
+   },
+   "passport.json": {
+    "sha256": "6954a7b48add2eb3dee93303265d89f6bc77d8d1abbbafb5d28ac587762b3a59",
+    "bytes": 1673
+   }
+  }
+ }
+}

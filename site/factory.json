@@ -1,0 +1,543 @@
+{
+ "schema": "crust/factory-index/draft-1",
+ "label": "PREVIEW. Recorded results. Nothing on this page runs a program",
+ "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4",
+ "lines": [
+  {
+   "id": "program-foundry",
+   "name": "Program Foundry",
+   "what": "From source to bytes, rules, replay and passport, for 25 small programs.",
+   "state": "works here",
+   "evidence": [
+    [
+     "The 25 programs above",
+     "#programs"
+    ],
+    [
+     "The longest example, with Lean and the Agave bank",
+     "https://github.com/Solizardking/Crust/pull/1456"
+    ]
+   ],
+   "not_yet": [
+    "Nobody else has repeated these exact files yet. TANGJIE-0212 proved the rules of an earlier build of the spending limit on a Mac.",
+    "Two different compilers for Solana live in this project. This line uses the main Crust compiler only."
+   ]
+  },
+  {
+   "id": "finance-lab",
+   "name": "Finance Lab",
+   "what": "Settlement, fees and funding of a perpetuals market, checked against separate books and Lean.",
+   "state": "research draft",
+   "evidence": [
+    [
+     "Fees, funding and liquidation beside a separate book",
+     "https://github.com/Solizardking/Crust/pull/1440"
+    ],
+    [
+     "No settlement schedule makes money, in Lean",
+     "https://github.com/Solizardking/Crust/pull/1445"
+    ],
+    [
+     "The same with the engine's own 128-bit numbers",
+     "https://github.com/Solizardking/Crust/pull/1457"
+    ],
+    [
+     "On upstream's own model, and how many fit in a transaction",
+     "https://github.com/Solizardking/Crust/pull/1459"
+    ]
+   ],
+   "not_yet": [
+    "Made-up traders and test tokens. No real market.",
+    "Nothing proves that the compiled program does what its source says.",
+    "Where a price comes from is a separate open question."
+   ]
+  },
+  {
+   "id": "payment-lab",
+   "name": "Payment Lab",
+   "what": "A permission to spend, a payment, a receipt and a delivery, all simulated.",
+   "state": "research draft",
+   "evidence": [
+    [
+     "Spending permission and delivery, proved over whole runs",
+     "https://github.com/Solizardking/Crust/pull/1442"
+    ],
+    [
+     "Hand over only what was really paid",
+     "https://github.com/Solizardking/Crust/pull/1443"
+    ],
+    [
+     "The invoice example in the SDK",
+     "https://github.com/Solizardking/Crust/pull/1452"
+    ]
+   ],
+   "not_yet": [
+    "No payment has been made with it.",
+    "A passport or an NFT does not show that somebody paid."
+   ]
+  },
+  {
+   "id": "network-lab",
+   "name": "Network Lab",
+   "what": "A bank that replays recorded blocks and is compared with Agave.",
+   "state": "research draft",
+   "evidence": [
+    [
+     "A whole bank over the end of an epoch",
+     "https://github.com/Solizardking/Crust/pull/1437"
+    ],
+    [
+     "Two hash functions, the same as Agave",
+     "https://github.com/Solizardking/Crust/pull/1439"
+    ],
+    [
+     "What Devnet's old programs still need",
+     "https://github.com/Solizardking/Crust/pull/1441"
+    ],
+    [
+     "A reader of public data, and what its answer is worth",
+     "https://github.com/Solizardking/Crust/pull/1447"
+    ]
+   ],
+   "not_yet": [
+    "It does not vote, and it is not a validator.",
+    "Some of Devnet's programs need things that the bank does not have yet."
+   ]
+  },
+  {
+   "id": "proof-lab",
+   "name": "Proof Lab",
+   "what": "Look up what was proved, by whom, and what was not.",
+   "state": "works, on its own page",
+   "evidence": [
+    [
+     "Proof passports",
+     "/proofs"
+    ],
+    [
+     "The evidence list",
+     "/evidence"
+    ],
+    [
+     "Smaller fees and margins, with a proof",
+     "https://github.com/Solizardking/Crust/pull/1420"
+    ]
+   ],
+   "not_yet": [
+    "A proof covers the rule that somebody wrote down, and nothing else."
+   ]
+  },
+  {
+   "id": "developer-lab",
+   "name": "Developer Lab",
+   "what": "Repeat a run on your own machine and send the result.",
+   "state": "open now",
+   "evidence": [
+    [
+     "The replay form",
+     "/program-library.html#replay-challenge"
+    ],
+    [
+     "How the 25 programs are tested",
+     "https://github.com/Solizardking/Crust/pull/1453"
+    ]
+   ],
+   "not_yet": [
+    "No result from another person has been accepted yet.",
+    "Sending one is voluntary. It pays nothing and gives no badge by itself."
+   ]
+  },
+  {
+   "id": "agent-interface",
+   "name": "Agent Interface",
+   "what": "Read-only tools, so that an agent can look up the same records.",
+   "state": "works, on its own page",
+   "evidence": [
+    [
+     "Agent tools (MCP)",
+     "/mcp-portal.html"
+    ]
+   ],
+   "not_yet": [
+    "No tool runs a program, signs, pays or approves a result."
+   ]
+  }
+ ],
+ "programs": [
+  {
+   "id": "agent_budget",
+   "title": "Agent spending limit",
+   "summary": "An AI agent can never spend more than its owner allowed",
+   "group": "Money, on a test network only",
+   "manifest_sha256": "fde76ee545245336c7e74d371355e179c68f8a90c37626d5e34496184c810b0f",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "attendance",
+   "title": "Attendance",
+   "summary": "Each person checks in once per session, and never more than the seats",
+   "group": "People and work",
+   "manifest_sha256": "448ca3dc5e3bcf5bd1f8dbf72d90603f21b952c96b3dc41e53a486c6414d7da3",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "classroom_poll",
+   "title": "Classroom poll",
+   "summary": "One wallet, one ballot, and the three sums are always all ballots. Not for elections",
+   "group": "People and work",
+   "manifest_sha256": "4369ea18cf7f1de3a2dcb4ed8338267751ad84caea39f16813d42bead0977859",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "counter",
+   "title": "Counter",
+   "summary": "Counts up. Only its owner can, and a reset is counted too",
+   "group": "Counting and arithmetic",
+   "manifest_sha256": "85b2a45e1f87e94af695cd0b70cc969ace5fde088e1803845244310089436f9e",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "document_versions",
+   "title": "Document versions",
+   "summary": "The newest hash of a text. Nobody overwrites a version they did not see",
+   "group": "Records and proofs",
+   "manifest_sha256": "1007f0fa6f8fc24176f303212ffbaa4ac935c8f4445757e7dff56182557a1b79",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "escrow",
+   "title": "SOL escrow",
+   "summary": "SOL goes to the seller, or back to the buyer",
+   "group": "Money, on a test network only",
+   "manifest_sha256": "f7078f6a9520b8dc9f21dbc97774cda457cafd824d0fa11b0da72850cf3b9461",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "not_run",
+    "performance": "not_run",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "evidence_status",
+   "title": "Evidence status",
+   "summary": "Recorded, repeated or withdrawn. The author can never be the reviewer",
+   "group": "Records and proofs",
+   "manifest_sha256": "5a15888f1af5c6b78f38636f9292f6ebb13a8e3c1dcbc67e225d3ba2dcef3944",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "key_vault",
+   "title": "Post-quantum key record",
+   "summary": "Remembers the post-quantum keys of a wallet. No number works twice",
+   "group": "Records and proofs",
+   "manifest_sha256": "85d47a1e673d74c015519567aa4e35de3f31b3791786b9c2f8a94b6c24a1fd11",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "lab_quota",
+   "title": "Lab quota",
+   "summary": "Minutes on a shared machine, never more than the cap in one window",
+   "group": "People and work",
+   "manifest_sha256": "b0e7349f508d5d88ca562a8783f0d2ff35b34c9f8cdda8e8ebf7487d375b697b",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "launch_curve",
+   "title": "Token launchpad",
+   "summary": "A token launch with a price curve",
+   "group": "Money, on a test network only",
+   "manifest_sha256": "2b857265df2e3c4286fcea4f4f469ced08c69a085cbdd8ce3406ca0ba245f5ae",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "not_run",
+    "performance": "not_run",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "library_loan",
+   "title": "Library loan",
+   "summary": "One thing that is with one person or with nobody",
+   "group": "People and work",
+   "manifest_sha256": "746693d8c671bca775666b7d95181ae93b8b92ecea84d88c7969f85006b2985d",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "pay_once",
+   "title": "Pay each invoice once",
+   "summary": "A fund that pays each invoice once",
+   "group": "Money, on a test network only",
+   "manifest_sha256": "bbd2588fe9fce5a2a55265b6fa4cae6276885c23bd3134e721f5d4f4d34c4f55",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "piggy_bank",
+   "title": "Piggy bank (beginner)",
+   "summary": "Add coins, but never past the cap you chose",
+   "group": "Counting and arithmetic",
+   "manifest_sha256": "368b5ac1123dc2402a60e8098f29fb09db29f66a05bd8b75937afdb726b24552",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "price_quote",
+   "title": "Price quote",
+   "summary": "Amount times price, rounded down and up. No orders, no market",
+   "group": "Counting and arithmetic",
+   "manifest_sha256": "e958c8e9d42ec9411930d26345cda9cb93c61a9049a77a7b929c6b58cd608317",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "rescue_refund",
+   "title": "Refund",
+   "summary": "A refund: not too early, the exact sum, at most once",
+   "group": "Money, on a test network only",
+   "manifest_sha256": "492a32aef7f7023e44fd933bd2df3400e27000032d3a5a8f83175943bf5f8f92",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "not_run",
+    "performance": "not_run",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "score_card",
+   "title": "Score card",
+   "summary": "Count, sum, best, worst and mean of some marks. Fictional",
+   "group": "Scores and games",
+   "manifest_sha256": "d74c1d95eb17018169f4b489aa2b1deae9c8d129ff1d830377361adf404eece8",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "shrincs_signer",
+   "title": "SHRINCS signer model",
+   "summary": "A counter for a signer that may never use a number twice",
+   "group": "Records and proofs",
+   "manifest_sha256": "ebc46c71156776e2cca3b25a772a65e6fa3189b3b37c74fad39ebe4d00da101a",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "not_run",
+    "performance": "not_run",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "swap_pool",
+   "title": "Swap pool accounting",
+   "summary": "The books of a swap pool. It holds no tokens",
+   "group": "Counting and arithmetic",
+   "manifest_sha256": "e99e45beaf3f486211ab2f0cc625a0cd829e6cf9fb55686d3f0f4c28e0be45ab",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "task_status",
+   "title": "Task status",
+   "summary": "A task moves from draft to done, and only along allowed steps",
+   "group": "People and work",
+   "manifest_sha256": "64d2de77c76377799c3cbd548e02f7b55eca82f2ca4791140a8e10d2b807a718",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "ticket_reservation",
+   "title": "Ticket reservation",
+   "summary": "Seats held and sold never exceed the hall",
+   "group": "People and work",
+   "manifest_sha256": "b61cbe4a267a20a6caff3e609b7e7fc87ba3bdbc32b5586ae1173a95d8c5b040",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "token_escrow",
+   "title": "Token escrow",
+   "summary": "The escrow for USDC and other SPL tokens",
+   "group": "Money, on a test network only",
+   "manifest_sha256": "2c23a022de8238a471718d3379653e63f6970dc5f17fb8ba1785601e87fbf58c",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "not_run",
+    "performance": "not_run",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "tournament",
+   "title": "Tournament",
+   "summary": "A knockout for four. Only winners get to the last match",
+   "group": "Scores and games",
+   "manifest_sha256": "f420a3ad6f5c94bb61c4185324e6c0f93df2560708f578e5e714da35388c4264",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "two_person_rule",
+   "title": "Two-person rule",
+   "summary": "Nothing is agreed until a second person says yes to the same text",
+   "group": "People and work",
+   "manifest_sha256": "0dae4ca9110f4af2b8b6d6c31ff25964fda7e924920bbdd2a1de99eb53f2f89b",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "unit_converter",
+   "title": "Unit converter",
+   "summary": "Changes the decimals of an amount, and keeps what does not fit",
+   "group": "Counting and arithmetic",
+   "manifest_sha256": "b490c2c4e200d6bf9191b498a3d598a2908d5531496eec6ec4f121778882ae55",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "checked_by_author",
+    "performance": "checked_by_author",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  },
+  {
+   "id": "set_scoreboard",
+   "title": "Set scoreboard",
+   "summary": "Who won the set? Two points ahead, and then nothing changes",
+   "group": "Scores and games",
+   "manifest_sha256": "4b5cd9d88fe98af746b457382d45918ffbf22e5933de0ed9fd57e8c5e84da375",
+   "facts": {
+    "build": "checked_by_author",
+    "verification": "checked_by_author",
+    "replay": "not_run",
+    "performance": "not_run",
+    "passport": "checked_by_author",
+    "review": "not_run"
+   }
+  }
+ ]
+}

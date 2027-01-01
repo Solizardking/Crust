@@ -1,0 +1,351 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "launch_curve",
+ "title": "Token launchpad",
+ "summary": "A token launch with a price curve",
+ "group": "Money, on a test network only",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/launch_curve.crust",
+   "sha256": "ac88dcac55be8afbab80cfc894756d630a635978e279780183e2714868c55486",
+   "bytes": 4756,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "launch_curve/1",
+    "instruction": "create",
+    "rule": "ensure vault.amount == supply()",
+    "line": 47,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/2",
+    "instruction": "create",
+    "rule": "always left <= supply() (curve: Curve)",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/3",
+    "instruction": "create",
+    "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/4",
+    "instruction": "create",
+    "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/5",
+    "instruction": "buy",
+    "rule": "ensure buyer.lamports == old(buyer.lamports) - amount",
+    "line": 65,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/6",
+    "instruction": "buy",
+    "rule": "ensure to.amount >= old(to.amount) + minimum",
+    "line": 66,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/7",
+    "instruction": "buy",
+    "rule": "ensure old(vault.amount) - vault.amount == old(curve.left) - curve.left",
+    "line": 67,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/8",
+    "instruction": "buy",
+    "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/9",
+    "instruction": "buy",
+    "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+    "line": 20,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/10",
+    "instruction": "buy",
+    "rule": "always left <= supply() (curve: Curve)",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/11",
+    "instruction": "buy",
+    "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/12",
+    "instruction": "buy",
+    "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/13",
+    "instruction": "sell",
+    "rule": "ensure seller.lamports >= old(seller.lamports) + minimum",
+    "line": 85,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/14",
+    "instruction": "sell",
+    "rule": "ensure from.amount == old(from.amount) - amount",
+    "line": 86,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/15",
+    "instruction": "sell",
+    "rule": "ensure vault.amount - old(vault.amount) == curve.left - old(curve.left)",
+    "line": 87,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/16",
+    "instruction": "sell",
+    "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/17",
+    "instruction": "sell",
+    "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+    "line": 20,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/18",
+    "instruction": "sell",
+    "rule": "always left <= supply() (curve: Curve)",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/19",
+    "instruction": "sell",
+    "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/20",
+    "instruction": "sell",
+    "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/21",
+    "instruction": "claim_creator",
+    "rule": "ensure creator.lamports == old(creator.lamports) + old(curve.creator_fees)",
+    "line": 97,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/22",
+    "instruction": "claim_creator",
+    "rule": "ensure curve.sol == old(curve.sol) && curve.platform_fees == old(curve.platform_fees)",
+    "line": 98,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/23",
+    "instruction": "claim_creator",
+    "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/24",
+    "instruction": "claim_creator",
+    "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+    "line": 20,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/25",
+    "instruction": "claim_creator",
+    "rule": "always left <= supply() (curve: Curve)",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/26",
+    "instruction": "claim_creator",
+    "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/27",
+    "instruction": "claim_creator",
+    "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/28",
+    "instruction": "claim_platform",
+    "rule": "ensure platform.lamports == old(platform.lamports) + old(curve.platform_fees)",
+    "line": 107,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/29",
+    "instruction": "claim_platform",
+    "rule": "ensure curve.sol == old(curve.sol) && curve.creator_fees == old(curve.creator_fees)",
+    "line": 108,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/30",
+    "instruction": "claim_platform",
+    "rule": "always creator == old(creator) && platform == old(platform) (curve: Curve)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/31",
+    "instruction": "claim_platform",
+    "rule": "always mint == old(mint) && vault == old(vault) (curve: Curve)",
+    "line": 20,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/32",
+    "instruction": "claim_platform",
+    "rule": "always left <= supply() (curve: Curve)",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/33",
+    "instruction": "claim_platform",
+    "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (curve: Curve)",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/34",
+    "instruction": "claim_platform",
+    "rule": "always (base_sol() + sol) * (base_tokens() + left) >= base_sol() * (base_tokens() + supply()) (curve: Curve)",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "launch_curve/35",
+    "instruction": "anyone sends SOL to it",
+    "rule": "always lamports >= rent() + sol + creator_fees + platform_fees (Curve)",
+    "line": 23,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": null
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "06e55d40e8fb146bb2c6dc0fa8e064b938e4cd2be7ff39380cc7c1d8cbaa0cd3",
+   "elf_bytes": 17000,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 35,
+   "stated": 35,
+   "paths": 512,
+   "proof_sha256": "3a97bdcb7b1f96c890f5f8d0a2d0ee4e4772352592f5e295a7244ba03adc1cd7",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "performance": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "79cede74fd834d4175bbdea2e685e9cd38bc7e79d27a2509f8646cb5a2fea6b4"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "ac88dcac55be8afbab80cfc894756d630a635978e279780183e2714868c55486",
+    "bytes": 4756
+   },
+   "program.so": {
+    "sha256": "06e55d40e8fb146bb2c6dc0fa8e064b938e4cd2be7ff39380cc7c1d8cbaa0cd3",
+    "bytes": 17000
+   },
+   "proof.json": {
+    "sha256": "3a97bdcb7b1f96c890f5f8d0a2d0ee4e4772352592f5e295a7244ba03adc1cd7",
+    "bytes": 7016
+   },
+   "passport.json": {
+    "sha256": "79cede74fd834d4175bbdea2e685e9cd38bc7e79d27a2509f8646cb5a2fea6b4",
+    "bytes": 1806
+   }
+  }
+ }
+}

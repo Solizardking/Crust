@@ -1,0 +1,162 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "token_escrow",
+ "title": "Token escrow",
+ "summary": "The escrow for USDC and other SPL tokens",
+ "group": "Money, on a test network only",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/token_escrow.crust",
+   "sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+   "bytes": 1616,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "token_escrow/1",
+    "instruction": "open",
+    "rule": "ensure vault.amount == old(vault.amount) + amount",
+    "line": 22,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/2",
+    "instruction": "open",
+    "rule": "ensure pays.amount == old(pays.amount) - amount",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/3",
+    "instruction": "release",
+    "rule": "ensure to.amount == old(to.amount) + old(deal.amount)",
+    "line": 31,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/4",
+    "instruction": "release",
+    "rule": "ensure to.owner == old(deal.seller)",
+    "line": 32,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/5",
+    "instruction": "release",
+    "rule": "always buyer == old(buyer) && seller == old(seller) && vault == old(vault) (deal: Deal)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/6",
+    "instruction": "refund",
+    "rule": "ensure to.amount == old(to.amount) + old(deal.amount)",
+    "line": 41,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/7",
+    "instruction": "refund",
+    "rule": "ensure to.owner == old(deal.buyer)",
+    "line": 42,
+    "result": "proved"
+   },
+   {
+    "id": "token_escrow/8",
+    "instruction": "refund",
+    "rule": "always buyer == old(buyer) && seller == old(seller) && vault == old(vault) (deal: Deal)",
+    "line": 11,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": null
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
+   "elf_bytes": 9880,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 8,
+   "stated": 8,
+   "paths": 341,
+   "proof_sha256": "05e66369ed590280747622da06196ccd99da1a34525bf83d4214421012266736",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "performance": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "c30a85953c9bb61488584bef28bcaefd7827161e5c9029d8c9ee504546385af4"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+    "bytes": 1616
+   },
+   "program.so": {
+    "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6",
+    "bytes": 9880
+   },
+   "proof.json": {
+    "sha256": "05e66369ed590280747622da06196ccd99da1a34525bf83d4214421012266736",
+    "bytes": 2331
+   },
+   "passport.json": {
+    "sha256": "c30a85953c9bb61488584bef28bcaefd7827161e5c9029d8c9ee504546385af4",
+    "bytes": 1481
+   }
+  }
+ }
+}

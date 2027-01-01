@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Crust Factory</title>
+<link rel="stylesheet" href="/routes.css">
+<meta name="description" content="The Solana software factory. Pick a small program and see how it was built, proved and replayed, and what nobody has checked yet.">
+<meta property="og:title" content="Crust Factory">
+<meta property="og:description" content="Don’t trust the developer. Verify the software.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crust.trade/factory">
+<meta property="og:image" content="https://crust.trade/og.png">
+<meta property="og:image:alt" content="Crust. Code without blind trust.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://crust.trade/factory">
+<link rel="icon" href="brand/favicon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="home.css">
+<link rel="stylesheet" href="factory.css">
+<script src="factory.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://crust.trade/factory" aria-current="page">Factory <small>preview</small></a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/proofs">Proof Passport Explorer</a><a href="https://crust.trade/mint">Passport cards <small>devnet</small></a><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://amm.crust.trade/">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
+<header><div class="bar">
+  <a class="brand" href="https://crust.trade/" aria-label="Crust home"><svg class="logo-lockup" viewBox="0 0 324 60" height="22" width="119" role="img" aria-label="Crust"><title>Crust</title><defs><linearGradient id="cl" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="54"><stop offset="0" stop-color="#9945FF"/><stop offset="1" stop-color="#14F195"/></linearGradient></defs><g transform="translate(0 3)" fill="url(#cl)"><path d="M0 14L14 0H34L48 14Z"/><path d="M0 34L14 20H34L48 34Z"/><path d="M0 54L14 40H34L48 54Z"/></g><g fill="none" stroke="currentColor" stroke-width="12" stroke-linejoin="miter" stroke-miterlimit="10"><path d="M44 6H16L6 16V44L16 54H44" transform="translate(72 0)"/><path d="M6 54V16L16 6H28L38 16V24L28 32H6M24 32L38 54" transform="translate(124 0)"/><path d="M6 6V44L16 54H28L38 44V6" transform="translate(176 0)"/><path d="M38 22V16L28 6H16L6 16V22L16 30H28L38 38V44L28 54H16L6 44V38" transform="translate(228 0)"/><path d="M0 6H44M22 6V54" transform="translate(280 0)"/></g></svg></a>
+  <nav aria-label="Primary">
+    <a href="/factory" aria-current="page">Factory</a>
+    <a href="/proofs">Proofs</a>
+    <a class="opt" href="/evidence">Evidence</a>
+    <a href="/start">Start</a>
+    <a href="https://github.com/Solizardking/Crust">GitHub</a>
+  </nav>
+</div></header>
+
+<main id="main" tabindex="-1">
+<div id="front">
+  <section class="hero" aria-labelledby="h-top">
+    <div class="pitch">
+      <p class="label">The Solana software factory · Preview</p>
+      <h1 id="h-top">Don’t trust the developer. <span class="grad">Verify the software.</span></h1>
+      <p class="lede">Pick a small program. See how it was built, which rules were proved, and how it ran. Then check every file yourself.</p>
+      <div class="cta"><a class="btn primary" href="#programs">Pick a program</a><a class="btn" href="/program-library.html#replay-challenge">Repeat a run yourself</a></div>
+      <p class="fine">Everything here was recorded earlier. This page runs no program, and has no wallet.</p>
+    </div>
+    <ol class="belt" id="belt" aria-label="The line, with the counter program as an example">
+      <li><b>Source</b><span>A program and its rules, in Crust</span></li>
+      <li><b>Build</b><span>The same source gives the same bytes</span></li>
+      <li><b>Prove</b><span>Every rule holds for every input</span></li>
+      <li><b>Replay</b><span>Thousands of calls beside a second model</span></li>
+      <li><b>Passport</b><span>One list of files and hashes</span></li>
+    </ol>
+  </section>
+  <section class="alt" id="programs" aria-labelledby="h-programs">
+    <div class="head"><h2 id="h-programs">Programs</h2><p>All are small examples for a test network. None was audited.</p></div>
+    <form class="search" id="search" role="search">
+      <label>Search <input id="q" type="search" autocomplete="off" spellcheck="false" maxlength="100" placeholder="counter, invoice, game"></label>
+      <label>Kind <select id="group"><option value="">All</option></select></label>
+    </form>
+    <p class="fine" id="count" role="status">Loading the list.</p>
+    <ul class="programs" id="list"></ul>
+  </section>
+  <section id="lines" aria-labelledby="h-lines">
+    <div class="head"><h2 id="h-lines">Seven lines</h2><p>Only the first one is finished end to end. The others are at different stages, and each says what it lacks.</p></div>
+    <div class="lines" id="all-lines"></div>
+  </section>
+  <section class="alt" id="repeat" aria-labelledby="h-repeat">
+    <div class="head"><h2 id="h-repeat">Be the second pair of eyes</h2><p>So far only the author has checked these exact files. <a href="https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128">TANGJIE-0212 proved the rules of the spending limit on a Mac</a>, in the version without the optimizer. A second run by the same person does not count.</p></div>
+    <ol class="steps">
+      <li>Clone the repository on your own machine.</li>
+      <li>Make one program, and let the tool compare it with the recorded one.</li>
+      <li>Send what you saw with the <a href="/program-library.html#replay-challenge">replay form</a>. A difference is just as useful.</li>
+    </ol>
+  </section>
+</div>
+<div id="one" hidden></div>
+<noscript><p class="fine pad">The list needs JavaScript. The same records are in <a href="/factory.json">factory.json</a>.</p></noscript>
+</main>
+<footer>
+  <div class="fcols">
+    <div><strong>Crust</strong><p>A language for Solana programs whose rules you can check.</p></div>
+    <div><span class="label">Build</span><ul><li><a href="https://crust.trade/#install">Install</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/language.md">Language guide</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">All docs</a></li></ul></div>
+    <div><span class="label">Evidence</span><ul><li><a href="https://crust.trade/#devnet">Devnet programs</a></li><li><a href="https://crust.trade/proofs">Proof passports</a></li><li><a href="https://crust.trade/evidence.html">Evidence and research</a></li><li><a href="https://crust.trade/compiler.html">Recorded playground</a></li></ul></div>
+    <div><span class="label">Apps</span><ul><li><a href="https://studio.crust.trade">Studio</a></li><li><a href="https://launch.crust.trade">Launchpad</a></li><li><span>Anton (unavailable)</span></li><li><a href="https://percolator.crust.trade">Percolator</a></li><li><a href="https://benchmarks.crust.trade">Live benchmarks</a></li></ul></div>
+    <div><span class="label">Project</span><ul><li><a href="https://github.com/Solizardking/Crust">GitHub</a></li><li><a href="https://discord.gg/GHHR4vXNk">Discord</a></li><li><a href="https://x.com/crustlanguage">X</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/SECURITY.md">Report a security issue</a></li><li><a href="https://crust.trade/brand.html">Brand</a></li><li><a href="https://github.com/Solizardking/Crust/blob/main/LICENSE">License</a></li></ul></div>
+  </div>
+  <p class="legal">© 2026 Solana Clawd. The Crust language and tools are <a href="https://github.com/Solizardking/Crust/blob/main/LICENSING.md">open source under Apache 2.0</a>. This site, Crust and the Crust logo are not licensed for reuse. Crust is independent of the Solana Foundation and Solana Labs.</p>
+</footer>
+</body>
+</html>

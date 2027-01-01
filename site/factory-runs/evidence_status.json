@@ -1,0 +1,266 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "evidence_status",
+ "title": "Evidence status",
+ "summary": "Recorded, repeated or withdrawn. The author can never be the reviewer",
+ "group": "Records and proofs",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/evidence_status.crust",
+   "sha256": "3287219e07231ff94f923d98262bee8a8fcd92fd0b5085367a582a82c62fcc2a",
+   "bytes": 1905,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "evidence_status/1",
+    "instruction": "record",
+    "rule": "ensure evidence.status == 1",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/2",
+    "instruction": "record",
+    "rule": "always status <= 3 (evidence: Evidence)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/3",
+    "instruction": "record",
+    "rule": "always status == 0 || reviewer != author (evidence: Evidence)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/4",
+    "instruction": "repeat",
+    "rule": "ensure old(evidence.status) == 1 && evidence.status == 2",
+    "line": 37,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/5",
+    "instruction": "repeat",
+    "rule": "ensure reviewer == evidence.reviewer && reviewer != evidence.author",
+    "line": 38,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/6",
+    "instruction": "repeat",
+    "rule": "ensure artifact == evidence.artifact && receipt == evidence.receipt",
+    "line": 39,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/7",
+    "instruction": "repeat",
+    "rule": "always status <= 3 (evidence: Evidence)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/8",
+    "instruction": "repeat",
+    "rule": "always status == 0 || reviewer != author (evidence: Evidence)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/9",
+    "instruction": "repeat",
+    "rule": "always status >= old(status) (evidence: Evidence)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/10",
+    "instruction": "repeat",
+    "rule": "always old(status) != 3 || status == 3 (evidence: Evidence)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/11",
+    "instruction": "repeat",
+    "rule": "always old(status) == 0 || (artifact == old(artifact) && receipt == old(receipt) && author == old(author) && reviewer == old(reviewer)) (evidence: Evidence)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/12",
+    "instruction": "withdraw",
+    "rule": "ensure old(evidence.status) != 3 && evidence.status == 3",
+    "line": 46,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/13",
+    "instruction": "withdraw",
+    "rule": "ensure author == evidence.author",
+    "line": 47,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/14",
+    "instruction": "withdraw",
+    "rule": "always status <= 3 (evidence: Evidence)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/15",
+    "instruction": "withdraw",
+    "rule": "always status == 0 || reviewer != author (evidence: Evidence)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/16",
+    "instruction": "withdraw",
+    "rule": "always status >= old(status) (evidence: Evidence)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/17",
+    "instruction": "withdraw",
+    "rule": "always old(status) != 3 || status == 3 (evidence: Evidence)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "evidence_status/18",
+    "instruction": "withdraw",
+    "rule": "always old(status) == 0 || (artifact == old(artifact) && receipt == old(receipt) && author == old(author) && reviewer == old(reviewer)) (evidence: Evidence)",
+    "line": 17,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+   "elf_bytes": 2176,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 18,
+   "stated": 18,
+   "paths": 108,
+   "proof_sha256": "5cb52e995207893b1ff6e5f212244bc08150a3641f06cdcc9d6133b3830a2178",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 420,
+   "refused": 5580,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "1fab2831e83dfd5ba3fa7f620c0ccbff402af184a81f4fa0f3547a70210d8c1a"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "record": {
+     "lowest": 93,
+     "middle": 93,
+     "highest": 93
+    },
+    "repeat": {
+     "lowest": 88,
+     "middle": 88,
+     "highest": 88
+    },
+    "withdraw": {
+     "lowest": 76,
+     "middle": 78,
+     "highest": 78
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "cc1464caceeb6a28654cc0d39c3b800a40eaec1d9d6dfe9f1c8da28490f9d2d9"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "3287219e07231ff94f923d98262bee8a8fcd92fd0b5085367a582a82c62fcc2a",
+    "bytes": 1905
+   },
+   "program.so": {
+    "sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+    "bytes": 2176
+   },
+   "proof.json": {
+    "sha256": "5cb52e995207893b1ff6e5f212244bc08150a3641f06cdcc9d6133b3830a2178",
+    "bytes": 3926
+   },
+   "replay.json": {
+    "sha256": "1fab2831e83dfd5ba3fa7f620c0ccbff402af184a81f4fa0f3547a70210d8c1a",
+    "bytes": 659
+   },
+   "passport.json": {
+    "sha256": "cc1464caceeb6a28654cc0d39c3b800a40eaec1d9d6dfe9f1c8da28490f9d2d9",
+    "bytes": 1601
+   }
+  }
+ }
+}

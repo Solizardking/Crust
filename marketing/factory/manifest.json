@@ -1,0 +1,135 @@
+{
+ "schema": "crust/marketing-manifest/draft-1",
+ "state": "draft, for the owner to look at. Nothing here was posted",
+ "made_by": "marketing/factory/make.py",
+ "art": "Drawn for this project by a script. No picture, model or logo of anybody else",
+ "license": "No license to the Crust name, logo or art is given here. See BRAND.md and LICENSING.md",
+ "fonts": "Inter and JetBrains Mono, OFL-1.1, from site/fonts",
+ "logo": "site/brand/crust-logo.svg, unchanged",
+ "numbers": {
+  "site/factory-runs/counter.json": "85b2a45e1f87e94af695cd0b70cc969ace5fde088e1803845244310089436f9e",
+  "site/factory.json": "8d54a1d01bcaad3513f52f27c4315157ac4dc5aaf41d2bef56f85ad98196fb7d",
+  "from drafts": {
+   "foundry": {
+    "program": "Pay each invoice once",
+    "rules": 7,
+    "bytes": 8584,
+    "calls": 1200,
+    "different": 0,
+    "from": "https://github.com/Solizardking/Crust/pull/1456"
+   },
+   "validator": {
+    "blocks": 1414,
+    "transactions": 2182,
+    "different": 0,
+    "from": "https://github.com/Solizardking/Crust/pull/1437"
+   },
+   "percolator": {
+    "markets": 9,
+    "fits": [
+     57.7,
+     57.7,
+     57.4,
+     57.3,
+     57.4,
+     51.8,
+     34.3,
+     54.0,
+     23.0
+    ],
+    "ten": [
+     17.1,
+     17.1,
+     16.5,
+     16.0,
+     16.5,
+     5.3,
+     null,
+     10.5,
+     null
+    ],
+    "from": "https://github.com/Solizardking/Crust/pull/1459"
+   },
+   "crust402": {
+    "runs": 400,
+    "events": 16000,
+    "different": 0,
+    "from": "https://github.com/Solizardking/Crust/pull/1442"
+   }
+  }
+ },
+ "files": [
+  {
+   "file": "poster-4x5.svg",
+   "also": "poster-4x5.webp",
+   "sha256": "b2ec497e454e0ee96647dd71a5d77b4d44c7a88484365573ff2925d3af0005f1",
+   "alt": "A dark factory hall. A red lobster with two mechanical claws and a green visor holds a card over a conveyor belt with five tiles: source, build, prove, replay, passport. The card says: counter, 14 of 14 rules proved, 1,560 bytes, 6,000 calls and 0 different, repeated by somebody else: not yet. Headline: the Solana software factory. Don't trust the developer. Verify the software."
+  },
+  {
+   "file": "banner-16x9.svg",
+   "also": "banner-16x9.webp",
+   "sha256": "73472cb1a24bda1bf0883e509cecf4ef49002b25218756cac403bafd6175647b",
+   "alt": "A dark factory hall. A red lobster with two mechanical claws and a green visor holds a card over a conveyor belt with five tiles: source, build, prove, replay, passport. The card says: counter, 14 of 14 rules proved, 1,560 bytes, 6,000 calls and 0 different, repeated by somebody else: not yet. Headline: the Solana software factory. Don't trust the developer. Verify the software."
+  },
+  {
+   "file": "card-1x1.svg",
+   "also": "card-1x1.webp",
+   "sha256": "8d0a74cbfc58770321a6d806249363eca1d80fefb582090e4c37cc975eba5581",
+   "alt": "A dark factory hall. A red lobster with two mechanical claws and a green visor holds a card over a conveyor belt with five tiles: source, build, prove, replay, passport. The card says: counter, 14 of 14 rules proved, 1,560 bytes, 6,000 calls and 0 different, repeated by somebody else: not yet. Headline: the Solana software factory. Don't trust the developer. Verify the software."
+  },
+  {
+   "file": "mobile-hero.svg",
+   "also": "mobile-hero.webp",
+   "sha256": "069dba7bfe5e42fad8b1970c243f2f5814bc4d9a1d6288cb517a73c9e5087f41",
+   "alt": "A dark factory hall. A red lobster with two mechanical claws and a green visor holds a card over a conveyor belt with five tiles: source, build, prove, replay, passport. The card says: counter, 14 of 14 rules proved, 1,560 bytes, 6,000 calls and 0 different, repeated by somebody else: not yet. Headline: the Solana software factory. Don't trust the developer. Verify the software."
+  },
+  {
+   "file": "pipeline.svg",
+   "also": "pipeline.webp",
+   "sha256": "7f8925b4d6f4555843ce7177f9339f212a4067bdf3902b35deefe88d8593e29e",
+   "alt": "Five steps on a conveyor belt. Source: a program and its rules, in Crust. Build: twice, the bytes must be the same. Prove: each rule, for every input, on the bytes. Replay: thousands of calls beside a second model. Passport: one list of files, hashes and gaps. A sixth station is empty: nobody else has repeated these files yet."
+  },
+  {
+   "file": "receipt-explained.svg",
+   "also": "receipt-explained.webp",
+   "sha256": "6ff798a58dae64df8cb5f764e6c6e1aade34fbdf1c737cc1d958fd48931c4add",
+   "alt": "Two cards side by side. Left, the author ran it, 25 programs built and proved and 19 replayed. For the counter: 14 of 14 rules proved on the compiled bytes, 6,000 calls and 0 different, on one Linux machine. You can check it, you should not believe it. Right, somebody else did too, 0 of 25 programs: not run. Only this can turn green, after a review."
+  },
+  {
+   "file": "line-foundry.svg",
+   "also": "line-foundry.webp",
+   "sha256": "841b28cbe70e1225709f96d299506fde97cb2cd515701042d58caacbd0e366d4",
+   "alt": "Proof Foundry. Works, as a draft. One small program, from its source to a package that you can check. 7 rules proved, 1,200 calls replayed. By its author only. Picture: the lobster holds the passport of the program Pay each invoice once. Source: https://github.com/Solizardking/Crust/pull/1456"
+  },
+  {
+   "file": "line-library.svg",
+   "also": "line-library.webp",
+   "sha256": "125f87f472f984bab467181abd21238c6cf41bcddf54b57df11c189eaf93ab3c",
+   "alt": "Program library. Works, as a draft. Small Crust programs with the rules that were proved about them. 25 programs. 19 replayed beside a second model, 6 not yet. Picture: 25 tiles, 19 filled and 6 with a dashed edge. Source: https://github.com/Solizardking/Crust/pull/1458"
+  },
+  {
+   "file": "line-validator.svg",
+   "also": "line-validator.webp",
+   "sha256": "5fe329916b03913b314071f38193ff34523c6c5f870fc72c20ade06d318c7450",
+   "alt": "Validator and Lean client. Research. It does not vote. A bank in Crust beside Agave 4.5.2, on a local, made-up chain. 1,414 blocks, 2,182 transactions, 0 different. Picture: five blocks in a row. Source: https://github.com/Solizardking/Crust/pull/1437"
+  },
+  {
+   "file": "line-percolator.svg",
+   "also": "line-percolator.webp",
+   "sha256": "64da545e9d11493f96dec1117eafb4f2a6b7f4a5a8d964b74149974b900f8b53",
+   "alt": "Percolator. Research. Test tokens. How many settlements fit in one transaction, on nine made-up markets? Five always fit. Ten fail on two of the nine. Picture: bars for the room left with five and with ten settlements. Source: https://github.com/Solizardking/Crust/pull/1459"
+  },
+  {
+   "file": "line-crust402.svg",
+   "also": "line-crust402.webp",
+   "sha256": "0e8c9b33452971277f1b051f4a92249a3d737c70760f2443f3ee284b259c8f92",
+   "alt": "Crust402. Simulated. No payment. An agent pays for a service, and never more than its owner allowed. 400 simulated runs, 16,000 events, 0 different from Lean. Picture: limit, payment, receipt, delivery. Source: https://github.com/Solizardking/Crust/pull/1442"
+  },
+  {
+   "file": "line-mcp.svg",
+   "also": "line-mcp.webp",
+   "sha256": "719efdac55d811a5d2b305e53d9d9b12ed2cf884c46d1b5d3985015be6d3bbc5",
+   "alt": "Agent tools (MCP). Three that only read. An agent can look up what was proved, and what nobody has checked. These three never sign, pay or run code. Picture: three tool names. Source: https://crust.trade/mcp"
+  }
+ ]
+}

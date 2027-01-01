@@ -1,0 +1,232 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "set_scoreboard",
+ "title": "Set scoreboard",
+ "summary": "Who won the set? Two points ahead, and then nothing changes",
+ "group": "Scores and games",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/set_scoreboard/set_scoreboard.crust",
+   "sha256": "01db4b5b61155314d49664b235e6aa3155b84115c3f0cb4e1e2b667f2e57e68d",
+   "bytes": 1887,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "set_scoreboard/1",
+    "instruction": "open",
+    "rule": "ensure board.score_a == 0",
+    "line": 25,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/2",
+    "instruction": "open",
+    "rule": "ensure board.score_b == 0",
+    "line": 26,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/3",
+    "instruction": "open",
+    "rule": "ensure board.decided == 0",
+    "line": 27,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/4",
+    "instruction": "open",
+    "rule": "always decided <= 1 (board: Board)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/5",
+    "instruction": "open",
+    "rule": "always decided == 0 || (score_a >= target && score_a >= score_b + 2) || (score_b >= target && score_b >= score_a + 2) (board: Board)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/6",
+    "instruction": "open",
+    "rule": "always decided == 1 || !((score_a >= target && score_a >= score_b + 2) || (score_b >= target && score_b >= score_a + 2)) (board: Board)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/7",
+    "instruction": "point_a",
+    "rule": "ensure board.score_a == old(board.score_a) + 1",
+    "line": 38,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/8",
+    "instruction": "point_a",
+    "rule": "ensure board.score_b == old(board.score_b)",
+    "line": 39,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/9",
+    "instruction": "point_a",
+    "rule": "always decided <= 1 (board: Board)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/10",
+    "instruction": "point_a",
+    "rule": "always decided == 0 || (score_a >= target && score_a >= score_b + 2) || (score_b >= target && score_b >= score_a + 2) (board: Board)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/11",
+    "instruction": "point_a",
+    "rule": "always decided == 1 || !((score_a >= target && score_a >= score_b + 2) || (score_b >= target && score_b >= score_a + 2)) (board: Board)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/12",
+    "instruction": "point_a",
+    "rule": "always target == old(target) (board: Board)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/13",
+    "instruction": "point_b",
+    "rule": "ensure board.score_b == old(board.score_b) + 1",
+    "line": 50,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/14",
+    "instruction": "point_b",
+    "rule": "ensure board.score_a == old(board.score_a)",
+    "line": 51,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/15",
+    "instruction": "point_b",
+    "rule": "always decided <= 1 (board: Board)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/16",
+    "instruction": "point_b",
+    "rule": "always decided == 0 || (score_a >= target && score_a >= score_b + 2) || (score_b >= target && score_b >= score_a + 2) (board: Board)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/17",
+    "instruction": "point_b",
+    "rule": "always decided == 1 || !((score_a >= target && score_a >= score_b + 2) || (score_b >= target && score_b >= score_a + 2)) (board: Board)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "set_scoreboard/18",
+    "instruction": "point_b",
+    "rule": "always target == old(target) (board: Board)",
+    "line": 19,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": null
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "39275f40103fcf34373141507297691af4f5705322a5eb74f9470e43daf4247f",
+   "elf_bytes": 1400,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 18,
+   "stated": 18,
+   "paths": 64,
+   "proof_sha256": "c1c8e843e5a5aed0a8b4cc7409755a06dacf400bb90009971b8f90a4f5b1350e",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "performance": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "acaebaaf61cc146551b259bb5483e3d64afc8af0312cd8da86d42b14c4669bdf"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "01db4b5b61155314d49664b235e6aa3155b84115c3f0cb4e1e2b667f2e57e68d",
+    "bytes": 1887
+   },
+   "program.so": {
+    "sha256": "39275f40103fcf34373141507297691af4f5705322a5eb74f9470e43daf4247f",
+    "bytes": 1400
+   },
+   "proof.json": {
+    "sha256": "c1c8e843e5a5aed0a8b4cc7409755a06dacf400bb90009971b8f90a4f5b1350e",
+    "bytes": 4016
+   },
+   "passport.json": {
+    "sha256": "acaebaaf61cc146551b259bb5483e3d64afc8af0312cd8da86d42b14c4669bdf",
+    "bytes": 1601
+   }
+  }
+ }
+}

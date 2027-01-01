@@ -1,0 +1,273 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "library_loan",
+ "title": "Library loan",
+ "summary": "One thing that is with one person or with nobody",
+ "group": "People and work",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/library_loan.crust",
+   "sha256": "301a9ee8bbc8afda1f56bd5a54961303cad3e18ac9012294866cf61ddcb58db2",
+   "bytes": 1464,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "library_loan/1",
+    "instruction": "open",
+    "rule": "ensure item.lent == 0 && item.loans == 0",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/2",
+    "instruction": "open",
+    "rule": "always lent <= 1 (item: Item)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/3",
+    "instruction": "open",
+    "rule": "always loans == returns + lent (item: Item)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/4",
+    "instruction": "lend",
+    "rule": "ensure item.holder == reader",
+    "line": 30,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/5",
+    "instruction": "lend",
+    "rule": "ensure old(item.lent) == 0 && item.lent == 1",
+    "line": 31,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/6",
+    "instruction": "lend",
+    "rule": "ensure librarian == item.librarian",
+    "line": 32,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/7",
+    "instruction": "lend",
+    "rule": "always lent <= 1 (item: Item)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/8",
+    "instruction": "lend",
+    "rule": "always loans == returns + lent (item: Item)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/9",
+    "instruction": "lend",
+    "rule": "always librarian == old(librarian) (item: Item)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/10",
+    "instruction": "lend",
+    "rule": "always loans >= old(loans) && returns >= old(returns) (item: Item)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/11",
+    "instruction": "lend",
+    "rule": "always old(lent) == 0 || lent == 0 || holder == old(holder) (item: Item)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/12",
+    "instruction": "take_back",
+    "rule": "ensure old(item.lent) == 1 && item.lent == 0",
+    "line": 42,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/13",
+    "instruction": "take_back",
+    "rule": "ensure reader == old(item.holder)",
+    "line": 43,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/14",
+    "instruction": "take_back",
+    "rule": "ensure librarian == item.librarian",
+    "line": 44,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/15",
+    "instruction": "take_back",
+    "rule": "always lent <= 1 (item: Item)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/16",
+    "instruction": "take_back",
+    "rule": "always loans == returns + lent (item: Item)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/17",
+    "instruction": "take_back",
+    "rule": "always librarian == old(librarian) (item: Item)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/18",
+    "instruction": "take_back",
+    "rule": "always loans >= old(loans) && returns >= old(returns) (item: Item)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "library_loan/19",
+    "instruction": "take_back",
+    "rule": "always old(lent) == 0 || lent == 0 || holder == old(holder) (item: Item)",
+    "line": 16,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "dfc1c60f282f00e6d2d3c490bdc63ed8e018babd7bbc74c3be73d3a50cdd8edc",
+   "elf_bytes": 1824,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 19,
+   "stated": 19,
+   "paths": 90,
+   "proof_sha256": "450e7f3cda884b3607ea5361305d964363c2d4745df68107e56341c829a38a6e",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 4435,
+   "refused": 1565,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "cf278f805c96a209aed310a00717921b7ecbd8919dc5e54997bab9cd9be050d8"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "lend": {
+     "lowest": 76,
+     "middle": 76,
+     "highest": 76
+    },
+    "open": {
+     "lowest": 58,
+     "middle": 58,
+     "highest": 58
+    },
+    "take_back": {
+     "lowest": 96,
+     "middle": 96,
+     "highest": 96
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "e85e57512b7a59ecc2de45da6f2c56d09cc05e0733cac32db61123d7bc8ee686"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "301a9ee8bbc8afda1f56bd5a54961303cad3e18ac9012294866cf61ddcb58db2",
+    "bytes": 1464
+   },
+   "program.so": {
+    "sha256": "dfc1c60f282f00e6d2d3c490bdc63ed8e018babd7bbc74c3be73d3a50cdd8edc",
+    "bytes": 1824
+   },
+   "proof.json": {
+    "sha256": "450e7f3cda884b3607ea5361305d964363c2d4745df68107e56341c829a38a6e",
+    "bytes": 3709
+   },
+   "replay.json": {
+    "sha256": "cf278f805c96a209aed310a00717921b7ecbd8919dc5e54997bab9cd9be050d8",
+    "bytes": 654
+   },
+   "passport.json": {
+    "sha256": "e85e57512b7a59ecc2de45da6f2c56d09cc05e0733cac32db61123d7bc8ee686",
+    "bytes": 1613
+   }
+  }
+ }
+}

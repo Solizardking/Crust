@@ -1,0 +1,190 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "pay_once",
+ "title": "Pay each invoice once",
+ "summary": "A fund that pays each invoice once",
+ "group": "Money, on a test network only",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/pay_once.crust",
+   "sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+   "bytes": 935,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "pay_once/1",
+    "instruction": "open",
+    "rule": "ensure fund.paid == 0",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "pay_once/2",
+    "instruction": "deposit",
+    "rule": "ensure fund.paid == old(fund.paid)",
+    "line": 20,
+    "result": "proved"
+   },
+   {
+    "id": "pay_once/3",
+    "instruction": "deposit",
+    "rule": "always owner == old(owner) (fund: Fund)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "pay_once/4",
+    "instruction": "pay",
+    "rule": "ensure to.lamports == old(to.lamports) + amount",
+    "line": 31,
+    "result": "proved"
+   },
+   {
+    "id": "pay_once/5",
+    "instruction": "pay",
+    "rule": "ensure fund.paid == old(fund.paid) + amount",
+    "line": 32,
+    "result": "proved"
+   },
+   {
+    "id": "pay_once/6",
+    "instruction": "pay",
+    "rule": "always owner == old(owner) (fund: Fund)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "pay_once/7",
+    "instruction": "pay",
+    "rule": "once invoice per fund",
+    "line": 30,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+   "elf_bytes": 8584,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 7,
+   "stated": 7,
+   "paths": 232,
+   "proof_sha256": "06e4afc17a548ee94c1ec2cb70cc2498733cae5b2095dc802e5847ab443a7b6b",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit.",
+    "A 'once' rule kept by 'mark' holds for good: Solana keeps an account that is rent-exempt, and only this program could change one it owns."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 2491,
+   "refused": 3509,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "12ce6af3d292f8ee016e96920c19e35c16115935f1f43a12016d131281c778c8"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "deposit": {
+     "lowest": 1232,
+     "middle": 1232,
+     "highest": 1232
+    },
+    "open": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    },
+    "pay": {
+     "lowest": 4055,
+     "middle": 5555,
+     "highest": 11555
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "39025545ae2ea95fb7b1841ccaa3aca368713500076adb4295d6850b44f9f72e"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+    "bytes": 935
+   },
+   "program.so": {
+    "sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+    "bytes": 8584
+   },
+   "proof.json": {
+    "sha256": "06e4afc17a548ee94c1ec2cb70cc2498733cae5b2095dc802e5847ab443a7b6b",
+    "bytes": 2490
+   },
+   "replay.json": {
+    "sha256": "12ce6af3d292f8ee016e96920c19e35c16115935f1f43a12016d131281c778c8",
+    "bytes": 660
+   },
+   "passport.json": {
+    "sha256": "39025545ae2ea95fb7b1841ccaa3aca368713500076adb4295d6850b44f9f72e",
+    "bytes": 1612
+   }
+  }
+ }
+}

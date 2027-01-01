@@ -1,0 +1,40 @@
+// The marks of a fictional contest: how many, their sum, the best, the worst and the mean rounded down.
+// Marks go from 0 to 100. A score here is not money and not a right to any.
+program score_card;
+
+account Card {
+    judge: key,
+    marks: u64,
+    sum: u64,
+    best: u64,
+    worst: u64,
+    mean: u64,
+
+    always best <= 100;
+    always worst <= best;
+    always sum <= marks * best;
+    always sum >= marks * worst;
+    always marks == 0 || (mean * marks <= sum && sum < mean * marks + marks);
+    always marks >= old(marks) && sum >= old(sum);
+    always judge == old(judge);
+}
+
+instruction open(card: new Card, judge: signer) {
+    card.judge = judge;
+    ensure card.marks == 0;
+}
+
+instruction mark_one(card: mut Card, judge: signer, points: u64) {
+    require judge == card.judge;
+    require points <= 100;
+    card.best = if card.marks == 0 || points > card.best { points } else { card.best };
+    card.worst = if card.marks == 0 || points < card.worst { points } else { card.worst };
+    // This never stops anything, because the rules above already say it. It shows the prover the way.
+    require card.sum >= card.marks * card.worst;
+    card.marks = card.marks + 1;
+    card.sum = card.sum + points;
+    card.mean = card.sum / card.marks;
+    ensure card.sum == old(card.sum) + points;
+    ensure card.marks == old(card.marks) + 1;
+    ensure judge == card.judge;
+}

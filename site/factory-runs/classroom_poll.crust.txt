@@ -1,0 +1,49 @@
+// A poll with three choices, for a classroom or a demo. One wallet has one ballot, and no ballot is lost.
+// One person can have many wallets, and everybody sees who chose what. Do not use it for a real election.
+// A ballot leaves a permanent mark, which costs the voter 0.00089088 SOL.
+program classroom_poll;
+
+account Poll {
+    host: key,
+    first: u64,
+    second: u64,
+    third: u64,
+    ballots: u64,
+    closed: u64,
+
+    always ballots == first + second + third;
+    always closed <= 1;
+    always closed >= old(closed);
+    always first >= old(first) && second >= old(second) && third >= old(third);
+    always old(closed) == 0 || ballots == old(ballots);
+    always host == old(host);
+}
+
+instruction open(poll: new Poll, host: signer) {
+    poll.host = host;
+    ensure poll.ballots == 0;
+}
+
+instruction choose(poll: mut Poll, voter: mut signer, ballot: key, choice: u64) {
+    require ballot == voter;
+    require poll.closed == 0;
+    require choice >= 1 && choice <= 3;
+    mark ballot per poll from voter;
+    poll.ballots = poll.ballots + 1;
+    poll.first = poll.first + (if choice == 1 { 1 } else { 0 });
+    poll.second = poll.second + (if choice == 2 { 1 } else { 0 });
+    poll.third = poll.third + (if choice == 3 { 1 } else { 0 });
+
+    once ballot per poll;
+    ensure poll.ballots == old(poll.ballots) + 1;
+    ensure ballot == voter;
+}
+
+instruction finish(poll: mut Poll, host: signer) {
+    require host == poll.host;
+    require poll.closed == 0;
+    poll.closed = 1;
+    ensure poll.ballots == old(poll.ballots);
+    ensure old(poll.closed) == 0 && poll.closed == 1;
+    ensure host == poll.host;
+}

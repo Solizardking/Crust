@@ -1,0 +1,45 @@
+// One thing that is lent out, for example a book or a tool. It is with one person or with nobody.
+program library_loan;
+
+account Item {
+    librarian: key,
+    holder: key,
+    lent: u64,      // 1 while somebody has it
+    loans: u64,
+    returns: u64,
+
+    always lent <= 1;
+    always loans == returns + lent;
+    always librarian == old(librarian);
+    always loans >= old(loans) && returns >= old(returns);
+    // While it is lent, it does not move to another person.
+    always old(lent) == 0 || lent == 0 || holder == old(holder);
+}
+
+instruction open(item: new Item, librarian: signer) {
+    item.librarian = librarian;
+    ensure item.lent == 0 && item.loans == 0;
+}
+
+instruction lend(item: mut Item, librarian: signer, reader: key) {
+    require librarian == item.librarian;
+    require item.lent == 0;
+    item.holder = reader;
+    item.lent = 1;
+    item.loans = item.loans + 1;
+    ensure item.holder == reader;
+    ensure old(item.lent) == 0 && item.lent == 1;
+    ensure librarian == item.librarian;
+}
+
+// The librarian takes it back, so a reader cannot only say that they returned it.
+instruction take_back(item: mut Item, librarian: signer, reader: key) {
+    require librarian == item.librarian;
+    require item.lent == 1;
+    require reader == item.holder;
+    item.lent = 0;
+    item.returns = item.returns + 1;
+    ensure old(item.lent) == 1 && item.lent == 0;
+    ensure reader == old(item.holder);
+    ensure librarian == item.librarian;
+}

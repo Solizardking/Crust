@@ -1,0 +1,306 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "two_person_rule",
+ "title": "Two-person rule",
+ "summary": "Nothing is agreed until a second person says yes to the same text",
+ "group": "People and work",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/two_person_rule.crust",
+   "sha256": "057ee49c346966ff839120d2c6726a07c9e8a384ea76d804538d66143a357e27",
+   "bytes": 2022,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "two_person_rule/1",
+    "instruction": "open",
+    "rule": "ensure desk.agreed == 0 && desk.waiting == 0",
+    "line": 21,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/2",
+    "instruction": "open",
+    "rule": "always waiting <= 2 (desk: Desk)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/3",
+    "instruction": "propose",
+    "rule": "ensure desk.proposal == text",
+    "line": 29,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/4",
+    "instruction": "propose",
+    "rule": "ensure old(desk.waiting) == 0",
+    "line": 30,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/5",
+    "instruction": "propose",
+    "rule": "ensure who == desk.first || who == desk.second",
+    "line": 31,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/6",
+    "instruction": "propose",
+    "rule": "ensure desk.agreed == old(desk.agreed)",
+    "line": 32,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/7",
+    "instruction": "propose",
+    "rule": "always waiting <= 2 (desk: Desk)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/8",
+    "instruction": "propose",
+    "rule": "always agreed >= old(agreed) (desk: Desk)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/9",
+    "instruction": "propose",
+    "rule": "always first == old(first) && second == old(second) (desk: Desk)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/10",
+    "instruction": "propose",
+    "rule": "always agreed == old(agreed) || (agreed == old(agreed) + 1 && old(waiting) != 0 && waiting == 0 && proposal == old(proposal)) (desk: Desk)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/11",
+    "instruction": "agree",
+    "rule": "ensure desk.agreed == old(desk.agreed) + 1",
+    "line": 40,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/12",
+    "instruction": "agree",
+    "rule": "ensure text == old(desk.proposal)",
+    "line": 41,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/13",
+    "instruction": "agree",
+    "rule": "ensure (old(desk.waiting) == 1 && who == desk.second) || (old(desk.waiting) == 2 && who == desk.first)",
+    "line": 43,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/14",
+    "instruction": "agree",
+    "rule": "always waiting <= 2 (desk: Desk)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/15",
+    "instruction": "agree",
+    "rule": "always agreed >= old(agreed) (desk: Desk)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/16",
+    "instruction": "agree",
+    "rule": "always first == old(first) && second == old(second) (desk: Desk)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/17",
+    "instruction": "agree",
+    "rule": "always agreed == old(agreed) || (agreed == old(agreed) + 1 && old(waiting) != 0 && waiting == 0 && proposal == old(proposal)) (desk: Desk)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/18",
+    "instruction": "take_away",
+    "rule": "ensure desk.agreed == old(desk.agreed)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/19",
+    "instruction": "take_away",
+    "rule": "ensure (old(desk.waiting) == 1 && who == desk.first) || (old(desk.waiting) == 2 && who == desk.second)",
+    "line": 50,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/20",
+    "instruction": "take_away",
+    "rule": "always waiting <= 2 (desk: Desk)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/21",
+    "instruction": "take_away",
+    "rule": "always agreed >= old(agreed) (desk: Desk)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/22",
+    "instruction": "take_away",
+    "rule": "always first == old(first) && second == old(second) (desk: Desk)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "two_person_rule/23",
+    "instruction": "take_away",
+    "rule": "always agreed == old(agreed) || (agreed == old(agreed) + 1 && old(waiting) != 0 && waiting == 0 && proposal == old(proposal)) (desk: Desk)",
+    "line": 15,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+   "elf_bytes": 2816,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 23,
+   "stated": 23,
+   "paths": 218,
+   "proof_sha256": "fa58fd1785321df2d3c719e5b2e58e3eae0225806a41df5f752247d9c574ec9c",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 2311,
+   "refused": 3689,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "8b48f8d6434c8929d709fe71c1c86608a58bbb9b480fc4869d60e4fbde179a7b"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "agree": {
+     "lowest": 87,
+     "middle": 88,
+     "highest": 88
+    },
+    "open": {
+     "lowest": 75,
+     "middle": 75,
+     "highest": 75
+    },
+    "propose": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 76
+    },
+    "take_away": {
+     "lowest": 79,
+     "middle": 80,
+     "highest": 80
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "3e42a51f863a113578a4175cb78f5243b2e4da310e39453426863852decdd471"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "057ee49c346966ff839120d2c6726a07c9e8a384ea76d804538d66143a357e27",
+    "bytes": 2022
+   },
+   "program.so": {
+    "sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+    "bytes": 2816
+   },
+   "proof.json": {
+    "sha256": "fa58fd1785321df2d3c719e5b2e58e3eae0225806a41df5f752247d9c574ec9c",
+    "bytes": 4598
+   },
+   "replay.json": {
+    "sha256": "8b48f8d6434c8929d709fe71c1c86608a58bbb9b480fc4869d60e4fbde179a7b",
+    "bytes": 729
+   },
+   "passport.json": {
+    "sha256": "3e42a51f863a113578a4175cb78f5243b2e4da310e39453426863852decdd471",
+    "bytes": 1661
+   }
+  }
+ }
+}

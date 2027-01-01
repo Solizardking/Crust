@@ -1,0 +1,48 @@
+// What is known about one proof artifact, by its hash: recorded, repeated or withdrawn.
+// The author can record and withdraw it. Only the reviewer named at the start, who is somebody else, can say "repeated".
+program evidence_status;
+
+account Evidence {
+    author: key,
+    reviewer: key,
+    artifact: key,
+    receipt: key,
+    status: u64,    // 1 recorded, 2 repeated, 3 withdrawn
+
+    always status <= 3;
+    always status == 0 || reviewer != author;
+    always status >= old(status);
+    // Nothing leaves "withdrawn".
+    always old(status) != 3 || status == 3;
+    always old(status) == 0 || (artifact == old(artifact) && receipt == old(receipt) && author == old(author) && reviewer == old(reviewer));
+}
+
+instruction record(evidence: new Evidence, author: signer, reviewer: key, artifact: key, receipt: key) {
+    require reviewer != author;
+    evidence.author = author;
+    evidence.reviewer = reviewer;
+    evidence.artifact = artifact;
+    evidence.receipt = receipt;
+    evidence.status = 1;
+    ensure evidence.status == 1;
+}
+
+// The reviewer names both hashes again. A repeat of other files counts for nothing.
+instruction repeat(evidence: mut Evidence, reviewer: signer, artifact: key, receipt: key) {
+    require reviewer == evidence.reviewer;
+    require evidence.status == 1;
+    require artifact == evidence.artifact;
+    require receipt == evidence.receipt;
+    evidence.status = 2;
+    ensure old(evidence.status) == 1 && evidence.status == 2;
+    ensure reviewer == evidence.reviewer && reviewer != evidence.author;
+    ensure artifact == evidence.artifact && receipt == evidence.receipt;
+}
+
+instruction withdraw(evidence: mut Evidence, author: signer) {
+    require author == evidence.author;
+    require evidence.status == 1 || evidence.status == 2;
+    evidence.status = 3;
+    ensure old(evidence.status) != 3 && evidence.status == 3;
+    ensure author == evidence.author;
+}
