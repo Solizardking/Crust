@@ -1,0 +1,236 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "pool_accounting",
+  "network": "both",
+  "source_sha256": "97abbdaf4384e62a22671219314c0ce1ab50fb711141f522205e41fd8ce2e04f",
+  "elf_sha256": "6cef4ec348a9e4f91a46c921d1e040dc960d12d2c1192700d106d9ba1c3230d3",
+  "elf_bytes": 4784,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 118,
+    "queries": 1955,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure pool.shares == x",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure pool.x == x && pool.y == y",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always x > 0 && y > 0 (pool: Pool)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always shares > 0 (pool: Pool)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always fee_bps <= 1000 (pool: Pool)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "ensure pool.shares == old(pool.shares) + minted",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "ensure pool.x == old(pool.x) + dx",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "ensure pool.y == old(pool.y) + dy",
+      "line": 52,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "ensure pool.shares * old(pool.x) <= old(pool.shares) * pool.x",
+      "line": 54,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "always x > 0 && y > 0 (pool: Pool)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "always shares > 0 (pool: Pool)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "deposit",
+      "rule": "always fee_bps <= 1000 (pool: Pool)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure pool.shares == old(pool.shares) - burn",
+      "line": 70,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure old(pool.x) - pool.x == out_x",
+      "line": 71,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure old(pool.y) - pool.y == out_y",
+      "line": 72,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure out_x * old(pool.shares) <= burn * old(pool.x)",
+      "line": 74,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "ensure out_y * old(pool.shares) <= burn * old(pool.y)",
+      "line": 75,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always x > 0 && y > 0 (pool: Pool)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always shares > 0 (pool: Pool)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "withdraw",
+      "rule": "always fee_bps <= 1000 (pool: Pool)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_x_for_y",
+      "rule": "ensure pool.x == old(pool.x) + amount",
+      "line": 90,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_x_for_y",
+      "rule": "ensure old(pool.y) - pool.y == out",
+      "line": 91,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_x_for_y",
+      "rule": "ensure pool.x * pool.y >= old(pool.x) * old(pool.y)",
+      "line": 93,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_x_for_y",
+      "rule": "always x > 0 && y > 0 (pool: Pool)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_x_for_y",
+      "rule": "always shares > 0 (pool: Pool)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_x_for_y",
+      "rule": "always fee_bps <= 1000 (pool: Pool)",
+      "line": 19,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_y_for_x",
+      "rule": "ensure pool.y == old(pool.y) + amount",
+      "line": 108,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_y_for_x",
+      "rule": "ensure old(pool.x) - pool.x == out",
+      "line": 109,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_y_for_x",
+      "rule": "ensure pool.x * pool.y >= old(pool.x) * old(pool.y)",
+      "line": 110,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_y_for_x",
+      "rule": "always x > 0 && y > 0 (pool: Pool)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_y_for_x",
+      "rule": "always shares > 0 (pool: Pool)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "swap_y_for_x",
+      "rule": "always fee_bps <= 1000 (pool: Pool)",
+      "line": 19,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 12.2
+}

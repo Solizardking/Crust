@@ -1,0 +1,111 @@
+// A teaching model of a two-asset constant-product pool.
+//
+// The pool tracks numbers only: reserves x and y, the LP share supply, and a fee
+// set when the pool opens. It holds no tokens and moves no SOL. Every rule below
+// is checked for every possible input by `crust program`.
+program pool_accounting;
+
+account Pool {
+    x: u64,          // reserve of asset X
+    y: u64,          // reserve of asset Y
+    shares: u64,     // LP shares outstanding, one share = one unit of X at genesis
+    fee_bps: u64,    // swap fee in basis points, fixed when the pool opens
+
+    // The reserves are never empty, so the price is always defined.
+    always x > 0 && y > 0;
+    // The share supply is never empty, so pro-rata maths never divides by zero.
+    always shares > 0;
+    // The fee can never be raised after the pool opens.
+    always fee_bps <= 1000;
+}
+
+// The swap fee on an amount, rounded down, in the pool's own basis points.
+fn fee_of(amount: u64, bps: u64) -> u64 { muldiv(amount, bps, 10000) }
+
+// Open a pool with both reserves and a fee. One share is minted per unit of X,
+// so the first deposit sets the share price.
+instruction open(pool: new Pool, x: u64, y: u64, fee_bps: u64) {
+    // A minimum reserve keeps the first pro-rata rounding from minting zero shares.
+    require x >= 1000 && y >= 1000;
+    require fee_bps <= 1000;
+    pool.x = x;
+    pool.y = y;
+    pool.shares = x;
+    pool.fee_bps = fee_bps;
+    ensure pool.shares == x;
+    ensure pool.x == x && pool.y == y;
+}
+
+// Add liquidity. The deposit must keep the reserve ratio, and shares are minted
+// pro rata, rounded down.
+instruction deposit(pool: mut Pool, dx: u64, dy: u64) {
+    require dx > 0;
+    require dy == muldiv(dx, pool.y, pool.x);
+    let minted = muldiv(dx, pool.shares, pool.x);
+    require minted > 0;
+    pool.x = pool.x + dx;
+    pool.y = pool.y + dy;
+    pool.shares = pool.shares + minted;
+
+    ensure pool.shares == old(pool.shares) + minted;
+    ensure pool.x == old(pool.x) + dx;
+    ensure pool.y == old(pool.y) + dy;
+    // No share is minted above its pro-rata value, so an existing LP is never diluted.
+    ensure pool.shares * old(pool.x) <= old(pool.shares) * pool.x;
+}
+
+// Burn shares and take both assets back pro rata, rounded down.
+instruction withdraw(pool: mut Pool, burn: u64) {
+    require burn > 0 && burn < pool.shares;
+    let out_x = muldiv(burn, pool.x, pool.shares);
+    let out_y = muldiv(burn, pool.y, pool.shares);
+    // Rounding can leave a dust position: a burn too small to pay out is refused.
+    require out_x > 0 && out_y > 0;
+    // The reserves are never drained, so the pool keeps a price.
+    require out_x < pool.x && out_y < pool.y;
+    pool.shares = pool.shares - burn;
+    pool.x = pool.x - out_x;
+    pool.y = pool.y - out_y;
+
+    ensure pool.shares == old(pool.shares) - burn;
+    ensure old(pool.x) - pool.x == out_x;
+    ensure old(pool.y) - pool.y == out_y;
+    // A withdrawal pays at most the burning share's pro-rata value.
+    ensure out_x * old(pool.shares) <= burn * old(pool.x);
+    ensure out_y * old(pool.shares) <= burn * old(pool.y);
+}
+
+// Swap X in for Y. The fee stays in the pool, so it accrues to the LPs.
+instruction swap_x_for_y(pool: mut Pool, amount: u64, minimum_out: u64) {
+    require amount > 0;
+    let fee = fee_of(amount, pool.fee_bps);
+    let net = amount - fee;
+    require net > 0;
+    let out = muldiv(net, pool.y, pool.x + net);
+    require out > 0 && out >= minimum_out;
+    require out < pool.y;
+    pool.x = pool.x + amount;
+    pool.y = pool.y - out;
+
+    ensure pool.x == old(pool.x) + amount;
+    ensure old(pool.y) - pool.y == out;
+    // The product of the reserves never falls, so a swap cannot drain value.
+    ensure pool.x * pool.y >= old(pool.x) * old(pool.y);
+}
+
+// Swap Y in for X, the mirror of swap_x_for_y.
+instruction swap_y_for_x(pool: mut Pool, amount: u64, minimum_out: u64) {
+    require amount > 0;
+    let fee = fee_of(amount, pool.fee_bps);
+    let net = amount - fee;
+    require net > 0;
+    let out = muldiv(net, pool.x, pool.y + net);
+    require out > 0 && out >= minimum_out;
+    require out < pool.x;
+    pool.y = pool.y + amount;
+    pool.x = pool.x - out;
+
+    ensure pool.y == old(pool.y) + amount;
+    ensure old(pool.x) - pool.x == out;
+    ensure pool.x * pool.y >= old(pool.x) * old(pool.y);
+}
