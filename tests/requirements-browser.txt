@@ -1,0 +1,2 @@
+# Dedicated real-browser regression suite; keep in sync with the browser CI workflow.
+playwright==1.66.1

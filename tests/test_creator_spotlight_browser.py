@@ -8,9 +8,13 @@ import os
 import tempfile
 import threading
 import unittest
+from datetime import datetime, timezone
 from pathlib import Path
 
-from playwright.sync_api import sync_playwright
+try:
+    from playwright.sync_api import sync_playwright
+except ImportError:  # browser automation is installed by the dedicated browser CI job
+    sync_playwright = None
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
@@ -31,12 +35,14 @@ def start_server():
     return srv
 
 
+@unittest.skipIf(sync_playwright is None, "install tests/requirements-browser.txt for real-browser coverage")
 class BrowserTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.srv = start_server()
         cls.base = "http://127.0.0.1:%d" % cls.srv.server_address[1]
         cls.pw = sync_playwright().start()
+        # GitHub-hosted Ubuntu/Windows runners provide stable Google Chrome.
         cls.browser = cls.pw.chromium.launch(channel="chrome", headless=True)
         cls.snapshot = json.loads((SITE / "contributors.json").read_text())
         cls.spot = json.loads((SITE / "spotlight.json").read_text())
@@ -59,7 +65,7 @@ class BrowserTests(unittest.TestCase):
             if sum(k.values()):
                 rows.append({"github": c["github"], "slots": sum(k.values()), **k})
         rows.sort(key=lambda r: (-(r["paid"] + r["accepted"]), -r["active"], r["github"].lower()))
-        return {"last_sync": "2026-12-30T23:20:00.000Z", "source": "github:Solizardking/Crust@main", "count": len(rows), "contributors": rows}
+        return {"last_sync": datetime.now(timezone.utc).isoformat(timespec="milliseconds").replace("+00:00", "Z"), "source": "github:Solizardking/Crust@main", "count": len(rows), "contributors": rows}
 
     def page(self, api="live", width=1280, height=900, reduced=False, evidence=True):
         ctx = self.browser.new_context(viewport={"width": width, "height": height},

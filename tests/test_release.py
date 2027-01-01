@@ -46,6 +46,11 @@ class AcceptanceTest(unittest.TestCase):
         for name in acceptance.CHECKS:
             self.assertIn(f"| `{name}` |", listed)
 
+    def test_scanners_tolerate_declared_legacy_encoding_fixtures(self):
+        sample = acceptance.text("research/firecrust/fixtures/latin1_mixed.html")
+        self.assertIn('charset="windows-1252"', sample)
+        self.assertIn("Caf", sample)
+
     @unittest.skipUnless(HAS_GIT, "needs a git checkout")
     def test_the_quick_checks_pass(self):
         for name in ("version", "pins", "installer", "contributors"):
