@@ -95,7 +95,7 @@ From the published branch at `30cf98a59f37066f4e65724bfd7fc6c1959ff64d`, with a 
 | First try | **failed:** the install line did not name `cryptography` and `pycryptodome`. Corrected here |
 | Receipt | the same bytes: 720 runs, 178,701 steps, 92,304 comparisons, 0 different |
 | Tests | 6 of 6 |
-| Program files built again, from a new copy of the source | M27 v3 and M27 v0: the same bytes. Upstream v0: BUILD24 |
+| Program files built again, from a new copy of the source | all three have the same bytes |
 | ARM64 | NOT RUN, there is no such machine here |
 
 ## The newest upstream code
@@ -106,7 +106,7 @@ Looked at on January 1, 2027. Nothing was taken over, and no pin was changed.
 |---|---|
 | [percolator](https://github.com/aeyakovenko/percolator) `afdadeca`, Apache-2.0 | The two functions modelled here, `scaled_adl_delta_fast` and `f_snap_after_settlement`, are letter for letter those of our pin `7a712baa` |
 | [percolator-lean](https://github.com/aeyakovenko/percolator-lean) `dcb141e0` | The newest commit changes only the script that starts certificate runs. It keeps two runs apart. It says nothing new about a program |
-| Its two smallest programs compiled here | NOT RUN yet |
+| Its two smallest programs compiled here | Not finished yet. This line will be completed |
 | Its certificates with a kernel proof | NOT RUN. Its script wants 150 GB of free memory, and this machine has 15 GB |
 | [lean-svm](https://github.com/aeyakovenko/lean-svm) `0fd3e08e` | Newer than the version that percolator-lean uses (`7f545795`). Work on comparing meanings, not used here |
 
