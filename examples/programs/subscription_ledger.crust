@@ -1,0 +1,74 @@
+// BUILD-04 (#728): fictional subscription quota and usage bookkeeping ledger.
+// Local and fictional only: no funds, wallets, keys, auth, billing APIs,
+// signing, broadcasts, or deployment. AI assistance (Antigravity) disclosed;
+// human reviewed and locally verified.
+program subscription_ledger;
+
+account Ledger {
+    owner: key,
+    epoch: u64,
+    quota: u64,
+    used: u64,
+    active: u64,
+
+    always used <= quota;
+    always active <= 1;
+    always owner == old(owner);
+    always epoch >= old(epoch);
+}
+
+instruction open(ledger: new Ledger, owner: signer, quota: u64) {
+    ledger.owner = owner;
+    ledger.quota = quota;
+    ledger.active = 1;
+    ensure ledger.epoch == 0;
+    ensure ledger.used == 0;
+    ensure ledger.quota == quota;
+    ensure ledger.active == 1;
+}
+
+instruction record_usage(ledger: mut Ledger, owner: signer, units: u64) {
+    require owner == ledger.owner;
+    require ledger.active == 1;
+    require units > 0;
+    require units <= ledger.quota - ledger.used;
+    ledger.used = ledger.used + units;
+    ensure old(ledger.active) == 1;
+    ensure ledger.used == old(ledger.used) + units;
+    ensure ledger.quota == old(ledger.quota);
+    ensure ledger.epoch == old(ledger.epoch);
+    ensure ledger.active == old(ledger.active);
+}
+
+instruction rollover_epoch(ledger: mut Ledger, owner: signer, new_quota: u64) {
+    require owner == ledger.owner;
+    require ledger.active == 1;
+    ledger.epoch = ledger.epoch + 1;
+    ledger.used = 0;
+    ledger.quota = new_quota;
+    ensure old(ledger.active) == 1;
+    ensure ledger.epoch == old(ledger.epoch) + 1;
+    ensure ledger.used == 0;
+    ensure ledger.quota == new_quota;
+    ensure ledger.active == old(ledger.active);
+}
+
+instruction set_quota(ledger: mut Ledger, owner: signer, new_quota: u64) {
+    require owner == ledger.owner;
+    require new_quota >= ledger.used;
+    ledger.quota = new_quota;
+    ensure ledger.quota == new_quota;
+    ensure ledger.used == old(ledger.used);
+    ensure ledger.epoch == old(ledger.epoch);
+    ensure ledger.active == old(ledger.active);
+}
+
+instruction set_active(ledger: mut Ledger, owner: signer, active: u64) {
+    require owner == ledger.owner;
+    require active <= 1;
+    ledger.active = active;
+    ensure ledger.active == active;
+    ensure ledger.used == old(ledger.used);
+    ensure ledger.quota == old(ledger.quota);
+    ensure ledger.epoch == old(ledger.epoch);
+}

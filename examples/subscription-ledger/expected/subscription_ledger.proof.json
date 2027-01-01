@@ -1,0 +1,270 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "subscription_ledger",
+  "network": "both",
+  "source_sha256": "dc7a0e9b13e99a6383374335c05c020badd27312450a86dea0b29778d8ec8f2e",
+  "elf_sha256": "193ccb0ae6b8c345594ba0d5a02619de4093aa0d33b66af490ae32c2cb7b470f",
+  "elf_bytes": 2696,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 133,
+    "queries": 2248
+  },
+  "rules": [
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.epoch == 0",
+      "line": 24,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.used == 0",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.quota == quota",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "ensure ledger.active == 1",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always used <= quota (ledger: Ledger)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "open",
+      "rule": "always active <= 1 (ledger: Ledger)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "ensure old(ledger.active) == 1",
+      "line": 36,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "ensure ledger.used == old(ledger.used) + units",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "ensure ledger.quota == old(ledger.quota)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "ensure ledger.epoch == old(ledger.epoch)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "ensure ledger.active == old(ledger.active)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "always used <= quota (ledger: Ledger)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "always active <= 1 (ledger: Ledger)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "always owner == old(owner) (ledger: Ledger)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_usage",
+      "rule": "always epoch >= old(epoch) (ledger: Ledger)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "ensure old(ledger.active) == 1",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "ensure ledger.epoch == old(ledger.epoch) + 1",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "ensure ledger.used == 0",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "ensure ledger.quota == new_quota",
+      "line": 52,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "ensure ledger.active == old(ledger.active)",
+      "line": 53,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "always used <= quota (ledger: Ledger)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "always active <= 1 (ledger: Ledger)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "always owner == old(owner) (ledger: Ledger)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "rollover_epoch",
+      "rule": "always epoch >= old(epoch) (ledger: Ledger)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "ensure ledger.quota == new_quota",
+      "line": 60,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "ensure ledger.used == old(ledger.used)",
+      "line": 61,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "ensure ledger.epoch == old(ledger.epoch)",
+      "line": 62,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "ensure ledger.active == old(ledger.active)",
+      "line": 63,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "always used <= quota (ledger: Ledger)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "always active <= 1 (ledger: Ledger)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "always owner == old(owner) (ledger: Ledger)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_quota",
+      "rule": "always epoch >= old(epoch) (ledger: Ledger)",
+      "line": 17,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "ensure ledger.active == active",
+      "line": 70,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "ensure ledger.used == old(ledger.used)",
+      "line": 71,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "ensure ledger.quota == old(ledger.quota)",
+      "line": 72,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "ensure ledger.epoch == old(ledger.epoch)",
+      "line": 73,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always used <= quota (ledger: Ledger)",
+      "line": 14,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always active <= 1 (ledger: Ledger)",
+      "line": 15,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always owner == old(owner) (ledger: Ledger)",
+      "line": 16,
+      "status": "proved"
+    },
+    {
+      "instruction": "set_active",
+      "rule": "always epoch >= old(epoch) (ledger: Ledger)",
+      "line": 17,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 13.4
+}

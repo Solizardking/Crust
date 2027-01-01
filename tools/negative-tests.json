@@ -86,6 +86,35 @@
           "path": "examples/task-status/broken_unbounded_board.crust"
         }
       ]
+    },
+    {
+      "about": "BUILD-04 (#728): the native Crust fictional subscription usage ledger must prove, and each variant that breaks one quota, rollover, active, or shrink guard must be refused.",
+      "good": {
+        "path": "examples/programs/subscription_ledger.crust"
+      },
+      "name": "subscription-ledger",
+      "variants": [
+        {
+          "first_broken_contains": "record_usage: always used <= quota",
+          "flaw": "record_usage checks units <= quota while ignoring prior used units",
+          "path": "examples/subscription-ledger/broken_over_quota_usage.crust"
+        },
+        {
+          "first_broken_contains": "rollover_epoch: ensure ledger.used == 0",
+          "flaw": "rollover_epoch advances epoch and updates quota without resetting used to 0",
+          "path": "examples/subscription-ledger/broken_rollover_keeps_usage.crust"
+        },
+        {
+          "first_broken_contains": "record_usage: ensure old(ledger.active) == 1",
+          "flaw": "record_usage omits the active == 1 guard, allowing usage on an inactive ledger",
+          "path": "examples/subscription-ledger/broken_inactive_allows_usage.crust"
+        },
+        {
+          "first_broken_contains": "set_quota: always used <= quota",
+          "flaw": "set_quota omits new_quota >= ledger.used, allowing quota shrink below current usage",
+          "path": "examples/subscription-ledger/broken_shrink_below_used.crust"
+        }
+      ]
     }
   ],
   "schema": "crust/negative-tests/v1"
