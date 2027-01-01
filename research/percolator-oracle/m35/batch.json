@@ -1,0 +1,132 @@
+{
+ "schema": "crust/percolator-oracle-m35-batch/v1",
+ "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+ "runtime": "Solders LiteSVM 0.29.0",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "traders": 48,
+ "price_changes_each": 10,
+ "before": [
+  {
+   "settlements in one transaction": 1,
+   "transactions for one price change": 48,
+   "lamports for one price change": 240000,
+   "compute units for one price change": [
+    4729209,
+    5581715
+   ],
+   "most compute units in one transaction": 122755,
+   "bytes of one transaction, most": 330,
+   "milliseconds for one price change": {
+    "half are faster": 44.9,
+    "fastest": 42.0,
+    "slowest": 46.3
+   },
+   "processor milliseconds, half are faster": 44.9
+  },
+  {
+   "settlements in one transaction": 1,
+   "transactions for one price change": 48,
+   "lamports for one price change": 240000,
+   "compute units for one price change": [
+    4729209,
+    5581715
+   ],
+   "most compute units in one transaction": 122755,
+   "bytes of one transaction, most": 330,
+   "milliseconds for one price change": {
+    "half are faster": 44.9,
+    "fastest": 41.4,
+    "slowest": 46.4
+   },
+   "processor milliseconds, half are faster": 44.9
+  },
+  {
+   "settlements in one transaction": 1,
+   "transactions for one price change": 48,
+   "lamports for one price change": 240000,
+   "compute units for one price change": [
+    4729209,
+    5581715
+   ],
+   "most compute units in one transaction": 122755,
+   "bytes of one transaction, most": 330,
+   "milliseconds for one price change": {
+    "half are faster": 44.5,
+    "fastest": 42.7,
+    "slowest": 46.2
+   },
+   "processor milliseconds, half are faster": 44.5
+  }
+ ],
+ "after": [
+  {
+   "settlements in one transaction": 12,
+   "transactions for one price change": 4,
+   "lamports for one price change": 20000,
+   "compute units for one price change": [
+    4716009,
+    5568515
+   ],
+   "most compute units in one transaction": 1337665,
+   "bytes of one transaction, most": 902,
+   "milliseconds for one price change": {
+    "half are faster": 27.2,
+    "fastest": 24.1,
+    "slowest": 28.7
+   },
+   "processor milliseconds, half are faster": 27.2
+  },
+  {
+   "settlements in one transaction": 12,
+   "transactions for one price change": 4,
+   "lamports for one price change": 20000,
+   "compute units for one price change": [
+    4716009,
+    5568515
+   ],
+   "most compute units in one transaction": 1337665,
+   "bytes of one transaction, most": 902,
+   "milliseconds for one price change": {
+    "half are faster": 27.1,
+    "fastest": 23.6,
+    "slowest": 27.7
+   },
+   "processor milliseconds, half are faster": 27.1
+  },
+  {
+   "settlements in one transaction": 12,
+   "transactions for one price change": 4,
+   "lamports for one price change": 20000,
+   "compute units for one price change": [
+    4716009,
+    5568515
+   ],
+   "most compute units in one transaction": 1337665,
+   "bytes of one transaction, most": 902,
+   "milliseconds for one price change": {
+    "half are faster": 26.6,
+    "fastest": 23.5,
+    "slowest": 27.8
+   },
+   "processor milliseconds, half are faster": 26.6
+  }
+ ],
+ "the same bytes in all accounts after every price change": true,
+ "if one of the twelve is settled already": {
+  "and it is the first": {
+   "answer": "refused, 22",
+   "nobody is settled": true,
+   "the other eleven without it": {
+    "bytes": 850,
+    "units": 1080528,
+    "all are settled": true
+   }
+  },
+  "and it is the sixth": {
+   "answer": "done",
+   "all twelve are settled": true
+  }
+ },
+ "most memory of the whole process, megabytes": 63
+}
