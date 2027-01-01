@@ -19,6 +19,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 SOURCE = ROOT / "evidence/catalog/records.json"
+REPLAYS = ROOT / "evidence/passports/replays.json"
 SCHEMA = "crust/evidence-catalog/v1"
 URL = "https://crust.trade/evidence-catalog.json"
 LEVELS = {
@@ -26,6 +27,11 @@ LEVELS = {
     "reviewed": ("Reviewed", "Someone else reviewed it or reran part of it, but nobody has repeated the whole result."),
     "recorded": ("Author's run only", "The author pinned a receipt. Nobody else has recorded a rerun."),
     "prototype": ("Prototype", "Designs, drafts and work waiting for review. Don't rely on these."),
+}
+REPEATS = {
+    "pinned": ("exact files named", "The reviewer named the commit, the receipts and the program by hash."),
+    "outside": ("a contributor's report", "Another contributor says so in a linked report. It doesn't name all files by hash."),
+    "maintainer": ("the maintainer's report", "The Crust maintainer says so in a linked report. They also pay the bounties."),
 }
 KINDS = ("proof", "test", "benchmark", "build", "review", "design", "counterexample")
 OUTCOMES = ("same_result", "partial", "review")
@@ -46,6 +52,21 @@ def level(record) -> str:
     if others:
         return "reviewed"
     return "recorded" if record["receipts"] else "prototype"
+
+
+def repeat(record, pinned) -> str | None:
+    """Who says that they got the same result. Only a repeat that passports accept as pinned is shown in green."""
+    if level(record) != "reproduced":
+        return None
+    if record["id"] in pinned:
+        return "pinned"
+    names = {c["by"].lower() for c in record["checks"] if c["outcome"] == "same_result"} - {record["author"].lower()}
+    return "maintainer" if names == {MAINTAINER.lower()} else "outside"
+
+
+def pinned_repeats() -> set:
+    """`scripts/proof_explorer.py` checks each of these against the reviewer's own words, and stops the build if one is wrong."""
+    return {r["record"] for r in json.loads(REPLAYS.read_bytes())["replays"] if not r["withdrawn"]}
 
 
 def digest(records) -> str:
@@ -105,9 +126,11 @@ def build(data=None) -> dict:
         bad.append('the records changed. Run with --release "what changed" to publish a new version')
     if bad:
         raise ValueError("; ".join(bad))
-    rows = [{**r, "level": level(r)} for r in records]
+    pinned = pinned_repeats()
+    rows = [{**r, "level": level(r), "repeat": repeat(r, pinned)} for r in records]
     return {"schema": SCHEMA, "url": URL, **versions[-1],
             "levels": {k: {"label": a, "meaning": b, "count": sum(r["level"] == k for r in rows)} for k, (a, b) in LEVELS.items()},
+            "repeats": {k: {"label": a, "meaning": b, "count": sum(r["repeat"] == k for r in rows)} for k, (a, b) in REPEATS.items()},
             "records": rows,
             "limits": ["A level says who checked a result. It is not an audit, and it does not make a program safe to use.",
                        "Each result holds only for its pinned revision and stated limit.",
@@ -155,7 +178,8 @@ def links(r) -> tuple:
 def row(r) -> str:
     """One result on the evidence page: a line that opens."""
     checks, source = links(r)
-    return (f'<details class="ev" id="{r["id"].lower()}"><summary><b>{esc(r["title"])}</b><span>{esc(r["track"])} · {r["kind"]}</span></summary>'
+    tag = f'<i class="rep {r["repeat"]}">{REPEATS[r["repeat"]][0]}</i> · ' if r["repeat"] else ""
+    return (f'<details class="ev" id="{r["id"].lower()}"><summary><b>{esc(r["title"])}</b><span>{tag}{esc(r["track"])} · {r["kind"]}</span></summary>'
             f'<div><p>{esc(r["claim"])}</p><p><b>Result:</b> {esc(r["result"])}</p>' + (f'<ul>{checks}</ul>' if checks else "")
             + f'<p><b>Limit:</b> {esc(r["limit"])}</p><p>{source} · <a href="#{r["id"].lower()}">{r["id"]}</a></p></div></details>')
 
@@ -177,7 +201,10 @@ def crust_c_page() -> str:
 def evidence_page() -> str:
     """The evidence page, with every result filled in from the catalog."""
     catalog = build()
-    body = "".join(f'<div class="evl {key}" id="{key}"><h3>{info["label"]} <span>{info["count"]}</span></h3><p>{info["meaning"]}</p>'
+    n = {k: v["count"] for k, v in catalog["repeats"].items()}
+    counts = (f' Of these, <b>{n["pinned"]}</b> names its exact files. For <b>{n["outside"]}</b> another contributor says so, '
+              f'and for <b>{n["maintainer"]}</b> only the Crust maintainer, who also pays the bounties.')
+    body = "".join(f'<div class="evl {key}" id="{key}"><h3>{info["label"]} <span>{info["count"]}</span></h3><p>{info["meaning"]}{counts if key == "reproduced" else ""}</p>'
                    + "\n".join(row(r) for r in catalog["records"] if r["level"] == key) + "</div>\n"
                    for key, info in catalog["levels"].items())
     return fill("evidence.html", f'<p class="note">{stamp(catalog)}</p>\n{body}')

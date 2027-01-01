@@ -16,6 +16,14 @@ A level is worked out from the checks in the record. You can't write one in, and
 Many reruns were done by the Crust maintainer, who also pays the bounties. Each check names who did it, so you can decide
 how much weight to give it. No level is a security audit.
 
+Under "Reproduced", each result also says who repeated it. Nobody writes this in either:
+
+| `repeat` | What it means | Color |
+| --- | --- | --- |
+| `pinned` | The reviewer named the commit, the receipts and the program by hash, and a [passport](../passports/replays.json) checks their words | green |
+| `outside` | Another contributor says so in a linked report | none |
+| `maintainer` | Only the Crust maintainer says so | gold |
+
 ## Add or change a result
 
 1. Edit [`records.json`](records.json). Give the exact commit, a public link and an honest `limit`. For a rerun, add a check

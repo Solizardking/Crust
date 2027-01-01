@@ -35,8 +35,8 @@ def evidence(args):
             else {**head, "status": "not_found"}
     rows = [r for r in rows if level in (None, r["level"])
             and (track is None or r["track"].casefold() == track.strip().casefold())]
-    brief = ("id", "title", "track", "kind", "level", "author", "claim", "result", "limit")
-    return {**head, "levels": levels, "tracks": sorted({r["track"] for r in data["records"]}), "limits": limits,
+    brief = ("id", "title", "track", "kind", "level", "author", "claim", "result", "limit", "repeat")
+    return {**head, "levels": levels, "repeats": data["repeats"], "tracks": sorted({r["track"] for r in data["records"]}), "limits": limits,
             "records": [{**{k: r[k] for k in brief}, "checked_by": [c["by"] for c in r["checks"]]} for r in rows]}
 
 

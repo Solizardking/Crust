@@ -27,6 +27,23 @@
       "count": 9
     }
   },
+  "repeats": {
+    "pinned": {
+      "label": "exact files named",
+      "meaning": "The reviewer named the commit, the receipts and the program by hash.",
+      "count": 1
+    },
+    "outside": {
+      "label": "a contributor's report",
+      "meaning": "Another contributor says so in a linked report. It doesn't name all files by hash.",
+      "count": 3
+    },
+    "maintainer": {
+      "label": "the maintainer's report",
+      "meaning": "The Crust maintainer says so in a linked report. They also pay the bounties.",
+      "count": 19
+    }
+  },
   "records": [
     {
       "id": "EV-0001",
@@ -47,7 +64,8 @@
       ],
       "checks": [],
       "limit": "A model of a small C11 subset. It isn't a proof about a compiled C binary.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0002",
@@ -68,7 +86,8 @@
       ],
       "checks": [],
       "limit": "A made-up teaching example. It isn't a bug report about a live program.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0003",
@@ -97,7 +116,8 @@
       ],
       "checks": [],
       "limit": "The proof is about the model. Agreement with the C code was tested, not proved.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0004",
@@ -120,7 +140,8 @@
         }
       ],
       "limit": "Testing, not a proof.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0005",
@@ -136,7 +157,8 @@
       "receipts": [],
       "checks": [],
       "limit": "It has no proof or measured result.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0006",
@@ -157,7 +179,8 @@
       ],
       "checks": [],
       "limit": "It counts bytes. It says nothing about how secure a signature is.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0007",
@@ -185,7 +208,8 @@
         }
       ],
       "limit": "Local object files only. The exact macOS receipt hasn't been rerun by anyone else.",
-      "level": "reviewed"
+      "level": "reviewed",
+      "repeat": null
     },
     {
       "id": "EV-0008",
@@ -213,7 +237,8 @@
         }
       ],
       "limit": "A model with unlimited integers. It isn't about a compiled program.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0009",
@@ -236,7 +261,8 @@
         }
       ],
       "limit": "A made-up kernel and a scoped mathematical model.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0010",
@@ -268,7 +294,8 @@
         }
       ],
       "limit": "An older version, before the graduation target was capped. Local VM and synthetic keys.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "outside"
     },
     {
       "id": "EV-0011",
@@ -296,7 +323,8 @@
         }
       ],
       "limit": "Covers the rules as written. The launchpad is unaudited and not ready for real funds.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0012",
@@ -319,7 +347,8 @@
         }
       ],
       "limit": "A Lean model of the source, not of the compiled bytes.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0013",
@@ -347,7 +376,8 @@
         }
       ],
       "limit": "Local VM with synthetic accounts.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0014",
@@ -379,7 +409,8 @@
         }
       ],
       "limit": "Checks builds only. Nothing was deployed.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0015",
@@ -411,7 +442,8 @@
         }
       ],
       "limit": "Three instructions in a local VM.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0016",
@@ -451,7 +483,8 @@
         }
       ],
       "limit": "The quote only, not a whole swap program.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "outside"
     },
     {
       "id": "EV-0017",
@@ -485,7 +518,8 @@
         }
       ],
       "limit": "An experimental client library and one small program.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "pinned"
     },
     {
       "id": "EV-0018",
@@ -508,7 +542,8 @@
         }
       ],
       "limit": "Covers the Lean output, not the compiled program.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0019",
@@ -531,7 +566,8 @@
         }
       ],
       "limit": "Finding five bugs doesn't mean there are no more.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0020",
@@ -554,7 +590,8 @@
         }
       ],
       "limit": "An example program, unaudited.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0021",
@@ -577,7 +614,8 @@
         }
       ],
       "limit": "Covers this set of manifests, not every possible one.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0022",
@@ -600,7 +638,8 @@
         }
       ],
       "limit": "A research pilot on a side branch.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0023",
@@ -623,7 +662,8 @@
         }
       ],
       "limit": "A research pilot on a side branch.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0024",
@@ -651,7 +691,8 @@
         }
       ],
       "limit": "Models the counter only. It contains no cryptography and protects no wallet.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0025",
@@ -674,7 +715,8 @@
         }
       ],
       "limit": "Covers version 1 of the policy language.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0026",
@@ -697,7 +739,8 @@
         }
       ],
       "limit": "The model leaves out runtime rules such as rent. The differences are listed, not fixed.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0027",
@@ -720,7 +763,8 @@
         }
       ],
       "limit": "The review below found mistakes, so read the two together.",
-      "level": "reviewed"
+      "level": "reviewed",
+      "repeat": null
     },
     {
       "id": "EV-0028",
@@ -743,7 +787,8 @@
         }
       ],
       "limit": "An abstract model. It gives no assurance about Solana consensus.",
-      "level": "reviewed"
+      "level": "reviewed",
+      "repeat": null
     },
     {
       "id": "EV-0029",
@@ -759,7 +804,8 @@
       "receipts": [],
       "checks": [],
       "limit": "No outside check is recorded. It assumes hardware it doesn't test.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0030",
@@ -775,7 +821,8 @@
       "receipts": [],
       "checks": [],
       "limit": "A draft that hasn't been reviewed.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0031",
@@ -796,7 +843,8 @@
       ],
       "checks": [],
       "limit": "Local only. The signature library isn't independently audited, and a verdict can be reused until it expires.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0032",
@@ -817,7 +865,8 @@
       ],
       "checks": [],
       "limit": "A subset of the official vectors. Passing them doesn't prove security.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0033",
@@ -838,7 +887,8 @@
       ],
       "checks": [],
       "limit": "It doesn't show post-quantum authorization working end to end.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0034",
@@ -859,7 +909,8 @@
       ],
       "checks": [],
       "limit": "A model with no bridge behind it. Dishonest attesters can release the whole escrow.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0035",
@@ -880,7 +931,8 @@
       ],
       "checks": [],
       "limit": "A model with no bridge behind it. A refund is possible, not guaranteed.",
-      "level": "recorded"
+      "level": "recorded",
+      "repeat": null
     },
     {
       "id": "EV-0036",
@@ -908,7 +960,8 @@
         }
       ],
       "limit": "A prototype. The reviewer listed gaps in the model, and it isn't for real coins.",
-      "level": "reviewed"
+      "level": "reviewed",
+      "repeat": null
     },
     {
       "id": "EV-0037",
@@ -924,7 +977,8 @@
       "receipts": [],
       "checks": [],
       "limit": "No new comparison with Bitcoin Core is recorded.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0038",
@@ -940,7 +994,8 @@
       "receipts": [],
       "checks": [],
       "limit": "A plan, not a result.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0039",
@@ -956,7 +1011,8 @@
       "receipts": [],
       "checks": [],
       "limit": "It checks no Bitcoin signature.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0040",
@@ -985,7 +1041,8 @@
         }
       ],
       "limit": "Not an official Percolator product. A rule's wording can drift from its proof unnoticed.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "outside"
     },
     {
       "id": "EV-0041",
@@ -1008,7 +1065,8 @@
         }
       ],
       "limit": "Nobody else has rerun the proofs on this version.",
-      "level": "reviewed"
+      "level": "reviewed",
+      "repeat": null
     },
     {
       "id": "EV-0042",
@@ -1031,7 +1089,8 @@
         }
       ],
       "limit": "Fictional participants. It isn't a claim about the live protocol.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0043",
@@ -1054,7 +1113,8 @@
         }
       ],
       "limit": "Small example programs in a local VM.",
-      "level": "reproduced"
+      "level": "reproduced",
+      "repeat": "maintainer"
     },
     {
       "id": "EV-0044",
@@ -1070,7 +1130,8 @@
       "receipts": [],
       "checks": [],
       "limit": "Not reviewed yet.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0045",
@@ -1086,7 +1147,8 @@
       "receipts": [],
       "checks": [],
       "limit": "Not reviewed yet.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     },
     {
       "id": "EV-0046",
@@ -1102,7 +1164,8 @@
       "receipts": [],
       "checks": [],
       "limit": "Crust doesn't compile general GPU programs.",
-      "level": "prototype"
+      "level": "prototype",
+      "repeat": null
     }
   ],
   "limits": [

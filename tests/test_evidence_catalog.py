@@ -36,6 +36,23 @@ class EvidenceCatalogTest(unittest.TestCase):
         self.assertEqual(ec.level(own), "recorded")
         self.assertTrue(ec.problems([own]))
 
+    def test_only_a_pinned_repeat_is_green(self):
+        import proof_explorer
+        accepted = {r["id"] for r in CATALOG["records"] if (x := proof_explorer.replay_for(json.loads(ec.REPLAYS.read_bytes()), r)) and not x["withdrawn"]}
+        self.assertEqual({r["id"] for r in CATALOG["records"] if r["repeat"] == "pinned"}, accepted)
+        page, css = ((ROOT / "site" / n).read_text(encoding="utf-8") for n in ("evidence.html", "research.css"))
+        self.assertEqual(page.count('class="rep pinned"'), len(accepted))
+        self.assertNotIn("reproduced", css)
+        self.assertNotIn(".evl.reproduced", page)
+        self.assertEqual(sum(x["count"] for x in CATALOG["repeats"].values()), CATALOG["levels"]["reproduced"]["count"])
+
+    def test_who_repeated_it(self):
+        self.assertIsNone(ec.repeat(record(checks=[check(outcome="partial")]), set()))
+        self.assertEqual(ec.repeat(record(checks=[check()]), set()), "outside")
+        self.assertEqual(ec.repeat(record(author="x", checks=[check(by="solizardking")]), set()), "maintainer")
+        self.assertEqual(ec.repeat(record(author="x", checks=[check(by="Solizardking"), check()]), set()), "outside")
+        self.assertEqual(ec.repeat(record(checks=[check()]), {DATA["records"][0]["id"]}), "pinned")
+
     def test_bad_records_are_refused(self):
         for bad in ({"level": "reproduced"}, {"revision": "main"}, {"limit": ""}, {"kind": "audit"}, {"id": "EV-1"},
                     {"source": "https://github.com/someone/else/pull/1"}, {"source": "https://github.com/Solizardking/Crust/tree/main"},
