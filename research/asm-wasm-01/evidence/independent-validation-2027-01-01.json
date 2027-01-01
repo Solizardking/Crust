@@ -1,55 +1,57 @@
 {
-  "schema": "crust/independent-validation/v1",
+  "schema": "crust-independent-validation/v2",
   "date": "2027-01-01",
   "repository": "Solizardking/Crust",
   "pull_request": 1435,
-  "tested_head": "14f1c73eb38f3e5b15e255b288d104e70670a74b",
-  "status": "partial-independent-validation",
-  "parser_reference_tests": {
-    "passed": 5,
-    "failed": 0,
-    "tests": [
-      "test_01_pinned_source_and_upstream_reference_files",
-      "test_02_all_six_signature_permutations",
-      "test_03_vector_set_is_fixed_and_reproducible",
-      "test_04_unsupported_source_mutations_fail_closed",
-      "test_05_reference_guard_rejects_invalid_u64_values"
-    ]
+  "tested_head": "ad77585fcd0a1a74a76f8bd5ba6909efcdca551d",
+  "environment": {
+    "engine": "Docker Desktop",
+    "image": "crust-validation-runtime:2027-01-01",
+    "platform": "linux-x86_64",
+    "base": "Ubuntu 24.04.5"
   },
-  "vectors": {
-    "fixed": 20,
-    "deterministic_pseudorandom": 8192,
-    "total": 8212,
-    "parameter_permutations": 6
+  "official_build": {
+    "status": "failed_toolchain_gate",
+    "exit_code": 1,
+    "initial_ubuntu24_candidate": {
+      "tools_total": 9,
+      "tools_matching_exact_version_and_sha256": 1,
+      "tools_mismatching": 8,
+      "matching_tool": "node v22.16.0"
+    }
   },
-  "native": {
-    "compiler": "GCC in public.ecr.aws/docker/library/rust:1.95-bookworm Linux x86_64 container; exact GCC version not recorded",
-    "comparisons": 49272,
-    "mismatches": 0,
-    "elf": "ELF64",
-    "expected_function_exports": 6,
-    "undefined_dynamic_symbols": 0,
-    "unsigned_branch": "jb"
+  "best_candidate_probe": {
+    "base": "Debian GNU/Linux 13 (trixie)",
+    "toolchain_check_exit_code": 1,
+    "tools_total": 9,
+    "tools_matching_exact_version_and_sha256": 6,
+    "passed_tools": ["python3 3.13.5", "node v22.16.0", "objdump 2.44", "nm 2.44", "readelf 2.44", "bash 5.2.37"],
+    "unmatched_tools": ["clang 17.0.0 exact binary missing (candidate has Debian clang 19.1.7)", "wasm-ld LLD 17.0.0 exact binary missing", "llvm-objdump exact binary missing"],
+    "lock_modified": false,
+    "validation_log": "DOCKER-VALIDATION-2027-01-01/1435/debian13-toolchain-validation.log"
   },
-  "wasm_semantic_equivalent": {
-    "wat_assembler": "Wasmtime 51.0.0",
-    "runtime": "Node WebAssembly API",
-    "comparisons": 49272,
-    "mismatches": 0,
-    "imports": 0,
-    "function_exports": 6,
-    "memory_export": true,
-    "unsigned_comparison": "i64.lt_u",
-    "qualification": "WAT semantic-equivalent; not compilation of submitted C with pinned Clang/wasm-ld"
+  "diagnostic_build": {
+    "status": "passed_on_temporary_copy_with_nonblocking_toolchain_gate",
+    "source_checkout_modified": false,
+    "package_tests": {"passed": 9, "failed": 0, "skipped": 0},
+    "vectors": {"fixed": 20, "deterministic_random": 8192, "total": 8212},
+    "parameter_permutations": 6,
+    "native_vs_interpreter": {"comparisons": 49272, "mismatches": 0},
+    "wasm_vs_interpreter": {"comparisons": 49272, "mismatches": 0},
+    "total_comparisons": 98544,
+    "reproducibility": {"clean_builds": 2, "compared_outputs": 11, "all_identical": true},
+    "receipt": {"verified_file_hashes": 43, "status": "passed"}
   },
-  "not_run": [
-    "official build.sh using all exact toolchain-lock.json binary hashes",
-    "full final-head package suite consuming generated build artifacts",
-    "two-clean-build reproducibility verification on final head",
-    "final-head deterministic receipt verification",
-    "ARM64 qualification",
-    "maintainer fresh replay"
-  ],
-  "hosted_ci": "not passed; hosted runners unavailable under billing restriction",
-  "approval": "not a maintainer review or acceptance"
+  "maintainer_replay": "pending",
+  "hosted_ci": {
+    "run_conclusion": "failure",
+    "jobs_reported": 10,
+    "job_steps_executed": 0,
+    "job_logs_available": false,
+    "diagnosis": "not established; GitHub API exposed no executed steps or downloadable logs"
+  },
+  "arm64": "not_run",
+  "signoff": "not_claimed",
+  "superseded_by": "INDEPENDENT-VALIDATION-2027-01-02.md",
+  "superseded_date": "2027-01-02"
 }

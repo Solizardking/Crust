@@ -1,4 +1,4 @@
-# ASM-WASM-01 — technical report
+# ASM-WASM-01 - technical report
 
 ## Objective
 
@@ -42,7 +42,7 @@ Run `cd research/asm-wasm-01 && ./build.sh` from the repository root. The build 
 
 ## Toolchain
 
-The build is locked to the exact executable versions and SHA-256 hashes in `scripts/toolchain-lock.json`: Python 3.13.5, Clang/LLD 17.0.0, Node.js 22.16.0, LLVM objdump, GNU Binutils 2.44 (`objdump`, `nm`, `readelf`), and Bash 5.2.37. The lock is environment-specific to Linux x86-64. A different platform or executable binary is rejected instead of silently changing the toolchain.
+The build is locked to the exact executable versions and SHA-256 hashes in `scripts/toolchain-lock.json`: Python 3.13.5, Clang/LLD 17.0.6 (Debian Trixie LLVM packages `1:17.0.6-22+b2`; includes the WebAssembly 32/64-bit targets), Node.js 22.16.0, LLVM objdump 17.0.6, GNU Binutils 2.44 (`objdump`, `nm`, `readelf`), and Bash 5.2.37. Exact SHA-256 values are checked before any artifact is built. The lock is environment-specific to Linux x86-64. A different platform or executable binary is rejected instead of silently changing the toolchain.
 
 ## Limitations and non-claims
 

@@ -3,10 +3,10 @@
   "platform": "linux-x86_64",
   "tools": {
     "python3": {"version_prefix": "Python 3.13.5", "sha256": "17b78e0a93175e86f9ac03141924fd7a7f0c0c52e66b34bfa0de20ffef989df1"},
-    "clang": {"version_prefix": "clang version 17.0.0", "sha256": "aa7389d9766be7e61df76cf094ac4f1861fd067e12908d1e9fd5cd7eb2a078f4"},
-    "wasm-ld": {"version_prefix": "LLD 17.0.0", "sha256": "5a87fb0aa6b15f972f76a51419ac5d1de8c7807e1a0fdd8dfba900f7d61bbbdd"},
+    "clang": {"version_prefix": "Debian clang version 17.0.6 (22+b2)", "sha256": "cbc21c059b30b7396e6f30929b3b201557d8604c1da2f69899148ac3b2251dc7"},
+    "wasm-ld": {"version_prefix": "Debian LLD 17.0.6", "sha256": "1ee7b6efe506f0f97d9ebf76b978945f18cf2e76f58d825584eea4339848ac62"},
     "node": {"version_prefix": "v22.16.0", "sha256": "8142d37c6f2f372ef040419e7a111a6baf17df89f8078d02447d6c639ae20c1d"},
-    "llvm-objdump": {"version_prefix": "LLVM", "sha256": "051f72208a293fbb4325fd74d1ef6e36870ba75b56b0dec2da3399b389fbd4c9"},
+    "llvm-objdump": {"version_prefix": "Debian LLVM version 17.0.6", "sha256": "e1151e61df18b7dbff5b65ac3931c25c45ac6b02432e9c5b9615c60533d3a2ec"},
     "objdump": {"version_prefix": "GNU objdump (GNU Binutils for Debian) 2.44", "sha256": "96afb8521834982d0e711b5d6e9785252bf82129fb0106b93a6bd54d83fae11f"},
     "nm": {"version_prefix": "GNU nm (GNU Binutils for Debian) 2.44", "sha256": "ddb55c0685721bf494aa2d090056b8b32a40614ad4464b305896f527d882c3c1"},
     "readelf": {"version_prefix": "GNU readelf (GNU Binutils for Debian) 2.44", "sha256": "4a387d80a70e6e97ef940a666fab59d5c38e7cf19ff907192fa983cb8505a7de"},
