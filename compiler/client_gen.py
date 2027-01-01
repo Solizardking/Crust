@@ -52,6 +52,30 @@ def _ts_account(name: str) -> str:
     return _camel(_ident(name))
 
 
+_RUST_KEYWORDS = frozenset("""
+    abstract as async await become box break const continue do dyn else enum extern
+    false final fn for gen if impl in let loop macro match mod move mut override priv
+    pub ref return static struct trait true try type typeof unsafe unsized use
+    virtual where while yield
+""".split())
+_RUST_NOT_RAW = frozenset({"_", "crate", "self", "Self", "super"})
+
+
+def _rust_names(items: list[dict], reserved: tuple[str, ...] = ()) -> list[str]:
+    """One distinct Rust identifier per item, none of them in ``reserved``."""
+    names: list[str] = []
+    for item in items:
+        name = _ident(item["name"])
+        if name in _RUST_KEYWORDS:
+            name = f"r#{name}"
+        elif name in _RUST_NOT_RAW:
+            name += "_"
+        while name in reserved or name in names:
+            name += "_"
+        names.append(name)
+    return names
+
+
 def _rust_ty(type_name: str) -> str:
     if type_name in _PACK:
         return _PACK[type_name][0]
@@ -145,7 +169,8 @@ def emit_cpi_rs(manifest: dict) -> str:
         lines.append(f"pub const {rust.upper()}_IX_LEN: usize = {size};")
         lines.append("")
         args = ix.get("args") or []
-        params = ", ".join(f"{_ident(a['name'])}: {_rust_ty(a['type'])}" for a in args)
+        arg_names = _rust_names(args, reserved=("out",))
+        params = ", ".join(f"{n}: {_rust_ty(a['type'])}" for n, a in zip(arg_names, args))
         if params:
             params = ", " + params
         lines.append(
@@ -155,8 +180,7 @@ def emit_cpi_rs(manifest: dict) -> str:
         if not rootbit:
             lines.append(f"    out[..8].copy_from_slice(&{rust.upper()}_DISCRIMINATOR);")
         offset = _pack_prefix_len(manifest)
-        for arg in args:
-            name = _ident(arg["name"])
+        for name, arg in zip(arg_names, args):
             ty = arg["type"]
             offset = _arg_offset(manifest, ix, arg, offset)
             if ty == "bool":
@@ -175,15 +199,16 @@ def emit_cpi_rs(manifest: dict) -> str:
         lines.append("}")
         lines.append("")
         accounts = ix.get("accounts") or []
-        meta_params = ", ".join(f"{_ident(a['name'])}: [u8; 32]" for a in accounts)
+        account_names = _rust_names(accounts)
+        meta_params = ", ".join(f"{n}: [u8; 32]" for n in account_names)
         lines.append(
             f"pub fn {rust}_metas({meta_params}) -> Result<[AccountMeta; {len(accounts)}], CpiError> {{"
         )
         lines.append(f"    Ok([")
-        for account in accounts:
+        for name, account in zip(account_names, accounts):
             lines.append(
                 "        AccountMeta { "
-                f"pubkey: {_ident(account['name'])}, "
+                f"pubkey: {name}, "
                 f"is_signer: {str(bool(account.get('isSigner'))).lower()}, "
                 f"is_writable: {str(bool(account.get('isWritable'))).lower()} "
                 "},"
@@ -250,27 +275,30 @@ def emit_lib_rs(manifest: dict) -> str:
         accounts = ix.get("accounts") or []
         lines.append("#[derive(Clone, Copy, Debug, Eq, PartialEq)]")
         lines.append(f"pub struct {pascal}Args {{")
+        arg_names = _rust_names(args)
         if args:
-            for arg in args:
-                lines.append(f"    pub {_ident(arg['name'])}: {_rust_ty(arg['type'])},")
+            for name, arg in zip(arg_names, args):
+                lines.append(f"    pub {name}: {_rust_ty(arg['type'])},")
         else:
             lines.append("    pub _unused: (),")
         lines.append("}")
         lines.append("")
         arg_param = f"args: &{pascal}Args" if args else f"_args: &{pascal}Args"
-        acc_params = ", ".join(f"{_ident(a['name'])}: [u8; 32]" for a in accounts)
+        # The generated function already uses these names for its own values.
+        account_names = _rust_names(accounts, reserved=("program_id", "args", "_args", "data"))
+        acc_params = ", ".join(f"{n}: [u8; 32]" for n in account_names)
         comma = ", " if acc_params else ""
         lines.append(
             f"pub fn {rust}_instruction(program_id: [u8; 32]{comma}{acc_params}, {arg_param}) "
             "-> Result<Instruction, ClientError> {"
         )
         lines.append(f"    let mut data = [0u8; cpi::{rust.upper()}_IX_LEN];")
-        pack_args = "".join(f", args.{_ident(a['name'])}" for a in args)
+        pack_args = "".join(f", args.{n}" for n in arg_names)
         lines.append(
             f"    cpi::pack_{rust}(&mut data{pack_args}).map_err(|_| ClientError::Encode)?;"
         )
         if accounts:
-            meta_args = ", ".join(_ident(a["name"]) for a in accounts)
+            meta_args = ", ".join(account_names)
             lines.append(
                 f"    let metas = cpi::{rust}_metas({meta_args}).map_err(|_| ClientError::AccountCount)?;"
             )

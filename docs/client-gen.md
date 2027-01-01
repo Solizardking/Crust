@@ -24,6 +24,8 @@ The CPI crate only packs bytes and metas. It does not sign, open RPC,
 or deploy. Variable-length arguments are rejected rather than guessed.
 In TypeScript, an account inside a nested group is named by its path, so
 `vault` in `pool` is `poolVault`.
+A name that is a Rust keyword becomes a raw identifier, such as `r#type`.
+A name that clashes with generated code gets a trailing `_`.
 Existing files are kept unless `--force` is set.
 
 The Schedule B fixture uses the same path after

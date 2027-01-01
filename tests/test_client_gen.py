@@ -1,4 +1,5 @@
 """Generated Rust, no_std CPI, and TypeScript clients from abi.json."""
+import shutil
 import subprocess
 import tempfile
 import unittest
@@ -91,6 +92,45 @@ const ix = depositInstruction("prog", { owner: "o", poolVault: "v" });
 console.log(ix.accounts.map((a) => a.address).join(","));
 """)
         self.assertEqual(out, ["o,v"])
+
+
+@unittest.skipUnless(shutil.which("rustc"), "rustc is not installed")
+class RustNameTests(unittest.TestCase):
+    def test_names_that_clash_with_rust_or_generated_code(self):
+        account = lambda name: {"name": name, "isMut": True, "isSigner": False}
+        arg = lambda name: {"name": name, "type": "u64"}
+        accounts = ["data", "args", "program_id", "move", "self", "pool.vault", "pool_vault"]
+        manifest = parse_idl({"name": "names", "version": "0.1.0", "instructions": [{
+            "name": "swap",
+            "accounts": [account(name) for name in accounts],
+            "args": [arg("type"), arg("out"), arg("crate")],
+        }]}).to_manifest()
+        with tempfile.TemporaryDirectory() as tmp:
+            write_clients(manifest, Path(tmp))
+            src = Path(tmp) / "rust" / "src"
+            (src / "main.rs").write_text("""mod lib;
+use lib::*;
+fn main() {
+    let args = SwapArgs { r#type: 1, out: 2, crate_: 3 };
+    let ix = swap_instruction([0; 32], [1; 32], [2; 32], [3; 32], [4; 32], [5; 32], [6; 32], [7; 32], &args).unwrap();
+    for account in &ix.accounts { println!("{:?}", account.pubkey == [account.pubkey[0]; 32]); }
+    println!("{:?}", ix.accounts.iter().map(|a| a.pubkey[0]).collect::<Vec<_>>());
+    println!("{:?}", &ix.data[8..]);
+}
+""", encoding="utf-8")
+            # lib.rs is a crate root, so its `pub mod cpi;` needs a path from main.rs.
+            lib = (src / "lib.rs").read_text(encoding="utf-8")
+            (src / "lib.rs").write_text(lib.replace("pub mod cpi;", '#[path = "cpi.rs"] pub mod cpi;'),
+                                        encoding="utf-8")
+            exe = Path(tmp) / "names.exe"
+            built = subprocess.run(["rustc", "--edition", "2021", str(src / "main.rs"), "-o", str(exe)],
+                                   capture_output=True, text=True)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            out = subprocess.run([str(exe)], capture_output=True, text=True, check=True).stdout.splitlines()
+        self.assertEqual(out[:7], ["true"] * 7)
+        self.assertEqual(out[7], "[1, 2, 3, 4, 5, 6, 7]")
+        data = b"".join(n.to_bytes(8, "little") for n in (1, 2, 3))
+        self.assertEqual(out[8], str(list(data)))
 
 
 class CliClientGenTests(unittest.TestCase):
