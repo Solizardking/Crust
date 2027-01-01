@@ -5,6 +5,12 @@ on:
     branches: [main]
 permissions:
   contents: read
+
+# Only newer revisions of the same pull request supersede old read-only work.
+# Main and manual executions retain distinct run IDs and are never cancelled.
+concurrency:
+  group: preview-check-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || format('run-{0}', github.run_id) }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   offline:
     runs-on: ubuntu-latest
