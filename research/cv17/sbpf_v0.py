@@ -1,7 +1,7 @@
 """Bounded sBPF v0 ELF loader and interpreter for CV-17 (BPFLoader2 programs such as Memo v0).
 
 Follows pinned Agave 4.5.2 / solana-sbpf v0 rules (Apache-2.0); no code copied.
-Supports sBPF v0 ELFs (e_machine=247, e_flags=0) with R_BPF_64_RELATIVE (8) and R_BPF_64_32 (10)
+Supports sBPF v0 ELFs (e_machine=247 or 263, e_flags=0) with R_BPF_64_RELATIVE (8) and R_BPF_64_32 (10)
 relocations, 4 KiB call frames (depth 64), standard sBPF v0 ALU/JMP/LD/ST/CALL/CALLX/EXIT, and
 registered CV-16/17 syscalls. Fails closed with Unsupported on any unknown opcode, relocation,
 or unregistered syscall.
@@ -33,7 +33,7 @@ def is_sbpf_v0(elf: bytes) -> bool:
     if len(elf) < 64:
         return False
     ident, _, machine, version, _, _, _, flags = struct.unpack_from("<16sHHIQQQI", elf)
-    return ident == b"\x7fELF\x02\x01\x01" + bytes(9) and (machine, version, flags) == (247, 1, 0)
+    return ident == b"\x7fELF\x02\x01\x01" + bytes(9) and machine in (247, 263) and (version, flags) == (1, 0)      # EM_BPF and EM_SBPF: Agave takes both
 
 
 def load_v0(elf: bytes, syscall_table=None):
