@@ -129,10 +129,10 @@ def five_minutes():
 def sdk_python():
     _need_z3()
     _need_solders()
-    for name in ("payments", "token_accounting", "agent_policy"):
+    for name in ("payments", "token_accounting", "agent_policy", "invoices"):
         run(*CRUST, "python", ROOT / f"sdk/python/examples/{name}.py")
     run(*CRUST, "python", ROOT / "sdk/python/make_vectors.py", "--check")
-    return "three examples ran in the local VM and match the vectors"
+    return "four examples ran in the local VM and match the vectors"
 
 
 @check("sdk-typescript")
