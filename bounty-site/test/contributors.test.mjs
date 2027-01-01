@@ -128,3 +128,84 @@ test("isPublic derives repo from issue_url when issue_repo is omitted", () => {
   const people = listContributors(ledger);
   assert.deepEqual(people.map((p) => p.github), ["alice"]);
 });
+
+test("isPublicSlot fails closed on contradictory, malformed, or mismatched issue metadata", () => {
+  const base = { repo: "Solizardking/Crust" };
+  const slots = [
+    // Valid /pull/ URL (matches real BTC-EVIDENCE-01)
+    slot(436, "validPull", "accepted", { issue_url: "https://github.com/Solizardking/Crust/pull/436" }),
+    // Contradiction: public issue_repo + private issue_url -> MUST fail closed
+    slot(9, "leak1", "active", { issue_repo: "Solizardking/Crust", issue_url: "https://github.com/Solizardking/crust-studio/issues/9" }),
+    // Contradiction: private issue_repo + public issue_url -> MUST fail closed
+    slot(10, "leak2", "active", { issue_repo: "Solizardking/crust-studio", issue_url: "https://github.com/Solizardking/Crust/issues/10" }),
+    // Malformed issue_url without issue_repo -> MUST fail closed (not fall back to ledger.repo)
+    slot(11, "malformed1", "active", { issue_url: "https://evil.example/Solizardking/Crust/issues/11" }),
+    slot(12, "malformed2", "active", { issue_url: "https://github.com/Solizardking/crust-studio/issues/12?tab=1" }),
+    // Issue number mismatch between issue and issue_url -> MUST fail closed
+    slot(13, "mismatchNum", "active", { issue_url: "https://github.com/Solizardking/Crust/issues/999" }),
+    // Unknown status -> MUST fail closed (no NaN)
+    slot(14, "badStatus", "withdrawn"),
+  ];
+  const people = listContributors({ ...base, slots });
+  assert.deepEqual(people, [
+    { github: "validPull", slots: 1, paid: 0, accepted: 1, active: 0, conditional: 0 },
+  ]);
+});
+
+test("listContributors groups by numeric contributor_id across handle renames and separates distinct IDs", () => {
+  const slots = [
+    slot(1, "oldhandle", "accepted", { contributor_id: 4242 }),
+    slot(2, "newhandle", "active", { contributor_id: 4242 }),
+    slot(3, "recycled", "accepted", { contributor_id: 1001 }),
+    slot(4, "recycled", "active", { contributor_id: 2002 }),
+  ];
+  const people = listContributors({ repo: "Solizardking/Crust", slots });
+  assert.equal(people.length, 3);
+  const renamed = people.find((p) => p.github_id === 4242);
+  assert.deepEqual(renamed, { github: "newhandle", github_id: 4242, slots: 2, paid: 0, accepted: 1, active: 1, conditional: 0 });
+  const r1 = people.find((p) => p.github_id === 1001);
+  const r2 = people.find((p) => p.github_id === 2002);
+  assert.equal(r1.accepted, 1);
+  assert.equal(r1.active, 0);
+  assert.equal(r2.accepted, 0);
+  assert.equal(r2.active, 1);
+});
+
+test("Python build_contributors.py and JS listContributors agree on adversarial edge-case ledger", () => {
+  const syntheticLedger = {
+    repo: "Solizardking/Crust",
+    updated_at: "2026-12-30T00:00:00Z",
+    slots: [
+      slot(436, "okPull", "accepted", { contributor_id: 11, issue_url: "https://github.com/Solizardking/Crust/pull/436" }),
+      slot(25, "okSvm", "active", { contributor_id: 12, issue_url: "https://github.com/Solizardking/crust-svm/issues/25" }),
+      slot(1, "renamedOld", "accepted", { contributor_id: 77 }),
+      slot(2, "renamedNew", "active", { contributor_id: 77 }),
+      slot(9, "contradict1", "active", { contributor_id: 91, issue_repo: "Solizardking/Crust", issue_url: "https://github.com/Solizardking/crust-studio/issues/9" }),
+      slot(10, "contradict2", "active", { contributor_id: 92, issue_repo: "Solizardking/crust-studio", issue_url: "https://github.com/Solizardking/Crust/issues/10" }),
+      slot(11, "badUrl", "active", { contributor_id: 93, issue_url: "not-a-url" }),
+      slot(12, "wrongNum", "active", { contributor_id: 94, issue_url: "https://github.com/Solizardking/Crust/issues/888" }),
+      slot(13, "unknownStatus", "cancelled", { contributor_id: 95 }),
+    ],
+  };
+  const pyOut = JSON.parse(
+    execFileSync(
+      "python3",
+      ["-c", "import json, sys, build_contributors as b; print(json.dumps(b.build_from_data(json.loads(sys.argv[1]), {'bounty_receipts': {}, 'community_entries': []})))", JSON.stringify(syntheticLedger)],
+      { cwd: fileURLToPath(new URL("scripts/", ROOT)) }
+    )
+  );
+  const pyMap = Object.fromEntries(
+    pyOut.contributors.map((c) => [
+      c.github_id || c.github,
+      { github: c.github, counts: c.bounties.reduce((acc, b) => ({ ...acc, [b.status]: (acc[b.status] || 0) + 1 }), {}) },
+    ])
+  );
+  const jsMap = Object.fromEntries(
+    listContributors(syntheticLedger).map((p) => [
+      p.github_id || p.github,
+      { github: p.github, counts: Object.fromEntries(["paid", "accepted", "active", "conditional"].filter((k) => p[k]).map((k) => [k, p[k]])) },
+    ])
+  );
+  assert.deepEqual(jsMap, pyMap);
+  assert.deepEqual(Object.keys(jsMap).sort(), ["11", "12", "77"]);
+});

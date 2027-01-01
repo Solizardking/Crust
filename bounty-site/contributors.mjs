@@ -1,32 +1,76 @@
 // Who holds bounty slots, counted from the public ledger, and the live card the README embeds.
 // The rules match scripts/build_contributors.py, which builds crust.trade/contributors.html.
 const HANDLE = /^[A-Za-z0-9][A-Za-z0-9-]{0,38}$/;
+const REPO_RE = /^[A-Za-z0-9._-]+\/[A-Za-z0-9._-]+$/;
 const PUBLIC_REPOS = new Set(["crust", "crust-svm", "percolator-crust", "pqai", "crypto-notes", "cuda-crust"]);
+const ALLOWED_STATUSES = new Set(["active", "accepted", "paid"]);
 const KINDS = ["paid", "accepted", "active", "conditional"];
 
-const ISSUE_URL_RE = /^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)\/issues\/\d+$/;
-function isPublic(slot, ledger) {
-  const fromUrl = typeof slot.issue_url === "string" ? ISSUE_URL_RE.exec(slot.issue_url)?.[1] : null;
-  const repo = String(slot.issue_repo || fromUrl || ledger.repo || "Solizardking/Crust").toLowerCase().split("/");
-  return repo.length === 2 && repo[0] === "solizardking" && PUBLIC_REPOS.has(repo[1]);
+const ISSUE_URL_RE = /^https:\/\/github\.com\/([A-Za-z0-9._-]+\/[A-Za-z0-9._-]+)\/(?:issues|pull)\/([1-9]\d*)$/i;
+
+function isAllowedPublicRepo(repoStr) {
+  if (typeof repoStr !== "string" || !REPO_RE.test(repoStr)) return false;
+  const [owner, name] = repoStr.toLowerCase().split("/");
+  return owner === "solizardking" && PUBLIC_REPOS.has(name);
+}
+
+/** Fail-closed public visibility check: validates issue_repo, issue_url, and issue number agreement. */
+export function isPublicSlot(slot, ledger) {
+  if (!slot || typeof slot !== "object") return false;
+  const hasIssueRepo = slot.issue_repo !== undefined && slot.issue_repo !== null && slot.issue_repo !== "";
+  const hasIssueUrl = slot.issue_url !== undefined && slot.issue_url !== null && slot.issue_url !== "";
+
+  let repoFromField = null;
+  if (hasIssueRepo) {
+    if (typeof slot.issue_repo !== "string" || !REPO_RE.test(slot.issue_repo)) return false;
+    repoFromField = slot.issue_repo.toLowerCase();
+  }
+
+  let repoFromUrl = null;
+  let numFromUrl = null;
+  if (hasIssueUrl) {
+    if (typeof slot.issue_url !== "string") return false;
+    const m = ISSUE_URL_RE.exec(slot.issue_url);
+    if (!m) return false; // malformed or non-GitHub URL fails closed
+    repoFromUrl = m[1].toLowerCase();
+    numFromUrl = Number(m[2]);
+  }
+
+  // If both issue_repo and issue_url are present, they must agree.
+  if (repoFromField && repoFromUrl && repoFromField !== repoFromUrl) return false;
+
+  // If issue number and issue_url are both present, the numbers must agree.
+  if (numFromUrl !== null && slot.issue !== undefined && slot.issue !== null && slot.issue !== "") {
+    const issueNum = Number(slot.issue);
+    if (!Number.isSafeInteger(issueNum) || issueNum !== numFromUrl) return false;
+  }
+
+  const effectiveRepo = repoFromField || repoFromUrl || (ledger && ledger.repo) || "Solizardking/Crust";
+  return isAllowedPublicRepo(effectiveRepo);
 }
 
 /** One entry per GitHub account, most completed work first. "conditional" means activation was only requested. */
 export function listContributors(ledger) {
   const people = new Map();
-  for (const slot of ledger.slots) {
+  for (const slot of (ledger && Array.isArray(ledger.slots) ? ledger.slots : [])) {
     const login = slot.contributor;
-    if (typeof login !== "string" || !HANDLE.test(login) || slot.status === "open" || !isPublic(slot, ledger)) continue;
+    if (typeof login !== "string" || !HANDLE.test(login) || !ALLOWED_STATUSES.has(slot.status) || !isPublicSlot(slot, ledger)) continue;
     const kind = slot.status === "active" && slot.stage === "activation_requested" ? "conditional" : slot.status;
-    const key = login.toLowerCase();
-    if (!people.has(key)) people.set(key, { github: login, slots: 0, paid: 0, accepted: 0, active: 0, conditional: 0 });
+    const hasNumericId = Number.isSafeInteger(slot.contributor_id) && slot.contributor_id > 0;
+    const key = hasNumericId ? "id:" + slot.contributor_id : "login:" + login.toLowerCase();
+    if (!people.has(key)) {
+      const entry = { github: login, slots: 0, paid: 0, accepted: 0, active: 0, conditional: 0 };
+      if (hasNumericId) entry.github_id = slot.contributor_id;
+      people.set(key, entry);
+    }
     const p = people.get(key);
+    if (hasNumericId) p.github = login;
     p.slots++;
     p[kind]++;
   }
   const done = (p) => p.paid + p.accepted;
   return [...people.values()].sort((a, b) =>
-    done(b) - done(a) || b.active - a.active || a.github.toLowerCase().localeCompare(b.github.toLowerCase(), "en"));
+    done(b) - done(a) || b.active - a.active || a.github.toLowerCase().localeCompare(b.github.toLowerCase(), "en") || (a.github_id || 0) - (b.github_id || 0));
 }
 
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");

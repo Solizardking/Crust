@@ -9,35 +9,95 @@ from urllib.parse import urlparse
 ROOT = Path(__file__).resolve().parents[1]
 esc = html.escape
 HANDLE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]{0,38}")
+REPO_RE = re.compile(r"[A-Za-z0-9._-]+/[A-Za-z0-9._-]+")
 PUBLIC_REPOS = {"crust", "crust-svm", "percolator-crust", "pqai", "crypto-notes", "cuda-crust"}
+
+def _is_public_repo(repo_str):
+    if not isinstance(repo_str, str) or not REPO_RE.fullmatch(repo_str):
+        return False
+    owner, name = repo_str.lower().split("/", 1)
+    return owner == "solizardking" and name in PUBLIC_REPOS
 
 def public_link(value):
     if not isinstance(value, str):
         return None
     u = urlparse(value)
-    if u.scheme != "https" or u.netloc != "github.com" or u.query:
+    if u.scheme != "https" or u.netloc.lower() != "github.com" or u.query:
         return None
-    match = re.fullmatch(r"/Solizardking/([\w.-]+)/(issues|pull)/[0-9]+", u.path, re.I)
+    match = re.fullmatch(r"/Solizardking/([A-Za-z0-9._-]+)/(issues|pull)/([1-9][0-9]*)", u.path, re.I)
     if not match or match.group(1).lower() not in PUBLIC_REPOS:
         return None
     if u.fragment and not re.fullmatch(r"issuecomment-[0-9]+", u.fragment):
         return None
     return value
 
-def build():
-    ledger = json.loads((ROOT / "bounties/ledger.json").read_bytes())
-    ref = json.loads((ROOT / "contributors/public-references.json").read_bytes())
+def resolve_public_issue_url(slot, ledger_repo="Solizardking/Crust"):
+    """Fail-closed public visibility check matching bounty-site/contributors.mjs."""
+    raw_repo = slot.get("issue_repo")
+    raw_url = slot.get("issue_url")
+    has_repo = raw_repo is not None and raw_repo != ""
+    has_url = raw_url is not None and raw_url != ""
+
+    repo_from_field = None
+    if has_repo:
+        if not isinstance(raw_repo, str) or not REPO_RE.fullmatch(raw_repo):
+            return None
+        repo_from_field = raw_repo.lower()
+
+    repo_from_url = None
+    num_from_url = None
+    if has_url:
+        if not isinstance(raw_url, str) or "#" in raw_url:
+            return None
+        safe_url = public_link(raw_url)
+        if not safe_url:
+            return None
+        m = re.fullmatch(r"/([A-Za-z0-9._-]+/[A-Za-z0-9._-]+)/(?:issues|pull)/([1-9][0-9]*)", urlparse(safe_url).path, re.I)
+        if not m:
+            return None
+        repo_from_url = m.group(1).lower()
+        num_from_url = int(m.group(2))
+
+    if repo_from_field and repo_from_url and repo_from_field != repo_from_url:
+        return None
+
+    slot_issue = slot.get("issue")
+    if num_from_url is not None and slot_issue is not None and slot_issue != "":
+        try:
+            if isinstance(slot_issue, bool) or int(slot_issue) != num_from_url:
+                return None
+        except (TypeError, ValueError):
+            return None
+
+    effective_repo = repo_from_field or repo_from_url or ledger_repo or "Solizardking/Crust"
+    if not _is_public_repo(effective_repo):
+        return None
+
+    if has_url:
+        return raw_url
+    if slot_issue is None or isinstance(slot_issue, bool):
+        return None
+    try:
+        issue_num = int(slot_issue)
+    except (TypeError, ValueError):
+        return None
+    if issue_num <= 0:
+        return None
+    return public_link(f"https://github.com/{effective_repo}/issues/{issue_num}")
+
+def build_from_data(ledger, ref):
     accounts = {}
-    for s in ledger["slots"]:
+    login_to_key = {}
+    ledger_repo = ledger.get("repo") or "Solizardking/Crust"
+    for s in ledger.get("slots", []):
         user = s.get("contributor")
-        if not isinstance(user, str) or not HANDLE.fullmatch(user) or s["status"] not in {"active","accepted","paid"}:
+        if not isinstance(user, str) or not HANDLE.fullmatch(user) or s.get("status") not in {"active", "accepted", "paid"}:
             continue
-        repo = s.get("issue_repo") or ledger["repo"]
-        issue = public_link(s.get("issue_url") or f"https://github.com/{repo}/issues/{s['issue']}")
+        issue = resolve_public_issue_url(s, ledger_repo)
         if not issue:
             continue
         refs = []
-        for candidate in (ref["bounty_receipts"].get(s["slot_id"]), s.get("pr_url"), s.get("report_comment_url"), s.get("acceptance_comment_url"), s.get("activation_comment_url")):
+        for candidate in (ref.get("bounty_receipts", {}).get(s["slot_id"]), s.get("pr_url"), s.get("report_comment_url"), s.get("acceptance_comment_url"), s.get("activation_comment_url")):
             safe = public_link(candidate)
             if safe and safe not in refs:
                 refs.append(safe)
@@ -46,16 +106,33 @@ def build():
             status = "conditional"
         entry = {"slot_id": s["slot_id"], "title": s["title"], "issue": issue,
                  "status": status, "reward_sol": s["reward_sol"], "references": refs}
-        group = accounts.setdefault(user.lower(), {"github": user, "bounties": [], "community_entries": []})
+        cid = s.get("contributor_id")
+        has_numeric_id = isinstance(cid, int) and not isinstance(cid, bool) and cid > 0
+        key = f"id:{cid}" if has_numeric_id else f"login:{user.lower()}"
+        if key not in accounts:
+            rec = {"github": user, "bounties": [], "community_entries": []}
+            if has_numeric_id:
+                rec["github_id"] = cid
+            accounts[key] = rec
+        group = accounts[key]
+        if has_numeric_id:
+            group["github"] = user
+        login_to_key[user.lower()] = key
         group["bounties"].append(entry)
-    for entry in ref["community_entries"]:
+    for entry in ref.get("community_entries", []):
         user = entry["github"]
         if not HANDLE.fullmatch(user) or not public_link(entry["receipt"]):
             raise ValueError("Invalid public community reference")
-        group = accounts.setdefault(user.lower(), {"github": user, "bounties": [], "community_entries": []})
-        group["community_entries"].append({k:entry[k] for k in ("title","receipt","status")})
+        key = login_to_key.get(user.lower(), f"login:{user.lower()}")
+        group = accounts.setdefault(key, {"github": user, "bounties": [], "community_entries": []})
+        group["community_entries"].append({k: entry[k] for k in ("title", "receipt", "status")})
     return {"schema": "crust/contributor-directory/v1", "snapshot": ledger.get("updated_at"),
-            "contributors": sorted(accounts.values(), key=lambda x:x["github"].lower())}
+            "contributors": sorted(accounts.values(), key=lambda x: (x["github"].lower(), x.get("github_id", 0)))}
+
+def build():
+    ledger = json.loads((ROOT / "bounties/ledger.json").read_bytes())
+    ref = json.loads((ROOT / "contributors/public-references.json").read_bytes())
+    return build_from_data(ledger, ref)
 
 def render(data):
     cards=[]
