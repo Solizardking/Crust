@@ -17,6 +17,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from studio.stack_status import bank, observed
+
 ROOT = Path(__file__).resolve().parents[1]
 OBSERVER_STATUS_URL = "https://observer.crust.trade/status.json"
 OBSERVER_HEALTH_URL = "https://observer.crust.trade/health"
@@ -115,8 +117,9 @@ def observer_status(fetcher=_fetch_json) -> dict:
         "checked_at": status["fetched_at"],
         "health_http_status": health["http_status"],
         "status_http_status": status["http_status"],
-        "last_stored_block": payload.get("last_stored_block") or payload.get("last_slot") or payload.get("slot"),
-        "lag_seconds": payload.get("lag_seconds"),
+        "last_stored_block": payload.get("slot"),
+        "lag_seconds": payload.get("seconds_since_block"),
+        "reading": observed(payload, status["fetched_at"]),
         "error": None if healthy else (health["error"] or status["error"] or "observer unhealthy"),
         "trust_model": "rpc_observer_not_independent_consensus",
         "limits": [
@@ -132,6 +135,7 @@ def validator_capabilities() -> dict:
         "schema": "crust/mcp-validator-capabilities/v1",
         "read_only": True,
         "voting_status": "NO-GO",
+        "reading": bank(),
         "latest_milestone": {
             "id": "CV17",
             "pr": "https://github.com/Solizardking/Crust/pull/1253",

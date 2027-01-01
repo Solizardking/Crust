@@ -16,6 +16,8 @@ import urllib.request
 from datetime import datetime, timezone
 from pathlib import Path
 
+from studio import reading
+
 ROOT = Path(__file__).resolve().parents[1]
 STACK_STATUS_URL = "https://crust-stack-status-production.up.railway.app/api/stack/status"
 STACK_COMPONENTS_URL = "https://crust-stack-status-production.up.railway.app/api/stack/components"
@@ -151,6 +153,21 @@ def oracle(getter=_http) -> dict:
     return out
 
 
+def observed(data, fetched_at) -> dict:
+    """The observer's answer in the form that every reading has, as it stands now. The answer may come from the cache, so its own time counts."""
+    at = datetime.strptime(fetched_at, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+    return reading.shown(reading.from_observer(data, int(at.timestamp())))
+
+
+def bank() -> dict | None:
+    """Our own bank, from the receipt of this revision. None if it is not here."""
+    receipt, _ = _repo_json("research/cv17/block-replay-receipt.json")
+    try:
+        return reading.shown(reading.from_block_replay(receipt))
+    except (reading.Bad, KeyError, TypeError):
+        return None
+
+
 def observer(getter=_http) -> dict:
     status = fetch(OBSERVER_STATUS_URL, getter)
     health = fetch(OBSERVER_HEALTH_URL, getter)
@@ -161,6 +178,7 @@ def observer(getter=_http) -> dict:
             "fetched_at": status["fetched_at"], "state": state,
             "status_http": status["http_status"], "health_http": health["http_status"],
             "health_text": (health.get("text") or "")[:40] or None,
+            "reading": observed(data, status["fetched_at"]),
             "cluster": data.get("cluster"), "slot": data.get("slot"), "slots_behind": data.get("slots_behind"),
             "seconds_since_block": data.get("seconds_since_block"),
             "last_error": str(data.get("last_error"))[:120] if data.get("last_error") else None,
@@ -274,6 +292,7 @@ def payload(getter=_http) -> dict:
     ]
     for c in cards:
         if c["id"] == "validator":
+            c["reading"] = bank()
             c["scope_note"] = ("Scoped replay only: no whole-bank hash, no voting, no consensus. "
                                "Counts come from the linked status component.")
     return {"schema": "crust/studio-stack/v1", "read_only": True, "generated_at": _now(),
