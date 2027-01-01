@@ -1,0 +1,297 @@
+{
+  "cited_commits": [
+    {
+      "commit": "22aec470110bdd9574c458a93a32360a31f909e9",
+      "committed_at": "2026-12-28T23:22:52-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Exercise ordinary local replay state progression"
+    },
+    {
+      "commit": "390a170a2c16175aea30bd5ada79d994cccc4cda",
+      "committed_at": "2026-12-28T23:28:30-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Update qualification matrix with reproduced compiled-program bank parity"
+    },
+    {
+      "commit": "485264b975dafc2318253660c217b85a259a1868",
+      "committed_at": "2026-12-28T23:26:36-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Compare bounded compiled inventory execution from one initial snapshot"
+    },
+    {
+      "commit": "7016e2330f9a55cb85ca39fb845c4db209dec144",
+      "committed_at": "2026-12-28T23:43:38-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Check ordinary local checkpoint publication and replacement"
+    },
+    {
+      "commit": "7836c392184ea260b0ef37a4d3406a96cb56b95e",
+      "committed_at": "2026-12-28T23:24:57-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Compare bounded ordinary transfer state from single initial snapshot"
+    },
+    {
+      "commit": "8bc55642890678b0e7038a4e8664a797564813d4",
+      "committed_at": "2026-12-29T01:28:09+00:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "CV-14 M4: replay consecutive blocks and compare with Agave's bank"
+    },
+    {
+      "commit": "bca8e4ba3b0d89dcfbede3fc31cff66bdb54ab6f",
+      "committed_at": "2026-12-28T23:40:35-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Run both ordinary transaction fixtures with checkpoint continuation"
+    },
+    {
+      "commit": "f5a06ba436",
+      "committed_at": "2026-12-28T23:45:29-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Freeze bounded cross-platform CV-15 baseline evidence"
+    },
+    {
+      "commit": "fb7cbcb56e6ded7d1a40d40e03022f06bff4dd35",
+      "committed_at": "2026-12-28T23:29:04-05:00",
+      "exists": true,
+      "on_main": false,
+      "subject": "Record consolidated owner Mac bounded qualification receipt"
+    }
+  ],
+  "counts_from_baseline": {
+    "atomic_publication": {
+      "commit": "7016e2330f9a55cb85ca39fb845c4db209dec144",
+      "macos": "pending",
+      "platforms_verified": [
+        "linux-arm64"
+      ]
+    },
+    "checkpoint_continuation": {
+      "account_comparisons_per_platform": 11235,
+      "commit": "bca8e4ba3b0d89dcfbede3fc31cff66bdb54ab6f",
+      "hash_matches_per_platform": 34,
+      "platforms": [
+        "macos-arm64",
+        "linux-arm64"
+      ],
+      "roundtrips_per_platform": 6
+    },
+    "qualification": {
+      "bank_hash_matches_per_platform": 51,
+      "linux_arm64": {
+        "commit": "fb7cbcb56e6ded7d1a40d40e03022f06bff4dd35",
+        "reference_sha256": "a41fd06d20ea314d6f07ecb22aeef058f7b675edca6ac11d304c2b5bd384b789"
+      },
+      "macos": {
+        "commit": "390a170a2c16175aea30bd5ada79d994cccc4cda",
+        "reference_sha256": "171e29b4c9efc8e58358efd973c38e01494139ae500471f2fe43e31e3fc6f271"
+      },
+      "represented_account_comparisons_per_platform": 16776,
+      "signed_local_transactions_per_platform": 160
+    }
+  },
+  "counts_from_prose": {
+    "checkpoint_continuation": {
+      "bank_hash_comparisons": 34,
+      "checkpoint_slots": [
+        4,
+        8,
+        12
+      ],
+      "compiled_calls": 80,
+      "represented_account_comparisons": 11235,
+      "roundtrips_per_platform": 6,
+      "transfers": 80
+    },
+    "consolidated": {
+      "bank_hash_matches": 51,
+      "represented_account_comparisons": 16776,
+      "signed_local_transactions": 160
+    },
+    "fixtures": {
+      "empty_block_replay": {
+        "bank_hash_denominator": 17,
+        "bank_hash_matches": 17,
+        "represented_account_comparisons": 5541,
+        "synthetic_blocks": null
+      },
+      "program_replay": {
+        "bank_hash_denominator": 17,
+        "bank_hash_matches": 17,
+        "represented_account_comparisons": 5626,
+        "synthetic_blocks": null
+      },
+      "transfer_replay": {
+        "bank_hash_denominator": 17,
+        "bank_hash_matches": 17,
+        "represented_account_comparisons": 5609,
+        "synthetic_blocks": 16
+      }
+    }
+  },
+  "files": [
+    {
+      "bytes": 11872,
+      "path": "research/cv15/STATE-SCOPE.md",
+      "sha256": "3853b5d06f23796e846ebd0776486fd724f7a36ba4627c0d21be9fd25f6645d7"
+    },
+    {
+      "bytes": 3036,
+      "path": "research/cv15/RUNTIME-COVERAGE.md",
+      "sha256": "a6105559a3f801be1482f1c27fc514b423103b9d66caaddfe700e0ea08073876"
+    },
+    {
+      "bytes": 2213,
+      "path": "research/cv15/QUALIFICATION.md",
+      "sha256": "a4855c553bdc5969cd002bb33e16e0f6d1b199abadcbbccfabe9bc3452b46de2"
+    },
+    {
+      "bytes": 1858,
+      "path": "research/cv15/frozen-baseline.json",
+      "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d"
+    },
+    {
+      "bytes": 1006,
+      "path": "research/cv15/durable_checkpoint.py",
+      "sha256": "518ca5c487ee976399681ef77e65b3833bd628e81cbd83319991ba76a65b106e"
+    },
+    {
+      "bytes": 2862,
+      "path": "research/cv15/checkpoint_roundtrip.py",
+      "sha256": "08149e9ce3a952ce09a4cb05a5e6f10c7ceb1032030db2cdf3b3c1ff440ac17b"
+    },
+    {
+      "bytes": 1466,
+      "path": "research/cv15/bounded_checkpoint_recovery.py",
+      "sha256": "b588157fef5b92e7c3d5810c39d8c9433b64ad9973ae63220d4c295891a9d4d7"
+    },
+    {
+      "bytes": 604,
+      "path": "research/cv15/test_durable_checkpoint.py",
+      "sha256": "a0a5be67691f497e6f893389bf903fc3d0a12dc54ba7d59a4dc79e13d1fe80c7"
+    },
+    {
+      "bytes": 7118,
+      "path": "research/cv15/initial_snapshot_transfers.py",
+      "sha256": "3ddc7a4ffa9ac5748e76d7255e59137d6af05664efb63194b755eea412edd0c0"
+    },
+    {
+      "bytes": 7316,
+      "path": "research/cv15/initial_snapshot_program.py",
+      "sha256": "f1cbf5434b12710be2ea50e8b59130fdc4986857f6fa95fab46f239c3a023a69"
+    },
+    {
+      "bytes": 2621,
+      "path": "research/cv15/bounded_qualification.py",
+      "sha256": "fa014fd5e0b6072dd7118f9657205234a7e6c57e85b6b2f9fd040b2caa2d4c17"
+    }
+  ],
+  "network_used": false,
+  "pin": {
+    "commit": "f5a06ba436",
+    "committed_at": "2026-12-28T23:45:29-05:00",
+    "exists": true,
+    "on_main": false,
+    "subject": "Freeze bounded cross-platform CV-15 baseline evidence"
+  },
+  "pull_request_heads": {
+    "pull/1079/head": "8bc55642890678b0e7038a4e8664a797564813d4",
+    "pull/1095/head": "f5a06ba4368aa49a00d510089b070dbb221f71d5",
+    "pull/1098/head": "c8373e641a1f8db829e27362876f65a717ab92da",
+    "pull/1100/head": "27bd773fd7e5c0a59acfe9a7e8160765686114cd"
+  },
+  "reconciliation": [
+    {
+      "claim": "consolidated bank hashes equal the sum of the three fixtures",
+      "computed": 51,
+      "id": "C1",
+      "match": true,
+      "stated": 51
+    },
+    {
+      "claim": "consolidated represented account comparisons equal the sum of the three fixtures",
+      "computed": 16776,
+      "id": "C2",
+      "match": true,
+      "stated": 16776
+    },
+    {
+      "claim": "checkpoint-roundtrip account comparisons equal the two transaction-bearing fixtures only",
+      "computed": 11235,
+      "id": "C3",
+      "match": true,
+      "stated": 11235
+    },
+    {
+      "claim": "checkpoint-roundtrip bank-hash comparisons equal the two transaction-bearing fixtures only",
+      "computed": 34,
+      "id": "C4",
+      "match": true,
+      "stated": 34
+    },
+    {
+      "claim": "roundtrips per platform equal checkpoint slots times fixtures",
+      "computed": 6,
+      "id": "C5",
+      "match": true,
+      "stated": 6
+    },
+    {
+      "claim": "frozen-baseline checkpoint counts agree with STATE-SCOPE prose",
+      "computed": {
+        "accounts": 11235,
+        "hashes": 34,
+        "roundtrips": 6
+      },
+      "id": "C6",
+      "match": true,
+      "stated": {
+        "accounts": 11235,
+        "hashes": 34,
+        "roundtrips": 6
+      }
+    },
+    {
+      "claim": "frozen-baseline qualification counts agree with STATE-SCOPE consolidated prose",
+      "computed": {
+        "bank_hash_matches": 51,
+        "represented_account_comparisons": 16776,
+        "signed_local_transactions": 160
+      },
+      "id": "C7",
+      "match": true,
+      "stated": {
+        "accounts": 16776,
+        "bank_hashes": 51,
+        "transactions": 160
+      }
+    }
+  ],
+  "reconciliation_all_match": true,
+  "runtime_executed": false,
+  "schema": "crust/cv-evid-02/documentary-manifest/v1",
+  "scope_flags_from_baseline": {
+    "abrupt_crash_recovery": false,
+    "consensus_qualified": false,
+    "full_runtime_execution": false,
+    "independent_full_bank_hash_parity": false,
+    "initial_reference_snapshot": true,
+    "later_reference_parent_hashes_used_for_execution": false,
+    "later_reference_state_used_for_execution": false,
+    "voting": false
+  },
+  "stack_base": {
+    "commit": "8bc55642890678b0e7038a4e8664a797564813d4",
+    "committed_at": "2026-12-29T01:28:09+00:00",
+    "exists": true,
+    "on_main": false,
+    "subject": "CV-14 M4: replay consecutive blocks and compare with Agave's bank"
+  },
+  "unresolved_references": []
+}
