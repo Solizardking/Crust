@@ -7,6 +7,8 @@
 - A price counts as fresh up to 30 seconds. A read without an answer, or one that was not made because our machine stopped, counts as **not fresh**. Nothing is filled in and nothing is left out.
 - `day.py` can be stopped and started. It goes on with the next planned read and never makes up for an old one.
 
+**A second server.** The plan [`plan-second.json`](plan-second.json) asks the public server of PublicNode for the same two accounts, as often and as long, but from 16:30 UTC. It too was published before its first read. Two servers that say the same are still two servers, not a proof.
+
 Whatever the numbers are, a market for real money stays shut: one server's word is not proof, and the signatures of the providers are not checked here.
 
 ```bash

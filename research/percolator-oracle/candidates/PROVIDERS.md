@@ -36,8 +36,8 @@ Looked up on January 1, 2027. Most of these pages could not be opened from here,
 | Step | State |
 |---|---|
 | One hour, two free accounts, one server | done |
-| [24 hours](day/README.md), the same two accounts, one server | planned for January 1, 16:00 UTC |
-| The same 24 hours from a second server | waiting for the network setting |
+| [24 hours](day/README.md), the same two accounts, one server | running until January 2, 16:00 UTC |
+| 24 hours from a [second server](day/plan-second.json) | planned for January 1, 16:30 UTC |
 | Written answers about rights | the owner |
 | A key, or a subscription | the owner, after the answers |
 | 24 hours with the new source, reading only | after that |
