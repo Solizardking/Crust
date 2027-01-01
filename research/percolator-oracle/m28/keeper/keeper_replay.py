@@ -13,13 +13,16 @@ from pathlib import Path
 import random
 import sys
 import types
+import tempfile
+from datetime import datetime, timezone
 
 HERE = Path(__file__).resolve().parent
 sys.path[:0] = [str(HERE.parent)]
 import sources                                                                                                      # noqa: E402
+from solders.hash import Hash
 from solders.transaction import Transaction                                                                         # noqa: E402
 
-SLOT, ASK, CONFIRMED = .24, .06, 2                                           # seconds of a slot and of a request, slots that "confirmed" is behind
+SLOT, ASK, CONFIRMED, FINALIZED = .24, .06, 2, 34                                           # seconds of a slot and of a request, slots that "confirmed" is behind
 
 
 def load(path):
@@ -83,15 +86,27 @@ class Network:
         self.sleep(ASK)
         if method == "sendTransaction":
             self.sent += 1
-            name, luck = f"tx{self.sent}", self.random.random()
+            raw = base64.b64decode(params[0])
+            name, luck = str(Transaction.from_bytes(raw).signatures[0]), self.random.random()
             delay = SLOT * self.random.uniform(1, 3.5) + (self.random.uniform(1, 8) if luck < self.late else 0)
             if luck < 1 - self.lost:
-                self.queue.append((self.now + delay, self.sent, name, base64.b64decode(params[0])))
+                self.queue.append((self.now + delay, self.sent, name, raw))
             return name
         if method == "getSignatureStatuses":
             done = [self.errors.get(name) for name in params[0]]
-            return {"value": [{"confirmationStatus": "confirmed", "err": x[0]} if x and x[1] <= self.slot() - CONFIRMED else None for x in done]}
-        return {"getSlot": self.slot() - CONFIRMED, "getLatestBlockhash": {"value": {"blockhash": "1" * 32}}, "getBalance": {"value": 10**9}}[method]
+            return {"value": [{"confirmationStatus": "finalized" if x[1] <= self.slot() - FINALIZED else "confirmed", "err": {"InstructionError": [2, {"Custom": x[0]}]} if x[0] is not None else None} if x and x[1] <= self.slot() - CONFIRMED else None for x in done]}
+        if method == "getTransaction":
+            x = self.errors.get(params[0])
+            if not x or x[1] > self.slot() - FINALIZED:
+                return None
+            return {"transaction": {"signatures": [params[0]]}, "meta": {"fee": 5000}, "blockTime": self.block_time(x[1])}
+        if method == "getFeeForMessage":
+            return {"value": 5000}
+        return {"getSlot": self.slot() - CONFIRMED, "getLatestBlockhash": {"value": {"blockhash": str(Hash.from_bytes((self.slot() - CONFIRMED).to_bytes(32, "little")))}}, "getBalance": {"value": 10**9}}[method]
+
+    def block_time(self, slot):
+        # Deterministic synthetic UTC day, unrelated to the wall clock of the replay.
+        return 1_800_000_000 + int((slot - self.first) * SLOT)
 
 
 def trial(module, elf, seed, rounds, late, lost, folder):
@@ -100,7 +115,17 @@ def trial(module, elf, seed, rounds, late, lost, folder):
 
     class Link(module.Link):
         rpc = staticmethod(net.rpc)
-    operator = module.Operator(Link(net.link.payer), json.loads((HERE / "market.json").read_text()))
+    args = (Link(net.link.payer), json.loads((HERE / "market.json").read_text()))
+    journal_folder = tempfile.TemporaryDirectory(dir=folder) if hasattr(module, "Fees") else None
+    if journal_folder:
+        class ModelFees(module.Fees):
+            @staticmethod
+            def today():
+                return datetime.fromtimestamp(net.block_time(net.slot()), timezone.utc).date().isoformat()
+        fees = ModelFees(Path(journal_folder.name) / "fees.sqlite3", "model-only", module.MOST_A_DAY, initialize=True)
+        operator = module.Operator(*args, fees)
+    else:
+        operator = module.Operator(*args)
 
     def priced_at():
         net.sleep(ASK)
@@ -114,14 +139,19 @@ def trial(module, elf, seed, rounds, late, lost, folder):
     operator.feed = net.feed
     whys = {}
     end = net.rows[-1][1] - net.rows[0][1] - 40
-    for _ in range(rounds):
-        if net.now > end:
-            break
-        begun = net.now
-        before, after, why = operator.round()
-        whys[str(why)] = whys.get(str(why), 0) + 1
-        net.sleep(max(0, begun + (module.EVERY if why is None and after is None else 60) - net.now))
-    return net.watch, net.sent, whys, net.now
+    try:
+        for _ in range(rounds):
+            if net.now > end:
+                break
+            begun = net.now
+            before, after, why = operator.round()
+            whys[str(why)] = whys.get(str(why), 0) + 1
+            net.sleep(max(0, begun + (module.EVERY if why is None and after is None else 60) - net.now))
+        return net.watch, net.sent, whys, net.now
+    finally:
+        if journal_folder:
+            fees.close()
+            journal_folder.cleanup()
 
 
 def main():
