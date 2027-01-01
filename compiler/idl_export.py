@@ -60,9 +60,24 @@ def anchor_type(type_name: str) -> Any:
     raise AnchorIdlError(f"cannot export ABI type {type_name!r}")
 
 
-def _instruction_account(account: dict) -> dict:
+def _instruction_accounts(accounts: list[dict]) -> list[dict]:
+    """Rebuild the account groups that the importer flattened to dotted paths."""
+    root: list[dict] = []
+    for account in accounts:
+        *groups, name = account["name"].split(".")
+        siblings = root
+        for group in groups:
+            # Account order is the wire order, so only the last entry can be extended.
+            if not siblings or siblings[-1]["name"] != group or "accounts" not in siblings[-1]:
+                siblings.append({"name": group, "accounts": []})
+            siblings = siblings[-1]["accounts"]
+        siblings.append(_instruction_account(account, name))
+    return root
+
+
+def _instruction_account(account: dict, name: str) -> dict:
     entry = {
-        "name": account["name"],
+        "name": name,
         "writable": bool(account.get("isWritable", account.get("writable", False))),
         "signer": bool(account.get("isSigner", account.get("signer", False))),
     }
@@ -125,7 +140,7 @@ def manifest_to_anchor_idl(manifest: dict) -> dict:
         item = {
             "name": ix.get("rustName") or ix["name"],
             "discriminator": disc_list(ix["discriminator"]),
-            "accounts": [_instruction_account(a) for a in ix.get("accounts") or []],
+            "accounts": _instruction_accounts(ix.get("accounts") or []),
             "args": [
                 {"name": arg["name"], "type": anchor_type(arg["type"])}
                 for arg in ix.get("args") or []

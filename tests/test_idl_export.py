@@ -46,6 +46,24 @@ class ExportTests(unittest.TestCase):
         self.assertEqual([e.code for e in again.errors], [6000, 6001, 6002])
         self.assertEqual(again.instructions[0].data_size, 24)
 
+    def test_nested_accounts_are_exported_as_groups(self):
+        leaf = lambda name: {"name": name, "writable": True, "signer": False}
+        accounts = [
+            leaf("owner"),
+            {"name": "pool", "accounts": [
+                leaf("vault"),
+                {"name": "oracle", "accounts": [leaf("feed")]},
+                leaf("mint"),
+            ]},
+            leaf("authority"),
+        ]
+        manifest = parse_idl({"name": "nested", "version": "0.1.0", "instructions": [
+            {"name": "swap", "accounts": accounts, "args": []}]}).to_manifest()
+        exported = manifest_to_anchor_idl(manifest)
+        self.assertEqual(exported["instructions"][0]["accounts"], accounts)
+        again = parse_idl(exported).to_manifest()
+        self.assertEqual(again["instructions"][0]["accounts"], manifest["instructions"][0]["accounts"])
+
     def test_codama_root_preserves_discriminators_and_errors(self):
         root = manifest_to_codama(load_idl(MODERN).to_manifest())
         self.assertEqual(root["kind"], "rootNode")
