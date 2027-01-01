@@ -24,7 +24,7 @@ def read(path):
 
 
 def rows():
-    release, ours = read("native/receipts/x402-release.json"), read("research/crust402/receipt.json")
+    release, ours, gate = read("native/receipts/x402-release.json"), read("research/crust402/receipt.json"), read("research/crust402/settlement/receipt.json")
     bytes_proof, program = release["binary_proof"], {"sha256": release["binary"]["sha256"], "bytes": release["binary"]["bytes"]}
     yield dict(id="crust402-runs", kind="model", title="A whole run keeps to the permission", files=["research/crust402/Crust402.lean"], checker=ours["checker"],
                says=f"{len(ours['theorems'])} theorems: all money stays, never over the permission, one receipt for one quote, a delivery was paid, no step goes back.",
@@ -32,6 +32,11 @@ def rows():
                not_covered=["Signatures", "Any program or chain", "Privacy"])
     yield dict(id="crust402-simulator", kind="local_test", title="The simulator answers like the Lean model", files=["research/crust402/crust402.py", "research/crust402/receipt.json", "research/crust402/Replay.lean"], checker=ours["checker"],
                says=f"{ours['events']:,} events in {ours['runs']} random runs, {ours['different']} different, every one of the 14 reasons to refuse seen.", assumes=["The random runs are a sample"], not_covered=["Real payments", "Real messages of a service"])
+    yield dict(id="settlement-gate", kind="model", title="Hand over only what a final transfer paid", files=["research/crust402/settlement/Settlement.lean"], checker=gate["checker"],
+               says=f"{len(gate['theorems'])} theorems: never over the permission, one transfer for one invoice, nothing handed over without a fitting final transfer, money not released while the transfer can still arrive.",
+               assumes=["What is said about the network is true", "The ID of the one right transfer is known when the invoice is made"], not_covered=["Reading a real network", "Signatures", "What happens when the service crashes"])
+    yield dict(id="settlement-gate-runs", kind="local_test", title="The gate in Python answers like Lean", files=["research/crust402/settlement/settlement.py", "research/crust402/settlement/receipt.json", "research/crust402/settlement/Replay.lean"], checker=gate["checker"],
+               says=f"{gate['events']:,} events in {gate['runs']} random runs, {gate['different']} different, every one of the {len(gate['reasons']) - 1} reasons to refuse seen.", assumes=["The random runs are a sample"], not_covered=["A payment on any network"])
     yield dict(id="x402-settlement-model", kind="model", title="Escrow and exact payment, one step each", files=["native/X402Settlement.lean", "chains/demos/x402_settlement.crust", "chains/demos/receipts/x402_settlement.receipt.json"], checker="Lean 4.36.0",
                says="An escrow pays out exactly what it holds, a payment number works once, a refund only after the time limit.", assumes=["Names are numbers"], not_covered=["Signatures", "The token program", "The HTTP side"])
     yield dict(id="payment-policy-model", kind="model", title="One payment against an allowance", files=["native/PaymentPolicy.lean"], checker="Lean 4.36.0", says="A payment keeps the money and never raises the allowance, and a failed one changes nothing.", assumes=["Whoever asks says truly if it is allowed"], not_covered=["Who is paid, and for what"])
@@ -43,6 +48,7 @@ def rows():
     yield dict(id="x402-clients", kind="local_test", title="Rust and TypeScript pack the same bytes", files=["sdk/x402-settlement/abi.json", "sdk/x402-settlement/x402_settlement.idl.json"], checker="crustcli client-gen", says="The generated clients agree on the release instruction.", assumes=[], not_covered=["The other four instructions have no program"])
     for key, title, needs in (("deployed-program", "A program on Devnet or Mainnet", "The other four instructions, an outside review, and the owner's yes"), ("real-service", "A payment with a real x402 service", "A legal and security review, and the owner's yes"),
                               ("signatures", "Who signed a payment", "A reviewed signature check, joined to the model"), ("receipt-from-chain", "A receipt made from a real transfer", "Authenticated chain data, not an answer of one server"),
+                              ("test-payment", "One genuine payment on a test network", "A payer's tool that signs the exact invoice, an outside review, and the owner's yes"),
                               ("privacy", "Hiding who paid whom, or how much", "A design with reviewed, standard cryptography. Nothing here hides anything"), ("arm64", "All of this on an ARM64 Mac", "One run on such a machine"), ("independent-review", "A review by somebody else", "A volunteer with time")):
         yield dict(id=key, kind="not_run", title=title, files=[], checker=None, says="NOT RUN", assumes=[], not_covered=[], needs=needs)
 
