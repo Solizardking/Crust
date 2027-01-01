@@ -1,0 +1,51 @@
+// A knockout for four players, 1 to 4. Players 1 and 2 meet, and 3 and 4. The two winners play for the title.
+program tournament;
+
+account Bracket {
+    referee: key,
+    left: u64,      // the winner of 1 against 2, or 0
+    right: u64,     // the winner of 3 against 4, or 0
+    champion: u64,
+
+    always left <= 2;
+    always right == 0 || (right >= 3 && right <= 4);
+    always champion == 0 || (left != 0 && right != 0 && (champion == left || champion == right));
+    // A result that is in stays.
+    always old(left) == 0 || left == old(left);
+    always old(right) == 0 || right == old(right);
+    always old(champion) == 0 || champion == old(champion);
+    always referee == old(referee);
+}
+
+instruction open(bracket: new Bracket, referee: signer) {
+    bracket.referee = referee;
+    ensure bracket.champion == 0;
+}
+
+instruction left_match(bracket: mut Bracket, referee: signer, winner: u64) {
+    require referee == bracket.referee;
+    require bracket.left == 0;
+    require winner == 1 || winner == 2;
+    bracket.left = winner;
+    ensure bracket.left == winner;
+    ensure referee == bracket.referee;
+}
+
+instruction right_match(bracket: mut Bracket, referee: signer, winner: u64) {
+    require referee == bracket.referee;
+    require bracket.right == 0;
+    require winner == 3 || winner == 4;
+    bracket.right = winner;
+    ensure bracket.right == winner;
+    ensure referee == bracket.referee;
+}
+
+instruction last_match(bracket: mut Bracket, referee: signer, winner: u64) {
+    require referee == bracket.referee;
+    require bracket.champion == 0;
+    require bracket.left != 0 && bracket.right != 0;
+    require winner == bracket.left || winner == bracket.right;
+    bracket.champion = winner;
+    ensure bracket.champion == winner;
+    ensure referee == bracket.referee;
+}

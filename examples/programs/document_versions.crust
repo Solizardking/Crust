@@ -1,0 +1,48 @@
+// The versions of one document. It keeps the hash of the newest one, never the text.
+// Whoever publishes names the version they started from, so two edits at once cannot both win.
+program document_versions;
+
+account Document {
+    author: key,
+    version: u64,
+    digest: key,
+    previous: key,
+    final: u64,
+
+    always author == old(author);
+    always version >= old(version);
+    always final <= 1;
+    always final >= old(final);
+    // A final document never changes again.
+    always old(final) == 0 || (version == old(version) && digest == old(digest));
+    // The hash only changes together with the version.
+    always version == old(version) + 1 || (version == old(version) && digest == old(digest));
+}
+
+instruction open(document: new Document, author: signer, digest: key) {
+    document.author = author;
+    document.digest = digest;
+    ensure document.version == 0 && document.final == 0;
+}
+
+instruction publish(document: mut Document, author: signer, version: u64, digest: key) {
+    require author == document.author;
+    require document.final == 0;
+    require version == document.version;
+    document.previous = document.digest;
+    document.digest = digest;
+    document.version = document.version + 1;
+
+    once version per document;
+    ensure document.digest == digest;
+    ensure document.previous == old(document.digest);
+    ensure author == document.author;
+}
+
+instruction finalize(document: mut Document, author: signer) {
+    require author == document.author;
+    require document.final == 0;
+    document.final = 1;
+    ensure old(document.final) == 0 && document.final == 1;
+    ensure author == document.author;
+}

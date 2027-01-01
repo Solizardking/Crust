@@ -26,6 +26,11 @@
    ],
    "broken_copies": 0,
    "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 2
+   },
+   "group": "Money, on a test network only",
    "repeated": [
     {
      "by": "TANGJIE-0212",
@@ -47,6 +52,170 @@
     "optimized": {
      "status": "proved",
      "rules": 9
+    }
+   }
+  },
+  {
+   "name": "attendance",
+   "file": "examples/programs/attendance.crust",
+   "about": "Each person checks in once per session, and never more than the seats",
+   "source_sha256": "9d8b365e4aabd5beda073f1c279ff1f969333580c7bd8a90d731eb7d3db1adb4",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 6440,
+     "sha256": "b5188d1f211a80d67be1164c507d1150ac29d8f1f289f1922dd5db0692d69d13"
+    },
+    "optimized": {
+     "bytes": 6440,
+     "sha256": "b5188d1f211a80d67be1164c507d1150ac29d8f1f289f1922dd5db0692d69d13"
+    }
+   },
+   "instructions": [
+    "open",
+    "check_in",
+    "finish"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 5
+   },
+   "group": "People and work",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 21
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 21
+    }
+   }
+  },
+  {
+   "name": "classroom_poll",
+   "file": "examples/programs/classroom_poll.crust",
+   "about": "One wallet, one ballot, and the three sums are always all ballots. Not for elections",
+   "source_sha256": "40bb8de2bae32b61629dddfd413877c13f5eb9ef31c290975a82bcdc61560b91",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 7048,
+     "sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0"
+    },
+    "optimized": {
+     "bytes": 7048,
+     "sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0"
+    }
+   },
+   "instructions": [
+    "open",
+    "choose",
+    "finish"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 5
+   },
+   "group": "People and work",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 21
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 21
+    }
+   }
+  },
+  {
+   "name": "counter",
+   "file": "examples/programs/counter.crust",
+   "about": "Counts up. Only its owner can, and a reset is counted too",
+   "source_sha256": "98e44200f8b63135f2cc465465f6872bff444c8063ffa9a1f10cea004e085160",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1568,
+     "sha256": "01f83b0cc1144c1f2703b710f69d0fd0a8355cccd0318e010fedc2464268c1f8"
+    },
+    "optimized": {
+     "bytes": 1560,
+     "sha256": "31cdd356542fea3143c6074848880dac0c96dc439a2c1bb1f105d25dd5583775"
+    }
+   },
+   "instructions": [
+    "open",
+    "add",
+    "reset"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 3,
+    "a_rule_notices": 3
+   },
+   "group": "Counting and arithmetic",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 14
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 14
+    }
+   }
+  },
+  {
+   "name": "document_versions",
+   "file": "examples/programs/document_versions.crust",
+   "about": "The newest hash of a text. Nobody overwrites a version they did not see",
+   "source_sha256": "11bf1e85faf76ee65f263e4fd670d3f0971a8d883590a982ff5aaed77e2ffcf1",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1856,
+     "sha256": "06da8a2ca01a0717a787060c539b80597fbdbebe8bc5be1c9eb050aec94aea5b"
+    },
+    "optimized": {
+     "bytes": 1848,
+     "sha256": "d34e495089b3f6e13ef92b38b59cfe2d48e1e688ac2e1350b8dd87ffad53ff34"
+    }
+   },
+   "instructions": [
+    "open",
+    "publish",
+    "finalize"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 5
+   },
+   "group": "Records and proofs",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 20
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 20
     }
    }
   },
@@ -73,12 +242,58 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "checks": {
+    "in_the_source": 6,
+    "a_rule_notices": 1
+   },
+   "group": "Money, on a test network only",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
      "status": "proved",
      "rules": 9
+    }
+   }
+  },
+  {
+   "name": "evidence_status",
+   "file": "examples/programs/evidence_status.crust",
+   "about": "Recorded, repeated or withdrawn. The author can never be the reviewer",
+   "source_sha256": "3287219e07231ff94f923d98262bee8a8fcd92fd0b5085367a582a82c62fcc2a",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 2176,
+     "sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791"
+    },
+    "optimized": {
+     "bytes": 2176,
+     "sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791"
+    }
+   },
+   "instructions": [
+    "record",
+    "repeat",
+    "withdraw"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 7,
+    "a_rule_notices": 7
+   },
+   "group": "Records and proofs",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 18
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 18
     }
    }
   },
@@ -103,13 +318,63 @@
     "rotate"
    ],
    "broken_copies": 0,
-   "whole_lives": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 2,
+    "a_rule_notices": 1
+   },
+   "group": "Records and proofs",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
      "status": "proved",
      "rules": 6
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 6
+    }
+   }
+  },
+  {
+   "name": "lab_quota",
+   "file": "examples/programs/lab_quota.crust",
+   "about": "Minutes on a shared machine, never more than the cap in one window",
+   "source_sha256": "70d12e0136c495e06a0b7e8fbf0562f0e460a3d845427cb9627331a45e42ca55",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1792,
+     "sha256": "93278052bd762aa960c0f3806075d640cdc98870a78781ba9dee4d809b94e713"
+    },
+    "optimized": {
+     "bytes": 1768,
+     "sha256": "47588cd48b80af511ca2cdef95d33dc86472e1851cf3236522b76e89eab99575"
+    }
+   },
+   "instructions": [
+    "open",
+    "book",
+    "next_window"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 5
+   },
+   "group": "People and work",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 16
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 16
     }
    }
   },
@@ -138,12 +403,55 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "checks": "not run",
+   "group": "Money, on a test network only",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
      "status": "proved",
      "rules": 35
+    }
+   }
+  },
+  {
+   "name": "library_loan",
+   "file": "examples/programs/library_loan.crust",
+   "about": "One thing that is with one person or with nobody",
+   "source_sha256": "301a9ee8bbc8afda1f56bd5a54961303cad3e18ac9012294866cf61ddcb58db2",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1832,
+     "sha256": "43b5cc5783cc2a93936d62668adb688bd705c4ccf24de9813cd891eba9b6efdc"
+    },
+    "optimized": {
+     "bytes": 1824,
+     "sha256": "dfc1c60f282f00e6d2d3c490bdc63ed8e018babd7bbc74c3be73d3a50cdd8edc"
+    }
+   },
+   "instructions": [
+    "open",
+    "lend",
+    "take_back"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 5
+   },
+   "group": "People and work",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 19
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 19
     }
    }
   },
@@ -169,11 +477,20 @@
     "pay"
    ],
    "broken_copies": 0,
-   "whole_lives": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 2,
+    "a_rule_notices": 0
+   },
+   "group": "Money, on a test network only",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
+     "status": "proved",
+     "rules": 7
+    },
+    "optimized": {
      "status": "proved",
      "rules": 7
     }
@@ -200,13 +517,62 @@
     "save"
    ],
    "broken_copies": 0,
-   "whole_lives": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 1,
+    "a_rule_notices": 1
+   },
+   "group": "Counting and arithmetic",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
      "status": "proved",
      "rules": 2
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 2
+    }
+   }
+  },
+  {
+   "name": "price_quote",
+   "file": "examples/programs/price_quote.crust",
+   "about": "Amount times price, rounded down and up. No orders, no market",
+   "source_sha256": "a5e12dc89959ea077dfc87241c3abb99bda9cec5a10ebe50f83dd5b8dd1eda1b",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 952,
+     "sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39"
+    },
+    "optimized": {
+     "bytes": 952,
+     "sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39"
+    }
+   },
+   "instructions": [
+    "open",
+    "ask"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 0,
+    "a_rule_notices": 0
+   },
+   "group": "Counting and arithmetic",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 9
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 9
     }
    }
   },
@@ -234,6 +600,11 @@
    ],
    "broken_copies": 4,
    "whole_lives": 0,
+   "checks": {
+    "in_the_source": 11,
+    "a_rule_notices": 5
+   },
+   "group": "Money, on a test network only",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
@@ -242,6 +613,46 @@
      "rules": 24
     },
     "broken_copies_refused": true
+   }
+  },
+  {
+   "name": "score_card",
+   "file": "examples/programs/score_card.crust",
+   "about": "Count, sum, best, worst and mean of some marks. Fictional",
+   "source_sha256": "722926c20abc662d0f44fd73207db44792a7e18bc67359a5b490cfd07b3bb545",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1440,
+     "sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00"
+    },
+    "optimized": {
+     "bytes": 1440,
+     "sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00"
+    }
+   },
+   "instructions": [
+    "open",
+    "mark_one"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 3,
+    "a_rule_notices": 3
+   },
+   "group": "Scores and games",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 16
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 16
+    }
    }
   },
   {
@@ -274,6 +685,11 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "checks": {
+    "in_the_source": 23,
+    "a_rule_notices": 7
+   },
+   "group": "Records and proofs",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
@@ -304,11 +720,20 @@
     "swap_x_for_y"
    ],
    "broken_copies": 0,
-   "whole_lives": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 3,
+    "a_rule_notices": 2
+   },
+   "group": "Counting and arithmetic",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
+     "status": "proved",
+     "rules": 5
+    },
+    "optimized": {
      "status": "proved",
      "rules": 5
     }
@@ -341,11 +766,20 @@
     "cancel"
    ],
    "broken_copies": 4,
-   "whole_lives": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 14,
+    "a_rule_notices": 7
+   },
+   "group": "People and work",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
+     "status": "proved",
+     "rules": 38
+    },
+    "optimized": {
      "status": "proved",
      "rules": 38
     },
@@ -378,6 +812,11 @@
    ],
    "broken_copies": 4,
    "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 10,
+    "a_rule_notices": 2
+   },
+   "group": "People and work",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
@@ -415,12 +854,142 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 2
+   },
+   "group": "Money, on a test network only",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
      "status": "proved",
      "rules": 8
+    }
+   }
+  },
+  {
+   "name": "tournament",
+   "file": "examples/programs/tournament.crust",
+   "about": "A knockout for four. Only winners get to the last match",
+   "source_sha256": "04b1ff5d7234f9caa24f845bcb4d7a33ebbce272e9eabc109f6507d2f008f149",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 2200,
+     "sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05"
+    },
+    "optimized": {
+     "bytes": 2200,
+     "sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05"
+    }
+   },
+   "instructions": [
+    "open",
+    "left_match",
+    "right_match",
+    "last_match"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 10,
+    "a_rule_notices": 10
+   },
+   "group": "Scores and games",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 31
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 31
+    }
+   }
+  },
+  {
+   "name": "two_person_rule",
+   "file": "examples/programs/two_person_rule.crust",
+   "about": "Nothing is agreed until a second person says yes to the same text",
+   "source_sha256": "057ee49c346966ff839120d2c6726a07c9e8a384ea76d804538d66143a357e27",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 2816,
+     "sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4"
+    },
+    "optimized": {
+     "bytes": 2816,
+     "sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4"
+    }
+   },
+   "instructions": [
+    "open",
+    "propose",
+    "agree",
+    "take_away"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 5,
+    "a_rule_notices": 5
+   },
+   "group": "People and work",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 23
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 23
+    }
+   }
+  },
+  {
+   "name": "unit_converter",
+   "file": "examples/programs/unit_converter.crust",
+   "about": "Changes the decimals of an amount, and keeps what does not fit",
+   "source_sha256": "f50b47a83bd150e644631217436b20dc25fe5ee5b4632aa9a1d8c71e165a7118",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1848,
+     "sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa"
+    },
+    "optimized": {
+     "bytes": 1848,
+     "sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa"
+    }
+   },
+   "instructions": [
+    "open",
+    "fewer",
+    "more"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "checks": {
+    "in_the_source": 2,
+    "a_rule_notices": 2
+   },
+   "group": "Counting and arithmetic",
+   "repeated": [],
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 6
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 6
     }
    }
   },
@@ -447,6 +1016,11 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "checks": {
+    "in_the_source": 3,
+    "a_rule_notices": 2
+   },
+   "group": "Scores and games",
    "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
@@ -627,7 +1201,7 @@
    "name": "math",
    "file": "stdlib/math.crust",
    "about": "Whole-number math for money",
-   "source_sha256": "d0ab6461bcab880769ef57f8a059222b9688113ed2fed671a60ed3ea4e17ae5e",
+   "source_sha256": "59a7c8435dd36003d102aca4ac9005862d0ae9123ed0b19ac5b3f8f4e8311c3d",
    "kind": "library",
    "functions": [
     "mul_div_down",
@@ -638,7 +1212,9 @@
     "bps_fee_up",
     "amount_after_fee"
    ],
-   "tests": []
+   "tests": [
+    "test_stdlib_numbers.py"
+   ]
   },
   {
    "name": "policy",
@@ -723,7 +1299,9 @@
     "is_valid_display_decimals",
     "is_valid_mint_decimals_field"
    ],
-   "tests": []
+   "tests": [
+    "test_stdlib_numbers.py"
+   ]
   },
   {
    "name": "token",

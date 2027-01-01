@@ -347,7 +347,8 @@ class SampledTest(unittest.TestCase):
     FIELD_DRAWS = {"shrincs_signer.crust": (0.8, {"state": (0, 1, 2, 3), "reserved": (5,), "value": (5,), "next": (5, 6),
                                                  "released_below": (0, 5), "cap": (9,)}),
                    "rescue_refund.crust": (0.9, {"escrow": ("to",), "mint": (b"m" * 32,), "refunded": (0,), "paid": (0,),
-                                                 "collateral": (1, 5), "deadline": (0, 3), "now": (0, 3, 9)})}
+                                                 "collateral": (1, 5), "deadline": (0, 3), "now": (0, 3, 9)}),
+                   "tournament.crust": (0.8, {"left": (0, 1, 2), "right": (0, 3, 4), "champion": (0,), "winner": (1, 2, 3, 4)})}
 
     def draw(self, rng, program, ins, likely=(), draws=(0, {})):
         """Mostly valid accounts and values, as (accounts, instruction data)."""

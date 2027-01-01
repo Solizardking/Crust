@@ -1,5 +1,5 @@
 {
- "schema": "crust/program-lives/v1",
+ "schema": "crust/program-lives/v2",
  "lives_each": 150,
  "calls_in_a_life": 40,
  "programs": [
@@ -14,6 +14,7 @@
    "refused": 1103,
    "different": [],
    "reasons_to_refuse_seen": 5,
+   "reasons_in_the_source_not_seen": [],
    "each_reason_has_its_own_error_code": true,
    "compute_units": {
     "set_limit": {
@@ -39,6 +40,7 @@
    "refused": 1103,
    "different": [],
    "reasons_to_refuse_seen": 5,
+   "reasons_in_the_source_not_seen": [],
    "each_reason_has_its_own_error_code": true,
    "compute_units": {
     "set_limit": {
@@ -64,6 +66,7 @@
    "refused": 1694,
    "different": [],
    "reasons_to_refuse_seen": 10,
+   "reasons_in_the_source_not_seen": [],
    "each_reason_has_its_own_error_code": true,
    "compute_units": {
     "cancel": {
@@ -104,6 +107,7 @@
    "refused": 1694,
    "different": [],
    "reasons_to_refuse_seen": 10,
+   "reasons_in_the_source_not_seen": [],
    "each_reason_has_its_own_error_code": true,
    "compute_units": {
     "cancel": {
@@ -130,6 +134,1084 @@
      "lowest": 78,
      "middle": 78,
      "highest": 78
+    }
+   }
+  },
+  {
+   "program": "counter",
+   "optimized": false,
+   "elf_bytes": 1568,
+   "elf_sha256": "01f83b0cc1144c1f2703b710f69d0fd0a8355cccd0318e010fedc2464268c1f8",
+   "source_sha256": "98e44200f8b63135f2cc465465f6872bff444c8063ffa9a1f10cea004e085160",
+   "calls": 6000,
+   "taken": 4651,
+   "refused": 1349,
+   "different": [],
+   "reasons_to_refuse_seen": 5,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "add": {
+     "lowest": 67,
+     "middle": 67,
+     "highest": 67
+    },
+    "open": {
+     "lowest": 53,
+     "middle": 53,
+     "highest": 53
+    },
+    "reset": {
+     "lowest": 82,
+     "middle": 82,
+     "highest": 82
+    }
+   }
+  },
+  {
+   "program": "counter",
+   "optimized": true,
+   "elf_bytes": 1560,
+   "elf_sha256": "31cdd356542fea3143c6074848880dac0c96dc439a2c1bb1f105d25dd5583775",
+   "source_sha256": "98e44200f8b63135f2cc465465f6872bff444c8063ffa9a1f10cea004e085160",
+   "calls": 6000,
+   "taken": 4651,
+   "refused": 1349,
+   "different": [],
+   "reasons_to_refuse_seen": 5,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "add": {
+     "lowest": 66,
+     "middle": 66,
+     "highest": 66
+    },
+    "open": {
+     "lowest": 53,
+     "middle": 53,
+     "highest": 53
+    },
+    "reset": {
+     "lowest": 82,
+     "middle": 82,
+     "highest": 82
+    }
+   }
+  },
+  {
+   "program": "attendance",
+   "optimized": false,
+   "elf_bytes": 6440,
+   "elf_sha256": "b5188d1f211a80d67be1164c507d1150ac29d8f1f289f1922dd5db0692d69d13",
+   "source_sha256": "9d8b365e4aabd5beda073f1c279ff1f969333580c7bd8a90d731eb7d3db1adb4",
+   "calls": 6000,
+   "taken": 586,
+   "refused": 5414,
+   "different": [],
+   "reasons_to_refuse_seen": 7,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "check_in": {
+     "lowest": 4021,
+     "middle": 4021,
+     "highest": 11521
+    },
+    "finish": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 68
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  {
+   "program": "attendance",
+   "optimized": true,
+   "elf_bytes": 6440,
+   "elf_sha256": "b5188d1f211a80d67be1164c507d1150ac29d8f1f289f1922dd5db0692d69d13",
+   "source_sha256": "9d8b365e4aabd5beda073f1c279ff1f969333580c7bd8a90d731eb7d3db1adb4",
+   "calls": 6000,
+   "taken": 586,
+   "refused": 5414,
+   "different": [],
+   "reasons_to_refuse_seen": 7,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "check_in": {
+     "lowest": 4021,
+     "middle": 4021,
+     "highest": 11521
+    },
+    "finish": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 68
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  {
+   "program": "document_versions",
+   "optimized": false,
+   "elf_bytes": 1856,
+   "elf_sha256": "06da8a2ca01a0717a787060c539b80597fbdbebe8bc5be1c9eb050aec94aea5b",
+   "source_sha256": "11bf1e85faf76ee65f263e4fd670d3f0971a8d883590a982ff5aaed77e2ffcf1",
+   "calls": 6000,
+   "taken": 1099,
+   "refused": 4901,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "finalize": {
+     "lowest": 76,
+     "middle": 76,
+     "highest": 76
+    },
+    "open": {
+     "lowest": 69,
+     "middle": 69,
+     "highest": 69
+    },
+    "publish": {
+     "lowest": 86,
+     "middle": 86,
+     "highest": 86
+    }
+   }
+  },
+  {
+   "program": "document_versions",
+   "optimized": true,
+   "elf_bytes": 1848,
+   "elf_sha256": "d34e495089b3f6e13ef92b38b59cfe2d48e1e688ac2e1350b8dd87ffad53ff34",
+   "source_sha256": "11bf1e85faf76ee65f263e4fd670d3f0971a8d883590a982ff5aaed77e2ffcf1",
+   "calls": 6000,
+   "taken": 1099,
+   "refused": 4901,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "finalize": {
+     "lowest": 76,
+     "middle": 76,
+     "highest": 76
+    },
+    "open": {
+     "lowest": 69,
+     "middle": 69,
+     "highest": 69
+    },
+    "publish": {
+     "lowest": 85,
+     "middle": 85,
+     "highest": 85
+    }
+   }
+  },
+  {
+   "program": "evidence_status",
+   "optimized": false,
+   "elf_bytes": 2176,
+   "elf_sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+   "source_sha256": "3287219e07231ff94f923d98262bee8a8fcd92fd0b5085367a582a82c62fcc2a",
+   "calls": 6000,
+   "taken": 420,
+   "refused": 5580,
+   "different": [],
+   "reasons_to_refuse_seen": 8,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "record": {
+     "lowest": 93,
+     "middle": 93,
+     "highest": 93
+    },
+    "repeat": {
+     "lowest": 88,
+     "middle": 88,
+     "highest": 88
+    },
+    "withdraw": {
+     "lowest": 76,
+     "middle": 78,
+     "highest": 78
+    }
+   }
+  },
+  {
+   "program": "evidence_status",
+   "optimized": true,
+   "elf_bytes": 2176,
+   "elf_sha256": "06086120cb5ea6b48e1c966988516b64ef69cf773efc2bb901673bf142b8f791",
+   "source_sha256": "3287219e07231ff94f923d98262bee8a8fcd92fd0b5085367a582a82c62fcc2a",
+   "calls": 6000,
+   "taken": 420,
+   "refused": 5580,
+   "different": [],
+   "reasons_to_refuse_seen": 8,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "record": {
+     "lowest": 93,
+     "middle": 93,
+     "highest": 93
+    },
+    "repeat": {
+     "lowest": 88,
+     "middle": 88,
+     "highest": 88
+    },
+    "withdraw": {
+     "lowest": 76,
+     "middle": 78,
+     "highest": 78
+    }
+   }
+  },
+  {
+   "program": "library_loan",
+   "optimized": false,
+   "elf_bytes": 1832,
+   "elf_sha256": "43b5cc5783cc2a93936d62668adb688bd705c4ccf24de9813cd891eba9b6efdc",
+   "source_sha256": "301a9ee8bbc8afda1f56bd5a54961303cad3e18ac9012294866cf61ddcb58db2",
+   "calls": 6000,
+   "taken": 4435,
+   "refused": 1565,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "lend": {
+     "lowest": 77,
+     "middle": 77,
+     "highest": 77
+    },
+    "open": {
+     "lowest": 58,
+     "middle": 58,
+     "highest": 58
+    },
+    "take_back": {
+     "lowest": 96,
+     "middle": 96,
+     "highest": 96
+    }
+   }
+  },
+  {
+   "program": "library_loan",
+   "optimized": true,
+   "elf_bytes": 1824,
+   "elf_sha256": "dfc1c60f282f00e6d2d3c490bdc63ed8e018babd7bbc74c3be73d3a50cdd8edc",
+   "source_sha256": "301a9ee8bbc8afda1f56bd5a54961303cad3e18ac9012294866cf61ddcb58db2",
+   "calls": 6000,
+   "taken": 4435,
+   "refused": 1565,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "lend": {
+     "lowest": 76,
+     "middle": 76,
+     "highest": 76
+    },
+    "open": {
+     "lowest": 58,
+     "middle": 58,
+     "highest": 58
+    },
+    "take_back": {
+     "lowest": 96,
+     "middle": 96,
+     "highest": 96
+    }
+   }
+  },
+  {
+   "program": "two_person_rule",
+   "optimized": false,
+   "elf_bytes": 2816,
+   "elf_sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+   "source_sha256": "057ee49c346966ff839120d2c6726a07c9e8a384ea76d804538d66143a357e27",
+   "calls": 6000,
+   "taken": 2311,
+   "refused": 3689,
+   "different": [],
+   "reasons_to_refuse_seen": 7,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "agree": {
+     "lowest": 87,
+     "middle": 88,
+     "highest": 88
+    },
+    "open": {
+     "lowest": 75,
+     "middle": 75,
+     "highest": 75
+    },
+    "propose": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 76
+    },
+    "take_away": {
+     "lowest": 79,
+     "middle": 80,
+     "highest": 80
+    }
+   }
+  },
+  {
+   "program": "two_person_rule",
+   "optimized": true,
+   "elf_bytes": 2816,
+   "elf_sha256": "7f538e42193bb023437d86dc124f36b4c27ed23369bcf6a7ce4fb2c45d8b3ec4",
+   "source_sha256": "057ee49c346966ff839120d2c6726a07c9e8a384ea76d804538d66143a357e27",
+   "calls": 6000,
+   "taken": 2311,
+   "refused": 3689,
+   "different": [],
+   "reasons_to_refuse_seen": 7,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "agree": {
+     "lowest": 87,
+     "middle": 88,
+     "highest": 88
+    },
+    "open": {
+     "lowest": 75,
+     "middle": 75,
+     "highest": 75
+    },
+    "propose": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 76
+    },
+    "take_away": {
+     "lowest": 79,
+     "middle": 80,
+     "highest": 80
+    }
+   }
+  },
+  {
+   "program": "tournament",
+   "optimized": false,
+   "elf_bytes": 2200,
+   "elf_sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+   "source_sha256": "04b1ff5d7234f9caa24f845bcb4d7a33ebbce272e9eabc109f6507d2f008f149",
+   "calls": 6000,
+   "taken": 564,
+   "refused": 5436,
+   "different": [],
+   "reasons_to_refuse_seen": 11,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "last_match": {
+     "lowest": 101,
+     "middle": 102,
+     "highest": 104
+    },
+    "left_match": {
+     "lowest": 66,
+     "middle": 68,
+     "highest": 68
+    },
+    "open": {
+     "lowest": 54,
+     "middle": 54,
+     "highest": 54
+    },
+    "right_match": {
+     "lowest": 81,
+     "middle": 81,
+     "highest": 83
+    }
+   }
+  },
+  {
+   "program": "tournament",
+   "optimized": true,
+   "elf_bytes": 2200,
+   "elf_sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+   "source_sha256": "04b1ff5d7234f9caa24f845bcb4d7a33ebbce272e9eabc109f6507d2f008f149",
+   "calls": 6000,
+   "taken": 564,
+   "refused": 5436,
+   "different": [],
+   "reasons_to_refuse_seen": 11,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "last_match": {
+     "lowest": 101,
+     "middle": 102,
+     "highest": 104
+    },
+    "left_match": {
+     "lowest": 66,
+     "middle": 68,
+     "highest": 68
+    },
+    "open": {
+     "lowest": 54,
+     "middle": 54,
+     "highest": 54
+    },
+    "right_match": {
+     "lowest": 81,
+     "middle": 81,
+     "highest": 83
+    }
+   }
+  },
+  {
+   "program": "classroom_poll",
+   "optimized": false,
+   "elf_bytes": 7048,
+   "elf_sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0",
+   "source_sha256": "40bb8de2bae32b61629dddfd413877c13f5eb9ef31c290975a82bcdc61560b91",
+   "calls": 6000,
+   "taken": 743,
+   "refused": 5257,
+   "different": [],
+   "reasons_to_refuse_seen": 7,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "choose": {
+     "lowest": 4054,
+     "middle": 4054,
+     "highest": 8554
+    },
+    "finish": {
+     "lowest": 71,
+     "middle": 71,
+     "highest": 71
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  {
+   "program": "classroom_poll",
+   "optimized": true,
+   "elf_bytes": 7048,
+   "elf_sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0",
+   "source_sha256": "40bb8de2bae32b61629dddfd413877c13f5eb9ef31c290975a82bcdc61560b91",
+   "calls": 6000,
+   "taken": 743,
+   "refused": 5257,
+   "different": [],
+   "reasons_to_refuse_seen": 7,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "choose": {
+     "lowest": 4054,
+     "middle": 4054,
+     "highest": 8554
+    },
+    "finish": {
+     "lowest": 71,
+     "middle": 71,
+     "highest": 71
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  {
+   "program": "lab_quota",
+   "optimized": false,
+   "elf_bytes": 1792,
+   "elf_sha256": "93278052bd762aa960c0f3806075d640cdc98870a78781ba9dee4d809b94e713",
+   "source_sha256": "70d12e0136c495e06a0b7e8fbf0562f0e460a3d845427cb9627331a45e42ca55",
+   "calls": 6000,
+   "taken": 2264,
+   "refused": 3736,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "book": {
+     "lowest": 76,
+     "middle": 76,
+     "highest": 76
+    },
+    "next_window": {
+     "lowest": 79,
+     "middle": 79,
+     "highest": 79
+    },
+    "open": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 68
+    }
+   }
+  },
+  {
+   "program": "lab_quota",
+   "optimized": true,
+   "elf_bytes": 1768,
+   "elf_sha256": "47588cd48b80af511ca2cdef95d33dc86472e1851cf3236522b76e89eab99575",
+   "source_sha256": "70d12e0136c495e06a0b7e8fbf0562f0e460a3d845427cb9627331a45e42ca55",
+   "calls": 6000,
+   "taken": 2264,
+   "refused": 3736,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "book": {
+     "lowest": 73,
+     "middle": 73,
+     "highest": 73
+    },
+    "next_window": {
+     "lowest": 79,
+     "middle": 79,
+     "highest": 79
+    },
+    "open": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 68
+    }
+   }
+  },
+  {
+   "program": "unit_converter",
+   "optimized": false,
+   "elf_bytes": 1848,
+   "elf_sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa",
+   "source_sha256": "f50b47a83bd150e644631217436b20dc25fe5ee5b4632aa9a1d8c71e165a7118",
+   "calls": 6000,
+   "taken": 4359,
+   "refused": 1641,
+   "different": [],
+   "reasons_to_refuse_seen": 4,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "fewer": {
+     "lowest": 57,
+     "middle": 65,
+     "highest": 73
+    },
+    "more": {
+     "lowest": 69,
+     "middle": 77,
+     "highest": 85
+    },
+    "open": {
+     "lowest": 35,
+     "middle": 35,
+     "highest": 35
+    }
+   }
+  },
+  {
+   "program": "unit_converter",
+   "optimized": true,
+   "elf_bytes": 1848,
+   "elf_sha256": "e0a837449419deb34f79b4ec8c3496e4914e48e0e4290c7cad13470b1798bdaa",
+   "source_sha256": "f50b47a83bd150e644631217436b20dc25fe5ee5b4632aa9a1d8c71e165a7118",
+   "calls": 6000,
+   "taken": 4359,
+   "refused": 1641,
+   "different": [],
+   "reasons_to_refuse_seen": 4,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "fewer": {
+     "lowest": 57,
+     "middle": 65,
+     "highest": 73
+    },
+    "more": {
+     "lowest": 69,
+     "middle": 77,
+     "highest": 85
+    },
+    "open": {
+     "lowest": 35,
+     "middle": 35,
+     "highest": 35
+    }
+   }
+  },
+  {
+   "program": "price_quote",
+   "optimized": false,
+   "elf_bytes": 952,
+   "elf_sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39",
+   "source_sha256": "a5e12dc89959ea077dfc87241c3abb99bda9cec5a10ebe50f83dd5b8dd1eda1b",
+   "calls": 6000,
+   "taken": 5050,
+   "refused": 950,
+   "different": [],
+   "reasons_to_refuse_seen": 2,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "ask": {
+     "lowest": 63,
+     "middle": 65,
+     "highest": 66
+    },
+    "open": {
+     "lowest": 35,
+     "middle": 35,
+     "highest": 35
+    }
+   }
+  },
+  {
+   "program": "price_quote",
+   "optimized": true,
+   "elf_bytes": 952,
+   "elf_sha256": "000272050e2a9bbd6f240b079a295e74070f43a35bc1c66e2b4b3e6e69a1db39",
+   "source_sha256": "a5e12dc89959ea077dfc87241c3abb99bda9cec5a10ebe50f83dd5b8dd1eda1b",
+   "calls": 6000,
+   "taken": 5050,
+   "refused": 950,
+   "different": [],
+   "reasons_to_refuse_seen": 2,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "ask": {
+     "lowest": 63,
+     "middle": 65,
+     "highest": 66
+    },
+    "open": {
+     "lowest": 35,
+     "middle": 35,
+     "highest": 35
+    }
+   }
+  },
+  {
+   "program": "score_card",
+   "optimized": false,
+   "elf_bytes": 1440,
+   "elf_sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+   "source_sha256": "722926c20abc662d0f44fd73207db44792a7e18bc67359a5b490cfd07b3bb545",
+   "calls": 6000,
+   "taken": 5068,
+   "refused": 932,
+   "different": [],
+   "reasons_to_refuse_seen": 3,
+   "reasons_in_the_source_not_seen": [
+    "required: card.sum >= card.marks * card.worst"
+   ],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "mark_one": {
+     "lowest": 94,
+     "middle": 101,
+     "highest": 102
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  {
+   "program": "score_card",
+   "optimized": true,
+   "elf_bytes": 1440,
+   "elf_sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+   "source_sha256": "722926c20abc662d0f44fd73207db44792a7e18bc67359a5b490cfd07b3bb545",
+   "calls": 6000,
+   "taken": 5068,
+   "refused": 932,
+   "different": [],
+   "reasons_to_refuse_seen": 3,
+   "reasons_in_the_source_not_seen": [
+    "required: card.sum >= card.marks * card.worst"
+   ],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "mark_one": {
+     "lowest": 94,
+     "middle": 101,
+     "highest": 102
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  {
+   "program": "task_status",
+   "optimized": false,
+   "elf_bytes": 4440,
+   "elf_sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277",
+   "source_sha256": "76cf037628ecc1b587ecadf2eacb6e1933c52d1ba41040fbe0a4cb1f3cfd9676",
+   "calls": 6000,
+   "taken": 3873,
+   "refused": 2127,
+   "different": [],
+   "reasons_to_refuse_seen": 15,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "approve": {
+     "lowest": 110,
+     "middle": 110,
+     "highest": 110
+    },
+    "cancel": {
+     "lowest": 140,
+     "middle": 140,
+     "highest": 140
+    },
+    "create_board": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    },
+    "create_task": {
+     "lowest": 97,
+     "middle": 97,
+     "highest": 97
+    },
+    "publish": {
+     "lowest": 65,
+     "middle": 65,
+     "highest": 65
+    },
+    "request_changes": {
+     "lowest": 125,
+     "middle": 125,
+     "highest": 125
+    },
+    "start": {
+     "lowest": 80,
+     "middle": 80,
+     "highest": 80
+    },
+    "submit": {
+     "lowest": 95,
+     "middle": 95,
+     "highest": 95
+    }
+   }
+  },
+  {
+   "program": "task_status",
+   "optimized": true,
+   "elf_bytes": 4392,
+   "elf_sha256": "fc495971cf46b1548ed3d9318b061c43dcbdaf6b297a92ede81e838f644475e6",
+   "source_sha256": "76cf037628ecc1b587ecadf2eacb6e1933c52d1ba41040fbe0a4cb1f3cfd9676",
+   "calls": 6000,
+   "taken": 3873,
+   "refused": 2127,
+   "different": [],
+   "reasons_to_refuse_seen": 15,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "approve": {
+     "lowest": 110,
+     "middle": 110,
+     "highest": 110
+    },
+    "cancel": {
+     "lowest": 140,
+     "middle": 140,
+     "highest": 140
+    },
+    "create_board": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    },
+    "create_task": {
+     "lowest": 92,
+     "middle": 92,
+     "highest": 92
+    },
+    "publish": {
+     "lowest": 64,
+     "middle": 64,
+     "highest": 64
+    },
+    "request_changes": {
+     "lowest": 125,
+     "middle": 125,
+     "highest": 125
+    },
+    "start": {
+     "lowest": 80,
+     "middle": 80,
+     "highest": 80
+    },
+    "submit": {
+     "lowest": 95,
+     "middle": 95,
+     "highest": 95
+    }
+   }
+  },
+  {
+   "program": "piggy_bank",
+   "optimized": false,
+   "elf_bytes": 840,
+   "elf_sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705",
+   "source_sha256": "e7d2d2b437a1d190371c30fa5f2c1dfb8e0480ee43f9fb880da5375ab27b4c59",
+   "calls": 6000,
+   "taken": 3401,
+   "refused": 2599,
+   "different": [],
+   "reasons_to_refuse_seen": 3,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "open": {
+     "lowest": 37,
+     "middle": 37,
+     "highest": 37
+    },
+    "save": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    }
+   }
+  },
+  {
+   "program": "piggy_bank",
+   "optimized": true,
+   "elf_bytes": 808,
+   "elf_sha256": "a24de7ace656845332c5f738c01b60986505e00cc2aba9b89a7283f6a28498e1",
+   "source_sha256": "e7d2d2b437a1d190371c30fa5f2c1dfb8e0480ee43f9fb880da5375ab27b4c59",
+   "calls": 6000,
+   "taken": 3401,
+   "refused": 2599,
+   "different": [],
+   "reasons_to_refuse_seen": 3,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "open": {
+     "lowest": 37,
+     "middle": 37,
+     "highest": 37
+    },
+    "save": {
+     "lowest": 48,
+     "middle": 48,
+     "highest": 48
+    }
+   }
+  },
+  {
+   "program": "key_vault",
+   "optimized": false,
+   "elf_bytes": 1256,
+   "elf_sha256": "b1216e9930681659a47f0e6e5c4f80c908af3d84cf701ceb592bc49baa773142",
+   "source_sha256": "3582f4949e0a57c96baa7aa0c6c084f695fb4222ca7c7dc20188401753b806b0",
+   "calls": 6000,
+   "taken": 1811,
+   "refused": 4189,
+   "different": [],
+   "reasons_to_refuse_seen": 3,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "open": {
+     "lowest": 64,
+     "middle": 64,
+     "highest": 64
+    },
+    "rotate": {
+     "lowest": 76,
+     "middle": 76,
+     "highest": 76
+    }
+   }
+  },
+  {
+   "program": "key_vault",
+   "optimized": true,
+   "elf_bytes": 1248,
+   "elf_sha256": "96b6f9ab5e3ee188d33697bff14f863b5d816ffa4e52ad7157b28fb6b9b41a6a",
+   "source_sha256": "3582f4949e0a57c96baa7aa0c6c084f695fb4222ca7c7dc20188401753b806b0",
+   "calls": 6000,
+   "taken": 1811,
+   "refused": 4189,
+   "different": [],
+   "reasons_to_refuse_seen": 3,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "open": {
+     "lowest": 64,
+     "middle": 64,
+     "highest": 64
+    },
+    "rotate": {
+     "lowest": 75,
+     "middle": 75,
+     "highest": 75
+    }
+   }
+  },
+  {
+   "program": "swap_pool",
+   "optimized": false,
+   "elf_bytes": 2568,
+   "elf_sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+   "source_sha256": "1336c9f74062c0590345d4b44d21f7947e14c4a79806e9dc1109131d72f7432f",
+   "calls": 6000,
+   "taken": 3484,
+   "refused": 2516,
+   "different": [],
+   "reasons_to_refuse_seen": 5,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "create": {
+     "lowest": 61,
+     "middle": 61,
+     "highest": 61
+    },
+    "swap_x_for_y": {
+     "lowest": 172,
+     "middle": 172,
+     "highest": 257
+    }
+   }
+  },
+  {
+   "program": "swap_pool",
+   "optimized": true,
+   "elf_bytes": 2552,
+   "elf_sha256": "7b8be013d34aeb95d2500a2a3e451d1b741196671b0d671d746faff044b9249c",
+   "source_sha256": "1336c9f74062c0590345d4b44d21f7947e14c4a79806e9dc1109131d72f7432f",
+   "calls": 6000,
+   "taken": 3484,
+   "refused": 2516,
+   "different": [],
+   "reasons_to_refuse_seen": 5,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "create": {
+     "lowest": 59,
+     "middle": 59,
+     "highest": 59
+    },
+    "swap_x_for_y": {
+     "lowest": 172,
+     "middle": 172,
+     "highest": 257
+    }
+   }
+  },
+  {
+   "program": "pay_once",
+   "optimized": false,
+   "elf_bytes": 8584,
+   "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+   "source_sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+   "calls": 6000,
+   "taken": 2491,
+   "refused": 3509,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "deposit": {
+     "lowest": 1232,
+     "middle": 1232,
+     "highest": 1232
+    },
+    "open": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    },
+    "pay": {
+     "lowest": 4055,
+     "middle": 5555,
+     "highest": 11555
+    }
+   }
+  },
+  {
+   "program": "pay_once",
+   "optimized": true,
+   "elf_bytes": 8584,
+   "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+   "source_sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+   "calls": 6000,
+   "taken": 2491,
+   "refused": 3509,
+   "different": [],
+   "reasons_to_refuse_seen": 6,
+   "reasons_in_the_source_not_seen": [],
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "deposit": {
+     "lowest": 1232,
+     "middle": 1232,
+     "highest": 1232
+    },
+    "open": {
+     "lowest": 52,
+     "middle": 52,
+     "highest": 52
+    },
+    "pay": {
+     "lowest": 4055,
+     "middle": 5555,
+     "highest": 11555
     }
    }
   }

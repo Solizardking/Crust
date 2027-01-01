@@ -3,6 +3,7 @@
     python3 catalog.py check     compile everything again and compare with catalog.json. Seconds
     python3 catalog.py prove     the same, and prove every program and specification again. Needs Z3 and Lean. Minutes
     python3 catalog.py write     do all of it and write catalog.json and README.md
+    python3 catalog.py find WORD programs and library functions with this word in the name, group, words or instructions
 """
 import hashlib
 import json
@@ -16,7 +17,26 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 sys.path[:0] = [str(ROOT), str(ROOT / "sdk/python")]
 URL = "https://github.com/Solizardking/Crust/blob/main/"
+GROUPS = {
+    "People and work": ("attendance", "classroom_poll", "library_loan", "lab_quota", "two_person_rule", "task_status", "ticket_reservation"),
+    "Scores and games": ("score_card", "set_scoreboard", "tournament"),
+    "Records and proofs": ("document_versions", "evidence_status", "key_vault", "shrincs_signer"),
+    "Counting and arithmetic": ("counter", "piggy_bank", "price_quote", "unit_converter", "swap_pool"),
+    "Money, on a test network only": ("agent_budget", "escrow", "token_escrow", "pay_once", "launch_curve", "rescue_refund"),
+}
 ABOUT = {
+    "attendance": "Each person checks in once per session, and never more than the seats",
+    "classroom_poll": "One wallet, one ballot, and the three sums are always all ballots. Not for elections",
+    "counter": "Counts up. Only its owner can, and a reset is counted too",
+    "document_versions": "The newest hash of a text. Nobody overwrites a version they did not see",
+    "evidence_status": "Recorded, repeated or withdrawn. The author can never be the reviewer",
+    "lab_quota": "Minutes on a shared machine, never more than the cap in one window",
+    "library_loan": "One thing that is with one person or with nobody",
+    "price_quote": "Amount times price, rounded down and up. No orders, no market",
+    "score_card": "Count, sum, best, worst and mean of some marks. Fictional",
+    "tournament": "A knockout for four. Only winners get to the last match",
+    "two_person_rule": "Nothing is agreed until a second person says yes to the same text",
+    "unit_converter": "Changes the decimals of an amount, and keeps what does not fit",
     "agent_budget": "An AI agent can never spend more than its owner allowed",
     "escrow": "SOL goes to the seller, or back to the buyer",
     "key_vault": "Remembers the post-quantum keys of a wallet. No number works twice",
@@ -66,6 +86,9 @@ def program(path, prove):
     found = [lives.get((name, sha(e))) for e in builds.values()]
     row["broken_copies"] = sum(len(c["variants"]) for c in cases)
     row["whole_lives"] = sum(p["calls"] for p in found if p and not p["different"])
+    guards = json.loads((HERE / "guards.json").read_text())["programs"].get(name, {})
+    row["checks"] = {"in_the_source": guards["checks"], "a_rule_notices": guards["checks"] - len(guards["not_noticed"])} if guards.get("source_sha256") == sha(text.encode()) else "not run"
+    row["group"] = next(g for g, names in GROUPS.items() if name in names)
     replays = json.loads((ROOT / "evidence/passports/replays.json").read_text())["replays"]
     row["repeated"] = [{"by": r["by"], "where": r["platform"], "what": r["matched"], "review": r["review_url"]} for r in replays if r["artifact_sha256"] in {sha(e) for e in builds.values()} and not r["withdrawn"]]
     if prove:
@@ -113,13 +136,16 @@ def collect(prove):
 
 def page(rows):
     link = lambda r: f"[{r['name']}]({'../../' + r['file']})"
-    lines = [(HERE / "top.md").read_text(), "## Programs", "", "| | | Proved rules | Broken copies refused | Calls in whole lives | Repeated by somebody else | Bytes |", "|---|---|---:|---:|---:|---|---:|"]
-    for r in rows:
-        if r["kind"] == "program":
-            proof, lives = r["proof"]["plain"], f"{r['whole_lives']:,}" if r["whole_lives"] else "not run"
-            others = ", ".join(f"[{x['by']}]({x['review']})" for x in r["repeated"]) or "no record"
-            lines.append(f"| {link(r)} | {r['about']} | {proof['rules'] if proof['status'] == 'proved' else '**not proved**'} | "
-                         f"{r['broken_copies'] if r['proof'].get('broken_copies_refused') else 'none'} | {lives} | {others} | {r['compiled']['plain']['bytes']:,} |")
+    lines = [(HERE / "top.md").read_text(), "## Programs"]
+    for group in GROUPS:
+        lines += ["", f"### {group}", "", "| | | Proved rules | Checks a rule notices | Broken copies refused | Calls in whole lives | Repeated by somebody else | Bytes |", "|---|---|---:|---:|---:|---:|---|---:|"]
+        for r in rows:
+            if r["kind"] == "program" and r["group"] == group:
+                proof, lives = r["proof"]["plain"], f"{r['whole_lives']:,}" if r["whole_lives"] else "not run"
+                others = ", ".join(f"[{x['by']}]({x['review']})" for x in r["repeated"]) or "no record"
+                checks = r["checks"] if r["checks"] == "not run" else f"{r['checks']['a_rule_notices']} of {r['checks']['in_the_source']}"
+                lines.append(f"| {link(r)} | {r['about']} | {proof['rules'] if proof['status'] == 'proved' else '**not proved**'} | {checks} | "
+                             f"{r['broken_copies'] if r['proof'].get('broken_copies_refused') else 'none'} | {lives} | {others} | {r['compiled']['plain']['bytes']:,} |")
     lines += ["", "## Specifications", "", "Rules about a model of a chain, checked by Lean. They say nothing about compiled bytes.", "", "| | | Proved statements |", "|---|---|---:|"]
     lines += [f"| {link(r)} | {r['about']} | {r['proof']['model']['rules'] if r['proof']['model']['status'] == 'proved' else '**not proved**'} |" for r in rows if r["kind"] == "specification"]
     lines += ["", "## Library", "", "Small functions to use in your own program. They have no proof of their own. A program that uses one is proved together with it.", "", "| | | Functions | Files in tests/ that read it |", "|---|---|---:|---:|"]
@@ -129,6 +155,14 @@ def page(rows):
 
 def without_proof(rows):
     return [{k: v for k, v in r.items() if k != "proof"} for r in rows]
+
+
+def find(word):
+    rows = json.loads((HERE / "catalog.json").read_text())["programs"]
+    hits = [r for r in rows if word.lower() in json.dumps([r["name"], r["about"], r.get("group"), r.get("instructions"), r.get("functions")]).lower()]
+    for r in hits:
+        print(f"{r['file']}  ({r.get('group', r['kind'])})\n    {r['about']}")
+    return 0 if hits else print("nothing found") or 1
 
 
 def main(word):
@@ -145,6 +179,8 @@ def main(word):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["find"] and len(sys.argv) == 3:
+        raise SystemExit(find(sys.argv[2]))
     if sys.argv[1:] not in (["check"], ["prove"], ["write"]):
         raise SystemExit(__doc__)
     raise SystemExit(main(sys.argv[1]))

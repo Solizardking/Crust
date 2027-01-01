@@ -77,6 +77,21 @@ class AppTest(unittest.TestCase):
             real = Pubkey.find_program_address([sdk.address_bytes(holder)], Pubkey(sdk.address_bytes(A)))[0]
             self.assertEqual(self.app.authority(holder), str(real))
 
+    @unittest.skipUnless(HAS_VM, "needs solders")
+    def test_the_mark_is_the_one_solana_derives(self):
+        from solders.pubkey import Pubkey
+        source = (ROOT / "examples/programs/pay_once.crust").read_text(encoding="utf-8")
+        for text, ids in ((source, [(k, sdk.address_bytes(k)) for k in (A, B)]),
+                          (source.replace("invoice: key", "invoice: u64"), [(n, n.to_bytes(8, "little")) for n in (0, 7, 2**64 - 1)])):
+            app = sdk.App(sdk.build(text).idl, A)
+            tag = bytes(next(i for i in app.idl["instructions"] if i["name"] == "pay")["discriminator"])
+            for invoice, raw in ids:
+                made = app.instruction("pay", dict.fromkeys(("fund", "owner", "to"), B), {"invoice": invoice, "amount": 1})
+                real = Pubkey.find_program_address([sdk.address_bytes(B), tag, raw], Pubkey(sdk.address_bytes(A)))[0]
+                self.assertEqual(made.accounts[3].address, str(real))
+            with self.assertRaisesRegex(ValueError, "missing value invoice"):
+                app.instruction("pay", dict.fromkeys(("fund", "owner", "to"), B), {"amount": 1})
+
 
 @unittest.skipUnless(HAS_Z3, "needs z3-solver")
 class ProofTest(unittest.TestCase):

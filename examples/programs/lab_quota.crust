@@ -1,0 +1,45 @@
+// Minutes on a shared machine, for each window of time. Nobody uses more than the cap in one window.
+// Crust has no clock. The keeper starts the next window, so the length of a window is their word.
+program lab_quota;
+
+account Quota {
+    keeper: key,
+    user: key,
+    cap: u64,
+    window: u64,
+    used: u64,
+
+    always used <= cap;
+    always window >= old(window);
+    // Used minutes only go back to zero with a new window.
+    always used >= old(used) || (window == old(window) + 1 && used == 0);
+    always keeper == old(keeper) && user == old(user) && cap == old(cap);
+}
+
+instruction open(quota: new Quota, keeper: signer, user: key, cap: u64) {
+    quota.keeper = keeper;
+    quota.user = user;
+    quota.cap = cap;
+    ensure quota.used == 0 && quota.window == 0;
+}
+
+// The user names the window they mean. A request that comes too late does not count in the next one.
+instruction book(quota: mut Quota, user: signer, window: u64, minutes: u64) {
+    require user == quota.user;
+    require window == quota.window;
+    require minutes > 0;
+    require minutes <= quota.cap - quota.used;
+    quota.used = quota.used + minutes;
+    ensure quota.used == old(quota.used) + minutes;
+    ensure quota.used > old(quota.used);
+    ensure quota.window == window;
+    ensure user == quota.user;
+}
+
+instruction next_window(quota: mut Quota, keeper: signer) {
+    require keeper == quota.keeper;
+    quota.window = quota.window + 1;
+    quota.used = 0;
+    ensure quota.window == old(quota.window) + 1;
+    ensure keeper == quota.keeper;
+}

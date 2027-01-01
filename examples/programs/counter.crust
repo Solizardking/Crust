@@ -1,0 +1,37 @@
+// A counter that only its owner can move, and that remembers how often it was set back.
+program counter;
+
+account Counter {
+    owner: key,
+    value: u64,
+    resets: u64,
+
+    always owner == old(owner);
+    always resets >= old(resets);
+    // The value only falls when a reset is counted.
+    always value >= old(value) || resets == old(resets) + 1;
+}
+
+instruction open(counter: new Counter, owner: signer) {
+    counter.owner = owner;
+    ensure counter.value == 0 && counter.resets == 0;
+}
+
+instruction add(counter: mut Counter, owner: signer, amount: u64) {
+    require owner == counter.owner;
+    require amount > 0;
+    counter.value = counter.value + amount;
+    ensure counter.value == old(counter.value) + amount;
+    ensure counter.resets == old(counter.resets);
+    ensure counter.value > old(counter.value);
+    ensure owner == counter.owner;
+}
+
+instruction reset(counter: mut Counter, owner: signer) {
+    require owner == counter.owner;
+    counter.value = 0;
+    counter.resets = counter.resets + 1;
+    ensure counter.value == 0;
+    ensure counter.resets == old(counter.resets) + 1;
+    ensure owner == counter.owner;
+}
