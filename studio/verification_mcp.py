@@ -29,8 +29,12 @@ ARTIFACTS = {
     "agent-constitution-m0": ("agent-kit", "research/agent-kit/Constitution.lean", "theorem source; kernel check not run"),
     "agent-constitution-m1": ("agent-kit", "research/agent-kit/ConstitutionM1.lean", "theorem source; kernel check not run"),
     "agent-evidence": ("agent-kit", "research/agent-kit/m1-evidence.json", "recorded local agent-kit evidence"),
+    "crust402-model": ("payments", "research/crust402/Crust402.lean", "theorem source about a payment model; kernel check not run"),
+    "crust402-runs": ("payments", "research/crust402/receipt.json", "test only; simulator and Lean model compared, no payment"),
+    "crust402-index": ("payments", "research/crust402/evidence.json", "test only; list of x402 evidence with what was not run"),
+    "x402-release": ("payments", "native/receipts/x402-release.json", "recorded scoped release program proof and local replay; not deployed"),
 }
-COMPONENTS = ("verification", "perps", "amm", "validator", "lean-client", "agent-kit")
+COMPONENTS = ("verification", "perps", "amm", "validator", "lean-client", "agent-kit", "payments")
 
 
 def artifact(artifact_id):
