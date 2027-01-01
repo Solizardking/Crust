@@ -739,6 +739,53 @@ class CodexP2Findings(unittest.TestCase):
         r = run(events, led=ledger())
         self.assertEqual({rec["slot_id"] for rec in r["log"]}, {"STK-03"})
 
+    # #707 discussion_r5061301499: reviews submitted before --since but edited afterwards
+    def _edited_review_fixture(self):
+        def review(rid, body, submitted, state="COMMENTED"):
+            return {"id": rid, "user": {"login": "miretti67", "id": 319890584, "type": "User"},
+                    "author_association": "NONE", "state": state, "submitted_at": submitted,
+                    "body": body, "commit_id": "d" * 40,
+                    "html_url": f"https://github.com/{REPO}/pull/631#pullrequestreview-{rid}"}
+        pulls = [{"number": 631, "updated_at": "2026-12-26T15:20:00Z", "head": {"sha": "d" * 40}},
+                 {"number": 600, "updated_at": "2026-12-20T00:00:00Z", "head": {"sha": "e" * 40}}]
+        kw = dict(bodies={631: "STK-03 delivery. refs #549"}, pr_numbers={631})
+        before = FakeGitHub(pulls=pulls, reviews={631: [
+            review(3, "Status update: rebased and replayed.", "2026-12-25T10:00:00Z"),
+            review(5, "Earlier note on the receipt.", "2026-12-25T11:00:00Z"),
+        ]}, **kw)
+        # Review 3 was submitted before --since, then edited to withdraw; the PR's
+        # updated_at moved into the window. Review 5 is unchanged. Review 6 is pending.
+        after = FakeGitHub(pulls=pulls, reviews={631: [
+            review(3, "I withdraw my submission for this slot.", "2026-12-25T10:00:00Z"),
+            review(5, "Earlier note on the receipt.", "2026-12-25T11:00:00Z"),
+            review(6, "draft", None, state="PENDING"),
+        ]}, **kw)
+        return before, after
+
+    def test_22_incremental_fetch_keeps_review_edited_after_since(self):
+        _, after = self._edited_review_fixture()
+        events = with_fake_gh(after, lambda: cw.fetch_events(REPO, "2026-12-26T14:00:00Z"))
+        ids = sorted(e["comment_id"] for e in events if e["kind"] == "review")
+        self.assertEqual(ids, [3, 5])  # edited older review kept; pending review skipped
+        self.assertFalse(any("/pulls/600/reviews" in c for c in after.calls))
+        edited = [e for e in events if e["comment_id"] == 3][0]
+        # First observation (never processed before): routed by its current body.
+        self.assertEqual(classes(run(events)), ["withdrawal", "delivery_or_status"])
+        self.assertEqual(edited["kind"], "review")
+
+    def test_22b_edited_older_review_detected_by_body_hash_unchanged_one_deduped(self):
+        before, after = self._edited_review_fixture()
+        first = with_fake_gh(before, lambda: cw.fetch_events(REPO, None))
+        r1 = run(first)
+        self.assertEqual(classes(r1), ["delivery_or_status", "delivery_or_status"])
+        second = with_fake_gh(after, lambda: cw.fetch_events(REPO, "2026-12-26T14:00:00Z"))
+        r2 = run(second, state=r1["state"])
+        by_id = {rec["event_id"]: rec["classification"] for rec in r2["log"]}
+        self.assertEqual(by_id[cw.event_key({"repo": REPO, "kind": "review", "comment_id": 3})], "withdrawal")
+        self.assertEqual(by_id[cw.event_key({"repo": REPO, "kind": "review", "comment_id": 5})],
+                         "duplicate_delivery")
+        self.assertEqual(len(r2["owner_items"]), 1)
+
     def test_21_post_and_publish_still_refused(self):
         for flag in ("--post", "--publish"):
             with redirect_stderr(io.StringIO()):

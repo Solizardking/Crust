@@ -797,9 +797,12 @@ def fetch_events(repo: str, since: str | None, max_pages: int | None = None) -> 
             for rv in gh_get_list(f"repos/{repo}/pulls/{n}/reviews", max_pages):
                 if rv.get("state") == "PENDING" or not rv.get("submitted_at"):
                     continue
-                sub = parse_time(rv.get("submitted_at"))
-                if since_t is not None and sub is not None and sub < since_t:
-                    continue
+                # Do not filter by submitted_at: GitHub lets a reviewer edit a
+                # review summary after submission, and submitted_at does not
+                # change, so an older review edited inside the window would be
+                # dropped even though its PR passed the updated_at filter.
+                # Include every submitted review of each selected updated PR;
+                # the body-hash dedup in classify() skips unchanged ones.
                 raw_reviews.append((n, rv))
         if sep_done or len(pulls) < 100:
             break
