@@ -1,0 +1,314 @@
+{
+  "negative_controls": [
+    {
+      "case": "neg_init_zero_price",
+      "reason": "initial price must be positive",
+      "refused": true
+    },
+    {
+      "case": "neg_update_unauthorized",
+      "reason": "unauthorized oracle update",
+      "refused": true
+    },
+    {
+      "case": "neg_deposit_non_positive",
+      "reason": "deposit amount must be positive",
+      "refused": true
+    },
+    {
+      "case": "neg_position_insufficient_margin",
+      "reason": "insufficient initial margin: required=59493092",
+      "refused": true
+    },
+    {
+      "case": "neg_position_stale_oracle",
+      "reason": "stale oracle: slot=33, oracle_slot=2",
+      "refused": true
+    },
+    {
+      "case": "neg_closure_open_interest_or_vault",
+      "reason": "closed market has non-zero open positions",
+      "refused": true
+    },
+    {
+      "case": "neg_post_closure_deposit",
+      "reason": "market is closed",
+      "refused": true
+    }
+  ],
+  "pinned_upstream": {
+    "base_commit": "98ccebb56",
+    "bounty_issue": 1202,
+    "m14_fixture": {
+      "genesis_hash": "6RXq32uCupnpPhrqgQYHZrcnYXDk3XCtLu4mMGrs98db",
+      "initial_price_e6": 59615628,
+      "initial_slot": 1,
+      "market_group_address": "5sAHJgXjaUPK3X1YQWV9x2ZvaS9VVaS3ENzFCNE8nzDu",
+      "percolator_program_id": "5oEzAP4izB65uRm2yDAEf9oALGwHpWkDfyKb8zBY3euC",
+      "portfolio_address": "5zzsbHTkm4ymKhWZH78zXn7T4kZtqhogMCKZK8KLHesK",
+      "sol_usd_fixture_address": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+      "wrapper_elf_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d"
+    },
+    "master_issue": 1197,
+    "repo": "Solizardking/Crust",
+    "source_prs": [
+      1144,
+      1195,
+      1196
+    ]
+  },
+  "schema_version": "po-life-01/v1",
+  "scope": "offline_synthetic_fixture_only",
+  "stages": [
+    {
+      "action": "Initialize local fixture market from M14 baseline (59.615628 USD)",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 0,
+        "vault_balance_e6": 0,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "b55182b5f716f3137c117b8f1dd7e530c5e1adb82086f5bf7fdfb8b327049699",
+      "pre_sha256": null,
+      "stage": "init",
+      "state": {
+        "accounts": {},
+        "authority": "fixture_keeper_auth",
+        "closed": false,
+        "cum_funding_e6": 0,
+        "oracle_price_e6": 59615628,
+        "oracle_slot": 1,
+        "slot": 1,
+        "stage": "init",
+        "vault_balance_e6": 0
+      }
+    },
+    {
+      "action": "Refresh oracle slot 1 -> 2, price 59.615628 -> 59.493092 USD",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 0,
+        "vault_balance_e6": 0,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "b07a7d610a699102bda16d5af046292635471c4ca3d85605a867307aa4bd1dd4",
+      "pre_sha256": "b55182b5f716f3137c117b8f1dd7e530c5e1adb82086f5bf7fdfb8b327049699",
+      "stage": "updates",
+      "state": {
+        "accounts": {},
+        "authority": "fixture_keeper_auth",
+        "closed": false,
+        "cum_funding_e6": 0,
+        "oracle_price_e6": 59493092,
+        "oracle_slot": 2,
+        "slot": 2,
+        "stage": "updates",
+        "vault_balance_e6": 0
+      }
+    },
+    {
+      "action": "Deposit 20.000000 USDC-e6 each for alice and bob",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 40000000,
+        "vault_balance_e6": 40000000,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "ed6607a7e0936c088b238eaa51ea540ffabdf5d872cb4ad5c72ac3c1d208e8cc",
+      "pre_sha256": "b07a7d610a699102bda16d5af046292635471c4ca3d85605a867307aa4bd1dd4",
+      "stage": "deposits",
+      "state": {
+        "accounts": {
+          "fixture_trader_alice": {
+            "collateral_e6": 20000000,
+            "entry_price_e6": 0,
+            "last_funding_idx_e6": 0,
+            "position_qty_e6": 0,
+            "realized_pnl_e6": 0
+          },
+          "fixture_trader_bob": {
+            "collateral_e6": 20000000,
+            "entry_price_e6": 0,
+            "last_funding_idx_e6": 0,
+            "position_qty_e6": 0,
+            "realized_pnl_e6": 0
+          }
+        },
+        "authority": "fixture_keeper_auth",
+        "closed": false,
+        "cum_funding_e6": 0,
+        "oracle_price_e6": 59493092,
+        "oracle_slot": 2,
+        "slot": 2,
+        "stage": "deposits",
+        "vault_balance_e6": 40000000
+      }
+    },
+    {
+      "action": "Match 2.000000 unit long(alice)/short(bob) at 59.493092",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 40000000,
+        "vault_balance_e6": 40000000,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "7aed612fca09175dc64e870dafa203ac5bf769eca5664ff39b640d29760fb70e",
+      "pre_sha256": "ed6607a7e0936c088b238eaa51ea540ffabdf5d872cb4ad5c72ac3c1d208e8cc",
+      "stage": "positions",
+      "state": {
+        "accounts": {
+          "fixture_trader_alice": {
+            "collateral_e6": 20000000,
+            "entry_price_e6": 59493092,
+            "last_funding_idx_e6": 0,
+            "position_qty_e6": 2000000,
+            "realized_pnl_e6": 0
+          },
+          "fixture_trader_bob": {
+            "collateral_e6": 20000000,
+            "entry_price_e6": 59493092,
+            "last_funding_idx_e6": 0,
+            "position_qty_e6": -2000000,
+            "realized_pnl_e6": 0
+          }
+        },
+        "authority": "fixture_keeper_auth",
+        "closed": false,
+        "cum_funding_e6": 0,
+        "oracle_price_e6": 59493092,
+        "oracle_slot": 2,
+        "slot": 2,
+        "stage": "positions",
+        "vault_balance_e6": 40000000
+      }
+    },
+    {
+      "action": "Apply 0.050000/unit zero-sum funding at slot 10",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 40000000,
+        "vault_balance_e6": 40000000,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "0b37bb67867e6534bd85f9a349b292aa90f35df8dd68921fbf39ea7b378c59d1",
+      "pre_sha256": "7aed612fca09175dc64e870dafa203ac5bf769eca5664ff39b640d29760fb70e",
+      "stage": "funding",
+      "state": {
+        "accounts": {
+          "fixture_trader_alice": {
+            "collateral_e6": 19900000,
+            "entry_price_e6": 59493092,
+            "last_funding_idx_e6": 50000,
+            "position_qty_e6": 2000000,
+            "realized_pnl_e6": -100000
+          },
+          "fixture_trader_bob": {
+            "collateral_e6": 20100000,
+            "entry_price_e6": 59493092,
+            "last_funding_idx_e6": 50000,
+            "position_qty_e6": -2000000,
+            "realized_pnl_e6": 100000
+          }
+        },
+        "authority": "fixture_keeper_auth",
+        "closed": false,
+        "cum_funding_e6": 50000,
+        "oracle_price_e6": 59493092,
+        "oracle_slot": 2,
+        "slot": 10,
+        "stage": "funding",
+        "vault_balance_e6": 40000000
+      }
+    },
+    {
+      "action": "Settle at 60.493092 (+1.00/unit) and withdraw all collateral",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 0,
+        "vault_balance_e6": 0,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "06fb77ed7cf4d4e067e411c59e59415bf2bb960e50ca5e25d1210d78feebd449",
+      "pre_sha256": "0b37bb67867e6534bd85f9a349b292aa90f35df8dd68921fbf39ea7b378c59d1",
+      "stage": "settlement",
+      "state": {
+        "accounts": {
+          "fixture_trader_alice": {
+            "collateral_e6": 0,
+            "entry_price_e6": 0,
+            "last_funding_idx_e6": 50000,
+            "position_qty_e6": 0,
+            "realized_pnl_e6": 1900000
+          },
+          "fixture_trader_bob": {
+            "collateral_e6": 0,
+            "entry_price_e6": 0,
+            "last_funding_idx_e6": 50000,
+            "position_qty_e6": 0,
+            "realized_pnl_e6": -1900000
+          }
+        },
+        "authority": "fixture_keeper_auth",
+        "closed": false,
+        "cum_funding_e6": 50000,
+        "oracle_price_e6": 60493092,
+        "oracle_slot": 10,
+        "slot": 10,
+        "stage": "settlement",
+        "vault_balance_e6": 0
+      }
+    },
+    {
+      "action": "Close settled market with zero open interest and zero vault balance",
+      "invariants": {
+        "net_position_zero_sum": true,
+        "net_qty_e6": 0,
+        "non_negative_collaterals": true,
+        "total_collateral_e6": 0,
+        "vault_balance_e6": 0,
+        "vault_equals_sum_collateral": true
+      },
+      "post_sha256": "198e9fae92e06d68c1a289ed1f550691b101031a45a7baa7e06b286da10afc11",
+      "pre_sha256": "06fb77ed7cf4d4e067e411c59e59415bf2bb960e50ca5e25d1210d78feebd449",
+      "stage": "closure",
+      "state": {
+        "accounts": {
+          "fixture_trader_alice": {
+            "collateral_e6": 0,
+            "entry_price_e6": 0,
+            "last_funding_idx_e6": 50000,
+            "position_qty_e6": 0,
+            "realized_pnl_e6": 1900000
+          },
+          "fixture_trader_bob": {
+            "collateral_e6": 0,
+            "entry_price_e6": 0,
+            "last_funding_idx_e6": 50000,
+            "position_qty_e6": 0,
+            "realized_pnl_e6": -1900000
+          }
+        },
+        "authority": "fixture_keeper_auth",
+        "closed": true,
+        "cum_funding_e6": 50000,
+        "oracle_price_e6": 60493092,
+        "oracle_slot": 10,
+        "slot": 10,
+        "stage": "closure",
+        "vault_balance_e6": 0
+      }
+    }
+  ]
+}
