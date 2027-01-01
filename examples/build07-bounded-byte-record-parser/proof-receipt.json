@@ -1,0 +1,80 @@
+{
+  "slot": "BUILD-07",
+  "issue": 731,
+  "kind": "z3 proof receipt for the transcribed native record-state model",
+  "scope": "Integer transcription of the .crust requires, ensures and invariants. Values inside the stated bounds stay far below 2^64, so u64 wraparound is out of scope. Not the Crust compiler's proof over compiled bytes; no deployment was run.",
+  "z3_version": "4.13.0",
+  "z3_solver_pin": "z3-solver==4.13.0.0",
+  "source": "bounded_byte_record_parser.crust",
+  "source_sha256": "0d8f532e447fc090d488e2f47b2e8f1b92cf0d6fd7479df74feb6adda0c1e1ea",
+  "rules": [
+    {
+      "rule": "open: fresh stream satisfies both invariants",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "c36cdd6fb14a936010d164943b809dff82e6d3319514980b1b6bc608a7b2abb7"
+    },
+    {
+      "rule": "accept_record: records_seen stays <= 64",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "6440040306922cc1e14b24d20687be11d2cf7e33ab6d67a03f27344286ce6e80"
+    },
+    {
+      "rule": "accept_record: bytes_seen stays <= 16384",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "7da84cf7448dbc4c95fd18979561965f7f25d2e2dbfed57879cbfd7a0a2af6ff"
+    },
+    {
+      "rule": "accept_record: state advances by exactly one record",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "aea201bd5b33a920f6dac7fdf9cd1fd25a065438c4ad8a3ddb1757b585dfbe62"
+    },
+    {
+      "rule": "accept_record: header sum is a value real bytes produce",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "485dfc96cf04eba43ced5a8352805e77fec53353f6fdd753216e84ad902d9224"
+    },
+    {
+      "rule": "accept_record: payload sum fits the payload length",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "09d30c53608be06c52599009cdbec6e20a0353fdd223a6f5048580f876d21f1a"
+    },
+    {
+      "rule": "accept_record: impossible header sum 65536 is refused",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "80f8c5b509326dfc51e5d7a01824cf4afdf8cd59ced4618be825b0b07c7fdbe1"
+    },
+    {
+      "rule": "accept_record: 65th record is refused",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "a04b82f3669ea62de5176affccbac4a2da0c8202a04a9a9b922eb8920c6a8193"
+    },
+    {
+      "rule": "accept_record: record past the byte cap is refused",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "032db1cb3b4fd7209bf6168c2a474c6371a0af53766c488bc95f61c390ce46da"
+    },
+    {
+      "rule": "reject_record: invariants hold, only the count moves",
+      "result": "unsat",
+      "expected": "unsat",
+      "smt2_sha256": "711fb857c4de147ff08a3d5a32ec313f48366a4e99c183fe8b405d1b171d7ebd"
+    },
+    {
+      "rule": "control: without the checksum bound, header sum 65536 passes the modulo check (must be sat)",
+      "result": "sat",
+      "expected": "sat",
+      "smt2_sha256": "badf6aa62057b096f9bcf165c56c4724cf0907b348dbd2078d7d163ddc04d65b"
+    }
+  ],
+  "proved": 10,
+  "controls_caught": 1
+}

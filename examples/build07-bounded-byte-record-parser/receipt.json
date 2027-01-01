@@ -1,0 +1,16 @@
+{
+  "slot": "BUILD-07",
+  "issue": 731,
+  "python": "3.12.3",
+  "sha256": {
+    "README.md": "efc22d01181b4178113fd93de4a01f30c56b97f0b799bbb32bad7332b03915fb",
+    "bounded_byte_record_parser.crust": "0d8f532e447fc090d488e2f47b2e8f1b92cf0d6fd7479df74feb6adda0c1e1ea",
+    "reference.py": "8b5bcf61d528a7612da069ff479a9f8f002e0239d60fd7831fbd0b32f03794d3",
+    "fixtures.json": "a014731bfa8f0186db21fb248ade01dff548f04a09c0a469cb72f707b4dbfe9c",
+    "expected-results.txt": "5a1a4048dffa41506ed1dea0c7a39170f3d4b35378d5adb8477b603cc1bfa163",
+    "check.py": "a18a972db561e8aada3734d84c6299f71595694607d89e0316d7d7022cc22267",
+    "model_compare.py": "5db443958703343cd632e0d6c22ea5e4d955ea5e80395eceb83f488fc1e62783",
+    "prove.py": "de6582ef716e4f5572fab8eb773bd35f17bb16726b979e04caa81d9d95212b3c",
+    "proof-receipt.json": "1dd62dcec36c126cfe85cf8b62ced0a93dc2469ccb97d638c80b2ddd4239f1a2"
+  }
+}

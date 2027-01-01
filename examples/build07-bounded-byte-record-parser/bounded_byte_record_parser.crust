@@ -1,0 +1,77 @@
+// BUILD-07: a bounded byte-record parser model for invented local records.
+//
+// Record layout (8-byte header, then payload):
+//   magic "CR", version 1, tag 1..8, payload length (little-endian,
+//   at most 256), checksum (little-endian sum of the first six header
+//   bytes plus the payload, modulo 65536).
+//
+// A stream holds at most 64 records and at most 16384 bytes in total.
+// This program models the parser state and its accept/reject rules:
+// a record is accepted only when every header field is in bounds and
+// the checksum matches, and a refused record changes nothing. The
+// byte-level reference implementation and fixtures live next to this
+// file in reference.py; the two were written from the same plan.
+//
+// Strictly local and fictional: no funds, wallets, signing,
+// broadcasts, live APIs, or deployment.
+program bounded_byte_record_parser;
+
+account Parser {
+    records_seen: u64,
+    bytes_seen: u64,
+    rejected: u64,
+
+    always records_seen <= 64;
+    always bytes_seen <= 16384;
+}
+
+// Start a fresh stream.
+instruction open(parser: new Parser) {
+    ensure parser.records_seen == 0;
+    ensure parser.bytes_seen == 0;
+    ensure parser.rejected == 0;
+}
+
+// Accept one record. magic is the two header bytes packed as
+// first * 256 + second, so "CR" is 67 * 256 + 82 = 17234.
+// header_checksum is the sum of the first six header bytes and
+// payload_checksum the sum of the payload bytes; together, modulo
+// 65536, they must equal the stored checksum.
+instruction accept_record(parser: mut Parser, magic: u64, version: u64,
+                          tag: u64, payload_len: u64,
+                          header_checksum: u64, payload_checksum: u64,
+                          stored_checksum: u64) {
+    require magic == 17234;
+    require version == 1;
+    require tag >= 1;
+    require tag <= 8;
+    require payload_len <= 256;
+    require parser.records_seen < 64;
+    require parser.bytes_seen + 8 + payload_len <= 16384;
+    // Bound the checksum summaries to values real bytes can produce,
+    // so an impossible sum cannot satisfy the modulo comparison.
+    // Header bytes 0..5 are 67, 82, 1, tag, and the two length
+    // bytes, so their sum is exactly 150 + tag + low + high.
+    require header_checksum
+        == 150 + tag + payload_len % 256 + payload_len / 256;
+    require payload_checksum <= 255 * payload_len;
+    require stored_checksum <= 65535;
+    require (header_checksum + payload_checksum) % 65536
+        == stored_checksum;
+    parser.records_seen = parser.records_seen + 1;
+    parser.bytes_seen = parser.bytes_seen + 8 + payload_len;
+    ensure parser.records_seen == old(parser.records_seen) + 1;
+    ensure parser.bytes_seen
+        == old(parser.bytes_seen) + 8 + payload_len;
+    ensure parser.rejected == old(parser.rejected);
+}
+
+// Count one refused record. The stream position does not move, so a
+// malformed, truncated, or oversized record can never be skipped
+// silently; the caller stops at the first refusal.
+instruction reject_record(parser: mut Parser) {
+    parser.rejected = parser.rejected + 1;
+    ensure parser.records_seen == old(parser.records_seen);
+    ensure parser.bytes_seen == old(parser.bytes_seen);
+    ensure parser.rejected == old(parser.rejected) + 1;
+}

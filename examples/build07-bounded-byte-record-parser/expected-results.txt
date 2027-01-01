@@ -1,0 +1,22 @@
+BUILD-07 expected results (stated separately from observed output)
+
+empty_stream: accept []
+one_record: accept [(1, 5)]
+empty_payload: accept [(8, 0)]
+max_payload_256: accept [(3, 256)]
+multi_record: accept [(1, 5), (8, 0), (3, 256)]
+max_records_64: accept [(2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0), (2, 0)]
+truncated_header_1: reject truncated_header
+truncated_header_7: reject truncated_header
+trailing_garbage: reject truncated_header
+bad_magic: reject bad_magic
+bad_version_0: reject bad_version
+bad_version_2: reject bad_version
+bad_tag_0: reject bad_tag
+bad_tag_9: reject bad_tag
+payload_257: reject payload_too_large
+payload_len_ffff: reject payload_too_large
+truncated_payload: reject truncated_payload
+bad_checksum: reject bad_checksum
+too_many_records_65: reject too_many_records
+total_too_large: reject total_too_large
