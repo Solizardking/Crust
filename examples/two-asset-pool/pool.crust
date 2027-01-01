@@ -1,0 +1,156 @@
+// BUILD-08 — Two-asset pool accounting teaching model (native .crust).
+//
+// Fictional, offline, synthetic amounts only. No deployed protocol, no real
+// funds, no wallet, no signing, no live API. This is an accounting model for
+// teaching: reserve/share records, deposit/withdraw/swap accounting, checked
+// u64 arithmetic, floor rounding, and conservation invariants.
+//
+// State is passed explicitly (the function layer has no records):
+//   reserve_a, reserve_b  — pool reserves of fictional assets A and B
+//   total_shares          — LP shares outstanding
+//
+// Rounding rule everywhere: floor, in the pool's favour. The remainder stays
+// in the reserves, so existing holders are never diluted by rounding and a
+// deposit-then-withdraw round trip can never return more than was deposited.
+// All arithmetic is checked u64: overflow, underflow and division by zero
+// trap instead of wrapping. The *_valid predicates state the preconditions
+// under which the accounting functions are meant to be called; callers check
+// them first and reject otherwise (fail closed).
+
+// True iff a * b fits in u64 (no overflow trap).
+fn mul_fits(a: u64, b: u64) -> bool {
+    if a == 0 { true } else { b <= U64_MAX / a }
+}
+
+// True iff a + b fits in u64.
+fn add_fits(a: u64, b: u64) -> bool {
+    a <= U64_MAX - b
+}
+
+// Constant-product invariant value k = reserve_a * reserve_b (checked).
+fn invariant_k(reserve_a: u64, reserve_b: u64) -> u64 {
+    reserve_a * reserve_b
+}
+
+// A pool state is well-formed when reserves and shares agree: an empty pool
+// has no shares and no reserves; a live pool has both reserves and shares.
+fn state_valid(reserve_a: u64, reserve_b: u64, total_shares: u64) -> bool {
+    if total_shares == 0 {
+        reserve_a == 0 && reserve_b == 0
+    } else {
+        reserve_a > 0 && reserve_b > 0
+    }
+}
+
+// Shares minted for depositing deposit_a of asset A (with the matching
+// asset-B side handled by deposit_b_required below).
+// Genesis deposit (total_shares == 0) mints 1 share per unit of A.
+// Later deposits mint floor(deposit_a * total_shares / reserve_a).
+fn deposit_shares(reserve_a: u64, total_shares: u64, deposit_a: u64) -> u64 {
+    if total_shares == 0 {
+        deposit_a
+    } else {
+        deposit_a * total_shares / reserve_a
+    }
+}
+
+// Asset B that must accompany a deposit of deposit_a to keep the reserve
+// ratio: floor(deposit_a * reserve_b / reserve_a). Genesis: caller-chosen,
+// modelled as deposit_a (1:1 fictional opening ratio).
+fn deposit_b_required(reserve_a: u64, reserve_b: u64, total_shares: u64, deposit_a: u64) -> u64 {
+    if total_shares == 0 {
+        deposit_a
+    } else {
+        deposit_a * reserve_b / reserve_a
+    }
+}
+
+// A deposit is acceptable when the state is well-formed, the amount is
+// positive, the share computation cannot overflow, and it mints at least
+// one share (dust deposits that would mint zero are rejected, not taken).
+fn deposit_valid(reserve_a: u64, reserve_b: u64, total_shares: u64, deposit_a: u64) -> bool {
+    state_valid(reserve_a, reserve_b, total_shares)
+        && deposit_a > 0
+        && mul_fits(deposit_a, total_shares)
+        && mul_fits(deposit_a, reserve_b)
+        && add_fits(reserve_a, deposit_a)
+        && deposit_shares(reserve_a, total_shares, deposit_a) > 0
+}
+
+// Asset A paid out for burning `shares`: floor(shares * reserve_a / total).
+// Full exit (shares == total_shares) returns exactly reserve_a.
+fn withdraw_a(reserve_a: u64, total_shares: u64, shares: u64) -> u64 {
+    shares * reserve_a / total_shares
+}
+
+// Asset B paid out for burning `shares`: floor(shares * reserve_b / total).
+fn withdraw_b(reserve_b: u64, total_shares: u64, shares: u64) -> u64 {
+    shares * reserve_b / total_shares
+}
+
+// A withdrawal is acceptable when shares are positive, do not exceed the
+// total, the payout computations cannot overflow, and a partial withdrawal
+// pays out at least one unit of each asset (no zero-payout burns).
+fn withdraw_valid(reserve_a: u64, reserve_b: u64, total_shares: u64, shares: u64) -> bool {
+    state_valid(reserve_a, reserve_b, total_shares)
+        && shares > 0
+        && shares <= total_shares
+        && mul_fits(shares, reserve_a)
+        && mul_fits(shares, reserve_b)
+        && withdraw_a(reserve_a, total_shares, shares) > 0
+        && withdraw_b(reserve_b, total_shares, shares) > 0
+}
+
+// Input amount after the swap fee: floor(amount_in * (10000 - fee_bps) / 10000).
+// The fee portion stays in the reserves, which is what makes k grow.
+fn amount_after_fee(amount_in: u64, fee_bps: u64) -> u64 {
+    amount_in * (10000 - fee_bps) / 10000
+}
+
+// Constant-product swap output for paying amount_in of the input asset:
+//   out = floor(reserve_out * in_after_fee / (reserve_in + in_after_fee))
+// Floor rounding keeps the remainder in the pool, so k never decreases and
+// out is always strictly less than reserve_out (the pool cannot be drained
+// by a single swap).
+fn swap_out(reserve_in: u64, reserve_out: u64, amount_in: u64, fee_bps: u64) -> u64 {
+    let net: u64 = amount_after_fee(amount_in, fee_bps);
+    reserve_out * net / (reserve_in + net)
+}
+
+// A swap is acceptable when reserves are live, the input is positive, the
+// fee is at most 100%, no intermediate can overflow, and the output is at
+// least one unit and strictly below the output reserve.
+fn swap_valid(reserve_in: u64, reserve_out: u64, amount_in: u64, fee_bps: u64) -> bool {
+    reserve_in > 0
+        && reserve_out > 0
+        && amount_in > 0
+        && fee_bps <= 10000
+        && mul_fits(amount_in, 10000)
+        && mul_fits(reserve_out, amount_in)
+        && add_fits(reserve_in, amount_in)
+        && swap_out(reserve_in, reserve_out, amount_in, fee_bps) > 0
+        && swap_out(reserve_in, reserve_out, amount_in, fee_bps) < reserve_out
+}
+
+// Conservation check: k after a transition is at least k before it.
+// Cross-multiplied in checked u64; callers ensure both products fit
+// (mul_fits on each side) before relying on the result.
+fn k_not_decreasing(old_a: u64, old_b: u64, new_a: u64, new_b: u64) -> bool {
+    new_a * new_b >= old_a * old_b
+}
+
+// Non-dilution check for a deposit, cross-multiplied to avoid fractions:
+// existing holders' asset-A per share does not fall, i.e.
+//   (reserve_a + deposit_a) / (total_shares + minted) >= reserve_a / total_shares
+// Precondition: total_shares > 0 and both products fit in u64.
+fn deposit_not_diluting(reserve_a: u64, total_shares: u64, deposit_a: u64, minted: u64) -> bool {
+    (reserve_a + deposit_a) * total_shares >= reserve_a * (total_shares + minted)
+}
+
+// Non-dilution check for a partial withdrawal: remaining holders' asset-A
+// per share does not fall, i.e.
+//   (reserve_a - paid_a) / (total_shares - shares) >= reserve_a / total_shares
+// Precondition: 0 < shares < total_shares and both products fit in u64.
+fn withdraw_not_diluting(reserve_a: u64, total_shares: u64, shares: u64, paid_a: u64) -> bool {
+    (reserve_a - paid_a) * total_shares >= reserve_a * (total_shares - shares)
+}
