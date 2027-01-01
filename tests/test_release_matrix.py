@@ -1,0 +1,59 @@
+import copy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release/matrix"))
+import matrix  # noqa: E402
+
+DATA = json.loads((matrix.HERE / "matrix.json").read_text())
+
+
+class Matrix(unittest.TestCase):
+    def setUp(self):
+        self.data = copy.deepcopy(DATA)
+        self.row = self.data["tracks"][0]
+
+    def found(self, read=lambda commit, file: b""):
+        return [f for f in matrix.faults(self.data, read) if "another sha256" not in f]
+
+    def test_the_page_is_made_from_the_data(self):
+        self.assertEqual((matrix.HERE / "README.md").read_text(), matrix.page(DATA))
+
+    def test_every_field_is_there(self):
+        self.assertEqual(self.found(), [])
+        self.row["blocker"] = ""
+        self.assertEqual(len(self.found()), 1)
+
+    def test_nothing_is_ready_for_real_use(self):
+        self.assertNotIn("GO", {r["real"] for r in DATA["tracks"]})
+        self.row["real"] = "GO"
+        self.assertIn("somebody else", self.found()[0])
+        self.row["real"] = "READY"
+        self.assertEqual(len(self.found()), 1)
+
+    def test_a_changed_or_missing_receipt_is_noticed(self):
+        one = {"numbers": {}, "tracks": [{**self.row, "pins": self.row["pins"][:1]}]}
+        self.assertIn("another sha256", matrix.faults(one, lambda *_: b"changed")[0])
+        self.assertIn("is not in", matrix.faults(one, lambda *_: None)[0])
+
+    def test_a_number_that_the_receipt_does_not_say_is_noticed(self):
+        pin = {**self.row["pins"][0], "file": "r.json", "sha256": matrix.hashlib.sha256(b'{"a": [{"b": 2}]}').hexdigest()}
+        one = {"tracks": [{**self.row, "pins": [pin]}], "numbers": {"r.json": {"a.0.b": 2}}}
+        read = lambda *_: b'{"a": [{"b": 2}]}'
+        self.assertEqual(matrix.faults(one, read), [])
+        for path in ("a.0.b", "a.1.b", "c"):
+            one["numbers"] = {"r.json": {path: 3}}
+            self.assertEqual(len(matrix.faults(one, read)), 1, path)
+
+    def test_the_validator_page_shows_the_numbers_that_are_checked(self):
+        text = (matrix.HERE / "validator.md").read_text()
+        for file, numbers in DATA["numbers"].items():
+            for path, right in numbers.items() if file.startswith("research/cv17/") else ():
+                if right and right is not True:
+                    self.assertIn(f"{right:,}", text, f"{file} {path}")
+
+
+if __name__ == "__main__":
+    unittest.main()

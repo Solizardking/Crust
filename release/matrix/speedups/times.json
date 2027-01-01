@@ -1,0 +1,208 @@
+{
+ "machine": "x86_64, 4 cores, one pinned core, nothing else of ours running",
+ "python": "3.13.18",
+ "z3": "5.5.0",
+ "old": "main 1b43b79427ae4cd02219707df2546585517fdd97",
+ "new": {
+  "optimize, compile": "#1263 0940910406e43613b7ce4c5643a6a74fcb561094 on that main",
+  "prove": "#1313 0a9e89e02bcd88c51c9e6f2c7b2d778c5ae97588 on that main"
+ },
+ "rows": [
+  {
+   "what": "optimize",
+   "program": "launchpad.crust",
+   "old_cpu_seconds": [
+    4.8656,
+    5.057,
+    5.295,
+    4.867,
+    4.8124
+   ],
+   "new_cpu_seconds": [
+    2.8142,
+    2.8257,
+    2.8036,
+    2.7864,
+    2.7961
+   ],
+   "times_faster": 1.74,
+   "same_answer": true
+  },
+  {
+   "what": "optimize",
+   "program": "token_escrow.crust",
+   "old_cpu_seconds": [
+    0.0025,
+    0.0025,
+    0.0026,
+    0.0024,
+    0.0025
+   ],
+   "new_cpu_seconds": [
+    0.0026,
+    0.0024,
+    0.0026,
+    0.0025,
+    0.0025
+   ],
+   "times_faster": 1.0,
+   "same_answer": true
+  },
+  {
+   "what": "optimize",
+   "program": "piggy_bank.crust",
+   "old_cpu_seconds": [
+    0.0007,
+    0.0007,
+    0.0008,
+    0.0009,
+    0.0008
+   ],
+   "new_cpu_seconds": [
+    0.0008,
+    0.0009,
+    0.0008,
+    0.0008,
+    0.001
+   ],
+   "times_faster": 1.0,
+   "same_answer": true
+  },
+  {
+   "what": "compile",
+   "program": "launchpad.crust",
+   "old_cpu_seconds": [
+    0.016,
+    0.0156,
+    0.0158,
+    0.0157,
+    0.0163
+   ],
+   "new_cpu_seconds": [
+    0.0157,
+    0.0163,
+    0.0156,
+    0.0158,
+    0.0164
+   ],
+   "times_faster": 1.0,
+   "same_answer": true
+  },
+  {
+   "what": "prove",
+   "program": "piggy_bank.crust",
+   "old_cpu_seconds": [
+    0.2052,
+    0.2058,
+    0.2006,
+    0.2094,
+    0.2081
+   ],
+   "new_cpu_seconds": [
+    0.1404,
+    0.1425,
+    0.1418,
+    0.1386,
+    0.1419
+   ],
+   "times_faster": 1.45,
+   "same_answer": true
+  },
+  {
+   "what": "prove",
+   "program": "agent_budget.crust",
+   "old_cpu_seconds": [
+    0.9568,
+    0.9504,
+    0.9352,
+    0.9376,
+    0.9543
+   ],
+   "new_cpu_seconds": [
+    0.6127,
+    0.623,
+    0.615,
+    0.6292,
+    0.6036
+   ],
+   "times_faster": 1.55,
+   "same_answer": true
+  },
+  {
+   "what": "prove",
+   "program": "escrow.crust",
+   "old_cpu_seconds": [
+    3.3972,
+    3.3792,
+    3.3312,
+    3.2896,
+    3.3301
+   ],
+   "new_cpu_seconds": [
+    2.1728,
+    2.2719,
+    2.1581,
+    2.121,
+    2.1773
+   ],
+   "times_faster": 1.53,
+   "same_answer": true
+  },
+  {
+   "what": "prove",
+   "program": "ticket_reservation.crust",
+   "old_cpu_seconds": [
+    1.4827,
+    1.4477,
+    1.5101,
+    1.4829,
+    1.4657
+   ],
+   "new_cpu_seconds": [
+    0.9533,
+    0.9729,
+    1.0197,
+    0.9774,
+    0.9702
+   ],
+   "times_faster": 1.52,
+   "same_answer": true
+  },
+  {
+   "what": "prove",
+   "program": "token_escrow.crust",
+   "old_cpu_seconds": [
+    10.5729,
+    10.7531,
+    10.5301,
+    10.4988,
+    10.5397
+   ],
+   "new_cpu_seconds": [
+    5.9742,
+    5.8811,
+    5.7692,
+    5.7438,
+    5.6764
+   ],
+   "times_faster": 1.83,
+   "same_answer": true
+  },
+  {
+   "what": "prove",
+   "program": "swap_pool.crust",
+   "old_cpu_seconds": [
+    15.3568,
+    15.238,
+    15.2881
+   ],
+   "new_cpu_seconds": [
+    13.8379,
+    13.8822,
+    14.0027
+   ],
+   "times_faster": 1.1,
+   "same_answer": true
+  }
+ ]
+}
