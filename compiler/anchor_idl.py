@@ -408,7 +408,7 @@ def _flatten_accounts(accounts: Any, prefix: str = "") -> list[dict]:
             "isSigner": signer,
             "isWritable": writable,
         }
-        if item.get("optional"):
+        if item.get("optional", item.get("isOptional")):
             entry["optional"] = True
         if item.get("address"):
             entry["address"] = item["address"]

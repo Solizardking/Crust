@@ -118,6 +118,18 @@ class ParseTests(unittest.TestCase):
         self.assertEqual(legacy.accounts[0].size, 24)
         self.assertEqual(legacy.accounts[0].discriminator, account_discriminator("Pool"))
 
+    def test_legacy_optional_accounts_stay_optional(self):
+        manifest = parse_idl({"name": "legacy", "version": "0.1.0", "instructions": [{
+            "name": "swap",
+            "accounts": [
+                {"name": "owner", "isMut": False, "isSigner": True},
+                {"name": "referrer", "isMut": True, "isSigner": False, "isOptional": True},
+            ],
+            "args": [],
+        }]}).to_manifest()
+        accounts = manifest["instructions"][0]["accounts"]
+        self.assertEqual([a.get("optional", False) for a in accounts], [False, True])
+
     def test_mismatched_discriminator_is_rejected(self):
         data = json.loads(MODERN.read_text(encoding="utf-8"))
         data["instructions"][0]["discriminator"] = [0] * 8
