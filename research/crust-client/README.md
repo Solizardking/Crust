@@ -5,6 +5,8 @@ research project. This first slice connects the native Crust compiler, its progr
 proof checker, and the local SDK VM through a deterministic client command.
 It is not a validator, RPC implementation, full ledger replay, or consensus client.
 
+Newest part: [one look at public data](look/README.md). It says for each answer of a server what it is worth, and whether a holder is missing from a list.
+
 ## Five-minute local replay
 
 This path uses only the checked-in synthetic piggy-bank fixture. It does not use a
