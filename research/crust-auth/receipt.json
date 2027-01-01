@@ -1,0 +1,205 @@
+{
+  "cases": 20,
+  "matched": 20,
+  "rows": [
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        false
+      ],
+      "model": "can_view_notes",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        true
+      ],
+      "model": "can_view_notes",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        false
+      ],
+      "model": "can_view_notes",
+      "observed": false
+    },
+    {
+      "expected": true,
+      "inputs": [
+        true,
+        true
+      ],
+      "model": "can_view_notes",
+      "observed": true
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        false,
+        false
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        false,
+        true
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        true,
+        false
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        true,
+        true
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        false,
+        false
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        false,
+        true
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        true,
+        false
+      ],
+      "model": "can_submit_draft",
+      "observed": false
+    },
+    {
+      "expected": true,
+      "inputs": [
+        true,
+        true,
+        true
+      ],
+      "model": "can_submit_draft",
+      "observed": true
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        false,
+        false
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        false,
+        true
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        true,
+        false
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        false,
+        true,
+        true
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        false,
+        false
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        false,
+        true
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": false,
+      "inputs": [
+        true,
+        true,
+        false
+      ],
+      "model": "can_display_award",
+      "observed": false
+    },
+    {
+      "expected": true,
+      "inputs": [
+        true,
+        true,
+        true
+      ],
+      "model": "can_display_award",
+      "observed": true
+    }
+  ],
+  "schema": "crust-auth/teaching-model/v1",
+  "scope": "synthetic boolean truth tables; interpreter only; no real authentication or formal proof",
+  "source_sha256": "2d7a018539332b2e3e2f8ee702af8cb5cd284df26bb89d01b4b99d47d26fa845"
+}
