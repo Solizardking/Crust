@@ -22,6 +22,21 @@ Everything ran with loopback only, with made-up prices and a test key that exist
 
 `receipt.json` has every transaction with its error, fee, compute units, and the digests of the market and portfolio account before and after it.
 
+## Pinned files
+
+There are two ELFs from the same source, and they stay two. Neither hash stands in for the other.
+
+| | Canonical release candidate | Kept as a separate result |
+|---|---|---|
+| Built on | x86-64 | ARM64, on two machines |
+| SHA-256 | `f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c` | `39c68662d4bd8702cf1a81a3412dba6c36795a4fb250fb10608cdd81cd5ab283` |
+| Size | 1,456,680 bytes | 1,456,680 bytes |
+| Used in | `run-1` and `run-2` | `run-arm64-elf` only |
+
+Both come from `percolator-prog` at `121d73ae4320e5539832b96e4b8eb1d0f6c7965d`, its `Cargo.lock`, cargo-build-sbf 4.6.0 and platform tools v1.52. The canonical one is the file that M24 pins. To make it again, build on x86-64 Linux. `receipt.json` holds it as `expected_elf`, and `report.py` refuses evidence in which the two main runs used another file.
+
+"Release candidate" only says which file to compare with. It is not an approval to deploy.
+
 ## Findings
 
 **1. The ELF depends on the machine that builds it.** The source, `Cargo.lock`, cargo-build-sbf 4.6.0 and platform tools v1.52 were the same. The compiler inside the platform tools is another program on each architecture (`host: x86_64` and `host: aarch64`). It is an open question which part of the build causes it. What differs, from `evidence/elf-difference.json`:
