@@ -1,13 +1,14 @@
 # Program catalog
 
-Everything in Crust that you can build on, and what is known about each. **None of it had a security review, and nobody but us repeated these checks as far as we know. Do not use it with real money.**
+Everything in Crust that you can build on, and what is known about each. **None of it had a security review. Do not use it with real money.** One program was repeated by somebody else: TANGJIE-0212 proved the 9 rules of `agent_budget` again on a Mac, and got the same bytes and compute units.
 
 | Word | It means | It does not mean |
 |---|---|---|
 | Proved rules | Z3 found that every rule written in the program holds in its compiled bytes, for every input | that the rules say all that matters, or that the program is safe |
 | Broken copies refused | copies with one mistake each were given to the prover, and it refused all of them | that it finds every mistake |
 | Calls in whole lives | the compiled program ran in a Solana test VM beside a separate book, and every byte of its account was the same after every call | a run on a public network |
-| `none`, `not run` | we have nothing | that something is wrong |
+| Repeated by somebody else | a recorded repeat of the proof on these exact bytes, by a person outside | that they ran our calls in whole lives, or reviewed the code |
+| `none`, `not run`, `no record` | we have nothing | that something is wrong |
 
 ## Two programs, looked at longer
 
@@ -40,21 +41,21 @@ Start your own: copy a file from [`examples/programs`](../programs/README.md), c
 
 ## Programs
 
-| | | Proved rules | Broken copies refused | Calls in whole lives | Bytes |
-|---|---|---:|---:|---:|---:|
-| [agent_budget](../../examples/programs/agent_budget.crust) | An AI agent can never spend more than its owner allowed | 9 | none | 12,000 | 1,744 |
-| [escrow](../../examples/programs/escrow.crust) | SOL goes to the seller, or back to the buyer | 9 | none | not run | 4,656 |
-| [key_vault](../../examples/programs/key_vault.crust) | Remembers the post-quantum keys of a wallet. No number works twice | 6 | none | not run | 1,256 |
-| [launch_curve](../../examples/programs/launch_curve.crust) | A token launch with a price curve | 35 | none | not run | 17,048 |
-| [pay_once](../../examples/programs/pay_once.crust) | A fund that pays each invoice once | 7 | none | not run | 8,584 |
-| [piggy_bank](../../examples/programs/piggy_bank.crust) | Add coins, but never past the cap you chose | 2 | none | not run | 840 |
-| [rescue_refund](../../examples/programs/rescue_refund.crust) | A refund: not too early, the exact sum, at most once | 24 | 4 | not run | 7,744 |
-| [shrincs_signer](../../examples/programs/shrincs_signer.crust) | A counter for a signer that may never use a number twice | 46 | none | not run | 6,008 |
-| [swap_pool](../../examples/programs/swap_pool.crust) | The books of a swap pool. It holds no tokens | 5 | none | not run | 2,568 |
-| [task_status](../../examples/programs/task_status.crust) | A task moves from draft to done, and only along allowed steps | 38 | 4 | not run | 4,440 |
-| [ticket_reservation](../../examples/programs/ticket_reservation.crust) | Seats held and sold never exceed the hall | 24 | 4 | 12,000 | 2,688 |
-| [token_escrow](../../examples/programs/token_escrow.crust) | The escrow for USDC and other SPL tokens | 8 | none | not run | 9,880 |
-| [set_scoreboard](../../examples/programs/set_scoreboard/set_scoreboard.crust) | Who won the set? Two points ahead, and then nothing changes | 18 | none | not run | 1,408 |
+| | | Proved rules | Broken copies refused | Calls in whole lives | Repeated by somebody else | Bytes |
+|---|---|---:|---:|---:|---|---:|
+| [agent_budget](../../examples/programs/agent_budget.crust) | An AI agent can never spend more than its owner allowed | 9 | none | 12,000 | [TANGJIE-0212](https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128) | 1,744 |
+| [escrow](../../examples/programs/escrow.crust) | SOL goes to the seller, or back to the buyer | 9 | none | not run | no record | 4,656 |
+| [key_vault](../../examples/programs/key_vault.crust) | Remembers the post-quantum keys of a wallet. No number works twice | 6 | none | not run | no record | 1,256 |
+| [launch_curve](../../examples/programs/launch_curve.crust) | A token launch with a price curve | 35 | none | not run | no record | 17,048 |
+| [pay_once](../../examples/programs/pay_once.crust) | A fund that pays each invoice once | 7 | none | not run | no record | 8,584 |
+| [piggy_bank](../../examples/programs/piggy_bank.crust) | Add coins, but never past the cap you chose | 2 | none | not run | no record | 840 |
+| [rescue_refund](../../examples/programs/rescue_refund.crust) | A refund: not too early, the exact sum, at most once | 24 | 4 | not run | no record | 7,744 |
+| [shrincs_signer](../../examples/programs/shrincs_signer.crust) | A counter for a signer that may never use a number twice | 46 | none | not run | no record | 6,008 |
+| [swap_pool](../../examples/programs/swap_pool.crust) | The books of a swap pool. It holds no tokens | 5 | none | not run | no record | 2,568 |
+| [task_status](../../examples/programs/task_status.crust) | A task moves from draft to done, and only along allowed steps | 38 | 4 | not run | no record | 4,440 |
+| [ticket_reservation](../../examples/programs/ticket_reservation.crust) | Seats held and sold never exceed the hall | 24 | 4 | 12,000 | no record | 2,688 |
+| [token_escrow](../../examples/programs/token_escrow.crust) | The escrow for USDC and other SPL tokens | 8 | none | not run | no record | 9,880 |
+| [set_scoreboard](../../examples/programs/set_scoreboard/set_scoreboard.crust) | Who won the set? Two points ahead, and then nothing changes | 18 | none | not run | no record | 1,408 |
 
 ## Specifications
 

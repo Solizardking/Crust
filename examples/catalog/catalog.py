@@ -66,6 +66,8 @@ def program(path, prove):
     found = [lives.get((name, sha(e))) for e in builds.values()]
     row["broken_copies"] = sum(len(c["variants"]) for c in cases)
     row["whole_lives"] = sum(p["calls"] for p in found if p and not p["different"])
+    replays = json.loads((ROOT / "evidence/passports/replays.json").read_text())["replays"]
+    row["repeated"] = [{"by": r["by"], "where": r["platform"], "what": r["matched"], "review": r["review_url"]} for r in replays if r["artifact_sha256"] in {sha(e) for e in builds.values()} and not r["withdrawn"]]
     if prove:
         from verify.program import prove_program
         row["proof"] = {"checker": "Z3, on the compiled bytes"}
@@ -111,12 +113,13 @@ def collect(prove):
 
 def page(rows):
     link = lambda r: f"[{r['name']}]({'../../' + r['file']})"
-    lines = [(HERE / "top.md").read_text(), "## Programs", "", "| | | Proved rules | Broken copies refused | Calls in whole lives | Bytes |", "|---|---|---:|---:|---:|---:|"]
+    lines = [(HERE / "top.md").read_text(), "## Programs", "", "| | | Proved rules | Broken copies refused | Calls in whole lives | Repeated by somebody else | Bytes |", "|---|---|---:|---:|---:|---|---:|"]
     for r in rows:
         if r["kind"] == "program":
             proof, lives = r["proof"]["plain"], f"{r['whole_lives']:,}" if r["whole_lives"] else "not run"
+            others = ", ".join(f"[{x['by']}]({x['review']})" for x in r["repeated"]) or "no record"
             lines.append(f"| {link(r)} | {r['about']} | {proof['rules'] if proof['status'] == 'proved' else '**not proved**'} | "
-                         f"{r['broken_copies'] if r['proof'].get('broken_copies_refused') else 'none'} | {lives} | {r['compiled']['plain']['bytes']:,} |")
+                         f"{r['broken_copies'] if r['proof'].get('broken_copies_refused') else 'none'} | {lives} | {others} | {r['compiled']['plain']['bytes']:,} |")
     lines += ["", "## Specifications", "", "Rules about a model of a chain, checked by Lean. They say nothing about compiled bytes.", "", "| | | Proved statements |", "|---|---|---:|"]
     lines += [f"| {link(r)} | {r['about']} | {r['proof']['model']['rules'] if r['proof']['model']['status'] == 'proved' else '**not proved**'} |" for r in rows if r["kind"] == "specification"]
     lines += ["", "## Library", "", "Small functions to use in your own program. They have no proof of their own. A program that uses one is proved together with it.", "", "| | | Functions | Files in tests/ that read it |", "|---|---|---:|---:|"]
@@ -131,7 +134,7 @@ def without_proof(rows):
 def main(word):
     new = collect(word != "check")
     if word == "write":
-        (HERE / "catalog.json").write_text(json.dumps({"schema": "crust/program-catalog/v1", "repeated_by_somebody_else": "no record", "security_review": "none", "on_a_network": "not checked here", "programs": new}, indent=1) + "\n")
+        (HERE / "catalog.json").write_text(json.dumps({"schema": "crust/program-catalog/v1", "security_review": "none", "on_a_network": "not checked here", "programs": new}, indent=1) + "\n")
         (HERE / "README.md").write_text(page(new))
         return 0
     old = json.loads((HERE / "catalog.json").read_text())["programs"]

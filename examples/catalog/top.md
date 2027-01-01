@@ -1,13 +1,14 @@
 # Program catalog
 
-Everything in Crust that you can build on, and what is known about each. **None of it had a security review, and nobody but us repeated these checks as far as we know. Do not use it with real money.**
+Everything in Crust that you can build on, and what is known about each. **None of it had a security review. Do not use it with real money.** One program was repeated by somebody else: TANGJIE-0212 proved the 9 rules of `agent_budget` again on a Mac, and got the same bytes and compute units.
 
 | Word | It means | It does not mean |
 |---|---|---|
 | Proved rules | Z3 found that every rule written in the program holds in its compiled bytes, for every input | that the rules say all that matters, or that the program is safe |
 | Broken copies refused | copies with one mistake each were given to the prover, and it refused all of them | that it finds every mistake |
 | Calls in whole lives | the compiled program ran in a Solana test VM beside a separate book, and every byte of its account was the same after every call | a run on a public network |
-| `none`, `not run` | we have nothing | that something is wrong |
+| Repeated by somebody else | a recorded repeat of the proof on these exact bytes, by a person outside | that they ran our calls in whole lives, or reviewed the code |
+| `none`, `not run`, `no record` | we have nothing | that something is wrong |
 
 ## Two programs, looked at longer
 

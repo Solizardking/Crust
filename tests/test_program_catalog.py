@@ -27,8 +27,12 @@ class Catalog(unittest.TestCase):
         rows[0]["proof"]["plain"]["status"] = "not proved"
         self.assertIn("**not proved**", catalog.page(rows).split("## Programs")[1].splitlines()[4])
 
-    def test_nobody_else_is_claimed(self):
-        self.assertEqual((SAVED["repeated_by_somebody_else"], SAVED["security_review"], SAVED["on_a_network"]), ("no record", "none", "not checked here"))
+    def test_only_a_recorded_repeat_is_shown(self):
+        self.assertEqual((SAVED["security_review"], SAVED["on_a_network"]), ("none", "not checked here"))
+        replays = json.loads((ROOT / "evidence/passports/replays.json").read_text())["replays"]
+        shown = {(x["by"], x["review"]) for r in SAVED["programs"] for x in r.get("repeated", [])}
+        self.assertLessEqual(shown, {(r["by"], r["review_url"]) for r in replays if not r["withdrawn"]})
+        self.assertEqual([r["name"] for r in SAVED["programs"] if r.get("repeated")], ["agent_budget"])
 
 
 @unittest.skipUnless(find_spec("solders"), "needs the test VM")

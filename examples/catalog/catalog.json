@@ -1,6 +1,5 @@
 {
  "schema": "crust/program-catalog/v1",
- "repeated_by_somebody_else": "no record",
  "security_review": "none",
  "on_a_network": "not checked here",
  "programs": [
@@ -27,6 +26,18 @@
    ],
    "broken_copies": 0,
    "whole_lives": 12000,
+   "repeated": [
+    {
+     "by": "TANGJIE-0212",
+     "where": "macOS 27.3",
+     "what": [
+      "9/9 rules",
+      "12/12 adapter tests",
+      "The program uses 73 CU in every lane."
+     ],
+     "review": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128"
+    }
+   ],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -62,6 +73,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -92,6 +104,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -125,6 +138,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -156,6 +170,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -186,6 +201,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -218,6 +234,7 @@
    ],
    "broken_copies": 4,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -257,6 +274,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -287,6 +305,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -323,6 +342,7 @@
    ],
    "broken_copies": 4,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -358,6 +378,7 @@
    ],
    "broken_copies": 4,
    "whole_lives": 12000,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -394,6 +415,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
@@ -425,6 +447,7 @@
    ],
    "broken_copies": 0,
    "whole_lives": 0,
+   "repeated": [],
    "proof": {
     "checker": "Z3, on the compiled bytes",
     "plain": {
