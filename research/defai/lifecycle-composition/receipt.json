@@ -1,0 +1,77 @@
+{
+  "evidence": {
+    "adapter_status": "source_reference_only",
+    "custody_status": "not_implemented",
+    "deployment_status": "not_ready",
+    "native_stake_equivalence": false,
+    "proof_status": "reported_not_reproved",
+    "schema": "crust-fixture-composition/v1",
+    "scope": "fictional classroom units only",
+    "source_pins": {
+      "adapter_fixture_sha256": "ce025103e206648f545e02d1f213ec2c6a94d1a1370d5e80c80c8b669bb5901f",
+      "adapter_head": "5c317bd73aee93c2386b51d76125f776d1e602ea",
+      "lifecycle_fixture_sha256": "e82d222ee0a760611f3a911c9a96318730c88649ba6c041c3453b915ef41aa98",
+      "lifecycle_head": "a3f49902ec4d484ec20dc905611ddfefa6d908a3",
+      "reported_elf_sha256": "9392857bac6d575a5825a539890ac196138673a84bc645c41324178733b8d3b4",
+      "reported_proof_sha256": "c85086fa6e048f96127bd607264c240ac409d5544a07e2895180e36b92449af0"
+    },
+    "views": [
+      {
+        "active": 0,
+        "cooling": 0,
+        "fictional_phase": "initialized",
+        "inactive": 100,
+        "network": null,
+        "retired": 0,
+        "step": 0,
+        "synthetic_units": 100,
+        "warmup": 0
+      },
+      {
+        "active": 0,
+        "cooling": 0,
+        "fictional_phase": "activating",
+        "inactive": 0,
+        "network": null,
+        "retired": 0,
+        "step": 1,
+        "synthetic_units": 100,
+        "warmup": 100
+      },
+      {
+        "active": 100,
+        "cooling": 0,
+        "fictional_phase": "active",
+        "inactive": 0,
+        "network": null,
+        "retired": 0,
+        "step": 2,
+        "synthetic_units": 100,
+        "warmup": 0
+      },
+      {
+        "active": 0,
+        "cooling": 100,
+        "fictional_phase": "deactivating",
+        "inactive": 0,
+        "network": null,
+        "retired": 0,
+        "step": 3,
+        "synthetic_units": 100,
+        "warmup": 0
+      },
+      {
+        "active": 0,
+        "cooling": 0,
+        "fictional_phase": "deactivated",
+        "inactive": 0,
+        "network": null,
+        "retired": 100,
+        "step": 4,
+        "synthetic_units": 100,
+        "warmup": 0
+      }
+    ]
+  },
+  "report_sha256": "ecb034e71454610cd3b53dbae302835be2eff4305823634119df1c0e0da07190"
+}
