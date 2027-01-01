@@ -1,0 +1,69 @@
+{
+  "commands": [
+    "python3 reference.py",
+    "python3 differential.py"
+  ],
+  "fixtures": 207,
+  "method": "native require/assign/ensure clauses parsed from the .crust source and executed per step; verdict and full state compared against the independent reference after every step",
+  "mismatches": [],
+  "native_source": "pump_lifecycle.crust",
+  "native_source_sha256": "55601e40e9941096d445ec8bf201843ff8fe2ce774711862b158866217ad36f9",
+  "per_path_verdicts": {
+    "buy/ok": {
+      "state_matches": 698,
+      "steps": 698,
+      "verdict_matches": 698
+    },
+    "buy/ok-completes": {
+      "state_matches": 7,
+      "steps": 7,
+      "verdict_matches": 7
+    },
+    "buy/rejected": {
+      "state_matches": 3337,
+      "steps": 3337,
+      "verdict_matches": 3337
+    },
+    "create/ok": {
+      "state_matches": 203,
+      "steps": 203,
+      "verdict_matches": 203
+    },
+    "create/rejected": {
+      "state_matches": 4,
+      "steps": 4,
+      "verdict_matches": 4
+    },
+    "migrate/ok": {
+      "state_matches": 4,
+      "steps": 4,
+      "verdict_matches": 4
+    },
+    "migrate/ok-idempotent-repeat": {
+      "state_matches": 12,
+      "steps": 12,
+      "verdict_matches": 12
+    },
+    "migrate/rejected": {
+      "state_matches": 1945,
+      "steps": 1945,
+      "verdict_matches": 1945
+    },
+    "sell/ok": {
+      "state_matches": 308,
+      "steps": 308,
+      "verdict_matches": 308
+    },
+    "sell/rejected": {
+      "state_matches": 1708,
+      "steps": 1708,
+      "verdict_matches": 1708
+    }
+  },
+  "reference": "reference.py",
+  "reference_sha256": "d91a4afc1783a79da70d9f8959a670d8b365626e340bf4600767a4e921915b43",
+  "schema": "pump02/differential-evidence/v1",
+  "separate_from": "pump_lifecycle.proof.json (toolchain proof receipt); this file is bounded-fixture differential evidence only",
+  "step_comparisons": 8226,
+  "verdict": "all verdicts and states match"
+}
