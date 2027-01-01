@@ -1,0 +1,249 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "score_card",
+ "title": "Score card",
+ "summary": "Count, sum, best, worst and mean of some marks. Fictional",
+ "group": "Scores and games",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/score_card.crust",
+   "sha256": "722926c20abc662d0f44fd73207db44792a7e18bc67359a5b490cfd07b3bb545",
+   "bytes": 1386,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "score_card/1",
+    "instruction": "open",
+    "rule": "ensure card.marks == 0",
+    "line": 24,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/2",
+    "instruction": "open",
+    "rule": "always best <= 100 (card: Card)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/3",
+    "instruction": "open",
+    "rule": "always worst <= best (card: Card)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/4",
+    "instruction": "open",
+    "rule": "always sum <= marks * best (card: Card)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/5",
+    "instruction": "open",
+    "rule": "always sum >= marks * worst (card: Card)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/6",
+    "instruction": "open",
+    "rule": "always marks == 0 || (mean * marks <= sum && sum < mean * marks + marks) (card: Card)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/7",
+    "instruction": "mark_one",
+    "rule": "ensure card.sum == old(card.sum) + points",
+    "line": 37,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/8",
+    "instruction": "mark_one",
+    "rule": "ensure card.marks == old(card.marks) + 1",
+    "line": 38,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/9",
+    "instruction": "mark_one",
+    "rule": "ensure judge == card.judge",
+    "line": 39,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/10",
+    "instruction": "mark_one",
+    "rule": "always best <= 100 (card: Card)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/11",
+    "instruction": "mark_one",
+    "rule": "always worst <= best (card: Card)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/12",
+    "instruction": "mark_one",
+    "rule": "always sum <= marks * best (card: Card)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/13",
+    "instruction": "mark_one",
+    "rule": "always sum >= marks * worst (card: Card)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/14",
+    "instruction": "mark_one",
+    "rule": "always marks == 0 || (mean * marks <= sum && sum < mean * marks + marks) (card: Card)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/15",
+    "instruction": "mark_one",
+    "rule": "always marks >= old(marks) && sum >= old(sum) (card: Card)",
+    "line": 18,
+    "result": "proved"
+   },
+   {
+    "id": "score_card/16",
+    "instruction": "mark_one",
+    "rule": "always judge == old(judge) (card: Card)",
+    "line": 19,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+   "elf_bytes": 1440,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 16,
+   "stated": 16,
+   "paths": 84,
+   "proof_sha256": "044ef3b221fd20ea09992a0acb1d8e27651c6bd2cd8b2b88ad2d6ff748c48954",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 5068,
+   "refused": 932,
+   "different": 0,
+   "reasons_never_seen": [
+    "required: card.sum >= card.marks * card.worst"
+   ],
+   "replay_sha256": "bda78fecd35720c191ae5e46c440fd857b1596fea029567ea83cb578d2906216"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "mark_one": {
+     "lowest": 94,
+     "middle": 101,
+     "highest": 102
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "1af0852fb65f4a22906b9bac122949a3a48fc096500fee0aa857dc8647d54008"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "722926c20abc662d0f44fd73207db44792a7e18bc67359a5b490cfd07b3bb545",
+    "bytes": 1386
+   },
+   "program.so": {
+    "sha256": "6347a64b444adb762a251c25d29ee8e258203950128df6b68f50bf3b517acf00",
+    "bytes": 1440
+   },
+   "proof.json": {
+    "sha256": "044ef3b221fd20ea09992a0acb1d8e27651c6bd2cd8b2b88ad2d6ff748c48954",
+    "bytes": 3285
+   },
+   "replay.json": {
+    "sha256": "bda78fecd35720c191ae5e46c440fd857b1596fea029567ea83cb578d2906216",
+    "bytes": 636
+   },
+   "passport.json": {
+    "sha256": "1af0852fb65f4a22906b9bac122949a3a48fc096500fee0aa857dc8647d54008",
+    "bytes": 1577
+   }
+  }
+ }
+}

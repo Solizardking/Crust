@@ -1,0 +1,252 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "lab_quota",
+ "title": "Lab quota",
+ "summary": "Minutes on a shared machine, never more than the cap in one window",
+ "group": "People and work",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/lab_quota.crust",
+   "sha256": "70d12e0136c495e06a0b7e8fbf0562f0e460a3d845427cb9627331a45e42ca55",
+   "bytes": 1543,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "lab_quota/1",
+    "instruction": "open",
+    "rule": "ensure quota.used == 0 && quota.window == 0",
+    "line": 23,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/2",
+    "instruction": "open",
+    "rule": "always used <= cap (quota: Quota)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/3",
+    "instruction": "book",
+    "rule": "ensure quota.used == old(quota.used) + minutes",
+    "line": 33,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/4",
+    "instruction": "book",
+    "rule": "ensure quota.used > old(quota.used)",
+    "line": 34,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/5",
+    "instruction": "book",
+    "rule": "ensure quota.window == window",
+    "line": 35,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/6",
+    "instruction": "book",
+    "rule": "ensure user == quota.user",
+    "line": 36,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/7",
+    "instruction": "book",
+    "rule": "always used <= cap (quota: Quota)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/8",
+    "instruction": "book",
+    "rule": "always window >= old(window) (quota: Quota)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/9",
+    "instruction": "book",
+    "rule": "always used >= old(used) || (window == old(window) + 1 && used == 0) (quota: Quota)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/10",
+    "instruction": "book",
+    "rule": "always keeper == old(keeper) && user == old(user) && cap == old(cap) (quota: Quota)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/11",
+    "instruction": "next_window",
+    "rule": "ensure quota.window == old(quota.window) + 1",
+    "line": 43,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/12",
+    "instruction": "next_window",
+    "rule": "ensure keeper == quota.keeper",
+    "line": 44,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/13",
+    "instruction": "next_window",
+    "rule": "always used <= cap (quota: Quota)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/14",
+    "instruction": "next_window",
+    "rule": "always window >= old(window) (quota: Quota)",
+    "line": 13,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/15",
+    "instruction": "next_window",
+    "rule": "always used >= old(used) || (window == old(window) + 1 && used == 0) (quota: Quota)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "lab_quota/16",
+    "instruction": "next_window",
+    "rule": "always keeper == old(keeper) && user == old(user) && cap == old(cap) (quota: Quota)",
+    "line": 16,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "47588cd48b80af511ca2cdef95d33dc86472e1851cf3236522b76e89eab99575",
+   "elf_bytes": 1768,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 16,
+   "stated": 16,
+   "paths": 85,
+   "proof_sha256": "bd901db9fc95a0cd04c0ae9aef2172b4fea2152a6d69aedb66f1299389bec2cd",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 2264,
+   "refused": 3736,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "cca8bc59aed73ac299f8294ecf6e8bbadc34a92fe4fc75c23c3cbd5ff830676b"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "book": {
+     "lowest": 73,
+     "middle": 73,
+     "highest": 73
+    },
+    "next_window": {
+     "lowest": 79,
+     "middle": 79,
+     "highest": 79
+    },
+    "open": {
+     "lowest": 68,
+     "middle": 68,
+     "highest": 68
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "f4da874a7f2cb2453f6c1a42ec2a49d7a4184b9fc97bb719a083652524c82c89"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "70d12e0136c495e06a0b7e8fbf0562f0e460a3d845427cb9627331a45e42ca55",
+    "bytes": 1543
+   },
+   "program.so": {
+    "sha256": "47588cd48b80af511ca2cdef95d33dc86472e1851cf3236522b76e89eab99575",
+    "bytes": 1768
+   },
+   "proof.json": {
+    "sha256": "bd901db9fc95a0cd04c0ae9aef2172b4fea2152a6d69aedb66f1299389bec2cd",
+    "bytes": 3372
+   },
+   "replay.json": {
+    "sha256": "cca8bc59aed73ac299f8294ecf6e8bbadc34a92fe4fc75c23c3cbd5ff830676b",
+    "bytes": 653
+   },
+   "passport.json": {
+    "sha256": "f4da874a7f2cb2453f6c1a42ec2a49d7a4184b9fc97bb719a083652524c82c89",
+    "bytes": 1577
+   }
+  }
+ }
+}

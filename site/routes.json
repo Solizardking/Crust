@@ -17,6 +17,7 @@
    {"title": "Studio", "url": "https://studio.crust.trade/"},
    {"title": "Playground", "url": "https://crust.trade/compiler.html", "file": "compiler.html", "bar": false, "why_no_bar": "fills the whole screen"},
    {"title": "Program library", "url": "https://crust.trade/program-library.html", "file": "program-library.html"},
+   {"title": "Factory", "url": "https://crust.trade/factory", "file": "factory.html", "status": "preview"},
    {"title": "Docs", "url": "https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md"}
   ]},
   {"name": "Verify", "routes": [

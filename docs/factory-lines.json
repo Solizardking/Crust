@@ -1,0 +1,160 @@
+{
+ "about": "The seven lines of site/factory.html. Words by hand, each with a link to what it rests on. State is never green here",
+ "lines": [
+  {
+   "id": "program-foundry",
+   "name": "Program Foundry",
+   "what": "From source to bytes, rules, replay and passport, for 25 small programs.",
+   "state": "works here",
+   "evidence": [
+    [
+     "The 25 programs above",
+     "#programs"
+    ],
+    [
+     "The longest example, with Lean and the Agave bank",
+     "https://github.com/Solizardking/Crust/pull/1456"
+    ]
+   ],
+   "not_yet": [
+    "Nobody else has repeated a run yet.",
+    "Two different compilers for Solana live in this project. This line uses the main Crust compiler only."
+   ]
+  },
+  {
+   "id": "finance-lab",
+   "name": "Finance Lab",
+   "what": "Settlement, fees and funding of a perpetuals market, checked against separate books and Lean.",
+   "state": "research draft",
+   "evidence": [
+    [
+     "Fees, funding and liquidation beside a separate book",
+     "https://github.com/Solizardking/Crust/pull/1440"
+    ],
+    [
+     "No settlement schedule makes money, in Lean",
+     "https://github.com/Solizardking/Crust/pull/1445"
+    ],
+    [
+     "The same with the engine's own 128-bit numbers",
+     "https://github.com/Solizardking/Crust/pull/1457"
+    ]
+   ],
+   "not_yet": [
+    "Made-up traders and test tokens. No real market.",
+    "Nothing proves that the compiled program does what its source says.",
+    "Where a price comes from is a separate open question."
+   ]
+  },
+  {
+   "id": "payment-lab",
+   "name": "Payment Lab",
+   "what": "A permission to spend, a payment, a receipt and a delivery, all simulated.",
+   "state": "research draft",
+   "evidence": [
+    [
+     "Spending permission and delivery, proved over whole runs",
+     "https://github.com/Solizardking/Crust/pull/1442"
+    ],
+    [
+     "Hand over only what was really paid",
+     "https://github.com/Solizardking/Crust/pull/1443"
+    ],
+    [
+     "The invoice example in the SDK",
+     "https://github.com/Solizardking/Crust/pull/1452"
+    ]
+   ],
+   "not_yet": [
+    "No payment has been made with it.",
+    "A passport or an NFT does not show that somebody paid."
+   ]
+  },
+  {
+   "id": "network-lab",
+   "name": "Network Lab",
+   "what": "A bank that replays recorded blocks and is compared with Agave.",
+   "state": "research draft",
+   "evidence": [
+    [
+     "A whole bank over the end of an epoch",
+     "https://github.com/Solizardking/Crust/pull/1437"
+    ],
+    [
+     "Two hash functions, the same as Agave",
+     "https://github.com/Solizardking/Crust/pull/1439"
+    ],
+    [
+     "What Devnet's old programs still need",
+     "https://github.com/Solizardking/Crust/pull/1441"
+    ],
+    [
+     "A reader of public data, and what its answer is worth",
+     "https://github.com/Solizardking/Crust/pull/1447"
+    ]
+   ],
+   "not_yet": [
+    "It does not vote, and it is not a validator.",
+    "Some of Devnet's programs need things that the bank does not have yet."
+   ]
+  },
+  {
+   "id": "proof-lab",
+   "name": "Proof Lab",
+   "what": "Look up what was proved, by whom, and what was not.",
+   "state": "works, on its own page",
+   "evidence": [
+    [
+     "Proof passports",
+     "/proofs"
+    ],
+    [
+     "The evidence list",
+     "/evidence"
+    ],
+    [
+     "Smaller fees and margins, with a proof",
+     "https://github.com/Solizardking/Crust/pull/1420"
+    ]
+   ],
+   "not_yet": [
+    "A proof covers the rule that somebody wrote down, and nothing else."
+   ]
+  },
+  {
+   "id": "developer-lab",
+   "name": "Developer Lab",
+   "what": "Repeat a run on your own machine and send the result.",
+   "state": "open now",
+   "evidence": [
+    [
+     "The replay form",
+     "/program-library.html#replay-challenge"
+    ],
+    [
+     "How the 25 programs are tested",
+     "https://github.com/Solizardking/Crust/pull/1453"
+    ]
+   ],
+   "not_yet": [
+    "No result from another person has been accepted yet.",
+    "Sending one is voluntary. It pays nothing and gives no badge by itself."
+   ]
+  },
+  {
+   "id": "agent-interface",
+   "name": "Agent Interface",
+   "what": "Read-only tools, so that an agent can look up the same records.",
+   "state": "works, on its own page",
+   "evidence": [
+    [
+     "Agent tools (MCP)",
+     "/mcp-portal.html"
+    ]
+   ],
+   "not_yet": [
+    "No tool runs a program, signs, pays or approves a result."
+   ]
+  }
+ ]
+}

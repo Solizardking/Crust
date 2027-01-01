@@ -1,0 +1,170 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "swap_pool",
+ "title": "Swap pool accounting",
+ "summary": "The books of a swap pool. It holds no tokens",
+ "group": "Counting and arithmetic",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/swap_pool.crust",
+   "sha256": "1336c9f74062c0590345d4b44d21f7947e14c4a79806e9dc1109131d72f7432f",
+   "bytes": 995,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "swap_pool/1",
+    "instruction": "create",
+    "rule": "always x > 0 && y > 0 (pool: Pool)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "swap_pool/2",
+    "instruction": "swap_x_for_y",
+    "rule": "ensure pool.x == old(pool.x) + amount",
+    "line": 30,
+    "result": "proved"
+   },
+   {
+    "id": "swap_pool/3",
+    "instruction": "swap_x_for_y",
+    "rule": "ensure old(pool.y) - pool.y >= minimum",
+    "line": 31,
+    "result": "proved"
+   },
+   {
+    "id": "swap_pool/4",
+    "instruction": "swap_x_for_y",
+    "rule": "ensure pool.x * pool.y >= old(pool.x) * old(pool.y)",
+    "line": 33,
+    "result": "proved"
+   },
+   {
+    "id": "swap_pool/5",
+    "instruction": "swap_x_for_y",
+    "rule": "always x > 0 && y > 0 (pool: Pool)",
+    "line": 10,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "7b8be013d34aeb95d2500a2a3e451d1b741196671b0d671d746faff044b9249c",
+   "elf_bytes": 2552,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 5,
+   "stated": 5,
+   "paths": 50,
+   "proof_sha256": "910f710d77b66e23c1b7b01ca92f8f5462a5096c4bb72cbf6796d75bd146b587",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 3484,
+   "refused": 2516,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "3e64d53ca681b52c04349fa8251b18d2da57b4f0347e31b7c90235e9dc189b01"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "create": {
+     "lowest": 59,
+     "middle": 59,
+     "highest": 59
+    },
+    "swap_x_for_y": {
+     "lowest": 172,
+     "middle": 172,
+     "highest": 257
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "6256ad3f12578a6bf0d55d8f2fe9110571cb59db80372daacacb76849e294c66"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "1336c9f74062c0590345d4b44d21f7947e14c4a79806e9dc1109131d72f7432f",
+    "bytes": 995
+   },
+   "program.so": {
+    "sha256": "7b8be013d34aeb95d2500a2a3e451d1b741196671b0d671d746faff044b9249c",
+    "bytes": 2552
+   },
+   "proof.json": {
+    "sha256": "910f710d77b66e23c1b7b01ca92f8f5462a5096c4bb72cbf6796d75bd146b587",
+    "bytes": 2053
+   },
+   "replay.json": {
+    "sha256": "3e64d53ca681b52c04349fa8251b18d2da57b4f0347e31b7c90235e9dc189b01",
+    "bytes": 591
+   },
+   "passport.json": {
+    "sha256": "6256ad3f12578a6bf0d55d8f2fe9110571cb59db80372daacacb76849e294c66",
+    "bytes": 1445
+   }
+  }
+ }
+}

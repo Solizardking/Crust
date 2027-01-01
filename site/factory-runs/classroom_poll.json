@@ -1,0 +1,288 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "classroom_poll",
+ "title": "Classroom poll",
+ "summary": "One wallet, one ballot, and the three sums are always all ballots. Not for elections",
+ "group": "People and work",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/classroom_poll.crust",
+   "sha256": "40bb8de2bae32b61629dddfd413877c13f5eb9ef31c290975a82bcdc61560b91",
+   "bytes": 1631,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "classroom_poll/1",
+    "instruction": "open",
+    "rule": "ensure poll.ballots == 0",
+    "line": 24,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/2",
+    "instruction": "open",
+    "rule": "always ballots == first + second + third (poll: Poll)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/3",
+    "instruction": "open",
+    "rule": "always closed <= 1 (poll: Poll)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/4",
+    "instruction": "choose",
+    "rule": "ensure poll.ballots == old(poll.ballots) + 1",
+    "line": 38,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/5",
+    "instruction": "choose",
+    "rule": "ensure ballot == voter",
+    "line": 39,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/6",
+    "instruction": "choose",
+    "rule": "always ballots == first + second + third (poll: Poll)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/7",
+    "instruction": "choose",
+    "rule": "always closed <= 1 (poll: Poll)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/8",
+    "instruction": "choose",
+    "rule": "always closed >= old(closed) (poll: Poll)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/9",
+    "instruction": "choose",
+    "rule": "always first >= old(first) && second >= old(second) && third >= old(third) (poll: Poll)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/10",
+    "instruction": "choose",
+    "rule": "always old(closed) == 0 || ballots == old(ballots) (poll: Poll)",
+    "line": 18,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/11",
+    "instruction": "choose",
+    "rule": "always host == old(host) (poll: Poll)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/12",
+    "instruction": "finish",
+    "rule": "ensure poll.ballots == old(poll.ballots)",
+    "line": 46,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/13",
+    "instruction": "finish",
+    "rule": "ensure old(poll.closed) == 0 && poll.closed == 1",
+    "line": 47,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/14",
+    "instruction": "finish",
+    "rule": "ensure host == poll.host",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/15",
+    "instruction": "finish",
+    "rule": "always ballots == first + second + third (poll: Poll)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/16",
+    "instruction": "finish",
+    "rule": "always closed <= 1 (poll: Poll)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/17",
+    "instruction": "finish",
+    "rule": "always closed >= old(closed) (poll: Poll)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/18",
+    "instruction": "finish",
+    "rule": "always first >= old(first) && second >= old(second) && third >= old(third) (poll: Poll)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/19",
+    "instruction": "finish",
+    "rule": "always old(closed) == 0 || ballots == old(ballots) (poll: Poll)",
+    "line": 18,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/20",
+    "instruction": "finish",
+    "rule": "always host == old(host) (poll: Poll)",
+    "line": 19,
+    "result": "proved"
+   },
+   {
+    "id": "classroom_poll/21",
+    "instruction": "choose",
+    "rule": "once ballot per poll",
+    "line": 37,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0",
+   "elf_bytes": 7048,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 21,
+   "stated": 21,
+   "paths": 188,
+   "proof_sha256": "02363e45f7fbac718747afdadb37b71d3e050f18187841fd4b2fb1568e719624",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit.",
+    "A 'once' rule kept by 'mark' holds for good: Solana keeps an account that is rent-exempt, and only this program could change one it owns."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 743,
+   "refused": 5257,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "49c724361631d9924d833764196ac96c680872568437ad0a3c74b19483a3bf1a"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "choose": {
+     "lowest": 4054,
+     "middle": 4054,
+     "highest": 8554
+    },
+    "finish": {
+     "lowest": 71,
+     "middle": 71,
+     "highest": 71
+    },
+    "open": {
+     "lowest": 56,
+     "middle": 56,
+     "highest": 56
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "3773890e9e297c06aacc9e3944abf5ebb3abccdac67f67d71f7f8c17739bb861"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "40bb8de2bae32b61629dddfd413877c13f5eb9ef31c290975a82bcdc61560b91",
+    "bytes": 1631
+   },
+   "program.so": {
+    "sha256": "632680b87d1a8e9e1183fc9efb80b5812d9d200ee8ce63670fa3f3aeeabbdbc0",
+    "bytes": 7048
+   },
+   "proof.json": {
+    "sha256": "02363e45f7fbac718747afdadb37b71d3e050f18187841fd4b2fb1568e719624",
+    "bytes": 4436
+   },
+   "replay.json": {
+    "sha256": "49c724361631d9924d833764196ac96c680872568437ad0a3c74b19483a3bf1a",
+    "bytes": 660
+   },
+   "passport.json": {
+    "sha256": "3773890e9e297c06aacc9e3944abf5ebb3abccdac67f67d71f7f8c17739bb861",
+    "bytes": 1780
+   }
+  }
+ }
+}

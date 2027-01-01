@@ -1,0 +1,428 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "shrincs_signer",
+ "title": "SHRINCS signer model",
+ "summary": "A counter for a signer that may never use a number twice",
+ "group": "Records and proofs",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/shrincs_signer.crust",
+   "sha256": "4a42dceb8c06087b4ea2fef073c03477c7124ee50c285aebec057d4a458004cc",
+   "bytes": 5683,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "shrincs_signer/1",
+    "instruction": "open_durable",
+    "rule": "ensure durable.next == 0",
+    "line": 55,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/2",
+    "instruction": "open_durable",
+    "rule": "always next <= cap (durable: Durable)",
+    "line": 34,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/3",
+    "instruction": "open_durable",
+    "rule": "always released_below <= next (durable: Durable)",
+    "line": 36,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/4",
+    "instruction": "open_copy",
+    "rule": "ensure copy.state == 0",
+    "line": 60,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/5",
+    "instruction": "open_copy",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/6",
+    "instruction": "reserve",
+    "rule": "ensure old(copy.state) == 0",
+    "line": 72,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/7",
+    "instruction": "reserve",
+    "rule": "ensure copy.reserved == durable.next",
+    "line": 73,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/8",
+    "instruction": "reserve",
+    "rule": "ensure copy.state == 1",
+    "line": 74,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/9",
+    "instruction": "reserve",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/10",
+    "instruction": "reserve",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/11",
+    "instruction": "save",
+    "rule": "ensure durable.next == old(durable.next) + 1",
+    "line": 88,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/12",
+    "instruction": "save",
+    "rule": "ensure copy.reserved < durable.next",
+    "line": 89,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/13",
+    "instruction": "save",
+    "rule": "ensure copy.state == 2",
+    "line": 90,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/14",
+    "instruction": "save",
+    "rule": "always next <= cap (durable: Durable)",
+    "line": 34,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/15",
+    "instruction": "save",
+    "rule": "always next >= old(next) (durable: Durable)",
+    "line": 35,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/16",
+    "instruction": "save",
+    "rule": "always released_below <= next (durable: Durable)",
+    "line": 36,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/17",
+    "instruction": "save",
+    "rule": "always released_below >= old(released_below) (durable: Durable)",
+    "line": 37,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/18",
+    "instruction": "save",
+    "rule": "always owner == old(owner) (durable: Durable)",
+    "line": 38,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/19",
+    "instruction": "save",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/20",
+    "instruction": "save",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/21",
+    "instruction": "sign",
+    "rule": "ensure old(copy.state) == 2",
+    "line": 108,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/22",
+    "instruction": "sign",
+    "rule": "ensure copy.state == 0",
+    "line": 109,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/23",
+    "instruction": "sign",
+    "rule": "always next <= cap (durable: Durable)",
+    "line": 34,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/24",
+    "instruction": "sign",
+    "rule": "always next >= old(next) (durable: Durable)",
+    "line": 35,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/25",
+    "instruction": "sign",
+    "rule": "always released_below <= next (durable: Durable)",
+    "line": 36,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/26",
+    "instruction": "sign",
+    "rule": "always released_below >= old(released_below) (durable: Durable)",
+    "line": 37,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/27",
+    "instruction": "sign",
+    "rule": "always owner == old(owner) (durable: Durable)",
+    "line": 38,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/28",
+    "instruction": "sign",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/29",
+    "instruction": "sign",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/30",
+    "instruction": "crash",
+    "rule": "ensure copy.state == 0",
+    "line": 121,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/31",
+    "instruction": "crash",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/32",
+    "instruction": "crash",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/33",
+    "instruction": "crash_uncertain",
+    "rule": "ensure copy.state == 3",
+    "line": 128,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/34",
+    "instruction": "crash_uncertain",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/35",
+    "instruction": "crash_uncertain",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/36",
+    "instruction": "restore_backup",
+    "rule": "ensure copy.state == 3",
+    "line": 137,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/37",
+    "instruction": "restore_backup",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/38",
+    "instruction": "restore_backup",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/39",
+    "instruction": "lose_counter",
+    "rule": "ensure copy.state == 3",
+    "line": 144,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/40",
+    "instruction": "lose_counter",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/41",
+    "instruction": "lose_counter",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/42",
+    "instruction": "stateless_sign",
+    "rule": "ensure old(copy.state) == 3",
+    "line": 153,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/43",
+    "instruction": "stateless_sign",
+    "rule": "ensure copy.state == 3",
+    "line": 154,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/44",
+    "instruction": "stateless_sign",
+    "rule": "always state <= 3 (copy: Copy)",
+    "line": 48,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/45",
+    "instruction": "stateless_sign",
+    "rule": "always owner == old(owner) (copy: Copy)",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "shrincs_signer/46",
+    "instruction": "sign",
+    "rule": "once value per durable",
+    "line": 107,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": null
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "079ae1f45d0505f1b14e4ee1888ff952c5a6725e629c14cedab7fbb706078d23",
+   "elf_bytes": 5848,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 46,
+   "stated": 46,
+   "paths": 334,
+   "proof_sha256": "70226ae480634dcd3c7dedd8c157a4dfc6969e709d0a67669d43dd7cf3470fa0",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "performance": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "this example has no separate model in examples/catalog yet"
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "c8177ca4366a7e2e68a8182fd0df5e1a74e834f15a905e6548c35389f7cb7090"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "4a42dceb8c06087b4ea2fef073c03477c7124ee50c285aebec057d4a458004cc",
+    "bytes": 5683
+   },
+   "program.so": {
+    "sha256": "079ae1f45d0505f1b14e4ee1888ff952c5a6725e629c14cedab7fbb706078d23",
+    "bytes": 5848
+   },
+   "proof.json": {
+    "sha256": "70226ae480634dcd3c7dedd8c157a4dfc6969e709d0a67669d43dd7cf3470fa0",
+    "bytes": 7267
+   },
+   "passport.json": {
+    "sha256": "c8177ca4366a7e2e68a8182fd0df5e1a74e834f15a905e6548c35389f7cb7090",
+    "bytes": 1937
+   }
+  }
+ }
+}

@@ -1,0 +1,362 @@
+{
+ "schema": "crust/factory-manifest/draft-1",
+ "program": "tournament",
+ "title": "Tournament",
+ "summary": "A knockout for four. Only winners get to the last match",
+ "group": "Scores and games",
+ "label": "LOCAL, TEST ONLY, NOT AUDITED",
+ "inputs": {
+  "source": {
+   "path": "examples/programs/tournament.crust",
+   "sha256": "04b1ff5d7234f9caa24f845bcb4d7a33ebbce272e9eabc109f6507d2f008f149",
+   "bytes": 1796,
+   "license": "Apache-2.0",
+   "revision": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4"
+  },
+  "properties": [
+   {
+    "id": "tournament/1",
+    "instruction": "open",
+    "rule": "ensure bracket.champion == 0",
+    "line": 22,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/2",
+    "instruction": "open",
+    "rule": "always left <= 2 (bracket: Bracket)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/3",
+    "instruction": "open",
+    "rule": "always right == 0 || (right >= 3 && right <= 4) (bracket: Bracket)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/4",
+    "instruction": "open",
+    "rule": "always champion == 0 || (left != 0 && right != 0 && (champion == left || champion == right)) (bracket: Bracket)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/5",
+    "instruction": "left_match",
+    "rule": "ensure bracket.left == winner",
+    "line": 30,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/6",
+    "instruction": "left_match",
+    "rule": "ensure referee == bracket.referee",
+    "line": 31,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/7",
+    "instruction": "left_match",
+    "rule": "always left <= 2 (bracket: Bracket)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/8",
+    "instruction": "left_match",
+    "rule": "always right == 0 || (right >= 3 && right <= 4) (bracket: Bracket)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/9",
+    "instruction": "left_match",
+    "rule": "always champion == 0 || (left != 0 && right != 0 && (champion == left || champion == right)) (bracket: Bracket)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/10",
+    "instruction": "left_match",
+    "rule": "always old(left) == 0 || left == old(left) (bracket: Bracket)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/11",
+    "instruction": "left_match",
+    "rule": "always old(right) == 0 || right == old(right) (bracket: Bracket)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/12",
+    "instruction": "left_match",
+    "rule": "always old(champion) == 0 || champion == old(champion) (bracket: Bracket)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/13",
+    "instruction": "left_match",
+    "rule": "always referee == old(referee) (bracket: Bracket)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/14",
+    "instruction": "right_match",
+    "rule": "ensure bracket.right == winner",
+    "line": 39,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/15",
+    "instruction": "right_match",
+    "rule": "ensure referee == bracket.referee",
+    "line": 40,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/16",
+    "instruction": "right_match",
+    "rule": "always left <= 2 (bracket: Bracket)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/17",
+    "instruction": "right_match",
+    "rule": "always right == 0 || (right >= 3 && right <= 4) (bracket: Bracket)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/18",
+    "instruction": "right_match",
+    "rule": "always champion == 0 || (left != 0 && right != 0 && (champion == left || champion == right)) (bracket: Bracket)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/19",
+    "instruction": "right_match",
+    "rule": "always old(left) == 0 || left == old(left) (bracket: Bracket)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/20",
+    "instruction": "right_match",
+    "rule": "always old(right) == 0 || right == old(right) (bracket: Bracket)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/21",
+    "instruction": "right_match",
+    "rule": "always old(champion) == 0 || champion == old(champion) (bracket: Bracket)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/22",
+    "instruction": "right_match",
+    "rule": "always referee == old(referee) (bracket: Bracket)",
+    "line": 17,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/23",
+    "instruction": "last_match",
+    "rule": "ensure bracket.champion == winner",
+    "line": 49,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/24",
+    "instruction": "last_match",
+    "rule": "ensure referee == bracket.referee",
+    "line": 50,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/25",
+    "instruction": "last_match",
+    "rule": "always left <= 2 (bracket: Bracket)",
+    "line": 10,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/26",
+    "instruction": "last_match",
+    "rule": "always right == 0 || (right >= 3 && right <= 4) (bracket: Bracket)",
+    "line": 11,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/27",
+    "instruction": "last_match",
+    "rule": "always champion == 0 || (left != 0 && right != 0 && (champion == left || champion == right)) (bracket: Bracket)",
+    "line": 12,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/28",
+    "instruction": "last_match",
+    "rule": "always old(left) == 0 || left == old(left) (bracket: Bracket)",
+    "line": 14,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/29",
+    "instruction": "last_match",
+    "rule": "always old(right) == 0 || right == old(right) (bracket: Bracket)",
+    "line": 15,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/30",
+    "instruction": "last_match",
+    "rule": "always old(champion) == 0 || champion == old(champion) (bracket: Bracket)",
+    "line": 16,
+    "result": "proved"
+   },
+   {
+    "id": "tournament/31",
+    "instruction": "last_match",
+    "rule": "always referee == old(referee) (bracket: Bracket)",
+    "line": 17,
+    "result": "proved"
+   }
+  ],
+  "toolchain": {
+   "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+   "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e",
+   "verify/program.py": "a4fd00351560f4c8d4ce0406e5c465894ec3d1982e873eb51c3b55105037c7b4",
+   "verify/proof_passport.py": "ba6f6cb6ea1e7b77f5ca16e59df5c5763fff0c15c6c801afd3fd715fe2c7b597"
+  },
+  "fixture": {
+   "what": "150 random lives of 40 calls, the same ones each time",
+   "sha256": {
+    "examples/catalog/books.py": "832abc7cca0778b669a38afb0ad8aec214d18c4e5a5fd59674ea403386121db7",
+    "examples/catalog/lives.py": "e23bb7262ae9372bb72a1458522ca3bde98c91916e37a98eae5a34fd13b5db57"
+   }
+  }
+ },
+ "stations": {
+  "build": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "the same source gave the same bytes twice",
+   "elf_sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+   "elf_bytes": 2200,
+   "optimized": true
+  },
+  "verification": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "each rule in the source holds for every input, on the compiled bytes",
+   "checker": "Z3 5.5.0",
+   "proved": 31,
+   "stated": 31,
+   "paths": 118,
+   "proof_sha256": "f45a5ce17ba9beabb1a38ae3933c8508af1d2d9acffb9d98c3948d73734bc5d5",
+   "assumptions": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+   ]
+  },
+  "replay": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "after each call the whole account is what a separate Python model says",
+   "reference": "a Python model by the same author, and the LiteSVM test machine. Not Agave, and not a network",
+   "calls": 6000,
+   "taken": 564,
+   "refused": 5436,
+   "different": 0,
+   "reasons_never_seen": [],
+   "replay_sha256": "63680f3f0416e1c2b177cb5808ce7cbfb98e2dc542cddc0e12e4f183580c843d"
+  },
+  "performance": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "compute units of the accepted calls in the same local run. No comparison with another program",
+   "compute_units": {
+    "last_match": {
+     "lowest": 101,
+     "middle": 102,
+     "highest": 104
+    },
+    "left_match": {
+     "lowest": 66,
+     "middle": 68,
+     "highest": 68
+    },
+    "open": {
+     "lowest": 54,
+     "middle": 54,
+     "highest": 54
+    },
+    "right_match": {
+     "lowest": 81,
+     "middle": 81,
+     "highest": 83
+    }
+   }
+  },
+  "passport": {
+   "process": "completed",
+   "fact": "checked_by_author",
+   "what": "a list of which files belong together. Not a proof by itself",
+   "schema": "crust/proof-passport/draft-1",
+   "passport_sha256": "b6cd59932ebce44f7d2d9fb4d74a4ea1c4a4bf594f8cdf13d23bda55eb0806fc"
+  },
+  "review": {
+   "process": "not_started",
+   "fact": "not_run",
+   "why": "nobody else has repeated these exact bytes and sent a result yet",
+   "receipts": []
+  }
+ },
+ "not_covered": [
+  "a rule that nobody wrote",
+  "the loader, the network, fees, signatures, and who holds a key",
+  "that Z3, the sBPF model and the local test VM are right",
+  "a security review"
+ ],
+ "provenance": {
+  "made_by": "Solizardking",
+  "with": "tools/factory.py",
+  "network_used": false,
+  "files": {
+   "program.crust": {
+    "sha256": "04b1ff5d7234f9caa24f845bcb4d7a33ebbce272e9eabc109f6507d2f008f149",
+    "bytes": 1796
+   },
+   "program.so": {
+    "sha256": "a5eb77e6fd909dcfee5b3b4d96f09ea4f091760321c244926812ead549a82e05",
+    "bytes": 2200
+   },
+   "proof.json": {
+    "sha256": "f45a5ce17ba9beabb1a38ae3933c8508af1d2d9acffb9d98c3948d73734bc5d5",
+    "bytes": 5848
+   },
+   "replay.json": {
+    "sha256": "63680f3f0416e1c2b177cb5808ce7cbfb98e2dc542cddc0e12e4f183580c843d",
+    "bytes": 737
+   },
+   "passport.json": {
+    "sha256": "b6cd59932ebce44f7d2d9fb4d74a4ea1c4a4bf594f8cdf13d23bda55eb0806fc",
+    "bytes": 1757
+   }
+  }
+ }
+}

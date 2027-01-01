@@ -41,6 +41,13 @@ precedence = "override"
 SPDX-FileCopyrightText = "2026 Rootbit contributors"
 SPDX-License-Identifier = "MIT"
 
+# Copies of the example programs, for the factory page. Same license as examples/.
+[[annotations]]
+path = "site/factory-runs/**"
+precedence = "override"
+SPDX-FileCopyrightText = "2026 Solana Clawd and Crust contributors"
+SPDX-License-Identifier = "Apache-2.0"
+
 [[annotations]]
 path = ["site/fonts/inter.woff2", "site/fonts/Inter-OFL.txt"]
 precedence = "override"
