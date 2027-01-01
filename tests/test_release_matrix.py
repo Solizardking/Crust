@@ -47,6 +47,13 @@ class Matrix(unittest.TestCase):
             one["numbers"] = {"r.json": {path: 3}}
             self.assertEqual(len(matrix.faults(one, read)), 1, path)
 
+    def test_a_draft_that_moved_on_is_named(self):
+        pin = {**self.row["pins"][0], "commit": "a" * 40, "sha256": matrix.hashlib.sha256(b"old").hexdigest()}
+        one = {"tracks": [{**self.row, "pins": [pin]}]}
+        for now, data, word, old in (("a" * 40, b"old", "same commit", False), ("b" * 40, b"old", "newer commits, same file", False), ("b" * 40, b"new", "changed", True), ("b" * 40, None, "gone", True), ("", b"old", "no answer", True)):
+            lines, found = matrix.heads(one, lambda ref: now, lambda *_: data)
+            self.assertEqual((lines[0][:25].strip(), found), (word, old))
+
     def test_the_validator_page_shows_the_numbers_that_are_checked(self):
         text = (matrix.HERE / "validator.md").read_text()
         for file, numbers in DATA["numbers"].items():

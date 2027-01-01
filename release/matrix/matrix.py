@@ -2,6 +2,7 @@
 
     python3 matrix.py check      recompute every sha256 from git, and compare the page with the data
     python3 matrix.py write      write README.md from matrix.json
+    python3 matrix.py heads      has a receipt changed in its draft since then? Asks GitHub for the drafts as they are now
 """
 import hashlib
 import json
@@ -72,8 +73,26 @@ def page(matrix):
     return (HERE / "top.md").read_text().replace("DAY", matrix["day"]) + "\n" + "\n".join(lines) + "\n"
 
 
+def heads(matrix, head=lambda ref: git("ls-remote", "origin", ref).stdout.decode().split("\t")[0], read=read):
+    """Each receipt beside the newest commit of its draft, or of main. A changed file is not taken over, only named."""
+    now, lines, old = {}, [], False
+    for row in matrix["tracks"]:
+        for pin in row["pins"]:
+            ref = f"refs/pull/{pin['pull_request']}/head" if pin["pull_request"] else "refs/heads/main"
+            now[ref] = now[ref] if ref in now else head(ref)
+            data = read(now[ref], pin["file"]) if now[ref] else None
+            state = "no answer" if not now[ref] else "gone" if data is None else "changed" if hashlib.sha256(data).hexdigest() != pin["sha256"] else "same commit" if now[ref] == pin["commit"] else "newer commits, same file"
+            old |= state in ("no answer", "gone", "changed")
+            lines.append(f"{state:25} {'#' + str(pin['pull_request']) if pin['pull_request'] else 'main':6} {now[ref][:12]:13} {pin['file']}")
+    return lines, old
+
+
 def main(word):
     matrix = json.loads((HERE / "matrix.json").read_text())
+    if word == "heads":
+        lines, old = heads(matrix)
+        print("\n".join(lines))
+        return int(old)
     if word == "write":
         (HERE / "README.md").write_text(page(matrix))
         return 0
@@ -83,6 +102,6 @@ def main(word):
 
 
 if __name__ == "__main__":
-    if sys.argv[1:] not in (["check"], ["write"]):
+    if sys.argv[1:] not in (["check"], ["write"], ["heads"]):
         raise SystemExit(__doc__)
     raise SystemExit(main(sys.argv[1]))

@@ -12,7 +12,13 @@ DAY. **No product may be used with real money, and nothing may vote.** There is 
 python3 release/matrix/matrix.py check      # recomputes each sha256 from git; fetches the drafts it needs
 ```
 
-Four short demos in a row, each from its exact commit, in under a minute. They only read, and use no wallet:
+Drafts move on. This asks GitHub whether a receipt has changed in its draft since then. A changed one is named, never taken over by itself:
+
+```bash
+python3 release/matrix/matrix.py heads
+```
+
+Four short demos in a row, each from its exact commit, in about two minutes, one of them for the last demo. They only read, and use no wallet:
 
 ```bash
 sh release/matrix/demo.sh /tmp/crust-demo

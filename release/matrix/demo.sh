@@ -20,7 +20,7 @@ echo "$(uname -sm), $(python3 --version)"
 at 1b43b79427ae4cd02219707df2546585517fdd97 validator
 at 4741d3137b4296a3fb93fbaf13d9825bc0d12ae7 client
 at cbe9d39f15d028f10f9ea6ff34a41c504d9d541b crust402
-at 62159e23c4406d786c51bc3069e06c704444d142 catalog
+at 126d70f752723856ed6a98b098a2599c670fdff4 catalog
 python3 -m venv "$folder/python"
 "$folder/python/bin/pip" --disable-pip-version-check install -q --only-binary=:all: -r "$folder/validator/research/cv_state_01/requirements.txt"
 python() { "$folder/python/bin/python" -B -W ignore "$@"; }
@@ -38,7 +38,7 @@ echo "One asset and its transaction: the same as in the receipt"
 say "3. Crust402, draft 1443" "A made-up payment. No payment was made."
 cd "$folder/crust402/research/crust402/settlement"
 python view.py
-say "4. Program catalog, draft 1449" "24,000 calls of two compiled programs in a local test machine. No security review."
+say "4. Program catalog, draft 1453" "228,000 calls of 19 compiled programs in a local test machine. No security review."
 cd "$folder/catalog"
 python examples/catalog/lives.py check
 python examples/catalog/catalog.py check 2> "$folder/catalog.txt"
