@@ -1,0 +1,14 @@
+"use strict";
+import { createRequire } from "node:module";
+const require = createRequire(import.meta.url);
+const assert = require("node:assert/strict");
+const { formatReplayReceipt } = require("../site/program-library.js");
+const data = require("../site/crust-example-catalog.json");
+const form = {program:"counter",platform:"macOS arm64",tools:"Python 3.13",commit:data.evidence_revision,build:"Matched",proof:"Not run",tests:"Blocked",results:"example"};
+assert.match(formatReplayReceipt(data,form),/Revision match: yes/);
+assert.match(formatReplayReceipt(data,{...form,program:""}),/Entire catalog \(25 programs\)/);
+assert.ok(formatReplayReceipt(data,{...form,program:"set_scoreboard"}).includes(data.programs.find(p=>p.id==="set_scoreboard").elf_sha256));
+assert.match(formatReplayReceipt(data,{...form,commit:"a".repeat(40)}),/Revision match: no/);
+assert.match(formatReplayReceipt(data,form),/awaiting reviewer/);
+for(const change of [{commit:"x"},{program:"bogus"},{tools:""},{proof:"Fake"}]) assert.throws(()=>formatReplayReceipt(data,{...form,...change}));
+console.log("9 receipt-format checks passed");

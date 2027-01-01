@@ -12,6 +12,7 @@ a{color:var(--lav)}small{color:var(--green);letter-spacing:.14em}
 h1{font-size:clamp(2rem,6vw,4rem);line-height:1.1;margin:.6em 0}
 p{max-width:75ch;color:var(--muted)}input,select{background:var(--raised);color:inherit;padding:1em;border:1px solid var(--line);border-radius:6px;font:inherit;max-width:100%;box-sizing:border-box}
 input{width:min(100%,32rem)}article{border-top:1px solid var(--line);padding:1rem 0;overflow-wrap:anywhere}code{display:block;color:var(--muted)}
+.replay-form{display:grid;gap:.55rem;max-width:52rem}.replay-form label{font-weight:bold}.replay-form textarea,.replay-form button{background:var(--raised);color:inherit;border:1px solid var(--line);border-radius:6px;font:inherit;padding:.75rem;box-sizing:border-box;max-width:100%}.replay-form textarea{width:100%;resize:vertical}.replay-form button{cursor:pointer;justify-self:start}.replay-form p{margin:.3rem 0;overflow-wrap:anywhere}
 </style>
 <!-- routes: written by tools/site_routes.py -->
 <nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
@@ -35,6 +36,26 @@ input{width:min(100%,32rem)}article{border-top:1px solid var(--line);padding:1re
 <input id="crust-search" type="search" placeholder="Search title, group or program">
 <p id="crust-status" role="status">Loading examples…</p>
 <div id="crust-examples"></div>
+</section>
+<section id="replay-challenge" aria-labelledby="replay-title">
+<small>COMMUNITY RESEARCH · VOLUNTARY · LOCAL ONLY</small>
+<h2 id="replay-title">Independent Replay Challenge</h2>
+<p>Reproduce one of the 25 programs or the entire catalog. The website prepares your receipt; actual independent compilation, proof and replay happen on your own machine. Studio offers examples but is not a substitute for an independent run.</p>
+<p><a href="https://github.com/Solizardking/Crust/blob/b6ae94a7c17d75a435b4675b37c1575822ab7eb4/examples/catalog/README.md">Pinned reproduction guide</a> · <a href="https://github.com/Solizardking/Crust/pull/1453#issuecomment-8290479414">Submit a receipt on GitHub</a></p>
+<div class="replay-form"><label for="replay-program">Program</label><select id="replay-program"><option value="">Entire catalog (25 programs)</option></select>
+<p id="replay-artifact" role="status">Select a program to see the expected artifact hash.</p>
+<label for="replay-platform">OS, architecture and hardware</label><input id="replay-platform" maxlength="160" placeholder="e.g. macOS arm64, M-series">
+<label for="replay-tools">Toolchain versions</label><input id="replay-tools" maxlength="200" placeholder="Python, compiler, proof checker, VM">
+<label for="replay-commit">Commit actually tested</label><input id="replay-commit" maxlength="40" placeholder="Full Git commit SHA">
+<label for="replay-build">Rebuild</label><select id="replay-build"><option>Not run</option><option>Matched</option><option>Mismatch</option><option>Blocked</option></select>
+<label for="replay-proof">Scoped proofs</label><select id="replay-proof"><option>Not run</option><option>Matched</option><option>Mismatch</option><option>Blocked</option></select>
+<label for="replay-tests">Local replay</label><select id="replay-tests"><option>Not run</option><option>Matched</option><option>Mismatch</option><option>Blocked</option></select>
+<label for="replay-results">Actual artifact hash(es), counts, logs, blockers and receipt links (no secrets)</label><textarea id="replay-results" rows="5" maxlength="4000"></textarea>
+<button type="button" id="replay-prepare">Prepare GitHub receipt</button>
+<p id="replay-message" role="status"></p>
+<label for="replay-output">Receipt draft (self-reported, not independently verified)</label><textarea id="replay-output" rows="12" readonly></textarea>
+<button type="button" id="replay-copy">Copy receipt</button> <a href="https://github.com/Solizardking/Crust/pull/1453#issuecomment-8290479414">Open GitHub and submit manually</a>
+</div><p>Do not use real funds or public-network execution. Reporting a result does not confer an award, security certification, or independent verification badge. Reviewers check evidence separately.</p>
 </section>
 <h2>Archived Solana sources</h2>
 <small>28 DEC 2026 · SOURCE CATALOG</small>
