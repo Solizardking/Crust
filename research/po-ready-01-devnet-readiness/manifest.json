@@ -1,0 +1,133 @@
+{
+  "schema": "crust/po-ready-01-release-gate-dossier/v1",
+  "slot": "PO-READY-01",
+  "issue": 1203,
+  "pinned_commit": "cbdb1c9cf36d051d00bddeafb47f3a57ec149231",
+  "activation": "owner-approved sole next slot, ledger merged 2026-12-31T00:54:00Z, unpaid/not escrowed, deadline 2027-01-06",
+  "offline_reproduction": {
+    "m15_manifest": "61 files and 25 claims hold: failed=2 missing=3 not_run=2 reported=6 reproduced=12",
+    "m15_tests": "5 tests OK"
+  },
+  "pins": [
+    {
+      "path": "research/percolator-oracle/m14/README.md",
+      "bytes": 2551,
+      "sha256": "cef93e112d64ec24e4a5670ebf82d78b62a98141762069cc0dd38c5dae435ca9"
+    },
+    {
+      "path": "research/percolator-oracle/m14/market.json",
+      "bytes": 1834,
+      "sha256": "4b305c5e33eff4e6d23a7dcf4d3119bd38d2f1d5d7aea7aa299e2697102274ae"
+    },
+    {
+      "path": "research/percolator-oracle/m14/local_market.py",
+      "bytes": 8662,
+      "sha256": "b5de6b1ec23436d671df867e5f832b6831fadd06a0a587ab12ccd7c3db81f42b"
+    },
+    {
+      "path": "research/percolator-oracle/m14/owner-linux-arm64-dec29/README.md",
+      "bytes": 2156,
+      "sha256": "305451c77fddd35e3dd478f26cbb59ebbcbfa224c9a63268a429bc41826fb977"
+    },
+    {
+      "path": "research/percolator-oracle/m14/owner-linux-arm64-dec29/market.json",
+      "bytes": 1404,
+      "sha256": "f1ed14b0586b103e671a500a96edda2618cbcf13d7a15f24f822be80437f8798"
+    },
+    {
+      "path": "research/percolator-oracle/m14/owner-linux-arm64-dec29/verify_archive.py",
+      "bytes": 2772,
+      "sha256": "6cc70f4dc525aab2b1bb5b53192a337fc655c8377cdc0395b703167c981cd73c"
+    },
+    {
+      "path": "research/percolator-oracle/m15/README.md",
+      "bytes": 3876,
+      "sha256": "5b27299b64d131e2e31d87f7d840e1dee08082eac6f5a1d96bac9a0029979653"
+    },
+    {
+      "path": "research/percolator-oracle/m15/manifest.json",
+      "bytes": 27721,
+      "sha256": "9781f16f8c79fba3b1feb332ff3221d433d3f9901d5c624a31db23bb58a89c0e"
+    },
+    {
+      "path": "research/percolator-oracle/m15/manifest.py",
+      "bytes": 3598,
+      "sha256": "7e578ad9150ea13e1454b38548ebbc497685f82ed200f5f0567e00b2d2f53f0f"
+    },
+    {
+      "path": "research/percolator-oracle/m15/test_manifest.py",
+      "bytes": 2431,
+      "sha256": "0d88bd3ce15775991f420f88c012f7d1bf782259b4e775af34b07560b3516734"
+    }
+  ],
+  "gates": [
+    {
+      "gate": "local_fixture_persistence",
+      "label": "Local fixture persistence",
+      "verdict": "PARTIAL",
+      "evidence": [
+        "research/percolator-oracle/m14/market.json",
+        "research/percolator-oracle/m14/owner-linux-arm64-dec29/market.json"
+      ],
+      "basis": "M14 genesis verified locally; owner ARM64 receipt records simulated_update_persisted=false and a fresh ledger per launch, so persistence across restart is not established.",
+      "blockers": [
+        "restart/recovery receipt with state surviving validator restart"
+      ]
+    },
+    {
+      "gate": "source_authentication",
+      "label": "Source authentication",
+      "verdict": "NO-GO",
+      "evidence": [
+        "research/percolator-oracle/m15/README.md",
+        "research/percolator-oracle/m14/owner-linux-arm64-dec29/README.md"
+      ],
+      "basis": "M15: no price source authenticated by a compiled program; M14 fixture timestamps rebased, not a fresh authenticated live update.",
+      "blockers": [
+        "original unmodified authenticated receiver update",
+        "receiver/wrapper identity pin + source-to-market binding proof"
+      ]
+    },
+    {
+      "gate": "independent_runtime_replay",
+      "label": "Independent runtime replay",
+      "verdict": "NOT_RUN",
+      "evidence": [
+        "research/percolator-oracle/m15/README.md",
+        "research/percolator-oracle/m14/owner-linux-arm64-dec29/README.md"
+      ],
+      "basis": "Owner ARM64 run is reported; independent offline artifact-hash inspection is not a fresh execution. M15 manifest reproduced here (61 files, 25 claims) checks pins, not runtime.",
+      "blockers": [
+        "independent Agave runtime replay on a second host"
+      ]
+    },
+    {
+      "gate": "ci",
+      "label": "CI",
+      "verdict": "NOT_RUN",
+      "evidence": [
+        "research/percolator-oracle/m15/README.md"
+      ],
+      "basis": "M15 records hosted checks not run (account locked over billing); local manifest+tests pass offline in this dossier run, which is not hosted CI.",
+      "blockers": [
+        "hosted CI run started and green on the pinned commit"
+      ]
+    },
+    {
+      "gate": "devnet_readiness",
+      "label": "Devnet readiness",
+      "verdict": "NO-GO",
+      "evidence": [
+        "research/percolator-oracle/m15/README.md",
+        "research/percolator-oracle/m15/manifest.json"
+      ],
+      "basis": "M15 release verdict NO-GO for live market/mainnet; no Devnet deployment evidence in the pinned M14/M15 set. This dossier makes no production-readiness claim.",
+      "blockers": [
+        "all gates above",
+        "explicit owner Devnet approval",
+        "independent review M11-M14"
+      ]
+    }
+  ],
+  "overall": "NO-GO for Devnet/live/production; dossier only"
+}
