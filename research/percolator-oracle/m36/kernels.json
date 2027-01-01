@@ -1,0 +1,40 @@
+{
+ "schema": "crust/percolator-oracle-m36-kernels/v1",
+ "theorems": [
+  "Crust.Widths.fixed_is_model",
+  "Crust.Widths.fixed_answers",
+  "Crust.Widths.run_fixed_is_model",
+  "Crust.Widths.no_schedule_makes_money_fixed",
+  "Crust.Widths.too_far_refuses",
+  "Crust.Schedules.nothing_new",
+  "Crust.Schedules.two_schedules",
+  "Crust.Schedules.no_schedule_makes_money",
+  "Crust.Schedules.little_is_left"
+ ],
+ "sha256": {
+  "m35/Schedules.lean": "c435098eb7eb8bdc4e1426c005ee7527261d464331110542bb93ea863fd8b034",
+  "m36/Widths.lean": "f904c9318bec510c4c6a7131db29dc7f5a981758a26ab959e2f5723b74b65e42"
+ },
+ "checkers": {
+  "lean": {
+   "status": "accepted",
+   "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "nanoda_bin": {
+   "status": "accepted",
+   "declarations": 2203
+  },
+  "con-ron": {
+   "status": "accepted",
+   "declarations": 1941
+  },
+  "leanchecker": {
+   "status": "accepted"
+  }
+ }
+}
