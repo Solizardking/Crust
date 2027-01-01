@@ -1,0 +1,25 @@
+{
+  "backends": [
+    "interpreter",
+    "generated-python"
+  ],
+  "base": "6a8217fbbb3b2ce4ff1dffd0f6ee31006a5a2163",
+  "checks_per_backend": 9063,
+  "files_sha256": {
+    "docs/solana-library-coverage.md": "25d6cfb0ca1ee73ced5ebbe39c144b06a2b38f11fd2dc2a2dacd1598bb69759e",
+    "research/native-library-m0/test_fixed_bytes.py": "9897f754ac56c22baf7f158552e91b104d4688d1ea745678bc8b106aea16a959",
+    "stdlib/fixed_bytes.crust": "bdcd96d0cca9110ffa91fc2f8da17cb6f18062eaa4a85a7c4b579a8a88d63a9e"
+  },
+  "generated_python_sha256": "7ff3210826252e06b919304c583709fd89b0de2b693999b9c0b841cbc6a227c8",
+  "mismatches": 0,
+  "not_run": [
+    "sBPF executable",
+    "native host artifact",
+    "formal proof",
+    "full suite"
+  ],
+  "schema": "native-library/m0/v1",
+  "scope": "ordinary deterministic packed scalar word tests; no array/record type or native machine target",
+  "selected_regressions_passed": 6,
+  "words": 1007
+}
