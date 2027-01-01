@@ -1,0 +1,24 @@
+[package]
+name = "bitcoin-units"
+version = "0.7.0"
+authors = ["Andrew Poelstra <apoelstra@wpsoftware.net>", "Tobin C. Harding <me@tobin.cc>"]
+license = "CC0-1.0"
+repository = "https://github.com/rust-bitcoin/rust-bitcoin/"
+homepage = "https://rust-bitcoin.org"
+description = "Basic Bitcoin numeric units such as amount"
+categories = ["cryptography::cryptocurrencies"]
+keywords = ["bitcoin", "newtypes", "no-std"]
+readme = "README.md"
+edition = "2021"
+rust-version = "1.74.0"
+exclude = ["api", "tests", "contrib"]
+
+[features]
+default = ["std"]
+std = ["alloc", "internals/std", "encoding?/std"]
+alloc = ["internals/alloc", "encoding?/alloc"]
+[dependencies]
+internals = { package = "bitcoin-internals", path = "../bitcoin-internals", version = "0.8.2" }
+
+encoding = { package = "bitcoin-consensus-encoding", path = "../bitcoin-consensus-encoding", version = "1.0.0", default-features = false, optional = true }
+

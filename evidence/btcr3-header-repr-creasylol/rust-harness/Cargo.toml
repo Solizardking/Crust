@@ -1,0 +1,11 @@
+[package]
+name = "btcr3-rust-harness"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+
+# Vendored pinned rust-bitcoin (rev 8f7d59aeb2d8765d84d76d90d9903ecc659eaf5e)
+# so the differential replays fully offline; see vendor/VENDOR-MANIFEST.json.
+[dependencies]
+bitcoin-primitives = { path = "vendor/bitcoin-primitives", default-features = false, features = ["alloc"] }
+bitcoin-consensus-encoding = { path = "vendor/bitcoin-consensus-encoding", default-features = false, features = ["alloc"] }
