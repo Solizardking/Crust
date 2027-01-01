@@ -1,0 +1,1851 @@
+{
+ "schema": "crust/votor-lab-results/v1",
+ "runs": 65,
+ "accepted": 65,
+ "decisions_checked": 95811,
+ "votes_by_kind": {
+  "finalize": 40369,
+  "notarize": 42698,
+  "notarize_fallback": 3515,
+  "skip": 6851,
+  "skip_fallback": 2378
+ },
+ "scenarios": {
+  "fast": {
+   "what": "Every node is there",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "9c51da321799f8cc98a41358e99ce14e041766ff6338b74957f1df6bdeb260f9",
+     "votes": 1119,
+     "votes_by_kind": {
+      "finalize": 559,
+      "notarize": 560
+     },
+     "blocks": 70,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 151,
+      "p50": 115,
+      "p95": 135
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "a47763a67841cc20d085ce1ad2140b79692a06458651901c3c637d3f6f527758",
+     "votes": 1124,
+     "votes_by_kind": {
+      "finalize": 559,
+      "notarize": 565
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 148,
+      "p50": 114,
+      "p95": 134
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "81efd88f4649db0779852f725a89b6d27b164b11a88187e091fe61dfb65f8e65",
+     "votes": 1120,
+     "votes_by_kind": {
+      "finalize": 559,
+      "notarize": 561
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 154,
+      "p50": 117,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "07a2a616dedb636f10ae76f9d7d8ae099eab7ba3b2b897cc64ecf5b8223fd5c9",
+     "votes": 1122,
+     "votes_by_kind": {
+      "finalize": 559,
+      "notarize": 563
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 149,
+      "p50": 116,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "f314f1d93d40ec44ff12573c052fc54715e93e817efa8e5c951d2e8e8a30f835",
+     "votes": 1124,
+     "votes_by_kind": {
+      "finalize": 560,
+      "notarize": 564
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 149,
+      "p50": 115,
+      "p95": 134
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "uneven-stake": {
+   "what": "Unequal stakes",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "d31317eccc160c5d1e3ce0a86797c2eb6bfe50bc2d429873ddbe7a2aaf05ebc1",
+     "votes": 1064,
+     "votes_by_kind": {
+      "finalize": 504,
+      "notarize": 560
+     },
+     "blocks": 70,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 146,
+      "p50": 111,
+      "p95": 136
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "3c7d16687f8be0d21756176942b8b178f29e3cb3e516566bd32a54e25d7817fd",
+     "votes": 1069,
+     "votes_by_kind": {
+      "finalize": 509,
+      "notarize": 560
+     },
+     "blocks": 70,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 150,
+      "p50": 112,
+      "p95": 136
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "1579eaca0ababbfde11521fac3470c529626e641bcd9b0058724a1ffc07cfdd5",
+     "votes": 1085,
+     "votes_by_kind": {
+      "finalize": 517,
+      "notarize": 568
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 155,
+      "p50": 111,
+      "p95": 135
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "fe76b65734e3bed0289feeb5264cf2ce34ba8a06749105b72c53132fe708f8f8",
+     "votes": 1049,
+     "votes_by_kind": {
+      "finalize": 489,
+      "notarize": 560
+     },
+     "blocks": 70,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 148,
+      "p50": 113,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "9191898682e6a35496156831f52624aa2f8ec8589f1f18cbf22d1f83bed01f2d",
+     "votes": 1072,
+     "votes_by_kind": {
+      "finalize": 504,
+      "notarize": 568
+     },
+     "blocks": 71,
+     "final_blocks": 71,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 155,
+      "p50": 107,
+      "p95": 134
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "slow": {
+   "what": "30% of the stake is off, so only the 60% path is left",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "8ecb6b63418f061c5c91ebc9abdfd6b6f60349873ff7defeb12f68eced6a816d",
+     "votes": 966,
+     "votes_by_kind": {
+      "finalize": 399,
+      "notarize": 399,
+      "skip": 168
+     },
+     "blocks": 57,
+     "final_blocks": 57,
+     "skipped_slots": 24,
+     "simulated_wait_ms": {
+      "max": 211,
+      "p50": 177,
+      "p95": 200
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "051136cad8054bbad086588c24ef5aa780a2952964e3da0af65f60396d68f5dd",
+     "votes": 966,
+     "votes_by_kind": {
+      "finalize": 399,
+      "notarize": 399,
+      "skip": 168
+     },
+     "blocks": 57,
+     "final_blocks": 57,
+     "skipped_slots": 24,
+     "simulated_wait_ms": {
+      "max": 211,
+      "p50": 177,
+      "p95": 198
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "dde71a4499e00a1680a68b66d4696408b7f5511e34de0c1c3ff518c0ad112de3",
+     "votes": 966,
+     "votes_by_kind": {
+      "finalize": 399,
+      "notarize": 399,
+      "skip": 168
+     },
+     "blocks": 57,
+     "final_blocks": 57,
+     "skipped_slots": 24,
+     "simulated_wait_ms": {
+      "max": 215,
+      "p50": 179,
+      "p95": 198
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "ea68679b87329457ad46bd971a6a3295d512877bd8c45c078b02e0d8db3aaddc",
+     "votes": 966,
+     "votes_by_kind": {
+      "finalize": 399,
+      "notarize": 399,
+      "skip": 168
+     },
+     "blocks": 57,
+     "final_blocks": 57,
+     "skipped_slots": 24,
+     "simulated_wait_ms": {
+      "max": 219,
+      "p50": 180,
+      "p95": 201
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "23c5183421dd86b47ad8e22503f0d6249200ccf6f2048405c69dbb862454ee41",
+     "votes": 966,
+     "votes_by_kind": {
+      "finalize": 399,
+      "notarize": 399,
+      "skip": 168
+     },
+     "blocks": 57,
+     "final_blocks": 57,
+     "skipped_slots": 24,
+     "simulated_wait_ms": {
+      "max": 216,
+      "p50": 176,
+      "p95": 198
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "silent-leader": {
+   "what": "One leader never sends a block",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "fe075772efb557e43d1ebf4cfa351f65bb56beb34a867df32023b5c0b47d8edf",
+     "votes": 1120,
+     "votes_by_kind": {
+      "finalize": 512,
+      "notarize": 512,
+      "skip": 96
+     },
+     "blocks": 64,
+     "final_blocks": 64,
+     "skipped_slots": 12,
+     "simulated_wait_ms": {
+      "max": 152,
+      "p50": 117,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "b5a9cbc9cd3d6131344b62ef2e64cdfd6ef29fea7a430a58063af7897a0c439f",
+     "votes": 1120,
+     "votes_by_kind": {
+      "finalize": 512,
+      "notarize": 512,
+      "skip": 96
+     },
+     "blocks": 64,
+     "final_blocks": 64,
+     "skipped_slots": 12,
+     "simulated_wait_ms": {
+      "max": 150,
+      "p50": 117,
+      "p95": 140
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "5f8fa24a14473010f68d4c3b0e96395d5f7c7d2d543e59007aa36aff5a790c84",
+     "votes": 1120,
+     "votes_by_kind": {
+      "finalize": 512,
+      "notarize": 512,
+      "skip": 96
+     },
+     "blocks": 64,
+     "final_blocks": 64,
+     "skipped_slots": 12,
+     "simulated_wait_ms": {
+      "max": 153,
+      "p50": 117,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "5a6459343e748488b9848d257bdddfb5f4070f42ca6492030a969ab5d8679107",
+     "votes": 1120,
+     "votes_by_kind": {
+      "finalize": 512,
+      "notarize": 512,
+      "skip": 96
+     },
+     "blocks": 64,
+     "final_blocks": 64,
+     "skipped_slots": 12,
+     "simulated_wait_ms": {
+      "max": 147,
+      "p50": 118,
+      "p95": 138
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "76b2c4027f68d77383cddf6085e52ad66514302aa28c4ea890cb749bff792e6d",
+     "votes": 1119,
+     "votes_by_kind": {
+      "finalize": 511,
+      "notarize": 512,
+      "skip": 96
+     },
+     "blocks": 64,
+     "final_blocks": 64,
+     "skipped_slots": 12,
+     "simulated_wait_ms": {
+      "max": 150,
+      "p50": 119,
+      "p95": 135
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "late-blocks": {
+   "what": "Some blocks come 0.9 s late, so nodes split between notarize and skip",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "588317fab6cde4a200ff36aaea4950fae35958318cc3e5e2bb9a2a90ee7d694e",
+     "votes": 1238,
+     "votes_by_kind": {
+      "finalize": 216,
+      "notarize": 329,
+      "notarize_fallback": 173,
+      "skip": 409,
+      "skip_fallback": 111
+     },
+     "blocks": 93,
+     "final_blocks": 27,
+     "skipped_slots": 65,
+     "simulated_wait_ms": {
+      "max": 223,
+      "p50": 178,
+      "p95": 212
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "40799ee1000ae44c201fd718eeb91aef24f49343ab89caf3d8c99d6786adb6a2",
+     "votes": 1225,
+     "votes_by_kind": {
+      "finalize": 208,
+      "notarize": 327,
+      "notarize_fallback": 170,
+      "skip": 405,
+      "skip_fallback": 115
+     },
+     "blocks": 92,
+     "final_blocks": 26,
+     "skipped_slots": 65,
+     "simulated_wait_ms": {
+      "max": 233,
+      "p50": 171,
+      "p95": 204
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "16ed8c9c2561a16c85a62c5d899d1d8744ccc754e2419fb9f8f4f6f0b24c32ed",
+     "votes": 1179,
+     "votes_by_kind": {
+      "finalize": 232,
+      "notarize": 344,
+      "notarize_fallback": 139,
+      "skip": 356,
+      "skip_fallback": 108
+     },
+     "blocks": 88,
+     "final_blocks": 29,
+     "skipped_slots": 58,
+     "simulated_wait_ms": {
+      "max": 233,
+      "p50": 182,
+      "p95": 206
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "6abf3d9d04604ea106e9a304c1606860c617b3d6bd8f83d57a3bf72980b08148",
+     "votes": 1184,
+     "votes_by_kind": {
+      "finalize": 265,
+      "notarize": 361,
+      "notarize_fallback": 126,
+      "skip": 341,
+      "skip_fallback": 91
+     },
+     "blocks": 88,
+     "final_blocks": 33,
+     "skipped_slots": 54,
+     "simulated_wait_ms": {
+      "max": 230,
+      "p50": 183,
+      "p95": 211
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "46c862c33e15286d205bd0ced2facd6ace4e151fccfddc82234a5d55299b1902",
+     "votes": 1201,
+     "votes_by_kind": {
+      "finalize": 264,
+      "notarize": 369,
+      "notarize_fallback": 136,
+      "skip": 331,
+      "skip_fallback": 101
+     },
+     "blocks": 88,
+     "final_blocks": 33,
+     "skipped_slots": 54,
+     "simulated_wait_ms": {
+      "max": 225,
+      "p50": 176,
+      "p95": 204
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "bad-messages": {
+   "what": "8% of the messages are lost, 20% come twice, and delays of 5 to 350 ms change their order",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "1a2f73ce92d4cb86fe7f7b53d8a590e2fc1f3bd8caa0121439dadc86954d88fe",
+     "votes": 961,
+     "votes_by_kind": {
+      "finalize": 353,
+      "notarize": 384,
+      "notarize_fallback": 76,
+      "skip": 127,
+      "skip_fallback": 21
+     },
+     "blocks": 64,
+     "final_blocks": 52,
+     "skipped_slots": 11,
+     "simulated_wait_ms": {
+      "max": 979,
+      "p50": 473,
+      "p95": 812
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "7f2db9c4f7b55145c0fdeed822b92aa0c04361a370cb99c252c3e16ff7738888",
+     "votes": 972,
+     "votes_by_kind": {
+      "finalize": 394,
+      "notarize": 416,
+      "notarize_fallback": 69,
+      "skip": 82,
+      "skip_fallback": 11
+     },
+     "blocks": 63,
+     "final_blocks": 57,
+     "skipped_slots": 5,
+     "simulated_wait_ms": {
+      "max": 988,
+      "p50": 477,
+      "p95": 707
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "12b6837e5c3c49c7d894d117d5a0aef759d48307e9b94e1f83e3a980a75215ef",
+     "votes": 956,
+     "votes_by_kind": {
+      "finalize": 342,
+      "notarize": 372,
+      "notarize_fallback": 90,
+      "skip": 133,
+      "skip_fallback": 19
+     },
+     "blocks": 64,
+     "final_blocks": 51,
+     "skipped_slots": 12,
+     "simulated_wait_ms": {
+      "max": 998,
+      "p50": 477,
+      "p95": 803
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "06033da4336a1eb644eb9bc2c9b689233db523bcd4303a2f64e504eaed3cee9d",
+     "votes": 971,
+     "votes_by_kind": {
+      "finalize": 390,
+      "notarize": 404,
+      "notarize_fallback": 69,
+      "skip": 100,
+      "skip_fallback": 8
+     },
+     "blocks": 63,
+     "final_blocks": 57,
+     "skipped_slots": 5,
+     "simulated_wait_ms": {
+      "max": 1065,
+      "p50": 467,
+      "p95": 769
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "dea7f8386ac1eafb2337ddc28f41a5424279f3bcfa70f6a97cd6570e929fa6c8",
+     "votes": 948,
+     "votes_by_kind": {
+      "finalize": 367,
+      "notarize": 385,
+      "notarize_fallback": 91,
+      "skip": 98,
+      "skip_fallback": 7
+     },
+     "blocks": 61,
+     "final_blocks": 57,
+     "skipped_slots": 3,
+     "simulated_wait_ms": {
+      "max": 1094,
+      "p50": 541,
+      "p95": 823
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "partition": {
+   "what": "Two halves can't talk for 8 seconds",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "bb8b7ea0ecd0bb5d0f2ce0ddc2a22697e8d41ba90c223563c7a0c165a53eb6eb",
+     "votes": 1903,
+     "votes_by_kind": {
+      "finalize": 935,
+      "notarize": 944,
+      "notarize_fallback": 8,
+      "skip": 8,
+      "skip_fallback": 8
+     },
+     "blocks": 119,
+     "final_blocks": 117,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 155,
+      "p50": 116,
+      "p95": 136
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "20adfa9a99f7e2e4d16b3e45c1aac5d3eb4d1458d976509d298136d1209045fa",
+     "votes": 1903,
+     "votes_by_kind": {
+      "finalize": 935,
+      "notarize": 944,
+      "notarize_fallback": 8,
+      "skip": 8,
+      "skip_fallback": 8
+     },
+     "blocks": 119,
+     "final_blocks": 117,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 153,
+      "p50": 117,
+      "p95": 139
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "2ed8b69dc811e249a2dd5ce89d2ea06a5804e4d0075c361b6ae7bce041d08feb",
+     "votes": 1904,
+     "votes_by_kind": {
+      "finalize": 936,
+      "notarize": 944,
+      "notarize_fallback": 8,
+      "skip": 8,
+      "skip_fallback": 8
+     },
+     "blocks": 119,
+     "final_blocks": 117,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 149,
+      "p50": 116,
+      "p95": 136
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "7b1cb372f50b0b2417a93e6015f3ec7ca8650f3366ff13df2c09498ea7afc86b",
+     "votes": 1901,
+     "votes_by_kind": {
+      "finalize": 933,
+      "notarize": 944,
+      "notarize_fallback": 8,
+      "skip": 8,
+      "skip_fallback": 8
+     },
+     "blocks": 119,
+     "final_blocks": 117,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 149,
+      "p50": 116,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "05956d357402ebabae2f521b4441fcd2a8da80eb588da0d51936a4f3376db4a3",
+     "votes": 1903,
+     "votes_by_kind": {
+      "finalize": 935,
+      "notarize": 944,
+      "notarize_fallback": 8,
+      "skip": 8,
+      "skip_fallback": 8
+     },
+     "blocks": 119,
+     "final_blocks": 117,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 154,
+      "p50": 117,
+      "p95": 138
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "restart": {
+   "what": "Three nodes crash and come back with their saved history",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "93f58476d7de5d4aafd2d031c6228a075b0459a448c2b1485ea6aacb030d1693",
+     "votes": 1484,
+     "votes_by_kind": {
+      "finalize": 728,
+      "notarize": 748,
+      "notarize_fallback": 4,
+      "skip": 4
+     },
+     "blocks": 95,
+     "final_blocks": 94,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 7363,
+      "p50": 119,
+      "p95": 148
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "525e54d5e8a6bf53561c7ba0037c495b651f0d6d2f651657f09f0952b4e37853",
+     "votes": 1485,
+     "votes_by_kind": {
+      "finalize": 733,
+      "notarize": 752
+     },
+     "blocks": 95,
+     "final_blocks": 94,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 7198,
+      "p50": 120,
+      "p95": 147
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "68f4367e9c1a99ce88b6b6026f3a030f616b38d7754730948a46f5859c014b6a",
+     "votes": 1476,
+     "votes_by_kind": {
+      "finalize": 720,
+      "notarize": 748,
+      "notarize_fallback": 4,
+      "skip": 4
+     },
+     "blocks": 95,
+     "final_blocks": 93,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 7347,
+      "p50": 119,
+      "p95": 145
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "a134dfa996979fa9a2d86b1a6e8314660f8791864ae84a83c7c24220bdbd79e9",
+     "votes": 1481,
+     "votes_by_kind": {
+      "finalize": 725,
+      "notarize": 748,
+      "notarize_fallback": 4,
+      "skip": 4
+     },
+     "blocks": 95,
+     "final_blocks": 94,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 7341,
+      "p50": 120,
+      "p95": 147
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "b3c2391d10da8f7f3e5c8d713097b9d26f88bae89f0eed7bb6e56a1b41e3e16f",
+     "votes": 1482,
+     "votes_by_kind": {
+      "finalize": 730,
+      "notarize": 752
+     },
+     "blocks": 95,
+     "final_blocks": 94,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 7136,
+      "p50": 120,
+      "p95": 147
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "restart-all": {
+   "what": "Every node crashes at once and comes back",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "af9a8d1bd4d844c80d42cfcb9dea2557a0ac0d34452c198e5ebdca0331d8f23b",
+     "votes": 1078,
+     "votes_by_kind": {
+      "finalize": 538,
+      "notarize": 540
+     },
+     "blocks": 109,
+     "final_blocks": 108,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 144,
+      "p50": 101,
+      "p95": 124
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "7f3174a5490e36ac747eaf4da327e3e0484177d3462686e065d56bd90ec23b49",
+     "votes": 1079,
+     "votes_by_kind": {
+      "finalize": 539,
+      "notarize": 540
+     },
+     "blocks": 109,
+     "final_blocks": 108,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 138,
+      "p50": 100,
+      "p95": 125
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "84cef6685d8c2737a54f05a7921fde3b46753a881273325a9056efd7f0c2b98d",
+     "votes": 1115,
+     "votes_by_kind": {
+      "finalize": 551,
+      "notarize": 557,
+      "notarize_fallback": 4,
+      "skip": 3
+     },
+     "blocks": 114,
+     "final_blocks": 111,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 10443,
+      "p50": 100,
+      "p95": 124
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "f384adfe762ad3189103b604bde0779f1f869eb1e7a0812b6f49b26f832c7d0f",
+     "votes": 1102,
+     "votes_by_kind": {
+      "finalize": 540,
+      "notarize": 557,
+      "notarize_fallback": 2,
+      "skip": 3
+     },
+     "blocks": 114,
+     "final_blocks": 111,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 10412,
+      "p50": 101,
+      "p95": 127
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "d22ab28f82a1be9dd4440f2ea346e73dcafd0a8ed38b40b9d9698688914c6967",
+     "votes": 1073,
+     "votes_by_kind": {
+      "finalize": 533,
+      "notarize": 540
+     },
+     "blocks": 109,
+     "final_blocks": 108,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 138,
+      "p50": 101,
+      "p95": 125
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "epoch": {
+   "what": "The stakes change at a window boundary, twice",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "94af3d65128ac3fdc674087ff1c1ae5450bdc43b84085fa483539269e48e5f8e",
+     "votes": 1108,
+     "votes_by_kind": {
+      "finalize": 548,
+      "notarize": 560
+     },
+     "blocks": 70,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 152,
+      "p50": 114,
+      "p95": 137
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "697a7a09d1f8438516d89cdabc22af574ad357c62f9a035b3ef88dd5ca7c4d0d",
+     "votes": 1095,
+     "votes_by_kind": {
+      "finalize": 535,
+      "notarize": 560
+     },
+     "blocks": 70,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 150,
+      "p50": 115,
+      "p95": 138
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "bc27fb847c640f89e01497dbe544dfb0a8fb465ba6c1809bf2f15b535ba9c8e6",
+     "votes": 1102,
+     "votes_by_kind": {
+      "finalize": 541,
+      "notarize": 561
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 153,
+      "p50": 116,
+      "p95": 139
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "a5d5270e322b5683c647a4928fc935d4f0980bf97f8032a7aa8f15f02496af43",
+     "votes": 1100,
+     "votes_by_kind": {
+      "finalize": 539,
+      "notarize": 561
+     },
+     "blocks": 71,
+     "final_blocks": 70,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 148,
+      "p50": 116,
+      "p95": 138
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "768b0df37a2c21e91d5053ab83dae0e399df3ab9daf297891e53746d65f7de74",
+     "votes": 1121,
+     "votes_by_kind": {
+      "finalize": 553,
+      "notarize": 568
+     },
+     "blocks": 71,
+     "final_blocks": 71,
+     "skipped_slots": 0,
+     "simulated_wait_ms": {
+      "max": 150,
+      "p50": 115,
+      "p95": 136
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "too-little-stake": {
+   "what": "45% of the stake is off for 15 seconds: nothing may finalize until it returns",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "774736421eb790b6c22df47a87be09a33ebb18e3622f20a539031829ac732f0a",
+     "votes": 1369,
+     "votes_by_kind": {
+      "finalize": 669,
+      "notarize": 680,
+      "skip": 10,
+      "skip_fallback": 10
+     },
+     "blocks": 69,
+     "final_blocks": 67,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 146,
+      "p50": 114,
+      "p95": 132
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "2d1bee1ee87e143c72615adc3472eae6d04dfbe20359d4e0268587597ccf3c30",
+     "votes": 1368,
+     "votes_by_kind": {
+      "finalize": 668,
+      "notarize": 680,
+      "skip": 10,
+      "skip_fallback": 10
+     },
+     "blocks": 69,
+     "final_blocks": 67,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 148,
+      "p50": 115,
+      "p95": 135
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "e147949aa8edc588606ae465a4ac37dff365fc6849cb38bdf2980f2a8c28f44e",
+     "votes": 1357,
+     "votes_by_kind": {
+      "finalize": 657,
+      "notarize": 680,
+      "skip": 10,
+      "skip_fallback": 10
+     },
+     "blocks": 69,
+     "final_blocks": 66,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 148,
+      "p50": 114,
+      "p95": 133
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "b668e9e915ae6b17667f3ca2902d8fba2cef525daebbe9f13b74cb3f3e7aea1c",
+     "votes": 1356,
+     "votes_by_kind": {
+      "finalize": 659,
+      "notarize": 677,
+      "skip": 10,
+      "skip_fallback": 10
+     },
+     "blocks": 69,
+     "final_blocks": 66,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 148,
+      "p50": 115,
+      "p95": 135
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "49df5ba392bed06127f39a988bdc0fb1aff4b9cd7e23a6d61e6c415d36b9020d",
+     "votes": 1357,
+     "votes_by_kind": {
+      "finalize": 657,
+      "notarize": 680,
+      "skip": 10,
+      "skip_fallback": 10
+     },
+     "blocks": 69,
+     "final_blocks": 66,
+     "skipped_slots": 2,
+     "simulated_wait_ms": {
+      "max": 152,
+      "p50": 115,
+      "p95": 134
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "faulty": {
+   "what": "18% of the stake signs both ways and leads with two chains",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "4fce6333281acc3ca38d6bd5c9e7e8af1c0e055d5f3e22e818c605bb13a9c54b",
+     "votes": 2469,
+     "votes_by_kind": {
+      "finalize": 987,
+      "notarize": 1031,
+      "notarize_fallback": 141,
+      "skip": 180,
+      "skip_fallback": 130
+     },
+     "blocks": 111,
+     "final_blocks": 89,
+     "skipped_slots": 11,
+     "simulated_wait_ms": {
+      "max": 159,
+      "p50": 130,
+      "p95": 149
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "ed2a14ecd665a06133aadf54c1b755c7b3d0729f2899f1e51b86c7e7f06571df",
+     "votes": 2470,
+     "votes_by_kind": {
+      "finalize": 988,
+      "notarize": 1031,
+      "notarize_fallback": 141,
+      "skip": 180,
+      "skip_fallback": 130
+     },
+     "blocks": 111,
+     "final_blocks": 89,
+     "skipped_slots": 11,
+     "simulated_wait_ms": {
+      "max": 157,
+      "p50": 127,
+      "p95": 146
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "c1583570ae5cd438f5418ff461e8c8ec0e7a58756799ffac0b06e2fbc441f842",
+     "votes": 2467,
+     "votes_by_kind": {
+      "finalize": 985,
+      "notarize": 1031,
+      "notarize_fallback": 141,
+      "skip": 180,
+      "skip_fallback": 130
+     },
+     "blocks": 111,
+     "final_blocks": 89,
+     "skipped_slots": 11,
+     "simulated_wait_ms": {
+      "max": 159,
+      "p50": 129,
+      "p95": 149
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "66d3e4677061bd361b1033b9cb73b1bce7c9042315b8413c89b2272f4a3b6943",
+     "votes": 2466,
+     "votes_by_kind": {
+      "finalize": 984,
+      "notarize": 1031,
+      "notarize_fallback": 141,
+      "skip": 180,
+      "skip_fallback": 130
+     },
+     "blocks": 111,
+     "final_blocks": 89,
+     "skipped_slots": 11,
+     "simulated_wait_ms": {
+      "max": 158,
+      "p50": 126,
+      "p95": 146
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "82639a63a35b8b4bf361f988a31ac6406efba9fc30c6228018771a14c91f6094",
+     "votes": 2469,
+     "votes_by_kind": {
+      "finalize": 987,
+      "notarize": 1031,
+      "notarize_fallback": 141,
+      "skip": 180,
+      "skip_fallback": 130
+     },
+     "blocks": 111,
+     "final_blocks": 89,
+     "skipped_slots": 11,
+     "simulated_wait_ms": {
+      "max": 157,
+      "p50": 128,
+      "p95": 149
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  },
+  "everything": {
+   "what": "Loss, repeats, late blocks, a partition, a restart and 15% faulty stake together",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "2a08a063e0b84416c1eda685401892a81f5d6765cc80b103ff287e9dd1c66298",
+     "votes": 3221,
+     "votes_by_kind": {
+      "finalize": 1121,
+      "notarize": 1269,
+      "notarize_fallback": 275,
+      "skip": 371,
+      "skip_fallback": 185
+     },
+     "blocks": 151,
+     "final_blocks": 110,
+     "skipped_slots": 19,
+     "simulated_wait_ms": {
+      "max": 7677,
+      "p50": 323,
+      "p95": 488
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "9254ffddb8eeb15a51da0d22838305cefdf0a621d4b4553c3126bb783427673b",
+     "votes": 3308,
+     "votes_by_kind": {
+      "finalize": 1075,
+      "notarize": 1226,
+      "notarize_fallback": 349,
+      "skip": 446,
+      "skip_fallback": 212
+     },
+     "blocks": 154,
+     "final_blocks": 106,
+     "skipped_slots": 26,
+     "simulated_wait_ms": {
+      "max": 11024,
+      "p50": 347,
+      "p95": 647
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "a85e2da8ef4007f705eeaf104fd1d09d9304c46b2772d6c493a9e88234e499bb",
+     "votes": 3335,
+     "votes_by_kind": {
+      "finalize": 1119,
+      "notarize": 1273,
+      "notarize_fallback": 317,
+      "skip": 421,
+      "skip_fallback": 205
+     },
+     "blocks": 155,
+     "final_blocks": 114,
+     "skipped_slots": 23,
+     "simulated_wait_ms": {
+      "max": 10299,
+      "p50": 340,
+      "p95": 582
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "673ea62e06390fbd08618c70e472747f3995e33ffe343f66f2674286692efc72",
+     "votes": 3316,
+     "votes_by_kind": {
+      "finalize": 1063,
+      "notarize": 1228,
+      "notarize_fallback": 333,
+      "skip": 465,
+      "skip_fallback": 227
+     },
+     "blocks": 156,
+     "final_blocks": 102,
+     "skipped_slots": 29,
+     "simulated_wait_ms": {
+      "max": 10269,
+      "p50": 325,
+      "p95": 533
+     },
+     "verdict": "accepted",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "66f119e1807bd505243eeb49eb5fefa53f4105f744376278d833c41a1cd94d41",
+     "votes": 3376,
+     "votes_by_kind": {
+      "finalize": 1119,
+      "notarize": 1263,
+      "notarize_fallback": 339,
+      "skip": 438,
+      "skip_fallback": 217
+     },
+     "blocks": 156,
+     "final_blocks": 108,
+     "skipped_slots": 27,
+     "simulated_wait_ms": {
+      "max": 10454,
+      "p50": 328,
+      "p95": 603
+     },
+     "verdict": "accepted",
+     "failed": []
+    }
+   ]
+  }
+ },
+ "controls": {
+  "lost-history": {
+   "what": "A node comes back without its saved votes: the checker must refuse its double vote",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "293d42ea9ed6fa3c9b3a33d132dbfb3a865afe1d0babb4060276a7ac17d374b3",
+     "votes": 599,
+     "votes_by_kind": {
+      "finalize": 128,
+      "notarize": 181,
+      "notarize_fallback": 68,
+      "skip": 180,
+      "skip_fallback": 42
+     },
+     "blocks": 46,
+     "final_blocks": 16,
+     "skipped_slots": 28,
+     "simulated_wait_ms": {
+      "max": 214,
+      "p50": 175,
+      "p95": 204
+     },
+     "verdict": "refused",
+     "line": "n 1 1",
+     "why": "the node program refuses this vote",
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "1606ba49d4861ccfb1da8603bbbb49ad18dd651b12aea35a08ba2c7f867f79fb",
+     "votes": 575,
+     "votes_by_kind": {
+      "finalize": 135,
+      "notarize": 182,
+      "notarize_fallback": 69,
+      "skip": 145,
+      "skip_fallback": 44
+     },
+     "blocks": 41,
+     "final_blocks": 18,
+     "skipped_slots": 23,
+     "simulated_wait_ms": {
+      "max": 1070,
+      "p50": 182,
+      "p95": 448
+     },
+     "verdict": "refused",
+     "line": "n 1 1",
+     "why": "the node program refuses this vote",
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "ccfd78247a3e829401190f3887e69ff0ea8711d5b990fa7b0a28bf5bc6c6f517",
+     "votes": 528,
+     "votes_by_kind": {
+      "finalize": 160,
+      "notarize": 203,
+      "notarize_fallback": 43,
+      "skip": 88,
+      "skip_fallback": 34
+     },
+     "blocks": 37,
+     "final_blocks": 20,
+     "skipped_slots": 15,
+     "simulated_wait_ms": {
+      "max": 2903,
+      "p50": 184,
+      "p95": 216
+     },
+     "verdict": "refused",
+     "line": "n 1 2",
+     "why": "the node program refuses this vote",
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "e90b04a6e1213eae0d5d98e3b2e1f15c2edff7eb3d637c1b0824b1a02e999754",
+     "votes": 579,
+     "votes_by_kind": {
+      "finalize": 100,
+      "notarize": 153,
+      "notarize_fallback": 63,
+      "skip": 218,
+      "skip_fallback": 45
+     },
+     "blocks": 47,
+     "final_blocks": 13,
+     "skipped_slots": 33,
+     "simulated_wait_ms": {
+      "max": 794,
+      "p50": 180,
+      "p95": 765
+     },
+     "verdict": "refused",
+     "line": "n 1 6",
+     "why": "the node program refuses this vote",
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "4968d85a4fa973edd1044a726b7aa468f178f63722a51ce4bb7787e0bbae8c6a",
+     "votes": 564,
+     "votes_by_kind": {
+      "finalize": 76,
+      "notarize": 147,
+      "notarize_fallback": 67,
+      "skip": 224,
+      "skip_fallback": 50
+     },
+     "blocks": 46,
+     "final_blocks": 10,
+     "skipped_slots": 33,
+     "simulated_wait_ms": {
+      "max": 366,
+      "p50": 183,
+      "p95": 356
+     },
+     "verdict": "refused",
+     "line": "n 1 1",
+     "why": "the node program refuses this vote",
+     "failed": []
+    }
+   ]
+  },
+  "faulty-20": {
+   "what": "Exactly 20% faulty stake: the theorem's premise is false, and the checker must say so",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "403cdca3713bcdeadf26ee2a331761dd9a02cb1757b83bc0e7221839f9dcfe31",
+     "votes": 531,
+     "votes_by_kind": {
+      "finalize": 166,
+      "notarize": 188,
+      "notarize_fallback": 63,
+      "skip": 66,
+      "skip_fallback": 48
+     },
+     "blocks": 48,
+     "final_blocks": 32,
+     "skipped_slots": 7,
+     "simulated_wait_ms": {
+      "max": 159,
+      "p50": 106,
+      "p95": 132
+     },
+     "verdict": "accepted",
+     "one_chain": true,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "6a97fec42c9624efdedbf63fac2a29e6712b9758da82e5725360b761df4a1206",
+     "votes": 509,
+     "votes_by_kind": {
+      "finalize": 167,
+      "notarize": 182,
+      "notarize_fallback": 55,
+      "skip": 59,
+      "skip_fallback": 46
+     },
+     "blocks": 46,
+     "final_blocks": 32,
+     "skipped_slots": 7,
+     "simulated_wait_ms": {
+      "max": 146,
+      "p50": 110,
+      "p95": 142
+     },
+     "verdict": "accepted",
+     "one_chain": true,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "96be09652cbf482c98ba2ad92d3f139530117c82b6bc0f28af3de0a9965dfa8f",
+     "votes": 509,
+     "votes_by_kind": {
+      "finalize": 167,
+      "notarize": 182,
+      "notarize_fallback": 56,
+      "skip": 59,
+      "skip_fallback": 45
+     },
+     "blocks": 46,
+     "final_blocks": 32,
+     "skipped_slots": 7,
+     "simulated_wait_ms": {
+      "max": 144,
+      "p50": 106,
+      "p95": 130
+     },
+     "verdict": "accepted",
+     "one_chain": true,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "7cf3735212968c0d8d0a8f618b3a289b222ef1f8cdf0b77b56a848141db4ba9e",
+     "votes": 519,
+     "votes_by_kind": {
+      "finalize": 168,
+      "notarize": 184,
+      "notarize_fallback": 59,
+      "skip": 60,
+      "skip_fallback": 48
+     },
+     "blocks": 48,
+     "final_blocks": 32,
+     "skipped_slots": 7,
+     "simulated_wait_ms": {
+      "max": 154,
+      "p50": 107,
+      "p95": 133
+     },
+     "verdict": "accepted",
+     "one_chain": true,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "3c45445a9d51a7fbce30e73ac866b2f60d2d19cc57adf174a068c075b339225c",
+     "votes": 592,
+     "votes_by_kind": {
+      "finalize": 155,
+      "notarize": 183,
+      "notarize_fallback": 90,
+      "skip": 104,
+      "skip_fallback": 60
+     },
+     "blocks": 57,
+     "final_blocks": 28,
+     "skipped_slots": 19,
+     "simulated_wait_ms": {
+      "max": 202,
+      "p50": 107,
+      "p95": 142
+     },
+     "verdict": "accepted",
+     "one_chain": false,
+     "under_20_percent_faulty": false,
+     "failed": []
+    }
+   ]
+  },
+  "faulty-40": {
+   "what": "40% faulty stake: final blocks end up on two chains",
+   "runs": [
+    {
+     "seed": 1,
+     "trace_sha256": "04d54a54e9fcc62aea315f1465b134a34190e30a06dff0ae37dd70d901b2be31",
+     "votes": 813,
+     "votes_by_kind": {
+      "finalize": 163,
+      "notarize": 212,
+      "notarize_fallback": 161,
+      "skip": 159,
+      "skip_fallback": 118
+     },
+     "blocks": 72,
+     "final_blocks": 22,
+     "skipped_slots": 29,
+     "simulated_wait_ms": {
+      "max": 179,
+      "p50": 122,
+      "p95": 157
+     },
+     "verdict": "accepted",
+     "one_chain": false,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 2,
+     "trace_sha256": "282884a11256ac0bbf40f18cef55b5da2bad0846fc971f5a0dc5b8de5e471c44",
+     "votes": 854,
+     "votes_by_kind": {
+      "finalize": 159,
+      "notarize": 214,
+      "notarize_fallback": 180,
+      "skip": 174,
+      "skip_fallback": 127
+     },
+     "blocks": 74,
+     "final_blocks": 20,
+     "skipped_slots": 36,
+     "simulated_wait_ms": {
+      "max": 276,
+      "p50": 125,
+      "p95": 203
+     },
+     "verdict": "accepted",
+     "one_chain": false,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 3,
+     "trace_sha256": "9c963a436b71e40c5a18668adf25af8a635d6ecb6eabf8ddc43e9c41051850d2",
+     "votes": 874,
+     "votes_by_kind": {
+      "finalize": 169,
+      "notarize": 226,
+      "notarize_fallback": 177,
+      "skip": 176,
+      "skip_fallback": 126
+     },
+     "blocks": 76,
+     "final_blocks": 22,
+     "skipped_slots": 34,
+     "simulated_wait_ms": {
+      "max": 257,
+      "p50": 121,
+      "p95": 196
+     },
+     "verdict": "accepted",
+     "one_chain": false,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 4,
+     "trace_sha256": "ad6d836fd81aaa9d21b46618df53849d181eea1d8fa6db89af7487a1153003eb",
+     "votes": 838,
+     "votes_by_kind": {
+      "finalize": 157,
+      "notarize": 213,
+      "notarize_fallback": 175,
+      "skip": 169,
+      "skip_fallback": 124
+     },
+     "blocks": 73,
+     "final_blocks": 20,
+     "skipped_slots": 34,
+     "simulated_wait_ms": {
+      "max": 202,
+      "p50": 122,
+      "p95": 174
+     },
+     "verdict": "accepted",
+     "one_chain": false,
+     "under_20_percent_faulty": false,
+     "failed": []
+    },
+    {
+     "seed": 5,
+     "trace_sha256": "a4990d0ff311473917e138fe7a9a88cd22e8424296a669b633c04a9af5961896",
+     "votes": 791,
+     "votes_by_kind": {
+      "finalize": 167,
+      "notarize": 215,
+      "notarize_fallback": 153,
+      "skip": 144,
+      "skip_fallback": 112
+     },
+     "blocks": 69,
+     "final_blocks": 25,
+     "skipped_slots": 25,
+     "simulated_wait_ms": {
+      "max": 186,
+      "p50": 117,
+      "p95": 154
+     },
+     "verdict": "accepted",
+     "one_chain": false,
+     "under_20_percent_faulty": false,
+     "failed": []
+    }
+   ]
+  }
+ },
+ "edited_traces": [
+  {
+   "edit": "a skip vote in a slot that the node voted for",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a second notarize vote in a slot",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a finalize vote before any certificate",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a skip-fallback vote with nobody else skipping",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a notarize-fallback vote with no stake behind it",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a finalize vote without the votes it needs",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a vote received before it was signed",
+   "verdict": "refused"
+  },
+  {
+   "edit": "a vote for a block that isn't there",
+   "verdict": "malformed"
+  },
+  {
+   "edit": "a vote by a node that isn't there",
+   "verdict": "malformed"
+  },
+  {
+   "edit": "a block with another parent",
+   "verdict": "refused"
+  },
+  {
+   "edit": "an unknown event",
+   "verdict": "malformed"
+  },
+  {
+   "edit": "another format",
+   "verdict": "malformed"
+  },
+  {
+   "edit": "no events",
+   "verdict": "malformed"
+  }
+ ]
+}

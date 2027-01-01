@@ -1,0 +1,14 @@
+{"version": "1.3.0",
+ "packagesDir": ".lake/packages",
+ "packages":
+ [{"type": "path",
+   "scope": "",
+   "name": "crust_afterglow",
+   "manifestFile": "lake-manifest.json",
+   "inherited": false,
+   "dir": "../../afterglow/lean",
+   "copy": false,
+   "configFile": "lakefile.toml"}],
+ "name": "votor_lab",
+ "lakeDir": ".lake",
+ "fixedToolchain": false}
