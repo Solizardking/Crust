@@ -1,0 +1,60 @@
+{
+ "schema": "crust/percolator-oracle-candidates-receipt/v1",
+ "reading_sha256": "2d0b4a1cedb6a55f4b5a15b150dcad4881e0bbcae32081150fc0837a4f87b3af",
+ "network": "mainnet, read only",
+ "slots": [
+  488624768,
+  488641354
+ ],
+ "clock": [
+  1798813308,
+  1798816893
+ ],
+ "planned": 240,
+ "every_seconds": 15.0,
+ "most_age_seconds": 30,
+ "sources": {
+  "pyth": {
+   "planned": 240,
+   "answered": 238,
+   "missing": 2,
+   "fresh": 132,
+   "fresh_percent_of_planned": 55.0,
+   "age": {
+    "half": 28,
+    "nine of ten": 50,
+    "oldest": 55
+   },
+   "different_times_seen": 68,
+   "longest_step_between_times": 55,
+   "states_confidence": true,
+   "widest_confidence_bps": 6.88
+  },
+  "chainlink": {
+   "planned": 240,
+   "answered": 238,
+   "missing": 2,
+   "fresh": 36,
+   "fresh_percent_of_planned": 15.0,
+   "age": {
+    "half": 91,
+    "nine of ten": 166,
+    "oldest": 181
+   },
+   "different_times_seen": 21,
+   "longest_step_between_times": 181,
+   "states_confidence": false,
+   "widest_confidence_bps": null
+  }
+ },
+ "both_fresh": 23,
+ "one_or_more_fresh": 145,
+ "apart": {
+  "limit_bps": 50,
+  "compared": 238,
+  "over_the_limit": 0,
+  "most_bps": 39.9
+ },
+ "market_would_be_open": false,
+ "why_closed": "two fresh sources are needed in every reading, one server is not enough, and no reviewer has signed"
+}
