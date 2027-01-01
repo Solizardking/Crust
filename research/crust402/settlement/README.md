@@ -39,6 +39,20 @@ python3 settlement.py record | cmp - receipt.json     # needs Lean 4.36.0; on an
 python3 -m unittest -v test_settlement
 ```
 
+## One payment on one page
+
+`python3 view.py` shows a payment from the permission to the delivery, and what each step rests on:
+
+```text
+permission  simulated   1,000 in all, at most 600 for one invoice
+program     not run     no compiled program is part of this payment
+invoice     simulated   250 for resource 42: done
+transfer    simulated   final, and it fits in all six things
+delivery    simulated   handed over once. 750 left in the permission
+```
+
+There are four words: `simulated`, `seen on a test network`, `repeated by somebody else` and `not run`. The view works them out. An input that brings its own status is refused, and so is a payment that is not made up, because nothing here can read a real network's answer yet.
+
 ## NOT RUN
 
 A payment on any network, a signature check in this folder, ARM64, hosted CI, and a repeat or a review by somebody else.
