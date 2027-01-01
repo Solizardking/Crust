@@ -1,0 +1,86 @@
+{
+  "artifacts": [
+    {
+      "bytes": 1493,
+      "path": "CrustToken.lean",
+      "sha256": "336bb4e8a3f66860bad254cbc94644af6d0a20a5950be2295d033e067ad3c676"
+    },
+    {
+      "bytes": 1452,
+      "path": "PqShield.lean",
+      "sha256": "c139002fc98f22f1915d38222d9c55ffc1a8fb7ba6cecc1bb8e623ec9b6ec964"
+    },
+    {
+      "bytes": 2404,
+      "path": "Protection.lean",
+      "sha256": "54dd57b81fc92bf302481d9d5d6792cccb877d49ee0fd1e9a34fa079bb6a6be9"
+    },
+    {
+      "bytes": 1023,
+      "path": "Receipt.lean",
+      "sha256": "cf36f625b827059c8fd7f31d14f2553020d4b20e201b4aaedd150240bfe6ba35"
+    },
+    {
+      "bytes": 25,
+      "path": "lean-toolchain",
+      "sha256": "582a63f8f9c5128067b688778c1051cf1464c3ca9d57b9325025c051c29b774a"
+    },
+    {
+      "bytes": 2355,
+      "path": "evidence/evidence-v1.schema.json",
+      "sha256": "21ae05d8f044697ef0dbb87856b5b2bb1111a3add09daa22af13d72ad27d63fe"
+    },
+    {
+      "bytes": 1496,
+      "path": "evidence/README.md",
+      "sha256": "b48aa0298d279abb4f2cbc680188563a326e319c578d0dfa2407df67bff81080"
+    },
+    {
+      "bytes": 5937,
+      "path": "evidence/records/pq-registry-gate.json",
+      "sha256": "fb571442a00b820f269545e31dcb9fe07b873b2ad15d13d31fa3b09c4246ebd9"
+    },
+    {
+      "bytes": 6105,
+      "path": "evidence/records/pq-stack-link.json",
+      "sha256": "9f7fc6a1361f250196e8c636cb7d69fdc65ed4d1c62cfa6e12886a5e5f010448"
+    },
+    {
+      "bytes": 1544,
+      "path": "evidence/records/solana-zcash-bridge-model.json",
+      "sha256": "bcff819c54bc57d6a2a7246254a660f3928885dfbc3508787df4052d627cd52a"
+    },
+    {
+      "bytes": 3276,
+      "path": "docs/program-proofs.md",
+      "sha256": "c93cc599cc0befea76a20695e3643c6f0d96b311fc715c7d4e8bfd971fbdf5a2"
+    },
+    {
+      "bytes": 2813,
+      "path": "docs/verification-workflow.md",
+      "sha256": "87a713b4979e537f94657c4c88f5e7759dcb80c5246e8c68e0b7b6cd697832b7"
+    },
+    {
+      "bytes": 3021,
+      "path": "docs/evidence-set.md",
+      "sha256": "941bfa7cede811fd8605e3a554285824191125c1d0d402929113a1384ef89f2d"
+    },
+    {
+      "bytes": 2389,
+      "path": "prover/lean_audit.lean",
+      "sha256": "80057b11ea8e13bbc65327daf847c0695600eba1c17fec41f5479204c20d21a4"
+    },
+    {
+      "bytes": 9840,
+      "path": "evidence/cv-gp04-lean-proof-evidence-taxonomy/README.md",
+      "sha256": "9ac96513c8d5be6eb8d50e3c1d9a77ae0ab1efb6076d082bae6dc37fc3757ae7"
+    }
+  ],
+  "authorization": false,
+  "bounty": "CV-GP-04",
+  "issue": "https://github.com/Solizardking/Crust/issues/1124",
+  "network": "none",
+  "note": "Offline documentary taxonomy only. No new proof, transaction, deployment, signing, or funds. Recompute with sha256sum; hashes pin files at source_commit (README.md hash is of this contribution).",
+  "schema": "cv-gp04-evidence-manifest/v1",
+  "source_commit": "5a90d3a2ef8de8114c52ff8b432953680f492bb6"
+}
