@@ -142,7 +142,7 @@ def sdk_typescript():
     parts = tuple(int(n) for n in re.findall(r"\d+", found)[:2])
     if parts < (22, 18):
         raise NotRun(f"needs Node 22.18 or newer, found {found.strip() or 'none'}")
-    out = run(node, "--test", ROOT / "sdk/typescript/test/sdk.test.ts")
+    out = run(node, "--test", *sorted((ROOT / "sdk/typescript/test").glob("*.test.ts")))
     passed = re.search(r"\bpass ([1-9]\d*)", out)
     need(passed and re.search(r"\bfail 0\b", out), out[-1500:])
     return f"{passed.group(1)} tests"

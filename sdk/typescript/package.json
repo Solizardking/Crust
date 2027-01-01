@@ -8,7 +8,7 @@
   "exports": "./src/index.ts",
   "engines": { "node": ">=22.18" },
   "scripts": {
-    "test": "node --test test/sdk.test.ts",
+    "test": "node --test test/sdk.test.ts test/account-codec.test.ts",
     "check": "tsc --noEmit"
   },
   "devDependencies": {

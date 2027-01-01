@@ -66,6 +66,7 @@ class App:
         self.idl, self.program_id = idl, program_id
         self._instructions = {i["name"]: i for i in idl["instructions"]}
         self._tags = {a["name"]: bytes(a["discriminator"]) for a in idl["accounts"]}
+        self._owners = {a["name"]: a["owner"] for a in idl["accounts"] if "owner" in a}
         self._fields = {t["name"]: [(f["name"], f["type"]) for f in t["type"]["fields"]] for t in idl["types"]}
 
     def instruction(self, name: str, accounts: dict[str, str], args: dict | None = None) -> Instruction:
@@ -140,6 +141,28 @@ class App:
             raw = bytes(data[at:at + _SIZE[typ]])
             out[name], at = int.from_bytes(raw, "little") if typ == "u64" else address(raw), at + _SIZE[typ]
         return out
+
+    def owner(self, account: str) -> str:
+        """The program that writes this type of account: this one, unless it was declared ``from`` another."""
+        _find(self._fields, account, "account type")
+        return self._owners.get(account, self.program_id)
+
+    def encode_account(self, account: str, values: dict) -> bytes:
+        """Encode explicit field values into local account-layout bytes, not a transaction."""
+        fields = _find(self._fields, account, "account type")
+        if set(values) != {name for name, _ in fields}:
+            raise ValueError(f"{account}: account field names must match the IDL")
+        return self._tags[account] + b''.join(_encode(name, typ, values[name]) for name, typ in fields)
+
+    def decode_owned(self, account: str, owner: str, data: bytes) -> dict:
+        """Decode bytes only if ``owner`` is the program that writes this type of account.
+
+        ``owner`` comes from the caller, usually an RPC answer. This compares it and cannot authenticate it.
+        """
+        address_bytes(owner)
+        if owner != self.owner(account):
+            raise ValueError(f"{account}: the owner must be {self.owner(account)}")
+        return self.decode(account, data)
 
     def explain(self, code: int) -> str:
         """What an error code from this program means."""

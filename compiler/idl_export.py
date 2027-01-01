@@ -105,6 +105,7 @@ def manifest_to_anchor_idl(manifest: dict) -> dict:
         accounts.append({
             "name": account["name"],
             "discriminator": disc_list(account["discriminator"]),
+            **({"owner": account["owner"]} if "owner" in account else {}),
         })
         types.append({
             "name": account["name"],

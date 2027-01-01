@@ -12,6 +12,7 @@ from compiler.anchor_idl import (
     load_idl,
     parse_idl,
 )
+from compiler.client_gen import write_clients
 from compiler.anchor_skeleton import emit_crust, write_skeleton
 from compiler.parser import parse_source
 from compiler.typecheck import check_module
@@ -123,6 +124,27 @@ class ParseTests(unittest.TestCase):
         data["instructions"][0]["discriminator"] = [0] * 8
         with self.assertRaises(AnchorIdlError):
             parse_idl(data)
+
+    def test_only_an_account_of_another_program_may_have_its_own_tag(self):
+        from compiler.idl_export import manifest_to_anchor_idl
+        from compiler.program import idl, parse_program
+        made = idl(parse_program("""program reader;
+            account Verdict from "%s" tagged "crustplv" { epoch: u64, }
+            account Log { seen: u64, }
+            instruction note(log: mut Log, verdict: Verdict) { log.seen = verdict.epoch; }""" % ("5" * 44)))
+        manifest = parse_idl(made).to_manifest()
+        self.assertEqual([a.get("owner") for a in manifest["accounts"]], ["5" * 44, None])
+        self.assertEqual(bytes(manifest["accounts"][0]["discriminator"]["bytes"]), b"crustplv")
+        self.assertEqual(manifest_to_anchor_idl(manifest)["accounts"], made["accounts"])
+        with tempfile.TemporaryDirectory() as folder:   # typed clients can be generated for such a program too
+            write_clients(manifest, Path(folder))
+            self.assertTrue(list(Path(folder).rglob("*.ts")))
+        broken = {**manifest, "accounts": [{k: v for k, v in manifest["accounts"][0].items() if k != "owner"}]}
+        with self.assertRaisesRegex(AnchorIdlError, "does not match sha256"):
+            manifest_to_anchor_idl(broken)
+        for change in ({"owner": None}, {"owner": "nope"}, {"owner": 5}, {"discriminator": None}, {"discriminator": [1, 2]}):
+            with self.subTest(change), self.assertRaises(AnchorIdlError):
+                parse_idl({**made, "accounts": [{**made["accounts"][0], **change}, made["accounts"][1]]})
 
     def test_missing_instructions_fail_closed(self):
         with self.assertRaises(AnchorIdlError):

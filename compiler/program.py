@@ -250,6 +250,15 @@ def address_bytes(text):
     return raw[1:] if ok else None
 
 
+def address_text(raw):
+    """The base58 address of 32 bytes."""
+    n, out = int.from_bytes(raw, "big"), ""
+    while n:
+        n, digit = divmod(n, 58)
+        out = B58[digit] + out
+    return "1" * (len(raw) - len(raw.lstrip(b"\0"))) + out
+
+
 def _tag(text):
     """Anchor's 8-byte discriminator, so existing Solana clients can use the program."""
     return int.from_bytes(hashlib.sha256(text.encode()).digest()[:8], "little")
@@ -1005,7 +1014,9 @@ def idl(program):
                           **({"pda": {"seeds": [{"kind": "account", "path": n[:-len("_authority")]}]}}
                              if k == "authority" else {"pda": {"seeds": mark_seeds(i)}} if k == "mark" else {})} for n, k, _ in i.accounts],
             "args": [{"name": n, "type": kind[t]} for n, t in i.args]} for i in program.instructions],
-        "accounts": [{"name": a.name, "discriminator": raw(a.tag)} for a in program.accounts.values()],
+        # Only an account that another program writes names its owner.
+        "accounts": [{"name": a.name, "discriminator": raw(a.tag),
+                      **({"owner": address_text(a.owner)} if a.owner else {})} for a in program.accounts.values()],
         "types": [{"name": a.name, "type": {"kind": "struct", "fields": [
             {"name": n, "type": kind[t]} for n, t in a.fields]}} for a in program.accounts.values()],
         "errors": [{"code": ERR_USED, "name": "AlreadyUsed", "msg": "this ID was used before"}

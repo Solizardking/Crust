@@ -94,6 +94,12 @@ class LocalVm:
         found = self._vm.get_account(Pubkey(address_bytes(key)))
         return bytes(found.data) if found else b""
 
+    def stored(self, key: str) -> tuple[str, bytes]:
+        """Who owns an account, and its data. An account that does not exist is empty and the system program's."""
+        from solders.pubkey import Pubkey
+        found = self._vm.get_account(Pubkey(address_bytes(key)))
+        return (str(found.owner), bytes(found.data)) if found else ("1" * 32, b"")
+
     def read(self, account: str, key: str) -> dict:
         """The fields of one of the program's own accounts."""
         return self.app.decode(account, self.data(key))
