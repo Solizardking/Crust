@@ -1,0 +1,347 @@
+{
+ "schema": "crust/cv17-epoch-boundary/receipt/v1",
+ "reference": "Agave 4.5.2, its bank in memory with every feature on, Alpenglow too",
+ "reference_executable_sha256": "718a2a302162a4a3e3773fd8fa131f65551e971f356c6fefa8dbd14d32a7a766",
+ "chains": {
+  "epochs of 32": {
+   "slots_in_an_epoch": 32,
+   "epochs_that_grow": false,
+   "last_slot": 287,
+   "slots_left_out": 27,
+   "accounts_at_the_end": 444,
+   "blocks": 260,
+   "changed_accounts": 2582,
+   "transactions": 420,
+   "errors": {
+    "InstructionError(0, Custom(1))": 214,
+    "none": 206
+   },
+   "given_sha256": "fb8a992bf076a7fc394d345758595d524c6fc4a64d74642635660d4860ae6564",
+   "first_bank_hash": "21SAbE134ATXssALhk5WSn8SwXPdQriK78NYaaFWAAu9",
+   "last_bank_hash": "4tB45XoCLj7JgN8ToRBgTUxWawaSbiHnDPFfKUhhUywB",
+   "all_bank_hashes_sha256": "36544f7da94c687c24330bd5a6283b67d270ef4efcd528f52f701ed36d8c7ed2",
+   "ends_of_epochs": [
+    {
+     "epoch": 1,
+     "slot": 32,
+     "validators": 13,
+     "stake_accounts_to_pay": 0,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 0,
+     "lamports_allowed": 0,
+     "bank_hash": "2vXfr3F3PXLXRYaPn67Zajop91xLjEmqVjh5b7ib4xXV"
+    },
+    {
+     "epoch": 2,
+     "slot": 65,
+     "validators": 13,
+     "stake_accounts_to_pay": 40,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 241485383,
+     "lamports_allowed": 6563362593,
+     "bank_hash": "4Ga8Eia7ut6w1NdV7316PJ3S3UDyTC6b5FyynH1AosNN"
+    },
+    {
+     "epoch": 3,
+     "slot": 96,
+     "validators": 10,
+     "stake_accounts_to_pay": 27,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 3015651037,
+     "lamports_allowed": 6563361962,
+     "bank_hash": "ENxVxKq5KYg2Ynpe9DC9RkvZ4gwxnqMEUvE42DpMp5FW"
+    },
+    {
+     "epoch": 4,
+     "slot": 133,
+     "validators": 10,
+     "stake_accounts_to_pay": 29,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 2563787790,
+     "lamports_allowed": 6563361358,
+     "bank_hash": "43jLyxEU3hBPQWETRT14JJHWP5Hdw4UdnXnxKgiKx3rs"
+    },
+    {
+     "epoch": 5,
+     "slot": 160,
+     "validators": 11,
+     "stake_accounts_to_pay": 27,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 924755329,
+     "lamports_allowed": 6563360795,
+     "bank_hash": "ESjaRPuBXtTztQBA4q6g8jbZBLmSNHHHg8ACFV2SKoAX"
+    },
+    {
+     "epoch": 6,
+     "slot": 192,
+     "validators": 10,
+     "stake_accounts_to_pay": 26,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 3895764325,
+     "lamports_allowed": 6563360205,
+     "bank_hash": "M8HP3RHnCeTkPrRPfVxMC88y6YJrgiPGfwePad5Urac"
+    },
+    {
+     "epoch": 7,
+     "slot": 224,
+     "validators": 11,
+     "stake_accounts_to_pay": 28,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 1579774166,
+     "lamports_allowed": 6563359649,
+     "bank_hash": "Ev4vXS1u5KJ3F9gS8emoR32MHDFKCyrgLPmKwb1eTWHk"
+    },
+    {
+     "epoch": 8,
+     "slot": 256,
+     "validators": 10,
+     "stake_accounts_to_pay": 25,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 2642226441,
+     "lamports_allowed": 6563359070,
+     "bank_hash": "CSgdMEqUHhzWZbW5wYT7mMXXWYK6WP2r7d2FZZKLCBZa"
+    }
+   ]
+  },
+  "epochs of 45": {
+   "slots_in_an_epoch": 45,
+   "epochs_that_grow": false,
+   "last_slot": 269,
+   "slots_left_out": 21,
+   "accounts_at_the_end": 434,
+   "blocks": 248,
+   "changed_accounts": 2325,
+   "transactions": 361,
+   "errors": {
+    "InstructionError(0, Custom(1))": 186,
+    "none": 175
+   },
+   "given_sha256": "9f8766caee0388351a26a001160b4f2f870aa550b96f3ca8888b0764a0c258fb",
+   "first_bank_hash": "72x51XM5dxsETUHFUJnN25eR6sTXgSehFor56VMpbk4y",
+   "last_bank_hash": "F8XoF82tMWoS6WFpPZoWmvQ5tNChFSnMk5z3ZgnuRZcr",
+   "all_bank_hashes_sha256": "d97da19bf305d89e509d6e825c1ab6cdb9af8aca12cf7be5054dcac09bbb36b2",
+   "ends_of_epochs": [
+    {
+     "epoch": 1,
+     "slot": 45,
+     "validators": 13,
+     "stake_accounts_to_pay": 0,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 0,
+     "lamports_allowed": 0,
+     "bank_hash": "6K9u9McNv5GshGt9hdhDkysvmjqQDvqbxMwCzq9vUz3e"
+    },
+    {
+     "epoch": 2,
+     "slot": 91,
+     "validators": 13,
+     "stake_accounts_to_pay": 42,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 4168060286,
+     "lamports_allowed": 9227662956,
+     "bank_hash": "6aPYc5WUy4fhrgpP1ce1uDiYbYsxpUSuSVU3wivebxtX"
+    },
+    {
+     "epoch": 3,
+     "slot": 135,
+     "validators": 11,
+     "stake_accounts_to_pay": 34,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 1693103340,
+     "lamports_allowed": 9227661886,
+     "bank_hash": "2SVrH497qP9iXhdCfT1M52q5RambcxVZjWnrJJSw6Dpp"
+    },
+    {
+     "epoch": 4,
+     "slot": 184,
+     "validators": 10,
+     "stake_accounts_to_pay": 33,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 3471334989,
+     "lamports_allowed": 9227660737,
+     "bank_hash": "8faSYMVrEQFPhQabifky5vxaQEvxGxu9XaRbNKEwL4bs"
+    },
+    {
+     "epoch": 5,
+     "slot": 225,
+     "validators": 11,
+     "stake_accounts_to_pay": 36,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 3578899299,
+     "lamports_allowed": 9227659675,
+     "bank_hash": "6jkzuYwVAUhwhPqcdpnJPWhEdP3jiCbWeXjuV9dDYeey"
+    }
+   ]
+  },
+  "epochs that grow": {
+   "slots_in_an_epoch": 256,
+   "epochs_that_grow": true,
+   "last_slot": 735,
+   "slots_left_out": 42,
+   "accounts_at_the_end": 474,
+   "blocks": 693,
+   "transactions": 1056,
+   "changed_accounts": 5737,
+   "errors": {
+    "InstructionError(0, Custom(1))": 532,
+    "none": 524
+   },
+   "given_sha256": "0d1c93bfb54be69fa27ee33fcff6e48dbe37eb77e34e89d4f0504e945503dd2b",
+   "first_bank_hash": "C6VnvqBJxMk7EkJMgbDY9VQJSWu6uyDghAXucnAmyMiv",
+   "last_bank_hash": "7xWTW5RNpPuNGALtCbKnFxjgfFZTLSdcQaMmjUJ1kZ8a",
+   "all_bank_hashes_sha256": "1f1caf99e9bb5204a4705290f77b4f2364a4fc776d90738ffade0c47b4ff8719",
+   "ends_of_epochs": [
+    {
+     "epoch": 1,
+     "slot": 32,
+     "validators": 13,
+     "stake_accounts_to_pay": 0,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 0,
+     "lamports_allowed": 0,
+     "bank_hash": "2m8o8h4kf9bfSEpoSoPv3VMQsy2pQT6fCvdC4wHuiFC1"
+    },
+    {
+     "epoch": 2,
+     "slot": 97,
+     "validators": 13,
+     "stake_accounts_to_pay": 44,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 7067899049,
+     "lamports_allowed": 13122852148,
+     "bank_hash": "AhLSjBEQP3B18L7cqcvau7UfRJxtiUugBC9NyiD5eb6E"
+    },
+    {
+     "epoch": 3,
+     "slot": 224,
+     "validators": 12,
+     "stake_accounts_to_pay": 29,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 25064248666,
+     "lamports_allowed": 26245700312,
+     "bank_hash": "2ibYQwQbHVqJngNtzmEVFtpipG8VnXrxjwCxjj2FZrAY"
+    },
+    {
+     "epoch": 4,
+     "slot": 484,
+     "validators": 12,
+     "stake_accounts_to_pay": 36,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 51245754661,
+     "lamports_allowed": 52491387227,
+     "bank_hash": "GSAMpEe8XZNARjzW23gDQNrwENVcmu8ZPRwPUtT8NxPK"
+    }
+   ]
+  },
+  "many stake accounts": {
+   "slots_in_an_epoch": 32,
+   "epochs_that_grow": false,
+   "last_slot": 126,
+   "slots_left_out": 6,
+   "accounts_at_the_end": 5426,
+   "blocks": 120,
+   "changed_accounts": 11145,
+   "transactions": 202,
+   "errors": {
+    "InstructionError(0, Custom(1))": 115,
+    "none": 87
+   },
+   "given_sha256": "a8ff55000e6f9c453f6c61787e1ec4b77c14bcb8bf01f3506d2b7e97c5abceb8",
+   "first_bank_hash": "BhfANnYbzZ6TEeg6Ffc7xbSE13SkpGadXJGqCj51rkTV",
+   "last_bank_hash": "44M3vsmR8zYwpmvCmjkkKvxMYNetDN4ryKKbgYun8Ssv",
+   "all_bank_hashes_sha256": "31de8a631748090a6ced8972b5bf501b64a68399de3d82a0cdba715fb95b562c",
+   "ends_of_epochs": [
+    {
+     "epoch": 1,
+     "slot": 32,
+     "validators": 13,
+     "stake_accounts_to_pay": 0,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 0,
+     "lamports_allowed": 0,
+     "bank_hash": "EHyTFiArF3r7kpk7yv3iMAwhNhY8BpN2wUVqS6DvgC7h"
+    },
+    {
+     "epoch": 2,
+     "slot": 64,
+     "validators": 13,
+     "stake_accounts_to_pay": 5043,
+     "blocks_to_pay_them": 3,
+     "lamports_paid_or_burned": 1162543931,
+     "lamports_allowed": 6599992953,
+     "bank_hash": "9BKnB6ThpTkuraELWpJqPqcAT6tnSyoiev7nrVme52j4"
+    },
+    {
+     "epoch": 3,
+     "slot": 96,
+     "validators": 10,
+     "stake_accounts_to_pay": 5020,
+     "blocks_to_pay_them": 3,
+     "lamports_paid_or_burned": 2676681449,
+     "lamports_allowed": 6599992334,
+     "bank_hash": "2pcDhzFMA8o1tf5s3bH78ZXyvEb2Uizip9cTEd9MQpfu"
+    }
+   ]
+  },
+  "many validators": {
+   "slots_in_an_epoch": 32,
+   "epochs_that_grow": false,
+   "last_slot": 95,
+   "slots_left_out": 2,
+   "accounts_at_the_end": 4434,
+   "blocks": 93,
+   "changed_accounts": 25184,
+   "transactions": 143,
+   "errors": {
+    "InstructionError(0, Custom(1))": 84,
+    "none": 59
+   },
+   "given_sha256": "9a0a5172a3373e4e0a47b5d423bfc06b514b3e56e97aca1e826316763d79fa43",
+   "first_bank_hash": "Dnq2Vsr3aWX3NBu1uj3nBbBiUXVxNcqNSNHEx7CG8pXi",
+   "last_bank_hash": "HAJn4Y7wg7RFL82UdmeECJFZQeqkxSejUisT6oc22MXi",
+   "all_bank_hashes_sha256": "c2f0b19f216f730515be8e52bbdb8dd1a18992ea10c5c43d2f5a671de2b4327b",
+   "ends_of_epochs": [
+    {
+     "epoch": 1,
+     "slot": 32,
+     "validators": 1998,
+     "stake_accounts_to_pay": 0,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 0,
+     "lamports_allowed": 0,
+     "bank_hash": "D3MmDqhbq6MCof5GYdYTvWfBQCvab79XKAGDHM3mbuwE"
+    },
+    {
+     "epoch": 2,
+     "slot": 64,
+     "validators": 1997,
+     "stake_accounts_to_pay": 2009,
+     "blocks_to_pay_them": 1,
+     "lamports_paid_or_burned": 1704774986,
+     "lamports_allowed": 6571925391,
+     "bank_hash": "5MXdvpB8h7HWteNXPQ9uXepeRzfAWsHvtdE4DVGK5u3n"
+    }
+   ]
+  }
+ },
+ "together": {
+  "blocks": 1414,
+  "transactions": 2182,
+  "changed_accounts": 46973,
+  "ends_of_epochs": 22
+ },
+ "different": 0,
+ "claims": {
+  "whole_bank_hash_over_an_epoch": true,
+  "stake_rewards_and_fee_of_validators": true,
+  "credits_computed_from_votes": false,
+  "vote_and_stake_programs_run": false,
+  "tower_rewards": false,
+  "features_that_start_at_an_epoch": false,
+  "public_snapshot_or_network_used": false,
+  "signatures_checked": false,
+  "consensus": false,
+  "voting": false,
+  "reviewed_by_someone_else": false
+ }
+}

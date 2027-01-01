@@ -52,7 +52,7 @@ PYTHONPATH=.:sdk/python python -B -m research.cv17.clock_epochs --agave research
 
 ## Not covered
 
-- **The bank hash over an epoch boundary.** Rewards, stakes and the fee that a validator pays for each epoch also change accounts there. Crust does not work those out.
+- The bank hash over the end of an epoch. Rewards, stakes and the fee that a validator pays for each epoch also change accounts there. [EPOCH-BOUNDARY.md](EPOCH-BOUNDARY.md) has those.
 - A chain that still runs Tower. It takes its time from votes, which is another rule.
 - A whole epoch without a block, and leaders chosen less than an epoch ahead. Agave's bank stopped on both, so there is nothing to compare with.
 - Whether a block's time is allowed. Blocks are taken as given.

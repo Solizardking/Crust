@@ -76,7 +76,7 @@ python -m research.cv17.loader_reference --loader research/cv17/loader/target/re
 
 ## The hash of the whole bank
 
-Crust computes the bank hash of all 68 blocks of a private Agave 4.5.2 node, and all are the same: [WHOLE-BANK.md](WHOLE-BANK.md). They also are when every block runs in a new process that starts from what the last one saved: [CLEAN-RESTART.md](CLEAN-RESTART.md). Those blocks are all in one epoch, and no program there reads the clock. For that there are four made-up chains: [CLOCK-EPOCHS.md](CLOCK-EPOCHS.md).
+Crust computes the bank hash of all 68 blocks of a private Agave 4.5.2 node, and all are the same: [WHOLE-BANK.md](WHOLE-BANK.md). They also are when every block runs in a new process that starts from what the last one saved: [CLEAN-RESTART.md](CLEAN-RESTART.md). Those blocks are all in one epoch, and no program there reads the clock. For that there are four made-up chains: [CLOCK-EPOCHS.md](CLOCK-EPOCHS.md). Five more have the whole bank over the end of an epoch, with stake, rewards and fees: [EPOCH-BOUNDARY.md](EPOCH-BOUNDARY.md).
 
 ## What is still trusted
 
