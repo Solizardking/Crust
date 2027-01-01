@@ -203,6 +203,23 @@ export class App {
     return out;
   }
 
+  /** Encode explicit local account-layout bytes, not a transaction. */
+  encodeAccount(account: string, values: Record<string, Value>): Uint8Array {
+    const fields = this.fields(account);
+    if (Object.keys(values).length !== fields.length || fields.some(f => !Object.hasOwn(values, f.name))) {
+      throw new Error(`${account}: account field names must match the IDL`);
+    }
+    const tag = Uint8Array.from(find(this.idl.accounts, account, "account type").discriminator);
+    return join(tag, ...fields.map(f => f.kind === "u64" ? u64(f.name, values[f.name]) : addressBytes(values[f.name] as string)));
+  }
+
+  /** Decode bytes with explicit program-owner metadata supplied by the caller. */
+  decodeOwned(account: string, owner: string, data: Uint8Array): Record<string, Value> {
+    addressBytes(owner);
+    if (owner !== this.programId) throw new Error(`${account}: account owner does not match program`);
+    return this.decode(account, data);
+  }
+
   /** What an error code from this program means. */
   explain(code: number): string {
     return this.idl.errors.find((e) => e.code === code)?.msg ?? RUNTIME[code] ?? `unknown error ${code}`;

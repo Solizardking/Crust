@@ -115,3 +115,15 @@ node --test sdk/typescript/test/sdk.test.ts
 ## Other folders here
 
 The rest are reference integrations and generated clients for one program each, such as [CTC1](ctc1/README.md), [x402 settlement](x402-settlement/README.md) and [Raydium](../docs/raydium-quote.md). For typed clients in Rust, use [`crust client-gen`](../docs/client-gen.md).
+
+### Local account fixtures and owner-aware decoding
+
+The Python `app.encode_account(type, values)` and TypeScript
+`app.encodeAccount(type, values)` encode explicit IDL fields into local account
+bytes. The corresponding `decode_owned(type, owner, data)` and
+`decodeOwned(type, owner, data)` additionally compare supplied owner metadata
+with the app's program ID. Existing `decode` remains the byte-layout-only API.
+The caller is responsible for obtaining trustworthy owner metadata; equality
+does not authenticate an RPC response. Encoding does not create an account or
+construct, sign, submit, or simulate a transaction. Useful for local clients,
+fixtures, and independent model comparisons.
