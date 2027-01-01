@@ -58,7 +58,7 @@ A node that runs Agave 4.5.2 would be Agave, not Crust. It can serve as the refe
 
 ## Tests on main
 
-302 test files, 2,418 tests, each file on its own with only the local network. **293 files passed, 8 failed, 1 did not run.** Every row is in [baseline.json](baseline.json). The 11 checks of `scripts/acceptance.py` pass with the fix in this change.
+302 test files, 2,418 tests, each file on its own with only the local network. **293 files passed, 8 failed, 1 did not run.** Every row is in [baseline.json](baseline.json). Of the 11 checks of `scripts/acceptance.py`, 10 pass with the fix in this change. The other one, `unit`, was not run as one command: the 187 files of `tests/` in this count stand in for it.
 
 | Not passed | Why | State |
 |---|---|---|
