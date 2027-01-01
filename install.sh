@@ -138,9 +138,21 @@ fetch_source() {
   if have git; then
     git init -q "$WORK/src"
     git -C "$WORK/src" remote add origin "$REPO"
-    GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=https git -C "$WORK/src" fetch -q --depth 1 origin "$REF" ||
-      die "Could not download '$REF' from $REPO."
-    git -C "$WORK/src" -c advice.detachedHead=false checkout -q FETCH_HEAD
+    export GIT_TERMINAL_PROMPT=0 GIT_ALLOW_PROTOCOL=https
+    # Artwork that no command reads is more than half of the download, so leave it out.
+    # An older git, or a server that cannot do that, gets everything instead.
+    git -C "$WORK/src" config core.sparseCheckout true
+    mkdir -p "$WORK/src/.git/info"
+    printf '%s\n' '/*' '!/marketing/' '!/site/benchmarks/' '!/benchmarks/graphics/' > "$WORK/src/.git/info/sparse-checkout"
+    { git -C "$WORK/src" fetch -q --depth 1 --filter=blob:none origin "$REF" &&
+      git -C "$WORK/src" -c advice.detachedHead=false checkout -q FETCH_HEAD; } 2>/dev/null || {
+      rm -rf "$WORK/src"
+      git init -q "$WORK/src"
+      git -C "$WORK/src" remote add origin "$REPO"
+      git -C "$WORK/src" fetch -q --depth 1 origin "$REF" ||
+        die "Could not download '$REF' from $REPO."
+      git -C "$WORK/src" -c advice.detachedHead=false checkout -q FETCH_HEAD
+    }
     COMMIT=$(git -C "$WORK/src" rev-parse HEAD)
     # A full commit ID names exact contents, so hold the download to it.
     case "$REF" in
