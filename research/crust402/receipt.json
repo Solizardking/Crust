@@ -1,0 +1,89 @@
+{
+ "schema": "crust/crust402-receipt/v1",
+ "label": "simulated, test only",
+ "checker": "Lean 4.36.0",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "files": {
+  "research/crust402/Crust402.lean": "7c0a4cfaaa11c0e46b90059eff4da146cae3b88e64361420802b461fe5055922",
+  "research/crust402/Replay.lean": "f205961dc785774409a3a1d8a7f2507df29a322d1d3a2ed8a392e4debabbf4e5",
+  "native/X402Settlement.lean": "9453ae952dee6204ca6125fdec9c01ae8c3b855aa651110ae42a9fde55685184",
+  "native/PaymentPolicy.lean": "81abc858a0358e51387704944acda9c74f75396c17f5fb4855082070294f95cc"
+ },
+ "theorems": {
+  "settlement_model_agrees": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "money_after": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "always": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "all_money_stays": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "never_over_the_permission": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "one_receipt_for_one_quote": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "delivered_was_paid": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "refusal_changes_nothing": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "stage_never_goes_back": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ],
+  "the_story": [
+   "Classical.choice",
+   "Quot.sound",
+   "propext"
+  ]
+ },
+ "runs": 400,
+ "events": 16000,
+ "different": 0,
+ "answers": {
+  "done": 950,
+  "the payer did not agree": 381,
+  "the permission has expired": 957,
+  "the quote has expired": 1893,
+  "another service than the one that was allowed": 548,
+  "another asset": 515,
+  "a quote for nothing": 282,
+  "another amount than the quote": 239,
+  "more than one payment may be": 2902,
+  "this quote or this transfer was used before": 513,
+  "more than the permission has left": 793,
+  "the payer has too little": 367,
+  "a number that does not fit": 209,
+  "no receipt for exactly this quote": 5370,
+  "already delivered": 81
+ },
+ "events_sha256": "2e66857f2c9137c5565be7f7a416aa12a3e39f1442935c7973841e6020fb9d4d",
+ "money": "none",
+ "signatures": "none",
+ "network": "none"
+}

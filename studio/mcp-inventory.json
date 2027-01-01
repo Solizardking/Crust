@@ -432,14 +432,14 @@
    "where": "hosted_and_local",
    "read_only": true,
    "metered": false,
-   "input_schema_sha256": "0b433d063db9b969f038bcc4262c523f1263eb3762865cfd9acf243a65d583cd"
+   "input_schema_sha256": "f731e6e8b03b03a284992745a7a8f4a58023c0283b85ecfc41f6fce2ff0a5d10"
   },
   {
    "name": "crust_artifact_integrity",
    "where": "hosted_and_local",
    "read_only": true,
    "metered": false,
-   "input_schema_sha256": "838fe3675d72b88aee8bfcd0b446be665ececef64835c366e96d1410c8ab90e7"
+   "input_schema_sha256": "63a8eb89b9287335dee82f20e8b1ac96296b4b312064d7fcf78a6a5c13898d83"
   },
   {
    "name": "crust_program_proof_lookup",

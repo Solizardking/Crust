@@ -1,0 +1,382 @@
+{
+ "schema": "crust/crust402-evidence/v1",
+ "label": "test only",
+ "kinds": {
+  "model": "Lean checked theorems about a model that a person wrote. No program is meant.",
+  "exact_bytes": "A solver checked these compiled bytes against written rules, with the listed assumptions.",
+  "local_test": "It was run on the author's machine, with made-up accounts and no money.",
+  "not_run": "Nobody has done this. Nothing may be concluded."
+ },
+ "evidence": [
+  {
+   "id": "crust402-runs",
+   "kind": "model",
+   "title": "A whole run keeps to the permission",
+   "checker": "Lean 4.36.0",
+   "says": "10 theorems: all money stays, never over the permission, one receipt for one quote, a delivery was paid, no step goes back.",
+   "assumes": [
+    "Names, assets and digests are numbers, and different things have different numbers",
+    "One payer and one permission",
+    "The time that the model is given is the right one"
+   ],
+   "not_covered": [
+    "Signatures",
+    "Any program or chain",
+    "Privacy"
+   ],
+   "files": [
+    {
+     "path": "research/crust402/Crust402.lean",
+     "sha256": "7c0a4cfaaa11c0e46b90059eff4da146cae3b88e64361420802b461fe5055922"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "crust402-simulator",
+   "kind": "local_test",
+   "title": "The simulator answers like the Lean model",
+   "checker": "Lean 4.36.0",
+   "says": "16,000 events in 400 random runs, 0 different, every one of the 14 reasons to refuse seen.",
+   "assumes": [
+    "The random runs are a sample"
+   ],
+   "not_covered": [
+    "Real payments",
+    "Real messages of a service"
+   ],
+   "files": [
+    {
+     "path": "research/crust402/crust402.py",
+     "sha256": "6213ac1087038601aec27107ed11a27008a9fd460575e951fb6c4c012f109c2e"
+    },
+    {
+     "path": "research/crust402/receipt.json",
+     "sha256": "07c856104b97efc9bb4823a145caa5f0ea79a8b241efd04ab607b7a76a3cb6e2"
+    },
+    {
+     "path": "research/crust402/Replay.lean",
+     "sha256": "f205961dc785774409a3a1d8a7f2507df29a322d1d3a2ed8a392e4debabbf4e5"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "settlement-gate",
+   "kind": "model",
+   "title": "Hand over only what a final transfer paid",
+   "checker": "Lean 4.36.0",
+   "says": "7 theorems: never over the permission, one transfer for one invoice, nothing handed over without a fitting final transfer, money not released while the transfer can still arrive.",
+   "assumes": [
+    "What is said about the network is true",
+    "The ID of the one right transfer is known when the invoice is made"
+   ],
+   "not_covered": [
+    "Reading a real network",
+    "Signatures",
+    "What happens when the service crashes"
+   ],
+   "files": [
+    {
+     "path": "research/crust402/settlement/Settlement.lean",
+     "sha256": "d847ec8d7d8d32a145853edf2ffb8b4daa4dee616f066cd670ed5bea8b6aea7c"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "settlement-gate-runs",
+   "kind": "local_test",
+   "title": "The gate in Python answers like Lean",
+   "checker": "Lean 4.36.0",
+   "says": "16,000 events in 400 random runs, 0 different, every one of the 15 reasons to refuse seen.",
+   "assumes": [
+    "The random runs are a sample"
+   ],
+   "not_covered": [
+    "A payment on any network"
+   ],
+   "files": [
+    {
+     "path": "research/crust402/settlement/settlement.py",
+     "sha256": "92ed32c167e156f8307586a5519f5c9292907fc0e08ef024aa3e7baa9ca26763"
+    },
+    {
+     "path": "research/crust402/settlement/receipt.json",
+     "sha256": "38caf71dbf0851c20ef04d73f337f8720a9eba735dd41d8f0c9aa122e9e55acc"
+    },
+    {
+     "path": "research/crust402/settlement/Replay.lean",
+     "sha256": "1ac89ebd5086962a28d0f288f31d58f5f1e848d821667d7a3659088cd57f2220"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "x402-settlement-model",
+   "kind": "model",
+   "title": "Escrow and exact payment, one step each",
+   "checker": "Lean 4.36.0",
+   "says": "An escrow pays out exactly what it holds, a payment number works once, a refund only after the time limit.",
+   "assumes": [
+    "Names are numbers"
+   ],
+   "not_covered": [
+    "Signatures",
+    "The token program",
+    "The HTTP side"
+   ],
+   "files": [
+    {
+     "path": "native/X402Settlement.lean",
+     "sha256": "9453ae952dee6204ca6125fdec9c01ae8c3b855aa651110ae42a9fde55685184"
+    },
+    {
+     "path": "chains/demos/x402_settlement.crust",
+     "sha256": "de639764a48a77bac0f66f168a808c3cef8af6debffc37699ad793d0c09a7d0d"
+    },
+    {
+     "path": "chains/demos/receipts/x402_settlement.receipt.json",
+     "sha256": "4454a235e19f6550ecbe87f35c07a310104ec528b94b6697b7b614cdb5379e52"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "payment-policy-model",
+   "kind": "model",
+   "title": "One payment against an allowance",
+   "checker": "Lean 4.36.0",
+   "says": "A payment keeps the money and never raises the allowance, and a failed one changes nothing.",
+   "assumes": [
+    "Whoever asks says truly if it is allowed"
+   ],
+   "not_covered": [
+    "Who is paid, and for what"
+   ],
+   "files": [
+    {
+     "path": "native/PaymentPolicy.lean",
+     "sha256": "81abc858a0358e51387704944acda9c74f75396c17f5fb4855082070294f95cc"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "x402-release-bytes",
+   "kind": "exact_bytes",
+   "title": "The compiled escrow release",
+   "checker": "Lean 4.36.0 and z3 5.5.0",
+   "program": {
+    "sha256": "0d8a1f9239eb7afbbc46dc0ab766af0cf5676faa550b814b1435cc4123c6861b",
+    "bytes": 6776
+   },
+   "says": "8/8 rules proved, and the 6,776 bytes follow them on all 59 paths.",
+   "assumes": [
+    "the sBPF and runtime-call semantics in verify/x402_release.py",
+    "the loader and the aligned account serialization",
+    "a failed token transfer aborts the transaction",
+    "the SPL Token program moves exactly the requested amount"
+   ],
+   "not_covered": [
+    "initialize, create_escrow, refund_escrow and record_payment",
+    "compute units",
+    "signature verification and consensus"
+   ],
+   "files": [
+    {
+     "path": "native/receipts/x402-release.json",
+     "sha256": "43696ae04a8af668e982eff8de494c269fc774e1f9925eb97af08bfe2474969a"
+    },
+    {
+     "path": "chains/demos/x402_release.crust",
+     "sha256": "16bab40cadb7f1b48daf131b283d2b58785ce5601c03a0f356b5dd1897e46ed8"
+    },
+    {
+     "path": "native/X402Release.lean",
+     "sha256": "549ff97635e184f588afa6d2149f7582ae7c5d5b3dc06d84cfec21857e02a1d7"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "x402-release-replay",
+   "kind": "local_test",
+   "title": "The same program, run",
+   "checker": "litesvm 0.18.4, agave 4.3.2 (local validator)",
+   "program": {
+    "sha256": "0d8a1f9239eb7afbbc46dc0ab766af0cf5676faa550b814b1435cc4123c6861b",
+    "bytes": 6776
+   },
+   "says": "22 of 22 cases in litesvm 0.18.4, with the real SPL Token program.",
+   "assumes": [
+    "The accounts were written directly, no program made them"
+   ],
+   "not_covered": [
+    "initialize",
+    "create_escrow",
+    "refund_escrow",
+    "record_payment"
+   ],
+   "files": [
+    {
+     "path": "native/receipts/x402-release.json",
+     "sha256": "43696ae04a8af668e982eff8de494c269fc774e1f9925eb97af08bfe2474969a"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "x402-clients",
+   "kind": "local_test",
+   "title": "Rust and TypeScript pack the same bytes",
+   "checker": "crustcli client-gen",
+   "says": "The generated clients agree on the release instruction.",
+   "assumes": [],
+   "not_covered": [
+    "The other four instructions have no program"
+   ],
+   "files": [
+    {
+     "path": "sdk/x402-settlement/abi.json",
+     "sha256": "0cb2afa93d2542c43dd65a1ec8a2b13eda95f4c6c79c277d20f552e57a249955"
+    },
+    {
+     "path": "sdk/x402-settlement/x402_settlement.idl.json",
+     "sha256": "b0fa3b60a7b97303461b0f989ded49f9a33c7a8f71a7709b711b676a07c5fc34"
+    }
+   ],
+   "status": "author_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "deployed-program",
+   "kind": "not_run",
+   "title": "A program on Devnet or Mainnet",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "The other four instructions, an outside review, and the owner's yes",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "real-service",
+   "kind": "not_run",
+   "title": "A payment with a real x402 service",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "A legal and security review, and the owner's yes",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "signatures",
+   "kind": "not_run",
+   "title": "Who signed a payment",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "A reviewed signature check, joined to the model",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "receipt-from-chain",
+   "kind": "not_run",
+   "title": "A receipt made from a real transfer",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "Authenticated chain data, not an answer of one server",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "test-payment",
+   "kind": "not_run",
+   "title": "One genuine payment on a test network",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "A payer's tool that signs the exact invoice, an outside review, and the owner's yes",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "privacy",
+   "kind": "not_run",
+   "title": "Hiding who paid whom, or how much",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "A design with reviewed, standard cryptography. Nothing here hides anything",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "arm64",
+   "kind": "not_run",
+   "title": "All of this on an ARM64 Mac",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "One run on such a machine",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  },
+  {
+   "id": "independent-review",
+   "kind": "not_run",
+   "title": "A review by somebody else",
+   "checker": null,
+   "says": "NOT RUN",
+   "assumes": [],
+   "not_covered": [],
+   "needs": "A volunteer with time",
+   "files": [],
+   "status": "not_run",
+   "independent": false,
+   "live": false
+  }
+ ]
+}
