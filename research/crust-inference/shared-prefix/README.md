@@ -1,0 +1,9 @@
+# Shared-prefix attention M1: CPU reference
+
+Crust.cpp/inference research, complementary to the CUDA lane. This standalone reference is Python/NumPy, not a Crust implementation or Metal benchmark. It compares independent single-head attention (materializes each sequence's K/V) with one read-only shared prefix and private continuations; per-agent softmax normalization remains separate. 15 synthetic cases cover 1/2/4/8/16 sequences and 1k/4k/16k prefix lengths, head dimension 64, 32 private KV entries, fixed seed, float32 inputs. Numerical tolerance rtol=1e-4, atol=2e-6. Nine timed samples, one thread; timing includes copies in independent baseline. This is NOT a claim about DRAM reads, real model output, model tokens/s, binary size or startup. Receipt timing is illustrative, not portable.
+
+Replay: OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 shared_prefix.py (NumPy 2.3.5).
+
+Future Metal backend: fixed immutable prefix buffers plus independent private suffix buffers; group multiple query streams per tile so each prefix tile is loaded once per group. Validate individual softmax/output tolerance against this CPU reference, then measure GPU completion latency and memory traffic on Apple hardware. Benchmark 32/128 decode steps, separate model load and first-token latency, record executable/dependency/shader/model sizes. Pin model/tokenizer, quantization, compiler, hardware, temperature, workload and decoding settings. CUDA adapter uses the same fixture layout, no target-specific equivalence assumed.
+
+Comparison targets supplied by the project owner (not independently verified): 491 KB vs 21.3 MB binary, 4.71 ms vs 42 ms shared-prefix attention, 254 ms vs 1.43 s warm startup, 305 vs 112 aggregate tokens/s for 16 agents. Do not claim these numbers are surpassed from the synthetic CPU test. No model inference, GPU execution, network access or agent execution is performed here; no compiler-enforced network-denial claim.

@@ -1,0 +1,112 @@
+{
+  "device" : "Apple M1 Pro",
+  "os" : "Version 27.3 (Build 26C62)",
+  "rows" : [
+    {
+      "agents" : 1,
+      "independent_ms" : 3.1214170000000001,
+      "max_abs_error" : 4.8428773999999997e-08,
+      "prefix" : 1024,
+      "shared_ms" : 10.257875
+    },
+    {
+      "agents" : 2,
+      "independent_ms" : 3.0789580000000001,
+      "max_abs_error" : 4.8428773999999997e-08,
+      "prefix" : 1024,
+      "shared_ms" : 6.6562080000000003
+    },
+    {
+      "agents" : 4,
+      "independent_ms" : 3.2403339999999998,
+      "max_abs_error" : 4.4703484000000002e-08,
+      "prefix" : 1024,
+      "shared_ms" : 4.7693339999999997
+    },
+    {
+      "agents" : 8,
+      "independent_ms" : 3.226791,
+      "max_abs_error" : 8.9406969999999998e-08,
+      "prefix" : 1024,
+      "shared_ms" : 4.0222090000000001
+    },
+    {
+      "agents" : 16,
+      "independent_ms" : 3.273917,
+      "max_abs_error" : 7.0780515999999995e-08,
+      "prefix" : 1024,
+      "shared_ms" : 3.6472500000000001
+    },
+    {
+      "agents" : 1,
+      "independent_ms" : 12.892583,
+      "max_abs_error" : 3.3527613e-08,
+      "prefix" : 4096,
+      "shared_ms" : 40.101500000000001
+    },
+    {
+      "agents" : 2,
+      "independent_ms" : 13.346292,
+      "max_abs_error" : 9.3132260000000007e-08,
+      "prefix" : 4096,
+      "shared_ms" : 26.970084
+    },
+    {
+      "agents" : 4,
+      "independent_ms" : 13.735916,
+      "max_abs_error" : 5.7742000000000002e-08,
+      "prefix" : 4096,
+      "shared_ms" : 19.398250000000001
+    },
+    {
+      "agents" : 8,
+      "independent_ms" : 13.618209,
+      "max_abs_error" : 6.7055224999999996e-08,
+      "prefix" : 4096,
+      "shared_ms" : 15.572291999999999
+    },
+    {
+      "agents" : 16,
+      "independent_ms" : 14.009874999999999,
+      "max_abs_error" : 9.6857550000000002e-08,
+      "prefix" : 4096,
+      "shared_ms" : 14.909208
+    },
+    {
+      "agents" : 1,
+      "independent_ms" : 51.959874999999997,
+      "max_abs_error" : 7.2177499999999999e-08,
+      "prefix" : 16384,
+      "shared_ms" : 160.003083
+    },
+    {
+      "agents" : 2,
+      "independent_ms" : 52.093583000000002,
+      "max_abs_error" : 6.7986549999999994e-08,
+      "prefix" : 16384,
+      "shared_ms" : 105.947958
+    },
+    {
+      "agents" : 4,
+      "independent_ms" : 51.861167000000002,
+      "max_abs_error" : 4.4237821999999998e-08,
+      "prefix" : 16384,
+      "shared_ms" : 72.558667
+    },
+    {
+      "agents" : 8,
+      "independent_ms" : 51.351332999999997,
+      "max_abs_error" : 4.2840840000000002e-08,
+      "prefix" : 16384,
+      "shared_ms" : 59.851291000000003
+    },
+    {
+      "agents" : 16,
+      "independent_ms" : 52.499541999999998,
+      "max_abs_error" : 5.6810676999999998e-08,
+      "prefix" : 16384,
+      "shared_ms" : 54.617666
+    }
+  ],
+  "scope" : "synthetic single head, float32, one step, dispatch wall latency"
+}

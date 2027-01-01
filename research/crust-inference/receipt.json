@@ -1,0 +1,14 @@
+{
+  "backend_comparisons": 11024,
+  "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+  "cuda": "not_run",
+  "fixture_sha256": "73077bf56f6c635d49b83813f512d30f96dffa56dd74a56b00660b8b72590a1c",
+  "generated_python_sha256": "ce7474cadc9a2889d7f1c126b7d009a20526df63e476eef177e7b7c755280be6",
+  "mismatches": 0,
+  "model_inference": "not_run",
+  "proof": "not_run",
+  "reference_cases": 5512,
+  "schema": "crust/inference-m0/v1",
+  "scope": "fictional bounded cache and integer pairs only",
+  "source_sha256": "5b44bb1b6a13e79022e8e1fdfcc9d59c138d60f069bd16b4d34eac57001e47ab"
+}
