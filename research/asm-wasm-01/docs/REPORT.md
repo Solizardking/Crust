@@ -38,7 +38,7 @@ The native shared library is built from the hand-written scalar assembly in `nat
 - Two independent clean builds produced identical hashes for the compared artifacts, deterministic input vectors, raw logs, summary, toolchain validation, inspection and disassembly outputs.
 - The receipt records SHA-256 digests for the deliverable files and is rechecked by the test suite.
 
-Raw per-case differential logs are in `results/native-differential.jsonl` and `results/wasm-differential.jsonl`. The repository evidence bundle also contains the lossless archive `evidence/raw-differential-logs.tar.xz`; both JSON payloads are byte-identical and can be extracted under `results/` using the command in `evidence/README.md` . `results/differential-summary.json`, `results/reproducibility-check.json`, and `results/deterministic-receipt.json` are machine-readable summaries and integrity evidence.
+Run `cd research/asm-wasm-01 && ./build.sh` from the repository root. The build regenerates `results/native-differential.jsonl` and `results/wasm-differential.jsonl` (49,272 rows each), the vector corpus, ABI/disassembly inspections, summaries, reproducibility report, deterministic receipt, and test log. The raw logs are generated outputs; they are not committed as prebuilt files.
 
 ## Toolchain
 
