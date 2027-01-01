@@ -1,0 +1,20 @@
+// PL-14 (#933): original fictional bounded-integer example.
+// Synthetic and documentary only: this models no real protocol, no deployed
+// code, and no live system. It exists so each promise in README.md can be
+// mapped to the evidence that does or does not support it.
+//
+// A fictional "lantern ledger" holds `total` units under a hard `cap`.
+// The guard is checked before the addition; the addition itself is only
+// meaningful under the guard (see promise table in README.md).
+
+fn within_cap(total: u64, delta: u64, cap: u64) -> bool {
+    cap > 0 && total <= cap && delta <= cap - total
+}
+
+fn add_bounded(total: u64, delta: u64) -> u64 {
+    total + delta
+}
+
+fn remaining(cap: u64, total: u64) -> u64 {
+    cap - total
+}

@@ -1,0 +1,104 @@
+{
+  "boundaries_cap_1000": [
+    {
+      "cap": 1000,
+      "delta": 0,
+      "total": 0,
+      "within_cap": true
+    },
+    {
+      "cap": 1000,
+      "delta": 1000,
+      "total": 0,
+      "within_cap": true
+    },
+    {
+      "cap": 1000,
+      "delta": 1,
+      "total": 999,
+      "within_cap": true
+    },
+    {
+      "cap": 1000,
+      "delta": 0,
+      "total": 1000,
+      "within_cap": true
+    },
+    {
+      "cap": 1000,
+      "delta": 1,
+      "total": 1000,
+      "within_cap": false
+    },
+    {
+      "cap": 1000,
+      "delta": 501,
+      "total": 500,
+      "within_cap": false
+    }
+  ],
+  "exhaustive_cases": 7497,
+  "issue": 933,
+  "negative_controls": [
+    "out-of-bound delta at full cap refused",
+    "zero cap refused",
+    "PL14-P4/P5/P6 overstated claims labeled unsupported by taxonomy gate"
+  ],
+  "promise_checks": {
+    "PL14-P1": 968,
+    "PL14-P2": 3213,
+    "PL14-P3": 2224
+  },
+  "promises": [
+    {
+      "claim": "add_bounded(total, delta) <= cap whenever within_cap(total, delta, cap)",
+      "claimed_level": 2,
+      "evidence_level": 2,
+      "id": "PL14-P1",
+      "scope": "fictional example, exhaustive cap 0..16, total/delta 0..20, plus cap=1000 boundaries",
+      "supported": true
+    },
+    {
+      "claim": "remaining(cap, total) + total == cap whenever total <= cap",
+      "claimed_level": 2,
+      "evidence_level": 2,
+      "id": "PL14-P2",
+      "scope": "fictional example, same exhaustive domain plus cap=1000 boundaries",
+      "supported": true
+    },
+    {
+      "claim": "within_cap is false when delta exceeds the headroom cap - total",
+      "claimed_level": 2,
+      "evidence_level": 2,
+      "id": "PL14-P3",
+      "scope": "fictional example, same exhaustive domain (negative direction)",
+      "supported": true
+    },
+    {
+      "claim": "safe for all u64 inputs, including trap/overflow semantics",
+      "claimed_level": 3,
+      "evidence_level": 2,
+      "id": "PL14-P4",
+      "scope": "all u64",
+      "supported": false
+    },
+    {
+      "claim": "equivalent to a deployed protocol or deployed code",
+      "claimed_level": 4,
+      "evidence_level": 0,
+      "id": "PL14-P5",
+      "scope": "deployed systems",
+      "supported": false
+    },
+    {
+      "claim": "overflow impossible in compiled bytes",
+      "claimed_level": 3,
+      "evidence_level": 1,
+      "id": "PL14-P6",
+      "scope": "compiled artifact",
+      "supported": false
+    }
+  ],
+  "routes_agree": true,
+  "slot": "PL-14"
+}
