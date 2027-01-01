@@ -1,0 +1,112 @@
+{
+ "schema": "crust/cv17-clock-epochs/receipt/v1",
+ "reference": "Agave 4.5.2, its bank in memory with every feature on, Alpenglow too",
+ "reference_executable_sha256": "6505c8647fce5ce1fb9fc867bfcefa898f5aa7750857bcdc1594e76507e16c08",
+ "programs": [
+  "system call",
+  "system call by name",
+  "part of it by name",
+  "more than there is by name",
+  "nothing by name",
+  "a name that nobody has",
+  "into the account by name",
+  "past all numbers by name",
+  "account",
+  "until a time",
+  "until an epoch"
+ ],
+ "chains": {
+  "epochs of 32": {
+   "slots_in_an_epoch": 32,
+   "epochs_that_grow": false,
+   "last_slot": 345,
+   "slots_left_out": 105,
+   "epochs": 11,
+   "blocks": 240,
+   "transactions": 750,
+   "clocks": 480,
+   "accounts": 1230,
+   "errors": {
+    "InstructionError(0, ArithmeticOverflow)": 63,
+    "InstructionError(0, Custom(7))": 56,
+    "InstructionError(0, ProgramFailedToComplete)": 76,
+    "none": 555
+   },
+   "facts_sha256": "f1f0477b1e1cbf24d75c44da47f39843a64c00b5ea14456a2d7082de6121b6e3"
+  },
+  "epochs of 45": {
+   "slots_in_an_epoch": 45,
+   "epochs_that_grow": false,
+   "last_slot": 311,
+   "slots_left_out": 71,
+   "epochs": 7,
+   "blocks": 240,
+   "transactions": 642,
+   "clocks": 480,
+   "accounts": 1122,
+   "errors": {
+    "InstructionError(0, ArithmeticOverflow)": 51,
+    "InstructionError(0, Custom(7))": 37,
+    "InstructionError(0, ProgramFailedToComplete)": 59,
+    "none": 495
+   },
+   "facts_sha256": "e939dc021322ad55378f6861f2e8dd84ad10192c17028fb18a9d7cafb5a172cd"
+  },
+  "epochs that grow": {
+   "slots_in_an_epoch": 256,
+   "epochs_that_grow": true,
+   "last_slot": 351,
+   "slots_left_out": 111,
+   "epochs": 4,
+   "blocks": 240,
+   "transactions": 561,
+   "clocks": 480,
+   "accounts": 1041,
+   "errors": {
+    "InstructionError(0, ArithmeticOverflow)": 50,
+    "InstructionError(0, Custom(7))": 44,
+    "InstructionError(0, ProgramFailedToComplete)": 44,
+    "none": 423
+   },
+   "facts_sha256": "737f09881cb5af456877efe88980cad44eb25a702a1a43cc43409c9eecf1d34c"
+  },
+  "epochs that grow to 100": {
+   "slots_in_an_epoch": 100,
+   "epochs_that_grow": true,
+   "last_slot": 383,
+   "slots_left_out": 143,
+   "epochs": 5,
+   "blocks": 240,
+   "transactions": 588,
+   "clocks": 480,
+   "accounts": 1068,
+   "errors": {
+    "InstructionError(0, ArithmeticOverflow)": 65,
+    "InstructionError(0, Custom(7))": 50,
+    "InstructionError(0, ProgramFailedToComplete)": 51,
+    "none": 422
+   },
+   "facts_sha256": "04fb94f83239333350a04708cf4333d2d267c3c71e69b5702fa8fb4aa93159fa"
+  }
+ },
+ "together": {
+  "blocks": 960,
+  "epochs": 27,
+  "transactions": 2541,
+  "clocks": 1920,
+  "accounts": 4461
+ },
+ "different": 0,
+ "claims": {
+  "clock_over_epochs": true,
+  "slots_left_out": true,
+  "whole_bank_hash_over_an_epoch": false,
+  "stake_and_rewards": false,
+  "block_time_checked_against_limits": false,
+  "tower_clock": false,
+  "signatures_checked": false,
+  "consensus": false,
+  "voting": false,
+  "reviewed_by_someone_else": false
+ }
+}
