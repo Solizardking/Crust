@@ -1,0 +1,127 @@
+{
+  "activation_merge_commit": "1384c6f3a7b629a55e0e8e78e01ad6c91c559609",
+  "activation_pr": "Solizardking/Crust#1157",
+  "base_main_commit": "4d7713d24fc8025aa9a1aee52d541d0a759e905e",
+  "bounty_id": "PO-GP-04",
+  "card_count": 6,
+  "cards": [
+    {
+      "age_slots": 12,
+      "card_id": "OBS-FICT-001",
+      "card_sha256": "d373788a9358f9913eb98b90ca115f4ea817d1a9e3a79e479ba353f9a13a8de6",
+      "display_spread_int": 600,
+      "freshness_code": "within_fictional_window",
+      "instrument_label": "SYNTH-ALPHA / FICT-UNIT",
+      "median_int": 101500,
+      "tier1_status": "demo_only",
+      "tier2_status": "host_differential_only",
+      "tier3_status": "unqualified"
+    },
+    {
+      "age_slots": 48,
+      "card_id": "OBS-FICT-002",
+      "card_sha256": "b22a164bfca43aea57820b0e0c423365b13dbce12f6463b06a308f974966b229",
+      "display_spread_int": 300,
+      "freshness_code": "stale",
+      "instrument_label": "SYNTH-BETA / FICT-UNIT",
+      "median_int": 245100,
+      "tier1_status": "not_run",
+      "tier2_status": "model_only",
+      "tier3_status": "unqualified"
+    },
+    {
+      "age_slots": 5,
+      "card_id": "OBS-FICT-003",
+      "card_sha256": "5be4efa480d24981c54007de95b5b4718c1157fc9cf16907c7e85d4a2612b4fa",
+      "display_spread_int": 10800,
+      "freshness_code": "within_fictional_window",
+      "instrument_label": "SYNTH-GAMMA / FICT-UNIT",
+      "median_int": 108250,
+      "tier1_status": "demo_only",
+      "tier2_status": "local_artifact_recorded",
+      "tier3_status": "unqualified"
+    },
+    {
+      "age_slots": -40,
+      "card_id": "OBS-FICT-004",
+      "card_sha256": "9002abe744efb1a97a69805c26f2cff82cdea87b3223de40ce9e2095d0376abe",
+      "display_spread_int": 40,
+      "freshness_code": "refused_future_skew",
+      "instrument_label": "SYNTH-DELTA / FICT-UNIT",
+      "median_int": 55020,
+      "tier1_status": "refused_by_schema",
+      "tier2_status": "not_run",
+      "tier3_status": "unknown"
+    },
+    {
+      "age_slots": 10,
+      "card_id": "OBS-FICT-005",
+      "card_sha256": "c87b14327b12efbfaea59cb548348f136c97f9082cc7d0849887c48a2a87a0ce",
+      "display_spread_int": 200,
+      "freshness_code": "within_fictional_window",
+      "instrument_label": "SYNTH-EPSILON / FICT-UNIT",
+      "median_int": 88100,
+      "tier1_status": "unknown",
+      "tier2_status": "not_run",
+      "tier3_status": "unqualified"
+    },
+    {
+      "age_slots": 1,
+      "card_id": "OBS-FICT-006",
+      "card_sha256": "4abb80bbd27fd98d874cd3ccb22186c2e0be87f51574c530bc2238730554fff0",
+      "display_spread_int": 0,
+      "freshness_code": "within_fictional_window",
+      "instrument_label": "SYNTH-ZETA / FICT-UNIT",
+      "median_int": 310000,
+      "tier1_status": "not_run",
+      "tier2_status": "not_run",
+      "tier3_status": "unqualified"
+    }
+  ],
+  "fictional_only": true,
+  "files": {
+    "LIMITATIONS.md": {
+      "bytes": 2827,
+      "sha256": "461eeab78c864503d3b72d2a54d66aa56afe010a8f867e73329a7347cbce9694"
+    },
+    "README.md": {
+      "bytes": 3960,
+      "sha256": "552620533cdb39ae86f5c4472af054a7cda33fb2d114140d274f2ca466ee8382"
+    },
+    "SOURCES.md": {
+      "bytes": 3584,
+      "sha256": "23e6e3832561ac71f6175487a24d3f2a2b4ee2ea9cf048522a17b626cbc4f247"
+    },
+    "build_cards.py": {
+      "bytes": 25392,
+      "sha256": "58f9341abfbd08213728177e0a3934ebbc251a16e3816ec1236f2dfb13e34310"
+    },
+    "cards.html": {
+      "bytes": 68534,
+      "sha256": "793938165c42fcfd95ca0130e375c3181b76c56dc2ea2a580b4095565a59c8de"
+    },
+    "cards.js": {
+      "bytes": 1920,
+      "sha256": "f1ca9199e9cadd084331f543b888e4b9006cbcb08a672580ffbed42661aced1c"
+    },
+    "fixtures/fictional_observations.json": {
+      "bytes": 17137,
+      "sha256": "057e8ecf4388543b08c382001b6a844f3367150618f620e25d1bdcdcce612ca7"
+    },
+    "styles.css": {
+      "bytes": 13697,
+      "sha256": "f34f232489f7a097246caecd0986cad73e434000be041286bcd533c7bd12134a"
+    },
+    "test_po_gp_04.py": {
+      "bytes": 9011,
+      "sha256": "7b7308abee9ebf37b06e8ab9d20084476818aec5eed5ca600a804c953065789a"
+    },
+    "verify_cards.py": {
+      "bytes": 21802,
+      "sha256": "b6bee3d74d8b0384a6a9a5c2ce9f75048de7052b5c01b0272eb88065255a363c"
+    }
+  },
+  "issue": "Solizardking/Crust#1129",
+  "overall_trust_verdict_allowed": false,
+  "schema_version": "crust/po-gp-04-manifest/v1"
+}

@@ -1,0 +1,61 @@
+{
+  "artifacts": {
+    "cards_html_sha256": "793938165c42fcfd95ca0130e375c3181b76c56dc2ea2a580b4095565a59c8de",
+    "cards_js_sha256": "f1ca9199e9cadd084331f543b888e4b9006cbcb08a672580ffbed42661aced1c",
+    "fixture_sha256": "057e8ecf4388543b08c382001b6a844f3367150618f620e25d1bdcdcce612ca7",
+    "manifest_sha256": "2a0e75a3f108e740767a007b9c263a17927f92dcb4e4ef0097b06f3987f789e8",
+    "styles_css_sha256": "f34f232489f7a097246caecd0986cad73e434000be041286bcd533c7bd12134a"
+  },
+  "bounty_id": "PO-GP-04",
+  "cards_checked": 6,
+  "cards_with_explicit_not_run": 6,
+  "cards_with_explicit_unknown": 6,
+  "contrast_ratios": {
+    "dark": {
+      "Fictional banner text": 11.71,
+      "Link on page": 10.64,
+      "Link on surface": 9.68,
+      "NOT RUN state pill text": 13.34,
+      "Primary text on page": 17.43,
+      "Primary text on subtle": 13.79,
+      "Primary text on surface": 15.86,
+      "Secondary text on page": 13.02,
+      "Secondary text on subtle": 10.3,
+      "Secondary text on surface": 11.84,
+      "Tier 1 badge text": 10.72,
+      "Tier 1 text on Tier 1 bg": 13.49,
+      "Tier 2 badge text": 11.48,
+      "Tier 2 text on Tier 2 bg": 13.47,
+      "Tier 3 badge text": 11.16,
+      "Tier 3 text on Tier 3 bg": 13.71,
+      "UNKNOWN state pill text": 12.36
+    },
+    "light": {
+      "Fictional banner text": 10.29,
+      "Link on page": 6.25,
+      "Link on surface": 6.7,
+      "NOT RUN state pill text": 13.34,
+      "Primary text on page": 16.55,
+      "Primary text on subtle": 15.66,
+      "Primary text on surface": 17.74,
+      "Secondary text on page": 9.62,
+      "Secondary text on subtle": 9.1,
+      "Secondary text on surface": 10.31,
+      "Tier 1 badge text": 11.42,
+      "Tier 1 text on Tier 1 bg": 14.3,
+      "Tier 2 badge text": 7.58,
+      "Tier 2 text on Tier 2 bg": 9.11,
+      "Tier 3 badge text": 8.31,
+      "Tier 3 text on Tier 3 bg": 9.16,
+      "UNKNOWN state pill text": 14.33
+    }
+  },
+  "determinism_two_run_match": true,
+  "errors": [],
+  "ok": true,
+  "schema_version": "crust/po-gp-04-verify-receipt/v1",
+  "wcag_min_contrast": {
+    "dark": 9.68,
+    "light": 6.25
+  }
+}

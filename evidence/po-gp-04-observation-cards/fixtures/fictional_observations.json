@@ -1,0 +1,331 @@
+{
+  "schema_version": "crust/po-gp-04-observation-cards/v1",
+  "bounty_id": "PO-GP-04",
+  "issue_ref": "Solizardking/Crust#1129",
+  "master_ref": "Solizardking/Crust#1120",
+  "fictional_only": true,
+  "overall_trust_verdict_allowed": false,
+  "policy_notice": "Offline research presentation using purely fictional integer observations. Displays three strictly separated evidence tiers and explicit UNKNOWN / NOT RUN states. Performs no trust decision, no live market feed access, no signing, and no execution.",
+  "pinned_main_revision": "4d7713d24fc8025aa9a1aee52d541d0a759e905e",
+  "cards": [
+    {
+      "card_id": "OBS-FICT-001",
+      "fictional_only": true,
+      "overall_trust_verdict": null,
+      "instrument_label": "SYNTH-ALPHA / FICT-UNIT",
+      "scenario_title": "Nominal fictional 3-sample record with host demo only",
+      "scenario_tags": ["nominal-boundary", "has-not-run", "has-unknown"],
+      "observation": {
+        "unit_scale": "1e-4 fictional units (integer)",
+        "samples_int": [101200, 101500, 101800],
+        "expected_median_int": 101500,
+        "expected_display_spread_int": 600,
+        "observation_slot": 499988,
+        "reference_slot": 500000,
+        "max_age_slots": 30,
+        "freshness_label": "WITHIN FICTIONAL WINDOW (12 <= 30 slots)"
+      },
+      "tiers": {
+        "host_signature_demo": {
+          "status": "demo_only",
+          "badge_text": "HOST DEMO ONLY",
+          "summary": "Synthetic host-side Ed25519 shape demonstration replayed on local fixture bytes.",
+          "checked_object": "Synthetic local payload digest (non-network, non-production test key)",
+          "does_not_establish": "Does not authenticate any real oracle publisher, live keyset, or on-chain signer.",
+          "reference_pin": "PR #1101 @ 2a54468b4af2 (open draft, terminology reference only)"
+        },
+        "compiled_correspondence": {
+          "status": "host_differential_only",
+          "badge_text": "HOST DIFF ONLY · ELF NOT RUN",
+          "summary": "Fictional integer median/spread matches independent host arithmetic; compiled sBPF ELF check was not run.",
+          "model_proof_state": "not_run",
+          "compiled_elf_state": "not_run",
+          "validator_runtime_state": "not_run",
+          "does_not_establish": "Host arithmetic agreement never substitutes for a compiled-code certificate or on-chain parity.",
+          "reference_pin": "docs/evidence-set.md @ 4d7713d24fc8"
+        },
+        "unqualified_provider_status": {
+          "status": "unqualified",
+          "badge_text": "UNQUALIFIED PROVIDER",
+          "summary": "Fictional provider stub has zero qualification evidence; fail-closed status prevents execution use.",
+          "feed_mapping_pin_state": "unknown",
+          "display_entitlement_state": "unknown",
+          "live_publisher_auth_state": "not_run",
+          "execution_eligibility": "FORBIDDEN (RESEARCH DISPLAY ONLY)",
+          "does_not_establish": "No provider endorsement, no Percolator ABI compatibility, and no market feed authorization.",
+          "reference_pin": "PR #1137 @ 0df2e45e6a24 (open draft M11 fail-closed boundary reference)"
+        }
+      },
+      "non_claims": [
+        "No combined trust score or pass/fail readiness verdict is computed.",
+        "Values are synthetic integers unrelated to any live market asset.",
+        "Unqualified provider status remains fail-closed regardless of host demo output."
+      ]
+    },
+    {
+      "card_id": "OBS-FICT-002",
+      "fictional_only": true,
+      "overall_trust_verdict": null,
+      "instrument_label": "SYNTH-BETA / FICT-UNIT",
+      "scenario_title": "Stale synthetic observation exceeding fictional slot window",
+      "scenario_tags": ["boundary-stale", "has-not-run", "has-unknown"],
+      "observation": {
+        "unit_scale": "1e-4 fictional units (integer)",
+        "samples_int": [245000, 245100, 245300],
+        "expected_median_int": 245100,
+        "expected_display_spread_int": 300,
+        "observation_slot": 499952,
+        "reference_slot": 500000,
+        "max_age_slots": 30,
+        "freshness_label": "STALE FICTIONAL FIXTURE (48 > 30 slots)"
+      },
+      "tiers": {
+        "host_signature_demo": {
+          "status": "not_run",
+          "badge_text": "NOT RUN",
+          "summary": "Host signature demonstration was intentionally not run on this stale fictional fixture.",
+          "checked_object": "None (not run)",
+          "does_not_establish": "Absence of a signature demo neither confirms validity nor detects forgery.",
+          "reference_pin": "research/round-17/r17-03-evidence-glossary.md @ 4d7713d24fc8"
+        },
+        "compiled_correspondence": {
+          "status": "model_only",
+          "badge_text": "MODEL SCOPE ONLY · EXECUTABLE NOT RUN",
+          "summary": "Only abstract freshness inequality (age > max_age) is documented; compiled artifact check is not run.",
+          "model_proof_state": "documented_scope",
+          "compiled_elf_state": "not_run",
+          "validator_runtime_state": "not_run",
+          "does_not_establish": "A model-level statement cannot vouch for any compiled binary or runtime behavior.",
+          "reference_pin": "docs/evidence-set.md @ 4d7713d24fc8"
+        },
+        "unqualified_provider_status": {
+          "status": "unqualified",
+          "badge_text": "UNQUALIFIED PROVIDER",
+          "summary": "Provider freshness SLA, license entitlement, and numeric feed binding are unverified and fail-closed.",
+          "feed_mapping_pin_state": "unknown",
+          "display_entitlement_state": "unknown",
+          "live_publisher_auth_state": "not_run",
+          "execution_eligibility": "FORBIDDEN (STALE & UNQUALIFIED)",
+          "does_not_establish": "Does not diagnose any real provider outage or live network latency.",
+          "reference_pin": "PR #1137 @ 0df2e45e6a24 (open draft M11 fail-closed boundary reference)"
+        }
+      },
+      "non_claims": [
+        "Stale flag is a synthetic integer arithmetic boundary example, not a live trading halt.",
+        "Model documentation does not verify executable bytes."
+      ]
+    },
+    {
+      "card_id": "OBS-FICT-003",
+      "fictional_only": true,
+      "overall_trust_verdict": null,
+      "instrument_label": "SYNTH-GAMMA / FICT-UNIT",
+      "scenario_title": "Wide display-spread fictional tuple with local artifact digest",
+      "scenario_tags": ["boundary-spread", "has-not-run", "has-unknown"],
+      "observation": {
+        "unit_scale": "1e-4 fictional units (integer)",
+        "samples_int": [104100, 108250, 114900],
+        "expected_median_int": 108250,
+        "expected_display_spread_int": 10800,
+        "observation_slot": 499995,
+        "reference_slot": 500000,
+        "max_age_slots": 30,
+        "freshness_label": "WITHIN FICTIONAL WINDOW (5 <= 30 slots)"
+      },
+      "tiers": {
+        "host_signature_demo": {
+          "status": "demo_only",
+          "badge_text": "HOST DEMO ONLY",
+          "summary": "Local synthetic signature demo recorded for fixture transport framing; no real key custody involved.",
+          "checked_object": "Offline fictional 3-sample envelope (host demonstration)",
+          "does_not_establish": "Does not validate spread quality, publisher honesty, or cryptographic production readiness.",
+          "reference_pin": "PR #1159 @ 3f38ea69c18f (open draft M15 evidence map reference)"
+        },
+        "compiled_correspondence": {
+          "status": "local_artifact_recorded",
+          "badge_text": "LOCAL ARTIFACT RECORDED · RUNTIME NOT RUN",
+          "summary": "Illustrates how a local compiled-artifact hash sits strictly separate from validator runtime execution (not run).",
+          "model_proof_state": "not_run",
+          "compiled_elf_state": "recorded_fictional_placeholder",
+          "validator_runtime_state": "not_run",
+          "does_not_establish": "Recording an artifact digest is not an independent audit and does not prove deployment identity.",
+          "reference_pin": "research/round-17/r17-03-evidence-glossary.md @ 4d7713d24fc8"
+        },
+        "unqualified_provider_status": {
+          "status": "unqualified",
+          "badge_text": "UNQUALIFIED PROVIDER",
+          "summary": "Provider remains strictly unqualified; wide synthetic spread is shown for display clarity only.",
+          "feed_mapping_pin_state": "unknown",
+          "display_entitlement_state": "unknown",
+          "live_publisher_auth_state": "not_run",
+          "execution_eligibility": "FORBIDDEN (UNQUALIFIED PROVIDER)",
+          "does_not_establish": "Display spread does not constitute a liquidity metric, market warning, or trading signal.",
+          "reference_pin": "PR #1101 @ 2a54468b4af2 (open draft M0/M1 pure helper reference)"
+        }
+      },
+      "non_claims": [
+        "Local artifact correspondence illustrates presentation separation only; no ELF was compiled in PO-GP-04.",
+        "Zero live provider feeds or market spreads are represented."
+      ]
+    },
+    {
+      "card_id": "OBS-FICT-004",
+      "fictional_only": true,
+      "overall_trust_verdict": null,
+      "instrument_label": "SYNTH-DELTA / FICT-UNIT",
+      "scenario_title": "Future-skew fictional slot refused before summary acceptance",
+      "scenario_tags": ["boundary-refused", "has-not-run", "has-unknown"],
+      "observation": {
+        "unit_scale": "1e-4 fictional units (integer)",
+        "samples_int": [55000, 55020, 55040],
+        "expected_median_int": 55020,
+        "expected_display_spread_int": 40,
+        "observation_slot": 500040,
+        "reference_slot": 500000,
+        "max_age_slots": 30,
+        "freshness_label": "REFUSED: FUTURE SKEW (obs_slot > ref_slot by 40)"
+      },
+      "tiers": {
+        "host_signature_demo": {
+          "status": "refused_by_schema",
+          "badge_text": "REFUSED (FUTURE SKEW)",
+          "summary": "Synthetic input rejected prior to host demo because observation slot exceeds reference slot.",
+          "checked_object": "Pre-demo slot monotonicity gate (synthetic fixture)",
+          "does_not_establish": "Does not prove clock synchronization on any real validator or RPC endpoint.",
+          "reference_pin": "PR #1137 @ 0df2e45e6a24 (open draft M11 future-skew boundary reference)"
+        },
+        "compiled_correspondence": {
+          "status": "not_run",
+          "badge_text": "NOT RUN",
+          "summary": "Compiled correspondence check was not run on this refused future-skew fixture.",
+          "model_proof_state": "not_run",
+          "compiled_elf_state": "not_run",
+          "validator_runtime_state": "not_run",
+          "does_not_establish": "Not-run status provides zero evidence for or against compiled binary refusal behavior.",
+          "reference_pin": "docs/evidence-set.md @ 4d7713d24fc8"
+        },
+        "unqualified_provider_status": {
+          "status": "unknown",
+          "badge_text": "UNKNOWN · UNQUALIFIED",
+          "summary": "Provider identity, license terms, and feed provenance are completely unknown; treated fail-closed.",
+          "feed_mapping_pin_state": "unknown",
+          "display_entitlement_state": "unknown",
+          "live_publisher_auth_state": "not_run",
+          "execution_eligibility": "FORBIDDEN (UNKNOWN & REFUSED)",
+          "does_not_establish": "Unknown provider status must never be coerced into a pass or fallback value.",
+          "reference_pin": "PR #1137 @ 0df2e45e6a24 (open draft M11 fail-closed boundary reference)"
+        }
+      },
+      "non_claims": [
+        "Future-skew rejection is a synthetic boundary demonstration only.",
+        "Unknown provider state is never defaulted to trusted or qualified."
+      ]
+    },
+    {
+      "card_id": "OBS-FICT-005",
+      "fictional_only": true,
+      "overall_trust_verdict": null,
+      "instrument_label": "SYNTH-EPSILON / FICT-UNIT",
+      "scenario_title": "Incomplete receipt set showing explicit UNKNOWN and NOT RUN across all tiers",
+      "scenario_tags": ["incomplete-evidence", "has-not-run", "has-unknown"],
+      "observation": {
+        "unit_scale": "1e-4 fictional units (integer)",
+        "samples_int": [88000, 88100, 88200],
+        "expected_median_int": 88100,
+        "expected_display_spread_int": 200,
+        "observation_slot": 499990,
+        "reference_slot": 500000,
+        "max_age_slots": 30,
+        "freshness_label": "WITHIN FICTIONAL WINDOW (10 <= 30 slots)"
+      },
+      "tiers": {
+        "host_signature_demo": {
+          "status": "unknown",
+          "badge_text": "UNKNOWN (MISSING RECEIPT)",
+          "summary": "No host signature demonstration receipt is present in this fixture; explicitly rendered as UNKNOWN.",
+          "checked_object": "Unknown — receipt omitted",
+          "does_not_establish": "Missing receipt cannot be inferred from the presence of fictional numeric values.",
+          "reference_pin": "PR #1159 @ 3f38ea69c18f (open draft M15 missing-artifact reporting reference)"
+        },
+        "compiled_correspondence": {
+          "status": "not_run",
+          "badge_text": "NOT RUN",
+          "summary": "Neither model proof, host differential replay, nor compiled artifact verification was run.",
+          "model_proof_state": "not_run",
+          "compiled_elf_state": "not_run",
+          "validator_runtime_state": "not_run",
+          "does_not_establish": "Not-run tiers carry zero evidential weight.",
+          "reference_pin": "docs/evidence-set.md @ 4d7713d24fc8"
+        },
+        "unqualified_provider_status": {
+          "status": "unqualified",
+          "badge_text": "UNQUALIFIED · UNKNOWN",
+          "summary": "All provider attributes are unknown and unverified; presentation surfaces gaps without hiding them.",
+          "feed_mapping_pin_state": "unknown",
+          "display_entitlement_state": "unknown",
+          "live_publisher_auth_state": "not_run",
+          "execution_eligibility": "FORBIDDEN (MISSING EVIDENCE)",
+          "does_not_establish": "A clean-looking fictional integer tuple does not imply provider qualification.",
+          "reference_pin": "PR #1138 @ fee745ccd0fa (open draft M12 preview scope reference)"
+        }
+      },
+      "non_claims": [
+        "All missing receipts are explicitly surfaced as UNKNOWN or NOT RUN.",
+        "Presentation never fills missing cells with optimistic defaults."
+      ]
+    },
+    {
+      "card_id": "OBS-FICT-006",
+      "fictional_only": true,
+      "overall_trust_verdict": null,
+      "instrument_label": "SYNTH-ZETA / FICT-UNIT",
+      "scenario_title": "Fail-closed candidate gate with zero publisher quorum and unpinned feed",
+      "scenario_tags": ["boundary-refused", "has-not-run", "has-unknown"],
+      "observation": {
+        "unit_scale": "1e-4 fictional units (integer)",
+        "samples_int": [310000, 310000, 310000],
+        "expected_median_int": 310000,
+        "expected_display_spread_int": 0,
+        "observation_slot": 499999,
+        "reference_slot": 500000,
+        "max_age_slots": 30,
+        "freshness_label": "WITHIN FICTIONAL WINDOW (1 <= 30 slots)"
+      },
+      "tiers": {
+        "host_signature_demo": {
+          "status": "not_run",
+          "badge_text": "NOT RUN",
+          "summary": "Host signature demo skipped because fictional candidate gate failed closed on zero publisher quorum.",
+          "checked_object": "None (blocked before signature demo)",
+          "does_not_establish": "Zero spread across synthetic samples does not indicate agreement among authenticated publishers.",
+          "reference_pin": "PR #1137 @ 0df2e45e6a24 (open draft M11 candidate gate reference)"
+        },
+        "compiled_correspondence": {
+          "status": "not_run",
+          "badge_text": "NOT RUN",
+          "summary": "No compiled artifact check or runtime replay was performed for this fail-closed candidate fixture.",
+          "model_proof_state": "not_run",
+          "compiled_elf_state": "not_run",
+          "validator_runtime_state": "not_run",
+          "does_not_establish": "No compiled program or Percolator integration is claimed.",
+          "reference_pin": "docs/evidence-set.md @ 4d7713d24fc8"
+        },
+        "unqualified_provider_status": {
+          "status": "unqualified",
+          "badge_text": "UNQUALIFIED · FAIL-CLOSED",
+          "summary": "Synthetic publisher count is 0 and feed-ID mapping is unpinned; provider stays strictly unqualified.",
+          "feed_mapping_pin_state": "unpinned",
+          "display_entitlement_state": "unknown",
+          "live_publisher_auth_state": "not_run",
+          "execution_eligibility": "FORBIDDEN (ZERO QUORUM & UNQUALIFIED)",
+          "does_not_establish": "No live market connectivity, no Percolator execution, and no trust decision.",
+          "reference_pin": "PR #1137 @ 0df2e45e6a24 (open draft M11 fail-closed candidate gate reference)"
+        }
+      },
+      "non_claims": [
+        "Identical fictional samples (spread = 0) cannot override an unqualified fail-closed provider tier.",
+        "No live Pyth, Switchboard, or Birdeye endpoints are queried or represented."
+      ]
+    }
+  ]
+}
