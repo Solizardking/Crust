@@ -1,0 +1,29 @@
+{
+  "schema": "crust/idl-blood-m0/v1",
+  "solders": "0.29.0",
+  "scope": "offline fixtures; successful instruction metadata and bytes, account decode, PDA only; no Blood Solana upstream execution",
+  "vectors": {
+    "payments": {
+      "fixture_sha256": "d83281832c28cdf6b455d5e821e0ab62784a7351fff424f4e7ee3fa915af347d",
+      "successful_instruction_matches": 2,
+      "account_decode_matches": 1,
+      "pda_matches": 1,
+      "bump": 255
+    },
+    "token_accounting": {
+      "fixture_sha256": "8a663511082be64fce9f709aecddd7f78b5c31ef68aad2d99b3e7eefc6bc5988",
+      "successful_instruction_matches": 2,
+      "account_decode_matches": 1,
+      "pda_matches": 1,
+      "bump": 254
+    },
+    "agent_policy": {
+      "fixture_sha256": "b309c43cba40059b74f7df506e58ad09353b62d77e8a84a5d8236b242a33e088",
+      "successful_instruction_matches": 3,
+      "account_decode_matches": 1,
+      "pda_matches": 1,
+      "bump": 252
+    }
+  },
+  "blood_generated_escrow_matches": 1
+}
