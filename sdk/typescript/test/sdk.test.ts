@@ -13,7 +13,7 @@ const vectors = readdirSync(folder).filter((f) => f.endsWith(".json"))
   .map((f) => JSON.parse(readFileSync(new URL(f, folder), "utf8")));
 
 test("there is a vector for every example", () => {
-  assert.deepEqual(vectors.map((v) => v.example).sort(), ["agent_policy", "payments", "token_accounting"]);
+  assert.deepEqual(vectors.map((v) => v.example).sort(), ["agent_policy", "invoices", "payments", "token_accounting"]);
 });
 
 for (const v of vectors) {
@@ -66,6 +66,16 @@ test("mistakes are refused instead of guessed", async () => {
   assert.throws(() => app.decode("Budget", new Uint8Array(88)), /not a Budget account/);
   assert.throws(() => addressBytes("1".repeat(33)), /not a Solana address/);
   assert.throws(() => addressBytes("z".repeat(44)), /not a Solana address/);
+});
+
+test("a mark has its own address for every invoice and every fund", async () => {
+  const v = vectors.find((x) => x.example === "invoices")!, app = new App(v.idl, v.program_id);
+  const [fund, other] = [v.account.holder, v.account.authority];
+  const mark = async (from: string, invoice: string, extra = {}) =>
+    (await app.instruction("pay", { fund: from, owner: other, to: other, ...extra }, { invoice, amount: 1n })).accounts[3]!.address;
+  assert.equal(new Set([await mark(fund, fund), await mark(fund, other), await mark(other, fund), await app.authority(fund)]).size, 4);
+  await assert.rejects(mark(fund, fund, { invoice_mark: await mark(fund, other) }), /invoice_mark must be/);
+  await assert.rejects(app.instruction("pay", { fund, owner: other, to: other }, { amount: 1n }), /missing value invoice/);
 });
 
 test("a receipt must be about these files and say that all of it was proved", async () => {

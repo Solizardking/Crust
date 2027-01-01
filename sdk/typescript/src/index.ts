@@ -13,7 +13,7 @@ export interface Idl {
   instructions: {
     name: string;
     discriminator: number[];
-    accounts: { name: string; signer?: boolean; writable?: boolean; address?: string; pda?: { seeds: { kind: string; path: string }[] } }[];
+    accounts: { name: string; signer?: boolean; writable?: boolean; address?: string; pda?: { seeds: { kind: string; path?: string; value?: number[] }[] } }[];
     args: { name: string; type: string }[];
   }[];
   accounts: { name: string; discriminator: number[] }[];
@@ -126,7 +126,7 @@ export class App {
     this.programId = programId;
   }
 
-  /** Fixed programs and the vault authority are filled in. Everything else must be given, and nothing extra. */
+  /** Fixed programs, the vault authority and the accounts for `mark` are filled in. Everything else must be given, and nothing extra. */
   async instruction(name: string, accounts: Record<string, string>, args: Record<string, Value> = {}): Promise<Instruction> {
     const ins = find(this.idl.instructions, name, "instruction");
     const known = new Set(ins.accounts.map((a) => a.name)), values = new Set(ins.args.map((a) => a.name));
@@ -140,9 +140,18 @@ export class App {
         if ((key ?? a.address) !== a.address) throw new Error(`${name}: ${a.name} is always ${a.address}`);
         key = a.address;
       } else if (a.pda) {
-        const path = a.pda.seeds[0]?.path ?? "", holder = own(path);
-        if (holder === undefined) throw new Error(`${name}: missing account ${path}`);
-        const right = await this.authority(holder);
+        // Each part of the address, as the IDL describes it: an account, fixed bytes, or a value sent along.
+        const right = await this.derived(...a.pda.seeds.map((seed) => {
+          if (seed.kind === "const") return Uint8Array.from(seed.value ?? []);
+          const path = seed.path ?? "", value = ins.args.find((x) => x.name === path);
+          if (seed.kind === "account") {
+            const holder = own(path);
+            if (holder === undefined) throw new Error(`${name}: missing account ${path}`);
+            return addressBytes(holder);
+          }
+          if (seed.kind !== "arg" || !value || !Object.hasOwn(args, path)) throw new Error(`${name}: missing value ${path}`);
+          return kind(value) === "u64" ? u64(path, args[path]) : addressBytes(args[path] as string);
+        }));
         if ((key ?? right) !== right) throw new Error(`${name}: ${a.name} must be ${right}`);
         key = right;
       } else if (key === undefined) throw new Error(`${name}: missing account ${a.name}`);
@@ -182,9 +191,13 @@ export class App {
 
   /** The address that owns the token vaults of `holder`. Only the program can approve its transfers. */
   async authority(holder: string): Promise<string> {
-    const seed = addressBytes(holder), program = addressBytes(this.programId), end = new TextEncoder().encode("ProgramDerivedAddress");
+    return this.derived(addressBytes(holder));
+  }
+
+  private async derived(...seeds: Uint8Array[]): Promise<string> {
+    const program = addressBytes(this.programId), end = new TextEncoder().encode("ProgramDerivedAddress");
     for (let bump = 255; bump >= 0; bump--) {
-      const raw = await sha256(join(seed, Uint8Array.of(bump), program, end));
+      const raw = await sha256(join(...seeds, Uint8Array.of(bump), program, end));
       if (!onCurve(raw)) return address(raw);
     }
     throw new Error("no derived address");
