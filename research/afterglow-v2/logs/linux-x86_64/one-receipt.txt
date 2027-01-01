@@ -1,0 +1,11 @@
+{
+ "status": "verified",
+ "receipt_sha256": "eec142e2ea1f02ee991662ebd4ad833fcf642246545f7c551f126f20cb2fe58e",
+ "checkpoint": 1,
+ "final": 105,
+ "block_id": "3a06b5ff58fa6ea071a39b055b787f455b22e3ad370e53acc74206052fdd80f0",
+ "blocks_between_checked": 104,
+ "account_state_verified": false,
+ "public_network": false,
+ "voting_authorized": false
+}

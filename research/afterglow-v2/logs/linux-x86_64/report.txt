@@ -1,0 +1,13 @@
+machine Linux x86_64
+Python 3.13.18
+Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+cargo 1.100.1 (3acc79c0c 2026-11-05)
+ok   Agave certificate crates: 23.8 s, 413 MiB
+ok   Agave tree file: 6.6 s, 355 MiB
+ok   Lean proof of certificates: 3.8 s, 516 MiB
+ok   Lean proof of ancestry: 3.0 s, 1554 MiB
+ok   kernel replay: 1.0 s, 479 MiB
+ok   one receipt: 0.1 s, 23 MiB
+ok   qualification: 9.1 s, 1554 MiB
+ok   attacks: 0.7 s, 27 MiB
+RESULT same as qualification.json

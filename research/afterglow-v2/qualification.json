@@ -1,0 +1,113 @@
+{
+ "schema": "crust/afterglow/qualification/v2",
+ "run_by": "the author",
+ "proofs": {
+  "theorems_written": 21,
+  "theorems_with_generated_ones": 39,
+  "axioms_allowed": [
+   "propext",
+   "Classical.choice",
+   "Quot.sound"
+  ],
+  "sorry": 0
+ },
+ "real_chain": {
+  "certified_blocks": 105,
+  "block_ids_made_again_from_shreds": 105,
+  "different": 0,
+  "receipts": 105,
+  "longest_chain": 104,
+  "receipts_sha256": "dd46fae9e2d33e0361e1d1cf3899b9bda987358d944e8fd9c3217bf7ec9fb8b0",
+  "pieces_per_block": {
+   "3": 80,
+   "4": 2,
+   "5": 1,
+   "6": 4,
+   "7": 1,
+   "8": 6,
+   "9": 12
+  },
+  "validators": 1,
+  "parent_is_the_slot_before": 106,
+  "v1_capture_unavailable": {
+   "no-blocks": 126,
+   "no-epoch-stake": 67,
+   "no-certificate": 1
+  }
+ },
+ "damaged_receipts_refused": {
+  "checkpoint block_id": 1,
+  "checkpoint slot": 1,
+  "final block_id": 1,
+  "final slot": 1,
+  "left out": 104,
+  "longer path": 104,
+  "parent_block_id": 104,
+  "parent_slot": 104,
+  "path": 104,
+  "pieces": 104,
+  "shorter path": 104,
+  "twice": 104
+ },
+ "made_up_blocks": {
+  "blocks": 4000,
+  "links": 40000,
+  "accepted": 4000,
+  "different": 0,
+  "seeds": [
+   21,
+   22,
+   23,
+   24
+  ],
+  "agave_sha256": [
+   "68a5613f7adf276e618c9dda3a7b8bd5bacf8f564987d3f2efb83a48d25ed505",
+   "9520b5a16b3879153d4554a88e4411f187d8cdf719a1d3150d08bb6aacfcbb2d",
+   "1b7471db40bfc95ab219da66ea623ad98a8bb454e609267c7f157ec3d13183fd",
+   "f1478cfc9c86018bdb2b24782c7225069d06ba5baf53aefb447a0de8f1038866"
+  ]
+ },
+ "sha256_cases": 1000,
+ "proof_controls": {
+  "the slot of the parent is not in the leaf": {
+   "proof_fails_at": "Parent.bytes_inj"
+  },
+  "a path entry may have any length": {
+   "proof_fails_at": "accept_sound"
+  },
+  "a parent of any size": {
+   "proof_fails_at": "accept_sound"
+  },
+  "a path may stop on the right-hand side": {
+   "proof_fails_at": "walk_inside"
+  },
+  "pairs and shreds with the same prefix": {
+   "proof_fails_at": "step_down"
+  },
+  "a shred may be as short as a parent leaf": {
+   "proof_fails_at": "accept_sound"
+  },
+  "the last link may end anywhere": {
+   "proof_fails_at": "advance_sound"
+  },
+  "the links may go below the checkpoint": {
+   "proof_fails_at": "advance_sound"
+  },
+  "the slots may go up": {
+   "proof_fails_at": "advance_sound"
+  },
+  "the path is not checked": {
+   "proof_fails_at": "advance_sound"
+  }
+ },
+ "not_run": [
+  "macOS",
+  "ARM64",
+  "hosted CI",
+  "anyone but the author",
+  "more than one validator",
+  "slow finalization on a node",
+  "a chain with skipped slots or forks"
+ ],
+ "voting_authorized": false
+}

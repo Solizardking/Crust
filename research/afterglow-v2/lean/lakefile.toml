@@ -1,0 +1,14 @@
+name = "crust_ancestry"
+version = "0.1.0"
+defaultTargets = ["CrustAncestry", "crust-ancestry-check"]
+
+[[require]]
+name = "crust_afterglow"
+path = "../../afterglow/lean"
+
+[[lean_lib]]
+name = "CrustAncestry"
+
+[[lean_exe]]
+name = "crust-ancestry-check"
+root = "Main"
