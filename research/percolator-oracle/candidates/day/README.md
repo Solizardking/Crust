@@ -1,0 +1,16 @@
+# 24 hours of public prices: the plan
+
+**The result is not here yet.** This page and [`plan.json`](plan.json) were published before the first read.
+
+- From January 1, 2027, 16:00 UTC, for 24 hours: one read every 15 seconds, 5,760 in all.
+- The same two SOL/USD accounts as in the [first hour](../README.md), Pyth and Chainlink on Solana's mainnet, from Solana's public server. No key, and nothing is sent.
+- A price counts as fresh up to 30 seconds. A read without an answer, or one that was not made because our machine stopped, counts as **not fresh**. Nothing is filled in and nothing is left out.
+- `day.py` can be stopped and started. It goes on with the next planned read and never makes up for an old one.
+
+Whatever the numbers are, a market for real money stays shut: one server's word is not proof, and the signatures of the providers are not checked here.
+
+```bash
+python -m unittest test_day
+python day.py run plan.json rows.jsonl
+python day.py receipt plan.json rows.jsonl
+```
