@@ -1,0 +1,68 @@
+{
+ "programs": {
+  "v0": {
+   "all_account_states_sha256": "5ca6bb328f4b8e0fb04014628e4e3a71d5deb58d491938f8e0dfdcc84b0aa11c",
+   "bytes": 1458760,
+   "count": {
+    "at the limit, and one more refused": 234,
+    "checks": 13429,
+    "cranks": 3733,
+    "gains taken": 1211,
+    "looks renewed": 730,
+    "markets closed": 240,
+    "price changes": 2346,
+    "rounds": 489,
+    "settled": 4988,
+    "sides turned": 468,
+    "steps": 26804,
+    "trades": 2714,
+    "trades refused, others are late": 353,
+    "trades while others are late, both smaller": 69,
+    "withdrawals": 178,
+    "withdrawals refused, still in a position": 216
+   },
+   "different": 0,
+   "left_over_by_rounding": {
+    "most": 30,
+    "sum": 3257
+   },
+   "lives": 240,
+   "most_compute_units": 310442,
+   "seed": 32,
+   "sha256": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f"
+  },
+  "v3": {
+   "all_account_states_sha256": "5ca6bb328f4b8e0fb04014628e4e3a71d5deb58d491938f8e0dfdcc84b0aa11c",
+   "bytes": 1361688,
+   "count": {
+    "at the limit, and one more refused": 234,
+    "checks": 13429,
+    "cranks": 3733,
+    "gains taken": 1211,
+    "looks renewed": 730,
+    "markets closed": 240,
+    "price changes": 2346,
+    "rounds": 489,
+    "settled": 4988,
+    "sides turned": 468,
+    "steps": 26804,
+    "trades": 2714,
+    "trades refused, others are late": 353,
+    "trades while others are late, both smaller": 69,
+    "withdrawals": 178,
+    "withdrawals refused, still in a position": 216
+   },
+   "different": 0,
+   "left_over_by_rounding": {
+    "most": 30,
+    "sum": 3257
+   },
+   "lives": 240,
+   "most_compute_units": 282796,
+   "seed": 32,
+   "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63"
+  }
+ },
+ "same_account_states_in_both_programs": true,
+ "schema": "crust/percolator-oracle-m32-lives/v1"
+}
