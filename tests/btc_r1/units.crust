@@ -1,0 +1,43 @@
+// Native extension; load after research/crust-bitcoin/amount.crust (see replay.py).
+// BTC-R1: U64_MAX means rejected, never a valid satoshi or component result.
+fn sum_sats(left: u64, right: u64) -> u64 {
+    if sum_fits(left, right) { left + right } else { U64_MAX }
+}
+fn difference_sats(total: u64, part: u64) -> u64 {
+    if subtract_fits(total, part) { total - part } else { U64_MAX }
+}
+
+// Local unit codes, not Rust discriminants. A zero scale means unknown.
+fn sats_per_unit(unit: u64) -> u64 {
+    match unit {
+        0 => 1,          // satoshi
+        1 => 100,        // bit
+        2 => 100000,     // mBTC
+        3 => 1000000,    // cBTC
+        4 => 100000000,  // BTC
+        _ => 0,
+    }
+}
+
+// The remainder is measured in satoshis, not an unscaled decimal string.
+fn to_sats(unit: u64, whole: u64, remainder: u64) -> u64 {
+    let scale = sats_per_unit(unit);
+    if scale == 0 || remainder >= scale {
+        U64_MAX
+    } else {
+        // remainder < scale <= 10^8. Bound the product before multiplying.
+        if whole <= (2100000000000000 - remainder) / scale {
+            whole * scale + remainder
+        } else {
+            U64_MAX
+        }
+    }
+}
+fn whole_units(unit: u64, sats: u64) -> u64 {
+    let scale = sats_per_unit(unit);
+    if scale > 0 && valid_amount(sats) { sats / scale } else { U64_MAX }
+}
+fn leftover_sats(unit: u64, sats: u64) -> u64 {
+    let scale = sats_per_unit(unit);
+    if scale > 0 && valid_amount(sats) { sats % scale } else { U64_MAX }
+}
