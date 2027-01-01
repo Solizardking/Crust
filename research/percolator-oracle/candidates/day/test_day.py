@@ -17,7 +17,7 @@ class Day(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.rows = Path(folder.name) / "rows.jsonl"
-        self.plan = {**day.planned(HERE / "plan.json"), "begins_unix": HOUR["began_unix"], "planned_reads": 240}
+        self.plan = {**day.planned(HERE / "plan.json"), "begins_unix": HOUR["began_unix"], "every_seconds": HOUR["every_seconds"], "planned_reads": 240}
         self.write(HOUR["rows"])
 
     def write(self, rows, end=""):
