@@ -155,6 +155,120 @@
     "require card.sum >= card.marks * card.worst;"
    ],
    "not_noticed": []
+  },
+  "shrincs_signer": {
+   "source_sha256": "4a42dceb8c06087b4ea2fef073c03477c7124ee50c285aebec057d4a458004cc",
+   "whole": "proved",
+   "checks": 23,
+   "noticed_with_an_input": 7,
+   "noticed_without_an_input": [],
+   "not_noticed": [
+    "require owner == copy.owner;",
+    "require owner == durable.owner;",
+    "require durable.next < durable.cap;",
+    "require owner == copy.owner;",
+    "require owner == durable.owner;",
+    "require copy.state == 1;",
+    "require owner == copy.owner;",
+    "require owner == durable.owner;",
+    "require value == copy.reserved;",
+    "require value < durable.cap;",
+    "require owner == copy.owner;",
+    "require copy.state <= 2;",
+    "require owner == copy.owner;",
+    "require owner == copy.owner;",
+    "require owner == copy.owner;",
+    "require owner == copy.owner;"
+   ]
+  },
+  "swap_pool": {
+   "source_sha256": "1336c9f74062c0590345d4b44d21f7947e14c4a79806e9dc1109131d72f7432f",
+   "whole": "proved",
+   "checks": 3,
+   "noticed_with_an_input": 2,
+   "noticed_without_an_input": [],
+   "not_noticed": [
+    "require amount > 0;"
+   ]
+  },
+  "task_status": {
+   "source_sha256": "76cf037628ecc1b587ecadf2eacb6e1933c52d1ba41040fbe0a4cb1f3cfd9676",
+   "whole": "proved",
+   "checks": 14,
+   "noticed_with_an_input": 7,
+   "noticed_without_an_input": [],
+   "not_noticed": [
+    "require owner == board.owner;",
+    "require owner == task.owner;",
+    "require owner == task.owner;",
+    "require owner == task.owner;",
+    "require owner == task.owner;",
+    "require owner == task.owner;",
+    "require owner == task.owner;"
+   ]
+  },
+  "ticket_reservation": {
+   "source_sha256": "a05fd8ae77064cec11e4ebe8c6df5c3997071237dafc0f163b86cc1ea1f15963",
+   "whole": "proved",
+   "checks": 10,
+   "noticed_with_an_input": 2,
+   "noticed_without_an_input": [],
+   "not_noticed": [
+    "require count > 0;",
+    "require count > 0;",
+    "require count <= event.held;",
+    "require count > 0;",
+    "require count <= event.held;",
+    "require count > 0;",
+    "require count <= event.confirmed;",
+    "require owner == event.owner;"
+   ]
+  },
+  "token_escrow": {
+   "source_sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+   "whole": "proved",
+   "checks": 5,
+   "noticed_with_an_input": 2,
+   "noticed_without_an_input": [],
+   "not_noticed": [
+    "require amount > 0;",
+    "require vault.address == deal.vault;",
+    "require vault.address == deal.vault;"
+   ]
+  },
+  "tournament": {
+   "source_sha256": "04b1ff5d7234f9caa24f845bcb4d7a33ebbce272e9eabc109f6507d2f008f149",
+   "whole": "proved",
+   "checks": 10,
+   "noticed_with_an_input": 10,
+   "noticed_without_an_input": [],
+   "not_noticed": []
+  },
+  "two_person_rule": {
+   "source_sha256": "057ee49c346966ff839120d2c6726a07c9e8a384ea76d804538d66143a357e27",
+   "whole": "proved",
+   "checks": 5,
+   "noticed_with_an_input": 5,
+   "noticed_without_an_input": [],
+   "not_noticed": []
+  },
+  "unit_converter": {
+   "source_sha256": "f50b47a83bd150e644631217436b20dc25fe5ee5b4632aa9a1d8c71e165a7118",
+   "whole": "proved",
+   "checks": 2,
+   "noticed_with_an_input": 2,
+   "noticed_without_an_input": [],
+   "not_noticed": []
+  },
+  "set_scoreboard": {
+   "source_sha256": "01db4b5b61155314d49664b235e6aa3155b84115c3f0cb4e1e2b667f2e57e68d",
+   "whole": "proved",
+   "checks": 3,
+   "noticed_with_an_input": 2,
+   "noticed_without_an_input": [],
+   "not_noticed": [
+    "require target > 0;"
+   ]
   }
  }
 }
