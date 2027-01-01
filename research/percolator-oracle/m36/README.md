@@ -92,6 +92,7 @@ M35 compared one settlement in a transaction with twelve. Here are the sizes bet
 | 12 | 4 | 20,000 | 1,392,246 | 0.6% | 902 | 24.32, 28.0, 33.5 |
 
 - **Compute units do not get cheaper**, 0.2% at most. A priority fee is paid for compute units, so that part stays. Only the base fee falls. No priority fee was measured.
+- **Corrected later the same day:** this table is about one kind of market. With funding and account fees, even eight do not fit. [M37](../m37/README.md) measured nine kinds, and five is the size that fits all of them with room.
 - **Twelve has no room.** One larger account, and the transaction fails. Ten costs 5,000 lamports more for 48 traders and keeps 17%.
 - If the first one in a transaction was settled by somebody else already, all of them are refused ([M35](../m35/README.md)). More together means more to send again.
 - The times are of a simulator on one shared machine. They say nothing about a network. All 60 of each size are in [batch-sizes.json](batch-sizes.json).

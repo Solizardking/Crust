@@ -55,13 +55,15 @@ ALWAYS = [
     "That the program is safe, or that its rules are the ones you would want. A rule that nobody wrote is not checked.",
     "That it was audited. A proof answers one written question; an audit looks for the questions nobody wrote.",
 ]
-# What the 14 other files of the server's allowlist are: title, kind, network, and what they don't show.
+# What the 16 other files of the server's allowlist are: title, kind, network, and what they don't show.
 FILES = {
     "exact-canary-lean": ("Debit check, exact bytes in Lean", "bytes", None, "It models the instructions of this one 232-byte program, not all of sBPF."),
     "once-lean": ("Why a value is accepted once", "model", None, "That a compiled program has the two facts the theorem starts from."),
     "percolator-devnet": ("Percolator test market on Devnet", "observation", "devnet", "Anything about today's market, or about real money."),
     "percolator-soak": ("Percolator on recorded mainnet prices", "observation", "local", "It ran on a local node. No market on mainnet was used or qualified."),
     "percolator-local": ("Percolator oracle, local rehearsal", "runtime", "local", "That a price is true, or that a live network behaves the same."),
+    "percolator-settlement": ("Percolator: no settlement schedule makes money", "model", None, "That the compiled program does what its Rust source says. Fees, liquidations and prices are left out, and we did not run upstream's own proofs."),
+    "percolator-workloads": ("Percolator: how many settlements fit in one transaction", "measurement", "local", "What it costs on a real network. The markets are made up, and no priority fee or full block was measured."),
     "amm-pool": ("AMM test pool on Devnet", "observation", "devnet", "It's a list of addresses. Nothing in it was proved, and the tokens are worthless."),
     "amm-research": ("AMM speed and size research", "measurement", "local", "Its program isn't the one in the Devnet pool."),
     "validator-replay": ("Validator replay of 68 blocks", "runtime", "local", "A whole bank hash, consensus or voting."),
@@ -71,6 +73,14 @@ FILES = {
     "agent-constitution-m0": ("Agent rules, first Lean model", "model", None, "That any agent or program follows the model."),
     "agent-constitution-m1": ("Agent rules with 64-bit limits", "model", None, "That any agent or program follows the model."),
     "agent-evidence": ("Agent Kit evidence bundle", "runtime", "local", "That an agent is safe to give money to."),
+}
+RESULTS = {
+    "percolator-settlement": "7 theorems. Any code that keeps upstream's three contracts settles like the model, and then no schedule makes money.",
+    "percolator-workloads": "Five settlements fit in one transaction on all nine markets, with 23% room or more. Ten fail on two of them.",
+}
+AGAIN = {
+    "percolator-settlement": "cd research/percolator-oracle/m37 && python upstream.py ENGINE | diff - upstream.json",
+    "percolator-workloads": "cd research/percolator-oracle/m37 && PYTHONPATH=../../.. python workloads.py PATCHED-v3.so",
 }
 # Catalog records whose own words say which kind of proof they hold. The tests hold these lists to those words.
 LEAN = {"EV-0001", "EV-0012", "EV-0018", "EV-0022", "EV-0023", "EV-0034", "EV-0035", "EV-0036"}
@@ -318,6 +328,11 @@ def from_files(book):
         kernel = ("recorded", "The author's run shown below: Lean accepted the file.") if lean and runs else \
             ("unknown", "The file is here, but no kernel run is recorded for it.") if lean else ("not_applicable", "It isn't a Lean file.")
         schema = data.get("schema")
+        if key == "percolator-settlement":
+            also = [name for name, seen in data["checkers"].items() if name != "lean" and seen["status"] == "accepted"]
+            if data["checkers"]["lean"]["status"] != "accepted" or any(seen["status"] not in ("accepted", "not_run") for seen in data["checkers"].values()):
+                raise ValueError(f"{path}: a checker refused the proof")
+            kernel = ("recorded", f"The author's receipt: Lean accepted {len(data['theorems'])} theorems, and so did {len(also)} other checkers on the same machine.")
         has_chain = kind == "observation"
         elf, size = data.get("elf_sha256"), data.get("elf_bytes")
         row, deployed = None, ("not_run", "Nobody has compared it with a network.")
@@ -328,12 +343,13 @@ def from_files(book):
         yield passport(
             "file", key, title, kind, {"verification": "Compiler", "perps": "Percolator", "amm": "AMM", "validator": "Validator",
                                        "lean-client": "Client", "agent-kit": "Agent Kit"}[track],
-            (scope[0].upper() + scope[1:]).removesuffix("; kernel check not run") + ".", "Lean accepted it in the author's run." if lean and runs else "Read the file for its results.",
+            (scope[0].upper() + scope[1:]).removesuffix("; kernel check not run") + ".", "Lean accepted it in the author's run." if lean and runs else RESULTS.get(key, "Read the file for its results."),
             "webski101" if key == "lean-client-journal" else "Solizardking", commit, [evidence(path, sha(raw), commit, len(raw))],
             status(schema_valid=("not_applicable", "Source text, not a receipt.") if not data else
                    ("unknown", f"It says {schema}. This build has no strict reader for that."),
                    hash_match=HASHED, kernel_checked_model=kernel,
-                   executable_checked=("not_applicable", "It proves nothing about compiled bytes.") if key != "exact-canary-lean" else
+                   executable_checked=("not_run", "Nothing ties the theorem to the compiled program.") if key == "percolator-settlement" else
+                   ("not_applicable", "It proves nothing about compiled bytes.") if key != "exact-canary-lean" else
                    (kernel[0], "The file holds the program's bytes, and its theorems are about them."),
                    runtime_replayed=("recorded", "The receipt is from a local run.") if kind == "runtime" else
                    ("not_applicable", "Nothing runs.") if kind in ("model", "design") else ("unknown", "Read the receipt for what ran."),
@@ -341,7 +357,7 @@ def from_files(book):
                    authenticated_state=consensus(row or has_chain)),
             [limit], network=row["cluster"] if row else network, deployment=row, as_of=data.get("date") or data.get("as_of") if has_chain or kind == "measurement" else None,
             artifact={"sha256": elf, "bytes": size, "kind": "Solana program (sBPF)"} if isinstance(elf, str) and SHA.fullmatch(elf) else None,
-            commands=[f"lean {path}"] if lean else [f"sha256sum {path}"], tool={"lean": "4.36.0"} if lean else {}, runs=runs)
+            commands=[AGAIN[key]] if key in AGAIN else [f"lean {path}"] if lean else [f"sha256sum {path}"], tool={"lean": "4.36.0"} if lean else {}, runs=runs)
 
 
 def from_catalog(book):
