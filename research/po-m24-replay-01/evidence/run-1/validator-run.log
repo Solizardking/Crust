@@ -1,0 +1,30 @@
+$ /home/runner/work/Crust/Crust/venv/bin/python -B local_run.py --validator /home/runner/work/Crust/Crust/built/agave/solana-test-validator --elf /home/runner/work/Crust/Crust/built/elf-x86-64/percolator_prog.so --output /home/runner/work/Crust/Crust/work/ledger-run-1
+not published yet: refused with 27 in slot 3
+ten minutes old: refused with 27 in slot 4
+other feed: refused with 29 in slot 5
+other owner: refused with IllegalOwner in slot 6
+partly verified: refused with 26 in slot 7
+price zero: refused with 26 in slot 8
+other account type: refused with 26 in slot 9
+too short: refused with InvalidAccountData in slot 10
+first price: accepted in slot 53
+same price again: accepted in slot 54
+same price again, caller claims a far slot: accepted in slot 55
+older than the last price: refused with 27 in slot 56
+same time with another price: refused with 26 in slot 57
+wide confidence: refused with 28 in slot 58
+ten minutes old, just after a good price: refused with 27 in slot 59
+an asset that does not exist: refused with 9 in slot 60
+no price account announced: refused with 9 in slot 61
+price account missing: refused with NotEnoughAccountKeys in slot 62
+one price account too many: refused with 9 in slot 63
+the first price is now too old: accepted in slot 161
+other feed, long after the last price: refused with 29 in slot 162
+second price: accepted in slot 248
+catch up: accepted in slot 249
+catch up: accepted in slot 250
+catch up: accepted in slot 251
+catch up: accepted in slot 252
+a crank after the restart: accepted in slot 257
+/home/runner/work/Crust/Crust/work/ledger-run-1/agave-receipt.json
+exit code 0

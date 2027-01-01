@@ -1,0 +1,88 @@
+# The GitHub Actions workflow that made the evidence, kept here as a record. It is not active in this folder.
+# Copy it to .github/workflows/ on a branch of a public fork to run it again. It has no secrets and no write permission.
+name: PO-M24-REPLAY-01
+on:
+  push:
+    branches: [claude/arm64-feasibility]
+permissions: {}
+concurrency:
+  group: po-m24-replay-01
+  cancel-in-progress: true
+defaults: {run: {shell: bash}}
+env:
+  HERE: research/po-m24-replay-01
+jobs:
+  elf:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {name: elf-arm64-a, runner: ubuntu-24.04-arm}
+          - {name: elf-arm64-b, runner: ubuntu-24.04-arm}
+          - {name: elf-x86-64, runner: ubuntu-24.04}
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 40
+    steps:
+      - &source
+        name: This branch
+        run: git init -q . && git fetch -q --depth 1 "https://github.com/$GITHUB_REPOSITORY.git" "$GITHUB_SHA" && git checkout -q --detach FETCH_HEAD
+      - name: cargo-build-sbf 4.6.0
+        run: rustup toolchain install 1.99.1 --profile minimal && cargo +1.99.1 install cargo-build-sbf --version 4.6.0 --locked
+      - name: Build the pinned wrapper
+        run: python3 -B $HERE/replay.py elf --work "$RUNNER_TEMP/${{ matrix.name }}" --evidence evidence --name ${{ matrix.name }}
+      - run: cp "$RUNNER_TEMP/${{ matrix.name }}/wrapper/target/deploy/percolator_prog.so" evidence/
+      - uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.name }}", path: evidence, retention-days: 14}
+  difference:
+    needs: elf
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 10
+    steps:
+      - *source
+      - uses: actions/download-artifact@v4
+        with: {path: built}
+      - run: python3 -B $HERE/replay.py difference --elf built/elf-x86-64/percolator_prog.so --other built/elf-arm64-a/percolator_prog.so --evidence evidence
+      - uses: actions/upload-artifact@v4
+        with: {name: elf-difference, path: evidence, retention-days: 14}
+  agave:
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 60
+    steps:
+      - *source
+      - name: System packages
+        run: sudo apt-get update -q && sudo apt-get install -q -y --no-install-recommends build-essential clang cmake libclang-dev libprotobuf-dev libssl-dev libudev-dev llvm lld pkg-config protobuf-compiler zlib1g-dev
+      - name: Build the pinned validator
+        run: rustup toolchain install 1.99.1 --profile minimal && python3 -B $HERE/replay.py agave --work "$RUNNER_TEMP/build" --evidence evidence
+      - run: cp "$RUNNER_TEMP/build/agave/target/release/solana-test-validator" evidence/
+      - uses: actions/upload-artifact@v4
+        with: {name: agave, path: evidence, retention-days: 14}
+  run:
+    needs: [elf, agave]
+    strategy:
+      fail-fast: false
+      matrix:
+        include:                                    # the first two use the file that is the same as M24's
+          - {name: run-1, elf: elf-x86-64}
+          - {name: run-2, elf: elf-x86-64}
+          - {name: run-arm64-elf, elf: elf-arm64-a, more: --own-elf}
+    runs-on: ubuntu-24.04-arm
+    timeout-minutes: 40
+    steps:
+      - *source
+      - uses: actions/download-artifact@v4
+        with: {path: built}
+      - name: Everything that needs a network
+        run: |
+          python3 -m pip install --user --break-system-packages -q uv
+          ~/.local/bin/uv venv -q --python 3.13 venv
+          ~/.local/bin/uv pip install -q --python venv/bin/python --only-binary :all: -r $HERE/requirements.txt
+          venv/bin/python -B $HERE/replay.py sources --work work
+          chmod +x built/agave/solana-test-validator
+          sha256sum built/*/percolator_prog.so built/agave/solana-test-validator
+      - name: Replay with loopback only
+        run: |
+          sudo unshare --net bash -c 'ip link set lo up && exec setpriv --reuid "$1" --regid "$2" --clear-groups env HOME="$3" "${@:4}"' _ "$(id -u)" "$(id -g)" "$HOME" \
+            venv/bin/python -B $HERE/replay.py run --work work --elf built/${{ matrix.elf }}/percolator_prog.so --validator built/agave/solana-test-validator --evidence evidence --name ${{ matrix.name }} ${{ matrix.more }}
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: "${{ matrix.name }}", path: evidence, retention-days: 14}
