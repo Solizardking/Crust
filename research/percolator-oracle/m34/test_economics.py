@@ -104,19 +104,21 @@ class Economics(unittest.TestCase):
 
     def test_the_receipt(self):
         self.assertEqual(RECEIPT["schema"], run.SCHEMA)
-        self.assertEqual([(r["story"], r["program"], r["lives"]) for r in RECEIPT["rows"]], list(run.PLAN))
+        self.assertEqual([(r["story"], r["program"], r["runs"]) for r in RECEIPT["rows"]], list(run.PLAN))
         for name, row in RECEIPT["programs"].items():
             self.assertTrue(row["sha256"] in run.m24.model.ELFS if name == "upstream v0" else row["sha256"] == run.m27.PATCHED[name.split()[1]]["sha256"])
         states = {(r["story"], r["program"]): r["states_sha256"] for r in RECEIPT["rows"]}
         for story in ("feed", "liquidation"):
             self.assertEqual(states[story, "M27 v3"], states[story, "M27 v0"])
+        self.assertEqual((RECEIPT["totals"]["runs"], RECEIPT["totals"]["different stories"], RECEIPT["totals"]["runs that closed their market"]), (720, 480, 360))
         for row in RECEIPT["rows"]:
+            self.assertEqual(row["markets closed"], row["steps by name and answer"].get("close the market", {}).get("done", 0) and row["runs"])
             self.assertEqual(row["steps"], sum(sum(answers.values()) for answers in row["steps by name and answer"].values()))
             self.assertGreaterEqual(row["least left by rounding"], 0)
 
     def test_the_page_says_what_the_receipts_say(self):
         rows = RECEIPT["rows"]
-        for number in (sum(r["lives"] for r in rows), sum(r["steps"] for r in rows), sum(r["comparisons"] for r in rows), *(r[k] for r in rows for k in ("steps", "comparisons", "most units in one step")),
+        for number in (*(v for k, v in RECEIPT["totals"].items() if k != "different"), sum(r["steps"] for r in rows), sum(r["comparisons"] for r in rows), *(r[k] for r in rows for k in ("steps", "comparisons", "most units in one step")),
                        *(r["lamports for one price change"] for r in LOAD["rows"]), *(r["units for one price change"] for r in LOAD["rows"])):
             self.assertIn(f"{number:,}", PAGE)
         self.assertIn(f"{len(WRONG)} wrong rules", PAGE)

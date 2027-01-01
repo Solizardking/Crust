@@ -1,5 +1,5 @@
 {
- "schema": "crust/percolator-oracle-m34-economics/v1",
+ "schema": "crust/percolator-oracle-m34-economics/v2",
  "programs": {
   "M27 v3": {
    "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
@@ -16,12 +16,23 @@
  },
  "runtime": "Solders LiteSVM 0.29.0",
  "machine": "x86_64",
+ "python": "3.13.18",
  "lifetime_slots": 216000,
+ "totals": {
+  "runs": 720,
+  "different stories": 480,
+  "runs that closed their market": 360,
+  "steps": 178701,
+  "comparisons": 92304,
+  "different": 0
+ },
  "rows": [
   {
    "story": "feed",
    "program": "M27 v3",
-   "lives": 120,
+   "runs": 120,
+   "ends with": "every trader is paid out and the market account is closed",
+   "markets closed": 120,
    "different": 0,
    "steps": 48183,
    "comparisons": 29664,
@@ -137,7 +148,9 @@
   {
    "story": "feed",
    "program": "M27 v0",
-   "lives": 120,
+   "runs": 120,
+   "ends with": "every trader is paid out and the market account is closed",
+   "markets closed": 120,
    "different": 0,
    "steps": 48183,
    "comparisons": 29664,
@@ -253,7 +266,9 @@
   {
    "story": "mark",
    "program": "upstream v0",
-   "lives": 120,
+   "runs": 120,
+   "ends with": "every trader is paid out and the market account is closed",
+   "markets closed": 120,
    "different": 0,
    "steps": 38215,
    "comparisons": 14961,
@@ -374,7 +389,9 @@
   {
    "story": "liquidation",
    "program": "M27 v3",
-   "lives": 120,
+   "runs": 120,
+   "ends with": "the last liquidation, with the market still open",
+   "markets closed": 0,
    "different": 0,
    "steps": 10707,
    "comparisons": 3384,
@@ -456,7 +473,9 @@
   {
    "story": "liquidation",
    "program": "M27 v0",
-   "lives": 120,
+   "runs": 120,
+   "ends with": "the last liquidation, with the market still open",
+   "markets closed": 0,
    "different": 0,
    "steps": 10707,
    "comparisons": 3384,
@@ -538,7 +557,9 @@
   {
    "story": "two",
    "program": "upstream v0",
-   "lives": 120,
+   "runs": 120,
+   "ends with": "the last trade, with the market still open",
+   "markets closed": 0,
    "different": 0,
    "steps": 22706,
    "comparisons": 11247,

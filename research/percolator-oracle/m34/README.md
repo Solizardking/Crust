@@ -3,19 +3,24 @@
 [M32](../m32/README.md) followed whole lives of a market without fees and without funding. This adds them. Again everything is made up, runs inside one process
 and uses no network, and a separate book of the money says what every number in the program must be after each step.
 
-**720 lives, 178,701 steps, 92,304 comparisons, 0 different.**
+**720 runs of 480 different stories: 178,701 steps, 92,304 comparisons, 0 different.**
 
-| Story | Program file | Lives | Steps | Comparisons | Most compute units in one step | Most left by rounding, in millionths of a token |
-|---|---|---:|---:|---:|---:|---:|
-| The price follows reports. Trade fees, account fees, funding | M27 v3 | 120 | 48,183 | 29,664 | 469,176 | 258 |
-| The price follows reports. Trade fees, account fees, funding | M27 v0 | 120 | 48,183 | 29,664 | 522,891 | 258 |
-| The price walks to a mark. Trade fees, account fees, funding | upstream v0 | 120 | 38,215 | 14,961 | 444,198 | 107 |
-| Too little money for the position: liquidation | M27 v3 | 120 | 10,707 | 3,384 | 266,183 | 53 |
-| Too little money for the position: liquidation | M27 v0 | 120 | 10,707 | 3,384 | 291,556 | 53 |
-| Two instruments, one purse | upstream v0 | 120 | 22,706 | 11,247 | 419,744 | 96 |
+- 240 of the runs repeat a story in a second program file, to see that both files do the same.
+- **360 runs go all the way to a closed market.** The other 360 end with the market open, after the last liquidation or the last trade.
+- All of it was run by the author, on one machine. Nobody else has repeated it yet. Checking the hashes in this folder shows that the receipt is unchanged, not that it is right.
 
-Both files of [M27](../m27/README.md) (v3 and v0) leave the same bytes in every account after every step. The third file is the unchanged upstream one of
-[M24](../m24/README.md). Stories whose price follows a mark run only there, because M27 refuses every trade without a fresh report (27). The exact hashes are in
+| Story | Program file | Runs | Markets closed | Steps | Comparisons | Most compute units in one step | Most left by rounding, in millionths of a token |
+|---|---|---:|---:|---:|---:|---:|---:|
+| The price follows reports. Trade fees, account fees, funding | M27 v3 | 120 | 120 | 48,183 | 29,664 | 469,176 | 258 |
+| The price follows reports. Trade fees, account fees, funding | M27 v0 | 120 | 120 | 48,183 | 29,664 | 522,891 | 258 |
+| The price walks to a mark. Trade fees, account fees, funding | upstream v0 | 120 | 120 | 38,215 | 14,961 | 444,198 | 107 |
+| Too little money for the position: liquidation | M27 v3 | 120 | 0 | 10,707 | 3,384 | 266,183 | 53 |
+| Too little money for the position: liquidation | M27 v0 | 120 | 0 | 10,707 | 3,384 | 291,556 | 53 |
+| Two instruments, one purse | upstream v0 | 120 | 0 | 22,706 | 11,247 | 419,744 | 96 |
+
+In the stories that run in both, the files of [M27](../m27/README.md) (v3 and v0) leave the same bytes in every account after every step. The third file is the unchanged upstream one of
+[M24](../m24/README.md). The stories with a mark and those with two instruments run only there, because M27 refuses every trade without a fresh report (27).
+So nothing here says how the M27 files treat a second instrument. The exact hashes are in
 [`receipt.json`](receipt.json).
 
 ## Which operation was seen how often
@@ -44,7 +49,7 @@ Loops alone say little, so this counts what the program really answered (M27 v3,
 | Close an account | 600 | 600 | 0 | 0 |
 | Close the market | 360 | 339 | 0 | 0 |
 
-Of the lives with reports, 108 of 120 are longer than 100 slots. Together they last 55,184 slots.
+Of the 120 stories with reports, 108 are longer than 100 slots. Together they last 55,184 slots.
 
 ## Rules the book had to know
 
@@ -81,6 +86,9 @@ The work grows in a straight line, and the market account stays at 3,082 bytes. 
 funding step never gain together; what waits after a settlement is worth less than one; a liquidation moves the fee, and both sides stay equal; the shares of the other side never add up to more than is open.
 These are statements about the book. That the compiled program does the same is tested here, not proved.
 
+Six theorems and one helper, checked by Lean 4.36.0 on x86-64 Linux, without `sorry`: `up_bounds`, `trade_fee_moves`, `funding_step`, `waiting_bounds`, `liquidation_moves`, `shares_fit`, and `shares_le`. They rest on
+Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The test checks that list for the six, and `shares_fit` uses the helper.
+
 ## Not covered
 
 - A trader who loses more than they have, and what the market does with that loss.
@@ -102,3 +110,5 @@ cd research/percolator-oracle/m34
 python run.py "$M27_V3_ELF" "$M27_V0_ELF" "$M24_V0_ELF" > /tmp/m34.json && cmp /tmp/m34.json receipt.json
 python -m unittest -v test_economics
 ```
+
+On another machine only `machine` and `python` may differ in the receipt. Any other difference is a finding, please keep the file.

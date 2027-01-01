@@ -1,4 +1,4 @@
-"""Runs every life of this milestone and prints the receipt. About a minute on four cores.
+"""Runs every story of this milestone and prints the receipt. About a minute on four cores.
 
     PYTHONPATH=../../.. python run.py PATCHED-v3.so PATCHED-v0.so UPSTREAM-v0.so > NEW.json
 
@@ -17,10 +17,12 @@ import liquidation
 import two
 from economics import Different, m24, m27
 
-SCHEMA = "crust/percolator-oracle-m34-economics/v1"
+SCHEMA = "crust/percolator-oracle-m34-economics/v2"                                       # v2 counts runs, different stories and closed markets apart
 STORIES = {"feed": lambda elf, seed: economics.live(elf, seed, "feed"), "mark": lambda elf, seed: economics.live(elf, seed, "mark"),
            "liquidation": liquidation.live, "two": two.live}
 PLAN = (("feed", "M27 v3", 120), ("feed", "M27 v0", 120), ("mark", "upstream v0", 120), ("liquidation", "M27 v3", 120), ("liquidation", "M27 v0", 120), ("two", "upstream v0", 120))
+ENDS = {"feed": "every trader is paid out and the market account is closed", "mark": "every trader is paid out and the market account is closed",
+        "liquidation": "the last liquidation, with the market still open", "two": "the last trade, with the market still open"}
 ELFS = {}
 
 
@@ -60,13 +62,15 @@ def main():
         table = {}
         for (name, answer), times in sorted(answers.items()):
             table.setdefault(name, {})[answer] = times
-        rows.append({"story": story, "program": program, "lives": len(results), "different": 0, "steps": sum(life["steps"] for life in results),
+        rows.append({"story": story, "program": program, "runs": len(results), "ends with": ENDS[story], "markets closed": counts["markets closed"], "different": 0, "steps": sum(life["steps"] for life in results),
                      "comparisons": counts.pop("checks"), "what happened": dict(sorted(counts.items())), "sums": dict(sorted(sums.items())), "steps by name and answer": table,
                      "most units in one step": max(life["units"] for life in results), "most left by rounding": max(life["left"] for life in results),
                      "least left by rounding": min(life["left"] for life in results),
                      "states_sha256": hashlib.sha256("".join(life["states"] for life in results).encode()).hexdigest()})
     print(json.dumps({"schema": SCHEMA, "programs": {name: {"sha256": m24.sha(elf), "bytes": len(elf)} for name, elf in ELFS.items()},
-                      "runtime": f"Solders LiteSVM {m24.solders.__version__}", "machine": platform.machine(), "lifetime_slots": economics.LIFETIME, "rows": rows}, indent=1))
+                      "runtime": f"Solders LiteSVM {m24.solders.__version__}", "machine": platform.machine(), "python": platform.python_version(), "lifetime_slots": economics.LIFETIME,
+                      "totals": {"runs": sum(r["runs"] for r in rows), "different stories": sum({r["story"]: r["runs"] for r in rows}.values()), "runs that closed their market": sum(r["markets closed"] for r in rows),
+                                 "steps": sum(r["steps"] for r in rows), "comparisons": sum(r["comparisons"] for r in rows), "different": sum(r["different"] for r in rows)}, "rows": rows}, indent=1))
 
 
 if __name__ == "__main__":
