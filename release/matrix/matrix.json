@@ -145,13 +145,25 @@
      "commit": "cbb701a507f977fb724bddab002ea7dccaf0d212",
      "file": "research/percolator-oracle/m35/receipt.json",
      "sha256": "bcbab94f42f77b4dc54b2145cc7a384ecb1715519d4e2bb41eafedc1fac6c0ec"
+    },
+    {
+     "pull_request": 1459,
+     "commit": "c808fe59751dc3a1c47107816a9316552f6dffc1",
+     "file": "research/percolator-oracle/m37/upstream.json",
+     "sha256": "6b4aed67c85bcfe6b57a51052cc2d0b8e68d9cf008e55884a9a8f7c288647f42"
+    },
+    {
+     "pull_request": 1459,
+     "commit": "c808fe59751dc3a1c47107816a9316552f6dffc1",
+     "file": "research/percolator-oracle/m37/workloads.json",
+     "sha256": "4c72774c79ceedd14902bcb5bba69a5d2d9132c87024b1ea46f20273ce575bbe"
     }
    ],
-   "proof": "Lean: the settlement of a gain or loss does not depend on how it is cut into steps, for the written arithmetic. Not a proof about the compiled program",
-   "run": "Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories",
+   "proof": "Lean: no way of cutting a settlement into steps makes money, on upstream's own model of its engine, if its code keeps three contracts. Not a proof about the compiled program",
+   "run": "Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories. In #1459, nine kinds of market: five settlements fit in one transaction on all of them, ten fail on two",
    "live": "One Devnet market with test tokens. It moves only the price: no trader has settled there",
    "blocker": "No second source that is fresh enough, no outside review of risk",
-   "next": "Somebody else repeats #1440 and #1445 on ARM64",
+   "next": "Somebody else repeats #1440, #1445 and #1459 on ARM64",
    "local": "GO",
    "test": "HOLD",
    "real": "NO-GO",
@@ -175,9 +187,9 @@
    ],
    "proof": "The compiled gate beside its model, in the M30 receipt",
    "run": "One hour from one server: Pyth fresh in 132 of 240 readings, Chainlink in 36, both in 23",
-   "live": "None. The 24 hours of #1448 were cut off when this machine restarted, so there is no result. The plan stands",
+   "live": "A reading of 24 hours from #1448 runs on the owner's Mac until 2027-01-02 19:07:56 UTC. It has no result before that. An earlier try here was cut off by a restart",
    "blocker": "Two sources together are fresh too rarely. The right to use a faster one is unknown",
-   "next": "A computer that stays on for a day runs #1448, and the owner asks two providers",
+   "next": "Read the full day against the plan as it was written before, and the owner asks two providers",
    "local": "GO",
    "test": "HOLD",
    "real": "NO-GO",
@@ -316,19 +328,19 @@
    "pins": [
     {
      "pull_request": 1453,
-     "commit": "126d70f752723856ed6a98b098a2599c670fdff4",
+     "commit": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4",
      "file": "examples/catalog/catalog.json",
      "sha256": "efa8449a9d8ec16fb5ae00edcdb5ffc378a0a4f58d34ebb5adad510482193a49"
     },
     {
      "pull_request": 1453,
-     "commit": "126d70f752723856ed6a98b098a2599c670fdff4",
+     "commit": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4",
      "file": "examples/catalog/lives.json",
      "sha256": "b4a39516f9fa56c010a5b92ef4ac6617a02025a3de6b76d858679da57cc0ff20"
     },
     {
      "pull_request": 1453,
-     "commit": "126d70f752723856ed6a98b098a2599c670fdff4",
+     "commit": "b6ae94a7c17d75a435b4675b37c1575822ab7eb4",
      "file": "examples/catalog/guards.json",
      "sha256": "99aa574baceda35d9ea4222094167edd557605c84c220cf4f759a929780f5f43"
     }
@@ -446,7 +458,7 @@
     }
    ],
    "proof": "None",
-   "run": "76 tools listed from the code, all marked as only reading",
+   "run": "76 tools listed from the code. 73 only read. Three can write: two in the bot hub, and the test faucet, which wants a registered bot",
    "live": "Reading on crust.trade/mcp. No tool signs, sends or runs foreign code",
    "blocker": "Some status words in the code are older than the work",
    "next": "Read the status from this matrix",
@@ -454,6 +466,32 @@
    "test": "HOLD",
    "real": "NO-GO",
    "outside": "No record"
+  },
+  {
+   "track": "Software Factory and Foundry",
+   "pins": [
+    {
+     "pull_request": 1456,
+     "commit": "9c13131a179f7e208d18113e4071e4bfe0c48b22",
+     "file": "evidence/foundry/pay_once/receipt.json",
+     "sha256": "505ca0cd320c40e75c83021a25aa431c315f55d2850723846220b563380c9edb"
+    },
+    {
+     "pull_request": 1458,
+     "commit": "ae6ca3f0ee7fe5ecc7bb8870a114536914926897",
+     "file": "site/factory.json",
+     "sha256": "8d54a1d01bcaad3513f52f27c4315157ac4dc5aaf41d2bef56f85ad98196fb7d"
+    }
+   ],
+   "proof": "Z3: every rule stated in 25 programs, on their compiled bytes. Lean: 8 theorems about the model of one, pay_once",
+   "run": "19 of 25 replayed beside a second model, 6 have none yet. The Foundry made pay_once twice with the same bytes, and compared 4,204 accounts with Agave: 0 different",
+   "live": "Not published. A page with recorded results that runs nothing",
+   "blocker": "Nobody else has repeated these exact files. No security review",
+   "next": "One person on a Mac and one on Linux run `tools/factory.py make`, and a maintainer accepts their receipts",
+   "local": "GO",
+   "test": "HOLD",
+   "real": "NO-GO",
+   "outside": "TANGJIE-0212 proved the plain version of agent_budget on a Mac: [repeat](https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128)"
   }
  ]
 }

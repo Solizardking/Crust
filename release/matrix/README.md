@@ -42,19 +42,22 @@ This page is written from `matrix.json`. Change that, then run `write`.
 | Crust402 | GO | NO-GO | **NO-GO** | No payer's tool signs exactly the message of an invoice, and nothing survives a crash yet |
 | Proof Passport and card | GO | HOLD | **HOLD** | A passport is not an audit. 22 of 23 green words on /evidence are not backed by a repeat of somebody else |
 | Agent tools and Studio | GO | HOLD | **NO-GO** | Some status words in the code are older than the work |
+| Software Factory and Foundry | GO | HOLD | **NO-GO** | Nobody else has repeated these exact files. No security review |
 
 ### Percolator: money in and out
 
 | | |
 |---|---|
-| Proved | Lean: the settlement of a gain or loss does not depend on how it is cut into steps, for the written arithmetic. Not a proof about the compiled program |
-| Run here | Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories |
+| Proved | Lean: no way of cutting a settlement into steps makes money, on upstream's own model of its engine, if its code keeps three contracts. Not a proof about the compiled program |
+| Run here | Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories. In [#1459](https://github.com/Solizardking/Crust/pull/1459), nine kinds of market: five settlements fit in one transaction on all of them, ten fail on two |
 | On a network | One Devnet market with test tokens. It moves only the price: no trader has settled there |
 | Checked by somebody else | GalleylaCryptoCurrancy checked the recorded files and sums of [#1440](https://github.com/Solizardking/Crust/pull/1440), in an earlier version with the same counts: [review](https://github.com/Solizardking/Crust/pull/1440#issuecomment-8283325766). They did not run it, and offered to |
-| Next | Somebody else repeats [#1440](https://github.com/Solizardking/Crust/pull/1440) and [#1445](https://github.com/Solizardking/Crust/pull/1445) on ARM64 |
+| Next | Somebody else repeats [#1440](https://github.com/Solizardking/Crust/pull/1440), [#1445](https://github.com/Solizardking/Crust/pull/1445) and [#1459](https://github.com/Solizardking/Crust/pull/1459) on ARM64 |
 | Receipt, [#1438](https://github.com/Solizardking/Crust/pull/1438) | [`research/percolator-oracle/m32/receipt.json`](https://github.com/Solizardking/Crust/blob/d842e638d59614f8b9a090a63f8e1050168e50fc/research/percolator-oracle/m32/receipt.json) at `d842e638d596`, sha256 `f08c18560234d929…` |
 | Receipt, [#1440](https://github.com/Solizardking/Crust/pull/1440) | [`research/percolator-oracle/m34/receipt.json`](https://github.com/Solizardking/Crust/blob/c9a5ed1630a5ddcf8e63659fb45a9786c3c6ba8c/research/percolator-oracle/m34/receipt.json) at `c9a5ed1630a5`, sha256 `61f841dfc6d1e9fe…` |
 | Receipt, [#1445](https://github.com/Solizardking/Crust/pull/1445) | [`research/percolator-oracle/m35/receipt.json`](https://github.com/Solizardking/Crust/blob/cbb701a507f977fb724bddab002ea7dccaf0d212/research/percolator-oracle/m35/receipt.json) at `cbb701a507f9`, sha256 `bcbab94f42f77b4d…` |
+| Receipt, [#1459](https://github.com/Solizardking/Crust/pull/1459) | [`research/percolator-oracle/m37/upstream.json`](https://github.com/Solizardking/Crust/blob/c808fe59751dc3a1c47107816a9316552f6dffc1/research/percolator-oracle/m37/upstream.json) at `c808fe59751d`, sha256 `6b4aed67c85bcfe6…` |
+| Receipt, [#1459](https://github.com/Solizardking/Crust/pull/1459) | [`research/percolator-oracle/m37/workloads.json`](https://github.com/Solizardking/Crust/blob/c808fe59751dc3a1c47107816a9316552f6dffc1/research/percolator-oracle/m37/workloads.json) at `c808fe59751d`, sha256 `4c72774c79ceedd1…` |
 
 ### Prices
 
@@ -62,9 +65,9 @@ This page is written from `matrix.json`. Change that, then run `write`.
 |---|---|
 | Proved | The compiled gate beside its model, in the M30 receipt |
 | Run here | One hour from one server: Pyth fresh in 132 of 240 readings, Chainlink in 36, both in 23 |
-| On a network | None. The 24 hours of [#1448](https://github.com/Solizardking/Crust/pull/1448) were cut off when this machine restarted, so there is no result. The plan stands |
+| On a network | A reading of 24 hours from [#1448](https://github.com/Solizardking/Crust/pull/1448) runs on the owner's Mac until 2027-01-02 19:07:56 UTC. It has no result before that. An earlier try here was cut off by a restart |
 | Checked by somebody else | No record |
-| Next | A computer that stays on for a day runs [#1448](https://github.com/Solizardking/Crust/pull/1448), and the owner asks two providers |
+| Next | Read the full day against the plan as it was written before, and the owner asks two providers |
 | Receipt, [#1444](https://github.com/Solizardking/Crust/pull/1444) | [`research/percolator-oracle/candidates/receipt.json`](https://github.com/Solizardking/Crust/blob/c4c27d86ef08ab6d0bfcf14e4f3676f2a10648a9/research/percolator-oracle/candidates/receipt.json) at `c4c27d86ef08`, sha256 `f4938db58352d309…` |
 | Receipt, [#1355](https://github.com/Solizardking/Crust/pull/1355) | [`research/percolator-oracle/m30/gate/receipt.json`](https://github.com/Solizardking/Crust/blob/cd7f3afaeb7623b6f0f25c41f17cf2ee9bd1b089/research/percolator-oracle/m30/gate/receipt.json) at `cd7f3afaeb76`, sha256 `852aa68975e42685…` |
 
@@ -129,9 +132,9 @@ This page is written from `matrix.json`. Change that, then run `write`.
 | On a network | Not looked at. The six small programs on Devnet are older bytes |
 | Checked by somebody else | TANGJIE-0212 proved the 9 rules of agent_budget again on a Mac, with the same bytes: [repeat](https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128) |
 | Next | Rules for those 53 checks, and a book for the two escrows |
-| Receipt, [#1453](https://github.com/Solizardking/Crust/pull/1453) | [`examples/catalog/catalog.json`](https://github.com/Solizardking/Crust/blob/126d70f752723856ed6a98b098a2599c670fdff4/examples/catalog/catalog.json) at `126d70f75272`, sha256 `efa8449a9d8ec16f…` |
-| Receipt, [#1453](https://github.com/Solizardking/Crust/pull/1453) | [`examples/catalog/lives.json`](https://github.com/Solizardking/Crust/blob/126d70f752723856ed6a98b098a2599c670fdff4/examples/catalog/lives.json) at `126d70f75272`, sha256 `b4a39516f9fa56c0…` |
-| Receipt, [#1453](https://github.com/Solizardking/Crust/pull/1453) | [`examples/catalog/guards.json`](https://github.com/Solizardking/Crust/blob/126d70f752723856ed6a98b098a2599c670fdff4/examples/catalog/guards.json) at `126d70f75272`, sha256 `99aa574baceda35d…` |
+| Receipt, [#1453](https://github.com/Solizardking/Crust/pull/1453) | [`examples/catalog/catalog.json`](https://github.com/Solizardking/Crust/blob/b6ae94a7c17d75a435b4675b37c1575822ab7eb4/examples/catalog/catalog.json) at `b6ae94a7c17d`, sha256 `efa8449a9d8ec16f…` |
+| Receipt, [#1453](https://github.com/Solizardking/Crust/pull/1453) | [`examples/catalog/lives.json`](https://github.com/Solizardking/Crust/blob/b6ae94a7c17d75a435b4675b37c1575822ab7eb4/examples/catalog/lives.json) at `b6ae94a7c17d`, sha256 `b4a39516f9fa56c0…` |
+| Receipt, [#1453](https://github.com/Solizardking/Crust/pull/1453) | [`examples/catalog/guards.json`](https://github.com/Solizardking/Crust/blob/b6ae94a7c17d75a435b4675b37c1575822ab7eb4/examples/catalog/guards.json) at `b6ae94a7c17d`, sha256 `99aa574baceda35d…` |
 
 ### Swap pool
 
@@ -184,8 +187,20 @@ This page is written from `matrix.json`. Change that, then run `write`.
 | | |
 |---|---|
 | Proved | None |
-| Run here | 76 tools listed from the code, all marked as only reading |
+| Run here | 76 tools listed from the code. 73 only read. Three can write: two in the bot hub, and the test faucet, which wants a registered bot |
 | On a network | Reading on crust.trade/mcp. No tool signs, sends or runs foreign code |
 | Checked by somebody else | No record |
 | Next | Read the status from this matrix |
 | Receipt, main | [`studio/mcp-inventory.json`](https://github.com/Solizardking/Crust/blob/1b43b79427ae4cd02219707df2546585517fdd97/studio/mcp-inventory.json) at `1b43b79427ae`, sha256 `03bd145675c86e33…` |
+
+### Software Factory and Foundry
+
+| | |
+|---|---|
+| Proved | Z3: every rule stated in 25 programs, on their compiled bytes. Lean: 8 theorems about the model of one, pay_once |
+| Run here | 19 of 25 replayed beside a second model, 6 have none yet. The Foundry made pay_once twice with the same bytes, and compared 4,204 accounts with Agave: 0 different |
+| On a network | Not published. A page with recorded results that runs nothing |
+| Checked by somebody else | TANGJIE-0212 proved the plain version of agent_budget on a Mac: [repeat](https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128) |
+| Next | One person on a Mac and one on Linux run `tools/factory.py make`, and a maintainer accepts their receipts |
+| Receipt, [#1456](https://github.com/Solizardking/Crust/pull/1456) | [`evidence/foundry/pay_once/receipt.json`](https://github.com/Solizardking/Crust/blob/9c13131a179f7e208d18113e4071e4bfe0c48b22/evidence/foundry/pay_once/receipt.json) at `9c13131a179f`, sha256 `505ca0cd320c40e7…` |
+| Receipt, [#1458](https://github.com/Solizardking/Crust/pull/1458) | [`site/factory.json`](https://github.com/Solizardking/Crust/blob/ae6ca3f0ee7fe5ecc7bb8870a114536914926897/site/factory.json) at `ae6ca3f0ee7f`, sha256 `8d54a1d01bcaad35…` |
