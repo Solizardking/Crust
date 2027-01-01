@@ -53,6 +53,19 @@ maintaining a second data source. The existing verification dashboard
 ([#1039](https://github.com/Solizardking/Crust/pull/1039)) is the proposed
 presentation layer; it is not deployed or a prerequisite for these links.
 
+## Draft client replay evidence
+
+[CV-08 method](https://github.com/Solizardking/Crust/blob/e98cce18c4c0398e9d40317c4e5dd352207fe1c2/research/cv08/README.md)
+and [Linux receipt](https://github.com/Solizardking/Crust/blob/e98cce18c4c0398e9d40317c4e5dd352207fe1c2/research/cv08/reference.json)
+from #1043 cover 100,000 synthetic AMM transactions, 16 pools, 1,000
+Lean adapter block comparisons and SQLite process recovery. Stock Agave
+samples are separate. The receipt is outside the program-proof format
+accepted by the Proof Passport exporter. Do not assign a proof or deployment
+status from this replay.
+
+Receipt SHA-256
+`d45d43998a26cda3f4e9789f091e77fa394712380bef461f7c68aa1dbaff02ae`
+
 ## Release boundary
 
 No funds, signatures, public-cluster changes or deployment are part of this
