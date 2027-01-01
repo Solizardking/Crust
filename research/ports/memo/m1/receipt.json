@@ -1,0 +1,62 @@
+{
+  "local_vm": {
+    "max_cu": 47,
+    "min_cu": 47,
+    "ordinary_scalars": 1920,
+    "solders": "0.29.0"
+  },
+  "proof": {
+    "bytes": {
+      "paths": 27,
+      "queries": 329,
+      "status": "proved"
+    },
+    "elf_bytes": 576,
+    "elf_sha256": "2a40b1ac83463e50e0c0fcc3845c9d6fb39ca3152b920271f149569656332530",
+    "limits": [
+      "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+      "A rule you did not write is not checked.",
+      "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+      "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+      "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+      "An automated check, not an audit."
+    ],
+    "network": "both",
+    "program": "memo_scalar",
+    "rules": [
+      {
+        "instruction": "initialize",
+        "line": 15,
+        "rule": "ensure record.first == a",
+        "status": "proved"
+      },
+      {
+        "instruction": "initialize",
+        "line": 16,
+        "rule": "ensure record.second == b",
+        "status": "proved"
+      },
+      {
+        "instruction": "initialize",
+        "line": 7,
+        "rule": "always first <= 255 (record: TextRecord)",
+        "status": "proved"
+      },
+      {
+        "instruction": "initialize",
+        "line": 8,
+        "rule": "always second <= 255 (record: TextRecord)",
+        "status": "proved"
+      }
+    ],
+    "schema": "crust/program-proof/v1",
+    "source_sha256": "42369d6bf66097ab64fe3acf96b2ff66bf78fbe37703d842253a2742d79064ea",
+    "status": "proved",
+    "toolchain": {
+      "compiler_sha256": "eb34a541a7113f25128f72615a283c5d66a96ab66986598a4da3b27612f87401",
+      "crust": "0.1.0",
+      "z3": "5.5.0"
+    }
+  },
+  "scope": "Fictional two-byte record, Crust ABI only; no SPL Memo ABI, logs, signer-list semantics or deployment."
+}

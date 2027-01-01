@@ -1,0 +1,49 @@
+{
+  "elf_bytes": 208,
+  "elf_sha256": "04a4c93cec006161f5a1b29d75883e965adcdc14d86f20d8945d464ec50d68c3",
+  "ordinary_logs": [
+    {
+      "compute_units": 109,
+      "text_sha256": "365fc73f5d00063f45c9463b60ea2a3d7daa8ce5ff2955e693c23ae857695830",
+      "utf8_bytes": 5
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "7fe0bca0ce61292c8c8045270ee4b86cc5341520bb6decdc86cf1690759182fd",
+      "utf8_bytes": 12
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "753ef6099fc6ae881dd988f35921fd53cb5894297de2af94ee2a7b7c2798f44b",
+      "utf8_bytes": 4
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "77710aedc74ecfa33685e33a6c7df5cc83004da1bdcef7fb280f5c2b2e97e0a5",
+      "utf8_bytes": 9
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "ffe054fe7ae0cb6dc65c3af9b61d5209f439851db43d0ba5997337df154668eb",
+      "utf8_bytes": 64
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "4a99557e4033c3539de2eb65472017cad5f9557f7a0625a09f1c3f6e2ba69c4c",
+      "utf8_bytes": 2
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "utf8_bytes": 1
+    },
+    {
+      "compute_units": 109,
+      "text_sha256": "ca5fe5197848ef7805066274ab9bd21b9e8f59b803f28ca7caf24ca1a43eaa46",
+      "utf8_bytes": 17
+    }
+  ],
+  "runtime": "LiteSVM / Solders 0.29.0",
+  "schema": "crust/memo-log-preview/v0",
+  "scope": "Source-shape bounded no-account log preview; not general compiler, full Memo compatibility, or proof."
+}
