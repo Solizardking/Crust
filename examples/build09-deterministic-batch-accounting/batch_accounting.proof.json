@@ -1,0 +1,704 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "batch_accounting",
+  "network": "both",
+  "source_sha256": "de122a29d6e2e8b86b87f1446adb2d67ba567fe5b51edb800249d8cb4cb1e320",
+  "elf_sha256": "dd7bcb5d072a6ce190198a7a3196a68384b696dbee7e1e19a3275774b8cd0683",
+  "elf_bytes": 4856,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 141,
+    "queries": 2563,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "open_batch",
+      "rule": "ensure ledger.status == 0",
+      "line": 83,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "ensure ledger.item_count == 0",
+      "line": 84,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "ensure ledger.gross_total == 0",
+      "line": 85,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "ensure ledger.fee_total == 0",
+      "line": 86,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "ensure ledger.net_total == 0",
+      "line": 87,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always batch_id >= 1 (ledger: BatchLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always max_items >= 1 && max_items <= 1024 (ledger: BatchLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always max_gross >= 1 (ledger: BatchLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always fee_bps <= 10000 (ledger: BatchLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always status <= 1 (ledger: BatchLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always item_count == credit_count + debit_count (ledger: BatchLedger)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always item_count <= max_items (ledger: BatchLedger)",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always gross_total == credit_gross + debit_gross (ledger: BatchLedger)",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always gross_total <= max_gross (ledger: BatchLedger)",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_batch",
+      "rule": "always fee_total + net_total == gross_total (ledger: BatchLedger)",
+      "line": 52,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.item_count == old(ledger.item_count) + 1",
+      "line": 113,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.credit_count == old(ledger.credit_count) + 1",
+      "line": 114,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.debit_count == old(ledger.debit_count)",
+      "line": 115,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.credit_gross == old(ledger.credit_gross) + gross",
+      "line": 116,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.debit_gross == old(ledger.debit_gross)",
+      "line": 117,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.gross_total == old(ledger.gross_total) + gross",
+      "line": 118,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.fee_total == old(ledger.fee_total) + fee",
+      "line": 119,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.net_total == old(ledger.net_total) + net",
+      "line": 120,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "ensure ledger.status == 0",
+      "line": 121,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always authority == old(authority) (ledger: BatchLedger)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always batch_id == old(batch_id) (ledger: BatchLedger)",
+      "line": 24,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always max_items == old(max_items) (ledger: BatchLedger)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always max_gross == old(max_gross) (ledger: BatchLedger)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always fee_bps == old(fee_bps) (ledger: BatchLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always batch_id >= 1 (ledger: BatchLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always max_items >= 1 && max_items <= 1024 (ledger: BatchLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always max_gross >= 1 (ledger: BatchLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always fee_bps <= 10000 (ledger: BatchLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always status <= 1 (ledger: BatchLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always status >= old(status) (ledger: BatchLedger)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always item_count >= old(item_count) (ledger: BatchLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always credit_count >= old(credit_count) (ledger: BatchLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always debit_count >= old(debit_count) (ledger: BatchLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always gross_total >= old(gross_total) (ledger: BatchLedger)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always credit_gross >= old(credit_gross) (ledger: BatchLedger)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always debit_gross >= old(debit_gross) (ledger: BatchLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always fee_total >= old(fee_total) (ledger: BatchLedger)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always net_total >= old(net_total) (ledger: BatchLedger)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always item_count == credit_count + debit_count (ledger: BatchLedger)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always item_count <= max_items (ledger: BatchLedger)",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always gross_total == credit_gross + debit_gross (ledger: BatchLedger)",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always gross_total <= max_gross (ledger: BatchLedger)",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_credit",
+      "rule": "always fee_total + net_total == gross_total (ledger: BatchLedger)",
+      "line": 52,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.item_count == old(ledger.item_count) + 1",
+      "line": 147,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.debit_count == old(ledger.debit_count) + 1",
+      "line": 148,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.credit_count == old(ledger.credit_count)",
+      "line": 149,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.debit_gross == old(ledger.debit_gross) + gross",
+      "line": 150,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.credit_gross == old(ledger.credit_gross)",
+      "line": 151,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.gross_total == old(ledger.gross_total) + gross",
+      "line": 152,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.fee_total == old(ledger.fee_total) + fee",
+      "line": 153,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.net_total == old(ledger.net_total) + net",
+      "line": 154,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "ensure ledger.status == 0",
+      "line": 155,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always authority == old(authority) (ledger: BatchLedger)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always batch_id == old(batch_id) (ledger: BatchLedger)",
+      "line": 24,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always max_items == old(max_items) (ledger: BatchLedger)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always max_gross == old(max_gross) (ledger: BatchLedger)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always fee_bps == old(fee_bps) (ledger: BatchLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always batch_id >= 1 (ledger: BatchLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always max_items >= 1 && max_items <= 1024 (ledger: BatchLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always max_gross >= 1 (ledger: BatchLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always fee_bps <= 10000 (ledger: BatchLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always status <= 1 (ledger: BatchLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always status >= old(status) (ledger: BatchLedger)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always item_count >= old(item_count) (ledger: BatchLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always credit_count >= old(credit_count) (ledger: BatchLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always debit_count >= old(debit_count) (ledger: BatchLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always gross_total >= old(gross_total) (ledger: BatchLedger)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always credit_gross >= old(credit_gross) (ledger: BatchLedger)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always debit_gross >= old(debit_gross) (ledger: BatchLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always fee_total >= old(fee_total) (ledger: BatchLedger)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always net_total >= old(net_total) (ledger: BatchLedger)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always item_count == credit_count + debit_count (ledger: BatchLedger)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always item_count <= max_items (ledger: BatchLedger)",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always gross_total == credit_gross + debit_gross (ledger: BatchLedger)",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always gross_total <= max_gross (ledger: BatchLedger)",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_debit",
+      "rule": "always fee_total + net_total == gross_total (ledger: BatchLedger)",
+      "line": 52,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "ensure ledger.status == 1",
+      "line": 175,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "ensure ledger.item_count == old(ledger.item_count)",
+      "line": 176,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "ensure ledger.gross_total == old(ledger.gross_total)",
+      "line": 177,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "ensure ledger.fee_total == old(ledger.fee_total)",
+      "line": 178,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "ensure ledger.net_total == old(ledger.net_total)",
+      "line": 179,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always authority == old(authority) (ledger: BatchLedger)",
+      "line": 23,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always batch_id == old(batch_id) (ledger: BatchLedger)",
+      "line": 24,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always max_items == old(max_items) (ledger: BatchLedger)",
+      "line": 25,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always max_gross == old(max_gross) (ledger: BatchLedger)",
+      "line": 26,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always fee_bps == old(fee_bps) (ledger: BatchLedger)",
+      "line": 27,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always batch_id >= 1 (ledger: BatchLedger)",
+      "line": 30,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always max_items >= 1 && max_items <= 1024 (ledger: BatchLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always max_gross >= 1 (ledger: BatchLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always fee_bps <= 10000 (ledger: BatchLedger)",
+      "line": 33,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always status <= 1 (ledger: BatchLedger)",
+      "line": 34,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always status >= old(status) (ledger: BatchLedger)",
+      "line": 37,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always item_count >= old(item_count) (ledger: BatchLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always credit_count >= old(credit_count) (ledger: BatchLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always debit_count >= old(debit_count) (ledger: BatchLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always gross_total >= old(gross_total) (ledger: BatchLedger)",
+      "line": 41,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always credit_gross >= old(credit_gross) (ledger: BatchLedger)",
+      "line": 42,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always debit_gross >= old(debit_gross) (ledger: BatchLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always fee_total >= old(fee_total) (ledger: BatchLedger)",
+      "line": 44,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always net_total >= old(net_total) (ledger: BatchLedger)",
+      "line": 45,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always item_count == credit_count + debit_count (ledger: BatchLedger)",
+      "line": 48,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always item_count <= max_items (ledger: BatchLedger)",
+      "line": 49,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always gross_total == credit_gross + debit_gross (ledger: BatchLedger)",
+      "line": 50,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always gross_total <= max_gross (ledger: BatchLedger)",
+      "line": 51,
+      "status": "proved"
+    },
+    {
+      "instruction": "seal_batch",
+      "rule": "always fee_total + net_total == gross_total (ledger: BatchLedger)",
+      "line": 52,
+      "status": "proved"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 20.6
+}

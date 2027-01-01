@@ -1,0 +1,31 @@
+{
+  "schema_version": 1,
+  "bounty": "BUILD-09",
+  "program": "batch_accounting",
+  "elf_bytes": 4856,
+  "proved_rules": 110,
+  "valid_scenarios": 6,
+  "invalid_scenarios": 20,
+  "reference_malformed_checks": 4,
+  "repeat_run_suite_sha256": "19fa1aba242b287ed93a6f45b5778815a7e8f953b00313c42b9a2f7fb5a62d49",
+  "negative_controls": [
+    "proof_missing_cap_check_refused",
+    "permuted_sequence_refused_6007",
+    "planted_reference_mismatch_detected",
+    "tampered_digest_detected"
+  ],
+  "pinned_versions": {
+    "python": "3.13.12",
+    "z3_solver": "5.5.0.0",
+    "solders": "0.29.0"
+  },
+  "sha256": {
+    "batch_accounting.crust": "de122a29d6e2e8b86b87f1446adb2d67ba567fe5b51edb800249d8cb4cb1e320",
+    "batch_accounting.proof.json": "185d9355b7aa01b4b4d853fb19dec7d64c31dfb42183f3655da8c9c9a02e59fc",
+    "compiled_elf": "dd7bcb5d072a6ce190198a7a3196a68384b696dbee7e1e19a3275774b8cd0683",
+    "compiled_idl_canonical": "47c3cbedd8ae077200a1d8d27d738d5f087d4ab0d59ac2a73876cd2c53f3e5d7",
+    "reference.py": "141a1932934ace42dad8cffaf6ab4ce1302f6545bf337ee17c4c189aec759e78",
+    "fixtures.json": "4f258362c352ac72250975519ac8438e2caf3edb0ee0f7b35ee823718d060699",
+    "check.py": "e6418266b5fbf8e7f79247ab147ddd46e4c4097b071a61b17e90eff9563d10d9"
+  }
+}

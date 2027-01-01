@@ -1,0 +1,180 @@
+// Bounded deterministic batch accounting ledger for fictional synthetic records.
+// Tracks batch totals, credit/debit counts, floor-rounded fees, and net
+// amounts in u64 integer units. Purely local accounting; moves no tokens or SOL.
+program batch_accounting;
+
+account BatchLedger {
+    authority: key,
+    batch_id: u64,
+    max_items: u64,
+    max_gross: u64,
+    fee_bps: u64,
+    item_count: u64,
+    credit_count: u64,
+    debit_count: u64,
+    gross_total: u64,
+    credit_gross: u64,
+    debit_gross: u64,
+    fee_total: u64,
+    net_total: u64,
+    status: u64,
+
+    // Immutable batch configuration.
+    always authority == old(authority);
+    always batch_id == old(batch_id);
+    always max_items == old(max_items);
+    always max_gross == old(max_gross);
+    always fee_bps == old(fee_bps);
+
+    // Configuration and lifecycle bounds.
+    always batch_id >= 1;
+    always max_items >= 1 && max_items <= 1024;
+    always max_gross >= 1;
+    always fee_bps <= 10000;
+    always status <= 1;
+
+    // Monotonicity across valid transitions.
+    always status >= old(status);
+    always item_count >= old(item_count);
+    always credit_count >= old(credit_count);
+    always debit_count >= old(debit_count);
+    always gross_total >= old(gross_total);
+    always credit_gross >= old(credit_gross);
+    always debit_gross >= old(debit_gross);
+    always fee_total >= old(fee_total);
+    always net_total >= old(net_total);
+
+    // Conservation and capacity invariants.
+    always item_count == credit_count + debit_count;
+    always item_count <= max_items;
+    always gross_total == credit_gross + debit_gross;
+    always gross_total <= max_gross;
+    always fee_total + net_total == gross_total;
+}
+
+instruction open_batch(
+    ledger: new BatchLedger,
+    authority: signer,
+    batch_id: u64,
+    max_items: u64,
+    max_gross: u64,
+    fee_bps: u64
+) {
+    require batch_id > 0;
+    require max_items >= 1 && max_items <= 1024;
+    require max_gross >= 1;
+    require fee_bps <= 10000;
+
+    ledger.authority = authority;
+    ledger.batch_id = batch_id;
+    ledger.max_items = max_items;
+    ledger.max_gross = max_gross;
+    ledger.fee_bps = fee_bps;
+    ledger.item_count = 0;
+    ledger.credit_count = 0;
+    ledger.debit_count = 0;
+    ledger.gross_total = 0;
+    ledger.credit_gross = 0;
+    ledger.debit_gross = 0;
+    ledger.fee_total = 0;
+    ledger.net_total = 0;
+    ledger.status = 0;
+
+    ensure ledger.status == 0;
+    ensure ledger.item_count == 0;
+    ensure ledger.gross_total == 0;
+    ensure ledger.fee_total == 0;
+    ensure ledger.net_total == 0;
+}
+
+instruction record_credit(
+    ledger: mut BatchLedger,
+    authority: signer,
+    seq: u64,
+    gross: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 0;
+    require ledger.item_count < ledger.max_items;
+    require seq == ledger.item_count + 1;
+    require gross > 0;
+    require gross <= ledger.max_gross - ledger.gross_total;
+
+    let fee = muldiv(gross, ledger.fee_bps, 10000);
+    let net = gross - fee;
+
+    ledger.item_count = ledger.item_count + 1;
+    ledger.credit_count = ledger.credit_count + 1;
+    ledger.credit_gross = ledger.credit_gross + gross;
+    ledger.gross_total = ledger.gross_total + gross;
+    ledger.fee_total = ledger.fee_total + fee;
+    ledger.net_total = ledger.net_total + net;
+
+    ensure ledger.item_count == old(ledger.item_count) + 1;
+    ensure ledger.credit_count == old(ledger.credit_count) + 1;
+    ensure ledger.debit_count == old(ledger.debit_count);
+    ensure ledger.credit_gross == old(ledger.credit_gross) + gross;
+    ensure ledger.debit_gross == old(ledger.debit_gross);
+    ensure ledger.gross_total == old(ledger.gross_total) + gross;
+    ensure ledger.fee_total == old(ledger.fee_total) + fee;
+    ensure ledger.net_total == old(ledger.net_total) + net;
+    ensure ledger.status == 0;
+}
+
+instruction record_debit(
+    ledger: mut BatchLedger,
+    authority: signer,
+    seq: u64,
+    gross: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 0;
+    require ledger.item_count < ledger.max_items;
+    require seq == ledger.item_count + 1;
+    require gross > 0;
+    require gross <= ledger.max_gross - ledger.gross_total;
+
+    let fee = muldiv(gross, ledger.fee_bps, 10000);
+    let net = gross - fee;
+
+    ledger.item_count = ledger.item_count + 1;
+    ledger.debit_count = ledger.debit_count + 1;
+    ledger.debit_gross = ledger.debit_gross + gross;
+    ledger.gross_total = ledger.gross_total + gross;
+    ledger.fee_total = ledger.fee_total + fee;
+    ledger.net_total = ledger.net_total + net;
+
+    ensure ledger.item_count == old(ledger.item_count) + 1;
+    ensure ledger.debit_count == old(ledger.debit_count) + 1;
+    ensure ledger.credit_count == old(ledger.credit_count);
+    ensure ledger.debit_gross == old(ledger.debit_gross) + gross;
+    ensure ledger.credit_gross == old(ledger.credit_gross);
+    ensure ledger.gross_total == old(ledger.gross_total) + gross;
+    ensure ledger.fee_total == old(ledger.fee_total) + fee;
+    ensure ledger.net_total == old(ledger.net_total) + net;
+    ensure ledger.status == 0;
+}
+
+instruction seal_batch(
+    ledger: mut BatchLedger,
+    authority: signer,
+    expected_items: u64,
+    expected_gross: u64,
+    expected_fee: u64,
+    expected_net: u64
+) {
+    require authority == ledger.authority;
+    require ledger.status == 0;
+    require ledger.item_count == expected_items;
+    require ledger.gross_total == expected_gross;
+    require ledger.fee_total == expected_fee;
+    require ledger.net_total == expected_net;
+
+    ledger.status = 1;
+
+    ensure ledger.status == 1;
+    ensure ledger.item_count == old(ledger.item_count);
+    ensure ledger.gross_total == old(ledger.gross_total);
+    ensure ledger.fee_total == old(ledger.fee_total);
+    ensure ledger.net_total == old(ledger.net_total);
+}
