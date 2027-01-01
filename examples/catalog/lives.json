@@ -1,0 +1,137 @@
+{
+ "schema": "crust/program-lives/v1",
+ "lives_each": 150,
+ "calls_in_a_life": 40,
+ "programs": [
+  {
+   "program": "agent_budget",
+   "optimized": false,
+   "elf_bytes": 1744,
+   "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+   "source_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
+   "calls": 6000,
+   "taken": 4897,
+   "refused": 1103,
+   "different": [],
+   "reasons_to_refuse_seen": 5,
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "set_limit": {
+     "lowest": 80,
+     "middle": 80,
+     "highest": 80
+    },
+    "spend": {
+     "lowest": 73,
+     "middle": 73,
+     "highest": 73
+    }
+   }
+  },
+  {
+   "program": "agent_budget",
+   "optimized": true,
+   "elf_bytes": 1712,
+   "elf_sha256": "26fc55dcebb302739569673a5d51022cac685d324f00a1d85d428503d1e1d0b9",
+   "source_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
+   "calls": 6000,
+   "taken": 4897,
+   "refused": 1103,
+   "different": [],
+   "reasons_to_refuse_seen": 5,
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "set_limit": {
+     "lowest": 79,
+     "middle": 79,
+     "highest": 79
+    },
+    "spend": {
+     "lowest": 70,
+     "middle": 70,
+     "highest": 70
+    }
+   }
+  },
+  {
+   "program": "ticket_reservation",
+   "optimized": false,
+   "elf_bytes": 2688,
+   "elf_sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810",
+   "source_sha256": "a05fd8ae77064cec11e4ebe8c6df5c3997071237dafc0f163b86cc1ea1f15963",
+   "calls": 6000,
+   "taken": 4306,
+   "refused": 1694,
+   "different": [],
+   "reasons_to_refuse_seen": 10,
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "cancel": {
+     "lowest": 75,
+     "middle": 75,
+     "highest": 75
+    },
+    "confirm": {
+     "lowest": 69,
+     "middle": 69,
+     "highest": 69
+    },
+    "hold": {
+     "lowest": 48,
+     "middle": 48,
+     "highest": 48
+    },
+    "release_hold": {
+     "lowest": 53,
+     "middle": 53,
+     "highest": 53
+    },
+    "resize": {
+     "lowest": 79,
+     "middle": 79,
+     "highest": 79
+    }
+   }
+  },
+  {
+   "program": "ticket_reservation",
+   "optimized": true,
+   "elf_bytes": 2552,
+   "elf_sha256": "2729f58b5698c18d948eb0c99d80cf1c7143fd6f1510cfb93781e5e00da70e04",
+   "source_sha256": "a05fd8ae77064cec11e4ebe8c6df5c3997071237dafc0f163b86cc1ea1f15963",
+   "calls": 6000,
+   "taken": 4306,
+   "refused": 1694,
+   "different": [],
+   "reasons_to_refuse_seen": 10,
+   "each_reason_has_its_own_error_code": true,
+   "compute_units": {
+    "cancel": {
+     "lowest": 71,
+     "middle": 71,
+     "highest": 71
+    },
+    "confirm": {
+     "lowest": 64,
+     "middle": 64,
+     "highest": 64
+    },
+    "hold": {
+     "lowest": 45,
+     "middle": 45,
+     "highest": 45
+    },
+    "release_hold": {
+     "lowest": 49,
+     "middle": 49,
+     "highest": 49
+    },
+    "resize": {
+     "lowest": 78,
+     "middle": 78,
+     "highest": 78
+    }
+   }
+  }
+ ]
+}
