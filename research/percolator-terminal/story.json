@@ -1,0 +1,314 @@
+{
+ "schema": "crust/terminal-story/v1",
+ "label": "local test run, made up",
+ "network": "none",
+ "program": {
+  "name": "M27 v3",
+  "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+  "bytes": 1361688
+ },
+ "runtime": "Solders LiteSVM 0.29.0",
+ "machine": "x86_64",
+ "rules": {
+  "fee_bps": 5,
+  "covered": "the whole value of a position"
+ },
+ "traders": [
+  "Ada",
+  "Ben"
+ ],
+ "program_steps": 43,
+ "most_compute_units": 212500,
+ "different": 0,
+ "rounding_left_over": "0",
+ "steps": [
+  {
+   "what": "Ada and Ben put in test dollars",
+   "why": "1,000 and 1,500. Two others put in 100 each and only wait, so the vault holds $200 more.",
+   "slot": 1,
+   "price": "60000000",
+   "vault": "2700000000",
+   "fees": "0",
+   "traders": [
+    {
+     "capital": "1000000000",
+     "gain": "0",
+     "position": "0"
+    },
+    {
+     "capital": "1500000000",
+     "gain": "0",
+     "position": "0"
+    }
+   ],
+   "book": [
+    {
+     "capital": "1000000000",
+     "gain": "0",
+     "position": "0"
+    },
+    {
+     "capital": "1500000000",
+     "gain": "0",
+     "position": "0"
+    }
+   ]
+  },
+  {
+   "what": "Ada buys 10 SOL from Ben",
+   "why": "Both pay the fee of 0.05%. The whole value of a position must be covered by money, so nobody can owe more than they put in on the way to a price of zero.",
+   "slot": 1,
+   "price": "60000000",
+   "vault": "2700000000",
+   "fees": "600000",
+   "traders": [
+    {
+     "capital": "999700000",
+     "gain": "0",
+     "position": "10000000"
+    },
+    {
+     "capital": "1499700000",
+     "gain": "0",
+     "position": "-10000000"
+    }
+   ],
+   "book": [
+    {
+     "capital": "999700000",
+     "gain": "0",
+     "position": "10000000"
+    },
+    {
+     "capital": "1499700000",
+     "gain": "0",
+     "position": "-10000000"
+    }
+   ]
+  },
+  {
+   "what": "The price goes to $61",
+   "why": "Nothing is booked yet. Until both accounts are settled, nobody can make a position bigger.",
+   "slot": 6,
+   "price": "61000000",
+   "vault": "2700000000",
+   "fees": "600000",
+   "traders": [
+    {
+     "capital": "999700000",
+     "gain": "0",
+     "position": "10000000"
+    },
+    {
+     "capital": "1499700000",
+     "gain": "0",
+     "position": "-10000000"
+    }
+   ],
+   "book": [
+    {
+     "capital": "999700000",
+     "gain": "0",
+     "position": "10000000"
+    },
+    {
+     "capital": "1499700000",
+     "gain": "0",
+     "position": "-10000000"
+    }
+   ]
+  },
+  {
+   "what": "Both accounts are settled",
+   "why": "Ben's loss leaves his money at once. Ada's gain is not money yet.",
+   "slot": 6,
+   "price": "61000000",
+   "vault": "2700000000",
+   "fees": "600000",
+   "traders": [
+    {
+     "capital": "999700000",
+     "gain": "10000000",
+     "position": "10000000"
+    },
+    {
+     "capital": "1489700000",
+     "gain": "0",
+     "position": "-10000000"
+    }
+   ],
+   "book": [
+    {
+     "capital": "999700000",
+     "gain": "10000000",
+     "position": "10000000"
+    },
+    {
+     "capital": "1489700000",
+     "gain": "0",
+     "position": "-10000000"
+    }
+   ]
+  },
+  {
+   "what": "Ada sells 4 SOL back to Ben",
+   "why": "Both positions get smaller, and both pay the fee.",
+   "slot": 6,
+   "price": "61000000",
+   "vault": "2700000000",
+   "fees": "844000",
+   "traders": [
+    {
+     "capital": "999578000",
+     "gain": "10000000",
+     "position": "6000000"
+    },
+    {
+     "capital": "1489578000",
+     "gain": "0",
+     "position": "-6000000"
+    }
+   ],
+   "book": [
+    {
+     "capital": "999578000",
+     "gain": "10000000",
+     "position": "6000000"
+    },
+    {
+     "capital": "1489578000",
+     "gain": "0",
+     "position": "-6000000"
+    }
+   ]
+  },
+  {
+   "what": "The price goes to $59.50, and both are settled",
+   "why": "Now Ada loses, and Ben gains.",
+   "slot": 14,
+   "price": "59500000",
+   "vault": "2700000000",
+   "fees": "844000",
+   "traders": [
+    {
+     "capital": "999578000",
+     "gain": "996787",
+     "position": "6000000"
+    },
+    {
+     "capital": "1489578000",
+     "gain": "9003213",
+     "position": "-6000000"
+    }
+   ],
+   "book": [
+    {
+     "capital": "999578000",
+     "gain": "996787",
+     "position": "6000000"
+    },
+    {
+     "capital": "1489578000",
+     "gain": "9003213",
+     "position": "-6000000"
+    }
+   ]
+  },
+  {
+   "what": "Ada sells the last 6 SOL to Ben",
+   "why": "Nobody has a position any more.",
+   "slot": 14,
+   "price": "59500000",
+   "vault": "2700000000",
+   "fees": "1201000",
+   "traders": [
+    {
+     "capital": "999399500",
+     "gain": "996787",
+     "position": "0"
+    },
+    {
+     "capital": "1489399500",
+     "gain": "9003213",
+     "position": "0"
+    }
+   ],
+   "book": [
+    {
+     "capital": "999399500",
+     "gain": "996787",
+     "position": "0"
+    },
+    {
+     "capital": "1489399500",
+     "gain": "9003213",
+     "position": "0"
+    }
+   ]
+  },
+  {
+   "what": "What was gained becomes money",
+   "why": "The losers had paid it in, so it is there in full.",
+   "slot": 14,
+   "price": "59500000",
+   "vault": "2700000000",
+   "fees": "1201000",
+   "traders": [
+    {
+     "capital": "1000396287",
+     "gain": "0",
+     "position": "0"
+    },
+    {
+     "capital": "1498402713",
+     "gain": "0",
+     "position": "0"
+    }
+   ],
+   "book": [
+    {
+     "capital": "1000396287",
+     "gain": "0",
+     "position": "0"
+    },
+    {
+     "capital": "1498402713",
+     "gain": "0",
+     "position": "0"
+    }
+   ]
+  },
+  {
+   "what": "Everybody takes their money out",
+   "why": "Each gets exactly what the separate book says.",
+   "slot": 14,
+   "price": "59500000",
+   "vault": "1201000",
+   "fees": "1201000",
+   "traders": [
+    {
+     "capital": "0",
+     "gain": "0",
+     "position": "0"
+    },
+    {
+     "capital": "0",
+     "gain": "0",
+     "position": "0"
+    }
+   ],
+   "book": [
+    {
+     "capital": "0",
+     "gain": "0",
+     "position": "0"
+    },
+    {
+     "capital": "0",
+     "gain": "0",
+     "position": "0"
+    }
+   ]
+  }
+ ]
+}

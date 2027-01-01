@@ -36,6 +36,7 @@
   {"name": "Markets", "routes": [
    {"title": "Perps", "url": "https://crust.trade/perps", "file": "perps.html"},
    {"title": "Percolator", "url": "https://percolator.crust.trade/", "status": "devnet"},
+    {"title": "Terminal draft", "url": "https://crust.trade/percolator-terminal-preview.html", "file": "percolator-terminal-preview.html", "status": "preview"},
    {"title": "Swap", "url": "https://amm.crust.trade/", "file": "amm-swap.html", "status": "devnet"},
    {"title": "AMM research", "url": "https://amm.crust.trade/research", "file": "amm.html", "bar": false, "why_no_bar": "written by its own preview build"},
    {"title": "Launch app", "url": "https://launch.crust.trade/", "status": "devnet"},

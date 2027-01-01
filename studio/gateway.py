@@ -98,8 +98,8 @@ def client_key(headers, peer: str) -> str:
     return value[:64] or peer
 
 
-# The perps page also reads the status service, which sends numbers and takes nothing.
-STATUS_PAGES, STATUS_URL = frozenset({"/perps.html"}), "https://crust-stack-status-production.up.railway.app"
+# The perps page and the terminal preview also read the status service, which sends numbers and takes nothing.
+STATUS_PAGES, STATUS_URL = frozenset({"/perps.html", "/percolator-terminal-preview.html"}), "https://crust-stack-status-production.up.railway.app"
 HALL_OF_FAME_PAGES = frozenset({"/index.html", "/contributors.html"})
 
 

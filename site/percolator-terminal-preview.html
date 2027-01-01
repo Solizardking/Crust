@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#000000">
+<title>Percolator terminal (preview) | Crust</title>
+<link rel="stylesheet" href="/routes.css">
+<meta name="description" content="A read-only preview of a market terminal: a Devnet test market, its price age, a local market story, a simulated payment and the receipts behind them.">
+<link rel="canonical" href="https://crust.trade/percolator-terminal-preview.html">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/brand/favicon.svg">
+<link rel="stylesheet" href="/tokens.css">
+<link rel="stylesheet" href="/percolator-terminal-preview.css">
+<script src="/crust402.js" defer></script>
+<script src="/percolator-terminal-preview.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the terminal</a>
+<!-- routes: written by tools/site_routes.py -->
+<nav class="routes" aria-label="All Crust pages"><details><summary>All pages</summary><div class="routes-all">
+<div><b>Home</b><a href="https://crust.trade/">Home</a><a href="https://crust.trade/start">Start here</a><a href="https://crust.trade/brand.html">Brand</a></div>
+<div><b>Build</b><a href="https://studio.crust.trade/">Studio</a><a href="https://crust.trade/compiler.html">Playground</a><a href="https://crust.trade/program-library.html">Program library</a><a href="https://github.com/Solizardking/Crust/blob/main/docs/INDEX.md">Docs</a></div>
+<div><b>Verify</b><a href="https://crust.trade/proofs">Proof Passport Explorer</a><a href="https://crust.trade/mint">Passport cards <small>devnet</small></a><a href="https://crust.trade/evidence.html">Evidence</a><a href="https://crust.trade/research.html">Research library</a><a href="https://crust.trade/c">Crust-C</a><a href="https://crust.trade/anything">Crust Anything</a></div>
+<div><b>Agents</b><a href="https://crust.trade/mcp-portal.html">Agent tools (MCP)</a><a href="https://crust.trade/terminal">Terminal</a><a href="https://crust.trade/CRUST.md">Agent guide</a><a href="https://crust.trade/mcp2-portal-preview.html">MCP 2.0 draft <small>preview</small></a></div>
+<div><b>Markets</b><a href="https://crust.trade/perps">Perps</a><a href="https://percolator.crust.trade/">Percolator <small>devnet</small></a><a href="https://crust.trade/percolator-terminal-preview.html" aria-current="page">Terminal draft <small>preview</small></a><a href="https://amm.crust.trade/">Swap <small>devnet</small></a><a href="https://amm.crust.trade/research">AMM research</a><a href="https://launch.crust.trade/">Launch app <small>devnet</small></a><a href="https://crust.trade/launchpad">Launchpad example</a><a href="https://crust.trade/institutional.html">Institutional</a></div>
+<div><b>Network</b><a href="https://observer.crust.trade/">Observer</a><a href="https://crust.trade/devnet-programs.html">Devnet programs</a></div>
+<div><b>Performance</b><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://crust.trade/competition">Competition</a></div>
+<div><b>Community</b><a href="https://bounty.crust.trade/">Bounties</a><a href="https://crust.trade/contributors.html">Contributors</a><a href="https://github.com/Solizardking/Crust">GitHub</a></div>
+</div></details></nav>
+<!-- /routes -->
+<header class="top">
+  <a href="/" aria-label="Crust home"><img src="/brand/crust-logo.svg" alt="" width="97" height="18"></a>
+  <img src="/brand/crust-lobster.svg" alt="" width="30" height="32">
+  <h1>Percolator terminal</h1>
+  <span class="badge">Preview, read only</span>
+  <nav aria-label="Related pages"><a href="/perps">Perps</a><a href="https://amm.crust.trade/">Swap</a><a href="https://observer.crust.trade/">Observer</a><a href="/proofs">Passports</a><a href="https://benchmarks.crust.trade/">Benchmarks</a><a href="https://studio.crust.trade/">Studio</a><a href="/mcp-portal.html">MCP</a></nav>
+</header>
+<main id="main" tabindex="-1">
+  <dl class="strip" aria-label="State of the chosen market">
+    <div><dt>State</dt><dd id="s-state" class="dot" data-state="loading" role="status">Loading</dd></div>
+    <div><dt>Network</dt><dd id="s-network">–</dd></div>
+    <div><dt id="s-price-name">Price</dt><dd id="s-price">–</dd></div>
+    <div><dt>Age of the price</dt><dd id="s-age">–</dd></div>
+    <div><dt>Source</dt><dd id="s-source">–</dd></div>
+    <div><dt>Confidence</dt><dd id="s-confidence">–</dd></div>
+    <div><dt>Read at</dt><dd id="s-read">–</dd></div>
+  </dl>
+  <div class="grid">
+    <section class="markets" aria-labelledby="h-markets">
+      <h2 id="h-markets">Markets</h2>
+      <label class="search"><span class="sr">Search markets</span><input id="search" type="search" placeholder="Search" autocomplete="off" spellcheck="false"><kbd aria-hidden="true">/</kbd></label>
+      <div id="list" role="listbox" aria-label="Markets" tabindex="0"></div>
+      <p id="none" hidden>No market with that name.</p>
+    </section>
+    <section class="chart" aria-labelledby="h-chart">
+      <div class="head"><h2 id="h-chart">Chart</h2><div id="series" role="tablist" aria-label="What the chart shows"></div><div id="ranges" role="group" aria-label="Time range"></div><button id="as-table" type="button" aria-pressed="false">Table</button></div>
+      <p id="note"></p>
+      <div id="legend"></div>
+      <div id="plot" tabindex="0" role="img" aria-label="Chart"></div>
+      <div id="table" hidden></div>
+      <p id="reading" role="status"></p>
+    </section>
+    <section class="side" aria-label="Simulations">
+      <div role="tablist" aria-label="Simulations" id="side-tabs"><button role="tab" id="t-position" aria-controls="p-position">Position</button><button role="tab" id="t-pay" aria-controls="p-pay">Crust402</button></div>
+      <div role="tabpanel" id="p-position" aria-labelledby="t-position">
+        <p class="sim">Simulated. There is no order here.</p>
+        <fieldset><legend>Side</legend><label><input type="radio" name="side" value="1" checked>Buy</label><label><input type="radio" name="side" value="-1">Sell</label></fieldset>
+        <label class="field">Size, SOL<input id="size" inputmode="decimal" value="10" autocomplete="off"></label>
+        <label class="field">Made-up test dollars<input id="money" inputmode="decimal" value="1000" autocomplete="off"></label>
+        <dl class="rows"><div><dt>Price</dt><dd id="o-price">–</dd></div><div><dt>Value of the position</dt><dd id="o-value">–</dd></div><div><dt>Fee of this market</dt><dd id="o-fee">–</dd></div><div><dt>Left over</dt><dd id="o-left">–</dd></div></dl>
+        <p id="o-say" class="answer" role="status"></p>
+        <p class="fine">This test market wants money for the whole value of a position, so there is no leverage. Gains and losses come later, with each new price.</p>
+      </div>
+      <div role="tabpanel" id="p-pay" aria-labelledby="t-pay" hidden>
+        <p class="sim">Test only. No money, wallet or signature.</p>
+        <p class="fine">An agent wants a report. You allowed it one service, so much at once, and so much in all.</p>
+        <dl class="rows"><div><dt>Service</dt><dd>reports.test</dd></div><div><dt>Report</dt><dd id="q-thing">–</dd></div><div><dt>Price</dt><dd id="q-price">–</dd></div><div><dt>At most at once</dt><dd id="q-most">–</dd></div><div><dt>Permission left</dt><dd id="q-left">–</dd></div><div><dt>Payer has</dt><dd id="q-payer">–</dd></div></dl>
+        <label class="field">Pay, test units<input id="pay" inputmode="numeric" value="250" autocomplete="off"></label>
+        <div class="buttons"><button id="b-pay" type="button" class="primary">Simulate payment</button><button id="b-deliver" type="button">Ask for the report</button><button id="b-next" type="button">Next quote</button></div>
+        <p id="q-say" class="answer" role="status"></p>
+        <h3>Simulated receipts</h3><ul id="q-receipts"></ul>
+        <p class="fine">The same rules are proved for a <a href="https://github.com/Solizardking/Crust/pull/1442">model in Lean</a>. That is not a proof about a program, and nothing here is private.</p>
+      </div>
+    </section>
+    <section class="bottom" aria-label="Details">
+      <div role="tablist" aria-label="Details" id="bottom-tabs"><button role="tab" id="t-story" aria-controls="p-story">Market story</button><button role="tab" id="t-proof" aria-controls="p-proof">Receipts</button><button role="tab" id="t-activity" aria-controls="p-activity">Readings</button><button role="tab" id="t-operator" aria-controls="p-operator">Operator</button><button role="tab" id="t-settle" aria-controls="p-settle">Crust402</button><button role="tab" id="t-guide" aria-controls="p-guide">Guide</button></div>
+      <div role="tabpanel" id="p-story" aria-labelledby="t-story"></div>
+      <div role="tabpanel" id="p-proof" aria-labelledby="t-proof" hidden></div>
+      <div role="tabpanel" id="p-activity" aria-labelledby="t-activity" hidden></div>
+      <div role="tabpanel" id="p-operator" aria-labelledby="t-operator" hidden></div>
+      <div role="tabpanel" id="p-settle" aria-labelledby="t-settle" hidden></div>
+      <div role="tabpanel" id="p-guide" aria-labelledby="t-guide" hidden>
+        <ol>
+          <li><b>Pick a market.</b> Only one is a Crust market, and it is a Devnet test. The others are for comparison, or not there yet.</li>
+          <li><b>Look at the age of the price, not only at the price.</b> After 30 seconds the program refuses to trade.</li>
+          <li><b>Walk through the market story.</b> It ran in the exact program file that is on Devnet. Beside each number stands what a separate book expected.</li>
+          <li><b>Open a receipt.</b> It names the file, what was covered, and what was not.</li>
+          <li><b>Repeat it.</b> Each pull request has its commands. So far only the author ran them.</li>
+        </ol>
+        <h3>What is open</h3>
+        <div id="gates"></div>
+        <h3>More to read</h3>
+        <p class="links"><a href="https://percolator.crust.trade/">Percolator</a> <a href="/perps">Perps</a> <a href="https://amm.crust.trade/">Swap, Devnet</a> <a href="https://observer.crust.trade/">Observer</a> <a href="/proofs">Proof Passports</a> <a href="https://benchmarks.crust.trade/">Benchmarks</a> <a href="https://studio.crust.trade/">Studio</a> <a href="/mcp-portal.html">Agent tools</a></p>
+      </div>
+    </section>
+  </div>
+  <noscript><p class="noscript">This page needs JavaScript. The same facts are in the <a href="https://github.com/Solizardking/Crust/tree/main/research">research folder</a>.</p></noscript>
+</main>
+<footer><p>Research with test tokens. No wallet, no orders, no advice. Perpetual futures are very risky. Crust is not affiliated with Solana, Pyth, Chainlink, Imperial or upstream Percolator.</p></footer>
+</body>
+</html>
