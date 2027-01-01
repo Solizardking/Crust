@@ -33,6 +33,8 @@ ARTIFACTS = {
     "crust402-runs": ("payments", "research/crust402/receipt.json", "test only; simulator and Lean model compared, no payment"),
     "crust402-index": ("payments", "research/crust402/evidence.json", "test only; list of x402 evidence with what was not run"),
     "x402-release": ("payments", "native/receipts/x402-release.json", "recorded scoped release program proof and local replay; not deployed"),
+    "foundry-pay-once": ("payments", "evidence/foundry/pay_once/receipt.json", "test only; one program from source to bytes, rules, model and local replay, by its author; not audited"),
+    "crust402-workbench": ("payments", "evidence/foundry/crust402/workbench.json", "simulated invoice, payment and delivery; no network, no signature, no payment"),
 }
 COMPONENTS = ("verification", "perps", "amm", "validator", "lean-client", "agent-kit", "payments")
 

@@ -55,7 +55,7 @@ ALWAYS = [
     "That the program is safe, or that its rules are the ones you would want. A rule that nobody wrote is not checked.",
     "That it was audited. A proof answers one written question; an audit looks for the questions nobody wrote.",
 ]
-# What the 18 other files of the server's allowlist are: title, kind, network, and what they don't show.
+# What the 20 other files of the server's allowlist are: title, kind, network, and what they don't show.
 FILES = {
     "exact-canary-lean": ("Debit check, exact bytes in Lean", "bytes", None, "It models the instructions of this one 232-byte program, not all of sBPF."),
     "once-lean": ("Why a value is accepted once", "model", None, "That a compiled program has the two facts the theorem starts from."),
@@ -75,6 +75,8 @@ FILES = {
     "crust402-runs": ("Crust402 simulator against Lean, test only", "measurement", "local", "A payment. Every name and amount in it is made up."),
     "crust402-index": ("Crust402 list of evidence, test only", "design", None, "It's a list. It names what was not run, and it proves nothing by itself."),
     "x402-release": ("x402 escrow release, exact bytes", "bytes", "local", "That it's deployed or audited, or that the other four escrow instructions exist as programs."),
+    "foundry-pay-once": ("Pay each invoice once, all steps", "runtime", "local", "That the compiled bytes do what the Lean model says. They were only compared, on 1,200 calls."),
+    "crust402-workbench": ("Crust402 invoice and delivery, simulated", "measurement", "local", "A payment. Every name and amount in it is made up, and nobody signed."),
 }
 # Catalog records whose own words say which kind of proof they hold. The tests hold these lists to those words.
 LEAN = {"EV-0001", "EV-0012", "EV-0018", "EV-0022", "EV-0023", "EV-0034", "EV-0035", "EV-0036"}
@@ -334,6 +336,10 @@ def from_files(book):
             elf, size = data["binary"]["sha256"], data["binary"]["bytes"]
             if (release["elf_sha256"], release["result"]["status"]) != (elf, "proved"):
                 raise ValueError(f"{path}: the proof is about other bytes")
+        steps = data["steps"] if schema == "crust/foundry-receipt/draft-1" else None
+        if steps:
+            elf, size = steps["build"]["elf_sha256"], steps["build"]["elf_bytes"]
+            kernel = ("recorded", f"The author's receipt: Lean accepted {len(steps['lean']['theorems'])} theorems about a model that a person wrote.")
         yield passport(
             "file", key, title, kind, {"verification": "Compiler", "perps": "Percolator", "amm": "AMM", "validator": "Validator",
                                        "lean-client": "Client", "agent-kit": "Agent Kit", "payments": "Payments"}[track],
@@ -343,6 +349,7 @@ def from_files(book):
                    ("unknown", f"It says {schema}. This build has no strict reader for that."),
                    hash_match=HASHED, kernel_checked_model=kernel,
                    executable_checked=("recorded", f"The author's receipt: {release['solver']} proved these bytes against the rules on {release['result']['paths']} paths.") if release else
+                   ("recorded", f"The author's receipt: {steps['rules']['proved']} of {steps['rules']['stated']} written rules proved by {steps['rules']['checker']}.") if steps else
                    ("not_applicable", "It proves nothing about compiled bytes.") if key != "exact-canary-lean" else
                    (kernel[0], "The file holds the program's bytes, and its theorems are about them."),
                    runtime_replayed=("recorded", "The receipt is from a local run.") if kind == "runtime" or release else
@@ -351,7 +358,7 @@ def from_files(book):
                    authenticated_state=consensus(row or has_chain)),
             [limit], network=row["cluster"] if row else network, deployment=row, as_of=data.get("date") or data.get("as_of") if has_chain or kind == "measurement" else None,
             artifact={"sha256": elf, "bytes": size, "kind": "Solana program (sBPF)"} if isinstance(elf, str) and SHA.fullmatch(elf) else None,
-            commands=["python3 research/crust402/crust402.py record"] if track == "payments" and lean else [f"lean {path}"] if lean else [f"sha256sum {path}"], tool={"lean": "4.36.0"} if lean else {}, runs=runs)
+            commands=["python3 research/foundry/golden.py check evidence/foundry/pay_once"] if steps else ["python3 research/crust402/crust402.py record"] if track == "payments" and lean else [f"lean {path}"] if lean else [f"sha256sum {path}"], tool={"lean": "4.36.0"} if lean else {}, runs=runs)
 
 
 def from_catalog(book):

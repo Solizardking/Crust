@@ -144,6 +144,27 @@ class WorkbenchTests(unittest.TestCase):
         self.assertEqual([i["stage"] for i in receipt["invoices"]], [workbench.S.DELIVERED, workbench.S.RELEASED, workbench.S.WAITING])
 
 
+class AgentTests(unittest.TestCase):
+    """The same files through the read-only tools that agents already have."""
+
+    def ask(self, tool, **arguments):
+        from studio import hub
+        status, out = hub.mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call", "params": {"name": tool, "arguments": arguments}}, client="foundry-test")
+        self.assertEqual(status, 200)
+        return out
+
+    def test_an_agent_finds_the_receipts_and_checks_their_hashes(self):
+        for name, file in (("foundry-pay-once", KIT / "receipt.json"), ("crust402-workbench", LAB / "workbench.json")):
+            said = self.ask("crust_artifact_integrity", artifact_id=name, sha256=sha(file.read_bytes()))["result"]["structuredContent"]
+            self.assertTrue(said["read_only"])
+            self.assertEqual((said["status"], said["artifact"]["bytes"], said["artifact"]["checked_proof"]), ("digest_match", file.stat().st_size, False))
+            self.assertEqual(self.ask("crust_artifact_integrity", artifact_id=name, sha256="0" * 64)["result"]["structuredContent"]["status"], "digest_mismatch")
+
+    def test_an_unknown_id_is_an_error_and_not_an_answer(self):
+        out = self.ask("crust_artifact_integrity", artifact_id="foundry-pay-twice", sha256="0" * 64)
+        self.assertTrue(out.get("error") or out["result"]["isError"], out)
+
+
 class PageTests(unittest.TestCase):
     def test_every_file_has_the_hash_of_the_index(self):
         index = foundry.index()

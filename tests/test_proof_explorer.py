@@ -251,7 +251,7 @@ class Receipts(unittest.TestCase):
 
     def test_every_offered_file_arrives_with_its_hash(self):
         offered = {e["sha256"]: e["bytes"] for p in DATA["passports"] for e in p["evidence"] if e["served"]}
-        self.assertEqual(len(offered), 46)
+        self.assertEqual(len(offered), 48)
         offered.update({p["replay"]["review_sha256"]: p["replay"]["bytes"] for p in DATA["passports"] if p["replay"]})
         self.assertEqual(set(offered), set(proof_passports.listed()))
         for digest, size in offered.items():

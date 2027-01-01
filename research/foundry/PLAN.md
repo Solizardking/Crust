@@ -26,6 +26,10 @@ Nothing here is a second compiler, prover, registry or passport.
 | F3 | Somebody else repeats it, on Linux x86-64 and a Mac with ARM64 | **not run** | their system, commit and output |
 | F4 | Release | **blocked** by F3 and everything below | |
 
+**One known failure.** `tests/test_studio_prove.py` wants a link on a page for each program in Studio. Draft #1454 adds twelve
+programs to Studio without such links, so this test fails there and on everything above it. It passes on #1453. We did not
+change that draft, because somebody else works on it.
+
 ## Other tracks
 
 | Track | Here | Not here |
