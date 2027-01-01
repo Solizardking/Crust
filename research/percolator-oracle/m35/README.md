@@ -106,7 +106,7 @@ Looked at on January 1, 2027. Nothing was taken over, and no pin was changed.
 |---|---|
 | [percolator](https://github.com/aeyakovenko/percolator) `afdadeca`, Apache-2.0 | The two functions modelled here, `scaled_adl_delta_fast` and `f_snap_after_settlement`, are letter for letter those of our pin `7a712baa` |
 | [percolator-lean](https://github.com/aeyakovenko/percolator-lean) `dcb141e0` | The newest commit changes only the script that starts certificate runs. It keeps two runs apart. It says nothing new about a program |
-| Its two smallest programs compiled here | Not finished yet. This line will be completed |
+| Its nine programs compiled here, with the flags of its own script | 9 of 9 have the size and SHA-256 that it publishes. Its largest, `percolator.so`: 260,608 bytes, `1c5840cd5428…`. One x86-64 machine. The same bytes, not a proof of them |
 | Its certificates with a kernel proof | NOT RUN. Its script wants 150 GB of free memory, and this machine has 15 GB |
 | [lean-svm](https://github.com/aeyakovenko/lean-svm) `0fd3e08e` | Newer than the version that percolator-lean uses (`7f545795`). Work on comparing meanings, not used here |
 
