@@ -1,6 +1,6 @@
 {
   "schema": "crust/contributor-directory/v1",
-  "snapshot": "2026-12-31T06:07:18Z",
+  "snapshot": "2027-01-01T04:26:26Z",
   "contributors": [
     {
       "github": "0sumTX",
@@ -1224,9 +1224,11 @@
           "slot_id": "PO-READY-01",
           "title": "Independent Devnet readiness dossier",
           "issue": "https://github.com/Solizardking/Crust/issues/1203",
-          "status": "active",
+          "status": "accepted",
           "reward_sol": 0.25,
           "references": [
+            "https://github.com/Solizardking/Crust/pull/1333",
+            "https://github.com/Solizardking/Crust/pull/1333#issuecomment-8273006826",
             "https://github.com/Solizardking/Crust/issues/1203#issuecomment-8239871910"
           ]
         }
