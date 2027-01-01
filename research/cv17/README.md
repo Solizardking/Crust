@@ -56,6 +56,8 @@ So the number that runs has not changed. Without the accounts' data none of thes
 
 lean-svm has a model of the same two calls in Lean. It refuses the same addresses in the input and at odd places. There is one difference: at address 0 it returns 1, while Agave 4.5.2 stops the program. This bank does what Agave does.
 
+`sol_keccak256` and `sol_sha512` run in a bank of their own: [HASH-CALLS.md](HASH-CALLS.md).
+
 ## Program files
 
 `sbpf.load` refused every v3 file that the platform tools link, because they have one more, empty program header. The loader of solana-sbpf 0.27.0 reads only the first one or two headers and ignores later ones and the file type. `load` now does the same, and nothing else changed. `loader_reference.py` compares the two on 34,893 files, one of them the real 1,354,568-byte Percolator program and most of them with changed headers: **no difference**, 14,865 accepted and 20,028 refused. The unit tests and Agave comparisons of CV-16 still pass.
