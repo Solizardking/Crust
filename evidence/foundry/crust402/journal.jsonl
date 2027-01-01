@@ -1,0 +1,12 @@
+{"after":"","answer":0,"event":["reserve",{"amount":250000000,"asset":0,"id":1,"last_height":11,"network":0,"payer":1,"resource":2188257927733089066,"service":2,"transfer":8652044552264727477}],"n":0}
+{"after":"101a2d27764f440e2a609082031c4acf11f07e43c9c82c059bc98384a0818c5a","answer":15,"event":["deliver",1],"n":1}
+{"after":"e63696079144517ec42c4a4e08b6927234b314600f09106e77597810b59a7bb2","answer":0,"event":["look",{"amount":250000000,"asset":0,"failed":false,"final":true,"network":0,"payer":1,"service":2,"transfer":8652044552264727477}],"n":2}
+{"after":"bd3f9c19ffe50e54695af6f80fc37b7784e3e56d5c623df53d4a5d24b72ac4ef","answer":0,"event":["deliver",1],"n":3}
+{"after":"bb2b358e09bacf0de70bbe8c32ba43c38ca42c644aaaa062d57b90f26932d212","answer":14,"event":["deliver",1],"n":4}
+{"after":"477bcc97e5eff10f77e69798caa546aad8db9a75d956d9d795b0061caa58a6fc","answer":0,"event":["reserve",{"amount":250000000,"asset":0,"id":2,"last_height":8,"network":0,"payer":1,"resource":2188257927733089066,"service":2,"transfer":13580938711409431592}],"n":5}
+{"after":"9e451c0ebcd8ee72df49261b047a95c438e0f25bd74a1d8f3a06ca37d04122b3","answer":10,"event":["look",{"amount":250000000,"asset":0,"failed":false,"final":true,"network":0,"payer":1,"service":2,"transfer":8652044552264727477}],"n":6}
+{"after":"01f46013ae8959b5744428377d903888f35c258a84fc0e1dc097e5bb13b73378","answer":13,"event":["absent",0,2,5],"n":7}
+{"after":"4a9c4e1738a06ce154a42597fe45a8103de6e34b9226170e1e34c359adebc5e8","answer":0,"event":["absent",0,2,9],"n":8}
+{"after":"aecb5874dda4f69057074c25fdd38f0bc9f1b3e362cdfb3093ab3b9808ac6d49","answer":0,"event":["reserve",{"amount":500000000,"asset":0,"id":3,"last_height":19,"network":0,"payer":1,"resource":2188257927733089066,"service":2,"transfer":4645951581032968390}],"n":9}
+{"after":"acb934f4b4669e4bce08a0295133ed377d0de54c4a820c5b14e48608a75cc803","answer":11,"event":["look",{"amount":250000000,"asset":0,"failed":false,"final":true,"network":0,"payer":1,"service":2,"transfer":8184381639202830011}],"n":10}
+{"after":"35921201efe191b61719fa9af6af86c848fdaf3396b19c6d10a0d786014b47a1","answer":15,"event":["deliver",3],"n":11}

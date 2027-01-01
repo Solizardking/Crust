@@ -1,0 +1,159 @@
+{
+ "schema": "crust/crust402-workbench/draft-1",
+ "label": "SIMULATED",
+ "network": "NOT RUN. A local test bank in memory",
+ "signatures": "NOT RUN. Nobody signed",
+ "security_review": "NOT AUDITED",
+ "story": [
+  {
+   "step": "invoice",
+   "says": "Cem asks Ben for 0.25 test SOL",
+   "answer": "done",
+   "ok": true
+  },
+  {
+   "step": "delivery",
+   "says": "Ben wants the goods before he paid",
+   "answer": "not paid yet, or released",
+   "ok": false
+  },
+  {
+   "step": "payment",
+   "says": "The program pays it in the local bank, for 5,581 compute units",
+   "answer": "done",
+   "ok": true,
+   "error": null
+  },
+  {
+   "step": "evidence",
+   "says": "Cem looks at his own balance and at the transaction",
+   "answer": "done",
+   "ok": true
+  },
+  {
+   "step": "delivery",
+   "says": "The goods are handed over",
+   "answer": "done",
+   "ok": true
+  },
+  {
+   "step": "delivery",
+   "says": "Ben asks for them again",
+   "answer": "already delivered",
+   "ok": false
+  },
+  {
+   "step": "payment",
+   "says": "The same invoice is paid again by mistake. The program refuses",
+   "answer": "done",
+   "ok": true,
+   "error": "InstructionError(0, Custom(5))"
+  },
+  {
+   "step": "invoice",
+   "says": "A second invoice",
+   "answer": "done",
+   "ok": true
+  },
+  {
+   "step": "evidence",
+   "says": "Cem shows the first payment for it",
+   "answer": "this invoice is closed or already paid",
+   "ok": false
+  },
+  {
+   "step": "evidence",
+   "says": "Nothing has come yet, but it still can",
+   "answer": "the transaction can still arrive",
+   "ok": false
+  },
+  {
+   "step": "evidence",
+   "says": "Nothing came, and now it cannot any more",
+   "answer": "done",
+   "ok": true
+  },
+  {
+   "step": "invoice",
+   "says": "A third invoice, for 0.5",
+   "answer": "done",
+   "ok": true
+  },
+  {
+   "step": "evidence",
+   "says": "Ben's transaction pays 0.25 only, so it is another transaction",
+   "answer": "no such invoice",
+   "ok": false
+  },
+  {
+   "step": "delivery",
+   "says": "Cem keeps the goods",
+   "answer": "not paid yet, or released",
+   "ok": false
+  }
+ ],
+ "invoices": [
+  {
+   "id": 1,
+   "amount": 250000000,
+   "stage": "delivered",
+   "says": "paid and handed over"
+  },
+  {
+   "id": 2,
+   "amount": 250000000,
+   "stage": "released",
+   "says": "never paid, and its money is free again"
+  },
+  {
+   "id": 3,
+   "amount": 500000000,
+   "stage": "waiting",
+   "says": "waiting for its payment"
+  }
+ ],
+ "books": {
+  "permission": 3000000000,
+  "left": 2250000000,
+  "paid_says_the_program": 500000000,
+  "handed_over_or_settled": 250000000,
+  "paid_but_for_no_invoice": 250000000
+ },
+ "journal": {
+  "sha256": "5300e11dd945c2571ffa5c58288d3b2dc6cf579e0190ec7b3951a9fdb0ea76f6",
+  "events": 12,
+  "same_after_a_restart": true,
+  "after_a_power_cut": "NOT RUN"
+ },
+ "sdk": {
+  "instructions_compared": 15,
+  "different": 0,
+  "languages": [
+   "Python",
+   "TypeScript"
+  ]
+ },
+ "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+ "files": {
+  "program": {
+   "file": "examples/programs/pay_once.crust",
+   "sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233"
+  },
+  "rules for the delivery": {
+   "file": "research/crust402/settlement/Settlement.lean",
+   "sha256": "d847ec8d7d8d32a145853edf2ffb8b4daa4dee616f066cd670ed5bea8b6aea7c"
+  },
+  "rules in Python": {
+   "file": "research/crust402/settlement/settlement.py",
+   "sha256": "92ed32c167e156f8307586a5519f5c9292907fc0e08ef024aa3e7baa9ca26763"
+  },
+  "workbench": {
+   "file": "research/foundry/workbench.py",
+   "sha256": "71bc213de24529b20547a6f54149de4e644b8e81868ae37d208ad3de4ec96919"
+  },
+  "bank": {
+   "file": "research/foundry/bank.py",
+   "sha256": "128e622bd6ccb96075351b3bae1e1f76f7fa617bbc9aa979a911d06655321dc5"
+  }
+ }
+}

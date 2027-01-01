@@ -1,0 +1,207 @@
+{
+ "schema": "crust/foundry-receipt/draft-1",
+ "program": "pay_once",
+ "label": "LOCAL, TEST ONLY",
+ "steps": {
+  "source": {
+   "status": "checked",
+   "file": "examples/programs/pay_once.crust",
+   "sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+   "bytes": 935,
+   "license": "Apache-2.0",
+   "origin": "written for Crust"
+  },
+  "build": {
+   "status": "checked",
+   "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+   "elf_bytes": 8584,
+   "same_bytes_twice": true,
+   "compiler_sha256": {
+    "compiler/program.py": "69e9fab0227ee7d5dce080c7bf809461468dae4734c663055f31ce1e2cd4db64",
+    "compiler/program_sbpf.py": "10efb2f44547da3d0525663759ec9f2be27adf1db00f6ff7cd24a2304351ef0e"
+   }
+  },
+  "rules": {
+   "status": "checked",
+   "checker": "Z3 5.5.0, on the compiled bytes",
+   "proved": 7,
+   "stated": 7,
+   "paths": 232,
+   "rules": [
+    {
+     "instruction": "open",
+     "rule": "ensure fund.paid == 0"
+    },
+    {
+     "instruction": "deposit",
+     "rule": "ensure fund.paid == old(fund.paid)"
+    },
+    {
+     "instruction": "deposit",
+     "rule": "always owner == old(owner) (fund: Fund)"
+    },
+    {
+     "instruction": "pay",
+     "rule": "ensure to.lamports == old(to.lamports) + amount"
+    },
+    {
+     "instruction": "pay",
+     "rule": "ensure fund.paid == old(fund.paid) + amount"
+    },
+    {
+     "instruction": "pay",
+     "rule": "always owner == old(owner) (fund: Fund)"
+    },
+    {
+     "instruction": "pay",
+     "rule": "once invoice per fund"
+    }
+   ],
+   "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit.",
+    "A 'once' rule kept by 'mark' holds for good: Solana keeps an account that is rent-exempt, and only this program could change one it owns."
+   ]
+  },
+  "lean": {
+   "status": "checked",
+   "checker": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "files": {
+    "lean/Once.lean": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612",
+    "research/foundry/PayOnce.lean": "3607878486e1e2ef7117e61823e820ebf8a64c1f13360f49121c476303ec2106"
+   },
+   "theorems": {
+    "no_invoice_twice": [
+     "Quot.sound",
+     "propext"
+    ],
+    "paid_is_the_sum": [
+     "Quot.sound",
+     "propext"
+    ],
+    "nothing_is_lost": [
+     "Quot.sound",
+     "propext"
+    ],
+    "only_the_owner_pays": [
+     "Quot.sound",
+     "propext"
+    ],
+    "refusal_changes_nothing": [
+     "propext"
+    ],
+    "owner_stays": [
+     "propext"
+    ],
+    "a_paid_invoice_is_refused": [
+     "Quot.sound",
+     "propext"
+    ],
+    "the_story": []
+   },
+   "about": "a model that was written by hand from the source, and the general fact that a mark is used once. No theorem here is about the compiled bytes"
+  },
+  "model": {
+   "status": "checked",
+   "compared": "after each call the reason, the fund, the wallets of those who take part, and the invoice's mark",
+   "calls": 1200,
+   "different": 0,
+   "reasons": {
+    "done": {
+     "calls": 494,
+     "codes_of_the_program": []
+    },
+    "the accounts or a signature are wrong, or the fund is open or closed when it should not be": {
+     "calls": 94,
+     "codes_of_the_program": [
+      1,
+      3
+     ]
+    },
+    "the payer and the receiver are the same": {
+     "calls": 74,
+     "codes_of_the_program": [
+      3
+     ]
+    },
+    "not the owner": {
+     "calls": 48,
+     "codes_of_the_program": [
+      6000
+     ]
+    },
+    "an amount of nothing": {
+     "calls": 75,
+     "codes_of_the_program": [
+      6001
+     ]
+    },
+    "this invoice was paid before": {
+     "calls": 100,
+     "codes_of_the_program": [
+      5
+     ]
+    },
+    "more than the fund can spend": {
+     "calls": 270,
+     "codes_of_the_program": [
+      4
+     ]
+    },
+    "the wallet does not have enough": {
+     "calls": 45,
+     "codes_of_the_program": [
+      4
+     ]
+    }
+   },
+   "reasons_never_seen": [
+    "the sum does not fit in 64 bits"
+   ]
+  },
+  "crust_bank": {
+   "status": "checked",
+   "engine": "the Crust bank (research/cv16 and cv17, with Assign from research/foundry/bank.py)",
+   "calls": 1200,
+   "taken": 494,
+   "refused": 706,
+   "blocks": 40,
+   "corpus_sha256": "dc6c07476c5ea0bb67322df46c38a4a97f5bcb51ce8046a9958fdbc757d4a6c1",
+   "facts_sha256": "6f1871846096fcdea9889e02ad2aadf71c5df6cfb841927917022d826eb2fc2a"
+  },
+  "agave": {
+   "status": "checked",
+   "engine": "the bank of Agave 4.5.2, in research/cv14/m4/agave",
+   "calls": 1200,
+   "accounts_compared": 4204,
+   "different": 0,
+   "facts_sha256": "6f1871846096fcdea9889e02ad2aadf71c5df6cfb841927917022d826eb2fc2a",
+   "compared": "error, fee, compute units, every account after each block, and the sum of all lamports. Signatures are not checked"
+  },
+  "second_person": {
+   "status": "not_run",
+   "why": "nobody else has repeated this yet"
+  }
+ },
+ "files": {
+  "research/foundry/golden.py": "8d9b4bc35d6c875bf8a7560cc6b137474f3da04c31c5595888bccff38488227a",
+  "research/foundry/bank.py": "128e622bd6ccb96075351b3bae1e1f76f7fa617bbc9aa979a911d06655321dc5",
+  "research/foundry/PayOnce.lean": "3607878486e1e2ef7117e61823e820ebf8a64c1f13360f49121c476303ec2106",
+  "research/foundry/Replay.lean": "c2636da74270c30ae394241256b8af762cbaa5a3bc2e4c70f51d4c8d9d58b963"
+ },
+ "not_proved": [
+  "that the compiled bytes do what the Lean model says. They were only compared, on these calls",
+  "that Z3 is right. Its answers are not checked by Lean",
+  "anything about a network, a signature, or the person who holds the owner's key"
+ ],
+ "not_run": [
+  "ARM64",
+  "hosted CI",
+  "a deployment",
+  "a security review"
+ ]
+}

@@ -504,6 +504,9 @@ class LocalHandler(BaseHTTPRequestHandler):
             return self._site_get(path, parse_qs(parsed_req.query))
         if site != "studio":
             return self._public_site(site, path)
+        if path == "/foundry" or path.startswith("/foundry/"):   # files of this repository only, like Studio's own pages
+            from studio import foundry
+            return self.reply(*foundry.respond(path, not self._public_mode() or bool(get_oauth_session(self._cookie("crust_gh_session")))))
         if path in hub.GET_ROUTES:
             try:
                 return self.json(200, hub.hub_get(path, parse_qs(parsed_req.query, keep_blank_values=True)))
