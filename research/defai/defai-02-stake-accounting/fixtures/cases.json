@@ -1,0 +1,415 @@
+{
+  "schema": "crust.defai02.stake_accounting.fixtures.v1",
+  "scope": "strictly_offline_fictional_unit_bookkeeping",
+  "supported_sequences": [
+    {
+      "id": "S01_standard_full_lifecycle",
+      "description": "Open -> Warmup -> Activate -> Exact Reward -> Cooldown(2) -> Withdraw",
+      "authority": "auth_alpha",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_alpha", "initial_units": 1000, "open_epoch": 10},
+        {"op": "begin_warmup", "signer": "auth_alpha", "epoch": 11},
+        {"op": "complete_activation", "signer": "auth_alpha", "epoch": 12},
+        {"op": "accrue_reward", "signer": "auth_alpha", "reward_budget": 100, "pool_total_units": 4000, "epoch": 13},
+        {"op": "begin_cooldown", "signer": "auth_alpha", "cooldown_epochs": 2, "epoch": 14},
+        {"op": "finalize_withdraw", "signer": "auth_alpha", "epoch": 16}
+      ],
+      "expected": {
+        "status": 4,
+        "next_epoch": 17,
+        "principal_deposited": 1000,
+        "active_units": 0,
+        "cooling_units": 0,
+        "withdrawn_units": 1025,
+        "slashed_units": 0,
+        "total_rewards_credited": 25,
+        "total_dust_retained": 75,
+        "total_reward_budget_seen": 100
+      }
+    },
+    {
+      "id": "S02_floor_rounding_dust_conservation",
+      "description": "Non-divisible pro-rata split (100 * 1 / 3 = 33 credit, 67 retained dust)",
+      "authority": "auth_beta",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_beta", "initial_units": 1, "open_epoch": 0},
+        {"op": "begin_warmup", "signer": "auth_beta", "epoch": 1},
+        {"op": "complete_activation", "signer": "auth_beta", "epoch": 2},
+        {"op": "accrue_reward", "signer": "auth_beta", "reward_budget": 100, "pool_total_units": 3, "epoch": 3}
+      ],
+      "expected": {
+        "status": 2,
+        "next_epoch": 4,
+        "principal_deposited": 1,
+        "active_units": 34,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 0,
+        "total_rewards_credited": 33,
+        "total_dust_retained": 67,
+        "total_reward_budget_seen": 100
+      }
+    },
+    {
+      "id": "S03_multi_epoch_compound_rewards_and_dust",
+      "description": "Three consecutive reward epochs verifying compounding + cumulative dust conservation",
+      "authority": "auth_gamma",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_gamma", "initial_units": 1000, "open_epoch": 5},
+        {"op": "begin_warmup", "signer": "auth_gamma", "epoch": 6},
+        {"op": "complete_activation", "signer": "auth_gamma", "epoch": 7},
+        {"op": "accrue_reward", "signer": "auth_gamma", "reward_budget": 100, "pool_total_units": 3000, "epoch": 8},
+        {"op": "accrue_reward", "signer": "auth_gamma", "reward_budget": 100, "pool_total_units": 3033, "epoch": 9},
+        {"op": "accrue_reward", "signer": "auth_gamma", "reward_budget": 50, "pool_total_units": 3067, "epoch": 10}
+      ],
+      "expected": {
+        "status": 2,
+        "next_epoch": 11,
+        "principal_deposited": 1000,
+        "active_units": 1084,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 0,
+        "total_rewards_credited": 84,
+        "total_dust_retained": 166,
+        "total_reward_budget_seen": 250
+      }
+    },
+    {
+      "id": "S04_tiny_position_zero_credit_all_dust",
+      "description": "When floor(budget * active / pool) == 0, entire budget is retained as dust",
+      "authority": "auth_delta",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_delta", "initial_units": 1, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_delta", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_delta", "epoch": 3},
+        {"op": "accrue_reward", "signer": "auth_delta", "reward_budget": 5, "pool_total_units": 100, "epoch": 4}
+      ],
+      "expected": {
+        "status": 2,
+        "next_epoch": 5,
+        "principal_deposited": 1,
+        "active_units": 1,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 0,
+        "total_rewards_credited": 0,
+        "total_dust_retained": 5,
+        "total_reward_budget_seen": 5
+      }
+    },
+    {
+      "id": "S05_sole_staker_100pct_reward_zero_dust",
+      "description": "pool_total_units == active_units yields 100% reward credit and 0 dust",
+      "authority": "auth_eps",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_eps", "initial_units": 7777, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_eps", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_eps", "epoch": 3},
+        {"op": "accrue_reward", "signer": "auth_eps", "reward_budget": 1234, "pool_total_units": 7777, "epoch": 4}
+      ],
+      "expected": {
+        "status": 2,
+        "next_epoch": 5,
+        "principal_deposited": 7777,
+        "active_units": 9011,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 0,
+        "total_rewards_credited": 1234,
+        "total_dust_retained": 0,
+        "total_reward_budget_seen": 1234
+      }
+    },
+    {
+      "id": "S06_wide_128bit_muldiv_no_intermediate_overflow",
+      "description": "Large u64 inputs whose product exceeds 2^64-1 but whose muldiv quotient fits in u64",
+      "authority": "auth_wide",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_wide", "initial_units": 1000000000000, "open_epoch": 100},
+        {"op": "begin_warmup", "signer": "auth_wide", "epoch": 101},
+        {"op": "complete_activation", "signer": "auth_wide", "epoch": 102},
+        {"op": "accrue_reward", "signer": "auth_wide", "reward_budget": 900000000000000, "pool_total_units": 3000000000000, "epoch": 103}
+      ],
+      "expected": {
+        "status": 2,
+        "next_epoch": 104,
+        "principal_deposited": 1000000000000,
+        "active_units": 301000000000000,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 0,
+        "total_rewards_credited": 300000000000000,
+        "total_dust_retained": 600000000000000,
+        "total_reward_budget_seen": 900000000000000
+      }
+    },
+    {
+      "id": "S07_partial_slash_then_reward_then_withdraw",
+      "description": "Active stake slashed 250 bps (2.5%), earns reward on reduced active balance, cools down and withdraws",
+      "authority": "auth_slash",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_slash", "initial_units": 10000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_slash", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_slash", "epoch": 3},
+        {"op": "record_slash", "signer": "auth_slash", "slash_bps": 250, "epoch": 4},
+        {"op": "accrue_reward", "signer": "auth_slash", "reward_budget": 1000, "pool_total_units": 19500, "epoch": 5},
+        {"op": "begin_cooldown", "signer": "auth_slash", "cooldown_epochs": 1, "epoch": 6},
+        {"op": "finalize_withdraw", "signer": "auth_slash", "epoch": 7}
+      ],
+      "expected": {
+        "status": 4,
+        "next_epoch": 8,
+        "principal_deposited": 10000,
+        "active_units": 0,
+        "cooling_units": 0,
+        "withdrawn_units": 10250,
+        "slashed_units": 250,
+        "total_rewards_credited": 500,
+        "total_dust_retained": 500,
+        "total_reward_budget_seen": 1000
+      }
+    },
+    {
+      "id": "S08_full_100pct_slash_then_zero_withdraw",
+      "description": "10000 bps full slash zeros active_units while preserving exact conservation into withdrawn state",
+      "authority": "auth_fullslash",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_fullslash", "initial_units": 5000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_fullslash", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_fullslash", "epoch": 3},
+        {"op": "record_slash", "signer": "auth_fullslash", "slash_bps": 10000, "epoch": 4},
+        {"op": "begin_cooldown", "signer": "auth_fullslash", "cooldown_epochs": 1, "epoch": 5},
+        {"op": "finalize_withdraw", "signer": "auth_fullslash", "epoch": 6}
+      ],
+      "expected": {
+        "status": 4,
+        "next_epoch": 7,
+        "principal_deposited": 5000,
+        "active_units": 0,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 5000,
+        "total_rewards_credited": 0,
+        "total_dust_retained": 0,
+        "total_reward_budget_seen": 0
+      }
+    },
+    {
+      "id": "S09_epoch_skipping_and_max_cooldown_10",
+      "description": "Non-adjacent increasing epochs and maximum 10-epoch cooldown boundary",
+      "authority": "auth_skip",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_skip", "initial_units": 250, "open_epoch": 10},
+        {"op": "begin_warmup", "signer": "auth_skip", "epoch": 25},
+        {"op": "complete_activation", "signer": "auth_skip", "epoch": 40},
+        {"op": "begin_cooldown", "signer": "auth_skip", "cooldown_epochs": 10, "epoch": 50},
+        {"op": "finalize_withdraw", "signer": "auth_skip", "epoch": 60}
+      ],
+      "expected": {
+        "status": 4,
+        "next_epoch": 61,
+        "principal_deposited": 250,
+        "active_units": 0,
+        "cooling_units": 0,
+        "withdrawn_units": 250,
+        "slashed_units": 0,
+        "total_rewards_credited": 0,
+        "total_dust_retained": 0,
+        "total_reward_budget_seen": 0
+      }
+    },
+    {
+      "id": "S10_non_exact_slash_floor_rounding",
+      "description": "Slash floor rounding: floor(999 * 333 / 10000) = 33 slashed, 966 remaining",
+      "authority": "auth_sfloor",
+      "steps": [
+        {"op": "open_ledger", "signer": "auth_sfloor", "initial_units": 999, "open_epoch": 0},
+        {"op": "begin_warmup", "signer": "auth_sfloor", "epoch": 1},
+        {"op": "complete_activation", "signer": "auth_sfloor", "epoch": 2},
+        {"op": "record_slash", "signer": "auth_sfloor", "slash_bps": 333, "epoch": 3}
+      ],
+      "expected": {
+        "status": 2,
+        "next_epoch": 4,
+        "principal_deposited": 999,
+        "active_units": 966,
+        "cooling_units": 0,
+        "withdrawn_units": 0,
+        "slashed_units": 33,
+        "total_rewards_credited": 0,
+        "total_dust_retained": 0,
+        "total_reward_budget_seen": 0
+      }
+    }
+  ],
+  "unsupported_refusals": [
+    {
+      "id": "R01_zero_initial_units",
+      "setup": [],
+      "rejected_step": {"op": "open_ledger", "signer": "auth_a", "initial_units": 0, "open_epoch": 1},
+      "expected_error": "ZERO_INITIAL_UNITS"
+    },
+    {
+      "id": "R02_unauthorized_signer_warmup",
+      "setup": [{"op": "open_ledger", "signer": "auth_a", "initial_units": 100, "open_epoch": 1}],
+      "rejected_step": {"op": "begin_warmup", "signer": "attacker_x", "epoch": 2},
+      "expected_error": "UNAUTHORIZED_SIGNER"
+    },
+    {
+      "id": "R03_replayed_same_epoch_warmup",
+      "setup": [{"op": "open_ledger", "signer": "auth_a", "initial_units": 100, "open_epoch": 5}],
+      "rejected_step": {"op": "begin_warmup", "signer": "auth_a", "epoch": 5},
+      "expected_error": "STALE_OR_REPLAYED_EPOCH"
+    },
+    {
+      "id": "R04_skip_warmup_directly_to_active",
+      "setup": [{"op": "open_ledger", "signer": "auth_a", "initial_units": 100, "open_epoch": 1}],
+      "rejected_step": {"op": "complete_activation", "signer": "auth_a", "epoch": 2},
+      "expected_error": "INVALID_STATUS"
+    },
+    {
+      "id": "R05_reward_during_warmup_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 100, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2}
+      ],
+      "rejected_step": {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 10, "pool_total_units": 100, "epoch": 3},
+      "expected_error": "INVALID_STATUS"
+    },
+    {
+      "id": "R06_reward_pool_smaller_than_active",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 500, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 50, "pool_total_units": 499, "epoch": 4},
+      "expected_error": "POOL_BELOW_ACTIVE"
+    },
+    {
+      "id": "R07_reward_zero_pool_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 500, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 50, "pool_total_units": 0, "epoch": 4},
+      "expected_error": "POOL_BELOW_ACTIVE"
+    },
+    {
+      "id": "R08_reward_zero_budget_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 500, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 0, "pool_total_units": 500, "epoch": 4},
+      "expected_error": "ZERO_REWARD_BUDGET"
+    },
+    {
+      "id": "R09_replayed_epoch_second_reward",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 500, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3},
+        {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 20, "pool_total_units": 500, "epoch": 4}
+      ],
+      "rejected_step": {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 20, "pool_total_units": 520, "epoch": 4},
+      "expected_error": "STALE_OR_REPLAYED_EPOCH"
+    },
+    {
+      "id": "R10_slash_zero_bps_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "record_slash", "signer": "auth_a", "slash_bps": 0, "epoch": 4},
+      "expected_error": "INVALID_SLASH_BPS"
+    },
+    {
+      "id": "R11_slash_over_10000_bps_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "record_slash", "signer": "auth_a", "slash_bps": 10001, "epoch": 4},
+      "expected_error": "INVALID_SLASH_BPS"
+    },
+    {
+      "id": "R12_slash_rounds_to_zero_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 5, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "record_slash", "signer": "auth_a", "slash_bps": 1, "epoch": 4},
+      "expected_error": "ZERO_SLASH_PENALTY"
+    },
+    {
+      "id": "R13_cooldown_zero_epochs_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "begin_cooldown", "signer": "auth_a", "cooldown_epochs": 0, "epoch": 4},
+      "expected_error": "INVALID_COOLDOWN_EPOCHS"
+    },
+    {
+      "id": "R14_cooldown_over_max_10_refused",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "begin_cooldown", "signer": "auth_a", "cooldown_epochs": 11, "epoch": 4},
+      "expected_error": "INVALID_COOLDOWN_EPOCHS"
+    },
+    {
+      "id": "R15_premature_withdraw_before_cooldown_end",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3},
+        {"op": "begin_cooldown", "signer": "auth_a", "cooldown_epochs": 3, "epoch": 4}
+      ],
+      "rejected_step": {"op": "finalize_withdraw", "signer": "auth_a", "epoch": 6},
+      "expected_error": "COOLDOWN_NOT_ELAPSED"
+    },
+    {
+      "id": "R16_withdraw_from_active_without_cooldown",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "finalize_withdraw", "signer": "auth_a", "epoch": 4},
+      "expected_error": "INVALID_STATUS"
+    },
+    {
+      "id": "R17_double_withdraw_after_closed",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 1000, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3},
+        {"op": "begin_cooldown", "signer": "auth_a", "cooldown_epochs": 1, "epoch": 4},
+        {"op": "finalize_withdraw", "signer": "auth_a", "epoch": 5}
+      ],
+      "rejected_step": {"op": "finalize_withdraw", "signer": "auth_a", "epoch": 6},
+      "expected_error": "INVALID_STATUS"
+    },
+    {
+      "id": "R18_u64_overflow_rejected",
+      "setup": [
+        {"op": "open_ledger", "signer": "auth_a", "initial_units": 18446744073709551610, "open_epoch": 1},
+        {"op": "begin_warmup", "signer": "auth_a", "epoch": 2},
+        {"op": "complete_activation", "signer": "auth_a", "epoch": 3}
+      ],
+      "rejected_step": {"op": "accrue_reward", "signer": "auth_a", "reward_budget": 100, "pool_total_units": 18446744073709551610, "epoch": 4},
+      "expected_error": "U64_OVERFLOW"
+    }
+  ]
+}

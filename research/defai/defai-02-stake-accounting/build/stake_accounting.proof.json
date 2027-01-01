@@ -1,0 +1,620 @@
+{
+  "schema": "crust/program-proof/v1",
+  "program": "stake_accounting",
+  "network": "both",
+  "source_sha256": "8660b82ae2c00df29dab2e6ab401bdd875d7aa9ccb67e73fa0d1f4367607f83c",
+  "elf_sha256": "9392857bac6d575a5825a539890ac196138673a84bc645c41324178733b8d3b4",
+  "elf_bytes": 6600,
+  "toolchain": {
+    "crust": "0.1.0",
+    "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+    "z3": "5.5.0"
+  },
+  "bytes": {
+    "status": "proved",
+    "paths": 221,
+    "queries": 3923,
+    "lemmas": {
+      "normalized division": {
+        "paths": 98,
+        "queries": 4710
+      },
+      "128/64 division": {
+        "paths": 35,
+        "queries": 1392
+      },
+      "128-bit product": {
+        "paths": 2,
+        "queries": 100
+      }
+    }
+  },
+  "rules": [
+    {
+      "instruction": "open_ledger",
+      "rule": "ensure ledger.status == 0",
+      "line": 72,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "ensure ledger.inactive_units == initial_units",
+      "line": 73,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "ensure ledger.principal_deposited == initial_units",
+      "line": 74,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "ensure ledger.next_epoch == open_epoch + 1",
+      "line": 75,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "open_ledger",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "ensure ledger.status == 1",
+      "line": 96,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "ensure ledger.inactive_units == 0",
+      "line": 97,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "ensure ledger.warmup_units == old(ledger.inactive_units)",
+      "line": 98,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always authority == old(authority) (ledger: StakeLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always next_epoch >= old(next_epoch) (ledger: StakeLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "always principal_deposited == old(principal_deposited) (ledger: StakeLedger)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "ensure ledger.status == 2",
+      "line": 119,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "ensure ledger.warmup_units == 0",
+      "line": 120,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "ensure ledger.active_units == old(ledger.warmup_units)",
+      "line": 121,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always authority == old(authority) (ledger: StakeLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always next_epoch >= old(next_epoch) (ledger: StakeLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "always principal_deposited == old(principal_deposited) (ledger: StakeLedger)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "ensure credit <= reward_budget",
+      "line": 148,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "ensure credit + dust == reward_budget",
+      "line": 149,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "ensure ledger.active_units == old(ledger.active_units) + credit",
+      "line": 150,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "ensure ledger.total_rewards_credited == old(ledger.total_rewards_credited) + credit",
+      "line": 151,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "ensure ledger.total_dust_retained == old(ledger.total_dust_retained) + dust",
+      "line": 152,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "ensure ledger.total_reward_budget_seen == old(ledger.total_reward_budget_seen) + reward_budget",
+      "line": 153,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always authority == old(authority) (ledger: StakeLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always next_epoch >= old(next_epoch) (ledger: StakeLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "always principal_deposited == old(principal_deposited) (ledger: StakeLedger)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "ensure ledger.active_units == old(ledger.active_units) - penalty",
+      "line": 178,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "ensure ledger.slashed_units == old(ledger.slashed_units) + penalty",
+      "line": 179,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "ensure ledger.active_units + ledger.slashed_units == old(ledger.active_units) + old(ledger.slashed_units)",
+      "line": 180,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always authority == old(authority) (ledger: StakeLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always next_epoch >= old(next_epoch) (ledger: StakeLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "always principal_deposited == old(principal_deposited) (ledger: StakeLedger)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "ensure ledger.status == 3",
+      "line": 204,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "ensure ledger.active_units == 0",
+      "line": 205,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "ensure ledger.cooling_units == old(ledger.active_units)",
+      "line": 206,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "ensure ledger.cooldown_end_epoch == epoch + cooldown_epochs",
+      "line": 207,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always authority == old(authority) (ledger: StakeLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always next_epoch >= old(next_epoch) (ledger: StakeLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "always principal_deposited == old(principal_deposited) (ledger: StakeLedger)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "ensure ledger.status == 4",
+      "line": 228,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "ensure ledger.cooling_units == 0",
+      "line": 229,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "ensure ledger.withdrawn_units == old(ledger.cooling_units)",
+      "line": 230,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always authority == old(authority) (ledger: StakeLedger)",
+      "line": 31,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always status <= 4 (ledger: StakeLedger)",
+      "line": 32,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always next_epoch >= old(next_epoch) (ledger: StakeLedger)",
+      "line": 35,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always total_rewards_credited <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 38,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always total_dust_retained <= total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 39,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always total_rewards_credited + total_dust_retained == total_reward_budget_seen (ledger: StakeLedger)",
+      "line": 40,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always inactive_units + warmup_units + active_units + cooling_units + withdrawn_units + slashed_units == principal_deposited + total_rewards_credited (ledger: StakeLedger)",
+      "line": 43,
+      "status": "proved"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "always principal_deposited == old(principal_deposited) (ledger: StakeLedger)",
+      "line": 47,
+      "status": "proved"
+    },
+    {
+      "instruction": "begin_warmup",
+      "rule": "once epoch per ledger",
+      "line": 95,
+      "status": "proved",
+      "counter": "next_epoch",
+      "facts": [
+        "begin_warmup: old(ledger.next_epoch) <= epoch < ledger.next_epoch",
+        "complete_activation: ledger.next_epoch >= old(ledger.next_epoch)",
+        "accrue_reward: ledger.next_epoch >= old(ledger.next_epoch)",
+        "record_slash: ledger.next_epoch >= old(ledger.next_epoch)",
+        "begin_cooldown: ledger.next_epoch >= old(ledger.next_epoch)",
+        "finalize_withdraw: ledger.next_epoch >= old(ledger.next_epoch)"
+      ],
+      "theorem": "Crust.Once.never_twice",
+      "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+    },
+    {
+      "instruction": "complete_activation",
+      "rule": "once epoch per ledger",
+      "line": 118,
+      "status": "proved",
+      "counter": "next_epoch",
+      "facts": [
+        "complete_activation: old(ledger.next_epoch) <= epoch < ledger.next_epoch",
+        "begin_warmup: ledger.next_epoch >= old(ledger.next_epoch)",
+        "accrue_reward: ledger.next_epoch >= old(ledger.next_epoch)",
+        "record_slash: ledger.next_epoch >= old(ledger.next_epoch)",
+        "begin_cooldown: ledger.next_epoch >= old(ledger.next_epoch)",
+        "finalize_withdraw: ledger.next_epoch >= old(ledger.next_epoch)"
+      ],
+      "theorem": "Crust.Once.never_twice",
+      "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+    },
+    {
+      "instruction": "accrue_reward",
+      "rule": "once epoch per ledger",
+      "line": 147,
+      "status": "proved",
+      "counter": "next_epoch",
+      "facts": [
+        "accrue_reward: old(ledger.next_epoch) <= epoch < ledger.next_epoch",
+        "begin_warmup: ledger.next_epoch >= old(ledger.next_epoch)",
+        "complete_activation: ledger.next_epoch >= old(ledger.next_epoch)",
+        "record_slash: ledger.next_epoch >= old(ledger.next_epoch)",
+        "begin_cooldown: ledger.next_epoch >= old(ledger.next_epoch)",
+        "finalize_withdraw: ledger.next_epoch >= old(ledger.next_epoch)"
+      ],
+      "theorem": "Crust.Once.never_twice",
+      "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+    },
+    {
+      "instruction": "record_slash",
+      "rule": "once epoch per ledger",
+      "line": 177,
+      "status": "proved",
+      "counter": "next_epoch",
+      "facts": [
+        "record_slash: old(ledger.next_epoch) <= epoch < ledger.next_epoch",
+        "begin_warmup: ledger.next_epoch >= old(ledger.next_epoch)",
+        "complete_activation: ledger.next_epoch >= old(ledger.next_epoch)",
+        "accrue_reward: ledger.next_epoch >= old(ledger.next_epoch)",
+        "begin_cooldown: ledger.next_epoch >= old(ledger.next_epoch)",
+        "finalize_withdraw: ledger.next_epoch >= old(ledger.next_epoch)"
+      ],
+      "theorem": "Crust.Once.never_twice",
+      "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+    },
+    {
+      "instruction": "begin_cooldown",
+      "rule": "once epoch per ledger",
+      "line": 203,
+      "status": "proved",
+      "counter": "next_epoch",
+      "facts": [
+        "begin_cooldown: old(ledger.next_epoch) <= epoch < ledger.next_epoch",
+        "begin_warmup: ledger.next_epoch >= old(ledger.next_epoch)",
+        "complete_activation: ledger.next_epoch >= old(ledger.next_epoch)",
+        "accrue_reward: ledger.next_epoch >= old(ledger.next_epoch)",
+        "record_slash: ledger.next_epoch >= old(ledger.next_epoch)",
+        "finalize_withdraw: ledger.next_epoch >= old(ledger.next_epoch)"
+      ],
+      "theorem": "Crust.Once.never_twice",
+      "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+    },
+    {
+      "instruction": "finalize_withdraw",
+      "rule": "once epoch per ledger",
+      "line": 227,
+      "status": "proved",
+      "counter": "next_epoch",
+      "facts": [
+        "finalize_withdraw: old(ledger.next_epoch) <= epoch < ledger.next_epoch",
+        "begin_warmup: ledger.next_epoch >= old(ledger.next_epoch)",
+        "complete_activation: ledger.next_epoch >= old(ledger.next_epoch)",
+        "accrue_reward: ledger.next_epoch >= old(ledger.next_epoch)",
+        "record_slash: ledger.next_epoch >= old(ledger.next_epoch)",
+        "begin_cooldown: ledger.next_epoch >= old(ledger.next_epoch)"
+      ],
+      "theorem": "Crust.Once.never_twice",
+      "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+    }
+  ],
+  "limits": [
+    "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+    "A rule you did not write is not checked.",
+    "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+    "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+    "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+    "An automated check, not an audit."
+  ],
+  "status": "proved",
+  "seconds": 68.1
+}
