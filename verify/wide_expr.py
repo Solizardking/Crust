@@ -7,7 +7,9 @@ bytes and the source disagree; ``unsat`` on every path means there is none in th
 The source is evaluated from its syntax tree by ``Spec`` below, which shares only the parser with
 the compiler. Products and quotients of two unknowns are uninterpreted. Six facts about them are
 given to Z3, and Lean proves each one: ``fact_mul_comm`` in ``native/SwapRoute.lean`` and the other
-``fact_*`` in ``native/RaydiumQuote.lean``.
+``fact_*`` in ``native/RaydiumQuote.lean``. ``prove(split=True)`` gives three more, for a literal
+divisor: ``fact_split`` and ``fact_remainder_fits`` in ``research/math-lab/FeeSplit.lean``, and
+``fact_split_exact`` in ``research/math-lab/CeilSplit.lean``.
 
 Assumed, not proved: the sBPF semantics in this file, the loader, the serialized input layout, and
 the contract of the 128-bit ``muldiv`` subroutine: r0 = floor(r6 * r7 / r8), or r5 != 0 when r8 is
@@ -49,7 +51,8 @@ def literal(x):
 class Terms:
     """Products, quotients and remainders of naturals, with the facts Z3 is given about them."""
 
-    def __init__(self, solver):
+    def __init__(self, solver, split=False):
+        self.split = split
         I = z3.IntSort()
         self.solver, self.seen = solver, set()
         self.M, self.D, self.R, self.L = (z3.Function(n, *([I] * k)) for n, k in
@@ -105,6 +108,15 @@ class Terms:
         # the remainder is zero.
         self.given(("exact", q.sexpr()), z3.Implies(integer(d) > 0, (self.low(self.mul(q, d)) == self.low(n))
                                                     == (r == 0)))
+        k = literal(d)
+        if self.split and k and literal(a) is None and literal(b) is None:
+            for x, y in ((a, b), (b, a)):
+                high, low = self.mul(self.div(x, d), y), self.mul(self.mod(x, d), y)
+                # fact_split: x * y / k = (x / k) * y + (x % k) * y / k, for k > 0.
+                # fact_remainder_fits: (x % k) * y <= (k - 1) * y.
+                # fact_split_exact: (x * y) % k = ((x % k) * y) % k.
+                self.given(("split", high.sexpr()), q == high + self.div(low, d), low <= (k - 1) * y,
+                           r == self.mod(low, d))
         return q
 
 
@@ -165,7 +177,7 @@ def helper_is_contained(code, start):
             raise Unproved("the muldiv subroutine jumps out")
 
 
-def prove(source, image, timeout_ms=20_000, cuts=()):
+def prove(source, image, timeout_ms=20_000, cuts=(), split=False):
     """Prove that ``image`` is ``source``, or raise Unproved.
 
     Paths multiply when a source divides often. ``cuts`` lists (instruction, stack slot), one per
@@ -178,7 +190,7 @@ def prove(source, image, timeout_ms=20_000, cuts=()):
     code = [struct.unpack_from("<BBhi", text, 8 * k) for k in range(len(text) // 8)]
     solver = z3.Solver()
     solver.set("timeout", timeout_ms)
-    terms, memory = Terms(solver), {}
+    terms, memory = Terms(solver, split), {}
 
     def field(off, size=8):
         if (off, size) not in memory:

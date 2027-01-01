@@ -1,0 +1,4 @@
+// Synthetic floor-ratio arithmetic only. Not a market or payment program.
+fn fee(amount: u64, bps: u64) -> u64 {
+    muldiv(amount, bps, 10000)
+}

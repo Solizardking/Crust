@@ -1,0 +1,523 @@
+{
+ "schema": "crust/math-lab/ceil-split/v1",
+ "margin": {
+  "elf_bytes": [
+   1600,
+   1736
+  ],
+  "elf_sha256": "c3e6c5859ba88bfae4eafe313d1ac991e1f574097220d1c43685e0c42e698621",
+  "proof": {
+   "status": "proved",
+   "paths": 20,
+   "accepting": 7,
+   "rejecting": 13
+  },
+  "corpus_sha256": "cfd43fa22e11588c025c157f41cd0b47be273145c7d1fc88dbf365af0cb904e2",
+  "cu": {
+   "boundary/accepted": {
+    "cases": 75,
+    "mean_cu": {
+     "today": 51.51,
+     "new": 42.19
+    },
+    "max_cu": {
+     "today": 89,
+     "new": 91
+    },
+    "new_wins": 18,
+    "ties": 50,
+    "new_losses": 7,
+    "worst_loss_cu": 2
+   },
+   "boundary/refused": {
+    "cases": 25,
+    "mean_cu": {
+     "today": 63.0,
+     "new": 55.08
+    },
+    "max_cu": {
+     "today": 63,
+     "new": 65
+    },
+    "new_wins": 8,
+    "ties": 0,
+    "new_losses": 17,
+    "worst_loss_cu": 2
+   },
+   "everyday/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 37.0,
+     "new": 37.0
+    },
+    "max_cu": {
+     "today": 37,
+     "new": 37
+    },
+    "new_wins": 0,
+    "ties": 3000,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "wide_bps/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 88.98,
+     "new": 47.0
+    },
+    "max_cu": {
+     "today": 89,
+     "new": 47
+    },
+    "new_wins": 2999,
+    "ties": 1,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "arbitrary_u64/refused": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 63.0,
+     "new": 64.99
+    },
+    "max_cu": {
+     "today": 63,
+     "new": 65
+    },
+    "new_wins": 1,
+    "ties": 0,
+    "new_losses": 2999,
+    "worst_loss_cu": 2
+   },
+   "arbitrary_accepted/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 37.0,
+     "new": 37.0
+    },
+    "max_cu": {
+     "today": 37,
+     "new": 37
+    },
+    "new_wins": 0,
+    "ties": 3000,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "edges/accepted": {
+    "cases": 586,
+    "mean_cu": {
+     "today": 69.16,
+     "new": 45.47
+    },
+    "max_cu": {
+     "today": 89,
+     "new": 91
+    },
+    "new_wins": 336,
+    "ties": 215,
+    "new_losses": 35,
+    "worst_loss_cu": 2
+   },
+   "edges/refused": {
+    "cases": 332,
+    "mean_cu": {
+     "today": 63.06,
+     "new": 52.6
+    },
+    "max_cu": {
+     "today": 84,
+     "new": 65
+    },
+    "new_wins": 136,
+    "ties": 0,
+    "new_losses": 196,
+    "worst_loss_cu": 2
+   }
+  }
+ },
+ "fixed 5% margin": {
+  "elf_bytes": [
+   1592,
+   536
+  ],
+  "elf_sha256": "4ec85eff373788da2d54678684c0fa087c49f862e49004879dee4f257dbc4f88",
+  "proof": {
+   "status": "proved",
+   "paths": 12,
+   "accepting": 4,
+   "rejecting": 8
+  },
+  "corpus_sha256": "c5d2c1f2a3dca4e52573b008279ac25508b90086ed0247d0658709ea642ca2ff",
+  "cu": {
+   "boundary/accepted": {
+    "cases": 100,
+    "mean_cu": {
+     "today": 50.4,
+     "new": 37.2
+    },
+    "max_cu": {
+     "today": 87,
+     "new": 43
+    },
+    "new_wins": 30,
+    "ties": 70,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "everyday/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 34.95,
+     "new": 34.95
+    },
+    "max_cu": {
+     "today": 35,
+     "new": 35
+    },
+    "new_wins": 0,
+    "ties": 3000,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "wide_bps/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 86.89,
+     "new": 42.94
+    },
+    "max_cu": {
+     "today": 87,
+     "new": 43
+    },
+    "new_wins": 3000,
+    "ties": 0,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "arbitrary_u64/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 86.73,
+     "new": 42.93
+    },
+    "max_cu": {
+     "today": 87,
+     "new": 43
+    },
+    "new_wins": 2990,
+    "ties": 10,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "arbitrary_accepted/accepted": {
+    "cases": 3000,
+    "mean_cu": {
+     "today": 34.95,
+     "new": 34.95
+    },
+    "max_cu": {
+     "today": 35,
+     "new": 35
+    },
+    "new_wins": 0,
+    "ties": 3000,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   },
+   "edges/accepted": {
+    "cases": 918,
+    "mean_cu": {
+     "today": 74.91,
+     "new": 40.87
+    },
+    "max_cu": {
+     "today": 87,
+     "new": 43
+    },
+    "new_wins": 716,
+    "ties": 202,
+    "new_losses": 0,
+    "worst_loss_cu": 0
+   }
+  }
+ },
+ "check_removed": {
+  "remainder product fits": {
+   "status": "refused",
+   "why": "accepted, but the source differs"
+  },
+  "quotient product fits": {
+   "status": "refused",
+   "why": "accepted, but the source differs"
+  },
+  "adds one only for a remainder": {
+   "status": "refused",
+   "why": "accepted, but the source differs"
+  },
+  "adds one at all": {
+   "status": "refused",
+   "why": "accepted, but the source differs"
+  },
+  "sum fits": {
+   "status": "refused",
+   "why": "accepted, but the source differs"
+  }
+ },
+ "real": {
+  "native/examples/cpmm_quote.crust": {
+   "elf_bytes": [
+    2240,
+    2376
+   ],
+   "elf_sha256": "d8a7877e3eb063b3874f8f78b4d1303214077eed4f6b524f78ab6d7dbca59059",
+   "proof": {
+    "status": "proved",
+    "paths": 35,
+    "accepting": 1,
+    "rejecting": 20
+   },
+   "cu": {
+    "accepted": {
+     "cases": 33,
+     "cheaper": 9,
+     "same": 24,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2967,
+     "cheaper": 7,
+     "same": 2960,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/dlmm_sell_x.crust": {
+   "elf_bytes": [
+    2464,
+    2600
+   ],
+   "elf_sha256": "3dc6940c86e0e1bc5bb258a7a1fb8db96d7617654321f3eac41291488bb649b6",
+   "proof": {
+    "status": "proved",
+    "paths": 39,
+    "accepting": 1,
+    "rejecting": 18
+   },
+   "cu": {
+    "accepted": {
+     "cases": 97,
+     "cheaper": 9,
+     "same": 88,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2903,
+     "cheaper": 265,
+     "same": 2638,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/dlmm_sell_y.crust": {
+   "elf_bytes": [
+    2160,
+    2296
+   ],
+   "elf_sha256": "58e2b34dd821504bd25cc3443b3143735df6a48157fcb19097f2f8d6a85f74fb",
+   "proof": {
+    "status": "proved",
+    "paths": 32,
+    "accepting": 1,
+    "rejecting": 17
+   },
+   "cu": {
+    "accepted": {
+     "cases": 76,
+     "cheaper": 6,
+     "same": 70,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2924,
+     "cheaper": 267,
+     "same": 2657,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/payout_check.crust": {
+   "elf_bytes": [
+    2136,
+    2344
+   ],
+   "elf_sha256": "2ba2ab4602233008331257eb9258571d189dce4da784cace5114a976b2c5b22f",
+   "proof": {
+    "status": "proved",
+    "paths": 43,
+    "accepting": 1,
+    "rejecting": 25
+   },
+   "cu": {
+    "accepted": {
+     "cases": 0,
+     "cheaper": 0,
+     "same": 0,
+     "dearer": 0,
+     "best": 0,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 3000,
+     "cheaper": 0,
+     "same": 3000,
+     "dearer": 0,
+     "best": 0,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/raydium_exact_in.crust": {
+   "elf_bytes": [
+    2576,
+    2848
+   ],
+   "elf_sha256": "006acbfb4350b17769d9efe343f0c1cef53440ed9c5bdb93a4efb460efb9ecc2",
+   "proof": {
+    "status": "proved",
+    "paths": 70,
+    "accepting": 1,
+    "rejecting": 43
+   },
+   "cu": {
+    "accepted": {
+     "cases": 6,
+     "cheaper": 4,
+     "same": 2,
+     "dearer": 0,
+     "best": 84,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2994,
+     "cheaper": 5,
+     "same": 2989,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/rise_bid.crust": {
+   "elf_bytes": [
+    2232,
+    2368
+   ],
+   "elf_sha256": "341ef307c6164af157ef10ae4f37c0941aa9ff041d5dd5f53e3a818461b5278a",
+   "proof": {
+    "status": "proved",
+    "paths": 41,
+    "accepting": 5,
+    "rejecting": 27
+   },
+   "cu": {
+    "accepted": {
+     "cases": 12,
+     "cheaper": 0,
+     "same": 12,
+     "dearer": 0,
+     "best": 0,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2988,
+     "cheaper": 0,
+     "same": 2988,
+     "dearer": 0,
+     "best": 0,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/rise_health.crust": {
+   "elf_bytes": [
+    2040,
+    2144
+   ],
+   "elf_sha256": "e330c9343e82733e80b6037d2e3ed1380220250121fd86f2d844fa7ce41a23d6",
+   "proof": {
+    "status": "proved",
+    "paths": 31,
+    "accepting": 3,
+    "rejecting": 22
+   },
+   "cu": {
+    "accepted": {
+     "cases": 31,
+     "cheaper": 0,
+     "same": 31,
+     "dearer": 0,
+     "best": 0,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2969,
+     "cheaper": 0,
+     "same": 2969,
+     "dearer": 0,
+     "best": 0,
+     "worst": 0
+    }
+   }
+  },
+  "native/examples/round_trip.crust": {
+   "elf_bytes": [
+    3056,
+    3328
+   ],
+   "elf_sha256": "fe43e3cda4eeca28a937139babd9e3de1c22f42962e9a62d162fb9cbeca3d34e",
+   "proof": {
+    "status": "proved",
+    "paths": 55,
+    "accepting": 1,
+    "rejecting": 24
+   },
+   "cu": {
+    "accepted": {
+     "cases": 10,
+     "cheaper": 3,
+     "same": 7,
+     "dearer": 0,
+     "best": 42,
+     "worst": 0
+    },
+    "refused": {
+     "cases": 2990,
+     "cheaper": 124,
+     "same": 2866,
+     "dearer": 0,
+     "best": 84,
+     "worst": 0
+    }
+   }
+  }
+ },
+ "lean_sha256": "133ec81d0230cb5d8fc7356f25c8a25b220e0fa87af3b07d6ab65768dfaf6da0",
+ "solver": "z3 5.5.0",
+ "vm": "solders 0.29.0",
+ "assumes": [
+  "the same as M1"
+ ]
+}

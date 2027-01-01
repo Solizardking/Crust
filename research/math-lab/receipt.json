@@ -1,0 +1,95 @@
+{
+  "architecture": "x86_64",
+  "artifacts": {
+    "baseline": {
+      "elf_bytes": 1520,
+      "elf_sha256": "caac99b7f86edc84d4036534496081857eec4055cf7ebbf75d4d40c99d179865",
+      "source_sha256": "431f6b3f535481c341e715852cf8286310dd6f28b84ea65b8a45155b2def862d"
+    },
+    "split": {
+      "elf_bytes": 1664,
+      "elf_sha256": "2fd7096308a3bfd56a997f2103ada88d7a5e3ced8e1a110ca5af833879ea0483",
+      "source_sha256": "009e5e2996675fc1f34ee1bfef59a151dafc8031a5737935fb4ded8e02b19082"
+    }
+  },
+  "base_commit": "c6cca119e4ade44472b2cafcabd8febe999e191e",
+  "cases": 12100,
+  "corpus_sha256": "ef7aeb38056e67da13fcd2d0dda4e10845777b28590795c321e14778d22845fe",
+  "groups": {
+    "arbitrary_accepted/accepted": {
+      "baseline_max_cu": 33,
+      "baseline_mean_cu": 33,
+      "cases": 3000,
+      "split_losses": 3000,
+      "split_max_cu": 51,
+      "split_mean_cu": 51,
+      "split_wins": 0,
+      "ties": 0
+    },
+    "arbitrary_u64/refused": {
+      "baseline_max_cu": 63,
+      "baseline_mean_cu": 63,
+      "cases": 3000,
+      "split_losses": 0,
+      "split_max_cu": 34,
+      "split_mean_cu": 34,
+      "split_wins": 3000,
+      "ties": 0
+    },
+    "boundary/accepted": {
+      "baseline_max_cu": 83,
+      "baseline_mean_cu": 47.5333,
+      "cases": 75,
+      "split_losses": 63,
+      "split_max_cu": 98,
+      "split_mean_cu": 56.3333,
+      "split_wins": 12,
+      "ties": 0
+    },
+    "boundary/refused": {
+      "baseline_max_cu": 63,
+      "baseline_mean_cu": 63,
+      "cases": 25,
+      "split_losses": 0,
+      "split_max_cu": 50,
+      "split_mean_cu": 35.28,
+      "split_wins": 25,
+      "ties": 0
+    },
+    "everyday/accepted": {
+      "baseline_max_cu": 33,
+      "baseline_mean_cu": 33,
+      "cases": 3000,
+      "split_losses": 3000,
+      "split_max_cu": 51,
+      "split_mean_cu": 51,
+      "split_wins": 0,
+      "ties": 0
+    },
+    "wide_bps/accepted": {
+      "baseline_max_cu": 83,
+      "baseline_mean_cu": 82.9833,
+      "cases": 3000,
+      "split_losses": 1,
+      "split_max_cu": 51,
+      "split_mean_cu": 51,
+      "split_wins": 2999,
+      "ties": 0
+    }
+  },
+  "mismatches": 0,
+  "python": "3.12.16",
+  "result_sha256": "a384eb1b7f4f1f0df23a17639fde6976eaf5f20582ce65f9ef10aa6626ddd7af",
+  "schema": "crust/math-lab/fee-split-replay/v1",
+  "scope": {
+    "deployed": false,
+    "exact_elf_refinement_proved": false,
+    "full_market": false,
+    "independently_reproduced": false,
+    "lean_kernel_replayed": false,
+    "local_litesvm": true,
+    "openai_algorithm_implemented": false
+  },
+  "seed": 20261231,
+  "solders": "0.29.0"
+}
