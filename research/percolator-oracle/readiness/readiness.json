@@ -1,0 +1,174 @@
+{
+ "schema": "crust/oracle-readiness/v1",
+ "most_age_seconds": 30,
+ "files": {
+  "m28/pyth-mainnet.json": "cd85d9fc23669257444531167aedf3d747c8a5a1563ee97532d5bf6603793190",
+  "m28/chainlink-devnet.json": "29a35b85ce3eb1669c93352ed7370e5867c5db7ac7be2b7b503e1764a3625852",
+  "m30/gate/mainnet.json": "2e2055852abe1e053ea24c23583a0c42003b922aca331ffe642b572905598b55",
+  "m30/gate/receipt.json": "852aa68975e42685bbd76ca81bc335743db1eb0d92a43a7f0cf4728b39eb3ca4",
+  "m30/gate/agave-receipt.json": "db4c208d0e2159c2e074b3ad30bfa2d3bd38a4e0832b6b7d7b125baea0bb3c2f",
+  "readiness/devnet-24h.json": "2f0060763d074575163d74ba92be6e37865ef96b7a6f8029649d888f99474cb6"
+ },
+ "sources": [
+  {
+   "name": "Pyth SOL/USD",
+   "network": "mainnet",
+   "reads": 95,
+   "missed_reads": 1,
+   "seconds": 594,
+   "age_seconds": {
+    "least": 1,
+    "middle": 26,
+    "most": 56
+   },
+   "checks": {
+    "Account, owner, layout and feed are the expected ones": "PASS",
+    "Every reading is at most 30 seconds old": "FAIL",
+    "The source states how sure it is": "PASS",
+    "Recorded for at least 24 hours": "NOT RUN",
+    "A program checks the provider's signatures in our own run": "NOT RUN",
+    "The account is proven to be in a finalized block": "NOT RUN",
+    "Two separate servers give the same bytes": "NOT RUN",
+    "We may use this price in a product": "UNKNOWN",
+    "Somebody outside the project has reviewed it": "NOT RUN"
+   },
+   "fresh_reads": 55,
+   "recording": "m28/pyth-mainnet.json"
+  },
+  {
+   "name": "Chainlink SOL/USD",
+   "network": "devnet",
+   "reads": 300,
+   "missed_reads": 0,
+   "seconds": 599,
+   "age_seconds": {
+    "least": 0,
+    "middle": 2,
+    "most": 3
+   },
+   "checks": {
+    "Account, owner, layout and feed are the expected ones": "PASS",
+    "Every reading is at most 30 seconds old": "PASS",
+    "The source states how sure it is": "FAIL",
+    "Recorded for at least 24 hours": "NOT RUN",
+    "A program checks the provider's signatures in our own run": "NOT RUN",
+    "The account is proven to be in a finalized block": "NOT RUN",
+    "Two separate servers give the same bytes": "NOT RUN",
+    "We may use this price in a product": "UNKNOWN",
+    "Somebody outside the project has reviewed it": "NOT RUN"
+   },
+   "fresh_reads": 300,
+   "recording": "m28/chainlink-devnet.json"
+  },
+  {
+   "name": "Pyth SOL/USD",
+   "network": "mainnet",
+   "reads": 100,
+   "missed_reads": 0,
+   "seconds": 595,
+   "age_seconds": {
+    "least": 2,
+    "middle": 27,
+    "most": 52
+   },
+   "checks": {
+    "Account, owner, layout and feed are the expected ones": "PASS",
+    "Every reading is at most 30 seconds old": "FAIL",
+    "The source states how sure it is": "PASS",
+    "Recorded for at least 24 hours": "NOT RUN",
+    "A program checks the provider's signatures in our own run": "NOT RUN",
+    "The account is proven to be in a finalized block": "NOT RUN",
+    "Two separate servers give the same bytes": "NOT RUN",
+    "We may use this price in a product": "UNKNOWN",
+    "Somebody outside the project has reviewed it": "NOT RUN"
+   },
+   "fresh_reads": 57,
+   "recording": "m30/gate/mainnet.json"
+  },
+  {
+   "name": "Chainlink SOL/USD",
+   "network": "mainnet",
+   "reads": 100,
+   "missed_reads": 0,
+   "seconds": 595,
+   "age_seconds": {
+    "least": 2,
+    "middle": 90,
+    "most": 182
+   },
+   "checks": {
+    "Account, owner, layout and feed are the expected ones": "PASS",
+    "Every reading is at most 30 seconds old": "FAIL",
+    "The source states how sure it is": "FAIL",
+    "Recorded for at least 24 hours": "NOT RUN",
+    "A program checks the provider's signatures in our own run": "NOT RUN",
+    "The account is proven to be in a finalized block": "NOT RUN",
+    "Two separate servers give the same bytes": "NOT RUN",
+    "We may use this price in a product": "UNKNOWN",
+    "Somebody outside the project has reviewed it": "NOT RUN"
+   },
+   "fresh_reads": 14,
+   "recording": "m30/gate/mainnet.json"
+  }
+ ],
+ "markets": [
+  {
+   "name": "Percolator SOL/USD, Devnet, test tokens",
+   "source": "Chainlink alone",
+   "status": "RUNS AS A TEST",
+   "checks": {
+    "The program on the chain is the tested file": "PASS",
+    "Refuses a price older than 30 seconds": "PASS",
+    "Watched for 24 hours without a missing reading": "PASS",
+    "Open at 99% of those readings or more": "PASS",
+    "Two sources must agree": "FAIL",
+    "The source states how sure it is": "FAIL",
+    "A second watcher saw the same": "NOT RUN",
+    "Outages and restarts on purpose, on Devnet": "NOT RUN",
+    "Somebody outside the project has reviewed it": "NOT RUN"
+   },
+   "day": {
+    "from": 1798695525,
+    "to": 1798781925,
+    "scheduled": 5760,
+    "sampled": 5760,
+    "missing": 0,
+    "open": 5752,
+    "stale": 0,
+    "refused": 8,
+    "unknown": 0,
+    "longest_not_open_seconds": 30,
+    "price_age_seconds": {
+     "p50": 10,
+     "p95": 17,
+     "p99": 19
+    },
+    "operator_fees_lamports": "211513824"
+   },
+   "real_money": "NO-GO"
+  },
+  {
+   "name": "Percolator SOL/USD, mainnet",
+   "source": "Pyth and Chainlink together",
+   "status": "UNAVAILABLE",
+   "checks": {
+    "The gate answers like a separate model": "PASS",
+    "Both sources at most 30 seconds old at each reading": "FAIL",
+    "The gate decides the price of a market": "FAIL",
+    "A program checks the provider's signatures in our own run": "NOT RUN",
+    "The account is proven to be in a finalized block": "NOT RUN",
+    "Two separate servers give the same bytes": "NOT RUN",
+    "We may use this price in a product": "UNKNOWN",
+    "Somebody outside the project has reviewed it": "NOT RUN"
+   },
+   "recorded": {
+    "reads": 100,
+    "seconds": 595,
+    "reads_with_both_at_most_30": 8,
+    "prices_accepted": 3,
+    "most_apart_bps": 15.52
+   },
+   "real_money": "NO-GO"
+  }
+ ]
+}
