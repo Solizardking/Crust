@@ -3,7 +3,7 @@
     PYTHONPATH=../../.. python keeper_load.py PATCHED-v3.so > NEW.json
 
 After each price change every open position has to be settled by one crank before anybody can open or enlarge a position. This counts those cranks and what
-they cost, one per transaction as our keeper does it, and several in one transaction. It changes nothing in the program. Run it alone: it takes times.
+they cost, one per transaction, and several in one transaction. It changes nothing in the program. Run it alone: it takes times.
 """
 import json
 import platform

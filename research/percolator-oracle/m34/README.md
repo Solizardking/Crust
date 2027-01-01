@@ -78,7 +78,7 @@ After each price change every open position needs one settlement before anybody 
 | 80 | 81 | 8,972,324 | 405,000 | 0.79 | 765,040 |
 
 The work grows in a straight line, and the market account stays at 3,082 bytes. **12 settlements fit in one transaction** (902 bytes, 1,177,305 compute units); 16 do not. A keeper that did this would pay a
-12th of these fees. Our keeper does not do it yet.
+12th of these fees. Our Devnet keeper only moves the price and settles no traders.
 
 ## The proof
 
@@ -104,7 +104,7 @@ Lean's standard axioms only (`propext`, `Classical.choice`, `Quot.sound`). The t
 It needs the two files of M27 and the upstream file of M24 (see [how they are built](../m27/README.md)), and Lean 4.36.0 for the proof. About a minute on four cores.
 
 ```bash
-pip install solders==0.29.0
+pip install solders==0.29.0 pycryptodome==3.23.0 cryptography
 export M27_V3_ELF=PATH/TO/patched-v3.so M27_V0_ELF=PATH/TO/patched-v0.so M24_V0_ELF=PATH/TO/upstream-v0.so PYTHONPATH="$PWD"
 cd research/percolator-oracle/m34
 python run.py "$M27_V3_ELF" "$M27_V0_ELF" "$M24_V0_ELF" > /tmp/m34.json && cmp /tmp/m34.json receipt.json

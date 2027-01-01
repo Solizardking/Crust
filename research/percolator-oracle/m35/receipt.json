@@ -1,0 +1,183 @@
+{
+ "schema": "crust/percolator-oracle-m35-schedules/v1",
+ "programs": {
+  "M27 v3": {
+   "sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+   "bytes": 1361688
+  },
+  "M27 v0": {
+   "sha256": "b5a7a8b35f0c433376a55b4e96c800fdde0eccd8a0a69f8e3de30fea2396812f",
+   "bytes": 1458760
+  },
+  "upstream v0": {
+   "sha256": "f6316ec6b4d5c1d57c7ac109aaf49be33fd56539bf02d6ed5be21be528345a8c",
+   "bytes": 1456680
+  }
+ },
+ "runtime": "Solders LiteSVM 0.29.0",
+ "machine": "x86_64",
+ "python": "3.13.18",
+ "ways": [
+  "never before the end",
+  "after every change",
+  "sometimes",
+  "sometimes",
+  "each trader at a different pace",
+  "one trader all the time"
+ ],
+ "rows": [
+  {
+   "market": "feed",
+   "program": "M27 v3",
+   "stories": 60,
+   "times played": 360,
+   "steps": 29343,
+   "accounts": 1188,
+   "settlements": 8862,
+   "nothing new to settle": {
+    "done, nothing changed": 388,
+    "refused": 167
+   },
+   "two ways compared": 5940,
+   "atoms between the best and the worst way, and for how many traders": {
+    "1": 1,
+    "2": 7,
+    "3": 27,
+    "4": 25,
+    "5": 20,
+    "6": 9,
+    "7": 9,
+    "8": 10,
+    "9": 10,
+    "10": 20,
+    "11": 16,
+    "12": 18,
+    "13": 16,
+    "14": 3,
+    "15": 6,
+    "16": 1
+   },
+   "all traders together, atoms": {
+    "most": -2,
+    "least": -62
+   },
+   "results_sha256": "942a85d621fe90bec5336ff5c8357bbbcc3814ca5f8309d40104896168b086d3"
+  },
+  {
+   "market": "feed",
+   "program": "M27 v0",
+   "stories": 60,
+   "times played": 360,
+   "steps": 29343,
+   "accounts": 1188,
+   "settlements": 8862,
+   "nothing new to settle": {
+    "done, nothing changed": 388,
+    "refused": 167
+   },
+   "two ways compared": 5940,
+   "atoms between the best and the worst way, and for how many traders": {
+    "1": 1,
+    "2": 7,
+    "3": 27,
+    "4": 25,
+    "5": 20,
+    "6": 9,
+    "7": 9,
+    "8": 10,
+    "9": 10,
+    "10": 20,
+    "11": 16,
+    "12": 18,
+    "13": 16,
+    "14": 3,
+    "15": 6,
+    "16": 1
+   },
+   "all traders together, atoms": {
+    "most": -2,
+    "least": -62
+   },
+   "results_sha256": "942a85d621fe90bec5336ff5c8357bbbcc3814ca5f8309d40104896168b086d3"
+  },
+  {
+   "market": "mark",
+   "program": "upstream v0",
+   "stories": 60,
+   "times played": 360,
+   "steps": 35388,
+   "accounts": 1224,
+   "settlements": 7962,
+   "nothing new to settle": {},
+   "two ways compared": 6120,
+   "atoms between the best and the worst way, and for how many traders": {
+    "0": 4,
+    "1": 7,
+    "2": 13,
+    "3": 23,
+    "4": 18,
+    "5": 20,
+    "6": 15,
+    "7": 24,
+    "8": 17,
+    "9": 22,
+    "10": 13,
+    "11": 7,
+    "12": 9,
+    "13": 5,
+    "14": 5,
+    "15": 1,
+    "16": 1
+   },
+   "all traders together, atoms": {
+    "most": -2,
+    "least": -56
+   },
+   "results_sha256": "c940830b09a9e49372de9d24fd3d88fbaab9accff96f9d5d0b20b42a3861ca80"
+  }
+ ],
+ "lean": {
+  "source_sha256": "c435098eb7eb8bdc4e1426c005ee7527261d464331110542bb93ea863fd8b034",
+  "axioms": [
+   "'Crust.Schedules.settle_step' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Crust.Schedules.nothing_new' depends on axioms: [propext]",
+   "'Crust.Schedules.account' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Crust.Schedules.two_schedules' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Crust.Schedules.no_schedule_makes_money' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Crust.Schedules.little_is_left' depends on axioms: [propext, Classical.choice, Quot.sound]",
+   "'Crust.Schedules.uneven_gains' does not depend on any axioms",
+   "'Crust.Schedules.often_costs' does not depend on any axioms",
+   "'Crust.Schedules.funding_waits' does not depend on any axioms",
+   "'Crust.Schedules.funding_can_differ' does not depend on any axioms"
+  ],
+  "accounts computed": 3600,
+  "same as the program": 3600,
+  "different": 0
+ },
+ "wrong rules, and for how many accounts they differ": {
+  "what is too small for funding is lost": {
+   "money": 2215,
+   "money or indexes": 3600
+  },
+  "what is too small for the price waits too": {
+   "money": 2270,
+   "money or indexes": 3600
+  },
+  "rounded toward zero": {
+   "money": 3230,
+   "money or indexes": 3240
+  },
+  "rounded up": {
+   "money": 3600,
+   "money or indexes": 3600
+  },
+  "price and funding rounded together": {
+   "money": 2166,
+   "money or indexes": 3600
+  },
+  "the funding index stops too early": {
+   "money": 0,
+   "money or indexes": 3458
+  }
+ }
+}
