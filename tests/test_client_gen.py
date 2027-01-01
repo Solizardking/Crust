@@ -77,6 +77,36 @@ class TypeScriptEncodingTests(unittest.TestCase):
                 self.assertEqual(ran.returncode, 0, ran.stderr)
             return ran.stdout.split()
 
+    def test_integers_outside_their_type_are_rejected(self):
+        types = ["u8", "i8", "u16", "i16", "u32", "i32", "u64", "i64"]
+        idl = {"name": "ranges", "instructions": [
+            {"name": f"set_{t}", "accounts": [], "args": [{"name": "value", "type": t}]}
+            for t in types]}
+        out = self._run(idl, """import * as client from "./client.ts";
+for (const type of ["u8", "i8", "u16", "i16", "u32", "i32", "u64", "i64"]) {
+  const bits = Number(type.slice(1));
+  const signed = type[0] === "i";
+  const min = signed ? -(1n << BigInt(bits - 1)) : 0n;
+  const max = (1n << BigInt(signed ? bits - 1 : bits)) - 1n;
+  const build = (client as any)[`set${type[0].toUpperCase()}${bits}Instruction`];
+  const cast = (n: bigint) => (bits === 64 ? n : Number(n));
+  for (const value of [min, max]) {
+    const data = build("prog", { value: cast(value) }).data.slice(8);
+    let got = 0n;
+    data.forEach((b: number, i: number) => { got |= BigInt(b) << BigInt(8 * i); });
+    if ((signed ? BigInt.asIntN(bits, got) : got) !== value) throw new Error(`${type} ${value} -> ${got}`);
+  }
+  const bad: unknown[] = [cast(min - 1n), cast(max + 1n)];
+  if (bits < 64) bad.push(1.5, NaN);
+  for (const value of bad) {
+    let message = "";
+    try { build("prog", { value }); } catch (error) { message = (error as Error).message; }
+    if (message !== `${type} out of range`) console.log(`${type}:${value}`);
+  }
+}
+""")
+        self.assertEqual(out, [])
+
     def test_nested_accounts_are_usable_identifiers(self):
         idl = {"name": "nested", "instructions": [{
             "name": "deposit",

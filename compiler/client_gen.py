@@ -357,12 +357,30 @@ def emit_ts(manifest: dict) -> str:
         "  }",
         "}",
         "",
+        "function writeI64(out: Uint8Array, offset: number, value: bigint): void {",
+        "  if (BigInt.asIntN(64, value) !== value) {",
+        '    throw new Error("i64 out of range");',
+        "  }",
+        "  writeU64(out, offset, BigInt.asUintN(64, value));",
+        "}",
+        "",
         "function writeUint(out: Uint8Array, offset: number, value: number, bytes: number): void {",
-        "  let n = value >>> 0;",
+        "  if (!Number.isInteger(value) || value < 0 || value >= 2 ** (8 * bytes)) {",
+        "    throw new Error(`u${8 * bytes} out of range`);",
+        "  }",
+        "  let n = value;",
         "  for (let i = 0; i < bytes; i++) {",
         "    out[offset + i] = n & 0xff;",
         "    n >>>= 8;",
         "  }",
+        "}",
+        "",
+        "function writeInt(out: Uint8Array, offset: number, value: number, bytes: number): void {",
+        "  const limit = 2 ** (8 * bytes - 1);",
+        "  if (!Number.isInteger(value) || value < -limit || value >= limit) {",
+        "    throw new Error(`i${8 * bytes} out of range`);",
+        "  }",
+        "  writeUint(out, offset, value < 0 ? value + 2 * limit : value, bytes);",
         "}",
         "",
         "function writePubkey(out: Uint8Array, offset: number, value: Uint8Array): void {",
@@ -410,14 +428,15 @@ def emit_ts(manifest: dict) -> str:
                 lines.append(f"  writeU64(data, {offset}, args.{name});")
                 offset += 8
             elif ty in ("i64",):
-                lines.append(f"  writeU64(data, {offset}, BigInt.asUintN(64, args.{name}));")
+                lines.append(f"  writeI64(data, {offset}, args.{name});")
                 offset += 8
             elif ty in ("pubkey", "publicKey"):
                 lines.append(f"  writePubkey(data, {offset}, args.{name});")
                 offset += 32
             elif ty in _PACK:
                 width = _PACK[ty][2]
-                lines.append(f"  writeUint(data, {offset}, Number(args.{name}), {width});")
+                writer = "writeInt" if ty.startswith("i") else "writeUint"
+                lines.append(f"  {writer}(data, {offset}, Number(args.{name}), {width});")
                 offset += width
             else:
                 raise AnchorIdlError(f"TS encoder cannot pack {ty}")
