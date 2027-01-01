@@ -47,7 +47,9 @@ def run(*command, code=0, timeout=900, **more):
 
 
 def text(path):
-    # One test page is not UTF-8, on purpose. What is readable in it still counts.
+    # Some fixtures intentionally declare legacy encodings (for example
+    # windows-1252 HTML). The repository-wide scanners search ASCII tokens;
+    # replacing undecodable bytes preserves those tokens without aborting CI.
     return (ROOT / path).read_text(encoding="utf-8", errors="replace")
 
 
