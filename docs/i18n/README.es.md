@@ -93,7 +93,7 @@ python3 -m pip install z3-solver==5.5.0
 | Escribir un programa de Solana y demostrar sus reglas | `crust program` | [Escribir un programa](../write-a-program.md) |
 | Demostrar un diseño en Lean 4 antes de escribirlo | `crust prove`, `crust verify` | [Toolchain](../crust-toolchain.md) |
 | Encontrar o descartar un error en una función de C | `crust prove-c`, `crust verify-c` | [Ejemplo de Crust-C](../../fixtures/crust-c/swap_quote/README.md) |
-| Compilar uno de los 15 destinos nativos sBPF v3 | `crust compile` | [Lenguaje y destinos](../language.md) |
+| Compilar uno de los 16 destinos nativos sBPF v3 | `crust compile` | [Lenguaje y destinos](../language.md) |
 | Comprobar un `.so` compilado | `crust verify-artifact` | [Verificar un artefacto](../verify-artifact.md) |
 | Ver a dónde van las unidades de cómputo | `crust cu-report`, `crust bench` | [Informe de CU](../cu-report.md), [bench](../crust-bench.md) |
 | Convertir IDL y generar clientes | `crust idl-import`, `idl-export`, `client-gen` | [IDL](../anchor-idl.md), [clientes](../client-gen.md) |

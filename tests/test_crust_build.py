@@ -33,8 +33,8 @@ class BuildCliTests(unittest.TestCase):
     def test_list_targets_names_every_shape(self):
         code, out, _ = run_cli(["build", "--list-targets"])
         self.assertEqual(code, 0)
-        self.assertEqual(len(SBPF_TARGET_NAMES), 15)
-        self.assertEqual(len(set(SBPF_TARGET_NAMES)), 15)
+        self.assertEqual(len(SBPF_TARGET_NAMES), 16)
+        self.assertEqual(len(set(SBPF_TARGET_NAMES)), 16)
         for name in SBPF_TARGET_NAMES:
             self.assertIn(name, out)
         self.assertIn("source shape", out)

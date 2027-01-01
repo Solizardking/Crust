@@ -1,0 +1,31 @@
+{
+ "schema": "crust/amm-arena-fast-banks/v1",
+ "elf_sha256": "db49a71fdd74790b666ecf82c4edc00c2c794ffc94608cc2e38774e4426f8af0",
+ "banks": [
+  "Agave 4.5.2",
+  "Crust CV-17"
+ ],
+ "agave_runner_sha256": "1426813449bf47c1a4097b4b754dc60a189c00cbd831bf72c4217b3ee3ddfa5e",
+ "transactions": 5105,
+ "blocks": 103,
+ "results": {
+  "abort": 24,
+  "accepted": 2145,
+  "error 1": 881,
+  "error 3": 471,
+  "error 4": 632,
+  "error 5": 576,
+  "error 6": 84,
+  "error 7": 292
+ },
+ "account_comparisons": 10211,
+ "differences": 0,
+ "frozen_swap_units": {
+  "mean": 267.5,
+  "min": 267,
+  "max": 268
+ },
+ "logs_compared": false,
+ "signatures_checked": false,
+ "voting": false
+}

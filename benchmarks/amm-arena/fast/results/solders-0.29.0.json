@@ -1,0 +1,173 @@
+{
+ "schema": "crust/amm-arena-fast/v1",
+ "scope": "local VM, synthetic pools, no network",
+ "published": {
+  "elf_bytes": 3288,
+  "elf_sha256": "519adb22ae86b62f2479e4402e86918ecb4a19bdeba06787de82cdd7aeeeb381",
+  "frozen_calls": "105 of 105",
+  "fixtures": "19 of 19",
+  "failures": [],
+  "swap_cu": {
+   "count": 100,
+   "mean": 295.5,
+   "median": 295.5,
+   "min": 295,
+   "p95": 296,
+   "max": 296
+  },
+  "swap_cu_without_logs": {
+   "count": 100,
+   "mean": 95.5,
+   "median": 95.5,
+   "min": 95,
+   "p95": 96,
+   "max": 96
+  },
+  "init_cu": 247
+ },
+ "fast": {
+  "elf_bytes": 4080,
+  "elf_sha256": "db49a71fdd74790b666ecf82c4edc00c2c794ffc94608cc2e38774e4426f8af0",
+  "frozen_calls": "105 of 105",
+  "fixtures": "19 of 19",
+  "failures": [],
+  "swap_cu": {
+   "count": 100,
+   "mean": 267.5,
+   "median": 267.5,
+   "min": 267,
+   "p95": 268,
+   "max": 268
+  },
+  "swap_cu_without_logs": {
+   "count": 100,
+   "mean": 67.5,
+   "median": 67.5,
+   "min": 67,
+   "p95": 68,
+   "max": 68
+  },
+  "init_cu": 248
+ },
+ "random_calls": {
+  "seed": 1,
+  "calls": 20000,
+  "results": {
+   "abort": 142,
+   "accepted": 7648,
+   "error 1": 3845,
+   "error 3": 1935,
+   "error 4": 2464,
+   "error 5": 2375,
+   "error 6": 364,
+   "error 7": 1227
+  },
+  "differences": []
+ },
+ "cu_without_logs_by_pool_size": [
+  {
+   "pool (in / out)": "small: 2e9 / 1e8",
+   "published": {
+    "mean": 95,
+    "min": 95,
+    "max": 95
+   },
+   "fast": {
+    "mean": 67,
+    "min": 67,
+    "max": 67
+   }
+  },
+  {
+   "pool (in / out)": "SOL/USDC, 2,000 SOL: 2e12 / 3e11",
+   "published": {
+    "mean": 95,
+    "min": 95,
+    "max": 95
+   },
+   "fast": {
+    "mean": 67,
+    "min": 67,
+    "max": 67
+   }
+  },
+  {
+   "pool (in / out)": "4e12 / 4e12",
+   "published": {
+    "mean": 95,
+    "min": 95,
+    "max": 95
+   },
+   "fast": {
+    "mean": 67,
+    "min": 67,
+    "max": 67
+   }
+  },
+  {
+   "pool (in / out)": "80 SOL / 1e15 tokens",
+   "published": {
+    "mean": 95,
+    "min": 95,
+    "max": 95
+   },
+   "fast": {
+    "mean": 89,
+    "min": 89,
+    "max": 89
+   }
+  },
+  {
+   "pool (in / out)": "8,000 SOL / 1e15 tokens",
+   "published": {
+    "mean": 95,
+    "min": 95,
+    "max": 95
+   },
+   "fast": {
+    "mean": 89,
+    "min": 89,
+    "max": 89
+   }
+  },
+  {
+   "pool (in / out)": "SOL/USDC, 50,000 SOL: 5e13 / 7e12",
+   "published": {
+    "mean": 138.58,
+    "min": 134,
+    "max": 230
+   },
+   "fast": {
+    "mean": 138.58,
+    "min": 134,
+    "max": 230
+   }
+  },
+  {
+   "pool (in / out)": "1e15 tokens / 80 SOL",
+   "published": {
+    "mean": 209.92,
+    "min": 134,
+    "max": 231
+   },
+   "fast": {
+    "mean": 209.92,
+    "min": 134,
+    "max": 231
+   }
+  },
+  {
+   "pool (in / out)": "2^60 / 2^60",
+   "published": {
+    "mean": 235.28,
+    "min": 219,
+    "max": 248
+   },
+   "fast": {
+    "mean": 225.68,
+    "min": 219,
+    "max": 236
+   }
+  }
+ ]
+}

@@ -118,4 +118,6 @@ jobs:
           lean -DwarningAsError=true native/FinanceFast.lean | tee -a "$RUNNER_TEMP/payment-model.log"
           lean -DwarningAsError=true native/DraftAmm.lean | tee -a "$RUNNER_TEMP/payment-model.log"
           lean -DwarningAsError=true native/X402Settlement.lean | tee -a "$RUNNER_TEMP/payment-model.log"
+          lean -DwarningAsError=true -o "$RUNNER_TEMP/ArenaFast.olean" native/ArenaFast.lean
+          LEAN_PATH="$RUNNER_TEMP" lean -DwarningAsError=true native/ArenaFastPaths.lean
           if grep -Eq 'sorryAx|native_decide|ofReduceBool' "$RUNNER_TEMP/payment-model.log"; then exit 1; fi

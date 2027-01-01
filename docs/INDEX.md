@@ -63,7 +63,7 @@ Agents onboarding to this preview should fetch [CRUST.md](../CRUST.md)
 | [../research/lab/README.md](../research/lab/README.md) | Research Lab: `crust lab` replays every Lean proof and compares reports; how to record an independent reproduction |
 | [../research/observer/README.md](../research/observer/README.md) | Read-only Solana devnet observer: what it checks, what it does not, and how to run it. Not a validator |
 | [../research/crust-perps/README.md](../research/crust-perps/README.md) | Offline fictional Crust Perps accounting, shared fixed-point ABI, replay, local bench, and funded PERPS-01..05 tracks |
-| [language.md](language.md) | Crust grammar, checked `u64` arithmetic, IR/Python backends, and the 15 native sBPF v3 targets |
+| [language.md](language.md) | Crust grammar, checked `u64` arithmetic, IR/Python backends, and the 16 native sBPF v3 targets |
 | [write-a-program.md](write-a-program.md) | `crust program`: write your own Solana program and prove its rules. No Lean needed |
 | [negative-tests.md](negative-tests.md) | `tools/negative_tests.py`: the good program must prove and every broken variant must be refused -- negative tests declared as data in `tools/negative-tests.json` |
 | [program-proofs.md](program-proofs.md) | How the program prover works, and proofs of six programs on Solana devnet |
@@ -114,7 +114,7 @@ python3 -m crustcli rootbit-audit /tmp/rb-vault/vault_coverage.so
 ```
 
 `crust compile --target sbpf-*` remains the backwards-compatible native
-path. `crust build` is the unified sBPF front end over the same 15 targets.
+path. `crust build` is the unified sBPF front end over the same 16 targets.
 `idl-import` and `anchor-skeleton` recover an Anchor wire ABI; they do not
 emit sBPF. `idl-export` writes Anchor or Codama JSON from that ABI.
 `client-gen` emits typed clients. `bench` replays same-ABI ELFs in LiteSVM.

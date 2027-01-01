@@ -1,0 +1,117 @@
+{
+  "schema": "solana-evidence/v1",
+  "project": "crust",
+  "source_commit": "d03be5ccc471da7c0149c392cf87e4b7e533d8f5",
+  "question": "Does the faster build of the AMM Arena program do the same as the published one, for every input, in fewer compute units?",
+  "evidence": [
+    {
+      "kind": "lean_theorem",
+      "status": "local_checked",
+      "network": "none",
+      "scope": "79 theorems, one for each path of the program without the 128-bit division, for all 64-bit inputs, against the specification ArenaFast.amm. Lean 4.36.0; axioms propext, Classical.choice, Quot.sound.",
+      "command": "mkdir -p /tmp/lean && lean -o /tmp/lean/ArenaFast.olean native/ArenaFast.lean && LEAN_PATH=/tmp/lean lean native/ArenaFastPaths.lean",
+      "artifacts": [
+        {
+          "path": "native/ArenaFast.lean",
+          "sha256": "deb9ec07f23018270f0e3d65ab40d5199a4af8e13384fcdf9e258a22b9b56e48"
+        },
+        {
+          "path": "native/ArenaFastPaths.lean",
+          "sha256": "501d6bef4cedd1ee64064fd1088b1d96abe43b94c3c1d2f90758a65a525633e9"
+        }
+      ]
+    },
+    {
+      "kind": "artifact_correspondence",
+      "status": "local_checked",
+      "network": "none",
+      "scope": "The theorems are written from the bytes of the ELF by a program that follows every branch. That program and its list of instruction meanings are trusted. 17 of 96 paths have no theorem.",
+      "command": "python3 -m verify.arena_fast_paths benchmarks/amm-arena/fast/crust_fast_amm.so",
+      "artifacts": [
+        {
+          "path": "benchmarks/amm-arena/fast/crust_fast_amm.so",
+          "sha256": "db49a71fdd74790b666ecf82c4edc00c2c794ffc94608cc2e38774e4426f8af0"
+        },
+        {
+          "path": "verify/arena_fast_paths.py",
+          "sha256": "52d14e55ed45997ab86b80c5d5aa07f7439715999f6028826093e7313bd524d4"
+        },
+        {
+          "path": "native/ArenaFastPaths.lean",
+          "sha256": "501d6bef4cedd1ee64064fd1088b1d96abe43b94c3c1d2f90758a65a525633e9"
+        }
+      ]
+    },
+    {
+      "kind": "measured_cost",
+      "status": "local_checked",
+      "network": "local",
+      "scope": "LiteSVM 0.18.4, frozen benchmark: 105 of 105 calls, 19 of 19 fixtures, mean 267.50 units per swap, 67.50 without the two log calls.",
+      "command": "arena_litesvm0184 crust_fast benchmarks/amm-arena/fast/crust_fast_amm.so benchmarks/amm-arena/corpus-expect.txt OUT.json",
+      "artifacts": [
+        {
+          "path": "benchmarks/amm-arena/fast/crust_fast_amm.so",
+          "sha256": "db49a71fdd74790b666ecf82c4edc00c2c794ffc94608cc2e38774e4426f8af0"
+        },
+        {
+          "path": "benchmarks/amm-arena/fast/results/litesvm-0.18.4.json",
+          "sha256": "31420f4022b63d563e659dd6505bc40594764c2dacc0a8bdd4948d6b51553f4d"
+        }
+      ]
+    },
+    {
+      "kind": "local_replay",
+      "status": "local_checked",
+      "network": "local",
+      "scope": "20,000 random calls beside the published program and the integer model in the LiteSVM of solders 0.29.0: same results, logs, bytes and lamports.",
+      "command": "python3 benchmarks/amm-arena/fast/replay.py --calls 20000 --seed 1",
+      "artifacts": [
+        {
+          "path": "benchmarks/amm-arena/fast/crust_fast_amm.so",
+          "sha256": "db49a71fdd74790b666ecf82c4edc00c2c794ffc94608cc2e38774e4426f8af0"
+        },
+        {
+          "path": "benchmarks/amm-arena/fast/replay.py",
+          "sha256": "ab236e265842a36e6669ba32b4632483767254e086e68701252099fa885c0e96"
+        },
+        {
+          "path": "benchmarks/amm-arena/oracle.py",
+          "sha256": "6fa635ff014b1104466f89c08ed6f1ac2308f0de90d5cea4667228dd56bb73a2"
+        },
+        {
+          "path": "benchmarks/amm-arena/fast/results/solders-0.29.0.json",
+          "sha256": "64c9b92f3d8d867693bd6420bc4e809b0d1db49ad0cd06502aebb4b13518b270"
+        }
+      ]
+    },
+    {
+      "kind": "local_replay",
+      "status": "local_checked",
+      "network": "local",
+      "scope": "5,105 transactions in the bank of Agave 4.5.2 and in Crust's CV-17 bank: same error, fee, units and account bytes as each other and as the integer model. Logs are not compared.",
+      "command": "python3 benchmarks/amm-arena/fast/bank_replay.py --validator CHECKOUT --agave RUNNER --calls 5000",
+      "artifacts": [
+        {
+          "path": "benchmarks/amm-arena/fast/crust_fast_amm.so",
+          "sha256": "db49a71fdd74790b666ecf82c4edc00c2c794ffc94608cc2e38774e4426f8af0"
+        },
+        {
+          "path": "benchmarks/amm-arena/fast/bank_replay.py",
+          "sha256": "46a7796d43b050d6f237c61f794ab979361ba723a058bc2bdf6f31d9cb332b16"
+        },
+        {
+          "path": "benchmarks/amm-arena/fast/results/banks.json",
+          "sha256": "6135969cb40abd8ed2cc65be3645b6150e1adb881a20a92f2864c2565c7bb034"
+        }
+      ]
+    }
+  ],
+  "limitations": [
+    "Nobody else has reviewed or repeated this.",
+    "Pools whose reserves and amount together reach 2^43 gain little or nothing, and some refused calls cost more than before.",
+    "16 paths with the 128-bit division and one for pools of another length are only tested.",
+    "A local test program with made-up pools. No token transfer, no network, no real funds, and no claim that such a pool is safe to use.",
+    "Not run on ARM64."
+  ],
+  "authorization": false
+}
