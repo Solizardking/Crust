@@ -1,0 +1,46 @@
+CUDA-03 runner validation transcript (reproduce.ps1, full two-build run)
+captured-at: 2026-12-28 (submission host, same host as the original evidence)
+command: powershell -File reproduce.ps1 -DepsRoot <BOUNTY_ROOT>\deps -WorkRoot <BOUNTY_ROOT>\repro-run
+scope: validates the runner script itself (RUNNER.md / reproduce.ps1); it is a
+       re-run on the reference host, NOT an independent third-party reproduction.
+
+--- transcript ---
+
+revision : 781f1379c0412cd7b0dc025f165cbbaba60bab3e (pinned 42786cc8aaf83bbaa2dafc9eedb1a82eb366f88e in history)
+rustc    : rustc 1.99.1 (58cf8f9c3 2026-10-13)
+cargo-ox : cargo-oxide 0.5.0
+llc      : LLVM version 23.1.6
+nvcc     : Cuda compilation tools, release 13.3, V13.3.73
+--- build 1 (fresh empty CARGO_TARGET_DIR) ---
+build1 : exit=0  target=<BOUNTY_ROOT>\repro-run\target1
+--- build 2 (fresh empty CARGO_TARGET_DIR) ---
+build2 : exit=0  target=<BOUNTY_ROOT>\repro-run\target2
+--- raw byte comparison (build1 vs build2 vs manifest) ---
+OK   affine_i32.ptx  bytes=2067 (manifest 2067)  sha256=b140c0f148e11db05dba8ff4bdeccfb97caafdafeaa6b06a54c6e4e334817f55
+OK   affine_i32.ll  bytes=6135 (manifest 6135)  sha256=66e76177425cb5c72f156895014ed6b5d2b9d09a3d90c188fd6d247a9c3f4987
+OK   affine_i32.opt.ll  bytes=4386 (manifest 4386)  sha256=cf23ff9f004c2ba85913284e42509d53df7c46df5dcc781e02f85b1d411dca42
+RAW COMPARISON: ALL_ARTIFACTS_BYTE_IDENTICAL (both builds match manifest)
+--- verify-artifact.ps1 ---
+  | verify: <REPO>\cuda-oxide\crates\rustc-codegen-cuda\examples\affine_i32\manifest.json
+  |   [OK]   pinned revision is in git history (ancestor of HEAD)
+  |   [OK]   source tree sha256 (example + local crates)
+  |   [OK]   artifact affine_i32.ptx sha256
+  |   [OK]   artifact affine_i32.ll sha256
+  |   [OK]   artifact affine_i32.opt.ll sha256
+  |   [OK]   PTX .target architecture
+  |   [OK]   PTX .version
+  |   [OK]   PTX embeds affine mad instruction = mad.lo.s32 	%r9, %r8, 3, 7;
+  | VERDICT: PASS
+VERDICT: PASS
+EXITCODE=0
+--- git status after the run (artifacts unchanged vs the committed tree) ---
+?? cuda-oxide/crates/rustc-codegen-cuda/examples/affine_i32/RUNNER.md
+?? cuda-oxide/crates/rustc-codegen-cuda/examples/affine_i32/reproduce.ps1
+
+--- end transcript ---
+
+Notes:
+- Both builds ran with a fresh, empty CARGO_TARGET_DIR and CARGO_INCREMENTAL=0;
+  the working tree's committed artifacts were byte-identical to the freshly
+  built ones (git status shows only the two new, untracked runner files).
+- Earlier smoke test: reproduce.ps1 -SkipBuild (verifier-only mode) exits 0.

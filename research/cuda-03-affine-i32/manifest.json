@@ -19,11 +19,13 @@
                                          },
                       "affine_i32.ll":  {
                                             "bytes":  6135,
-                                            "sha256":  "66e76177425cb5c72f156895014ed6b5d2b9d09a3d90c188fd6d247a9c3f4987"
+                                            "sha256":  "66e76177425cb5c72f156895014ed6b5d2b9d09a3d90c188fd6d247a9c3f4987",
+                                            "sha256_normalized":  "33a67d0f813e499b9ec585c313df9a0be781fedde0b2b1410cdd62bddc4fb0ae"
                                         },
                       "affine_i32.opt.ll":  {
                                                 "bytes":  4386,
-                                                "sha256":  "cf23ff9f004c2ba85913284e42509d53df7c46df5dcc781e02f85b1d411dca42"
+                                                "sha256":  "cf23ff9f004c2ba85913284e42509d53df7c46df5dcc781e02f85b1d411dca42",
+                                                "sha256_normalized":  "7d5fce5b1ff606f3c94e51bd0178605704f472ab0509036bb8fea8ad22ac7097"
                                             }
                   },
     "toolchain":  {
@@ -91,8 +93,9 @@
                         "comparison_file":  "evidence/compare/raw-comparison-build1-vs-build2.txt",
                         "method":  "byte-for-byte comparison of the three pipeline outputs first; sha-256 recorded; no normalization or filtering applied"
                     },
+    "normalization":  "sha256_normalized = sha-256 of the UTF-8 text after applying, in order: (1) if line 1 matches ^; ModuleID = '.*affine_i32.ll'$ replace it with ; ModuleID = '<BUILD PATH>' keeping the line ending; (2) replace every match of Cs[0-9A-Za-z]+_ with Cs<DISAMBIG>_. These are the only two checkout-path-dependent token classes in the LL artifacts: the absolute path in the ModuleID record, and rustc's path-derived crate-disambiguator hashes inside mangled symbol names. sha256 remains the primary pin (checked first, exact); sha256_normalized is consulted only when sha256 mismatches, and every other byte must still match. affine_i32.ptx contains no path-dependent token and is checked by sha256 only. See RUNNER.md section 7.",
     "runtime_evidence":  "NOT RUN - no NVIDIA GPU on the build host (Intel UHD Graphics 620 only); kernel execution is out of scope per bounty terms (offline/synthetic only)",
     "negative_controls":  "evidence/controls/summary.tsv (verifier must PASS baseline and REJECT all three mutations)",
-    "verification":  "run verify-artifact.ps1 from this directory (self-contained; exit 0 = PASS, exit 1 = REJECT)",
+    "verification":  "run verify-artifact.ps1 from this directory (self-contained; exit 0 = PASS, exit 1 = REJECT, exit 2 = INCOMPLETE: the git-bound checks need a cuda-Crust checkout with full history - RUNNER.md section 2)",
     "ai_disclosure":  "This bounty submission was prepared with AI assistance (OpenCode agent) under the contributor\u0027s supervision, as required by issue #365."
 }

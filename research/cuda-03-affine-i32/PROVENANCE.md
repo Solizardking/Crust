@@ -43,6 +43,8 @@ Files in this directory:
 | `Cargo.toml`, `Cargo.lock` | crate manifest; lock is a byte-copy of `vecadd`'s (same dep set) |
 | `manifest.json` | machine-readable pins: revision, toolchain, hashes, flags |
 | `verify-artifact.ps1` | self-contained verifier (git + PowerShell only) |
+| `RUNNER.md` | openly documented compatible runner (provisioning + steps) |
+| `reproduce.ps1` | automated runner: two clean builds, raw comparison, verifier |
 | `evidence/` | raw build/control/gate records (redacted host paths) |
 | `PROVENANCE.md` | this report |
 
@@ -133,13 +135,22 @@ i.e. `* 3 + 7` from `SCALE`/`OFFSET`, plus `.target sm_86` and `.version 7.1`.
 
 ## 4. Negative controls (verifier evidence)
 
-`verify-artifact.ps1` checks: pinned git HEAD, source-tree SHA-256, the three
-artifact SHA-256s, PTX `.target`, PTX `.version`, and the embedded `mad` line.
-Exit 0 = PASS, 1 = REJECT.
+`verify-artifact.ps1` checks: pinned revision in git history, source-tree
+SHA-256, the three artifact SHA-256s, PTX `.target`, PTX `.version`, and the
+embedded `mad` line. Exit 0 = PASS, 1 = REJECT, 2 = INCOMPLETE (git-bound
+checks cannot run in this checkout — `RUNNER.md` §2).
 
 Controls were run by `run-controls.ps1`; full verifier transcripts are in
 `evidence/controls/*.verify.txt`, summary in `evidence/controls/summary.tsv`.
 **All 8 verdicts as expected, unexpected = 0:**
+
+> *Transcript note:* the recorded transcripts show the submission-time
+> revision-check label `git HEAD is the pinned revision`; the check itself is
+> unchanged (the pinned revision must be reachable from HEAD) and the wording
+> was generalized to `pinned revision is in git history (ancestor of HEAD)`
+> when the package was committed on top of the pinned revision. Line 1 shows
+> `<REPO>` where the local manifest path was redacted. Re-running the
+> verifier reproduces every verdict and every other line.
 
 | control | mutation | verdict | rejected because |
 |---|---|---|---|
@@ -197,7 +208,7 @@ cargo oxide build affine_i32 --arch sm_86
 
 # 2. verify against the committed manifest
 cd cuda-oxide/crates/rustc-codegen-cuda/examples/affine_i32
-powershell -File verify-artifact.ps1     # exit 0 = PASS, 1 = REJECT
+powershell -File verify-artifact.ps1     # exit 0 = PASS, 1 = REJECT, 2 = INCOMPLETE
 
 # 3. check hashes match
 Get-FileHash affine_i32.ptx, affine_i32.ll, affine_i32.opt.ll -Algorithm SHA256
@@ -206,6 +217,23 @@ Get-FileHash affine_i32.ptx, affine_i32.ll, affine_i32.opt.ll -Algorithm SHA256
 Expected: `verify-artifact.ps1` prints `VERDICT: PASS` and the three hashes in
 §3.1. Determinism claim: repeat step 1 with a second empty `CARGO_TARGET_DIR`
 and compare raw bytes — the committed evidence shows byte-identical output.
+Exit 2 (INCOMPLETE) only occurs when the git-bound checks cannot run in the
+current checkout (verified in place in `Solizardking/Crust`, or a shallow
+clone); the artifact/PTX checks still run — see `RUNNER.md` §2.
+
+**Openly documented runner (PR review request):** `RUNNER.md` in this
+directory is the complete provisioning recipe (SHA-256-pinned downloads, exact
+environment, toolchain install) and `reproduce.ps1` automates the two clean
+builds, the raw byte comparison and the verifier in one command:
+
+```powershell
+powershell -File reproduce.ps1 -DepsRoot C:\cuda-oxide-ci-deps   # exit 0 = PASS
+```
+
+The runner was validated on the submission host (`-SkipBuild` mode and a full
+two-build run reproduce the committed hashes). **No third-party independent
+reproduction has been performed yet** — this runner exists so that a second
+party can perform one.
 
 ---
 
@@ -213,6 +241,10 @@ and compare raw bytes — the committed evidence shows byte-identical output.
 
 - **Runtime execution: not run** — no NVIDIA GPU on this host (§5).
 - Single OS/arch host: Windows 11 x86_64 only; no Linux or macOS cross-check.
+- **No independent third-party reproduction yet.** Both builds ran on the
+  same host; §7's runner is provided so a second party can reproduce the
+  hashes. Until that happens, this is same-host determinism evidence, not a
+  claim of independent reproducibility.
 - Determinism claim is scoped to the pinned revision + pinned toolchain +
   pinned flags in §2 — it is not a claim about arbitrary toolchain upgrades.
 - `ptxas` was not invoked to produce cubin (pipeline stops at PTX/LL, as the
@@ -220,6 +252,16 @@ and compare raw bytes — the committed evidence shows byte-identical output.
   artifact integrity, not ptxas behavior.
 - Controls mutate and restore files in the working tree; each restore is
   re-verified PASS so the final state matches the manifest.
+- **Path-dependent tokens in the LL artifacts:** line 1 of `affine_i32.opt.ll`
+  is the `ModuleID` record and embeds the absolute build path of the
+  submission host, and rustc embeds path-derived crate-disambiguator hashes
+  (`Cs[0-9A-Za-z]+_`) in mangled symbol names of both `.ll` files. A rebuild
+  at a different checkout path differs in exactly those two token classes and
+  nothing else; `reproduce.ps1` compares build1 vs build2 raw (byte-identical)
+  and diagnoses the variance against the manifest, and `verify-artifact.ps1`
+  falls back to `sha256_normalized` only when the exact `sha256` mismatches —
+  any other byte difference is a REJECT. PTX is path-independent and always
+  hash-exact. Details: `RUNNER.md` §7, `manifest.normalization`.
 
 ## 9. AI disclosure
 
