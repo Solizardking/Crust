@@ -1,0 +1,299 @@
+{
+ "schema": "crust/qualification-dossier/v1",
+ "date": "2026-12-29",
+ "main": "4be195a3ab809110dd37a728f4acb57cc3448e53",
+ "statuses": [
+  "author_reported",
+  "author_reproduced",
+  "independently_reviewed_documents",
+  "missing",
+  "failed",
+  "not_run"
+ ],
+ "verdict": {
+  "mainnet": "NO-GO",
+  "live_market": "NO-GO",
+  "devnet_voting": "NO-GO",
+  "non_voting_devnet_node": "NOT READY"
+ },
+ "validator": {
+  "stack": [
+   {
+    "pr": 1079,
+    "head": "8bc55642890678b0e7038a4e8664a797564813d4",
+    "base": "main",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1095,
+    "head": "f5a06ba4368aa49a00d510089b070dbb221f71d5",
+    "base": "#1079",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1098,
+    "head": "c8373e641a1f8db829e27362876f65a717ab92da",
+    "base": "#1095",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1100,
+    "head": "27bd773fd7e5c0a59acfe9a7e8160765686114cd",
+    "base": "#1098",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1162,
+    "head": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+    "base": "#1100",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   }
+  ],
+  "reference": {
+   "agave": "4.5.2",
+   "solana_sbpf": "0.27.0",
+   "rust": "1.99.1"
+  },
+  "claims": [
+   {
+    "claim": "CV-15 bank hashes equal the reference",
+    "denominator": "51 of 51 per platform, 3 fixtures that start from a reference snapshot",
+    "status": "author_reported",
+    "run_by": "owner",
+    "platform": "macOS and Linux ARM64",
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv15/frozen-baseline.json",
+     "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d"
+    }
+   },
+   {
+    "claim": "CV-15 represented accounts equal the reference",
+    "denominator": "16,776 comparisons, 160 signed transactions per platform",
+    "status": "author_reported",
+    "run_by": "owner",
+    "platform": "macOS and Linux ARM64",
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv15/frozen-baseline.json",
+     "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d"
+    }
+   },
+   {
+    "claim": "CV-15 continues from a clean checkpoint",
+    "denominator": "6 restores, 34 hashes, 11,235 comparisons per platform",
+    "status": "author_reported",
+    "run_by": "owner",
+    "platform": "macOS and Linux ARM64",
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv15/frozen-baseline.json",
+     "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d"
+    }
+   },
+   {
+    "claim": "CV-16 decides like the reference which programs are allowed",
+    "denominator": "163,718 programs, 0 differences",
+    "status": "author_reproduced",
+    "run_by": "author",
+    "platform": "Linux x86-64",
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv16/receipt.json",
+     "sha256": "5480ac6cbc4f4904b290868f4aa6fbf3f1db7765c02c24a0f5e2782f2e860d26"
+    }
+   },
+   {
+    "claim": "CV-16 runs ordinary instructions like Agave",
+    "denominator": "1,752 transactions, 1,770 accounts, 0 differences",
+    "status": "author_reproduced",
+    "run_by": "author",
+    "platform": "Linux x86-64",
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv16/receipt.json",
+     "sha256": "5480ac6cbc4f4904b290868f4aa6fbf3f1db7765c02c24a0f5e2782f2e860d26"
+    }
+   },
+   {
+    "claim": "CV-16 runs function calls and the stack like Agave",
+    "denominator": "936 transactions, 946 accounts, 0 differences",
+    "status": "author_reproduced",
+    "run_by": "author",
+    "platform": "Linux x86-64",
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv16/receipt.json",
+     "sha256": "5480ac6cbc4f4904b290868f4aa6fbf3f1db7765c02c24a0f5e2782f2e860d26"
+    }
+   },
+   {
+    "claim": "Final CV-16 receipt on ARM64",
+    "denominator": "none",
+    "status": "not_run",
+    "run_by": null,
+    "platform": null,
+    "evidence": null
+   },
+   {
+    "claim": "Recovery after an abrupt stop",
+    "denominator": "none",
+    "status": "not_run",
+    "run_by": null,
+    "platform": null,
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv15/frozen-baseline.json",
+     "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d"
+    }
+   },
+   {
+    "claim": "Consensus, fork choice and vote safety in an isolated cluster",
+    "denominator": "none",
+    "status": "not_run",
+    "run_by": null,
+    "platform": null,
+    "evidence": {
+     "commit": "2d711d3c608a7e2e9fbdaf11fc732f8429e663b9",
+     "file": "research/cv15/frozen-baseline.json",
+     "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d"
+    }
+   }
+  ],
+  "document_review": {
+   "slot": "CV-EVID-01",
+   "reviewer": "wondxpt",
+   "date": "2026-12-29",
+   "covers": [
+    "#1095",
+    "#1098",
+    "#1100"
+   ],
+   "does_not_cover": [
+    "#1162"
+   ],
+   "path": "research/cv-evid-01"
+  },
+  "not_supported": [
+   "syscalls",
+   "calls between programs",
+   "heap",
+   "read-only data",
+   "program files other than one-segment v3",
+   "division by zero, memory faults, calls nested deeper than 63, running out of units"
+  ],
+  "decisions": {
+   "research_evidence_ready": true,
+   "independent_review_complete": false,
+   "isolated_rehearsal_qualified": false,
+   "release_candidate_qualified": false,
+   "public_release_authorized": false
+  }
+ },
+ "oracle": {
+  "stack": [
+   {
+    "pr": 1101,
+    "head": "2a54468b4af2f936ee95aa3dd47a8b416efb57e4",
+    "base": "main",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1137,
+    "head": "0df2e45e6a240a2781a5a1098e4440009c731646",
+    "base": "#1101",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1140,
+    "head": "eb1163a6b16ee843281995c371fba888030f403c",
+    "base": "#1137",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1141,
+    "head": "81cea3fa7742148159fb3ca829ccbe30a08d6bdd",
+    "base": "#1140",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1144,
+    "head": "28456e01fe3a3532253e2c4de7ed8dba7476768a",
+    "base": "#1141",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   },
+   {
+    "pr": 1159,
+    "head": "3f38ea69c18f4d79881314f531d9c4e9ec3edcbf",
+    "base": "#1144",
+    "state": "open draft",
+    "hosted_checks": "no job ran (account billing lock)"
+   }
+  ],
+  "reference": {
+   "agave": "4.5.2",
+   "percolator_wrapper_sha256": "6afacadef4b755f04fa209030b0874c3e9dd9cdf77a611c7f07ef641e613df9d",
+   "lean": "4.36.0",
+   "z3": "5.5.0"
+  },
+  "claims_source": {
+   "commit": "3f38ea69c18f4d79881314f531d9c4e9ec3edcbf",
+   "file": "research/percolator-oracle/m15/manifest.json",
+   "sha256": "079884ac352a25134e85838ef7716d14223797007dbd85361ebe6a737e0117a7"
+  },
+  "claims_by_status": {
+   "failed": 2,
+   "missing": 3,
+   "not_run": 3,
+   "reported": 5,
+   "reproduced": 12
+  },
+  "document_review": null,
+  "assigned_reviews": {
+   "PO-CONF-01": "599665118, M0",
+   "PO-EVID-02": "jefrinmsa, M14"
+  },
+  "not_supported": [
+   "checking a price's source inside a compiled program",
+   "who may write a price record",
+   "age limits checked by the program",
+   "live provider data"
+  ],
+  "decisions": {
+   "research_evidence_ready": true,
+   "independent_review_complete": false,
+   "isolated_rehearsal_qualified": false,
+   "release_candidate_qualified": false,
+   "public_release_authorized": false
+  }
+ },
+ "observer": {
+  "status": "read-only devnet observer, online",
+  "is_validator": false,
+  "trusts": "one RPC server",
+  "observed": {
+   "date": "2026-12-29",
+   "problems": 0,
+   "gaps": 8,
+   "slots_behind_about": 1450
+  }
+ },
+ "lean_client": {
+  "pr": "Solizardking/lean-solana-client#45",
+  "handoff_head": "43c1dfbeb348116b1f6c36a94f2d0d8bc0a3e375",
+  "current_head": "5a2970fae579ebc02491534fe52f94a268deda46",
+  "change": "2 later commits: readiness documents and an ARM64 replay record",
+  "rerun_here": false
+ },
+ "dco": "Only #1137 has a Signed-off-by line on its head commit. The owner decides on sign-off."
+}
