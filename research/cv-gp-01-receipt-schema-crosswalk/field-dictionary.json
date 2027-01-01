@@ -1,0 +1,1125 @@
+{
+  "dictionary_schema": "crust/cv-gp-01/field-dictionary/v1",
+  "generated_from": "pinned copies in this directory; see README.md for provenance",
+  "receipts": {
+    "cv15": {
+      "file": "cv15-frozen-baseline.json",
+      "schema": "crust/cv15/frozen-baseline/v1",
+      "source": "research/cv15/frozen-baseline.json",
+      "commit": "f5a06ba4368aa49a00d510089b070dbb221f71d5",
+      "pr": 1095,
+      "sha256": "f7254ee69aea0d8df7576667c729ef278e4c516f825f15e91d8495285f54c04d",
+      "field_count": 38,
+      "fields": {
+        "fixtures": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "fixtures.atomic_publication": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "fixtures.atomic_publication.commit": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "7016e2330f9a55cb85ca39fb845c4db209dec144"
+        },
+        "fixtures.atomic_publication.macos": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "pending"
+        },
+        "fixtures.atomic_publication.platforms_verified": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "fixtures.atomic_publication.platforms_verified[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "linux-arm64"
+        },
+        "fixtures.checkpoint_continuation": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "fixtures.checkpoint_continuation.account_comparisons_per_platform": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 11235
+        },
+        "fixtures.checkpoint_continuation.commit": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "bca8e4ba3b0d89dcfbede3fc31cff66bdb54ab6f"
+        },
+        "fixtures.checkpoint_continuation.hash_matches_per_platform": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 34
+        },
+        "fixtures.checkpoint_continuation.platforms": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "fixtures.checkpoint_continuation.platforms[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "macos-arm64"
+        },
+        "fixtures.checkpoint_continuation.roundtrips_per_platform": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 6
+        },
+        "fixtures.qualification": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "fixtures.qualification.bank_hash_matches_per_platform": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 51
+        },
+        "fixtures.qualification.linux_arm64": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "fixtures.qualification.linux_arm64.commit": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "fb7cbcb56e6ded7d1a40d40e03022f06bff4dd35"
+        },
+        "fixtures.qualification.linux_arm64.reference_sha256": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "a41fd06d20ea314d6f07ecb22aeef058f7b675edca6ac11d304c2b5bd384b789"
+        },
+        "fixtures.qualification.macos": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "fixtures.qualification.macos.commit": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "390a170a2c16175aea30bd5ada79d994cccc4cda"
+        },
+        "fixtures.qualification.macos.reference_sha256": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "171e29b4c9efc8e58358efd973c38e01494139ae500471f2fe43e31e3fc6f271"
+        },
+        "fixtures.qualification.represented_account_comparisons_per_platform": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 16776
+        },
+        "fixtures.qualification.signed_local_transactions_per_platform": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 160
+        },
+        "reference": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "Agave 4.5.2 locked local diagnostic"
+        },
+        "review": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "Owner-reported terminal results; independent external review and DCO pending. Counts match across platforms; disposable identities prevent claiming byte-identical bank transcripts. No public deployment."
+        },
+        "rust_toolchain": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "1.99.1"
+        },
+        "schema": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "crust/cv15/frozen-baseline/v1"
+        },
+        "scope": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "scope.abrupt_crash_recovery": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "scope.consensus_qualified": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "scope.full_runtime_execution": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "scope.independent_full_bank_hash_parity": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "scope.initial_reference_snapshot": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": true
+        },
+        "scope.later_reference_parent_hashes_used_for_execution": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "scope.later_reference_state_used_for_execution": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "scope.voting": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "stack_base": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "8bc55642890678b0e7038a4e8664a797564813d4"
+        },
+        "status": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "bounded-research-review"
+        }
+      }
+    },
+    "cv16": {
+      "file": "cv16-receipt.json",
+      "schema": "crust/cv16/receipt/v1",
+      "source": "research/cv16/receipt.json",
+      "commit": "27bd773fd7e5c0a59acfe9a7e8160765686114cd",
+      "pr": 1100,
+      "sha256": "47f87b76a8282cb464f4b7764194595efb1429f60fb4b79c0f6da4c393615da9",
+      "field_count": 92,
+      "fields": {
+        "evidence": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "author, not independently reviewed"
+        },
+        "inventory": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.accepted_by_reference": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 113
+        },
+        "inventory.families": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.alu32": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.alu32.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 25
+        },
+        "inventory.families.alu32.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "inventory.families.alu32.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 25
+        },
+        "inventory.families.alu64": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.alu64.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 25
+        },
+        "inventory.families.alu64.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 5
+        },
+        "inventory.families.alu64.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 25
+        },
+        "inventory.families.branches32": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.branches32.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 22
+        },
+        "inventory.families.branches32.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "inventory.families.branches32.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 22
+        },
+        "inventory.families.branches64": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.branches64.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 22
+        },
+        "inventory.families.branches64.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 12
+        },
+        "inventory.families.branches64.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 22
+        },
+        "inventory.families.byte_order": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.byte_order.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 2
+        },
+        "inventory.families.byte_order.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "inventory.families.byte_order.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 2
+        },
+        "inventory.families.calls": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.calls.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 2
+        },
+        "inventory.families.calls.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "inventory.families.calls.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "inventory.families.constant": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.constant.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.constant.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.constant.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.exit": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.exit.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.exit.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.exit.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.jump": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.jump.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.jump.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.jump.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1
+        },
+        "inventory.families.loads": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.loads.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 4
+        },
+        "inventory.families.loads.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 4
+        },
+        "inventory.families.loads.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 4
+        },
+        "inventory.families.stores": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "inventory.families.stores.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 8
+        },
+        "inventory.families.stores.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 8
+        },
+        "inventory.families.stores.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 8
+        },
+        "inventory.full_runtime_execution": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "inventory.reference": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "solana-sbpf 0.27.0, verifier rules for SBPF v3"
+        },
+        "inventory.run_by_cv14": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 32
+        },
+        "inventory.run_by_cv16": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 111
+        },
+        "inventory.schema": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "crust/cv16/instruction-inventory/v2"
+        },
+        "inventory.unsupported_instructions": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "inventory.unsupported_instructions[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "call to a syscall or function (0x85)"
+        },
+        "inventory.unsupported_outcomes": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "inventory.unsupported_outcomes[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "division by zero"
+        },
+        "inventory.unsupported_runtime": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "inventory.unsupported_runtime[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "syscalls"
+        },
+        "inventory.voting": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "ordinary": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "ordinary.accounts_compared": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1770
+        },
+        "ordinary.compared": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "ordinary.compared[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "status"
+        },
+        "ordinary.differences": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "ordinary.full_runtime_execution": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "ordinary.instructions": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 96
+        },
+        "ordinary.operand_pairs": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 23208
+        },
+        "ordinary.random_programs": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 200
+        },
+        "ordinary.reference": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "Agave 4.5.2"
+        },
+        "ordinary.result_sha256": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "6b2c0313bec78f66bc59fe00addbd05aaf723f3680b36c0f2a4a1ded673cd809"
+        },
+        "ordinary.schema": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "crust/cv16/ordinary-reference/v1"
+        },
+        "ordinary.signatures_checked": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "ordinary.transactions": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 1752
+        },
+        "ordinary.voting": {
+          "types": [
+            "boolean"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": false
+        },
+        "platform": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "linux-x86_64"
+        },
+        "reference_executables_sha256": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "reference_executables_sha256.research/cv14/m4/agave": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "25ef3e36670d820b3e027ecccad6827df4ee66b6fcc4f14696732e6058921030"
+        },
+        "reference_executables_sha256.research/cv16/verifier": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "946950992faeafc8ef5e5698b36f986e422625de59d98db12abded9fcf63711c"
+        },
+        "rust": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "1.99.1"
+        },
+        "schema": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "crust/cv16/receipt/v1"
+        },
+        "verifier": {
+          "types": [
+            "object"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "dict"
+        },
+        "verifier.accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 16463
+        },
+        "verifier.cases_sha256": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "a70748fcd92398fd0c7b5335dac5d8a9f60945702f446fdacf910ca9332372db"
+        },
+        "verifier.differences": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 0
+        },
+        "verifier.instructions_accepted": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 113
+        },
+        "verifier.not_compared": {
+          "types": [
+            "array"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "list"
+        },
+        "verifier.not_compared[]": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "which function or syscall a call reaches"
+        },
+        "verifier.programs": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 163718
+        },
+        "verifier.reference": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "solana-sbpf 0.27.0 RequisiteVerifier, SBPF v3"
+        },
+        "verifier.refused": {
+          "types": [
+            "number"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": 147255
+        },
+        "verifier.schema": {
+          "types": [
+            "string"
+          ],
+          "observed_in_pinned_instance": true,
+          "example": "crust/cv16/verifier-reference/v1"
+        }
+      }
+    }
+  },
+  "crosswalk": {
+    "shared_paths": [
+      "schema"
+    ],
+    "cv15_only_paths": [
+      "fixtures",
+      "fixtures.atomic_publication",
+      "fixtures.atomic_publication.commit",
+      "fixtures.atomic_publication.macos",
+      "fixtures.atomic_publication.platforms_verified",
+      "fixtures.atomic_publication.platforms_verified[]",
+      "fixtures.checkpoint_continuation",
+      "fixtures.checkpoint_continuation.account_comparisons_per_platform",
+      "fixtures.checkpoint_continuation.commit",
+      "fixtures.checkpoint_continuation.hash_matches_per_platform",
+      "fixtures.checkpoint_continuation.platforms",
+      "fixtures.checkpoint_continuation.platforms[]",
+      "fixtures.checkpoint_continuation.roundtrips_per_platform",
+      "fixtures.qualification",
+      "fixtures.qualification.bank_hash_matches_per_platform",
+      "fixtures.qualification.linux_arm64",
+      "fixtures.qualification.linux_arm64.commit",
+      "fixtures.qualification.linux_arm64.reference_sha256",
+      "fixtures.qualification.macos",
+      "fixtures.qualification.macos.commit",
+      "fixtures.qualification.macos.reference_sha256",
+      "fixtures.qualification.represented_account_comparisons_per_platform",
+      "fixtures.qualification.signed_local_transactions_per_platform",
+      "reference",
+      "review",
+      "rust_toolchain",
+      "scope",
+      "scope.abrupt_crash_recovery",
+      "scope.consensus_qualified",
+      "scope.full_runtime_execution",
+      "scope.independent_full_bank_hash_parity",
+      "scope.initial_reference_snapshot",
+      "scope.later_reference_parent_hashes_used_for_execution",
+      "scope.later_reference_state_used_for_execution",
+      "scope.voting",
+      "stack_base",
+      "status"
+    ],
+    "cv16_only_paths": [
+      "evidence",
+      "inventory",
+      "inventory.accepted_by_reference",
+      "inventory.families",
+      "inventory.families.alu32",
+      "inventory.families.alu32.accepted",
+      "inventory.families.alu32.run_by_cv14",
+      "inventory.families.alu32.run_by_cv16",
+      "inventory.families.alu64",
+      "inventory.families.alu64.accepted",
+      "inventory.families.alu64.run_by_cv14",
+      "inventory.families.alu64.run_by_cv16",
+      "inventory.families.branches32",
+      "inventory.families.branches32.accepted",
+      "inventory.families.branches32.run_by_cv14",
+      "inventory.families.branches32.run_by_cv16",
+      "inventory.families.branches64",
+      "inventory.families.branches64.accepted",
+      "inventory.families.branches64.run_by_cv14",
+      "inventory.families.branches64.run_by_cv16",
+      "inventory.families.byte_order",
+      "inventory.families.byte_order.accepted",
+      "inventory.families.byte_order.run_by_cv14",
+      "inventory.families.byte_order.run_by_cv16",
+      "inventory.families.calls",
+      "inventory.families.calls.accepted",
+      "inventory.families.calls.run_by_cv14",
+      "inventory.families.calls.run_by_cv16",
+      "inventory.families.constant",
+      "inventory.families.constant.accepted",
+      "inventory.families.constant.run_by_cv14",
+      "inventory.families.constant.run_by_cv16",
+      "inventory.families.exit",
+      "inventory.families.exit.accepted",
+      "inventory.families.exit.run_by_cv14",
+      "inventory.families.exit.run_by_cv16",
+      "inventory.families.jump",
+      "inventory.families.jump.accepted",
+      "inventory.families.jump.run_by_cv14",
+      "inventory.families.jump.run_by_cv16",
+      "inventory.families.loads",
+      "inventory.families.loads.accepted",
+      "inventory.families.loads.run_by_cv14",
+      "inventory.families.loads.run_by_cv16",
+      "inventory.families.stores",
+      "inventory.families.stores.accepted",
+      "inventory.families.stores.run_by_cv14",
+      "inventory.families.stores.run_by_cv16",
+      "inventory.full_runtime_execution",
+      "inventory.reference",
+      "inventory.run_by_cv14",
+      "inventory.run_by_cv16",
+      "inventory.schema",
+      "inventory.unsupported_instructions",
+      "inventory.unsupported_instructions[]",
+      "inventory.unsupported_outcomes",
+      "inventory.unsupported_outcomes[]",
+      "inventory.unsupported_runtime",
+      "inventory.unsupported_runtime[]",
+      "inventory.voting",
+      "ordinary",
+      "ordinary.accounts_compared",
+      "ordinary.compared",
+      "ordinary.compared[]",
+      "ordinary.differences",
+      "ordinary.full_runtime_execution",
+      "ordinary.instructions",
+      "ordinary.operand_pairs",
+      "ordinary.random_programs",
+      "ordinary.reference",
+      "ordinary.result_sha256",
+      "ordinary.schema",
+      "ordinary.signatures_checked",
+      "ordinary.transactions",
+      "ordinary.voting",
+      "platform",
+      "reference_executables_sha256",
+      "reference_executables_sha256.research/cv14/m4/agave",
+      "reference_executables_sha256.research/cv16/verifier",
+      "rust",
+      "verifier",
+      "verifier.accepted",
+      "verifier.cases_sha256",
+      "verifier.differences",
+      "verifier.instructions_accepted",
+      "verifier.not_compared",
+      "verifier.not_compared[]",
+      "verifier.programs",
+      "verifier.reference",
+      "verifier.refused",
+      "verifier.schema"
+    ],
+    "semantic_correspondences": [
+      {
+        "cv15": "rust_toolchain",
+        "cv16": "rust",
+        "relation": "renamed",
+        "note": "Both pin Rust 1.99.1 in the pinned instances."
+      },
+      {
+        "cv15": "reference",
+        "cv16": "inventory.reference / verifier.reference / ordinary.reference",
+        "relation": "split",
+        "note": "CV-15 has one top-level reference string; CV-16 repeats a reference per section with different values (solana-sbpf 0.27.0 vs Agave 4.5.2), so a name-only merge would lose which reference each count used."
+      },
+      {
+        "cv15": "scope.full_runtime_execution",
+        "cv16": "inventory.full_runtime_execution + ordinary.full_runtime_execution",
+        "relation": "moved-and-duplicated",
+        "note": "False in all three places in the pinned instances."
+      },
+      {
+        "cv15": "scope.voting",
+        "cv16": "inventory.voting + ordinary.voting",
+        "relation": "moved-and-duplicated",
+        "note": "False in all three places."
+      },
+      {
+        "cv15": "review",
+        "cv16": "evidence",
+        "relation": "renamed-narrowed",
+        "note": "CV-15 review is a paragraph (owner-reported, review/DCO pending); CV-16 evidence is a short status string (author, not independently reviewed)."
+      },
+      {
+        "cv15": "fixtures.qualification.macos.commit / linux_arm64.commit",
+        "cv16": "(none)",
+        "relation": "dropped",
+        "note": "CV-16 pins no source commit for itself; provenance is by containing PR/commit only."
+      },
+      {
+        "cv15": "(none)",
+        "cv16": "reference_executables_sha256",
+        "relation": "added",
+        "note": "CV-16 hashes reference executables by repo-relative path keys; CV-15 hashes only fixture reference outputs."
+      },
+      {
+        "cv15": "status",
+        "cv16": "(none)",
+        "relation": "dropped",
+        "note": "CV-15 carries bounded-research-review status; CV-16 carries no top-level status."
+      }
+    ]
+  }
+}
