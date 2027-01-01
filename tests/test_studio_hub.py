@@ -399,6 +399,22 @@ class HubHTTPTests(HubBase):
                          hub.toolchain.TOOL_NAMES)
         self.assertIn("crust_faucet_claim", names)
         self.assertEqual({t["name"] for t in tools if not t["annotations"]["readOnlyHint"]}, set(hub.MCP_WRITE_TOOLS))
+        code, out = self.post(
+            "/mcp", {"jsonrpc": "2.0", "id": 20, "method": "tools/call",
+                     "params": {"name": "crust_example", "arguments": {"program": "agent_budget"}}}
+        )
+        self.assertEqual(code, 200)
+        self.assertFalse(out["result"]["isError"])
+        self.assertEqual(out["result"]["structuredContent"]["program"], "agent_budget")
+        code, out = self.post(
+            "/mcp", {"jsonrpc": "2.0", "id": 21, "method": "tools/call",
+                     "params": {"name": "crust_check", "arguments": {
+                         "source": out["result"]["structuredContent"]["source"]
+                     }}}
+        )
+        self.assertEqual(code, 200)
+        self.assertTrue(out["result"]["structuredContent"]["ok"])
+        self.assertEqual(out["result"]["structuredContent"]["kind"], "program")
         code, out = self.post("/mcp", {"jsonrpc": "2.0", "id": 3, "method": "tools/call",
                                        "params": {"name": "crust_hub_register_bot", "arguments": bot()}})
         self.assertEqual(out["result"]["structuredContent"]["status"], "registered")

@@ -62,6 +62,25 @@ class ToolchainTests(unittest.TestCase):
                     source = toolchain.example(target["name"])["source"]
                     self.assertTrue(toolchain.compile_source(source, target["name"])["ok"])
 
+    def test_mcp_example_reads_studio_starters_and_native_target_examples(self):
+        from studio.programs import programs
+
+        expected = next(item for item in programs() if item["id"] == "agent_budget")
+        starter = toolchain.call_tool("crust_example", {"program": "agent_budget"})
+        self.assertEqual(starter["program"], "agent_budget")
+        self.assertEqual(starter["path"], "examples/programs/agent_budget.crust")
+        self.assertEqual(starter["source"], expected["source"])
+
+        target = toolchain.call_tool("crust_example", {"target": "sbpf-counter"})
+        self.assertEqual(target["target"], "sbpf-counter")
+        self.assertEqual(target["path"], "native/examples/counter.crust")
+
+        for args in ({}, {"target": "sbpf-counter", "program": "agent_budget"}):
+            with self.subTest(args=args), self.assertRaisesRegex(ValueError, "exactly one"):
+                toolchain.call_tool("crust_example", args)
+        with self.assertRaisesRegex(ValueError, "Unknown Studio starter program"):
+            toolchain.call_tool("crust_example", {"program": "not-a-starter"})
+
     def test_devnet_compare_verdicts(self):
         for name in toolchain.DEVNET_PROGRAMS:
             self.assertEqual(toolchain.devnet_compare(name, chain_rpc(name))["status"], "match")
@@ -87,6 +106,22 @@ class ToolchainTests(unittest.TestCase):
         self.assertTrue(call("crust_check", {"source": "x", "path": "/etc/passwd"})["isError"])
         self.assertTrue(call("crust_check", {})["isError"])
         self.assertEqual(call("crust_targets", {})["structuredContent"]["count"], 15)
+        starter = call("crust_example", {"program": "agent_budget"})
+        self.assertFalse(starter["isError"])
+        self.assertEqual(starter["structuredContent"]["program"], "agent_budget")
+        checked = call("crust_check", {"source": starter["structuredContent"]["source"]})
+        self.assertTrue(checked["structuredContent"]["ok"])
+        self.assertEqual(checked["structuredContent"]["kind"], "program")
+        self.assertIn("No proof was run", checked["structuredContent"]["note"])
+        spec = next(t for t in hub.MCP_TOOLS if t["name"] == "crust_example")
+        self.assertEqual(spec["inputSchema"]["properties"]["program"]["enum"],
+                         ["agent_budget", "escrow", "token_escrow", "key_vault", "piggy_bank", "launch_curve"])
+        self.assertEqual(spec["inputSchema"]["required"], [])
+        self.assertTrue(call("crust_example", {})["isError"])
+        self.assertTrue(call("crust_example", {
+            "target": "sbpf-counter", "program": "agent_budget"
+        })["isError"])
+        self.assertTrue(call("crust_example", {"program": "not-a-starter"})["isError"])
         with patch.object(hub, "_TOOL_LIMITER", hub.SlidingWindowLimiter(1, 60.0)):
             call("crust_check", {"source": "fn f() -> u64 { 1 }"})
             status, _ = hub.mcp_handle({"jsonrpc": "2.0", "id": 1, "method": "tools/call",

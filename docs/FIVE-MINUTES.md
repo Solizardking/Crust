@@ -19,6 +19,14 @@ To start your own, select **New**. **Copy link** gives you a link that opens you
 
 To run Studio on your own machine, use `crust studio`, or `crust studio my_program.crust` to open a file in it.
 
+### From a local MCP client
+
+Start the local Studio server from the checkout with `python3 -m studio` (`py -3 -m studio` on Windows). It listens on `http://127.0.0.1:8040`; the local MCP endpoint is `http://127.0.0.1:8040/mcp`.
+
+Call `crust_example` with `{"program":"agent_budget"}` to retrieve the same starter shown in Studio. For a native compiler example, call `crust_targets` first, then `crust_example` with a target such as `{"target":"sbpf-counter"}`. These are different namespaces: `program` selects a Studio `program <name>;` starter, while `target` selects a native sBPF compile target.
+
+The MCP `crust_check` tool only parses and type-checks source; it does not run the nine-rule proof in this guide. To reproduce the proof locally, save the returned starter as `agent_budget.crust` and run `crust program agent_budget.crust --out-dir build`.
+
 Studio stops a proof after 20 seconds of CPU time. Larger programs, such as the launchpad example, need the command line.
 
 ## On your machine

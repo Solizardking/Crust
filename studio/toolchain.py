@@ -15,6 +15,11 @@ import threading
 import time
 import urllib.request
 
+from studio.programs import (
+    FOLDER as STUDIO_PROGRAMS_FOLDER,
+    PROGRAMS as STUDIO_PROGRAMS,
+)
+
 ROOT = Path(__file__).resolve().parents[1]
 MAX_SOURCE = 16384
 DEVNET_RPC = "https://api.devnet.solana.com"
@@ -59,8 +64,29 @@ def list_targets() -> dict:
     }
 
 
-def example(target: str) -> dict:
+def example(target: str | None = None, program: str | None = None) -> dict:
+    """Read one native-target example or one Studio starter program."""
+    if (target is None) == (program is None):
+        raise ValueError("Provide exactly one of target or program.")
+
+    if program is not None:
+        if type(program) is not str or program not in {item[0] for item in STUDIO_PROGRAMS}:
+            choices = ", ".join(item[0] for item in STUDIO_PROGRAMS)
+            raise ValueError("Unknown Studio starter program. Choose from: " + choices)
+        item = next(item for item in STUDIO_PROGRAMS if item[0] == program)
+        path = f"examples/programs/{program}.crust"
+        source_path = STUDIO_PROGRAMS_FOLDER / f"{program}.crust"
+        return {
+            "program": program,
+            "title": item[1],
+            "summary": item[2],
+            "path": path,
+            "source": source_path.read_text(encoding="utf-8"),
+        }
+
     from crustcli.sbpf_targets import SBPF_TARGETS
+    if type(target) is not str:
+        raise ValueError("target must be a native target name.")
     for item in SBPF_TARGETS:
         if item["name"] == target:
             text = (ROOT / item["example_source"]).read_text(encoding="utf-8")
@@ -283,8 +309,12 @@ TOOLS = [
           {"source": _SOURCE_PROP, "target": {"type": "string", "description": "A hosted target name from crust_targets."}},
           ("source", "target")),
     _tool("crust_targets", "List the native Solana targets and the program shape each one accepts."),
-    _tool("crust_example", "Get the example source for one target.",
-          {"target": {"type": "string"}}, ("target",)),
+    _tool("crust_example",
+          "Get source for one native target example or one Studio starter program. "
+          "Provide exactly one of target or program.",
+          {"target": {"type": "string", "description": "A native compile target name from crust_targets."},
+           "program": {"type": "string", "enum": [item[0] for item in STUDIO_PROGRAMS],
+                       "description": "A Studio starter program ID from the first-program guide."}}),
     _tool("crust_devnet_programs", "List the six Crust programs on Solana devnet with addresses and build hashes."),
     _tool("crust_devnet_compare", "Build one listed program now, read it from Solana devnet, and compare every byte.",
           {"program": {"type": "string", "enum": list(DEVNET_PROGRAMS)}}, ("program",), open_world=True),
@@ -396,7 +426,7 @@ def call_tool(name: str, args: dict, caller=None) -> dict:
     if name == "crust_targets":
         return list_targets()
     if name == "crust_example":
-        return example(args["target"])
+        return example(target=args.get("target"), program=args.get("program"))
     if name == "crust_devnet_programs":
         return devnet_programs()
     if name == "crust_devnet_compare":
