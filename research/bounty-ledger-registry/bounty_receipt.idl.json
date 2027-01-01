@@ -1,0 +1,178 @@
+{
+  "address": "",
+  "metadata": {
+    "name": "bounty_receipt",
+    "version": "0.1.0",
+    "spec": "0.1.0"
+  },
+  "instructions": [
+    {
+      "name": "record",
+      "discriminator": [
+        222,
+        57,
+        201,
+        216,
+        199,
+        90,
+        247,
+        136
+      ],
+      "accounts": [
+        {
+          "name": "receipt",
+          "writable": true,
+          "signer": true
+        },
+        {
+          "name": "publisher",
+          "signer": true
+        }
+      ],
+      "args": [
+        {
+          "name": "snapshot",
+          "type": "pubkey"
+        },
+        {
+          "name": "row_hash",
+          "type": "pubkey"
+        },
+        {
+          "name": "github_id",
+          "type": "u64"
+        },
+        {
+          "name": "name_len",
+          "type": "u64"
+        },
+        {
+          "name": "name0",
+          "type": "u64"
+        },
+        {
+          "name": "name1",
+          "type": "u64"
+        },
+        {
+          "name": "name2",
+          "type": "u64"
+        },
+        {
+          "name": "name3",
+          "type": "u64"
+        },
+        {
+          "name": "name4",
+          "type": "u64"
+        },
+        {
+          "name": "issue",
+          "type": "u64"
+        },
+        {
+          "name": "state",
+          "type": "u64"
+        },
+        {
+          "name": "reward_lamports",
+          "type": "u64"
+        }
+      ]
+    }
+  ],
+  "accounts": [
+    {
+      "name": "Receipt",
+      "discriminator": [
+        39,
+        154,
+        73,
+        106,
+        80,
+        102,
+        145,
+        153
+      ]
+    }
+  ],
+  "types": [
+    {
+      "name": "Receipt",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          {
+            "name": "publisher",
+            "type": "pubkey"
+          },
+          {
+            "name": "snapshot",
+            "type": "pubkey"
+          },
+          {
+            "name": "row_hash",
+            "type": "pubkey"
+          },
+          {
+            "name": "github_id",
+            "type": "u64"
+          },
+          {
+            "name": "name_len",
+            "type": "u64"
+          },
+          {
+            "name": "name0",
+            "type": "u64"
+          },
+          {
+            "name": "name1",
+            "type": "u64"
+          },
+          {
+            "name": "name2",
+            "type": "u64"
+          },
+          {
+            "name": "name3",
+            "type": "u64"
+          },
+          {
+            "name": "name4",
+            "type": "u64"
+          },
+          {
+            "name": "issue",
+            "type": "u64"
+          },
+          {
+            "name": "state",
+            "type": "u64"
+          },
+          {
+            "name": "reward_lamports",
+            "type": "u64"
+          }
+        ]
+      }
+    }
+  ],
+  "errors": [
+    {
+      "code": 6000,
+      "name": "Require6000",
+      "msg": "required: name_len <= 39"
+    },
+    {
+      "code": 6001,
+      "name": "Require6001",
+      "msg": "required: state >= 1 && state <= 4"
+    },
+    {
+      "code": 6002,
+      "name": "Require6002",
+      "msg": "required: issue > 0"
+    }
+  ]
+}
