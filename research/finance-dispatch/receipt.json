@@ -1,0 +1,535 @@
+{
+  "schema": "crust/finance-dispatch-research/v1",
+  "scope": "local LiteSVM paired baseline/candidate (not a new competitor comparison), synthetic accounts and ephemeral keys",
+  "solders": "0.29.0",
+  "seed": 798806,
+  "per_operation_count": 1000,
+  "baseline": {
+    "elf_bytes": 9952,
+    "sha256": "ebf25f9bc57e8c9a041debb11b0ed428e2e4cecd97845fa6d37bd2cd8bde36b7"
+  },
+  "candidate": {
+    "elf_bytes": 9944,
+    "sha256": "87268d3049fbe5fffbc1f1152ae7f359bb756dfa32f39821f52f3b37f6870107"
+  },
+  "input_sha256": "93808d51413aaba8d439919a80e9416437cda548c0f2c77279384986a9350166",
+  "paired_results_sha256": "e1d4b38759bb9f8a23b5d12048502e45689da64d712c532e761401ff69f90878",
+  "mismatches": 0,
+  "cu_regressions": 0,
+  "per_operation": {
+    "Wallet": {
+      "accepted": {
+        "count": 740,
+        "baseline": {
+          "mean": 56.1324,
+          "min": 54,
+          "p95": 58,
+          "max": 58
+        },
+        "candidate": {
+          "mean": 56.1324,
+          "min": 54,
+          "p95": 58,
+          "max": 58
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 260,
+        "baseline": {
+          "mean": 31.5846,
+          "min": 30,
+          "p95": 33,
+          "max": 33
+        },
+        "candidate": {
+          "mean": 31.5846,
+          "min": 30,
+          "p95": 33,
+          "max": 33
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Claim": {
+      "accepted": {
+        "count": 793,
+        "baseline": {
+          "mean": 104.1564,
+          "min": 57,
+          "p95": 153,
+          "max": 158
+        },
+        "candidate": {
+          "mean": 104.1564,
+          "min": 57,
+          "p95": 153,
+          "max": 158
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 207,
+        "baseline": {
+          "mean": 30.2802,
+          "min": 28,
+          "p95": 32,
+          "max": 32
+        },
+        "candidate": {
+          "mean": 30.2802,
+          "min": 28,
+          "p95": 32,
+          "max": 32
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Swap (input fee)": {
+      "accepted": {
+        "count": 511,
+        "baseline": {
+          "mean": 176.7808,
+          "min": 173,
+          "p95": 181,
+          "max": 185
+        },
+        "candidate": {
+          "mean": 176.7808,
+          "min": 173,
+          "p95": 181,
+          "max": 185
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 489,
+        "baseline": {
+          "mean": 64.0532,
+          "min": 32,
+          "p95": 124,
+          "max": 129
+        },
+        "candidate": {
+          "mean": 64.0532,
+          "min": 32,
+          "p95": 124,
+          "max": 129
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Swap (output fee)": {
+      "accepted": {
+        "count": 505,
+        "baseline": {
+          "mean": 172.6356,
+          "min": 169,
+          "p95": 177,
+          "max": 181
+        },
+        "candidate": {
+          "mean": 172.6356,
+          "min": 169,
+          "p95": 177,
+          "max": 181
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 495,
+        "baseline": {
+          "mean": 62.6343,
+          "min": 33,
+          "p95": 113,
+          "max": 143
+        },
+        "candidate": {
+          "mean": 62.6343,
+          "min": 33,
+          "p95": 113,
+          "max": 143
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Add Liquidity": {
+      "accepted": {
+        "count": 324,
+        "baseline": {
+          "mean": 176.0957,
+          "min": 94,
+          "p95": 290,
+          "max": 341
+        },
+        "candidate": {
+          "mean": 176.0957,
+          "min": 94,
+          "p95": 290,
+          "max": 341
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 676,
+        "baseline": {
+          "mean": 66.3609,
+          "min": 27,
+          "p95": 128,
+          "max": 180
+        },
+        "candidate": {
+          "mean": 66.3609,
+          "min": 27,
+          "p95": 128,
+          "max": 180
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Remove Liquidity": {
+      "accepted": {
+        "count": 391,
+        "baseline": {
+          "mean": 114.4783,
+          "min": 64,
+          "p95": 163,
+          "max": 168
+        },
+        "candidate": {
+          "mean": 114.4783,
+          "min": 64,
+          "p95": 163,
+          "max": 168
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 609,
+        "baseline": {
+          "mean": 75.5452,
+          "min": 31,
+          "p95": 152,
+          "max": 161
+        },
+        "candidate": {
+          "mean": 75.5452,
+          "min": 31,
+          "p95": 152,
+          "max": 161
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Pump Curve": {
+      "accepted": {
+        "count": 671,
+        "baseline": {
+          "mean": 92.9821,
+          "min": 84,
+          "p95": 101,
+          "max": 102
+        },
+        "candidate": {
+          "mean": 92.9821,
+          "min": 84,
+          "p95": 101,
+          "max": 102
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 329,
+        "baseline": {
+          "mean": 37.2097,
+          "min": 36,
+          "p95": 39,
+          "max": 39
+        },
+        "candidate": {
+          "mean": 37.2097,
+          "min": 36,
+          "p95": 39,
+          "max": 39
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Fee Schedule": {
+      "accepted": {
+        "count": 421,
+        "baseline": {
+          "mean": 132.5392,
+          "min": 69,
+          "p95": 317,
+          "max": 488
+        },
+        "candidate": {
+          "mean": 132.5392,
+          "min": 69,
+          "p95": 317,
+          "max": 488
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 579,
+        "baseline": {
+          "mean": 37.2608,
+          "min": 35,
+          "p95": 52,
+          "max": 52
+        },
+        "candidate": {
+          "mean": 37.2608,
+          "min": 35,
+          "p95": 52,
+          "max": 52
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Vesting": {
+      "accepted": {
+        "count": 974,
+        "baseline": {
+          "mean": 48.9158,
+          "min": 41,
+          "p95": 57,
+          "max": 57
+        },
+        "candidate": {
+          "mean": 47.9158,
+          "min": 40,
+          "p95": 56,
+          "max": 56
+        },
+        "cu_saved_min": 1
+      },
+      "rejected": {
+        "count": 26,
+        "baseline": {
+          "mean": 48.8462,
+          "min": 45,
+          "p95": 49,
+          "max": 49
+        },
+        "candidate": {
+          "mean": 47.8462,
+          "min": 44,
+          "p95": 48,
+          "max": 48
+        },
+        "cu_saved_min": 1
+      }
+    },
+    "Vault Coverage": {
+      "accepted": {
+        "count": 474,
+        "baseline": {
+          "mean": 50.0,
+          "min": 50,
+          "p95": 50,
+          "max": 50
+        },
+        "candidate": {
+          "mean": 50.0,
+          "min": 50,
+          "p95": 50,
+          "max": 50
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 526,
+        "baseline": {
+          "mean": 31.8992,
+          "min": 27,
+          "p95": 43,
+          "max": 43
+        },
+        "candidate": {
+          "mean": 31.8992,
+          "min": 27,
+          "p95": 43,
+          "max": 43
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Rent Transition": {
+      "accepted": {
+        "count": 350,
+        "baseline": {
+          "mean": 63.1714,
+          "min": 59,
+          "p95": 66,
+          "max": 66
+        },
+        "candidate": {
+          "mean": 62.1714,
+          "min": 58,
+          "p95": 65,
+          "max": 65
+        },
+        "cu_saved_min": 1
+      },
+      "rejected": {
+        "count": 650,
+        "baseline": {
+          "mean": 40.6246,
+          "min": 37,
+          "p95": 43,
+          "max": 43
+        },
+        "candidate": {
+          "mean": 39.6246,
+          "min": 36,
+          "p95": 42,
+          "max": 42
+        },
+        "cu_saved_min": 1
+      }
+    },
+    "Compute Budget": {
+      "accepted": {
+        "count": 449,
+        "baseline": {
+          "mean": 67.1514,
+          "min": 63,
+          "p95": 71,
+          "max": 71
+        },
+        "candidate": {
+          "mean": 66.1514,
+          "min": 62,
+          "p95": 70,
+          "max": 70
+        },
+        "cu_saved_min": 1
+      },
+      "rejected": {
+        "count": 551,
+        "baseline": {
+          "mean": 40.0254,
+          "min": 40,
+          "p95": 40,
+          "max": 44
+        },
+        "candidate": {
+          "mean": 39.0254,
+          "min": 39,
+          "p95": 39,
+          "max": 43
+        },
+        "cu_saved_min": 1
+      }
+    },
+    "Priority Cost": {
+      "accepted": {
+        "count": 598,
+        "baseline": {
+          "mean": 87.5217,
+          "min": 87,
+          "p95": 89,
+          "max": 89
+        },
+        "candidate": {
+          "mean": 87.5217,
+          "min": 87,
+          "p95": 89,
+          "max": 89
+        },
+        "cu_saved_min": 0
+      },
+      "rejected": {
+        "count": 402,
+        "baseline": {
+          "mean": 38.0473,
+          "min": 37,
+          "p95": 39,
+          "max": 42
+        },
+        "candidate": {
+          "mean": 38.0473,
+          "min": 37,
+          "p95": 39,
+          "max": 42
+        },
+        "cu_saved_min": 0
+      }
+    },
+    "Block Fit": {
+      "accepted": {
+        "count": 690,
+        "baseline": {
+          "mean": 54.9783,
+          "min": 53,
+          "p95": 56,
+          "max": 56
+        },
+        "candidate": {
+          "mean": 53.9783,
+          "min": 52,
+          "p95": 55,
+          "max": 55
+        },
+        "cu_saved_min": 1
+      },
+      "rejected": {
+        "count": 310,
+        "baseline": {
+          "mean": 35.4645,
+          "min": 34,
+          "p95": 40,
+          "max": 42
+        },
+        "candidate": {
+          "mean": 34.4645,
+          "min": 33,
+          "p95": 39,
+          "max": 41
+        },
+        "cu_saved_min": 1
+      }
+    }
+  },
+  "aggregate": {
+    "accepted": {
+      "count": 7891,
+      "baseline_cu_sum": 735534,
+      "candidate_cu_sum": 733071,
+      "baseline_mean": 93.2118,
+      "candidate_mean": 92.8996
+    },
+    "rejected": {
+      "count": 6109,
+      "baseline_cu_sum": 294287,
+      "candidate_cu_sum": 292750,
+      "baseline_mean": 48.1727,
+      "candidate_mean": 47.9211
+    }
+  },
+  "unknown_opcodes": [
+    {
+      "opcode": 0,
+      "baseline_cu": 34,
+      "candidate_cu": 34
+    },
+    {
+      "opcode": 15,
+      "baseline_cu": 34,
+      "candidate_cu": 33
+    },
+    {
+      "opcode": 16,
+      "baseline_cu": 34,
+      "candidate_cu": 33
+    },
+    {
+      "opcode": 18446744073709551615,
+      "baseline_cu": 34,
+      "candidate_cu": 33
+    }
+  ]
+}

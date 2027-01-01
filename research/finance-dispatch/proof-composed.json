@@ -1,0 +1,62 @@
+{
+  "schema": "crust/finance-dispatch-composed-proof/v1",
+  "status": "proved",
+  "scope": "exact candidate ELF and original Finance specifications in existing sBPF model, canonical ABI; no timing, full compiler or other opcode proof",
+  "baseline_elf_sha256": "ebf25f9bc57e8c9a041debb11b0ed428e2e4cecd97845fa6d37bd2cd8bde36b7",
+  "candidate_elf_sha256": "87268d3049fbe5fffbc1f1152ae7f359bb756dfa32f39821f52f3b37f6870107",
+  "solver": "5.5.0",
+  "timeout_ms_per_query": 60000,
+  "original_spec_sha256": "c6efc6134c37cc2e1a176a044619b4578c67291ee9240a79b23d0cb2975676bd",
+  "bytecode_model_sha256": "3488adbccdd50697e1a879ba62ae62babcbd9b2650315756c54e717ecd159bf2",
+  "composition": {
+    "status": "proved",
+    "checks": [
+      {
+        "obligation": "two_widened_terms_fit_192_bits",
+        "result": "unsat"
+      },
+      {
+        "obligation": "peel_one_term_from_bounded_wide_sum",
+        "result": "unsat"
+      },
+      {
+        "obligation": "two_term_wide_fit_equals_checked_subtraction",
+        "result": "unsat"
+      },
+      {
+        "obligation": "low64_remainder_matches_modular_subtraction",
+        "result": "unsat"
+      },
+      {
+        "obligation": "original_full_spec_equals_chain_spec",
+        "result": "unsat"
+      }
+    ]
+  },
+  "results": [
+    {
+      "opcode": 10,
+      "paths": 7,
+      "accepting": 1,
+      "rejecting": 6,
+      "status": "proved",
+      "method": "unrestricted checked-subtraction equivalence then bytecode"
+    },
+    {
+      "opcode": 14,
+      "paths": 9,
+      "accepting": 4,
+      "rejecting": 5,
+      "status": "proved",
+      "method": "direct original specification"
+    },
+    {
+      "opcode": null,
+      "paths": 2,
+      "accepting": 0,
+      "rejecting": 2,
+      "status": "proved",
+      "method": "direct original specification"
+    }
+  ]
+}
