@@ -22,6 +22,8 @@
 
 The branch merges #1077 at its exact head. That head contains every commit of the other six, so each keeps its author and hash. No earlier receipt was changed.
 
+The table stops at CV-14. Later work is in [CV-15](cv15/QUALIFICATION.md), [CV-16](cv16/README.md) and [CV-17](cv17/README.md), which replays 68 blocks of a private test chain. The status above still holds.
+
 A hash shows that two files are the same. It does not show who made them.
 
 ## What runs, and what is only observed
