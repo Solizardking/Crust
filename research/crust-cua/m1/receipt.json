@@ -1,0 +1,17 @@
+{
+  "authorization": false,
+  "backend_comparisons": 1944,
+  "browser_control": "not_run",
+  "compiler_sha256": "b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583",
+  "fixture_sha256": "e42d5e13b331a2af28eac8d72d9be159f002994ad1806ffe027a29657047ba6b",
+  "formal_proof": "not_run",
+  "generated_python_sha256": "7149cd7c1d2a924164f86d2a93d61851768e5078757852b781be4dbc967e1e4d",
+  "mismatches": 0,
+  "reference_goal_matches": 54,
+  "schema": "crust/cua-m1/v1",
+  "scope": "fictional static two-panel model",
+  "screenshot_fidelity": "not_measured",
+  "sequences": 243,
+  "source_sha256": "83fcbcdba52a562c45e4fe49cc17531a206b762adf68a273ef467476b278dca0",
+  "upstream_driver": "not_integrated"
+}

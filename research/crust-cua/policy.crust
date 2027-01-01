@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: Apache-2.0
+// Fictional task dispositions only. No browser, devices, network, or tool calls.
+// 0 = refused, 1 = simulated observation, 2 = simulated fixture-only edit.
+fn disposition(task: u64, fixture: bool, consent: bool, remaining: u64) -> u64 {
+    if !fixture || !consent || remaining == 0 {
+        0
+    } else {
+        match task {
+            0 => 1,
+            1 => 1,
+            2 => 2,
+            _ => 0,
+        }
+    }
+}
+
+fn remaining_after(remaining: u64, decision: u64) -> u64 {
+    if remaining > 0 && (decision == 1 || decision == 2) {
+        remaining - 1
+    } else {
+        remaining
+    }
+}

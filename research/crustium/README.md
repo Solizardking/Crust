@@ -37,3 +37,7 @@ Browser Use's documented structured outputs, cost and observability reporting an
 First demonstrate a static example page and a receipt viewer with deterministic synthetic data. Verify that a direct human user can read evidence and understand its limitations. The policy model is independent of browser execution; approval in the model does not grant actual permissions. Before expansion, review the security boundary, retention, redaction and consent requirements.
 
 No template build, cloud execution, deployment, external communication or spending is performed by this proposal. Existing compiler and computer templates remain unchanged.
+
+## Crust CUA research
+
+See [Crust CUA M0](../crust-cua/README.md) for the fictional task disposition model, deterministic interpreter/generated Python replay and proposed trycua-inspired integration milestones. It does not connect browser or desktop drivers, agents, accounts or live services.
