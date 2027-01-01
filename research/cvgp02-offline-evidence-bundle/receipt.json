@@ -1,0 +1,41 @@
+{
+  "slot": "CV-GP-02",
+  "issue": 1122,
+  "activation_pr": 1154,
+  "activation_merged_at": "2026-12-29T18:15:57Z",
+  "source_commit": "496ac4da038aa690b6ead0d84258318b8ad72886",
+  "bundle_root": "svm-notes/notes/svmn-0335-evidence-taxonomy",
+  "file_count": 13,
+  "total_size_bytes": 133428,
+  "archive_sha256": "968dbea2007518ad2da8630eee5c224056e64eeee0a6d1fb1d245032425c7cd6",
+  "archive_size_bytes": 24869,
+  "python_version": "3.12.3",
+  "commands": [
+    {
+      "command": "python3 -m unittest test_bundle -v",
+      "result": "7 tests ran, OK"
+    },
+    {
+      "command": "python3 bundle.py verify --source-dir <pinned bundle dir>",
+      "result": "OK 13 files, 133428 bytes, all sha256 match manifest"
+    },
+    {
+      "command": "python3 bundle.py pack (twice) + cmp",
+      "result": "byte-identical archives, sha256 968dbea2007518ad2da8630eee5c224056e64eeee0a6d1fb1d245032425c7cd6"
+    },
+    {
+      "command": "python3 bundle.py verify --archive <archive>",
+      "result": "OK 13 files, 133428 bytes, all sha256 match manifest"
+    },
+    {
+      "command": "append 1 byte to copy of results.json, then verify",
+      "result": "exit 1, FAIL size mismatch for results.json: manifest 235, got 236 (negative control)"
+    }
+  ],
+  "not_run": [
+    "bundle validator.py / test_claim_index.py (hashed only, not executed \u2014 out of scope)",
+    "repo-wide test suite",
+    "any network, runtime, compiler-pin audit, signing or deployment"
+  ],
+  "ai_disclosure": "Prepared with AI assistance (Muse agent) under contributor direction."
+}

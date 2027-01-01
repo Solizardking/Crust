@@ -1,0 +1,121 @@
+{
+  "schema": "crust-cvgp02-evidence-bundle/1",
+  "slot": "CV-GP-02",
+  "issue": "https://github.com/Solizardking/Crust/issues/1122",
+  "activation_comment": "https://github.com/Solizardking/Crust/issues/1122#issuecomment-8194521089",
+  "activation_pr": "https://github.com/Solizardking/Crust/pull/1154",
+  "source_repository": "Solizardking/Crust",
+  "source_commit": "496ac4da038aa690b6ead0d84258318b8ad72886",
+  "source_commit_url": "https://github.com/Solizardking/Crust/commit/496ac4da038aa690b6ead0d84258318b8ad72886",
+  "bundle_root": "svm-notes/notes/svmn-0335-evidence-taxonomy",
+  "archive_prefix": "svmn-0335-evidence-taxonomy",
+  "archive_format": "gzip(mtime=0, level=9) of USTAR tar; members sorted by path, mtime=0, uid=gid=0, uname=gname='', mode=0o644",
+  "file_count": 13,
+  "total_size_bytes": 133428,
+  "files": [
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/EVIDENCE.json",
+      "relative_path": "EVIDENCE.json",
+      "size_bytes": 5922,
+      "sha256": "0ee826ecdf064c98927e19bdbe8a50de5e30d54fa56cbb7b0fcb10f3b1cd99ef",
+      "git_blob_sha": "79f8e362e116a51a9a2ba1af94a02d75e551d0b5",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/EVIDENCE.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/README.md",
+      "relative_path": "README.md",
+      "size_bytes": 12412,
+      "sha256": "3c7f9f7d42def9d559aa37722a9f1ca31c576699f7e01cdfcffa70a9f5cbeafc",
+      "git_blob_sha": "c768e6989e806f8d729351463be713ffeb3ee0ee",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/README.md"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/broken/author-reported-as-replayed.json",
+      "relative_path": "broken/author-reported-as-replayed.json",
+      "size_bytes": 2790,
+      "sha256": "904eac3692278a405bdcb9f06a1d8173ca05e28ae07ef56508d5dce0d25165f7",
+      "git_blob_sha": "c4c32ad700b349500bb3574a705a323a620e6497",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/broken/author-reported-as-replayed.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/broken/mislabelled-fixture.json",
+      "relative_path": "broken/mislabelled-fixture.json",
+      "size_bytes": 2364,
+      "sha256": "b342001e94c03c812da024ab7f7682758ea73671542d4968095141a0f025ce2c",
+      "git_blob_sha": "50be413203ba6ddf57bb49207030a102a2f33de3",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/broken/mislabelled-fixture.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/broken/missing-class.json",
+      "relative_path": "broken/missing-class.json",
+      "size_bytes": 2271,
+      "sha256": "cf2deb4eed0ea7f4885d1d96861f4813ec598adfa1938e9509a51b851ceeb724",
+      "git_blob_sha": "80d6e97a29575c09c42fb2618cc89846e95703ec",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/broken/missing-class.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/broken/missing-pin.json",
+      "relative_path": "broken/missing-pin.json",
+      "size_bytes": 2186,
+      "sha256": "6f6215549acf069be1b189b0b4858594a9347a38fcb0a51c72f75bebbe90b88a",
+      "git_blob_sha": "f2b903e67d9411b1d53673975c90ece92cb1d367",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/broken/missing-pin.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/broken/missing-scope.json",
+      "relative_path": "broken/missing-scope.json",
+      "size_bytes": 2307,
+      "sha256": "12a06d16537a31397c84c826ef1abe63421da9a96cbc82bcc8594aa9462c30f7",
+      "git_blob_sha": "f485c0bd2caa61400ffcebce7ad765f554a100a5",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/broken/missing-scope.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/broken/swapped-citations.json",
+      "relative_path": "broken/swapped-citations.json",
+      "size_bytes": 4832,
+      "sha256": "67a1b32c94f44f11e10ef7f6f0a8fb9ba22336386cebe31c1c3287a95c2bdee6",
+      "git_blob_sha": "58aacbf7862d0cd3e2a310293c6a354482f9855b",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/broken/swapped-citations.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/claim-index.schema.json",
+      "relative_path": "claim-index.schema.json",
+      "size_bytes": 12540,
+      "sha256": "1a0eb012df280fa748b9806a5f263dc485bc285e68625d13daaa503c2dcb3ca2",
+      "git_blob_sha": "54ce4598ff7725d931060e04f9997fd2cda7a66b",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/claim-index.schema.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/claims.json",
+      "relative_path": "claims.json",
+      "size_bytes": 17272,
+      "sha256": "3b408aeb12f0c273054833d2e221b8f665034bb6ec87cd19f41914b46becc55f",
+      "git_blob_sha": "95d61c0cec787d40a83e44dedfb5b9afe68227cf",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/claims.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/results.json",
+      "relative_path": "results.json",
+      "size_bytes": 235,
+      "sha256": "03ba409a6cf58cdbf0a825b35abe8f70721b9fa65e5a8f7b159dd281edd84a53",
+      "git_blob_sha": "e0def716b8e1b30da10b2f27af0908e4e1077b12",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/results.json"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/test_claim_index.py",
+      "relative_path": "test_claim_index.py",
+      "size_bytes": 30527,
+      "sha256": "c7433d3295ca00e757316e98daf39de86155a62e44e77b6018801a82e7cb83d2",
+      "git_blob_sha": "ca1c572c1e8fb864b7be9402c6d60343dd54d1f3",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/test_claim_index.py"
+    },
+    {
+      "path": "svm-notes/notes/svmn-0335-evidence-taxonomy/validator.py",
+      "relative_path": "validator.py",
+      "size_bytes": 37770,
+      "sha256": "7b0bd5b2497c9ff620c15adc5d2c8173451177bc3326801ff41f78e8761204d5",
+      "git_blob_sha": "fca6592ff8b65c4e062b63dbe520901da2e32fc0",
+      "source_url": "https://github.com/Solizardking/Crust/blob/496ac4da038aa690b6ead0d84258318b8ad72886/svm-notes/notes/svmn-0335-evidence-taxonomy/validator.py"
+    }
+  ]
+}
