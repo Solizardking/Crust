@@ -1,0 +1,19 @@
+[
+  ["absent", {"amount":"1","quote":"0.5"}, [1000000,500000000,0,null,null]],
+  ["null", {"amount":"1","quote":"0.5","fee_bps":null}, [1000000,500000000,1,null,null]],
+  ["zero", {"amount":"1","quote":"0.5","fee_bps":0}, [1000000,500000000,2,0,0]],
+  ["ticks", {"amount":"0.000001","quote":"0.000000001","fee_bps":1}, [1,1,2,1,0]],
+  ["floor", {"amount":"1.234567","quote":"12.000000003","fee_bps":13}, [1234567,12000000003,2,13,1604]],
+  ["max", {"amount":"18446744073709.551615","quote":"18446744073.709551615","fee_bps":100}, [18446744073709551615,18446744073709551615,2,100,184467440737095516]],
+  ["amount-add", {"amount":"18446744073709.551616","quote":"0"}, null],
+  ["quote-add", {"amount":"0","quote":"18446744073.709551616"}, null],
+  ["amount-mul", {"amount":"18446744073710","quote":"0"}, null],
+  ["quote-mul", {"amount":"0","quote":"18446744074"}, null],
+  ["fee-limit", {"amount":"0","quote":"0","fee_bps":101}, null],
+  ["negative", {"amount":"0","quote":"0","fee_bps":-1}, null],
+  ["bool", {"amount":"0","quote":"0","fee_bps":true}, null],
+  ["fee-string", {"amount":"0","quote":"0","fee_bps":"0"}, null],
+  ["no-quote", {"amount":"0"}, null],
+  ["null-price", {"amount":"0","quote":null}, null],
+  ["extra", {"amount":"0","quote":"0","qty":1}, null]
+]
