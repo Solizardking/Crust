@@ -13,7 +13,12 @@ Nothing here is published, and nobody was invited. Every number comes from
 | 18 to 24 | Step 5, verify | "1,200 calls, in our bank and in Agave. No difference." |
 | 24 to 30 | Step 6, the passport, with "Not audited" in view | "Nobody else has repeated it yet. You could be the first." |
 
-## Film, 55 seconds
+## Recorded: 57 seconds
+
+[`film.js`](film.js) records the real page and a real run from a clean copy, frame by frame. Captions, the pointer and the
+yellow label are added. One wait of 18 seconds is skipped, and the film says so. The video is not in the repository.
+
+## Another film, 55 seconds, not made
 
 | Seconds | Picture |
 |---|---|
