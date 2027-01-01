@@ -2,7 +2,6 @@
  "schema": "crust/release-matrix/v1",
  "day": "2027-01-01",
  "hosted_checks": "NOT RUN: the account is locked because of a billing issue",
- "read_by_somebody_else": "no track. A repeat by the author is not a review",
  "numbers": {
   "research/cv17/block-replay-receipt.json": {
    "execution.transactions": 168,
@@ -75,19 +74,20 @@
     },
     {
      "pull_request": 1445,
-     "commit": "c37ed368c5c08723ee208912b87c74119fd3ca2d",
+     "commit": "2569bd1a6f46c3c144565a790e0a17d49b60681d",
      "file": "research/percolator-oracle/m35/receipt.json",
      "sha256": "bcbab94f42f77b4dc54b2145cc7a384ecb1715519d4e2bb41eafedc1fac6c0ec"
     }
    ],
    "proof": "Lean: the settlement of a gain or loss does not depend on how it is cut into steps, for the written arithmetic. Not a proof about the compiled program",
-   "run": "Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different",
+   "run": "Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories",
    "live": "One Devnet market with test tokens. It moves only the price: no trader has settled there",
-   "blocker": "No second source that is fresh enough, no outside review of risk and accounting",
+   "blocker": "No second source that is fresh enough, no outside review of risk",
    "next": "Somebody else repeats #1440 and #1445 on ARM64",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "GalleylaCryptoCurrancy checked the recorded files and sums of #1440, in an earlier version with the same counts: [review](https://github.com/Solizardking/Crust/pull/1440). They did not run it, and offered to"
   },
   {
    "track": "Prices",
@@ -112,7 +112,8 @@
    "next": "Finish #1448, then the owner asks two providers",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Validator: transactions and bank",
@@ -155,7 +156,8 @@
    "next": "Version 1 messages, then the Instructions account, then snapshots (#1262)",
    "local": "GO",
    "test": "NO-GO",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Validator: agreement and votes",
@@ -180,7 +182,8 @@
    "next": "An outside review of #1407 and #1422",
    "local": "GO",
    "test": "NO-GO",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Lean client, observer and crustDAS",
@@ -217,7 +220,8 @@
    "next": "A second server, then a certificate from #1422 on the same screen",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Compiler and prover",
@@ -236,20 +240,21 @@
    "next": "The owner signs off #1263 and #1313, which are ready to be read",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Program catalog",
    "pins": [
     {
      "pull_request": 1449,
-     "commit": "b47a75328d604d8691d21e7ca287710ca541a0a4",
+     "commit": "62159e23c4406d786c51bc3069e06c704444d142",
      "file": "examples/catalog/catalog.json",
-     "sha256": "5c0a91ee2dde198ad72f32cc800a0cd758359c326e86db137412a7025fbcef5f"
+     "sha256": "9af8c5722da116ecb8bc867d0d604e5e2fd78f072445bed40e3cbeacc9eb5e32"
     },
     {
      "pull_request": 1449,
-     "commit": "b47a75328d604d8691d21e7ca287710ca541a0a4",
+     "commit": "62159e23c4406d786c51bc3069e06c704444d142",
      "file": "examples/catalog/lives.json",
      "sha256": "cd2fcc57aa1610baa871725c0a0e6c1d48a13867dad5a00895b11178616ff027"
     }
@@ -261,7 +266,8 @@
    "next": "A separate book for the two escrows",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "TANGJIE-0212 proved the 9 rules of agent_budget again on a Mac, with the same bytes: [repeat](https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128)"
   },
   {
    "track": "Swap pool",
@@ -280,7 +286,8 @@
    "next": "A review of #1310 and #1322",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Terminal",
@@ -299,7 +306,8 @@
    "next": "The owner looks at it",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Crust402",
@@ -324,7 +332,8 @@
    "next": "A review of both gates by somebody else",
    "local": "GO",
    "test": "NO-GO",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   },
   {
    "track": "Proof Passport and card",
@@ -349,7 +358,8 @@
    "next": "Stricter words on /evidence",
    "local": "GO",
    "test": "HOLD",
-   "real": "HOLD"
+   "real": "HOLD",
+   "outside": "No record"
   },
   {
    "track": "Agent tools and Studio",
@@ -368,7 +378,8 @@
    "next": "Read the status from this matrix",
    "local": "GO",
    "test": "HOLD",
-   "real": "NO-GO"
+   "real": "NO-GO",
+   "outside": "No record"
   }
  ]
 }

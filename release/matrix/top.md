@@ -6,7 +6,7 @@ DAY. **No product may be used with real money, and nothing may vote.** There is 
 - **HOLD**: something named below is missing first. The owner decides after that.
 - **NO-GO**: do not do it, also not once.
 
-**Nobody but the author has repeated or reviewed any row.** Hosted checks did not run, because the GitHub account is locked over billing. A matching hash says that a receipt is unchanged, not that it is right.
+**No product was reviewed as a whole by somebody outside.** Two parts were checked by others, and their rows say who and what. Hosted checks did not run, because the GitHub account is locked over billing. A matching hash says that a receipt is unchanged, not that it is right.
 
 ```bash
 python3 release/matrix/matrix.py check      # recomputes each sha256 from git; fetches the drafts it needs
@@ -18,6 +18,6 @@ Four short demos in a row, each from its exact commit, in under a minute. They o
 sh release/matrix/demo.sh /tmp/crust-demo
 ```
 
-More about two of them: [the validator](validator.md) and [the two speedups](speedups/README.md).
+More: [the validator](validator.md) and [the two speedups](speedups/README.md).
 
 This page is written from `matrix.json`. Change that, then run `write`.

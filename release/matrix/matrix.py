@@ -12,7 +12,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 GATES = ("local", "test", "real")
 WORDS = {"GO", "HOLD", "NO-GO"}
-KEYS = {"track", "pins", "proof", "run", "live", "blocker", "next", *GATES}
+KEYS = {"track", "pins", "proof", "run", "live", "outside", "blocker", "next", *GATES}
 URL = "https://github.com/Solizardking/Crust"
 
 
@@ -39,7 +39,7 @@ def faults(matrix, read=read):
         if not {row[g] for g in GATES} <= WORDS:
             bad.append(f"{name}: a gate must be one of {sorted(WORDS)}")
         if row["real"] == "GO":
-            bad.append(f"{name}: real use needs a review by somebody else, and this page knows none")
+            bad.append(f"{name}: real use needs an outside review of the whole product, and this page knows none")
         for pin in row["pins"]:
             data = read(pin["commit"], pin["file"])
             if data is None:
@@ -65,7 +65,7 @@ def page(matrix):
     lines = ["| | Try it locally | Test network | Real money or votes | What is missing |", "|---|---|---|---|---|"]
     lines += [f"| {r['track']} | {r['local']} | {r['test']} | **{r['real']}** | {links(r['blocker'])} |" for r in matrix["tracks"]]
     for r in matrix["tracks"]:
-        lines += ["", f"### {r['track']}", "", "| | |", "|---|---|", f"| Proved | {links(r['proof'])} |", f"| Run here | {links(r['run'])} |", f"| On a network | {links(r['live'])} |", f"| Next | {links(r['next'])} |"]
+        lines += ["", f"### {r['track']}", "", "| | |", "|---|---|", f"| Proved | {links(r['proof'])} |", f"| Run here | {links(r['run'])} |", f"| On a network | {links(r['live'])} |", f"| Checked by somebody else | {links(r['outside'])} |", f"| Next | {links(r['next'])} |"]
         for pin in r["pins"]:
             where = f"[#{pin['pull_request']}]({URL}/pull/{pin['pull_request']})" if pin["pull_request"] else "main"
             lines.append(f"| Receipt, {where} | [`{pin['file']}`]({URL}/blob/{pin['commit']}/{pin['file']}) at `{pin['commit'][:12]}`, sha256 `{pin['sha256'][:16]}…` |")

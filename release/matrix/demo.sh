@@ -20,7 +20,7 @@ echo "$(uname -sm), $(python3 --version)"
 at 1b43b79427ae4cd02219707df2546585517fdd97 validator
 at 4741d3137b4296a3fb93fbaf13d9825bc0d12ae7 client
 at cbe9d39f15d028f10f9ea6ff34a41c504d9d541b crust402
-at b47a75328d604d8691d21e7ca287710ca541a0a4 catalog
+at 62159e23c4406d786c51bc3069e06c704444d142 catalog
 python3 -m venv "$folder/python"
 "$folder/python/bin/pip" --disable-pip-version-check install -q --only-binary=:all: -r "$folder/validator/research/cv_state_01/requirements.txt"
 python() { "$folder/python/bin/python" -B -W ignore "$@"; }

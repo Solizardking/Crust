@@ -29,7 +29,7 @@ class Matrix(unittest.TestCase):
     def test_nothing_is_ready_for_real_use(self):
         self.assertNotIn("GO", {r["real"] for r in DATA["tracks"]})
         self.row["real"] = "GO"
-        self.assertIn("somebody else", self.found()[0])
+        self.assertIn("outside review", self.found()[0])
         self.row["real"] = "READY"
         self.assertEqual(len(self.found()), 1)
 
