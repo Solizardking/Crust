@@ -33,16 +33,7 @@ A new hour: `python observe.py record --minutes 60 --every 15 --output NEW.json`
 
 ## Providers
 
-We have bought nothing, asked nobody and hold no key. "Not stated" means that I did not find it in the linked page or in a search, and that the owner has to ask. I could not open some of these pages from here and read only what a search showed of them, so **check every line before you decide.**
-
-| | What we read today | Possible faster way | Says how sure it is | Price and right to use it in a product |
-|---|---|---|---|---|
-| Pyth | Account `7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE`, sponsored, free to read | Pyth Pro: a subscription with a key ([forum](https://forum.pyth.network/t/pyth-pro-individual-tier/2534)). Or bring the signed price into your own transaction | yes | not stated |
-| Chainlink | Account `CH31Xns5z3M1cTAbKW34jcxPPciazARpijcHj9rxtemt`, free to read | Data Streams, which also gives a bid and an ask ([docs](https://docs.chain.link/data-streams/concepts/liquidity-weighted-prices)) | bid and ask, not the same thing | not stated. One Solana market pays 1.2% of its fees ([its post](https://gmxio.substack.com/p/gmx-solana-adopts-chainlink-data)) |
-| Switchboard | Not read: I know no SOL/USD account of theirs | On-Demand: the user of a price fetches it ([crate](https://docs.rs/switchboard-on-demand)) | not checked | not stated |
-| RedStone | Not read: I know no SOL/USD account of theirs | Pull and push ([docs](https://docs.redstone.finance/docs/dapps/redstone-push/)) | not checked | not stated |
-
-Questions for a provider, before paying: How often does SOL/USD change, and what is promised? Who signs, and can a program on Solana check it? Is there a width or a confidence, and what does it mean? May we use and show it in a product that others pay for? What does it cost in a month with one market and with ten? What happens when it stops?
+We have bought nothing, asked nobody and hold no key. [PROVIDERS.md](PROVIDERS.md) compares Pyth, Chainlink, Switchboard, RedStone and Stork by speed, price and the right to use them, says what I did not find, and lists the questions to ask.
 
 ## What would have to be true before the gate opens
 

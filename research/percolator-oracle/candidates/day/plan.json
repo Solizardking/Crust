@@ -1,0 +1,22 @@
+{
+ "schema": "crust/percolator-oracle-day-plan/v1",
+ "network": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+ "server": "https://api.mainnet-beta.solana.com",
+ "accounts": {
+  "pyth": "7UVimffxr9ow1uXYxsr4LHAcV58mLzhmwaeKvJ1pjLiE",
+  "chainlink": "CH31Xns5z3M1cTAbKW34jcxPPciazARpijcHj9rxtemt"
+ },
+ "begins_unix": 1798819200,
+ "begins": "2027-01-01T16:00:00Z",
+ "every_seconds": 15,
+ "planned_reads": 5760,
+ "counts_as_not_fresh": [
+  "a read without an answer",
+  "a read that was not made",
+  "a price older than 30 seconds",
+  "a price from the future",
+  "an account that is not what it should be"
+ ],
+ "most_age_seconds": 30,
+ "two_prices_may_differ_bps": 50
+}
