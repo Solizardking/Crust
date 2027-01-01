@@ -10,7 +10,7 @@ RUN pip install --no-cache-dir --only-binary=:all: --require-hashes -r /tmp/requ
 
 # The code belongs to root, so the observer cannot change it. It writes only to /data.
 WORKDIR /app
-COPY research/observer/observer.py research/observer/wire.py research/observer/observer.css /app/research/observer/
+COPY research/observer/observer.py research/observer/wire.py research/observer/observer.css research/observer/evidence.json /app/research/observer/
 COPY site/tokens.css /app/site/
 COPY site/fonts /app/site/fonts
 COPY site/brand/crust-logo.svg site/brand/favicon.svg /app/site/brand/
