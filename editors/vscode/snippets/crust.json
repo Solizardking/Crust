@@ -33,5 +33,45 @@
       "}",
       "$0"
     ]
+  },
+  "Checked program": {
+    "prefix": "crust-program",
+    "description": "A small account program that crust program can compile and prove",
+    "body": [
+      "program ${1:counter};",
+      "",
+      "account ${2:Counter} {",
+      "  value: u64,",
+      "  always value <= 100;",
+      "}",
+      "",
+      "instruction ${3:increment}(counter: mut ${2:Counter}) {",
+      "  require counter.value < 100;",
+      "  counter.value = counter.value + 1;",
+      "}",
+      "$0"
+    ]
+  },
+  "Program account": {
+    "prefix": "crust-account",
+    "description": "Account fields and an invariant inside a program",
+    "body": [
+      "account ${1:State} {",
+      "  value: u64,",
+      "  always value <= ${2:100};",
+      "}",
+      "$0"
+    ]
+  },
+  "Program instruction": {
+    "prefix": "crust-instruction",
+    "description": "A checked instruction for an account with a value field",
+    "body": [
+      "instruction ${1:update}(state: mut ${2:State}, amount: u64) {",
+      "  require amount <= ${3:100} - state.value;",
+      "  state.value = state.value + amount;",
+      "}",
+      "$0"
+    ]
   }
 }
