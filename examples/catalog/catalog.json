@@ -1,0 +1,749 @@
+{
+ "schema": "crust/program-catalog/v1",
+ "repeated_by_somebody_else": "no record",
+ "security_review": "none",
+ "on_a_network": "not checked here",
+ "programs": [
+  {
+   "name": "agent_budget",
+   "file": "examples/programs/agent_budget.crust",
+   "about": "An AI agent can never spend more than its owner allowed",
+   "source_sha256": "95cb811fede30e666991106371ec326a73ed7b708212f90e72afa275528fe82a",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1744,
+     "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a"
+    },
+    "optimized": {
+     "bytes": 1712,
+     "sha256": "26fc55dcebb302739569673a5d51022cac685d324f00a1d85d428503d1e1d0b9"
+    }
+   },
+   "instructions": [
+    "open",
+    "spend",
+    "set_limit"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 12000,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 9
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 9
+    }
+   }
+  },
+  {
+   "name": "escrow",
+   "file": "examples/programs/escrow.crust",
+   "about": "SOL goes to the seller, or back to the buyer",
+   "source_sha256": "8d6685e938ec9d122de9df3912a45851dc8c6570727b1ec5d4707a54c7c8d88b",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 4656,
+     "sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1"
+    },
+    "optimized": {
+     "bytes": 4656,
+     "sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1"
+    }
+   },
+   "instructions": [
+    "open",
+    "release",
+    "refund"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 9
+    }
+   }
+  },
+  {
+   "name": "key_vault",
+   "file": "examples/programs/key_vault.crust",
+   "about": "Remembers the post-quantum keys of a wallet. No number works twice",
+   "source_sha256": "3582f4949e0a57c96baa7aa0c6c084f695fb4222ca7c7dc20188401753b806b0",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1256,
+     "sha256": "b1216e9930681659a47f0e6e5c4f80c908af3d84cf701ceb592bc49baa773142"
+    },
+    "optimized": {
+     "bytes": 1248,
+     "sha256": "96b6f9ab5e3ee188d33697bff14f863b5d816ffa4e52ad7157b28fb6b9b41a6a"
+    }
+   },
+   "instructions": [
+    "open",
+    "rotate"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 6
+    }
+   }
+  },
+  {
+   "name": "launch_curve",
+   "file": "examples/programs/launch_curve.crust",
+   "about": "A token launch with a price curve",
+   "source_sha256": "ac88dcac55be8afbab80cfc894756d630a635978e279780183e2714868c55486",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 17048,
+     "sha256": "1ed8c0f72946df2f5ccd2a260b47e4f81ead73adb482b070ac0dca237398ab05"
+    },
+    "optimized": {
+     "bytes": 17000,
+     "sha256": "06e55d40e8fb146bb2c6dc0fa8e064b938e4cd2be7ff39380cc7c1d8cbaa0cd3"
+    }
+   },
+   "instructions": [
+    "create",
+    "buy",
+    "sell",
+    "claim_creator",
+    "claim_platform"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 35
+    }
+   }
+  },
+  {
+   "name": "pay_once",
+   "file": "examples/programs/pay_once.crust",
+   "about": "A fund that pays each invoice once",
+   "source_sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 8584,
+     "sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4"
+    },
+    "optimized": {
+     "bytes": 8584,
+     "sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4"
+    }
+   },
+   "instructions": [
+    "open",
+    "deposit",
+    "pay"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 7
+    }
+   }
+  },
+  {
+   "name": "piggy_bank",
+   "file": "examples/programs/piggy_bank.crust",
+   "about": "Add coins, but never past the cap you chose",
+   "source_sha256": "e7d2d2b437a1d190371c30fa5f2c1dfb8e0480ee43f9fb880da5375ab27b4c59",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 840,
+     "sha256": "8bd723dd56f475d969f7451ec06b06fdb3d383eddee01b564823468ef936e705"
+    },
+    "optimized": {
+     "bytes": 808,
+     "sha256": "a24de7ace656845332c5f738c01b60986505e00cc2aba9b89a7283f6a28498e1"
+    }
+   },
+   "instructions": [
+    "open",
+    "save"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 2
+    }
+   }
+  },
+  {
+   "name": "rescue_refund",
+   "file": "examples/programs/rescue_refund.crust",
+   "about": "A refund: not too early, the exact sum, at most once",
+   "source_sha256": "3dd7f098cca4c223cb35ac1cda7c1c4034b612d73a633114b590ed8ba790a4a5",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 7744,
+     "sha256": "9e6f1b17bdebe5baaf51278afa5dbb441fb5ef162ae4c36e3b6b84a936cf6a77"
+    },
+    "optimized": {
+     "bytes": 7736,
+     "sha256": "59f85758e15ff34ab500251b6e719bf760d293aefd0dba2b3f4d10f3fb0c56c2"
+    }
+   },
+   "instructions": [
+    "open_clock",
+    "tick",
+    "open_position",
+    "refund"
+   ],
+   "broken_copies": 4,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 24
+    },
+    "broken_copies_refused": true
+   }
+  },
+  {
+   "name": "shrincs_signer",
+   "file": "examples/programs/shrincs_signer.crust",
+   "about": "A counter for a signer that may never use a number twice",
+   "source_sha256": "4a42dceb8c06087b4ea2fef073c03477c7124ee50c285aebec057d4a458004cc",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 6008,
+     "sha256": "342a5220d4970e0c19e9d792062d551cd8988e0d9bb6d576e0eac07216bc5ae4"
+    },
+    "optimized": {
+     "bytes": 5848,
+     "sha256": "079ae1f45d0505f1b14e4ee1888ff952c5a6725e629c14cedab7fbb706078d23"
+    }
+   },
+   "instructions": [
+    "open_durable",
+    "open_copy",
+    "reserve",
+    "save",
+    "sign",
+    "crash",
+    "crash_uncertain",
+    "restore_backup",
+    "lose_counter",
+    "stateless_sign"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 46
+    }
+   }
+  },
+  {
+   "name": "swap_pool",
+   "file": "examples/programs/swap_pool.crust",
+   "about": "The books of a swap pool. It holds no tokens",
+   "source_sha256": "1336c9f74062c0590345d4b44d21f7947e14c4a79806e9dc1109131d72f7432f",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 2568,
+     "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f"
+    },
+    "optimized": {
+     "bytes": 2552,
+     "sha256": "7b8be013d34aeb95d2500a2a3e451d1b741196671b0d671d746faff044b9249c"
+    }
+   },
+   "instructions": [
+    "create",
+    "swap_x_for_y"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 5
+    }
+   }
+  },
+  {
+   "name": "task_status",
+   "file": "examples/programs/task_status.crust",
+   "about": "A task moves from draft to done, and only along allowed steps",
+   "source_sha256": "76cf037628ecc1b587ecadf2eacb6e1933c52d1ba41040fbe0a4cb1f3cfd9676",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 4440,
+     "sha256": "876ee11c2a70f073d513c7f491767ab6c8c1d7c6357200d713f5fbeee122c277"
+    },
+    "optimized": {
+     "bytes": 4392,
+     "sha256": "fc495971cf46b1548ed3d9318b061c43dcbdaf6b297a92ede81e838f644475e6"
+    }
+   },
+   "instructions": [
+    "create_board",
+    "create_task",
+    "publish",
+    "start",
+    "submit",
+    "approve",
+    "request_changes",
+    "cancel"
+   ],
+   "broken_copies": 4,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 38
+    },
+    "broken_copies_refused": true
+   }
+  },
+  {
+   "name": "ticket_reservation",
+   "file": "examples/programs/ticket_reservation.crust",
+   "about": "Seats held and sold never exceed the hall",
+   "source_sha256": "a05fd8ae77064cec11e4ebe8c6df5c3997071237dafc0f163b86cc1ea1f15963",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 2688,
+     "sha256": "ff403ee04a8a55eaebe8f1edda470d28d048658bbe3071b7c93fd6ebca605810"
+    },
+    "optimized": {
+     "bytes": 2552,
+     "sha256": "2729f58b5698c18d948eb0c99d80cf1c7143fd6f1510cfb93781e5e00da70e04"
+    }
+   },
+   "instructions": [
+    "open",
+    "hold",
+    "release_hold",
+    "confirm",
+    "cancel",
+    "resize"
+   ],
+   "broken_copies": 4,
+   "whole_lives": 12000,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 24
+    },
+    "optimized": {
+     "status": "proved",
+     "rules": 24
+    },
+    "broken_copies_refused": true
+   }
+  },
+  {
+   "name": "token_escrow",
+   "file": "examples/programs/token_escrow.crust",
+   "about": "The escrow for USDC and other SPL tokens",
+   "source_sha256": "533806eb951060a094dd9e615b88c2979332903df655d036e3faee78f508ca64",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 9880,
+     "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6"
+    },
+    "optimized": {
+     "bytes": 9880,
+     "sha256": "85e650ff7d3f48bbc17cfc4568504a1fa2d4f8185cb2367765f28dcccca55ea6"
+    }
+   },
+   "instructions": [
+    "open",
+    "release",
+    "refund"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 8
+    }
+   }
+  },
+  {
+   "name": "set_scoreboard",
+   "file": "examples/programs/set_scoreboard/set_scoreboard.crust",
+   "about": "Who won the set? Two points ahead, and then nothing changes",
+   "source_sha256": "01db4b5b61155314d49664b235e6aa3155b84115c3f0cb4e1e2b667f2e57e68d",
+   "kind": "program",
+   "compiled": {
+    "plain": {
+     "bytes": 1408,
+     "sha256": "d3f0b8611fe584396d95e2d6bf828a03d521c5b867d580832c308fcdf7f6406b"
+    },
+    "optimized": {
+     "bytes": 1400,
+     "sha256": "39275f40103fcf34373141507297691af4f5705322a5eb74f9470e43daf4247f"
+    }
+   },
+   "instructions": [
+    "open",
+    "point_a",
+    "point_b"
+   ],
+   "broken_copies": 0,
+   "whole_lives": 0,
+   "proof": {
+    "checker": "Z3, on the compiled bytes",
+    "plain": {
+     "status": "proved",
+     "rules": 18
+    }
+   }
+  },
+  {
+   "name": "agent_permit",
+   "file": "chains/demos/agent_permit.crust",
+   "about": "May this helper act for this agent right now?",
+   "source_sha256": "eaf8b21e227b1e7a536ee2b5fbb2aae0002470905c4244ca91deebe8521792ab",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 4
+    }
+   }
+  },
+  {
+   "name": "api_call",
+   "file": "chains/demos/api_call.crust",
+   "about": "An API call that needs a fitting payment",
+   "source_sha256": "d978a52f4a0dab9ed74bfa19693db22e4157c6c33be8a1b58a91ec211259f9ce",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 3
+    }
+   }
+  },
+  {
+   "name": "delivery_vs_payment",
+   "file": "chains/demos/delivery_vs_payment.crust",
+   "about": "Asset against money, both or neither",
+   "source_sha256": "21197b81b32a49e991027fa03664be2838623d77ac57a82673794e5988d24c31",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 3
+    }
+   }
+  },
+  {
+   "name": "tokenized_asset",
+   "file": "chains/demos/tokenized_asset.crust",
+   "about": "Only listed parties may hold the asset",
+   "source_sha256": "14366f5752409a2145b7fd3943950f122d97ab2ca42159ddb383d22bf9034b05",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 3
+    }
+   }
+  },
+  {
+   "name": "usdc_checkout",
+   "file": "chains/demos/usdc_checkout.crust",
+   "about": "A checkout that takes one exact USDC payment",
+   "source_sha256": "0a5cd4cd5a548111ed5744e8741bdd1950393bbe9d91ea2b49bab13519b1e45f",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 3
+    }
+   }
+  },
+  {
+   "name": "x402_release",
+   "file": "chains/demos/x402_release.crust",
+   "about": "When an x402 escrow may be paid out",
+   "source_sha256": "16bab40cadb7f1b48daf131b283d2b58785ce5601c03a0f356b5dd1897e46ed8",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 8
+    }
+   }
+  },
+  {
+   "name": "x402_settlement",
+   "file": "chains/demos/x402_settlement.crust",
+   "about": "When an x402 payment may be made, paid back or noted",
+   "source_sha256": "de639764a48a77bac0f66f168a808c3cef8af6debffc37699ad793d0c09a7d0d",
+   "kind": "specification",
+   "proof": {
+    "checker": "Lean, about a model of the chain",
+    "model": {
+     "status": "proved",
+     "rules": 19
+    }
+   }
+  },
+  {
+   "name": "amounts",
+   "file": "stdlib/amounts.crust",
+   "about": "Checked sums, and ranges",
+   "source_sha256": "00896ef0233ac05ceb92a4faadc9891d53a0b5fd083061848e62470d4616d98d",
+   "kind": "library",
+   "functions": [
+    "checked_add",
+    "checked_sub",
+    "checked_mul",
+    "add_within",
+    "in_range",
+    "saturating_add",
+    "saturating_sub",
+    "min_u64",
+    "max_u64"
+   ],
+   "tests": [
+    "test_crustcli.py",
+    "test_stdlib.py"
+   ]
+  },
+  {
+   "name": "bounded_state",
+   "file": "stdlib/bounded_state.crust",
+   "about": "Limits, hundredths of a percent, quotas and epochs",
+   "source_sha256": "2faaac01d41e4a7d857cbdb830ab3804285c66d8c8120587d3f3738093ff4997",
+   "kind": "library",
+   "functions": [
+    "mul_within",
+    "clamp_u64",
+    "abs_diff",
+    "midpoint_u64",
+    "checked_div",
+    "div_ceil",
+    "bps_valid",
+    "bps_floor",
+    "bps_ceil",
+    "net_after_bps_ceil",
+    "state_valid",
+    "can_allocate",
+    "allocate",
+    "can_release",
+    "release",
+    "advance_epoch",
+    "transition_verdict",
+    "permits_live_execution"
+   ],
+   "tests": [
+    "test_stdlib_bounded_state.py"
+   ]
+  },
+  {
+   "name": "chains",
+   "file": "stdlib/chains.crust",
+   "about": "One set of words for several chains",
+   "source_sha256": "b68e520f238803829b8b26a7cbc7cead564434688d67466b3853f6e4831a8e9a",
+   "kind": "library",
+   "functions": [
+    "profile_asset",
+    "profile_evidence",
+    "profile_executes",
+    "validate_fixture",
+    "require_fixture"
+   ],
+   "tests": [
+    "test_stdlib.py"
+   ]
+  },
+  {
+   "name": "math",
+   "file": "stdlib/math.crust",
+   "about": "Whole-number math for money",
+   "source_sha256": "d0ab6461bcab880769ef57f8a059222b9688113ed2fed671a60ed3ea4e17ae5e",
+   "kind": "library",
+   "functions": [
+    "mul_div_down",
+    "ceil_div",
+    "abs_diff",
+    "clamp",
+    "bps_fee_down",
+    "bps_fee_up",
+    "amount_after_fee"
+   ],
+   "tests": []
+  },
+  {
+   "name": "policy",
+   "file": "stdlib/policy.crust",
+   "about": "Exactly one combination may be chosen",
+   "source_sha256": "3e5a28938b7dd1018de0c172c24982ee21d23d2bebb8220fbe3e97e38a2ceda5",
+   "kind": "library",
+   "functions": [
+    "selectable",
+    "finality_for",
+    "permits",
+    "live_permitted",
+    "fixture_mode"
+   ],
+   "tests": [
+    "test_stdlib.py"
+   ]
+  },
+  {
+   "name": "pq",
+   "file": "stdlib/pq.crust",
+   "about": "What a post-quantum check has to say",
+   "source_sha256": "54ea5d4fd4dc7560b219af2c863da3def773b32a048699842fbdb3843ecd0e8e",
+   "kind": "library",
+   "functions": [
+    "accepts_detached",
+    "permits_live_payment",
+    "permits_encryption"
+   ],
+   "tests": [
+    "test_pq_shield.py"
+   ]
+  },
+  {
+   "name": "pq_registry",
+   "file": "stdlib/pq_registry.crust",
+   "about": "The verdict for an intent in the key registry",
+   "source_sha256": "9212682e64027a807e5ffba978a6a664199fafac08bb7b43fbbc721cd5b16a89",
+   "kind": "library",
+   "functions": [
+    "registry_intent_verdict",
+    "nonce_after",
+    "permits_live_authorization"
+   ],
+   "tests": [
+    "test_pq_registry_verifier.py"
+   ]
+  },
+  {
+   "name": "receipt",
+   "file": "stdlib/receipt.crust",
+   "about": "The fixed parts of a verification receipt",
+   "source_sha256": "2d3f963aaf14abced686c18194a1cbf697a25dbe83218828748980fa1ca9b181",
+   "kind": "library",
+   "functions": [
+    "receipt_schema",
+    "receipt_claim",
+    "receipt_mode",
+    "kernel_proof_attached",
+    "chain_anchor_attached",
+    "verdict_accepted",
+    "verdict_class"
+   ],
+   "tests": [
+    "test_stdlib.py"
+   ]
+  },
+  {
+   "name": "solana_types",
+   "file": "stdlib/solana_types.crust",
+   "about": "Solana units and sizes",
+   "source_sha256": "e317002f07cfaf019f711fad22d8cf53f2e1ea0e5ea038bd11a167b82d575aef",
+   "kind": "library",
+   "functions": [
+    "lamports_per_sol",
+    "spl_mint_len",
+    "spl_token_account_len",
+    "pubkey_len",
+    "sol_whole",
+    "sol_remainder_lamports",
+    "lamports_from_sol_whole",
+    "is_valid_display_decimals",
+    "is_valid_mint_decimals_field"
+   ],
+   "tests": []
+  },
+  {
+   "name": "token",
+   "file": "stdlib/token.crust",
+   "about": "Token arithmetic for transfers",
+   "source_sha256": "46721bdd932db6a4650bfb8b6818a59cb1f18da4a832abda62fcf2b9e4d830aa",
+   "kind": "library",
+   "functions": [
+    "transfer_allowed",
+    "debit",
+    "credit",
+    "next_nonce"
+   ],
+   "tests": [
+    "test_crust_build.py",
+    "test_crust_token.py",
+    "test_crust_trade.py",
+    "test_crustcli.py",
+    "test_ctc1_certificate.py",
+    "test_ctc1_lifecycle_walk.py",
+    "test_ctc1_lock.py",
+    "test_cu_report.py",
+    "test_native_supply.py",
+    "test_native_token.py",
+    "test_native_vault_pinned.py"
+   ]
+  },
+  {
+   "name": "token_supply",
+   "file": "stdlib/token_supply.crust",
+   "about": "Token arithmetic for mint and burn",
+   "source_sha256": "993faa1f870f91bc77be9798c95b36634336869911894796ae74bcfd1644791b",
+   "kind": "library",
+   "functions": [
+    "mint_allowed",
+    "burn_allowed",
+    "minted",
+    "burned"
+   ],
+   "tests": [
+    "test_ctc1_lifecycle_walk.py",
+    "test_native_supply.py"
+   ]
+  }
+ ]
+}

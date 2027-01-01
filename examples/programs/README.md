@@ -16,3 +16,5 @@ Each file holds a Solana program and the rules it must keep. Open one in Studio 
 | [shrincs_signer](shrincs_signer.crust) | A stateful signer counter two copies race on; no value is released twice, and an uncertain copy can only take the stateless path | Prove it on your machine |
 
 To write your own, see [Write a program](../../docs/write-a-program.md). These examples are unaudited, so don't use them with real funds.
+
+Every program with its proofs, its tests and what is missing: [catalog](../catalog/README.md).
