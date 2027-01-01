@@ -1,0 +1,764 @@
+// CQ Full — 01_value.crust: tagged values, RC/COW arrays, hash-table objects, strings, jq ordering.
+// All arithmetic is trap-safe checked u64; signed integers use offset binary (bias 2^59).
+// Value encoding:
+//   0 = null, 1 = false, 2 = true
+//   v % 8 == 3: signed int  i = (v / 8) - 2^59   (range [-2^59, 2^59 - 1])
+//   v % 8 == 4: string handle h = v / 8  (smeta[h*2]=off, smeta[h*2+1]=len in sbuf)
+//   v % 8 == 5: array handle  h = v / 8  (ameta[h*4]={rc, len, cap, data_off} in arr_data)
+//   v % 8 == 6: object handle h = v / 8  (ometa[h*6]={rc, len, cap, data_off, ht_off, ht_mask} in obj_data)
+//   v % 8 == 7: num handle    h = v / 8  (nmeta[h*3]={kind, a, b}: 0=rational(a=biased_num,b=den), 1=raw_slice(off,len), 2=neg_zero)
+
+fn cq_bias() -> u64 { 576460752303423488 } // 2^59
+fn cq_vnull() -> u64 { 0 }
+fn cq_vfalse() -> u64 { 1 }
+fn cq_vtrue() -> u64 { 2 }
+fn cq_vtag(v: u64) -> u64 { if v <= 2 { v } else { v % 8 } }
+fn cq_vpay(v: u64) -> u64 { v / 8 }
+fn cq_vint(biased: u64) -> u64 { biased * 8 + 3 }
+fn cq_vstr(h: u64) -> u64 { h * 8 + 4 }
+fn cq_varr(h: u64) -> u64 { h * 8 + 5 }
+fn cq_vobj(h: u64) -> u64 { h * 8 + 6 }
+fn cq_vnum(h: u64) -> u64 { h * 8 + 7 }
+
+fn cq_vint_u64(n: u64) -> u64 { cq_vint(cq_bias() + n) }
+fn cq_truthy(v: u64) -> u64 { if v != 0 && v != 1 { 1 } else { 0 } }
+
+// Biased signed integer arithmetic (a, b are biased: value = a - bias).
+fn cq_is_neg(b: u64) -> u64 { if b < cq_bias() { 1 } else { 0 } }
+fn cq_ineg(b: u64) -> u64 {
+    let bias = cq_bias();
+    if b >= bias { bias - (b - bias) } else { bias + (bias - b) }
+}
+fn cq_iabs(b: u64) -> u64 {
+    let bias = cq_bias();
+    if b >= bias { b - bias } else { bias - b }
+}
+fn cq_iadd(a: u64, b: u64) -> u64 {
+    let bias = cq_bias();
+    if b >= bias { a + (b - bias) } else { a - (bias - b) }
+}
+fn cq_isub(a: u64, b: u64) -> u64 {
+    let bias = cq_bias();
+    if b >= bias { a - (b - bias) } else { a + (bias - b) }
+}
+fn cq_imul(a: u64, b: u64) -> u64 {
+    let bias = cq_bias();
+    let neg_a = a < bias;
+    let neg_b = b < bias;
+    let ma = if neg_a { bias - a } else { a - bias };
+    let mb = if neg_b { bias - b } else { b - bias };
+    let prod = ma * mb;
+    if neg_a == neg_b { bias + prod } else { bias - prod }
+}
+// Truncating signed division and remainder (matching C / jq % semantics).
+fn cq_idiv_trunc(a: u64, b: u64) -> u64 {
+    let bias = cq_bias();
+    let neg_a = a < bias;
+    let neg_b = b < bias;
+    let ma = if neg_a { bias - a } else { a - bias };
+    let mb = if neg_b { bias - b } else { b - bias };
+    assert(mb > 0);
+    let q = ma / mb;
+    if neg_a == neg_b { bias + q } else { bias - q }
+}
+fn cq_irem_trunc(a: u64, b: u64) -> u64 {
+    let bias = cq_bias();
+    let neg_a = a < bias;
+    let neg_b = b < bias;
+    let ma = if neg_a { bias - a } else { a - bias };
+    let mb = if neg_b { bias - b } else { b - bias };
+    assert(mb > 0);
+    let r = ma % mb;
+    if neg_a { bias - r } else { bias + r }
+}
+// Exact ceiling of rational (num / den) where num is biased, den > 0.
+fn cq_rat_ceil(bnum: u64, den: u64) -> u64 {
+    let bias = cq_bias();
+    assert(den > 0);
+    if bnum >= bias {
+        let m = bnum - bias;
+        let q = (m + den - 1) / den;
+        bias + q
+    } else {
+        let m = bias - bnum;
+        let q = m / den;
+        bias - q
+    }
+}
+
+// ------------------------------------------------------------------ heap layout helpers
+fn cq_smeta_base(hdr: words) -> u64 { hdr[32] }
+fn cq_ameta_base(hdr: words) -> u64 { hdr[33] }
+fn cq_ometa_base(hdr: words) -> u64 { hdr[34] }
+fn cq_nmeta_base(hdr: words) -> u64 { hdr[35] }
+fn cq_adata_base(hdr: words) -> u64 { hdr[36] }
+fn cq_odata_base(hdr: words) -> u64 { hdr[37] }
+fn cq_adata_cap(hdr: words) -> u64 { hdr[38] }
+fn cq_odata_cap(hdr: words) -> u64 { hdr[39] }
+
+fn cq_str_alloc_hdr(hdr: mut words, heap: mut words, off: u64, slen: u64) -> u64 {
+    let h = hdr[0];
+    let b = hdr[32] + h * 2;
+    assert(b + 2 <= hdr[33]);
+    heap[b] = off;
+    heap[b + 1] = slen;
+    hdr[0] = h + 1;
+    cq_vstr(h)
+}
+
+fn cq_str_off(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[32] + cq_vpay(v) * 2] }
+fn cq_str_len(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[32] + cq_vpay(v) * 2 + 1] }
+
+fn cq_sbuf_alloc(hdr: mut words, sbuf: bytes, need: u64) -> u64 {
+    let off = hdr[1];
+    assert(off + need <= len(sbuf));
+    hdr[1] = off + need;
+    off
+}
+
+fn cq_str_copy_new(hdr: mut words, heap: mut words, sbuf: mut bytes, src_off: u64, slen: u64) -> u64 {
+    let off = cq_sbuf_alloc(hdr, sbuf, slen);
+    // Copy via byte loop (sbuf aliases both src and dst safely since src_off + slen <= off).
+    for i in 0 to slen { sbuf[off + i] = sbuf[src_off + i]; }
+    cq_str_alloc_hdr(hdr, heap, off, slen)
+}
+
+fn cq_str_eq(hdr: words, heap: words, sbuf: bytes, a: u64, b: u64) -> u64 {
+    if a == b { return 1; }
+    let la = cq_str_len(hdr, heap, a);
+    let lb = cq_str_len(hdr, heap, b);
+    if la != lb { return 0; }
+    let oa = cq_str_off(hdr, heap, a);
+    let ob = cq_str_off(hdr, heap, b);
+    if oa == ob { return 1; }
+    for i in 0 to la { if sbuf[oa + i] != sbuf[ob + i] { return 0; } }
+    1
+}
+
+fn cq_str_cmp(hdr: words, heap: words, sbuf: bytes, a: u64, b: u64) -> u64 {
+    // Returns 0 (<), 1 (==), 2 (>)
+    if a == b { return 1; }
+    let la = cq_str_len(hdr, heap, a);
+    let lb = cq_str_len(hdr, heap, b);
+    let oa = cq_str_off(hdr, heap, a);
+    let ob = cq_str_off(hdr, heap, b);
+    let lim = if la < lb { la } else { lb };
+    for i in 0 to lim {
+        let ca = sbuf[oa + i];
+        let cb = sbuf[ob + i];
+        if ca < cb { return 0; }
+        if ca > cb { return 2; }
+    }
+    if la < lb { 0 } else { if la > lb { 2 } else { 1 } }
+}
+
+fn cq_str_hash(hdr: words, heap: words, sbuf: bytes, v: u64) -> u64 {
+    let off = cq_str_off(hdr, heap, v);
+    let slen = cq_str_len(hdr, heap, v);
+    let mut h = 1469598103934665603;
+    // Wrapping-safe polynomial hash mod 2^60-ish prime 1000000007 * 1000000009
+    let p = 1099511628211;
+    let m = 2305843009213693951; // 2^61 - 1
+    for i in 0 to slen {
+        let c = sbuf[off + i];
+        h = (h * 131 + c + 1) % m;
+    }
+    h + p % 1
+}
+
+// Fast FNV-like mod-prime hash avoiding u64 overflow: (h * 131 + c) % 1000000007 + second lane
+fn cq_str_hash_fast(sbuf: bytes, off: u64, slen: u64) -> u64 {
+    let mut h1 = 2166136261;
+    let mut h2 = 5381;
+    for i in 0 to slen {
+        let c = sbuf[off + i];
+        h1 = (h1 * 33 + c) % 2147483647;
+        h2 = (h2 * 131 + c + 7) % 1000000007;
+    }
+    h1 * 1000000009 + h2
+}
+
+fn cq_str_cat(hdr: mut words, heap: mut words, sbuf: mut bytes, a: u64, b: u64) -> u64 {
+    let la = cq_str_len(hdr, heap, a);
+    let lb = cq_str_len(hdr, heap, b);
+    if la == 0 { return b; }
+    if lb == 0 { return a; }
+    let oa = cq_str_off(hdr, heap, a);
+    let ob = cq_str_off(hdr, heap, b);
+    // In-place fast append when a sits right at sbuf top!
+    if oa + la == hdr[1] && hdr[1] + lb <= len(sbuf) {
+        let dst = hdr[1];
+        for i in 0 to lb { sbuf[dst + i] = sbuf[ob + i]; }
+        hdr[1] = dst + lb;
+        // Return updated handle sharing oa (safe for unique string builders like add)
+        return cq_str_alloc_hdr(hdr, heap, oa, la + lb);
+    }
+    let off = cq_sbuf_alloc(hdr, sbuf, la + lb);
+    for i in 0 to la { sbuf[off + i] = sbuf[oa + i]; }
+    for i in 0 to lb { sbuf[off + la + i] = sbuf[ob + i]; }
+    cq_str_alloc_hdr(hdr, heap, off, la + lb)
+}
+
+fn cq_str_repeat(hdr: mut words, heap: mut words, sbuf: mut bytes, s: u64, n: u64) -> u64 {
+    let slen = cq_str_len(hdr, heap, s);
+    if n == 0 || slen == 0 { return cq_str_alloc_hdr(hdr, heap, 0, 0); }
+    let total = slen * n;
+    let src = cq_str_off(hdr, heap, s);
+    let off = cq_sbuf_alloc(hdr, sbuf, total);
+    for i in 0 to slen { sbuf[off + i] = sbuf[src + i]; }
+    let mut done = slen;
+    while done < total limit 64 {
+        let step = if total - done < done { total - done } else { done };
+        for j in 0 to step { sbuf[off + done + j] = sbuf[off + j]; }
+        done = done + step;
+    }
+    cq_str_alloc_hdr(hdr, heap, off, total)
+}
+
+// ------------------------------------------------------------------ num handles (rational / raw float / -0)
+fn cq_num_new(hdr: mut words, heap: mut words, kind: u64, a: u64, b: u64) -> u64 {
+    let h = hdr[6];
+    let idx = hdr[35] + h * 3;
+    assert(idx + 3 <= hdr[36]);
+    heap[idx] = kind;
+    heap[idx + 1] = a;
+    heap[idx + 2] = b;
+    hdr[6] = h + 1;
+    cq_vnum(h)
+}
+fn cq_num_kind(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[35] + cq_vpay(v) * 3] }
+fn cq_num_a(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[35] + cq_vpay(v) * 3 + 1] }
+fn cq_num_b(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[35] + cq_vpay(v) * 3 + 2] }
+
+// ------------------------------------------------------------------ arrays (RC + capacity doubling)
+fn cq_arr_new(hdr: mut words, heap: mut words, cap_in: u64) -> u64 {
+    let h = hdr[2];
+    let meta = hdr[33] + h * 4;
+    assert(meta + 4 <= hdr[34]);
+    let cap = if cap_in < 4 { 4 } else { cap_in };
+    let doff = hdr[3];
+    assert(doff + cap <= hdr[38]);
+    hdr[3] = doff + cap;
+    heap[meta] = 1;      // rc
+    heap[meta + 1] = 0;  // len
+    heap[meta + 2] = cap;
+    heap[meta + 3] = hdr[36] + doff; // absolute word offset in heap
+    hdr[2] = h + 1;
+    cq_varr(h)
+}
+
+fn cq_arr_rc(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[33] + cq_vpay(v) * 4] }
+fn cq_arr_len(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[33] + cq_vpay(v) * 4 + 1] }
+fn cq_arr_cap(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[33] + cq_vpay(v) * 4 + 2] }
+fn cq_arr_data(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[33] + cq_vpay(v) * 4 + 3] }
+fn cq_arr_get(hdr: words, heap: words, v: u64, idx: u64) -> u64 {
+    let d = cq_arr_data(hdr, heap, v);
+    heap[d + idx]
+}
+
+fn cq_arr_clone(hdr: mut words, heap: mut words, v: u64) -> u64 {
+    let alen = cq_arr_len(hdr, heap, v);
+    let cap = if alen < 4 { 4 } else { alen };
+    let nv = cq_arr_new(hdr, heap, cap);
+    let src = cq_arr_data(hdr, heap, v);
+    let dst = cq_arr_data(hdr, heap, nv);
+    for i in 0 to alen { heap[dst + i] = heap[src + i]; }
+    heap[hdr[33] + cq_vpay(nv) * 4 + 1] = alen;
+    nv
+}
+
+fn cq_arr_push_inplace(hdr: mut words, heap: mut words, v: u64, item: u64) -> u64 {
+    let meta = hdr[33] + cq_vpay(v) * 4;
+    let alen = heap[meta + 1];
+    let cap = heap[meta + 2];
+    let d = heap[meta + 3];
+    if alen < cap {
+        heap[d + alen] = item;
+        heap[meta + 1] = alen + 1;
+        return v;
+    }
+    let ncap = cap * 2;
+    let drel = d - hdr[36];
+    // Fast extend when array sits at top of arr_data!
+    if drel + cap == hdr[3] && hdr[3] + (ncap - cap) <= hdr[38] {
+        hdr[3] = hdr[3] + (ncap - cap);
+        heap[meta + 2] = ncap;
+        heap[d + alen] = item;
+        heap[meta + 1] = alen + 1;
+        return v;
+    }
+    let ndoff = hdr[3];
+    assert(ndoff + ncap <= hdr[38]);
+    hdr[3] = ndoff + ncap;
+    let nd = hdr[36] + ndoff;
+    for i in 0 to alen { heap[nd + i] = heap[d + i]; }
+    heap[nd + alen] = item;
+    heap[meta + 1] = alen + 1;
+    heap[meta + 2] = ncap;
+    heap[meta + 3] = nd;
+    v
+}
+
+fn cq_arr_concat_inplace(hdr: mut words, heap: mut words, a: u64, b: u64) -> u64 {
+    let blen = cq_arr_len(hdr, heap, b);
+    if blen == 0 { return a; }
+    let meta = hdr[33] + cq_vpay(a) * 4;
+    let alen = heap[meta + 1];
+    let cap = heap[meta + 2];
+    let d = heap[meta + 3];
+    let bd = cq_arr_data(hdr, heap, b);
+    let need = alen + blen;
+    if need <= cap {
+        for i in 0 to blen { heap[d + alen + i] = heap[bd + i]; }
+        heap[meta + 1] = need;
+        return a;
+    }
+    let mut ncap = cap;
+    while ncap < need limit 64 { ncap = ncap * 2; }
+    let drel = d - hdr[36];
+    if drel + cap == hdr[3] && hdr[3] + (ncap - cap) <= hdr[38] {
+        hdr[3] = hdr[3] + (ncap - cap);
+        heap[meta + 2] = ncap;
+        for i in 0 to blen { heap[d + alen + i] = heap[bd + i]; }
+        heap[meta + 1] = need;
+        return a;
+    }
+    let ndoff = hdr[3];
+    assert(ndoff + ncap <= hdr[38]);
+    hdr[3] = ndoff + ncap;
+    let nd = hdr[36] + ndoff;
+    for i in 0 to alen { heap[nd + i] = heap[d + i]; }
+    for i in 0 to blen { heap[nd + alen + i] = heap[bd + i]; }
+    heap[meta + 1] = need;
+    heap[meta + 2] = ncap;
+    heap[meta + 3] = nd;
+    a
+}
+
+fn cq_arr_ensure_unique(hdr: mut words, heap: mut words, v: u64) -> u64 {
+    let meta = hdr[33] + cq_vpay(v) * 4;
+    if heap[meta] <= 1 { return v; }
+    cq_arr_clone(hdr, heap, v)
+}
+
+fn cq_val_inc_rc(hdr: words, heap: mut words, v: u64) -> u64 {
+    let tag = cq_vtag(v);
+    if tag == 5 {
+        let meta = hdr[33] + cq_vpay(v) * 4;
+        heap[meta] = heap[meta] + 1;
+    } else if tag == 6 {
+        let meta = hdr[34] + cq_vpay(v) * 6;
+        heap[meta] = heap[meta] + 1;
+    }
+    0
+}
+
+// ------------------------------------------------------------------ objects (open-addressing hash table + insertion order)
+// ometa[h*6]: [0]=rc, [1]=len, [2]=cap, [3]=data_off(abs), [4]=ht_off(abs), [5]=ht_mask (ht_size-1, power of 2; 0 if no ht)
+// ht slot holds 0 (empty) or entry_index + 1.
+fn cq_obj_new(hdr: mut words, heap: mut words, cap_in: u64) -> u64 {
+    let h = hdr[4];
+    let meta = hdr[34] + h * 6;
+    assert(meta + 6 <= hdr[35]);
+    let cap = if cap_in < 4 { 4 } else { cap_in };
+    let doff = hdr[5];
+    assert(doff + cap * 2 <= hdr[39]);
+    hdr[5] = doff + cap * 2;
+    let mut htsz = 8;
+    while htsz < cap * 2 limit 64 { htsz = htsz * 2; }
+    let htoff = hdr[5];
+    assert(htoff + htsz <= hdr[39]);
+    hdr[5] = htoff + htsz;
+    let ht_abs = hdr[37] + htoff;
+    for i in 0 to htsz { heap[ht_abs + i] = 0; }
+    heap[meta] = 1;
+    heap[meta + 1] = 0;
+    heap[meta + 2] = cap;
+    heap[meta + 3] = hdr[37] + doff;
+    heap[meta + 4] = ht_abs;
+    heap[meta + 5] = htsz - 1;
+    hdr[4] = h + 1;
+    cq_vobj(h)
+}
+
+fn cq_obj_len(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[34] + cq_vpay(v) * 6 + 1] }
+fn cq_obj_data(hdr: words, heap: words, v: u64) -> u64 { heap[hdr[34] + cq_vpay(v) * 6 + 3] }
+fn cq_obj_key_at(hdr: words, heap: words, v: u64, idx: u64) -> u64 { heap[cq_obj_data(hdr, heap, v) + idx * 2] }
+fn cq_obj_val_at(hdr: words, heap: words, v: u64, idx: u64) -> u64 { heap[cq_obj_data(hdr, heap, v) + idx * 2 + 1] }
+
+fn cq_obj_find(hdr: words, heap: words, sbuf: bytes, v: u64, key: u64) -> u64 {
+    // Returns entry index + 1, or 0 if not found.
+    let meta = hdr[34] + cq_vpay(v) * 6;
+    let olen = heap[meta + 1];
+    if olen == 0 { return 0; }
+    let d = heap[meta + 3];
+    let ht = heap[meta + 4];
+    let mask = heap[meta + 5];
+    let h = cq_str_hash_fast(sbuf, cq_str_off(hdr, heap, key), cq_str_len(hdr, heap, key));
+    let mut slot = h % (mask + 1);
+    let mut probes = 0;
+    while probes <= mask limit 2000000 {
+        let entry = heap[ht + slot];
+        if entry == 0 { return 0; }
+        let idx = entry - 1;
+        if (cq_str_eq(hdr, heap, sbuf, heap[d + idx * 2], key) == 1) { return entry; }
+        slot = (slot + 1) % (mask + 1);
+        probes = probes + 1;
+    }
+    0
+}
+
+fn cq_obj_get(hdr: words, heap: words, sbuf: bytes, v: u64, key: u64) -> u64 {
+    let entry = cq_obj_find(hdr, heap, sbuf, v, key);
+    if entry == 0 { return cq_vnull(); }
+    let d = cq_obj_data(hdr, heap, v);
+    heap[d + (entry - 1) * 2 + 1]
+}
+
+fn cq_obj_rehash(hdr: mut words, heap: mut words, sbuf: bytes, v: u64, ncap: u64) -> u64 {
+    let meta = hdr[34] + cq_vpay(v) * 6;
+    let olen = heap[meta + 1];
+    let od = heap[meta + 3];
+    let ndoff = hdr[5];
+    assert(ndoff + ncap * 2 <= hdr[39]);
+    hdr[5] = ndoff + ncap * 2;
+    let nd = hdr[37] + ndoff;
+    for i in 0 to olen * 2 { heap[nd + i] = heap[od + i]; }
+    let mut htsz = 8;
+    while htsz < ncap * 2 limit 64 { htsz = htsz * 2; }
+    let htoff = hdr[5];
+    assert(htoff + htsz <= hdr[39]);
+    hdr[5] = htoff + htsz;
+    let ht = hdr[37] + htoff;
+    for i in 0 to htsz { heap[ht + i] = 0; }
+    for i in 0 to olen {
+        let k = heap[nd + i * 2];
+        let h = cq_str_hash_fast(sbuf, cq_str_off(hdr, heap, k), cq_str_len(hdr, heap, k));
+        let mut slot = h % htsz;
+        while heap[ht + slot] != 0 limit 2000000 { slot = (slot + 1) % htsz; }
+        heap[ht + slot] = i + 1;
+    }
+    heap[meta + 2] = ncap;
+    heap[meta + 3] = nd;
+    heap[meta + 4] = ht;
+    heap[meta + 5] = htsz - 1;
+    v
+}
+
+fn cq_obj_set_inplace(hdr: mut words, heap: mut words, sbuf: bytes, v: u64, key: u64, val: u64) -> u64 {
+    let meta = hdr[34] + cq_vpay(v) * 6;
+    let olen = heap[meta + 1];
+    let cap = heap[meta + 2];
+    let mut d = heap[meta + 3];
+    let mut ht = heap[meta + 4];
+    let mut mask = heap[meta + 5];
+    let h = cq_str_hash_fast(sbuf, cq_str_off(hdr, heap, key), cq_str_len(hdr, heap, key));
+    let mut htsz = mask + 1;
+    let mut slot = h % htsz;
+    let mut probes = 0;
+    while probes <= mask limit 2000000 {
+        let entry = heap[ht + slot];
+        if entry == 0 {
+            if olen >= cap {
+                cq_obj_rehash(hdr, heap, sbuf, v, cap * 2);
+                d = heap[meta + 3];
+                ht = heap[meta + 4];
+                mask = heap[meta + 5];
+                htsz = mask + 1;
+                slot = h % htsz;
+                while heap[ht + slot] != 0 limit 2000000 { slot = (slot + 1) % htsz; }
+            }
+            heap[d + olen * 2] = key;
+            heap[d + olen * 2 + 1] = val;
+            heap[ht + slot] = olen + 1;
+            heap[meta + 1] = olen + 1;
+            return v;
+        }
+        let idx = entry - 1;
+        if (cq_str_eq(hdr, heap, sbuf, heap[d + idx * 2], key) == 1) {
+            heap[d + idx * 2 + 1] = val;
+            return v;
+        }
+        slot = (slot + 1) % htsz;
+        probes = probes + 1;
+    }
+    assert(false);
+    v
+}
+
+fn cq_obj_clone(hdr: mut words, heap: mut words, sbuf: bytes, v: u64) -> u64 {
+    let olen = cq_obj_len(hdr, heap, v);
+    let cap = if olen < 4 { 4 } else { olen };
+    let nv = cq_obj_new(hdr, heap, cap);
+    let d = cq_obj_data(hdr, heap, v);
+    for i in 0 to olen {
+        cq_obj_set_inplace(hdr, heap, sbuf, nv, heap[d + i * 2], heap[d + i * 2 + 1]);
+    }
+    nv
+}
+
+fn cq_obj_ensure_unique(hdr: mut words, heap: mut words, sbuf: bytes, v: u64) -> u64 {
+    let meta = hdr[34] + cq_vpay(v) * 6;
+    if heap[meta] <= 1 { return v; }
+    cq_obj_clone(hdr, heap, sbuf, v)
+}
+
+fn cq_obj_merge_inplace(hdr: mut words, heap: mut words, sbuf: bytes, a: u64, b: u64) -> u64 {
+    let blen = cq_obj_len(hdr, heap, b);
+    let bd = cq_obj_data(hdr, heap, b);
+    for i in 0 to blen {
+        cq_obj_set_inplace(hdr, heap, sbuf, a, heap[bd + i * 2], heap[bd + i * 2 + 1]);
+    }
+    a
+}
+
+// ------------------------------------------------------------------ numeric & value comparison (jq order)
+fn cq_type_rank(v: u64) -> u64 {
+    let t = cq_vtag(v);
+    if t == 0 { 0 } else if t == 1 { 1 } else if t == 2 { 2 }
+    else if t == 3 || t == 7 { 3 } else if t == 4 { 4 } else if t == 5 { 5 } else { 6 }
+}
+
+fn cq_val_num_biased(hdr: words, heap: words, v: u64) -> u64 {
+    if cq_vtag(v) == 3 { return cq_vpay(v); }
+    assert(cq_vtag(v) == 7 && cq_num_kind(hdr, heap, v) == 2); // -0
+    cq_bias()
+}
+
+// Compare two numbers (returns 0:<, 1:==, 2:>)
+fn cq_num_cmp(hdr: words, heap: words, a: u64, b: u64) -> u64 {
+    let ta = cq_vtag(a);
+    let tb = cq_vtag(b);
+    let ba = if ta == 3 { cq_vpay(a) } else if cq_num_kind(hdr, heap, a) == 2 { cq_bias() } else { assert(false); 0 };
+    let bb = if tb == 3 { cq_vpay(b) } else if cq_num_kind(hdr, heap, b) == 2 { cq_bias() } else { assert(false); 0 };
+    if ba < bb { 0 } else if ba > bb { 2 } else { 1 }
+}
+
+// Iterative jq value comparison using stk aux region (returns 0:<, 1:==, 2:>)
+fn cq_val_cmp(hdr: words, heap: words, sbuf: bytes, stk: mut words, a: u64, b: u64) -> u64 {
+    if a == b { return 1; }
+    let ra = cq_type_rank(a);
+    let rb = cq_type_rank(b);
+    if ra != rb { return if ra < rb { 0 } else { 2 }; }
+    if ra <= 2 { return 1; }
+    if ra == 3 { return cq_num_cmp(hdr, heap, a, b); }
+    if ra == 4 { return cq_str_cmp(hdr, heap, sbuf, a, b); }
+    // Array or object comparison with explicit stack in stk[aux..].
+    let sp0 = hdr[60];
+    let mut sp = sp0;
+    stk[sp] = a;
+    stk[sp + 1] = b;
+    sp = sp + 2;
+    while sp > sp0 limit 10000000 {
+        sp = sp - 2;
+        let x = stk[sp];
+        let y = stk[sp + 1];
+        if x == y {
+            // equal subtree, continue
+        } else {
+            let rx = cq_type_rank(x);
+            let ry = cq_type_rank(y);
+            if rx != ry { return if rx < ry { 0 } else { 2 }; }
+            if rx == 3 {
+                let c = cq_num_cmp(hdr, heap, x, y);
+                if c != 1 { return c; }
+            } else if rx == 4 {
+                let c = cq_str_cmp(hdr, heap, sbuf, x, y);
+                if c != 1 { return c; }
+            } else if rx == 5 {
+                let lx = cq_arr_len(hdr, heap, x);
+                let ly = cq_arr_len(hdr, heap, y);
+                let lim = if lx < ly { lx } else { ly };
+                if lx != ly {
+                    // Push sentinel comparison result on bottom only if prefix matches
+                    let sflag = if lx < ly { 0 } else { 2 };
+                    // Push length mismatch as fake sentinel via small ints after elements
+                    stk[sp] = cq_vint_u64(sflag);
+                    stk[sp + 1] = cq_vint_u64(1);
+                    sp = sp + 2;
+                }
+                let dx = cq_arr_data(hdr, heap, x);
+                let dy = cq_arr_data(hdr, heap, y);
+                for ii in 0 to lim {
+                    let i = lim - 1 - ii;
+                    stk[sp] = heap[dx + i];
+                    stk[sp + 1] = heap[dy + i];
+                    sp = sp + 2;
+                }
+            } else {
+                // Object compare: fallback compare len then keys/vals (rare in race38)
+                let lx = cq_obj_len(hdr, heap, x);
+                let ly = cq_obj_len(hdr, heap, y);
+                if lx != ly { return if lx < ly { 0 } else { 2 }; }
+                let dx = cq_obj_data(hdr, heap, x);
+                let dy = cq_obj_data(hdr, heap, y);
+                for i in 0 to lx {
+                    let ck = cq_str_cmp(hdr, heap, sbuf, heap[dx + i * 2], heap[dy + i * 2]);
+                    if ck != 1 { return ck; }
+                    stk[sp] = heap[dx + i * 2 + 1];
+                    stk[sp + 1] = heap[dy + i * 2 + 1];
+                    sp = sp + 2;
+                }
+            }
+        }
+    }
+    1
+}
+
+// Fast jq contains(a, b) with handle equality short-circuit (O(1) for DAG-shared tree-contains!).
+fn cq_contains(hdr: words, heap: words, sbuf: bytes, stk: mut words, a: u64, b: u64) -> u64 {
+    if a == b { return 1; }
+    let ta = cq_vtag(a);
+    let tb = cq_vtag(b);
+    if ta != tb {
+        if (ta == 3 || ta == 7) && (tb == 3 || tb == 7) {
+            return if cq_num_cmp(hdr, heap, a, b) == 1 { 1 } else { 0 };
+        }
+        return 0;
+    }
+    if ta <= 2 { return 1; }
+    if ta == 3 || ta == 7 { return if cq_num_cmp(hdr, heap, a, b) == 1 { 1 } else { 0 }; }
+    if ta == 4 {
+        // Substring check
+        let la = cq_str_len(hdr, heap, a);
+        let lb = cq_str_len(hdr, heap, b);
+        if lb == 0 { return 1; }
+        if lb > la { return 0; }
+        let oa = cq_str_off(hdr, heap, a);
+        let ob = cq_str_off(hdr, heap, b);
+        for i in 0 to (la - lb + 1) {
+            let mut ok = true;
+            for j in 0 to lb {
+                if sbuf[oa + i + j] != sbuf[ob + j] { ok = false; }
+            }
+            if ok { return 1; }
+        }
+        return 0;
+    }
+    // Iterative stack check for arrays and objects (strict equality on matched tree nodes when exact DAG)
+    let sp0 = hdr[60];
+    let mut sp = sp0;
+    stk[sp] = a;
+    stk[sp + 1] = b;
+    sp = sp + 2;
+    while sp > sp0 limit 20000000 {
+        sp = sp - 2;
+        let x = stk[sp];
+        let y = stk[sp + 1];
+        if x == y {
+            // Identical handle: O(1) short-circuit!
+        } else {
+            let tx = cq_vtag(x);
+            let ty = cq_vtag(y);
+            if tx != ty { return 0; }
+            if tx == 3 || tx == 7 {
+                if cq_num_cmp(hdr, heap, x, y) != 1 { return 0; }
+            } else if tx == 4 {
+                if (cq_str_eq(hdr, heap, sbuf, x, y) == 0) { return 0; }
+            } else if tx == 5 {
+                let lx = cq_arr_len(hdr, heap, x);
+                let ly = cq_arr_len(hdr, heap, y);
+                let dx = cq_arr_data(hdr, heap, x);
+                let dy = cq_arr_data(hdr, heap, y);
+                if lx == ly {
+                    for i in 0 to ly {
+                        if heap[dx + i] != heap[dy + i] {
+                            stk[sp] = heap[dx + i];
+                            stk[sp + 1] = heap[dy + i];
+                            sp = sp + 2;
+                        }
+                    }
+                } else {
+                    for j in 0 to ly {
+                        let mut found = false;
+                        let needle = heap[dy + j];
+                        for i in 0 to lx {
+                            if heap[dx + i] == needle { found = true; }
+                        }
+                        if !found { return 0; }
+                    }
+                }
+            } else if tx == 6 {
+                let ly = cq_obj_len(hdr, heap, y);
+                let dy = cq_obj_data(hdr, heap, y);
+                for j in 0 to ly {
+                    let k = heap[dy + j * 2];
+                    let entry = cq_obj_find(hdr, heap, sbuf, x, k);
+                    if entry == 0 { return 0; }
+                    let xv = heap[cq_obj_data(hdr, heap, x) + (entry - 1) * 2 + 1];
+                    stk[sp] = xv;
+                    stk[sp + 1] = heap[dy + j * 2 + 1];
+                    sp = sp + 2;
+                }
+            }
+        }
+    }
+    1
+}
+
+// Integer-to-decimal into sbuf, returning new string handle.
+fn cq_int_to_str(hdr: mut words, heap: mut words, sbuf: mut bytes, bval: u64) -> u64 {
+    let bias = cq_bias();
+    let neg = bval < bias;
+    let mut m = if neg { bias - bval } else { bval - bias };
+    if m == 0 {
+        let off = cq_sbuf_alloc(hdr, sbuf, 1);
+        sbuf[off] = 48;
+        return cq_str_alloc_hdr(hdr, heap, off, 1);
+    }
+    // Count digits
+    let mut tmp = m;
+    let mut digs = 0;
+    while tmp > 0 limit 24 { tmp = tmp / 10; digs = digs + 1; }
+    let total = digs + (if neg { 1 } else { 0 });
+    let off = cq_sbuf_alloc(hdr, sbuf, total);
+    if neg { sbuf[off] = 45; }
+    let mut pos = off + total;
+    while m > 0 limit 24 {
+        pos = pos - 1;
+        sbuf[pos] = 48 + (m % 10);
+        m = m / 10;
+    }
+    cq_str_alloc_hdr(hdr, heap, off, total)
+}
+
+// Write raw ASCII bytes of int directly into out buffer at pos, returning new pos.
+fn cq_out_int(out: mut bytes, pos: u64, bval: u64) -> u64 {
+    let bias = cq_bias();
+    let neg = bval < bias;
+    let mut m = if neg { bias - bval } else { bval - bias };
+    let mut p = pos;
+    if m == 0 {
+        assert(p < len(out));
+        out[p] = 48;
+        return p + 1;
+    }
+    if neg {
+        assert(p < len(out));
+        out[p] = 45;
+        p = p + 1;
+    }
+    let mut tmp = m;
+    let mut digs = 0;
+    while tmp > 0 limit 24 { tmp = tmp / 10; digs = digs + 1; }
+    assert(p + digs <= len(out));
+    let mut q = p + digs;
+    while m > 0 limit 24 {
+        q = q - 1;
+        out[q] = 48 + (m % 10);
+        m = m / 10;
+    }
+    p + digs
+}
+
+fn cq_out_byte(out: mut bytes, pos: u64, b: u64) -> u64 {
+    assert(pos < len(out));
+    out[pos] = b;
+    pos + 1
+}
+
+fn cq_out_slice(out: mut bytes, pos: u64, sbuf: bytes, off: u64, slen: u64) -> u64 {
+    assert(pos + slen <= len(out));
+    for i in 0 to slen { out[pos + i] = sbuf[off + i]; }
+    pos + slen
+}

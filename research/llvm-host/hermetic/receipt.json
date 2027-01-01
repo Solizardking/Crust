@@ -1,0 +1,170 @@
+{
+  "artifacts_sha256": {
+    "batch.native.o": "6455a9f47ae0705639c802025d201fac161e1f0c4a55eb14446c79a9bdb1f87c",
+    "batch.thin.o": "e58fdcb4beea00e961ed7bd7343e7bb724f787de17f1614a2381bdddac857be8",
+    "checked_add.h": "84410eedfe49382f1cef256c98036cf6c62d5ea11a15112ae43ef5cc28e58f5e",
+    "checked_add.ll": "cc340bd635c10c62a869354175e7686b23a4c3e01da15f6ab8cf84e84b74ee91",
+    "checked_add.native.o": "a14e7d1537b49a6611f80e908dbccad35fe69bf0195e41c5c8a81fc4626526fd",
+    "checked_add.thin.o": "77d9183c663ddcab03edfbf0f2952ea7d9ff1038d6df5788a83bb9de75bd1e4c",
+    "fee.h": "952d4b23e69e088795afc9d677de58d60bce42fa9451b51192ae3276bdcdb7cf",
+    "fee.ll": "be63c3cb1228be4fd3186809d3651946497b1359ed49110431d1b738b5bc8330",
+    "fee.native.o": "19a719e57ec632e5b4d565671907832cb916db78c2c330acf26ff805c0817f24",
+    "fee.thin.o": "cb35f2aa1962a28b45e8d93f6f32cf16604ac031196b55595cda26e06710e3f1",
+    "librouter_native.so": "573cef7a53bce5be9557f7f6de6df5647de62cbc576407523ebeb2b4b02a778e",
+    "librouter_thin.so": "735415c97089805eda7ea2ec04f26b2dc2c1834913eb18438e5b8b26ce779d64",
+    "quote.h": "80e673b80f5f21c13e2b36cf18256358c2d2796fdb5a40bfe5c2e44253783dea",
+    "quote.ll": "9a42d3b49c0f229f4a95b5269c5e93c46231a81b3caf7e4a4058d8d2397c2976",
+    "quote.native.o": "37547c3e022a06dee50bf944c644d54da38be7c7942ae7ec1b940ca9a0c74078",
+    "quote.thin.o": "a3af0e951516980ecca2b6a67b1528ddd138ccff1031d7e2ce173a28bf88cef5",
+    "route.native.o": "80a98bcdbf8011a10ac83e4a1f435b748e7f826436d8aceec41b9a48fc1429e5",
+    "route.thin.o": "1c8d1aec9de22c4d7c24a50272881e015db90b704aec46ac9a1f420459a7ce7d",
+    "router_thin.opt/batch.thin.o.o": "e663176283a9ebc50c5d88c348ba7058a16b2359cec50c7252a1db0059efeb6a",
+    "router_thin.opt/checked_add.thin.o.o": "a14e7d1537b49a6611f80e908dbccad35fe69bf0195e41c5c8a81fc4626526fd",
+    "router_thin.opt/fee.thin.o.o": "19a719e57ec632e5b4d565671907832cb916db78c2c330acf26ff805c0817f24",
+    "router_thin.opt/quote.thin.o.o": "4040ab29046a20dfd72c12e7dd370ad390e208345e4331ba0abd5fdbd15100d0",
+    "router_thin.opt/route.thin.o.o": "14ab4a0e2d4ceb7066937cb47209e26e6c908f359c626690f0147d723baab1ec"
+  },
+  "checked_add_bytes": {
+    "O0": {
+      "object_bytes": 656,
+      "text_bytes": 40
+    },
+    "O1": {
+      "object_bytes": 632,
+      "text_bytes": 16
+    },
+    "O2": {
+      "object_bytes": 632,
+      "text_bytes": 16
+    },
+    "O3": {
+      "object_bytes": 632,
+      "text_bytes": 16
+    },
+    "Os": {
+      "object_bytes": 632,
+      "text_bytes": 16
+    },
+    "Oz": {
+      "object_bytes": 632,
+      "text_bytes": 16
+    }
+  },
+  "clean_builds_equal": true,
+  "differential": {
+    "native": {
+      "cpp_route": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 4887
+      },
+      "crust_checked_add": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 902
+      },
+      "crust_fee": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 2277
+      },
+      "crust_quote": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 5368
+      },
+      "zig_batch": {
+        "cases": 3000,
+        "mismatches": 0,
+        "traps": 245
+      }
+    },
+    "thin": {
+      "cpp_route": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 4887
+      },
+      "crust_checked_add": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 902
+      },
+      "crust_fee": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 2277
+      },
+      "crust_quote": {
+        "cases": 10000,
+        "mismatches": 0,
+        "traps": 5368
+      },
+      "zig_batch": {
+        "cases": 3000,
+        "mismatches": 0,
+        "traps": 245
+      }
+    }
+  },
+  "library_bytes": {
+    "native": {
+      "file": 3112,
+      "text": 522
+    },
+    "thin": {
+      "file": 3088,
+      "text": 538
+    }
+  },
+  "lowering_fuzz": {
+    "inputs": 40000,
+    "ir_sha256": "9eee132767938984b2699982b94b44981d10e9a5cb9a62fe3c1bebfd63df4de7",
+    "levels": {
+      "O0": {
+        "mismatches": 0,
+        "object_bytes": 184968,
+        "text_bytes": 159263
+      },
+      "O1": {
+        "mismatches": 0,
+        "object_bytes": 42416,
+        "text_bytes": 27674
+      },
+      "O2": {
+        "mismatches": 0,
+        "object_bytes": 42520,
+        "text_bytes": 27784
+      },
+      "O3": {
+        "mismatches": 0,
+        "object_bytes": 43704,
+        "text_bytes": 29016
+      },
+      "Os": {
+        "mismatches": 0,
+        "object_bytes": 42176,
+        "text_bytes": 26936
+      },
+      "Oz": {
+        "mismatches": 0,
+        "object_bytes": 43880,
+        "text_bytes": 27416
+      }
+    },
+    "programs": 400,
+    "source_sha256": "85d649d22c855b872b88a797691e7624caa5ec30fe5f5c0552ba7e375e4ab0da",
+    "traps": 28685
+  },
+  "schema": "crust/llvm-host-hermetic/v1",
+  "scope": "finite differential testing and same-host clean rebuilds; not a proof, not sBPF",
+  "shared_abi": {
+    "datalayout": "e-m:e-p270:32:32-p271:32:32-p272:64:64-i64:64-i128:128-f80:128-n8:16:32:64-S128",
+    "modules": 5,
+    "triple": "x86_64-unknown-linux-gnu"
+  },
+  "toolchain": {
+    "bazel_8.4.2_sha256": "4dc8e99dfa802e252dac176d08201fd15c542ae78c448c8a89974b6f387c282c",
+    "zig_0.14.1_llvm_19.1.7_sha256": "9df4f1d2eaa7c6ee7649d0e13853ad40deed5d94e643e9ff2a2bab52ffd9feee"
+  }
+}

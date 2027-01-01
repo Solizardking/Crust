@@ -1,0 +1,87 @@
+{
+  "query": "add",
+  "fixture_sha256": "257e748fd5c7e1bdf92f8884e4df0d117adc989fd8e5d091aa9d6d6e5db91cc3",
+  "items": 100000,
+  "expected": 498563538,
+  "rounds": 7,
+  "implementations": {
+    "cq-hybrid": {
+      "median_wall_ms": 76.77995499398094,
+      "median_cpu_ms": 76.42500000000008,
+      "samples": [
+        {
+          "wall_ms": 103.93226500309538,
+          "cpu_ms": 103.185
+        },
+        {
+          "wall_ms": 126.03690000833012,
+          "cpu_ms": 125.63400000000003
+        },
+        {
+          "wall_ms": 96.57524299109355,
+          "cpu_ms": 95.28000000000003
+        },
+        {
+          "wall_ms": 76.77995499398094,
+          "cpu_ms": 76.42500000000008
+        },
+        {
+          "wall_ms": 72.45906999742147,
+          "cpu_ms": 72.03800000000004
+        },
+        {
+          "wall_ms": 64.9099629954435,
+          "cpu_ms": 64.5779999999998
+        },
+        {
+          "wall_ms": 61.135038995416835,
+          "cpu_ms": 60.62800000000013
+        }
+      ]
+    },
+    "jq": {
+      "median_wall_ms": 63.817677000770345,
+      "median_cpu_ms": 63.22899999999998,
+      "samples": [
+        {
+          "wall_ms": 57.35033600649331,
+          "cpu_ms": 56.850999999999985
+        },
+        {
+          "wall_ms": 91.3408049964346,
+          "cpu_ms": 91.106
+        },
+        {
+          "wall_ms": 219.33725599956233,
+          "cpu_ms": 212.62499999999994
+        },
+        {
+          "wall_ms": 93.05873699486256,
+          "cpu_ms": 92.56599999999993
+        },
+        {
+          "wall_ms": 63.817677000770345,
+          "cpu_ms": 63.22899999999998
+        },
+        {
+          "wall_ms": 54.47368699242361,
+          "cpu_ms": 54.18500000000015
+        },
+        {
+          "wall_ms": 52.608929996495135,
+          "cpu_ms": 52.371999999999865
+        }
+      ]
+    }
+  },
+  "not_run": [
+    "gojq",
+    "jaq",
+    "bjq",
+    "kjq"
+  ],
+  "scope": "one query, hybrid Python JSON parser/native Crust checked arithmetic; not full jq compatibility",
+  "library_sha256": "420199658e3f68751b7802ec788996bf35ea5801f7eb1b17dc142e3dda1543ba",
+  "jq_version": "jq-1.7",
+  "jq_sha256": "b0b41584d8c82894b00e6963b1ec25ee8a22645993796eb373fea831c34a30be"
+}
