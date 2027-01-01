@@ -1,0 +1,33 @@
+$ sh tools/negative_controls.sh <checkout>
+== control 1: a tampered canonical field must fail the run
+CONTROL OK     tampered canonical field, manifest refreshed  exit=1  marker="CANONICAL DIFF"
+
+== control 2: a directory that is not a checkout must fail
+CONTROL OK     directory that is not a git checkout  exit=1  marker="not a git checkout"
+
+== control 3: a checkout at another commit must fail
+CONTROL OK     checkout at a different commit  exit=1  marker="this package pins"
+
+== control 4: a checkout that cannot support the digests must fail the audit
+CONTROL OK     empty root against --min-checked 8  exit=1  marker="AUDIT FAILED"
+
+== control 5: a claim row whose evidence file is missing must fail
+CONTROL OK     claim table with a missing evidence file  exit=1  marker="PACKAGE NOT SHIPPABLE"
+
+== control 6: an edited number in a captured evidence file must fail the run
+CONTROL OK     edited number in evidence/replay-numbers.txt  exit=1  marker="FAIL evidence/replay-numbers.txt does not match a fresh run"
+
+== control 7: a forged receipt with every derived file regenerated must fail the run
+CONTROL OK     forged receipt, derived evidence regenerated, manifest refreshed  exit=1  marker="FAIL evidence/receipt-mac.json does not match cea06291b1292dc425ec67b81ff2b9a55a9c7b7c:research/crust-client/journal-runner/independent-replays/2026-12-28-m4max/receipt-mac.json"
+
+== control 8: deleting a claim row must fail the row-count check
+CONTROL OK     one claim row deleted  exit=1  marker="expected 18 row(s)"
+
+== control 9: a doctored comparison tool must be caught by the direct reader
+CONTROL OK     doctored comparison tool, evidence regenerated, manifest refreshed  exit=1  marker="EVIDENCE NOT CONSISTENT"
+
+== control 10: a doctored tool that changes only the two aliased numbers must fail
+CONTROL OK     doctored tool, only the two aliased numbers changed  exit=1  marker="EVIDENCE NOT CONSISTENT"
+
+NEGATIVE CONTROLS: PASS - all 10 controls failed as required
+exit=0

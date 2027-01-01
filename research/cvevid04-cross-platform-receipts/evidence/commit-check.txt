@@ -1,0 +1,33 @@
+$ git show --name-only --format='' HEAD
+research/cvevid04-cross-platform-receipts/AI-DISCLOSURE.md
+research/cvevid04-cross-platform-receipts/README.md
+research/cvevid04-cross-platform-receipts/evidence/FILES.sha256
+research/cvevid04-cross-platform-receipts/evidence/PIN.txt
+research/cvevid04-cross-platform-receipts/evidence/audit-receipt-linux.txt
+research/cvevid04-cross-platform-receipts/evidence/audit-receipt-mac.txt
+research/cvevid04-cross-platform-receipts/evidence/cmp-receipts.txt
+research/cvevid04-cross-platform-receipts/evidence/commit-check.txt
+research/cvevid04-cross-platform-receipts/evidence/compare.txt
+research/cvevid04-cross-platform-receipts/evidence/compiler-pin.txt
+research/cvevid04-cross-platform-receipts/evidence/crosscheck.txt
+research/cvevid04-cross-platform-receipts/evidence/negative-controls.txt
+research/cvevid04-cross-platform-receipts/evidence/no-network-grep.txt
+research/cvevid04-cross-platform-receipts/evidence/platform-values.txt
+research/cvevid04-cross-platform-receipts/evidence/receipt-binding.txt
+research/cvevid04-cross-platform-receipts/evidence/receipt-linux.json
+research/cvevid04-cross-platform-receipts/evidence/receipt-mac.json
+research/cvevid04-cross-platform-receipts/evidence/receipt-values.txt
+research/cvevid04-cross-platform-receipts/evidence/replay-README.md
+research/cvevid04-cross-platform-receipts/evidence/replay-numbers.txt
+research/cvevid04-cross-platform-receipts/run.sh
+research/cvevid04-cross-platform-receipts/tools/audit_evidence.py
+research/cvevid04-cross-platform-receipts/tools/capture_evidence.sh
+research/cvevid04-cross-platform-receipts/tools/compare_receipts.py
+research/cvevid04-cross-platform-receipts/tools/compiler_pin.py
+research/cvevid04-cross-platform-receipts/tools/crosscheck_values.py
+research/cvevid04-cross-platform-receipts/tools/negative_controls.sh
+research/cvevid04-cross-platform-receipts/tools/read_receipt_values.py
+research/cvevid04-cross-platform-receipts/tools/verify_claims.py
+research/cvevid04-cross-platform-receipts/tools/verify_package.sh
+$ git log -1 --format=%B | grep -c '^Signed-off-by:'
+1

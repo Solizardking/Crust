@@ -1,0 +1,5 @@
+$ sh tools/capture_evidence.sh <checkout> <dir>   # section: receipt binding
+  (compares evidence/<file> with git -C <checkout> cat-file -p cea06291b1292dc425ec67b81ff2b9a55a9c7b7c:<path>)
+OK   evidence/receipt-mac.json  4ad0bcc7897974c9cb226f6190aa59c4b046ad29ee815dd4f61e911949f1d01a  =  cea06291b1292dc425ec67b81ff2b9a55a9c7b7c:research/crust-client/journal-runner/independent-replays/2026-12-28-m4max/receipt-mac.json
+OK   evidence/receipt-linux.json  7097a8c762d1ee245f5a6f55283c62f188a21eea916e8e7c5d3437ce5a71d8e7  =  cea06291b1292dc425ec67b81ff2b9a55a9c7b7c:research/crust-client/journal-runner/independent-replays/2026-12-28-m4max/receipt-linux.json
+OK   evidence/replay-README.md  941c5399b0e5de206ea3120be9f51887de39b956c6896c543f499ad68a7ad83a  =  cea06291b1292dc425ec67b81ff2b9a55a9c7b7c:research/crust-client/journal-runner/independent-replays/2026-12-28-m4max/README.md

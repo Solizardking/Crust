@@ -1,0 +1,3 @@
+$ cmp evidence/receipt-mac.json evidence/receipt-linux.json
+evidence/receipt-mac.json evidence/receipt-linux.json differ: char 651, line 19
+exit=1 (1 means the two files differ, which is what the claim says)

@@ -1,0 +1,27 @@
+$ python3 tools/compare_receipts.py --left evidence/receipt-mac.json --right evidence/receipt-linux.json
+== canonical fields (must be identical across platforms)
+MATCH          schema
+MATCH          issue
+MATCH          slot
+MATCH          predecessors
+MATCH          main_stream_10000
+MATCH          multi_stream_suite
+MATCH          negative_controls
+MATCH          seq_restore_boundary_probe
+MATCH          limitations
+MATCH          ai_disclosure
+MATCH          artifacts.cv04_state_journal_crust
+MATCH          artifacts.generated_python
+MATCH          artifacts.generated_rust
+MATCH          artifacts.runner_cli_rs
+MATCH          toolchain.compiler_sha256
+
+== platform-specific fields (recorded, not failed)
+PLATFORM DIFF  toolchain.host_target  (allowed to differ; recorded, not failed)
+PLATFORM DIFF  toolchain.python  (allowed to differ; recorded, not failed)
+PLATFORM DIFF  toolchain.rustc  (allowed to differ; recorded, not failed)
+PLATFORM DIFF  artifacts.native_runner_O0  (allowed to differ; recorded, not failed)
+PLATFORM DIFF  artifacts.native_runner_O3  (allowed to differ; recorded, not failed)
+
+canonical fields identical; platform differences recorded above
+exit=0

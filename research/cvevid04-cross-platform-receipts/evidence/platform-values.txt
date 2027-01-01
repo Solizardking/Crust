@@ -1,0 +1,21 @@
+$ python3 tools/compare_receipts.py --left evidence/receipt-mac.json --right evidence/receipt-linux.json --show toolchain.host_target,toolchain.python,toolchain.rustc,artifacts.native_runner_O0,artifacts.native_runner_O3 --show-only
+== toolchain.host_target
+DIFF  toolchain.host_target  left=aarch64-apple-darwin  right=x86_64-unknown-linux-gnu
+== toolchain.python
+DIFF  toolchain.python  left=3.15.3  right=3.12.16
+== toolchain.rustc
+DIFF  toolchain.rustc  left=rustc 1.97.1 (8bab26f4f 2026-07-14)  right=rustc 1.100.0 (0ef1bc386 2026-11-09)
+== artifacts.native_runner_O0
+DIFF  artifacts.native_runner_O0.bytes  left=709920  right=4742088
+SAME  artifacts.native_runner_O0.fresh_dir_repeat_equal  left=True  right=True
+DIFF  artifacts.native_runner_O0.sha256  left=1739beb6208ecd955a2f8d68d5d89b6bf157a30f2dfcab806df7257071bf2dd8  right=35e00b34fe2e30617a8380645d09de271e32638ab1f8abc618560045238e8e2e
+DIFF  artifacts.native_runner_O0.stripped_bytes  left=492872  right=494976
+== artifacts.native_runner_O3
+DIFF  artifacts.native_runner_O3.bytes  left=527168  right=4556336
+SAME  artifacts.native_runner_O3.fresh_dir_repeat_equal  left=True  right=True
+DIFF  artifacts.native_runner_O3.sha256  left=bd53bea924ed68c4ea7f756ab5ea4cf5fff3482739151ad434a35c551e5968a5  right=47a01a8b26db08055ddd625598f60ce294d4c435564c196b32dc5af2690eb950
+DIFF  artifacts.native_runner_O3.stripped_bytes  left=392520  right=392168
+
+
+all requested values printed above
+exit=0

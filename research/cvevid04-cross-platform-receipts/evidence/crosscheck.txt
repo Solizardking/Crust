@@ -1,0 +1,12 @@
+$ python3 tools/crosscheck_values.py evidence/replay-numbers.txt evidence/receipt-values.txt
+== the comparison tool and the direct reader must agree
+OK   main_stream_10000.mismatches  compare=0/0  reader=0/0
+OK   main_stream_10000.records  compare=10000/10000  reader=10000/10000
+OK   main_stream_10000.two_phase_restart_points  compare=11/11  reader=11/11
+OK   multi_stream_suite.streams  compare=100/100  reader=100/100
+OK   multi_stream_suite.total_records  compare=5000/5000  reader=5000/5000
+OK   negative_controls.cases  compare=14/14  reader=14/14
+(all 6 numbers the claim table states were compared)
+
+both readers agree on every field
+exit=0

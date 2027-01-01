@@ -1,0 +1,8 @@
+$ python3 tools/compiler_pin.py <checkout>
+== compiler digest recorded in research/crust-client/journal-runner/receipt.json at b6eef0ba8b5986554607b7ad6329877c53449d0d
+repository   b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583
+receipt-mac   b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583
+receipt-linux b1eef74c507092b239e5efc691868be360a9d2f5381a7f3ec807530655e41583
+
+all three record the same compiler digest (documentary match, not a rebuild)
+exit=0

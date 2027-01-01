@@ -1,0 +1,6 @@
+$ grep -nE -e curl -e wget -e socket -e urllib -e subprocess tools/*.py run.sh tools/verify_package.sh tools/negative_controls.sh
+  (tools/capture_evidence.sh is left out because it stores this grep's own pattern)
+tools/compiler_pin.py:22:import subprocess
+tools/compiler_pin.py:42:        raw = subprocess.run(["git", "-C", root, "show", f"{commit}:{REPO_RECEIPT}"],
+tools/compiler_pin.py:44:    except (subprocess.CalledProcessError, FileNotFoundError) as exc:
+exit=0 (1 means no match, which is the claim)

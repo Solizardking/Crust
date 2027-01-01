@@ -1,0 +1,11 @@
+$ python3 tools/read_receipt_values.py evidence/receipt-mac.json evidence/receipt-linux.json
+== values read directly from the receipts, not through compare_receipts.py
+AGREE    main_stream_10000.records  macos=10000  linux=10000
+AGREE    main_stream_10000.mismatches  macos=0  linux=0
+AGREE    main_stream_10000.two_phase_restart_points  macos=11  linux=11
+AGREE    multi_stream_suite.total_records  macos=5000  linux=5000
+AGREE    multi_stream_suite.streams  macos=100  linux=100
+AGREE    negative_controls.cases  macos=14  linux=14
+
+both receipts carry the same values, read without the comparison tool
+exit=0

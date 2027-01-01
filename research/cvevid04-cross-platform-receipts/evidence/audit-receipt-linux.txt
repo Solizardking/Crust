@@ -1,0 +1,33 @@
+$ python3 tools/audit_evidence.py evidence/receipt-linux.json --root <checkout> --map artifacts.cv04_state_journal_crust.sha256=research/crust-client/state-journal-integration/state_journal.crust --map artifacts.runner_cli_rs.sha256=research/crust-client/journal-runner/runner_cli.rs --min-checked 8
+== digest audit
+CHECKED-PASS  artifacts.cv04_state_journal_crust.sha256  research/crust-client/state-journal-integration/state_journal.crust  80dfc1c10452ff2d...
+CHECKED-PASS  artifacts.runner_cli_rs.sha256  research/crust-client/journal-runner/runner_cli.rs  89ffc0515e0f86bb...
+CHECKED-PASS  predecessors.files_sha256.research/crust-client/host-interface/receipt.json  research/crust-client/host-interface/receipt.json  a9553e9d70de373c...
+CHECKED-PASS  predecessors.files_sha256.research/crust-client/host-interface/record_processor.crust  research/crust-client/host-interface/record_processor.crust  23166370eb412074...
+CHECKED-PASS  predecessors.files_sha256.research/crust-client/state-journal-integration/receipt.json  research/crust-client/state-journal-integration/receipt.json  565c367aadf7940c...
+CHECKED-PASS  predecessors.files_sha256.research/crust-client/state-journal-integration/state_journal.crust  research/crust-client/state-journal-integration/state_journal.crust  80dfc1c10452ff2d...
+CHECKED-PASS  predecessors.files_sha256.research/crust-client/state-storage/receipt.json  research/crust-client/state-storage/receipt.json  9dddaee9decd84cd...
+CHECKED-PASS  predecessors.files_sha256.research/crust-client/state-storage/state_storage.crust  research/crust-client/state-storage/state_storage.crust  4f7bb35f2f1c1520...
+NO-EVIDENCE   artifacts.generated_python.sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   artifacts.generated_rust.sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   artifacts.native_runner_O0.sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   artifacts.native_runner_O3.sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.final_receipt_sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.0  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.1000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.10000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.2000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.3000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.4000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.5000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.6000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.7000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.8000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.restart_snapshots_sha256.9000  no --map entry names the file these bytes came from
+NO-EVIDENCE   main_stream_10000.stream_sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   multi_stream_suite.suite_receipts_sha256  no --map entry names the file these bytes came from
+NO-EVIDENCE   toolchain.compiler_sha256  no --map entry names the file these bytes came from
+
+8 checked and passing, 0 checked and failing, 19 with no evidence to check (27 digest entries in the document)
+AUDIT PASSED
+exit=0

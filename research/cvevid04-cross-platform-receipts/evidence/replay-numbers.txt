@@ -1,0 +1,98 @@
+$ python3 tools/compare_receipts.py --left evidence/receipt-mac.json --right evidence/receipt-linux.json --show schema,main_stream_10000,multi_stream_suite,negative_controls,seq_restore_boundary_probe --show-only
+== schema
+SAME  schema  left=crust-client/journal-runner-verification/v1  right=crust-client/journal-runner-verification/v1
+== main_stream_10000
+SAME  main_stream_10000.chained_5_stage_restart_byte_identical  left=True  right=True
+SAME  main_stream_10000.config[0]  left=64  right=64
+SAME  main_stream_10000.config[1]  left=128  right=128
+SAME  main_stream_10000.config[2]  left=32768  right=32768
+SAME  main_stream_10000.config[3]  left=512  right=512
+SAME  main_stream_10000.config[4]  left=4  right=4
+SAME  main_stream_10000.final_receipt.accepted  left=26  right=26
+SAME  main_stream_10000.final_receipt.applied  left=5193  right=5193
+SAME  main_stream_10000.final_receipt.bytes_used  left=7013  right=7013
+SAME  main_stream_10000.final_receipt.capacity  left=64  right=64
+SAME  main_stream_10000.final_receipt.code_counts[0]  left=5193  right=5193
+SAME  main_stream_10000.final_receipt.code_counts[1]  left=502  right=502
+SAME  main_stream_10000.final_receipt.code_counts[2]  left=461  right=461
+SAME  main_stream_10000.final_receipt.code_counts[3]  left=273  right=273
+SAME  main_stream_10000.final_receipt.code_counts[4]  left=418  right=418
+SAME  main_stream_10000.final_receipt.code_counts[5]  left=163  right=163
+SAME  main_stream_10000.final_receipt.code_counts[6]  left=0  right=0
+SAME  main_stream_10000.final_receipt.code_counts[7]  left=1888  right=1888
+SAME  main_stream_10000.final_receipt.code_counts[8]  left=1102  right=1102
+SAME  main_stream_10000.final_receipt.code_counts[9]  left=0  right=0
+SAME  main_stream_10000.final_receipt.live  left=59  right=59
+SAME  main_stream_10000.final_receipt.max_bytes  left=32768  right=32768
+SAME  main_stream_10000.final_receipt.max_record_len  left=512  right=512
+SAME  main_stream_10000.final_receipt.max_records  left=128  right=128
+SAME  main_stream_10000.final_receipt.min_tombstones  left=4  right=4
+SAME  main_stream_10000.final_receipt.prev_slot  left=13963  right=13963
+SAME  main_stream_10000.final_receipt.refused  left=4807  right=4807
+SAME  main_stream_10000.final_receipt.rejected  left=23  right=23
+SAME  main_stream_10000.final_receipt.schema  left=crust-client/journal-runner-receipt/v1  right=crust-client/journal-runner-receipt/v1
+SAME  main_stream_10000.final_receipt.seq  left=5193  right=5193
+SAME  main_stream_10000.final_receipt.steps_done  left=10000  right=10000
+SAME  main_stream_10000.final_receipt.tag  left=2413487907  right=2413487907
+SAME  main_stream_10000.final_receipt.tombstones  left=5  right=5
+SAME  main_stream_10000.final_receipt_sha256  left=be425ef79681508c18a19e634485482082dea74c0f4b7d117125b1f33170d860  right=be425ef79681508c18a19e634485482082dea74c0f4b7d117125b1f33170d860
+SAME  main_stream_10000.interpreter_prefix_records_matched  left=250  right=250
+SAME  main_stream_10000.mismatches  left=0  right=0
+SAME  main_stream_10000.records  left=10000  right=10000
+SAME  main_stream_10000.restart_snapshots_sha256.0  left=76a48892f9de3b3cdec14b1b814dc1e8e9831366815c6e250862d667d71aaeac  right=76a48892f9de3b3cdec14b1b814dc1e8e9831366815c6e250862d667d71aaeac
+SAME  main_stream_10000.restart_snapshots_sha256.1000  left=a00341106ebe8c538688c5a65dcb1c17a478ae673617d392b1aab5a7080260c4  right=a00341106ebe8c538688c5a65dcb1c17a478ae673617d392b1aab5a7080260c4
+SAME  main_stream_10000.restart_snapshots_sha256.10000  left=33a7fb8e36c3c225eeb6567932292ae000282fece1a434c1547ddba2a3a09e4e  right=33a7fb8e36c3c225eeb6567932292ae000282fece1a434c1547ddba2a3a09e4e
+SAME  main_stream_10000.restart_snapshots_sha256.2000  left=00ff60838405016f6dfc1e50964d7b07ecebfd7c6c5d57ca36c746813ba0a6fc  right=00ff60838405016f6dfc1e50964d7b07ecebfd7c6c5d57ca36c746813ba0a6fc
+SAME  main_stream_10000.restart_snapshots_sha256.3000  left=17fa327615f28f86d9f5164f4aa19022397576ba9f6cf1546114149d8f70b3a7  right=17fa327615f28f86d9f5164f4aa19022397576ba9f6cf1546114149d8f70b3a7
+SAME  main_stream_10000.restart_snapshots_sha256.4000  left=81044dc80fba8ca2588082e80681727522791fba217b1d6b819bbf167ca99263  right=81044dc80fba8ca2588082e80681727522791fba217b1d6b819bbf167ca99263
+SAME  main_stream_10000.restart_snapshots_sha256.5000  left=1b1814d7e23638631b9e7d2fc0b86a4812e0935db48ba25f159e6a91c0da16c8  right=1b1814d7e23638631b9e7d2fc0b86a4812e0935db48ba25f159e6a91c0da16c8
+SAME  main_stream_10000.restart_snapshots_sha256.6000  left=57fdbaea79efcf62c0ca9222d02976ab2c931f25d5366e339868f6732a77800b  right=57fdbaea79efcf62c0ca9222d02976ab2c931f25d5366e339868f6732a77800b
+SAME  main_stream_10000.restart_snapshots_sha256.7000  left=246b30e6fc0166202aa961219d4c0ee7a736b45f0a42776c0664e999ff532537  right=246b30e6fc0166202aa961219d4c0ee7a736b45f0a42776c0664e999ff532537
+SAME  main_stream_10000.restart_snapshots_sha256.8000  left=e919551446de5f8ae05466be7b995f776942ffbec39cf7823897ac84bb94769f  right=e919551446de5f8ae05466be7b995f776942ffbec39cf7823897ac84bb94769f
+SAME  main_stream_10000.restart_snapshots_sha256.9000  left=4497e8ab6ac1faaf16869561caa6204f2f9ef8c49cc5ba1764022411028d61ba  right=4497e8ab6ac1faaf16869561caa6204f2f9ef8c49cc5ba1764022411028d61ba
+SAME  main_stream_10000.stream_sha256  left=49e9fb905f192f36ac48a7e4da109e90d6a12f9781bc3fb70208a744a26a23b1  right=49e9fb905f192f36ac48a7e4da109e90d6a12f9781bc3fb70208a744a26a23b1
+SAME  main_stream_10000.two_phase_restart_points[0]  left=0  right=0
+SAME  main_stream_10000.two_phase_restart_points[10]  left=10000  right=10000
+SAME  main_stream_10000.two_phase_restart_points[1]  left=1000  right=1000
+SAME  main_stream_10000.two_phase_restart_points[2]  left=2000  right=2000
+SAME  main_stream_10000.two_phase_restart_points[3]  left=3000  right=3000
+SAME  main_stream_10000.two_phase_restart_points[4]  left=4000  right=4000
+SAME  main_stream_10000.two_phase_restart_points[5]  left=5000  right=5000
+SAME  main_stream_10000.two_phase_restart_points[6]  left=6000  right=6000
+SAME  main_stream_10000.two_phase_restart_points[7]  left=7000  right=7000
+SAME  main_stream_10000.two_phase_restart_points[8]  left=8000  right=8000
+SAME  main_stream_10000.two_phase_restart_points[9]  left=9000  right=9000
+SAME  main_stream_10000.two_phase_restarts_byte_identical  left=11  right=11
+== multi_stream_suite
+SAME  multi_stream_suite.all_matched_reference  left=True  right=True
+SAME  multi_stream_suite.checkpoint_step  left=25  right=25
+SAME  multi_stream_suite.o0_streams  left=50  right=50
+SAME  multi_stream_suite.o3_streams  left=50  right=50
+SAME  multi_stream_suite.records_per_stream  left=50  right=50
+SAME  multi_stream_suite.streams  left=100  right=100
+SAME  multi_stream_suite.suite_receipts_sha256  left=c1773ad76ef97458ca169db2a9da7884c6c9a1f1e8d17863587152f57a2e9e81  right=c1773ad76ef97458ca169db2a9da7884c6c9a1f1e8d17863587152f57a2e9e81
+SAME  multi_stream_suite.total_records  left=5000  right=5000
+== negative_controls
+SAME  negative_controls.cases[0]  left=env_sha256_mismatch_detected  right=env_sha256_mismatch_detected
+SAME  negative_controls.cases[10]  left=histogram_mismatch  right=histogram_mismatch
+SAME  negative_controls.cases[11]  left=slot_regression_rejected  right=slot_regression_rejected
+SAME  negative_controls.cases[12]  left=malformed_record_line_rejected  right=malformed_record_line_rejected
+SAME  negative_controls.cases[13]  left=unpaired_checkpoint_flag_rejected  right=unpaired_checkpoint_flag_rejected
+SAME  negative_controls.cases[1]  left=invalid_snapshot_line  right=invalid_snapshot_line
+SAME  negative_controls.cases[2]  left=missing_snapshot_key  right=missing_snapshot_key
+SAME  negative_controls.cases[3]  left=duplicate_snapshot_key  right=duplicate_snapshot_key
+SAME  negative_controls.cases[4]  left=bad_snapshot_schema  right=bad_snapshot_schema
+SAME  negative_controls.cases[5]  left=bad_schema_ver  right=bad_schema_ver
+SAME  negative_controls.cases[6]  left=tampered_integrity_tag  right=tampered_integrity_tag
+SAME  negative_controls.cases[7]  left=storage_overflow  right=storage_overflow
+SAME  negative_controls.cases[8]  left=batch_records_overflow  right=batch_records_overflow
+SAME  negative_controls.cases[9]  left=bytes_overflow  right=bytes_overflow
+SAME  negative_controls.rejected  left=14  right=14
+== seq_restore_boundary_probe
+SAME  seq_restore_boundary_probe.interpretation  left=snapshot_compatible checks schema_ver==1, storage/batch bounds, and slot>=prev_slot only (does not check prev_seq); journal_integrity_tag catches untagged seq edits.  right=snapshot_compatible checks schema_ver==1, storage/batch bounds, and slot>=prev_slot only (does not check prev_seq); journal_integrity_tag catches untagged seq edits.
+SAME  seq_restore_boundary_probe.seq_modified_old_tag_exit  left=4  right=4
+SAME  seq_restore_boundary_probe.seq_reset_recomputed_tag_exit  left=0  right=0
+
+
+all requested values printed above
+exit=0
