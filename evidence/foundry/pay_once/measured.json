@@ -1,0 +1,38 @@
+{
+ "schema": "crust/foundry-measurements/draft-1",
+ "about": "one run on one machine. It may differ everywhere else, so it is not part of the passport",
+ "machine": "Linux x86_64, 4 cores",
+ "python": "3.13.18",
+ "seconds": {
+  "build twice": 0.0,
+  "rules": 17.59,
+  "lean": 3.17,
+  "crust bank": 2.67,
+  "compare with the model": 0.08,
+  "agave": 0.32
+ },
+ "peak_memory_mib": {
+  "this process": 83,
+  "Lean or Agave": 508
+ },
+ "compute_units": {
+  "deposit": {
+   "calls": 193,
+   "lowest": 1246,
+   "middle": 1246,
+   "highest": 1246
+  },
+  "open": {
+   "calls": 30,
+   "lowest": 202,
+   "middle": 202,
+   "highest": 202
+  },
+  "pay": {
+   "calls": 271,
+   "lowest": 4081,
+   "middle": 4081,
+   "highest": 13081
+  }
+ }
+}

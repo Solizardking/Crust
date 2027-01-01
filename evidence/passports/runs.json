@@ -90,6 +90,15 @@
    "command": "lean research/agent-kit/ConstitutionM1.lean",
    "tool": "Lean 4.36.0",
    "found": "Accepted, with no error."
+  },
+  {
+   "key": "crust402-model",
+   "evidence_sha256": "7c0a4cfaaa11c0e46b90059eff4da146cae3b88e64361420802b461fe5055922",
+   "at": "2027-01-01T14:46Z",
+   "by": "Solizardking (the author's side)",
+   "command": "python3 research/crust402/crust402.py record",
+   "tool": "lean 4.36.0",
+   "found": "Accepted, with no axioms beyond Lean's three standard ones. The simulator gave the same answers as the model in 16,000 events."
   }
  ],
  "deployments": [

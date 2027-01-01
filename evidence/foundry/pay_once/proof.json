@@ -1,0 +1,80 @@
+{
+ "schema": "crust/program-proof/v1",
+ "program": "pay_once",
+ "network": "both",
+ "source_sha256": "3189d91d5a2c86a8e0d78e2a5c3aba781beffacd37e2adae7a12d2c673888233",
+ "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+ "elf_bytes": 8584,
+ "toolchain": {
+  "crust": "0.1.0",
+  "compiler_sha256": "08217709c7c448a2458c1d98d9e8a0b012fa8838c39df6c0b7890f48b3e80583",
+  "z3": "5.5.0"
+ },
+ "bytes": {
+  "status": "proved",
+  "paths": 232,
+  "queries": 7558
+ },
+ "rules": [
+  {
+   "instruction": "open",
+   "rule": "ensure fund.paid == 0",
+   "line": 15,
+   "status": "proved"
+  },
+  {
+   "instruction": "deposit",
+   "rule": "ensure fund.paid == old(fund.paid)",
+   "line": 20,
+   "status": "proved"
+  },
+  {
+   "instruction": "deposit",
+   "rule": "always owner == old(owner) (fund: Fund)",
+   "line": 10,
+   "status": "proved"
+  },
+  {
+   "instruction": "pay",
+   "rule": "ensure to.lamports == old(to.lamports) + amount",
+   "line": 31,
+   "status": "proved"
+  },
+  {
+   "instruction": "pay",
+   "rule": "ensure fund.paid == old(fund.paid) + amount",
+   "line": 32,
+   "status": "proved"
+  },
+  {
+   "instruction": "pay",
+   "rule": "always owner == old(owner) (fund: Fund)",
+   "line": 10,
+   "status": "proved"
+  },
+  {
+   "instruction": "pay",
+   "rule": "once invoice per fund",
+   "line": 30,
+   "status": "proved",
+   "counter": null,
+   "facts": [
+    "pay: the address for invoice belonged to nobody before, and to this program after",
+    "no instruction takes a mark away or lowers its SOL"
+   ],
+   "theorem": "Crust.Once.marked_never_twice",
+   "theorem_sha256": "8691e714d6f42c9b0f5a9a39b912557c707beadee47e10c7499e832209c41612"
+  }
+ ],
+ "limits": [
+  "Proves the compiled instructions against the meaning of the source, and the rules written in it.",
+  "A rule you did not write is not checked.",
+  "A 'once' rule holds for as long as the account exists. Lean checks the step from single calls to any number of calls; that the two proved facts are the ones the theorem asks for is read off by hand.",
+  "Trusts this checker's model of sBPF, Z3's refutations, Solana's input layout and the runtime's rollback on error.",
+  "Does not cover compute limits, the loader, or whether the specification is what a user wants.",
+  "An automated check, not an audit.",
+  "A 'once' rule kept by 'mark' holds for good: Solana keeps an account that is rent-exempt, and only this program could change one it owns."
+ ],
+ "status": "proved",
+ "seconds": 17.6
+}

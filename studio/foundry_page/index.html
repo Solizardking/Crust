@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<meta name="robots" content="noindex">
+<title>Proof Foundry: from source to passport</title>
+<meta name="description" content="One small Solana program from its source to its bytes, its proof, its replay and a passport that you can check yourself.">
+<link rel="icon" href="/foundry/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/foundry/tokens.css">
+<link rel="stylesheet" href="/foundry/home.css">
+<link rel="stylesheet" href="/foundry/foundry.css">
+<script src="/foundry/foundry.js" type="module"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="bar">
+  <a class="brand name" href="/foundry">Crust <span>Foundry</span></a>
+  <nav aria-label="Primary">
+    <a href="/">Studio</a>
+    <a class="opt" href="https://crust.trade/proofs">Passports</a>
+    <a class="opt" href="https://benchmarks.crust.trade/">Benchmarks</a>
+    <a class="opt" href="https://crust.trade/mcp-portal.html">Agents</a>
+  </nav>
+  <span class="chip warn">Preview</span>
+</div></header>
+
+<main id="main">
+<div class="intro">
+  <h1>Don't trust the developer. <span class="grad">Verify the software.</span></h1>
+  <p class="lede">One small Solana program, from its source to a passport that you can check yourself. Everything here was recorded before. Your browser hashes the files again.</p>
+  <div class="views" role="tablist" aria-label="Examples">
+    <button type="button" role="tab" id="tab-pay_once" aria-controls="work" data-view="pay_once">Pay each invoice once</button>
+    <button type="button" role="tab" id="tab-crust402" aria-controls="work" data-view="crust402">Crust402: a simulated payment</button>
+  </div>
+</div>
+<div class="work" id="work" role="tabpanel" tabindex="-1">
+  <nav class="steps" id="steps" aria-label="Steps"></nav>
+  <div class="panel" id="panel" aria-live="polite"><p class="notice" id="loading">Reading the recorded files…</p></div>
+</div>
+<noscript><p class="notice intro">This page needs JavaScript to hash the files. The same evidence is in evidence/foundry of the repository.</p></noscript>
+</main>
+<footer><p>One Claw. One Stack. One Solana. Made-up people and amounts, no wallet, and nothing on any network. Not a security review.</p></footer>
+</body>
+</html>

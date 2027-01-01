@@ -1,0 +1,10 @@
+{
+ "schema": "crust/foundry-attempts/draft-1",
+ "about": "Runs of research/foundry/golden.py, the failed ones too. All by the author.",
+ "attempts": [
+  {"n": 1, "date": "2027-01-01", "status": "failed", "says": "Stopped at the Crust bank. It did not know the System Program's Assign, which mark needs. bank.py adds it for this one case."},
+  {"n": 2, "date": "2027-01-01", "status": "failed", "says": "Stopped at the model. The test wrote down the wrong owner for a fund that was opened later. The test was wrong, not the program."},
+  {"n": 3, "date": "2027-01-01", "status": "failed", "says": "Stopped at Agave. Two lists of accounts to watch were not the same, because one had the program itself in it."},
+  {"n": 4, "date": "2027-01-01", "status": "checked", "says": "All steps, 1,200 calls, 0 different."}
+ ]
+}
