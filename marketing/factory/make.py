@@ -209,8 +209,8 @@ def pipeline():
     says = {"Source": ["A program and its", "rules, in Crust"], "Build": ["Twice. The bytes", "must be the same"], "Prove": ["Each rule, for every", "input, on the bytes"], "Replay": ["Thousands of calls", "beside a second model"], "Passport": ["One list of files,", "hashes and gaps"]}
     return sheet("pipeline", w, h, hall(w, h, 620, 3) + quiet(40, 30, 1100, 230) + logo(90, 70, 50) + text(90, 232, "From source to passport.", 76, WHITE, 700) + belt(90, 320, 1740, tile=170)
                  + "".join(lines(90 + 348 * (n + .5), 644, rows, 25, fill=GREY, anchor="middle") for n, rows in enumerate(says.values()))
-                 + text(960, 762, "A sixth station is empty: nobody else has repeated a run yet.", 30, GREEN, 500, anchor="middle") + foot(w, h, 50, 18),
-                 "Five steps on a conveyor belt. Source: a program and its rules, in Crust. Build: twice, the bytes must be the same. Prove: each rule, for every input, on the bytes. Replay: thousands of calls beside a second model. Passport: one list of files, hashes and gaps. A sixth station is empty: nobody else has repeated a run yet.")
+                 + text(960, 762, "A sixth station is empty: nobody else has repeated these files yet.", 30, GREEN, 500, anchor="middle") + foot(w, h, 50, 18),
+                 "Five steps on a conveyor belt. Source: a program and its rules, in Crust. Build: twice, the bytes must be the same. Prove: each rule, for every input, on the bytes. Replay: thousands of calls beside a second model. Passport: one list of files, hashes and gaps. A sixth station is empty: nobody else has repeated these files yet.")
 
 
 def receipt():

@@ -8,7 +8,7 @@
  "logo": "site/brand/crust-logo.svg, unchanged",
  "numbers": {
   "site/factory-runs/counter.json": "85b2a45e1f87e94af695cd0b70cc969ace5fde088e1803845244310089436f9e",
-  "site/factory.json": "37ae0a42d462ce848f8f2aba7281b5c764ff96113b22d73436a59cf407457396",
+  "site/factory.json": "8d54a1d01bcaad3513f52f27c4315157ac4dc5aaf41d2bef56f85ad98196fb7d",
   "from drafts": {
    "foundry": {
     "program": "Pay each invoice once",
@@ -86,8 +86,8 @@
   {
    "file": "pipeline.svg",
    "also": "pipeline.webp",
-   "sha256": "537a84820b16637cdd525c1a357d7897aba577c75bf7e22901ee2a32e7649902",
-   "alt": "Five steps on a conveyor belt. Source: a program and its rules, in Crust. Build: twice, the bytes must be the same. Prove: each rule, for every input, on the bytes. Replay: thousands of calls beside a second model. Passport: one list of files, hashes and gaps. A sixth station is empty: nobody else has repeated a run yet."
+   "sha256": "7f8925b4d6f4555843ce7177f9339f212a4067bdf3902b35deefe88d8593e29e",
+   "alt": "Five steps on a conveyor belt. Source: a program and its rules, in Crust. Build: twice, the bytes must be the same. Prove: each rule, for every input, on the bytes. Replay: thousands of calls beside a second model. Passport: one list of files, hashes and gaps. A sixth station is empty: nobody else has repeated these files yet."
   },
   {
    "file": "receipt-explained.svg",

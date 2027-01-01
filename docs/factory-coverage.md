@@ -2,7 +2,7 @@
 
 Written by `python3 tools/factory.py list`. Do not edit it.
 
-Revision of the sources: `b6ae94a7c17d75a435b4675b37c1575822ab7eb4`. The author ran all of it on one Linux x86-64 machine. **Repeated by somebody else: 0 of 25.** Nothing was run on ARM64 yet, and no program was audited.
+Revision of the sources: `b6ae94a7c17d75a435b4675b37c1575822ab7eb4`. The author ran all of it on one Linux x86-64 machine. **These exact files repeated by somebody else: 0 of 25.** No program was audited.
 
 A result of somebody else gets in only after a maintainer accepted its receipt. A receipt that does not match stays visible in the discussion where it was sent, and is not counted here.
 
@@ -33,3 +33,9 @@ A result of somebody else gets in only after a maintainer accepted its receipt. 
 | `two_person_rule` | `7f538e42193bb023` | 23 of 23 | 6,000, 0 different | nobody yet |
 | `unit_converter` | `e0a837449419deb3` | 6 of 6 | 6,000, 0 different | nobody yet |
 | `set_scoreboard` | `39275f40103fcf34` | 18 of 18 | not run: no second model | nobody yet |
+
+## Repeated in another version
+
+The table is about the small version of each program, which the optimizer makes. This is about the plain version of the same source:
+
+- **`agent_budget`, by [TANGJIE-0212](https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128)**, Apple M1 Pro, macOS 27.3, on 2026-12-23: 9 of 9 rules proved again, three times, with the same bytes. The program had 1,744 bytes, sha256 `2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a`. Today's compiler still makes exactly those when the optimizer is off.

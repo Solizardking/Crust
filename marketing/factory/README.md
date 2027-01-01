@@ -35,7 +35,7 @@ For a cut with voice, this is the order:
 | 14–22 | Terminal: `tools/factory.py make counter my-counter` | Build it twice. The bytes must be the same. |
 | 22–32 | The rules appear as proved | Fourteen rules, for every input, on the compiled bytes. |
 | 32–40 | The replay | Six thousand calls beside a second model. No difference. |
-| 40–48 | `receipt-explained` | So far only the author ran this. Nobody else has yet. |
+| 40–48 | `receipt-explained` | So far only the author ran these files. Nobody else has yet. |
 | 48–58 | Terminal: `tools/factory.py check my-counter`, then `card-1x1` | Run it yourself, and tell us what was different. |
 
 ## Draft post
@@ -44,7 +44,9 @@ For a cut with voice, this is the order:
 >
 > Pick a small program. See how it was built, which rules were proved, and how it ran. Then check every file yourself.
 >
-> 25 programs. 0 repeated by somebody else so far. Want to be the first?
+> 25 programs. Nobody else has repeated these exact files yet. Want to be the first?
+>
+> Thanks to TANGJIE-0212, who proved an earlier build of one on a Mac.
 >
 > crust.trade
 

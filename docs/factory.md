@@ -21,7 +21,7 @@ python3 tools/factory.py verify                      # compare the recorded 25 w
 | Replay | `examples/catalog/` in LiteSVM | After each of 6,000 calls the whole account is what a separate Python model says |
 | Measure | The same replay | Compute units of the accepted calls. No comparison with another program |
 | Passport | `verify/proof_passport.py` | One list of which files belong together. Not a proof by itself |
-| Second person | Nobody yet | Somebody else repeated these exact bytes, and a third person accepted the receipt |
+| Second person | Nobody yet, for these exact files | Somebody else repeated these exact bytes, and a third person accepted the receipt |
 
 Six programs have no separate model yet: `escrow`, `token_escrow`, `launch_curve`, `rescue_refund`, `shrincs_signer` and `set_scoreboard`. Their replay says `not_run`.
 

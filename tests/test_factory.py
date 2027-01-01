@@ -87,6 +87,13 @@ console.log(JSON.stringify([fact('verified'), fact('__proto__'), fact('checked_b
         self.assertEqual(got[6][1:3], ["All 14 rules hold for every input, on the compiled bytes.", "6,000 calls beside a separate model. None came out different."])
 
     @unittest.skipUnless(READY, "needs z3-solver and solders")
+    def test_a_repeat_of_another_version_is_named_and_not_counted(self):
+        from compiler.program_sbpf import compile_program
+        for row in factory.OTHER_VERSIONS:
+            elf = compile_program((ROOT / f"examples/programs/{row['program']}.crust").read_text(), "both", False).elf
+            self.assertEqual((factory.sha(elf), len(elf)), (row["elf_sha256"], row["elf_bytes"]))
+            self.assertIn(row["by"], (ROOT / "docs/factory-coverage.md").read_text())
+
     def test_the_pictures_are_what_the_script_draws(self):
         folder = ROOT / "marketing/factory"
         spec = importlib.util.spec_from_file_location("factory_pictures", folder / "make.py")

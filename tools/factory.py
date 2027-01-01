@@ -209,12 +209,17 @@ def write(names):
     relist()
 
 
+# A test compiles the source again without the optimizer and compares the hash.
+OTHER_VERSIONS = ({"program": "agent_budget", "by": "TANGJIE-0212", "where": "Apple M1 Pro, macOS 27.3, on 2026-12-23", "what": "9 of 9 rules proved again, three times, with the same bytes.",
+                   "elf_bytes": 1744, "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a", "url": "https://github.com/Solizardking/Crust/issues/243#issuecomment-8012497128"},)
+
+
 def coverage(manifests):
     """Who checked what, one row for each program. A reviewer has a row only with an accepted receipt."""
     revision = json.loads(CATALOG.read_text())["evidence_revision"]
     repeated = sum(m["stations"]["review"]["fact"] == "repeated_by_someone_else" for m in manifests.values())
     out = ["# Who checked which program", "", "Written by `python3 tools/factory.py list`. Do not edit it.", "",
-           f"Revision of the sources: `{revision}`. The author ran all of it on one Linux x86-64 machine. **Repeated by somebody else: {repeated} of {len(manifests)}.** Nothing was run on ARM64 yet, and no program was audited.", "",
+           f"Revision of the sources: `{revision}`. The author ran all of it on one Linux x86-64 machine. **These exact files repeated by somebody else: {repeated} of {len(manifests)}.** No program was audited.", "",
            "A result of somebody else gets in only after a maintainer accepted its receipt. A receipt that does not match stays visible in the discussion where it was sent, and is not counted here.", "",
            "| Program | Bytes of the program | Rules proved on them | Calls beside a second model | Repeated by |", "|---|---|---|---|---|"]
     for name, m in manifests.items():
@@ -222,6 +227,10 @@ def coverage(manifests):
         replay = f"{at['replay']['calls']:,}, {at['replay']['different']} different" if at["replay"]["fact"] == "checked_by_author" else "not run: no second model"
         by = "; ".join(f"[{r['by']}]({r['url']}), {r['where']}" for r in at["review"]["receipts"]) or "nobody yet"
         out.append(f"| `{name}` | `{at['build']['elf_sha256'][:16]}` | {at['verification']['proved']} of {at['verification']['stated']} | {replay} | {by} |")
+    out += ["", "## Repeated in another version", "",
+            "The table is about the small version of each program, which the optimizer makes. This is about the plain version of the same source:", ""]
+    for r in OTHER_VERSIONS:
+        out.append(f"- **`{r['program']}`, by [{r['by']}]({r['url']})**, {r['where']}: {r['what']} The program had {r['elf_bytes']:,} bytes, sha256 `{r['elf_sha256']}`. Today's compiler still makes exactly those when the optimizer is off.")
     return ("\n".join(out) + "\n").encode()
 
 
