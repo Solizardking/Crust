@@ -1,0 +1,10 @@
+// Scalar policy example, no runtime account authentication or hook CPI.
+fn fee_cap_error(bps: u64, cap: u64) -> u64 {
+    if bps > cap || cap > 100 { 1 } else { 0 }
+}
+fn hook_fee(amount: u64, bps: u64) -> u64 {
+    if bps > 100 { trap("fee cap") } else { muldiv(amount, bps, 10000) }
+}
+fn hook_net(amount: u64, bps: u64) -> u64 {
+    amount - hook_fee(amount, bps)
+}
