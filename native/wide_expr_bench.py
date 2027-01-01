@@ -54,8 +54,11 @@ class VM:
         self.vm.add_program(pid, image)
         return pid
 
-    def run(self, pid, words):
-        """(value or None on rejection, CU); checks the other output bytes are untouched."""
+    def run(self, pid, words, n_out=1):
+        """(value or None on rejection, CU); checks the other output bytes are untouched.
+
+        ``n_out`` is the number of u64 results. One result returns that word.
+        Several results return a tuple of words."""
         Account, AccountMeta, Instruction, _, Transaction, Metadata = self.t
         self.vm.expire_blockhash()
         self.vm.set_account(self.out, Account(10**7, b"\xff" * 48, pid))
@@ -65,10 +68,14 @@ class VM:
             [ix], self.payer.pubkey(), [self.payer], self.vm.latest_blockhash()))
         ok = isinstance(result, Metadata)
         after = bytes(self.vm.get_account(self.out).data)
-        if after[8 if ok else 0:] != b"\xff" * (40 if ok else 48):
-            raise AssertionError("wrote outside the result word")
+        written = 8 * n_out
+        if after[written if ok else 0:] != b"\xff" * (48 - written if ok else 48):
+            raise AssertionError("wrote outside the result words")
         cu = (result if ok else result.meta()).compute_units_consumed()
-        return (struct.unpack_from("<Q", after)[0] if ok else None), cu
+        if not ok:
+            return None, cu
+        values = struct.unpack_from("<" + "Q" * n_out, after)
+        return (values[0] if n_out == 1 else values), cu
 
 
 def quote(x, y, gross, rate, protocol, fund, minimum, creator_on_output):

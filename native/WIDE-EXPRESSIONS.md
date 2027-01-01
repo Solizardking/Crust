@@ -18,10 +18,12 @@ sequential lets, nested `muldiv` and `ceildiv` calls and the checked operators
 interpreter traps (overflow, underflow, a zero divisor). Operands stay in
 registers r2-r9, and parameters are read from the instruction where they
 are used. See [the dot-product study](../docs/dot-product-cu.md). Nothing
-matches a fixed source hash. It does not yet lower control flow,
-tuple results, or the shared two-share path. The ABI reads
-arguments from an 80-byte instruction, requires one writable 48-byte
-output account owned by the program and writes the returned u64 to the
-first 8 bytes. Failure leaves the output account unchanged. The original
+matches a fixed source hash. Helper functions, bool parameters, and
+`if` are lowered when the source needs them. A program can write one to
+six u64 results, named with `outputs`. The straight-line single-u64 path
+is unchanged. The ABI reads arguments from an 80-byte instruction,
+requires one writable 48-byte output account owned by the program, and
+writes the results from the first byte. Failure leaves the output
+account unchanged. The original
 finance benchmark is still the fixed-profile lowering; its results
 do not describe this target.
