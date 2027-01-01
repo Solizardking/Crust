@@ -299,6 +299,9 @@ class _TypeResolver:
             body = spec.get("type") if "type" in spec and isinstance(spec["type"], dict) else spec
             if kind == "alias" or body.get("kind") == "alias":
                 result = self.size_of(body.get("value") or spec.get("value"))
+            elif body.get("kind") == "type":
+                # Anchor 0.30+ writes {"kind": "type", "alias": ...}.
+                result = self.size_of(body.get("alias"))
             elif kind == "enum" or body.get("kind") == "enum":
                 result = self._enum_size(name, body)
             elif kind == "struct" or body.get("kind") == "struct" or "fields" in body:

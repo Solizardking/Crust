@@ -95,6 +95,20 @@ class ParseTests(unittest.TestCase):
         self.assertIsNone(abi.accounts[0].fields[1].offset)
         self.assertIsNone(abi.accounts[0].size)
 
+    def test_type_aliases_use_the_size_of_their_target(self):
+        for body in ({"kind": "type", "alias": "u64"}, {"kind": "alias", "value": "u64"}):
+            with self.subTest(body=body):
+                manifest = parse_idl({"name": "aliased", "version": "0.1.0", "instructions": [{
+                    "name": "quote", "accounts": [],
+                    "args": [
+                        {"name": "price", "type": {"defined": {"name": "Price"}}},
+                        {"name": "side", "type": "u8"},
+                    ],
+                }], "types": [{"name": "Price", "type": body}]}).to_manifest()
+                ix = manifest["instructions"][0]
+                self.assertEqual([(a["offset"], a["bytes"]) for a in ix["args"]], [(8, 8), (16, 1)])
+                self.assertEqual(ix["bytes"], 17)
+
     def test_enum_with_equal_payloads_keeps_a_fixed_layout(self):
         for variants, size in (
             ([{"name": "Buy"}, {"name": "Sell"}], 1),
