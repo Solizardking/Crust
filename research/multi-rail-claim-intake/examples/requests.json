@@ -1,0 +1,191 @@
+[
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "1-valid-sol",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "solana-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-crust-235-1-0001",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "accepted_for_owner_review"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "2-duplicate",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "solana-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-crust-235-1-0001",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "duplicate_ignored"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "3-replay-new-key",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "solana-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-replay-0002",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "duplicate_ignored",
+      "reason": "identical_claim_already_recorded"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "4-change",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "solana-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "So11111111111111111111111111111111111111112",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-change-0003",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "change_pending_owner_approval"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 12345
+    },
+    "request": {
+      "request_id": "5-wrong-actor",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "solana-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-actor-0004",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "refused",
+      "reason": "actor_not_slot_contributor"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "6-base-disabled",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "base-mainnet:USDC",
+      "chain": "base-mainnet",
+      "chain_id": "eip155:8453",
+      "asset": "USDC",
+      "token_id": "0x833589fCD6eDb6E08f4c7C32D4f71b54bdA02913",
+      "address": "0x5aAeb6053F3E94C9b9A09f33669435E7Ef1BeAed",
+      "address_type": "evm-eip55",
+      "idempotency_key": "example-base-0005",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "refused",
+      "reason": "rail_disabled_pending_owner_approval"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "7-chain-mismatch",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "base-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-chain-0006",
+      "ledger_sha256": "447285f3c3b6e2f01d084f429971747071324090ba69b09ed4d8ae1fef66e5a4"
+    },
+    "expect": {
+      "decision": "refused",
+      "reason": "rail_chain_mismatch"
+    }
+  },
+  {
+    "op": "submit",
+    "actor": {
+      "github_id": 239245394
+    },
+    "request": {
+      "request_id": "8-stale-ledger",
+      "slot_id": "crust-235-1",
+      "github_id": 239245394,
+      "rail_id": "solana-mainnet:SOL",
+      "chain": "solana-mainnet",
+      "chain_id": "solana:5eykt4UsFv8P8NJdTREpY1vzqKqZKvdp",
+      "asset": "SOL",
+      "token_id": null,
+      "address": "EPjFWdd5AufqSSqeM2qN1xzybapC8G4wEGGkZwyTDt1v",
+      "address_type": "solana-base58-32",
+      "idempotency_key": "example-stale-0007",
+      "ledger_sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+    },
+    "expect": {
+      "decision": "refused",
+      "reason": "ledger_snapshot_mismatch"
+    }
+  }
+]
