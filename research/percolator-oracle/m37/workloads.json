@@ -1,0 +1,1598 @@
+{
+ "schema": "crust/percolator-oracle-m37-workloads/v1",
+ "elf_sha256": "0b123066e78e9bc96b55b10f48e9da6dd2357c8f0a01346309e509ca07698e63",
+ "runtime": "Solders LiteSVM 0.29.0",
+ "machine": "Linux x86_64, 4 cores",
+ "python": "3.13.18",
+ "price changes in each": 10,
+ "a priority fee": "not measured. It is paid for compute units",
+ "not covered": [
+  "liquidations",
+  "more than one asset",
+  "a full block",
+  "a real network"
+ ],
+ "markets": [
+  {
+   "market": "like M35",
+   "settings": {
+    "traders": 48,
+    "sizes": "the same",
+    "percent": 1,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 0
+   },
+   "settlements": 480,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 480,
+     "base fee for them, lamports": 2400000,
+     "compute units for them": 53848042,
+     "compute units of one transaction": {
+      "lowest": 95650,
+      "a quarter below": 100762,
+      "half below": 104818,
+      "three quarters below": 122733,
+      "95 percent below": 127773,
+      "highest": 127779
+     },
+     "room under the limit, percent": 90.9,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 63.55,
+      "a quarter below": 65.49,
+      "half below": 68.79,
+      "three quarters below": 70.22,
+      "95 percent below": 73.14,
+      "highest": 74.19
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 53740042,
+     "compute units of one transaction": {
+      "lowest": 391129,
+      "a quarter below": 446042,
+      "half below": 446098,
+      "three quarters below": 464220,
+      "95 percent below": 464282,
+      "highest": 464293
+     },
+     "room under the limit, percent": 66.8,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 42.89,
+      "a quarter below": 50.15,
+      "half below": 51.73,
+      "three quarters below": 52.96,
+      "95 percent below": 53.83,
+      "highest": 53.83
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 53734042,
+     "compute units of one transaction": {
+      "lowest": 294462,
+      "a quarter below": 546479,
+      "half below": 568459,
+      "three quarters below": 568798,
+      "95 percent below": 591755,
+      "highest": 591765
+     },
+     "room under the limit, percent": 57.7,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 45.29,
+      "a quarter below": 49.35,
+      "half below": 50.7,
+      "three quarters below": 51.2,
+      "95 percent below": 52.6,
+      "highest": 53.03
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 53728042,
+     "compute units of one transaction": {
+      "lowest": 587673,
+      "a quarter below": 668908,
+      "half below": 668993,
+      "three quarters below": 696153,
+      "95 percent below": 696273,
+      "highest": 696273
+     },
+     "room under the limit, percent": 50.3,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 42.43,
+      "a quarter below": 43.11,
+      "half below": 44.33,
+      "three quarters below": 44.9,
+      "95 percent below": 45.93,
+      "highest": 45.93
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 60,
+     "base fee for them, lamports": 300000,
+     "compute units for them": 53722042,
+     "compute units of one transaction": {
+      "lowest": 784217,
+      "a quarter below": 891770,
+      "half below": 891893,
+      "three quarters below": 928104,
+      "95 percent below": 928264,
+      "highest": 928264
+     },
+     "room under the limit, percent": 33.7,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 36.95,
+      "a quarter below": 37.92,
+      "half below": 39.13,
+      "three quarters below": 42.81,
+      "95 percent below": 43.7,
+      "highest": 43.7
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 50,
+     "base fee for them, lamports": 250000,
+     "compute units for them": 53719042,
+     "compute units of one transaction": {
+      "lowest": 786488,
+      "a quarter below": 983020,
+      "half below": 1114731,
+      "three quarters below": 1160055,
+      "95 percent below": 1160255,
+      "highest": 1160255
+     },
+     "room under the limit, percent": 17.1,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 38.41,
+      "a quarter below": 43.82,
+      "half below": 46.37,
+      "three quarters below": 47.28,
+      "95 percent below": 47.5,
+      "highest": 47.5
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": true,
+     "transactions for ten price changes": 40,
+     "base fee for them, lamports": 200000,
+     "compute units for them": 53716042,
+     "compute units of one transaction": {
+      "lowest": 1177305,
+      "a quarter below": 1337509,
+      "half below": 1337709,
+      "three quarters below": 1392028,
+      "95 percent below": 1392241,
+      "highest": 1392246
+     },
+     "room under the limit, percent": 0.6,
+     "bytes of one transaction, most": 902,
+     "milliseconds for one price change": {
+      "lowest": 42.55,
+      "a quarter below": 46.66,
+      "half below": 47.71,
+      "three quarters below": 48.36,
+      "95 percent below": 49.41,
+      "highest": 49.41
+     }
+    }
+   ]
+  },
+  {
+   "market": "12 traders",
+   "settings": {
+    "traders": 12,
+    "sizes": "the same",
+    "percent": 1,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 0
+   },
+   "settlements": 120,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 13440173,
+     "compute units of one transaction": {
+      "lowest": 95650,
+      "a quarter below": 100763,
+      "half below": 104807,
+      "three quarters below": 122717,
+      "95 percent below": 127745,
+      "highest": 127745
+     },
+     "room under the limit, percent": 90.9,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 16.99,
+      "a quarter below": 18.05,
+      "half below": 18.31,
+      "three quarters below": 18.56,
+      "95 percent below": 18.88,
+      "highest": 18.89
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 30,
+     "base fee for them, lamports": 150000,
+     "compute units for them": 13413173,
+     "compute units of one transaction": {
+      "lowest": 391129,
+      "a quarter below": 441311,
+      "half below": 446066,
+      "three quarters below": 464200,
+      "95 percent below": 464202,
+      "highest": 464202
+     },
+     "room under the limit, percent": 66.8,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 11.68,
+      "a quarter below": 12.63,
+      "half below": 13.14,
+      "three quarters below": 13.25,
+      "95 percent below": 13.44,
+      "highest": 13.44
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 30,
+     "base fee for them, lamports": 150000,
+     "compute units for them": 13413173,
+     "compute units of one transaction": {
+      "lowest": 196856,
+      "a quarter below": 232032,
+      "half below": 541770,
+      "three quarters below": 568705,
+      "95 percent below": 591645,
+      "highest": 591646
+     },
+     "room under the limit, percent": 57.7,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 7.04,
+      "a quarter below": 7.69,
+      "half below": 8.02,
+      "three quarters below": 11.5,
+      "95 percent below": 13.11,
+      "highest": 13.27
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 20,
+     "base fee for them, lamports": 100000,
+     "compute units for them": 13410173,
+     "compute units of one transaction": {
+      "lowest": 587673,
+      "a quarter below": 664186,
+      "half below": 668947,
+      "three quarters below": 695935,
+      "95 percent below": 696153,
+      "highest": 696153
+     },
+     "room under the limit, percent": 50.3,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 6.78,
+      "a quarter below": 7.24,
+      "half below": 7.47,
+      "three quarters below": 7.67,
+      "95 percent below": 7.77,
+      "highest": 7.77
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 20,
+     "base fee for them, lamports": 100000,
+     "compute units for them": 13410173,
+     "compute units of one transaction": {
+      "lowest": 393400,
+      "a quarter below": 446074,
+      "half below": 784217,
+      "three quarters below": 887077,
+      "95 percent below": 928104,
+      "highest": 928104
+     },
+     "room under the limit, percent": 33.7,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 6.65,
+      "a quarter below": 7.36,
+      "half below": 7.97,
+      "three quarters below": 8.61,
+      "95 percent below": 10.03,
+      "highest": 10.03
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 20,
+     "base fee for them, lamports": 100000,
+     "compute units for them": 13410173,
+     "compute units of one transaction": {
+      "lowest": 196856,
+      "a quarter below": 223194,
+      "half below": 980761,
+      "three quarters below": 1109960,
+      "95 percent below": 1160055,
+      "highest": 1160055
+     },
+     "room under the limit, percent": 17.1,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 6.43,
+      "a quarter below": 6.95,
+      "half below": 7.26,
+      "three quarters below": 7.58,
+      "95 percent below": 11.73,
+      "highest": 11.73
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": true,
+     "transactions for ten price changes": 10,
+     "base fee for them, lamports": 50000,
+     "compute units for them": 13407173,
+     "compute units of one transaction": {
+      "lowest": 1177317,
+      "a quarter below": 1332820,
+      "half below": 1332851,
+      "three quarters below": 1391782,
+      "95 percent below": 1391788,
+      "highest": 1391788
+     },
+     "room under the limit, percent": 0.6,
+     "bytes of one transaction, most": 902,
+     "milliseconds for one price change": {
+      "lowest": 5.93,
+      "a quarter below": 6.66,
+      "half below": 6.92,
+      "three quarters below": 7.06,
+      "95 percent below": 9.03,
+      "highest": 9.03
+     }
+    }
+   ]
+  },
+  {
+   "market": "80 traders",
+   "settings": {
+    "traders": 80,
+    "sizes": "the same",
+    "percent": 1,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 0
+   },
+   "settlements": 800,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 800,
+     "base fee for them, lamports": 4000000,
+     "compute units for them": 90257662,
+     "compute units of one transaction": {
+      "lowest": 96179,
+      "a quarter below": 101294,
+      "half below": 105563,
+      "three quarters below": 123486,
+      "95 percent below": 128712,
+      "highest": 128754
+     },
+     "room under the limit, percent": 90.8,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 71.01,
+      "a quarter below": 76.33,
+      "half below": 77.83,
+      "three quarters below": 78.91,
+      "95 percent below": 83.93,
+      "highest": 86.05
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 200,
+     "base fee for them, lamports": 1000000,
+     "compute units for them": 90077662,
+     "compute units of one transaction": {
+      "lowest": 391129,
+      "a quarter below": 448185,
+      "half below": 448729,
+      "three quarters below": 467090,
+      "95 percent below": 467740,
+      "highest": 467758
+     },
+     "room under the limit, percent": 66.6,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 48.18,
+      "a quarter below": 51.09,
+      "half below": 52.12,
+      "three quarters below": 53.08,
+      "95 percent below": 53.69,
+      "highest": 53.69
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 160,
+     "base fee for them, lamports": 800000,
+     "compute units for them": 90065662,
+     "compute units of one transaction": {
+      "lowest": 490067,
+      "a quarter below": 549219,
+      "half below": 571730,
+      "three quarters below": 572796,
+      "95 percent below": 596085,
+      "highest": 596212
+     },
+     "room under the limit, percent": 57.4,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 45.34,
+      "a quarter below": 50.32,
+      "half below": 52.25,
+      "three quarters below": 63.16,
+      "95 percent below": 80.25,
+      "highest": 81.15
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 140,
+     "base fee for them, lamports": 700000,
+     "compute units for them": 90059662,
+     "compute units of one transaction": {
+      "lowest": 198348,
+      "a quarter below": 672088,
+      "half below": 672841,
+      "three quarters below": 700431,
+      "95 percent below": 701460,
+      "highest": 701487
+     },
+     "room under the limit, percent": 49.9,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 43.67,
+      "a quarter below": 50.12,
+      "half below": 52.66,
+      "three quarters below": 53.84,
+      "95 percent below": 55.89,
+      "highest": 55.89
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 90047662,
+     "compute units of one transaction": {
+      "lowest": 784217,
+      "a quarter below": 896066,
+      "half below": 897158,
+      "three quarters below": 933912,
+      "95 percent below": 934998,
+      "highest": 935216
+     },
+     "room under the limit, percent": 33.2,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 44.0,
+      "a quarter below": 48.33,
+      "half below": 51.02,
+      "three quarters below": 51.35,
+      "95 percent below": 52.67,
+      "highest": 52.67
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 90041662,
+     "compute units of one transaction": {
+      "lowest": 980761,
+      "a quarter below": 1120002,
+      "half below": 1121236,
+      "three quarters below": 1167340,
+      "95 percent below": 1168760,
+      "highest": 1168929
+     },
+     "room under the limit, percent": 16.5,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 41.9,
+      "a quarter below": 46.82,
+      "half below": 48.02,
+      "three quarters below": 50.14,
+      "95 percent below": 50.26,
+      "highest": 50.26
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 3
+    }
+   ]
+  },
+  {
+   "market": "very different sizes",
+   "settings": {
+    "traders": 48,
+    "sizes": "1 to 10,000,000,000",
+    "percent": 1,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 0
+   },
+   "settlements": 480,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 480,
+     "base fee for them, lamports": 2400000,
+     "compute units for them": 53653815,
+     "compute units of one transaction": {
+      "lowest": 84714,
+      "a quarter below": 101788,
+      "half below": 105872,
+      "three quarters below": 124072,
+      "95 percent below": 129316,
+      "highest": 130621
+     },
+     "room under the limit, percent": 90.7,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 41.02,
+      "a quarter below": 44.73,
+      "half below": 45.09,
+      "three quarters below": 45.79,
+      "95 percent below": 48.5,
+      "highest": 58.09
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 53545815,
+     "compute units of one transaction": {
+      "lowest": 380601,
+      "a quarter below": 443740,
+      "half below": 450221,
+      "three quarters below": 463047,
+      "95 percent below": 469723,
+      "highest": 473033
+     },
+     "room under the limit, percent": 66.2,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 28.13,
+      "a quarter below": 30.41,
+      "half below": 30.78,
+      "three quarters below": 31.6,
+      "95 percent below": 32.22,
+      "highest": 32.22
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 53539815,
+     "compute units of one transaction": {
+      "lowest": 294719,
+      "a quarter below": 541798,
+      "half below": 564796,
+      "three quarters below": 577246,
+      "95 percent below": 595451,
+      "highest": 598477
+     },
+     "room under the limit, percent": 57.3,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 26.91,
+      "a quarter below": 28.98,
+      "half below": 30.34,
+      "three quarters below": 30.72,
+      "95 percent below": 32.46,
+      "highest": 34.34
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 53533815,
+     "compute units of one transaction": {
+      "lowest": 579655,
+      "a quarter below": 662979,
+      "half below": 672484,
+      "three quarters below": 697588,
+      "95 percent below": 703825,
+      "highest": 703971
+     },
+     "room under the limit, percent": 49.7,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 25.89,
+      "a quarter below": 28.49,
+      "half below": 29.23,
+      "three quarters below": 29.88,
+      "95 percent below": 30.07,
+      "highest": 30.07
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 60,
+     "base fee for them, lamports": 300000,
+     "compute units for them": 53527815,
+     "compute units of one transaction": {
+      "lowest": 781351,
+      "a quarter below": 887982,
+      "half below": 893342,
+      "three quarters below": 925530,
+      "95 percent below": 938390,
+      "highest": 938492
+     },
+     "room under the limit, percent": 33.0,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 25.58,
+      "a quarter below": 28.39,
+      "half below": 28.92,
+      "three quarters below": 29.76,
+      "95 percent below": 30.69,
+      "highest": 30.69
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 50,
+     "base fee for them, lamports": 250000,
+     "compute units for them": 53524815,
+     "compute units of one transaction": {
+      "lowest": 782241,
+      "a quarter below": 983675,
+      "half below": 1116596,
+      "three quarters below": 1127395,
+      "95 percent below": 1175615,
+      "highest": 1175633
+     },
+     "room under the limit, percent": 16.0,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 24.51,
+      "a quarter below": 28.41,
+      "half below": 28.83,
+      "three quarters below": 29.25,
+      "95 percent below": 30.17,
+      "highest": 30.17
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 3
+    }
+   ]
+  },
+  {
+   "market": "large price changes",
+   "settings": {
+    "traders": 48,
+    "sizes": "the same",
+    "percent": 4,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 0
+   },
+   "settlements": 480,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 480,
+     "base fee for them, lamports": 2400000,
+     "compute units for them": 54219993,
+     "compute units of one transaction": {
+      "lowest": 96178,
+      "a quarter below": 101505,
+      "half below": 105577,
+      "three quarters below": 123656,
+      "95 percent below": 128785,
+      "highest": 128801
+     },
+     "room under the limit, percent": 90.8,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 43.07,
+      "a quarter below": 45.46,
+      "half below": 46.87,
+      "three quarters below": 56.14,
+      "95 percent below": 62.52,
+      "highest": 63.85
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 54111993,
+     "compute units of one transaction": {
+      "lowest": 391127,
+      "a quarter below": 448923,
+      "half below": 449418,
+      "three quarters below": 467740,
+      "95 percent below": 467824,
+      "highest": 467844
+     },
+     "room under the limit, percent": 66.6,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 33.31,
+      "a quarter below": 35.42,
+      "half below": 38.19,
+      "three quarters below": 41.37,
+      "95 percent below": 43.97,
+      "highest": 43.97
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 54105993,
+     "compute units of one transaction": {
+      "lowest": 296705,
+      "a quarter below": 549855,
+      "half below": 572237,
+      "three quarters below": 573098,
+      "95 percent below": 596305,
+      "highest": 596328
+     },
+     "room under the limit, percent": 57.4,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 29.76,
+      "a quarter below": 32.6,
+      "half below": 48.58,
+      "three quarters below": 51.67,
+      "95 percent below": 57.96,
+      "highest": 59.27
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 54099993,
+     "compute units of one transaction": {
+      "lowest": 587670,
+      "a quarter below": 673232,
+      "half below": 673986,
+      "three quarters below": 701463,
+      "95 percent below": 701597,
+      "highest": 701606
+     },
+     "room under the limit, percent": 49.9,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 43.49,
+      "a quarter below": 47.19,
+      "half below": 48.2,
+      "three quarters below": 49.21,
+      "95 percent below": 49.68,
+      "highest": 49.68
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 60,
+     "base fee for them, lamports": 300000,
+     "compute units for them": 54093993,
+     "compute units of one transaction": {
+      "lowest": 784213,
+      "a quarter below": 897543,
+      "half below": 898430,
+      "three quarters below": 935035,
+      "95 percent below": 935349,
+      "highest": 935370
+     },
+     "room under the limit, percent": 33.2,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 42.59,
+      "a quarter below": 46.97,
+      "half below": 49.46,
+      "three quarters below": 49.79,
+      "95 percent below": 51.76,
+      "highest": 51.76
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 50,
+     "base fee for them, lamports": 250000,
+     "compute units for them": 54090993,
+     "compute units of one transaction": {
+      "lowest": 792461,
+      "a quarter below": 990475,
+      "half below": 1122433,
+      "three quarters below": 1168176,
+      "95 percent below": 1169120,
+      "highest": 1169130
+     },
+     "room under the limit, percent": 16.5,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 36.09,
+      "a quarter below": 43.72,
+      "half below": 45.92,
+      "three quarters below": 46.54,
+      "95 percent below": 50.22,
+      "highest": 50.22
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 3
+    }
+   ]
+  },
+  {
+   "market": "funding",
+   "settings": {
+    "traders": 48,
+    "sizes": "the same",
+    "percent": 1,
+    "slots": [
+     2,
+     3,
+     7,
+     11,
+     40
+    ],
+    "funding": 10000,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 0
+   },
+   "settlements": 480,
+   "atoms": {
+    "funding paid": 329736,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 480,
+     "base fee for them, lamports": 2400000,
+     "compute units for them": 61761058,
+     "compute units of one transaction": {
+      "lowest": 112107,
+      "a quarter below": 117220,
+      "half below": 121278,
+      "three quarters below": 139260,
+      "95 percent below": 144302,
+      "highest": 144303
+     },
+     "room under the limit, percent": 89.7,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 71.35,
+      "a quarter below": 74.59,
+      "half below": 75.67,
+      "three quarters below": 76.97,
+      "95 percent below": 77.53,
+      "highest": 77.98
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 61653058,
+     "compute units of one transaction": {
+      "lowest": 455533,
+      "a quarter below": 512013,
+      "half below": 512071,
+      "three quarters below": 530186,
+      "95 percent below": 530264,
+      "highest": 530264
+     },
+     "room under the limit, percent": 62.1,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 49.3,
+      "a quarter below": 52.05,
+      "half below": 53.55,
+      "three quarters below": 53.66,
+      "95 percent below": 54.35,
+      "highest": 54.35
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 61647058,
+     "compute units of one transaction": {
+      "lowest": 342729,
+      "a quarter below": 628917,
+      "half below": 650956,
+      "three quarters below": 651226,
+      "95 percent below": 674262,
+      "highest": 674267
+     },
+     "room under the limit, percent": 51.8,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 46.87,
+      "a quarter below": 50.29,
+      "half below": 51.82,
+      "three quarters below": 53.74,
+      "95 percent below": 64.08,
+      "highest": 65.47
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 61641058,
+     "compute units of one transaction": {
+      "lowest": 684279,
+      "a quarter below": 767865,
+      "half below": 767960,
+      "three quarters below": 795123,
+      "95 percent below": 795246,
+      "highest": 795246
+     },
+     "room under the limit, percent": 43.2,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 57.54,
+      "a quarter below": 63.63,
+      "half below": 65.28,
+      "three quarters below": 65.36,
+      "95 percent below": 66.52,
+      "highest": 66.52
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 60,
+     "base fee for them, lamports": 300000,
+     "compute units for them": 61635058,
+     "compute units of one transaction": {
+      "lowest": 913025,
+      "a quarter below": 1023731,
+      "half below": 1023857,
+      "three quarters below": 1060064,
+      "95 percent below": 1060228,
+      "highest": 1060228
+     },
+     "room under the limit, percent": 24.3,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 63.13,
+      "a quarter below": 63.69,
+      "half below": 66.23,
+      "three quarters below": 66.59,
+      "95 percent below": 68.55,
+      "highest": 68.55
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 50,
+     "base fee for them, lamports": 250000,
+     "compute units for them": 61632058,
+     "compute units of one transaction": {
+      "lowest": 915296,
+      "a quarter below": 1144030,
+      "half below": 1279639,
+      "three quarters below": 1324990,
+      "95 percent below": 1325200,
+      "highest": 1325210
+     },
+     "room under the limit, percent": 5.3,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 33.16,
+      "a quarter below": 52.86,
+      "half below": 61.58,
+      "three quarters below": 63.09,
+      "95 percent below": 64.26,
+      "highest": 64.26
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 2
+    }
+   ]
+  },
+  {
+   "market": "account fees",
+   "settings": {
+    "traders": 48,
+    "sizes": "the same",
+    "percent": 1,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 50,
+    "trades between": 0
+   },
+   "settlements": 480,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 96000
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 480,
+     "base fee for them, lamports": 2400000,
+     "compute units for them": 86026224,
+     "compute units of one transaction": {
+      "lowest": 157722,
+      "a quarter below": 172314,
+      "half below": 175216,
+      "three quarters below": 189130,
+      "95 percent below": 190229,
+      "highest": 190278
+     },
+     "room under the limit, percent": 86.4,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 57.32,
+      "a quarter below": 60.66,
+      "half below": 64.96,
+      "three quarters below": 96.18,
+      "95 percent below": 99.99,
+      "highest": 100.06
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 85918224,
+     "compute units of one transaction": {
+      "lowest": 652995,
+      "a quarter below": 714648,
+      "half below": 720700,
+      "three quarters below": 729953,
+      "95 percent below": 730009,
+      "highest": 730043
+     },
+     "room under the limit, percent": 47.9,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 44.73,
+      "a quarter below": 44.78,
+      "half below": 45.91,
+      "three quarters below": 46.99,
+      "95 percent below": 48.08,
+      "highest": 48.08
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 85912224,
+     "compute units of one transaction": {
+      "lowest": 495707,
+      "a quarter below": 886645,
+      "half below": 899825,
+      "three quarters below": 904889,
+      "95 percent below": 919912,
+      "highest": 919980
+     },
+     "room under the limit, percent": 34.3,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 41.52,
+      "a quarter below": 44.23,
+      "half below": 45.24,
+      "three quarters below": 46.01,
+      "95 percent below": 46.66,
+      "highest": 46.82
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 85906224,
+     "compute units of one transaction": {
+      "lowest": 980427,
+      "a quarter below": 1071777,
+      "half below": 1085516,
+      "three quarters below": 1094780,
+      "95 percent below": 1094883,
+      "highest": 1094904
+     },
+     "room under the limit, percent": 21.8,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 42.18,
+      "a quarter below": 43.49,
+      "half below": 43.98,
+      "three quarters below": 44.7,
+      "95 percent below": 44.77,
+      "highest": 44.77
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 2
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 1
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 1
+    }
+   ]
+  },
+  {
+   "market": "trades between the price changes",
+   "settings": {
+    "traders": 48,
+    "sizes": "the same",
+    "percent": 1,
+    "slots": [
+     4
+    ],
+    "funding": 0,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 0,
+    "trades between": 12
+   },
+   "settlements": 418,
+   "atoms": {
+    "funding paid": 0,
+    "account fees": 0
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 418,
+     "base fee for them, lamports": 2090000,
+     "compute units for them": 47525823,
+     "compute units of one transaction": {
+      "lowest": 95650,
+      "a quarter below": 101739,
+      "half below": 110130,
+      "three quarters below": 126336,
+      "95 percent below": 136333,
+      "highest": 138550
+     },
+     "room under the limit, percent": 90.1,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 37.48,
+      "a quarter below": 38.44,
+      "half below": 40.08,
+      "three quarters below": 43.16,
+      "95 percent below": 45.25,
+      "highest": 45.44
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 108,
+     "base fee for them, lamports": 540000,
+     "compute units for them": 47432823,
+     "compute units of one transaction": {
+      "lowest": 111335,
+      "a quarter below": 432418,
+      "half below": 456011,
+      "three quarters below": 470475,
+      "95 percent below": 490490,
+      "highest": 538256
+     },
+     "room under the limit, percent": 61.6,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 27.1,
+      "a quarter below": 27.31,
+      "half below": 28.65,
+      "three quarters below": 29.84,
+      "95 percent below": 34.07,
+      "highest": 34.07
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 88,
+     "base fee for them, lamports": 440000,
+     "compute units for them": 47426823,
+     "compute units of one transaction": {
+      "lowest": 111335,
+      "a quarter below": 533840,
+      "half below": 568075,
+      "three quarters below": 591433,
+      "95 percent below": 618873,
+      "highest": 644025
+     },
+     "room under the limit, percent": 54.0,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 25.36,
+      "a quarter below": 25.76,
+      "half below": 27.32,
+      "three quarters below": 28.93,
+      "95 percent below": 34.8,
+      "highest": 35.21
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 73,
+     "base fee for them, lamports": 365000,
+     "compute units for them": 47422323,
+     "compute units of one transaction": {
+      "lowest": 233337,
+      "a quarter below": 635290,
+      "half below": 681309,
+      "three quarters below": 703894,
+      "95 percent below": 741198,
+      "highest": 781918
+     },
+     "room under the limit, percent": 44.1,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 25.62,
+      "a quarter below": 26.45,
+      "half below": 27.52,
+      "three quarters below": 28.56,
+      "95 percent below": 32.04,
+      "highest": 32.04
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": true,
+     "transactions for ten price changes": 56,
+     "base fee for them, lamports": 280000,
+     "compute units for them": 47417223,
+     "compute units of one transaction": {
+      "lowest": 111335,
+      "a quarter below": 863475,
+      "half below": 908465,
+      "three quarters below": 932656,
+      "95 percent below": 980675,
+      "highest": 997130
+     },
+     "room under the limit, percent": 28.8,
+     "bytes of one transaction, most": 694,
+     "milliseconds for one price change": {
+      "lowest": 23.65,
+      "a quarter below": 26.16,
+      "half below": 26.75,
+      "three quarters below": 27.04,
+      "95 percent below": 29.19,
+      "highest": 29.19
+     }
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": true,
+     "transactions for ten price changes": 46,
+     "base fee for them, lamports": 230000,
+     "compute units for them": 47414223,
+     "compute units of one transaction": {
+      "lowest": 111335,
+      "a quarter below": 1042363,
+      "half below": 1126167,
+      "three quarters below": 1169080,
+      "95 percent below": 1240752,
+      "highest": 1252974
+     },
+     "room under the limit, percent": 10.5,
+     "bytes of one transaction, most": 798,
+     "milliseconds for one price change": {
+      "lowest": 23.0,
+      "a quarter below": 24.33,
+      "half below": 26.02,
+      "three quarters below": 27.47,
+      "95 percent below": 32.54,
+      "highest": 32.54
+     }
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 4
+    }
+   ]
+  },
+  {
+   "market": "all of it",
+   "settings": {
+    "traders": 48,
+    "sizes": "1 to 10,000,000,000",
+    "percent": 4,
+    "slots": [
+     2,
+     3,
+     7,
+     11,
+     40
+    ],
+    "funding": 10000,
+    "trade fee, parts of 10,000": 5,
+    "account fee, atoms in a slot": 50,
+    "trades between": 12
+   },
+   "settlements": 480,
+   "atoms": {
+    "funding paid": 280264624,
+    "account fees": 362400
+   },
+   "the same bytes in all accounts for every size that fits": true,
+   "sizes": [
+    {
+     "settlements in one transaction": 1,
+     "fits": true,
+     "transactions for ten price changes": 480,
+     "base fee for them, lamports": 2400000,
+     "compute units for them": 97098661,
+     "compute units of one transaction": {
+      "lowest": 169643,
+      "a quarter below": 191727,
+      "half below": 203990,
+      "three quarters below": 211904,
+      "95 percent below": 219693,
+      "highest": 236394
+     },
+     "room under the limit, percent": 83.1,
+     "bytes of one transaction, most": 330,
+     "milliseconds for one price change": {
+      "lowest": 57.21,
+      "a quarter below": 62.17,
+      "half below": 62.84,
+      "three quarters below": 64.69,
+      "95 percent below": 69.81,
+      "highest": 72.86
+     }
+    },
+    {
+     "settlements in one transaction": 4,
+     "fits": true,
+     "transactions for ten price changes": 120,
+     "base fee for them, lamports": 600000,
+     "compute units for them": 96990661,
+     "compute units of one transaction": {
+      "lowest": 711127,
+      "a quarter below": 792492,
+      "half below": 812825,
+      "three quarters below": 830939,
+      "95 percent below": 859794,
+      "highest": 875076
+     },
+     "room under the limit, percent": 37.5,
+     "bytes of one transaction, most": 486,
+     "milliseconds for one price change": {
+      "lowest": 43.6,
+      "a quarter below": 47.37,
+      "half below": 47.73,
+      "three quarters below": 48.42,
+      "95 percent below": 57.33,
+      "highest": 57.33
+     }
+    },
+    {
+     "settlements in one transaction": 5,
+     "fits": true,
+     "transactions for ten price changes": 100,
+     "base fee for them, lamports": 500000,
+     "compute units for them": 96984661,
+     "compute units of one transaction": {
+      "lowest": 549515,
+      "a quarter below": 976057,
+      "half below": 1017387,
+      "three quarters below": 1035711,
+      "95 percent below": 1063539,
+      "highest": 1078081
+     },
+     "room under the limit, percent": 23.0,
+     "bytes of one transaction, most": 538,
+     "milliseconds for one price change": {
+      "lowest": 43.55,
+      "a quarter below": 46.41,
+      "half below": 46.91,
+      "three quarters below": 48.34,
+      "95 percent below": 53.75,
+      "highest": 59.59
+     }
+    },
+    {
+     "settlements in one transaction": 6,
+     "fits": true,
+     "transactions for ten price changes": 80,
+     "base fee for them, lamports": 400000,
+     "compute units for them": 96978661,
+     "compute units of one transaction": {
+      "lowest": 1076021,
+      "a quarter below": 1196803,
+      "half below": 1219188,
+      "three quarters below": 1243674,
+      "95 percent below": 1289462,
+      "highest": 1312734
+     },
+     "room under the limit, percent": 6.2,
+     "bytes of one transaction, most": 590,
+     "milliseconds for one price change": {
+      "lowest": 42.53,
+      "a quarter below": 46.03,
+      "half below": 46.81,
+      "three quarters below": 47.26,
+      "95 percent below": 48.25,
+      "highest": 48.25
+     }
+    },
+    {
+     "settlements in one transaction": 8,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 1
+    },
+    {
+     "settlements in one transaction": 10,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 1
+    },
+    {
+     "settlements in one transaction": 12,
+     "fits": false,
+     "why": "a transaction would use more than 1,400,000 compute units",
+     "at price change": 1
+    }
+   ]
+  }
+ ]
+}

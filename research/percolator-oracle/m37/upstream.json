@@ -1,0 +1,95 @@
+{
+ "schema": "crust/percolator-oracle-m37-upstream/v1",
+ "upstream": {
+  "repository": "aeyakovenko/percolator",
+  "commit": "afdadecaf807ff6f39a7f752e35d0cc5b2042ae1",
+  "file": "proofs/aristotle/statements/Spec/KFModel.lean",
+  "sha256": "c76846dd8bf66e7e05b688d424fcb32199c1d80b1692a2b252acbaa4e8578c47",
+  "license": "Apache-2.0",
+  "copied here": false
+ },
+ "sha256": {
+  "m35/Schedules.lean": "c435098eb7eb8bdc4e1426c005ee7527261d464331110542bb93ea863fd8b034",
+  "m36/Widths.lean": "f904c9318bec510c4c6a7131db29dc7f5a981758a26ab959e2f5723b74b65e42",
+  "m37/Upstream.lean": "6e4b2e3ed740d50eef0e5ecb02fc689c8730d97b985d914083a57e95e5d9ad0f"
+ },
+ "theorems": [
+  "Crust.Upstream.fast_is_theirs",
+  "Crust.Upstream.wide_is_theirs",
+  "Crust.Upstream.snap_is_theirs",
+  "Crust.Upstream.panics_are_ruled_out",
+  "Crust.Upstream.ours_keeps",
+  "Crust.Upstream.contracts_give_the_model",
+  "Crust.Upstream.no_schedule_makes_money_by_contract"
+ ],
+ "checkers": {
+  "lean": {
+   "status": "accepted",
+   "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "nanoda_bin": {
+   "status": "accepted",
+   "declarations": 2259
+  },
+  "con-ron": {
+   "status": "accepted",
+   "declarations": 1994
+  },
+  "leanchecker": {
+   "status": "accepted"
+  }
+ },
+ "mistakes put into upstream's model, and where the proof fails": {
+  "the short way rounds a loss toward zero": {
+   "changed": "sadRes",
+   "fails in": "Upstream",
+   "theorem": "fast_is_theirs"
+  },
+  "the short way takes the other branch": {
+   "changed": "sadRes",
+   "fails in": "Upstream",
+   "theorem": "fast_is_theirs"
+  },
+  "the contract of the payment rounds a loss toward zero": {
+   "changed": "fl",
+   "fails in": "Upstream",
+   "theorem": "contracts_give_the_model"
+  },
+  "the contract forbids a mark that is exactly now": {
+   "changed": "carry_i",
+   "fails in": "Upstream",
+   "theorem": "ours_keeps"
+  },
+  "the contract lets the mark go one too far": {
+   "changed": "carry_ii",
+   "fails in": "Upstream",
+   "theorem": "mark_is_fixed"
+  },
+  "the contract allows a debt": {
+   "changed": "carry_ii",
+   "fails in": "Upstream",
+   "theorem": "mark_is_fixed"
+  },
+  "the new mark is not rounded up": {
+   "changed": "fsnapRes",
+   "fails in": "Upstream",
+   "theorem": "snap_is_theirs"
+  },
+  "a mark that is exactly now is refused": {
+   "changed": "fsnapRes",
+   "fails in": "Upstream",
+   "theorem": "snap_is_theirs"
+  },
+  "one whole atom may stay unpaid": {
+   "changed": "subAtomRes",
+   "fails in": "Upstream",
+   "theorem": "sub_atom_is_theirs"
+  }
+ },
+ "upstream's own proofs": "not run by us"
+}
