@@ -47,9 +47,10 @@ _NO_AXIOM_LINE_RE = re.compile(r"^'([^']+)' does not depend on any axioms$")
 
 def find_lean_436_cmd() -> tuple[list[str], str]:
     """Return command prefix for pinned Lean 4.36.0 and its version string, or raise RuntimeError."""
+    # The bare name first: without elan, Lean reads +VERSION as a second file, and says its version all the same.
     candidates = [
-        ["lean", "+leanprover/lean4:v4.36.0"],
         ["lean"],
+        ["lean", "+leanprover/lean4:v4.36.0"],
     ]
     for cmd in candidates:
         try:

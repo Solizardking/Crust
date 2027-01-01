@@ -47,7 +47,8 @@ def run(*command, code=0, timeout=900, **more):
 
 
 def text(path):
-    return (ROOT / path).read_text(encoding="utf-8")
+    # One test page is not UTF-8, on purpose. What is readable in it still counts.
+    return (ROOT / path).read_text(encoding="utf-8", errors="replace")
 
 
 def tracked(*patterns):
