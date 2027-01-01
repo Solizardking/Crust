@@ -1,0 +1,52 @@
+{
+  "scope": "local synthetic score record only",
+  "elf_sha256": "b3252d2b6701d7f524095b3401e4959f552498e30e8557021e9d5abf87a64ee0",
+  "steps": [
+    {
+      "step": "open",
+      "units": 100,
+      "cap": 100,
+      "issued": 0,
+      "remaining": 0,
+      "retired": 0,
+      "cu": 63
+    },
+    {
+      "step": "award",
+      "units": 40,
+      "cap": 100,
+      "issued": 40,
+      "remaining": 40,
+      "retired": 0,
+      "cu": 79
+    },
+    {
+      "step": "award",
+      "units": 60,
+      "cap": 100,
+      "issued": 100,
+      "remaining": 100,
+      "retired": 0,
+      "cu": 79
+    },
+    {
+      "step": "retire",
+      "units": 25,
+      "cap": 100,
+      "issued": 100,
+      "remaining": 75,
+      "retired": 25,
+      "cu": 91
+    },
+    {
+      "step": "retire",
+      "units": 75,
+      "cap": 100,
+      "issued": 100,
+      "remaining": 0,
+      "retired": 100,
+      "cu": 91
+    }
+  ],
+  "all_matched": true
+}
