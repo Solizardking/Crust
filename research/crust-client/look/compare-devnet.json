@@ -1,0 +1,28 @@
+{
+ "schema": "crust/client-look-compare/v1",
+ "network": "devnet",
+ "taken_unix": 1798818415,
+ "slots": [
+  539519009,
+  539519408
+ ],
+ "asked": 600,
+ "compared": {
+  "Token account": 479,
+  "Token mint": 63,
+  "Token-2022 account": 27,
+  "Token-2022 mint": 11,
+  "changed while we looked": 20
+ },
+ "not_read": {
+  "extension ConfidentialTransferFeeConfig is named, not read": 1,
+  "extension ConfidentialTransferMint is named, not read": 1,
+  "extension DefaultAccountState is named, not read": 1,
+  "extension Pausable is named, not read": 1,
+  "extension PausableAccount is named, not read": 2,
+  "extension PermanentDelegate is named, not read": 2,
+  "extension TransferHook is named, not read": 2,
+  "extension TransferHookAccount is named, not read": 5
+ },
+ "addresses_kept": false
+}

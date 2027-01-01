@@ -1,0 +1,88 @@
+{
+ "schema": "crust/client-look/v1",
+ "network": "devnet, read only",
+ "recording_sha256": "ad01dd715ae1fc8ec3427b5fb8bc873c08084c0a96c139011a72a907f63fc187",
+ "server": "https://api.devnet.solana.com",
+ "commitment_told": "finalized",
+ "taken_unix": 1798817982,
+ "status_words": {
+  "observed": "a server said it",
+  "recomputed": "worked out here again from the server's bytes",
+  "refused": "the bytes contradict themselves",
+  "unsupported": "we cannot say"
+ },
+ "proof": "Holders.lean, about lists of numbers. It assumes that the bytes are the chain's own.",
+ "final": false,
+ "final_why": "Nobody has shown that this is in a finalized block. The server says so.",
+ "rows": [
+  {
+   "what": "Holders, test dollars of our Percolator market",
+   "status": "recomputed",
+   "mint": "85TQxujeGmmsjSWNsufxiexSP8pXrKgoFJB2dUNHjhka",
+   "listed": 3,
+   "slots": [
+    539518031,
+    539518033,
+    539518037
+   ],
+   "supply": "2000000000",
+   "listed_together": "2000000000",
+   "verdict": "everybody",
+   "why": "the supply is the sum of all balances, and each account was counted once"
+  },
+  {
+   "what": "Holders, first test token of our swap pool",
+   "status": "recomputed",
+   "mint": "7E3cmmvCHfi63xTBFRkr276U7bUCG7WWVig3e9tPHyTq",
+   "listed": 3,
+   "slots": [
+    539518040,
+    539518043,
+    539518045
+   ],
+   "supply": "101045759302",
+   "listed_together": "101045759302",
+   "verdict": "everybody",
+   "why": "the supply is the sum of all balances, and each account was counted once"
+  },
+  {
+   "what": "Holders, second test token of our swap pool",
+   "status": "recomputed",
+   "mint": "3Tvmc4nXrPq1nZ8MdAADLMKpHgVt9ECdogi8dP5wiZQM",
+   "listed": 3,
+   "slots": [
+    539518048,
+    539518052,
+    539518055
+   ],
+   "supply": "6001748550283",
+   "listed_together": "6001748550283",
+   "verdict": "everybody",
+   "why": "the supply is the sum of all balances, and each account was counted once"
+  },
+  {
+   "what": "Transactions of one block",
+   "status": "recomputed",
+   "slot": 539518054,
+   "transactions": 6,
+   "signatures_valid": 7,
+   "signatures_invalid": 0,
+   "fees_add_up": 6,
+   "problems": [],
+   "why": "each signature was checked over the exact message",
+   "not_known": "whether the server left a transaction out, and whether a blockhash was recent"
+  },
+  {
+   "what": "Result and place of that block",
+   "status": "observed",
+   "slot": 539518054,
+   "blockhash": "683X8ByfYQUPAvb1kixJUxiTr6vKYqpj1HS8sm7KQSzr",
+   "why": "only the server says it"
+  },
+  {
+   "what": "Finality",
+   "status": "unsupported",
+   "why": "a certificate with the stakes of that epoch is needed, and this server gives none"
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+{
+ "schema": "crust/client-lookup/v1",
+ "recording_sha256": "7535ceced41535b12019ac6e8e5f7d14f16b6d49e10e781afe34f1eedd295a69",
+ "receipt_sha256": "2a9870babc4be02b0eb0bdcc6353c2f8f3b50fc832cf62b3d8a91f9f09f05e2d",
+ "taken_unix": 1798819412,
+ "final": false,
+ "rows": [
+  {
+   "what": "The asset today",
+   "status": "recomputed",
+   "says": "the same bytes and the same program as in the receipt"
+  },
+  {
+   "what": "The transaction",
+   "status": "recomputed",
+   "says": "the same bytes as in the receipt, and 2 valid signatures"
+  },
+  {
+   "what": "Its slot and result",
+   "status": "observed",
+   "says": "slot 539262707, no error. Only the server says it"
+  },
+  {
+   "what": "Finality",
+   "status": "unsupported",
+   "says": "Nobody has shown that this is in a finalized block. The server says so."
+  }
+ ]
+}
