@@ -1,0 +1,36 @@
+{
+  "schema": "crust-fellowship-provenance/v1",
+  "status": "proposed",
+  "fictitious": true,
+  "network_status": "not_deployed",
+  "programs": [
+    {
+      "id": "fictitious-counter",
+      "source_commit": "ffffffffffffffffffffffffffffffffffffffff",
+      "compiler_pin": "crust-fellowship-fixture-compiler/0",
+      "elf_sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "elf_bytes": 1024,
+      "evidence_scope": "local fictitious fixture only; no proof, audit, or deployment",
+      "network_status": "not_deployed",
+      "limitations": [
+        "Hashes and commit IDs are fictitious.",
+        "A provenance card is not an authorship proof.",
+        "Not deployed on any cluster."
+      ]
+    },
+    {
+      "id": "fictitious-registry",
+      "source_commit": "ffffffffffffffffffffffffffffffffffffffff",
+      "compiler_pin": "crust-fellowship-fixture-compiler/0",
+      "elf_sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "elf_bytes": 4096,
+      "evidence_scope": "local fictitious fixture only; no proof, audit, or deployment",
+      "network_status": "not_deployed",
+      "limitations": [
+        "Hashes and commit IDs are fictitious.",
+        "A provenance card is not an authorship proof.",
+        "Not deployed on any cluster."
+      ]
+    }
+  ]
+}

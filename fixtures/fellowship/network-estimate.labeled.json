@@ -1,0 +1,14 @@
+{
+  "schema": "crust-fellowship-network-estimate/v1",
+  "status": "proposed",
+  "kind": "network_dependent",
+  "network_dependent": true,
+  "fetched": false,
+  "rpc_called": false,
+  "label": "NETWORK-DEPENDENT ESTIMATE PLACEHOLDER. Not used by local fixture tests. A live getMinimumBalanceForRentExemption read would belong here only after an explicit owner decision. This file records that no cluster was queried.",
+  "docs": [
+    "https://solana.com/developers/docs/rpc/http/getminimumbalanceforrentexemption",
+    "https://solana.com/developers/docs/programs/deploying"
+  ],
+  "estimates": []
+}

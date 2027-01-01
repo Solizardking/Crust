@@ -1,0 +1,112 @@
+{
+  "constants": {
+    "account_storage_overhead": 128,
+    "buffer_metadata_len": 37,
+    "fictitious_fee_lamports_per_program": 15000,
+    "lamports_per_byte_rent_exempt": 5080,
+    "lamports_per_byte_source": "Labeled planning constant from https://solana.com/developers/docs/programs/deploying (October 2026 mainnet illustration). Not a live RPC read.",
+    "program_account_data_len": 36,
+    "programdata_metadata_len": 45
+  },
+  "fictitious": true,
+  "kind": "local_fixture",
+  "network_dependent": false,
+  "output": {
+    "constants": {
+      "account_storage_overhead": 128,
+      "buffer_metadata_len": 37,
+      "fictitious_fee_lamports_per_program": 15000,
+      "lamports_per_byte_rent_exempt": 5080,
+      "lamports_per_byte_source": "Labeled planning constant from https://solana.com/developers/docs/programs/deploying (October 2026 mainnet illustration). Not a live RPC read.",
+      "program_account_data_len": 36,
+      "programdata_metadata_len": 45
+    },
+    "fictitious": true,
+    "kind": "local_fixture",
+    "limitations": [
+      "Fictitious ELF sizes, not measured from a live cluster.",
+      "Rent uses a labeled planning constant, not getMinimumBalanceForRentExemption.",
+      "Does not include priority fees, extra accounts, or failed-transaction costs.",
+      "Not a universal deployment price."
+    ],
+    "network_dependent": false,
+    "programs": [
+      {
+        "accounts": {
+          "buffer": {
+            "data_len": 1061,
+            "rent_exempt_lamports": 6040120,
+            "temporary": true
+          },
+          "program": {
+            "data_len": 36,
+            "rent_exempt_lamports": 833120
+          },
+          "programdata": {
+            "data_len": 1069,
+            "rent_exempt_lamports": 6080760
+          }
+        },
+        "elf_bytes": 1024,
+        "fee_lamports": 15000,
+        "id": "fictitious-counter",
+        "label": "Fictitious no-funds counter starter",
+        "locked_capital_lamports": 6913880,
+        "notes": [
+          "Buffer lamports are temporary working capital and are recoverable when the buffer is drained under loader-v3 rules.",
+          "Program and programdata deposits are recoverable only under the relevant authority and close rules.",
+          "Fees are not deposits."
+        ],
+        "peak_working_capital_lamports": 12969000,
+        "recoverable_deposit_lamports": 6913880,
+        "temporary_buffer_lamports": 6040120
+      },
+      {
+        "accounts": {
+          "buffer": {
+            "data_len": 4133,
+            "rent_exempt_lamports": 21645880,
+            "temporary": true
+          },
+          "program": {
+            "data_len": 36,
+            "rent_exempt_lamports": 833120
+          },
+          "programdata": {
+            "data_len": 4141,
+            "rent_exempt_lamports": 21686520
+          }
+        },
+        "elf_bytes": 4096,
+        "fee_lamports": 15000,
+        "id": "fictitious-registry",
+        "label": "Fictitious permissioned registry starter",
+        "locked_capital_lamports": 22519640,
+        "notes": [
+          "Buffer lamports are temporary working capital and are recoverable when the buffer is drained under loader-v3 rules.",
+          "Program and programdata deposits are recoverable only under the relevant authority and close rules.",
+          "Fees are not deposits."
+        ],
+        "peak_working_capital_lamports": 44180520,
+        "recoverable_deposit_lamports": 22519640,
+        "temporary_buffer_lamports": 21645880
+      }
+    ],
+    "schema": "crust-fellowship-deployment-quote/v1",
+    "status": "proposed"
+  },
+  "programs": [
+    {
+      "elf_bytes": 1024,
+      "id": "fictitious-counter",
+      "label": "Fictitious no-funds counter starter"
+    },
+    {
+      "elf_bytes": 4096,
+      "id": "fictitious-registry",
+      "label": "Fictitious permissioned registry starter"
+    }
+  ],
+  "schema": "crust-fellowship-deployment-quote-input/v1",
+  "status": "proposed"
+}
