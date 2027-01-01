@@ -1,0 +1,97 @@
+{
+  "issue": 1018,
+  "note": "Original fictional pairs only. Labels, fees, and spacing are invented for education; they are not live markets, prices, or recommendations.",
+  "pairs": [
+    {
+      "decimals": 6,
+      "fee_bps": 25,
+      "label": "ALPHA/BETA",
+      "lesson": "Constant-product pools price from reserves; this card shows labels only, not a quote.",
+      "spacing": 0,
+      "venue": "fictional-cpmm"
+    },
+    {
+      "decimals": 9,
+      "fee_bps": 5,
+      "label": "ALPHA/GAMMA",
+      "lesson": "Concentrated liquidity uses tick spacing; spacing is a grid step, not a price.",
+      "spacing": 10,
+      "venue": "fictional-clmm"
+    },
+    {
+      "decimals": 6,
+      "fee_bps": 30,
+      "label": "BETA/GAMMA",
+      "lesson": "Whirlpool-style pools group liquidity into tick arrays.",
+      "spacing": 64,
+      "venue": "fictional-whirlpool"
+    },
+    {
+      "decimals": 9,
+      "fee_bps": 10,
+      "label": "DELTA/ALPHA",
+      "lesson": "DLMM-style pools use price bins; bin step is measured in basis points.",
+      "spacing": 25,
+      "venue": "fictional-dlmm"
+    },
+    {
+      "decimals": 6,
+      "fee_bps": 100,
+      "label": "DELTA/BETA",
+      "lesson": "Fee basis points: 100 bps equals 1 percent, shown for display only.",
+      "spacing": 0,
+      "venue": "fictional-cpmm"
+    },
+    {
+      "decimals": 9,
+      "fee_bps": 1,
+      "label": "EPSILON/ALPHA",
+      "lesson": "Small tick spacing means a finer price grid.",
+      "spacing": 1,
+      "venue": "fictional-clmm"
+    },
+    {
+      "decimals": 6,
+      "fee_bps": 50,
+      "label": "EPSILON/GAMMA",
+      "lesson": "Larger bin steps mean wider price bins.",
+      "spacing": 100,
+      "venue": "fictional-dlmm"
+    },
+    {
+      "decimals": 9,
+      "fee_bps": 15,
+      "label": "ZETA/BETA",
+      "lesson": "Decimals describe display scaling of token amounts, not value.",
+      "spacing": 8,
+      "venue": "fictional-whirlpool"
+    }
+  ],
+  "provenance": [
+    {
+      "label": "LIB-03 metadata catalog (merged in Crust main at IMP-08 base)",
+      "url": "https://github.com/Solizardking/Crust/tree/51cc5d198bd567d684ab4f23488f94421ef79a0d/research/lib03",
+      "pin": "51cc5d198bd567d684ab4f23488f94421ef79a0d",
+      "license": "Apache-2.0 for the open-source part per Crust LICENSING.md; GitHub API reports NOASSERTION for the repository as a whole"
+    },
+    {
+      "label": "Raydium IDL docs (pinned docs repo)",
+      "url": "https://github.com/raydium-io/raydium-docs-v1/tree/8d93a0cff56e46b079729c023c9a9ce201c03e15",
+      "pin": "8d93a0cff56e46b079729c023c9a9ce201c03e15",
+      "license": "MIT (GitHub API spdx_id for raydium-io/raydium-docs-v1)"
+    },
+    {
+      "label": "Orca Whirlpools repo and IDL docs (pinned)",
+      "url": "https://github.com/orca-so/whirlpools/tree/044d08286c12eff1948b78f8cb692bb9e05ebdcd/idl",
+      "pin": "044d08286c12eff1948b78f8cb692bb9e05ebdcd",
+      "license": "GitHub API reports NOASSERTION; no license claim made here, link-only provenance"
+    },
+    {
+      "label": "Meteora docs repo (pinned)",
+      "url": "https://github.com/MeteoraAg/docs/tree/469a2e84fc119912402f4ca872389cbe0faadad4",
+      "pin": "469a2e84fc119912402f4ca872389cbe0faadad4",
+      "license": "No license detected by GitHub API; no license claim made here, link-only provenance"
+    }
+  ],
+  "slot": "IMP-08"
+}
