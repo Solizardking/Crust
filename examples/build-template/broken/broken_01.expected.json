@@ -1,0 +1,7 @@
+{
+ "_about": "BUILD-TEMPLATE-PLACEHOLDER \u2014 the pinned expected refusal for this broken variant. Replace the flaw wording and the rule below with your example's own (the rule must be a stated rule of your positive program, in the prover's '<instruction>: <rule>' form), then delete this _about field's marker. replay.py checks this file; tools/negative_tests.py checks the prover agrees.",
+ "expect": "refused",
+ "first_broken_contains": "hold: always held + confirmed <= capacity",
+ "flaw": "hold counts only held units, not units already confirmed",
+ "variant": "broken/broken_01.crust"
+}

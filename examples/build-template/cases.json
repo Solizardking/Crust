@@ -1,0 +1,16 @@
+{
+ "about": "BUILD-TEMPLATE-PLACEHOLDER \u2014 named synthetic cases for the example. Small numbers, so every expected row can be read by hand. Cover at least: the happy path, every instruction's refusal reasons, a refusal followed by the same step succeeding once state allows it, and one mixed sequence. Replace every placeholder, then delete this marker from the about text.",
+ "cases": [
+  {
+   "capacity": 0,
+   "name": "<case-name>",
+   "owner": "<owner>",
+   "steps": [
+    {
+     "op": "<op>"
+    }
+   ]
+  }
+ ],
+ "schema": "build-example-cases/v1"
+}
