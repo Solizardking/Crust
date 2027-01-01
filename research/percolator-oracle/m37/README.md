@@ -115,6 +115,8 @@ program file, `0b123066…`, which [M27](../m27/README.md) builds. An ARM64 buil
 Then read, because a program cannot do that for you: do `Keeps` in `Upstream.lean` and the contracts of upstream say the same? Send what you ran, on what machine, the two hashes of `mine.json` and
 `Upstream.lean`, and every difference. It counts as independent once a maintainer has looked at it, and not before.
 
+Both receipts have a card in Studio's agent tools and on the passport page, as `percolator-settlement` and `percolator-workloads`. Neither is green, because nobody else has repeated them.
+
 [REVIEW.md](REVIEW.md) is a short version for upstream. It has not been sent to anybody.
 
 The engine and `KFModel.lean` are by the authors of `aeyakovenko/percolator`, Apache-2.0. This is independent work that they have not reviewed. Test tokens only. A market for real money stays **NO-GO**.

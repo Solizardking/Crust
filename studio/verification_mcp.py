@@ -20,6 +20,8 @@ ARTIFACTS = {
     "percolator-devnet": ("perps", "research/percolator-oracle/m28/devnet.json", "recorded Devnet test-market receipt"),
     "percolator-soak": ("perps", "research/percolator-oracle/m28/soak-mainnet.json", "source observation only; no mainnet market qualification"),
     "percolator-local": ("perps", "research/percolator-oracle/m27/receipt.json", "recorded local rehearsal"),
+    "percolator-settlement": ("perps", "research/percolator-oracle/m37/upstream.json", "settlement arithmetic in Lean, tied to upstream's own model; not the compiled program, and upstream's proofs were not run"),
+    "percolator-workloads": ("perps", "research/percolator-oracle/m37/workloads.json", "compute units and fees of settling nine made-up markets in a local simulator"),
     "amm-pool": ("amm", "site/amm-pool.json", "public Devnet test-pool manifest; not live readback"),
     "amm-research": ("amm", "site/amm-evidence.json", "local research measurements; not the Devnet pool ELF"),
     "validator-replay": ("validator", "research/cv17/block-replay-receipt.json", "scoped Agave replay; no whole-bank hash or voting"),

@@ -439,7 +439,7 @@
    "where": "hosted_and_local",
    "read_only": true,
    "metered": false,
-   "input_schema_sha256": "838fe3675d72b88aee8bfcd0b446be665ececef64835c366e96d1410c8ab90e7"
+   "input_schema_sha256": "a716b9c98e2a28fe36633260a24597144be133a59ff4dee4121386b914147261"
   },
   {
    "name": "crust_program_proof_lookup",
