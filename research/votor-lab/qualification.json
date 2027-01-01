@@ -1,0 +1,117 @@
+{
+  "schema": "crust/votor-lab-qualification/v1",
+  "may_vote": false,
+  "run_by": "the author, Linux x86_64",
+  "gates": [
+    {
+      "gate": "Votor safety from the node's own checks, any network",
+      "status": "PASS",
+      "evidence": "lean: run_safety"
+    },
+    {
+      "gate": "An accepted trace is safe",
+      "status": "PASS",
+      "evidence": "lean: file_safety"
+    },
+    {
+      "gate": "Conditional progress in one slot",
+      "status": "PASS",
+      "evidence": "lean: slot_resolves, fast_final, slow_final. No timing"
+    },
+    {
+      "gate": "Fast path",
+      "status": "PASS",
+      "evidence": "results.json: fast, uneven-stake"
+    },
+    {
+      "gate": "Slow path",
+      "status": "PASS",
+      "evidence": "results.json: slow"
+    },
+    {
+      "gate": "Skips and both fallback votes",
+      "status": "PASS",
+      "evidence": "results.json: silent-leader, late-blocks"
+    },
+    {
+      "gate": "Loss, delay, repeats, reordering",
+      "status": "PASS",
+      "evidence": "results.json: bad-messages"
+    },
+    {
+      "gate": "Partition and repair",
+      "status": "PASS",
+      "evidence": "results.json: partition"
+    },
+    {
+      "gate": "Restart with the saved vote history",
+      "status": "PASS",
+      "evidence": "results.json: restart, restart-all"
+    },
+    {
+      "gate": "Stake tables that change between windows",
+      "status": "PASS",
+      "evidence": "results.json: epoch"
+    },
+    {
+      "gate": "Too little stake: stop, then recover",
+      "status": "PASS",
+      "evidence": "results.json: too-little-stake"
+    },
+    {
+      "gate": "Less than 20% double voters",
+      "status": "PASS",
+      "evidence": "results.json: faulty, everything"
+    },
+    {
+      "gate": "Controls and edited traces fail",
+      "status": "PASS",
+      "evidence": "results.json: controls, edited_traces"
+    },
+    {
+      "gate": "Several real validators on loopback, test keys",
+      "status": "NOT_RUN",
+      "evidence": "localnet/PLAN.md. Needs the owner's yes, because it signs test votes"
+    },
+    {
+      "gate": "Decisions of a real Agave node in the same checker",
+      "status": "NOT_RUN",
+      "evidence": "Needs the gate above and a converter"
+    },
+    {
+      "gate": "Signatures inside the lab",
+      "status": "NOT_RUN",
+      "evidence": "The lab has none"
+    },
+    {
+      "gate": "Certificates against authenticated historical stake",
+      "status": "NOT_RUN",
+      "evidence": "The stake tables are missing"
+    },
+    {
+      "gate": "Checkpoint verifier with ancestry and a durable journal",
+      "status": "NOT_RUN",
+      "evidence": "Not written"
+    },
+    {
+      "gate": "macOS or ARM64",
+      "status": "NOT_RUN",
+      "evidence": "No machine"
+    },
+    {
+      "gate": "Repeated by someone else",
+      "status": "NOT_RUN",
+      "evidence": "Nobody yet"
+    },
+    {
+      "gate": "Read-only shadow of Devnet",
+      "status": "NOT_RUN",
+      "evidence": "Comes after the loopback gate"
+    },
+    {
+      "gate": "Public Devnet or mainnet voting",
+      "status": "NOT_RUN",
+      "evidence": "NO-GO. Only the owner can decide this"
+    }
+  ]
+}

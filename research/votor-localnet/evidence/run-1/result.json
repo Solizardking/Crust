@@ -1,0 +1,129 @@
+{
+ "result": "PASS",
+ "problems": [],
+ "validators": 4,
+ "genesis_hash": "FQUy3Y66zks4gwuQSotG9QR3FVxB6KRou8EEs1fie8du",
+ "votes": {
+  "replayed_by_the_proved_checker": 1376,
+  "n": 662,
+  "F": 642,
+  "s": 62,
+  "N": 8,
+  "S": 2
+ },
+ "checker": {
+  "verdict": "accepted",
+  "events": 7605,
+  "votes": 1376,
+  "under_20_percent_faulty": true,
+  "one_chain": true,
+  "two_final_in_a_slot": false
+ },
+ "blocks": {
+  "in_ledgers": 173,
+  "same_as_in_the_log": 173,
+  "final_by_the_votes": 171,
+  "final_in_the_log": 171,
+  "skipped_slots": 18,
+  "slots_known_final_only_as_a_parent": []
+ },
+ "certificates": {
+  "verified": 168,
+  "fast": 128,
+  "slow": 40,
+  "signers": [
+   3,
+   4
+  ],
+  "signatures_also_in_the_log": 752
+ },
+ "chain": {
+  "from": 1,
+  "to": 188,
+  "links": 169
+ },
+ "phases": [
+  {
+   "phase": "start",
+   "votes": {
+    "n": 101,
+    "F": 96,
+    "s": 3,
+    "N": 3,
+    "S": 0
+   },
+   "final_fast": 74,
+   "final_slow": 30
+  },
+  {
+   "phase": "all",
+   "votes": {
+    "n": 163,
+    "F": 160,
+    "s": 0,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 118,
+   "final_slow": 45
+  },
+  {
+   "phase": "three",
+   "votes": {
+    "n": 78,
+    "F": 78,
+    "s": 48,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 0,
+   "final_slow": 78
+  },
+  {
+   "phase": "back",
+   "votes": {
+    "n": 166,
+    "F": 161,
+    "s": 5,
+    "N": 2,
+    "S": 0
+   },
+   "final_fast": 77,
+   "final_slow": 110
+  },
+  {
+   "phase": "cut",
+   "votes": {
+    "n": 2,
+    "F": 0,
+    "s": 6,
+    "N": 0,
+    "S": 0
+   },
+   "final_fast": 0,
+   "final_slow": 0
+  },
+  {
+   "phase": "joined",
+   "votes": {
+    "n": 152,
+    "F": 147,
+    "s": 0,
+    "N": 3,
+    "S": 2
+   },
+   "final_fast": 124,
+   "final_slow": 28
+  }
+ ],
+ "changed_traces_refused": {
+  "the same notarize vote twice": "the node program refuses this vote",
+  "skip after notarize": "the node program refuses this vote",
+  "finalize a slot without a vote for it": "the node program refuses this vote",
+  "fallback skip without a reason": "the node program refuses this vote",
+  "finalize before notarize": "the node program refuses this vote",
+  "a block out of its chain": "the node program refuses this vote"
+ },
+ "public_network": false,
+ "voting_authorized": false
+}

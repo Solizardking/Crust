@@ -1,0 +1,33 @@
+[package]
+name = "crust-local-votor"
+version = "0.1.0"
+edition = "2024"
+publish = false
+license = "Apache-2.0"
+
+[dependencies]
+agave-logger = { version = "=4.5.2", features = ["agave-unstable-api"] }
+arc-swap = "1"
+log = "0.4"
+solana-commitment-config = "3"
+solana-core = { version = "=4.5.2", features = ["agave-unstable-api", "dev-context-only-utils"] }
+solana-ledger = { version = "=4.5.2", features = ["agave-unstable-api"] }
+solana-local-cluster = { version = "=4.5.2", features = ["agave-unstable-api"] }
+solana-net-utils = { version = "=4.5.2", features = ["agave-unstable-api"] }
+solana-signer = "4"
+solana-tpu-client-next = { version = "=4.5.2", features = ["agave-unstable-api", "dev-context-only-utils"] }
+
+[profile.release]
+opt-level = 1
+debug = 0
+incremental = false
+strip = true
+
+[workspace]
+
+# Agave's own patches, from its Cargo.toml at cc3309b573fc46ea7e5beece3bcfb2b455cf3599
+[patch.crates-io]
+blstrs = { git = "https://github.com/anza-xyz/blstrs", rev = "a1faffa3420bdaf4102425c43f00cdd815d4f145" }
+crossbeam-epoch = { git = "https://github.com/anza-xyz/crossbeam", rev = "5ee1c6ec671d94db14ed9238eb99e59a84555aad" }
+librocksdb-sys = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }
+rocksdb = { git = "https://github.com/anza-xyz/rust-rocksdb", rev = "4dba80dfe9434e595a971f5b2985ff9ba4fb31e7" }

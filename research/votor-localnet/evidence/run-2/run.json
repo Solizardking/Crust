@@ -1,0 +1,11 @@
+{
+ "exit_code": 0,
+ "devices": [
+  "lo"
+ ],
+ "seconds": 76.4,
+ "peak_mib": 1767,
+ "program_sha256": "bca2fd2cfddc304ad9a2a77410049519404334e0dd2777f881f1543cd6ed9d58",
+ "whole_log_sha256": "5e22e0ee1634ba8cd4a2a27c708c3271d43c54db6effc8b581a2677a25d0306d",
+ "whole_log_lines": 14463
+}
