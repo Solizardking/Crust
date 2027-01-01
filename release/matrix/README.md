@@ -12,6 +12,12 @@
 python3 release/matrix/matrix.py check      # recomputes each sha256 from git; fetches the drafts it needs
 ```
 
+Four short demos in a row, each from its exact commit, in under a minute. They only read, and use no wallet:
+
+```bash
+sh release/matrix/demo.sh /tmp/crust-demo
+```
+
 More about two of them: [the validator](validator.md) and [the two speedups](speedups/README.md).
 
 This page is written from `matrix.json`. Change that, then run `write`.
