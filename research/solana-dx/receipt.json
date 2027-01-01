@@ -1,0 +1,31 @@
+{
+  "schema": "crust-solana-dx/m0",
+  "base": "24d6d5b864a57b9c7d0886ad132be549dad73ea9",
+  "current_main_compiler_cli_blob_match": true,
+  "mode": "compile-only",
+  "generated_ts_smoke_pass": 4,
+  "existing_output_refused": true,
+  "formal_proof_run": false,
+  "vm_replay_run": false,
+  "cu_measured": false,
+  "blood_run": false,
+  "deployment": false,
+  "artifacts": {
+    "starter": {
+      "elf_bytes": 1744,
+      "elf_sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a"
+    },
+    "escrow": {
+      "elf_bytes": 4656,
+      "elf_sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1"
+    },
+    "swap": {
+      "elf_bytes": 2568,
+      "elf_sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f"
+    },
+    "lending": {
+      "elf_bytes": 2728,
+      "elf_sha256": "09b2e5082d79ee34d604ece878aacb05e312eb6c2dc3d03624c94b174f00b671"
+    }
+  }
+}

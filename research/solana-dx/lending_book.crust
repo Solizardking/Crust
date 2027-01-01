@@ -1,0 +1,41 @@
+// Fictional lending accounting only. No assets, price feeds, or token transfers.
+program lending_book;
+
+account Book {
+    owner: key,
+    supplied: u64,
+    borrowed: u64,
+    always borrowed <= supplied;
+    always owner == old(owner);
+}
+
+instruction open(book: new Book, owner: signer) {
+    book.owner = owner;
+}
+
+instruction supply(book: mut Book, owner: signer, amount: u64) {
+    require owner == book.owner;
+    require amount > 0;
+    book.supplied = book.supplied + amount;
+}
+
+instruction borrow(book: mut Book, owner: signer, amount: u64) {
+    require owner == book.owner;
+    require amount > 0;
+    require amount <= book.supplied - book.borrowed;
+    book.borrowed = book.borrowed + amount;
+}
+
+instruction repay(book: mut Book, owner: signer, amount: u64) {
+    require owner == book.owner;
+    require amount > 0;
+    require amount <= book.borrowed;
+    book.borrowed = book.borrowed - amount;
+}
+
+instruction withdraw(book: mut Book, owner: signer, amount: u64) {
+    require owner == book.owner;
+    require amount > 0;
+    require amount <= book.supplied - book.borrowed;
+    book.supplied = book.supplied - amount;
+}

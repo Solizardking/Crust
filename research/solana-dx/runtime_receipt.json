@@ -1,0 +1,93 @@
+{
+  "schema": "crust-dx/local-vm/v1",
+  "runtime": "LiteSVM solders 0.29.0",
+  "z3": "5.5.0.0",
+  "scope": "identical benign local test workloads; wrapper versus direct Crust only; no Anchor/Blood comparison, no live network, no signature verification",
+  "results": {
+    "starter": {
+      "elf_bytes": 1744,
+      "sha256": "2afa17716abdbae65e11837737a7a600998a3e5eb9177a9b37d283e5fcdcb02a",
+      "rules": 9,
+      "byte_identical": true,
+      "matched_steps": 2,
+      "cu_wrapper": [
+        217,
+        73
+      ],
+      "cu_direct": [
+        217,
+        73
+      ],
+      "steps": [
+        "open",
+        "spend"
+      ]
+    },
+    "escrow": {
+      "elf_bytes": 4656,
+      "sha256": "aacebb059cda6cd4d13a85b437a0293675965faa6c5ae3b7f3d311450a95a7f1",
+      "rules": 9,
+      "byte_identical": true,
+      "matched_steps": 2,
+      "cu_wrapper": [
+        1420,
+        135
+      ],
+      "cu_direct": [
+        1420,
+        135
+      ],
+      "steps": [
+        "open",
+        "release"
+      ]
+    },
+    "swap": {
+      "elf_bytes": 2568,
+      "sha256": "cd5eb684ff70a2aa3ef6029e91ed465a6b5325bfddcdb3a442a109f4850bd26f",
+      "rules": 5,
+      "byte_identical": true,
+      "matched_steps": 2,
+      "cu_wrapper": [
+        211,
+        172
+      ],
+      "cu_direct": [
+        211,
+        172
+      ],
+      "steps": [
+        "create",
+        "swap"
+      ]
+    },
+    "lending": {
+      "elf_bytes": 2728,
+      "sha256": "09b2e5082d79ee34d604ece878aacb05e312eb6c2dc3d03624c94b174f00b671",
+      "rules": 9,
+      "byte_identical": true,
+      "matched_steps": 5,
+      "cu_wrapper": [
+        203,
+        67,
+        88,
+        100,
+        118
+      ],
+      "cu_direct": [
+        203,
+        67,
+        88,
+        100,
+        118
+      ],
+      "steps": [
+        "open",
+        "supply",
+        "borrow",
+        "repay",
+        "withdraw"
+      ]
+    }
+  }
+}
