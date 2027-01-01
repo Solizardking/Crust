@@ -7,7 +7,7 @@ and uses no network, and a separate book of the money says what every number in 
 
 - 240 of the runs repeat a story in a second program file, to see that both files do the same.
 - **360 runs go all the way to a closed market.** The other 360 end with the market open, after the last liquidation or the last trade.
-- All of it was run by the author, on one machine. Nobody else has repeated it yet. Checking the hashes in this folder shows that the receipt is unchanged, not that it is right.
+- All of it was run by the author, on one machine. Nobody else has run it yet. GalleylaCryptoCurrancy [checked the recorded files, sums and limits](https://github.com/Solizardking/Crust/pull/1440#issuecomment-8283325766) of an earlier version, `ab5b0a36`, without running it. The split into runs, stories and closed markets comes from that review. Checking the hashes in this folder shows that the receipt is unchanged, not that it is right.
 
 | Story | Program file | Runs | Markets closed | Steps | Comparisons | Most compute units in one step | Most left by rounding, in millionths of a token |
 |---|---|---:|---:|---:|---:|---:|---:|
