@@ -48,7 +48,7 @@ Linux x86-64 or a Mac. You need Git, Python 3.12 or newer, and [Lean 4.36.0](htt
 as `lean` on your PATH. No wallet, no key, and no network after the install.
 
 ```bash
-git clone https://github.com/Solizardking/Crust.git crust-foundry
+git clone --branch claude/foundry https://github.com/Solizardking/Crust.git crust-foundry
 ```
 
 ```bash

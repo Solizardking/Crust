@@ -45,7 +45,9 @@ if (typeof document !== 'undefined') {
   const facts = (rows) => h('dl', {class: 'facts'}, rows.filter(Boolean).map(([k, ...v]) => h('div', {}, h('dt', {}, k), h('dd', {}, ...v))));
   const code = (text) => h('code', {}, text);
   const list = (items) => h('ul', {}, items.map((x) => h('li', {}, x)));
-  const save = (kit, file, text) => h('a', {class: 'btn small', href: `/foundry/evidence/${kit}/${file}`, download: file}, text);
+  /** An address that names the bytes. It works as long as this exact file is here, and never gives another one. */
+  const lasting = (kit, file) => `/foundry/sha256/${data.index.kits[kit].files[file].sha256}`;
+  const save = (kit, file, text) => h('a', {class: 'btn small', href: lasting(kit, file), download: file}, text);
 
   async function get(path) {
     const r = await fetch(path);
@@ -68,7 +70,7 @@ if (typeof document !== 'undefined') {
   }
   const json = (kit, file) => JSON.parse(text(data[kit][file]));
   const HASH = {same: ['Hash matches in your browser', 'ok'], different: ['Different bytes: do not use it', 'bad'], unknown: ['Your browser could not hash it', 'warn'], missing: ['The file is missing', 'bad']};
-  const hashRows = (kit, files) => facts(files.map((f) => [f, h('div', {class: 'state'}, chip(...HASH[hashes[kit][f]])), code(data.index.kits[kit].files[f].sha256)]));
+  const hashRows = (kit, files) => facts(files.map((f) => [f, h('div', {class: 'state'}, chip(...HASH[hashes[kit][f]])), h('a', {href: lasting(kit, f)}, code(data.index.kits[kit].files[f].sha256))]));
 
   const draw = {
     choose() {
@@ -114,7 +116,7 @@ if (typeof document !== 'undefined') {
       return [h('h2', {}, 'The same calls, three times'), h('p', {}, `${bank.calls.toLocaleString('en-US')} made-up calls ran in a Crust bank, in the bank of Agave 4.5.2, and through the Lean model. ${bank.taken} were accepted and ${bank.refused} refused.`),
         facts([[STEP_NAMES.model, stateChip(model.status), ` ${model.different} different`], [STEP_NAMES.agave, stateChip(agave.status), agave.status === 'checked' ? ` ${agave.accounts_compared.toLocaleString('en-US')} accounts compared, ${agave.different} different` : ` ${agave.why}`], ['Compared with Agave', agave.compared ?? '–'], ['Hash of all results', code(bank.facts_sha256)], [STEP_NAMES.second_person, stateChip(second.status), ` ${second.why ?? ''}`], ['Never seen in these calls', model.reasons_never_seen.join(', ') || 'nothing']]),
         h('h3', {}, 'Repeat it yourself'), h('p', {}, 'You need Python 3.12 or newer, and Lean 4.36.0 for the model. Without Lean or Agave, those steps say that they were not compared.'),
-        h('pre', {tabindex: '0', 'aria-label': 'Commands'}, 'git clone https://github.com/Solizardking/Crust.git\ncd Crust\npython3 -m venv .venv\n.venv/bin/pip install z3-solver==5.5.0 solders==0.29.0\n.venv/bin/python research/foundry/golden.py check evidence/foundry/pay_once'),
+        h('pre', {tabindex: '0', 'aria-label': 'Commands'}, 'git clone --branch claude/foundry https://github.com/Solizardking/Crust.git\ncd Crust\npython3 -m venv .venv\n.venv/bin/pip install z3-solver==5.5.0 solders==0.29.0\n.venv/bin/python research/foundry/golden.py check evidence/foundry/pay_once'),
         h('p', {class: 'fine'}, 'If the author runs it again, that is a repeat. Only another person on another machine makes it independent.'),
         h('h3', {}, 'Earlier attempts'), facts(data.index.attempts.map((a) => [`${a.n}. ${a.date}`, stateChip(a.status), ` ${a.says}`])), next('share', 'Next: the passport')];
     },
@@ -129,7 +131,7 @@ if (typeof document !== 'undefined') {
       return [h('h2', {}, 'The Proof Passport'), h('p', {}, 'A passport lists which files belong together. Its ID is the hash of the passport file, so a changed passport has another ID. It is a pointer to evidence, and not a proof by itself.'),
         h('div', {class: 'state'}, kit === 'crust402' ? chip(p.status, 'warn') : null, chip('Not audited', 'warn'), chip('No independent repeat yet', 'warn')),
         facts([['Passport ID', code(id)], ['Program', code(p.elf_sha256)], ['Receipt', code(p.foundry?.receipt_sha256 ?? p.receipt_sha256)], ['What it says', p.scope]]),
-        h('h3', {}, 'Every file'), hashRows(kit, files), h('div', {class: 'go'}, files.map((f) => save(kit, f, f))),
+        h('h3', {}, 'Every file'), h('p', {class: 'fine'}, 'Each hash is also a link to exactly this file. If the file ever changes, the old link finds nothing.'), hashRows(kit, files), h('div', {class: 'go'}, files.map((f) => save(kit, f, f))),
         h('h3', {}, 'Look up a passport'), h('div', {class: 'search'}, h('label', {for: 'pass'}, 'Passport ID'), search, answer),
         h('p', {class: 'fine'}, h('a', {href: 'https://crust.trade/proofs'}, 'All published passports'), ' · ', h('a', {href: 'https://crust.trade/evidence.html'}, 'Evidence'), ' · ', h('a', {href: 'https://benchmarks.crust.trade/'}, 'Benchmarks'), ' · ', h('a', {href: 'https://crust.trade/mcp-portal.html'}, 'Agent tools'))];
     },

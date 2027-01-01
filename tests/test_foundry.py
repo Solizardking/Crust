@@ -174,6 +174,15 @@ class PageTests(unittest.TestCase):
                 self.assertEqual((status, sha(body), len(body)), (200, said["sha256"], said["bytes"]), file)
             self.assertEqual(foundry.passport(row["passport_id"])["kit"], kit)
 
+    def test_an_address_by_hash_gives_that_file_or_nothing(self):
+        for kit in foundry.index()["kits"].values():
+            for row in kit["files"].values():
+                status, data, _ = foundry.respond(f"/foundry/sha256/{row['sha256']}", True)
+                self.assertEqual((status, sha256(data).hexdigest()), (200, row["sha256"]))
+                self.assertEqual(foundry.respond(f"/foundry/sha256/{row['sha256']}", False)[0], 401)
+        for wrong in ("0" * 64, "", "../receipt.json", "/foundry/evidence/pay_once/receipt.json"):
+            self.assertEqual(foundry.respond(f"/foundry/sha256/{wrong}", True)[0], 404)
+
     def test_an_unknown_id_has_no_evidence(self):
         for wrong in ("", "0" * 64, "pay_once", foundry.index()["kits"]["pay_once"]["passport_id"].upper(), None):
             self.assertIsNone(foundry.passport(wrong))

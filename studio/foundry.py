@@ -30,6 +30,12 @@ def files():
 
 
 @lru_cache(maxsize=1)
+def by_hash():
+    """The same files by their own hash: {SHA-256: (address, bytes)}. Such an address never means another file."""
+    return {_sha(data): (address, data) for address, data in files().items()}
+
+
+@lru_cache(maxsize=1)
 def index():
     """What there is. The hashes are worked out here, from the files that this server sends."""
     held, kits = files(), {}
@@ -58,6 +64,10 @@ def respond(path, signed_in):
         return 200, json.dumps(index(), ensure_ascii=True).encode(), TYPES[".json"]
     if path in files():
         return 200, files()[path], TYPES[Path(path).suffix]
+    wanted = path.removeprefix("/foundry/sha256/")
+    if wanted in by_hash():
+        address, data = by_hash()[wanted]
+        return 200, data, TYPES[Path(address).suffix]
     if path in FILES:
         return 200, FILES[path].read_bytes(), TYPES[FILES[path].suffix]
     return 404, b"Not found.\n", TYPES[".crust"]
