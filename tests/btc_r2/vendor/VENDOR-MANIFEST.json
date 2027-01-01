@@ -1,0 +1,35 @@
+{
+  "schema": "crust/btc-r2-vendor-manifest/v1",
+  "source_repo": "https://github.com/rust-bitcoin/rust-bitcoin",
+  "pinned_revision": "8f7d59aeb2d8765d84d76d90d9903ecc659eaf5e",
+  "license": "CC0-1.0",
+  "crates": [
+    "bitcoin-internals",
+    "bitcoin-consensus-encoding"
+  ],
+  "note": "src/ trees and internals/build.rs are byte-identical to the pinned revision; paths mirror upstream relative paths. SHA-256 below are over raw file bytes.",
+  "files": {
+    "LICENSE": "7179683e8000e6bdc9bbc60d85edf0a4ac8e76f951857f54fcb775d5886f1309",
+    "consensus_encoding/src/compact_size.rs": "bdb8f32111ba0d0d2d5f3fe67256ff86897e79b810ca3e2200a75e6ac6a45265",
+    "consensus_encoding/src/decode/decoders.rs": "95f05beb758f1264c549a59274ceab66a5355b241b12ba77753b4b20134b0016",
+    "consensus_encoding/src/decode/mod.rs": "5cbd46c3b500cd9ce70787a1d06c998da6f909324a2aed3cb2899ce9f01658d6",
+    "consensus_encoding/src/encode/encoders.rs": "b6dcb16a70ef5726294eb08cf408c58c1d41471e4ddb3af466f13e363e9f1bba",
+    "consensus_encoding/src/encode/iter.rs": "45d1311e2a31d1953386bafe5e3057b9fa5f02cb1a3354bad6b161ee331fd7a7",
+    "consensus_encoding/src/encode/mod.rs": "8cab9841a2757c3731739b08d4f375a8dd09b777b354199dee9c95ce1c1fcfc6",
+    "consensus_encoding/src/error.rs": "abf9e0d748dea80c166a397fa22e0375791135a360c0a11d41c15f5ddc8c5fc0",
+    "consensus_encoding/src/lib.rs": "079edfe5d0ff967421ef6e7371c50654d18860f178ffb5799e080d118315113b",
+    "consensus_encoding/src/serde_as_consensus.rs": "2be86ce4a74a900e6c5b02a6945f8cd8e2763fb701b548c779eb60725b63987a",
+    "internals/build.rs": "b1acc4622589aa520be9c25b420e488237a3b3ce6be85da5a2571bce3cfc9ac2",
+    "internals/src/array.rs": "fd351260d6dae6365a8629cee3ff110b9c8ca8bfc0ba2d0c40c15e51cc513903",
+    "internals/src/array_vec.rs": "b509fb696357e09fbeeb4354f12eea1b75e8f99cf3449c1f50c1100ca31b1d78",
+    "internals/src/const_casts.rs": "27bdd4d63a45d55db45ae565e4e7e5c934b0597996333f38c025f3b0c3e25e57",
+    "internals/src/error/input_string.rs": "50572cf468f67672148d35040e907d6f8677a0d9d51ca251eba6fc4be0e495d8",
+    "internals/src/error/mod.rs": "4ab628fbb9249f08d352ca793951f0131241e054a9c3ef8e80516ddb278ea93e",
+    "internals/src/error/parse_error.rs": "554d35289fc97f3c25cb49ade055c4ed6c6291d7827fd3ba932b828bef041f28",
+    "internals/src/lib.rs": "6ba8cdf81eae72dbf013ba995d9bcce194ac0ac5e1895b03686ce67be079ebba",
+    "internals/src/script.rs": "6d07150c0c845225963c4bdfbd91e37452c4d29843df4588be95ec341071c9dc",
+    "internals/src/serde.rs": "aa79c0639061511a8577171b59e83a3f7bfa2a11532fca9cef45b2ac0bcf9f9a",
+    "internals/src/slice.rs": "1b6754a781f64f8a0240def89ef2ea2a1f672ec6cb39ccb457cffd2781cd9ab9",
+    "internals/src/u256.rs": "286cb93e66bd0f48dfb9e3d757b9f97676a37f9cf9ad848b0812bb79ae9a0210"
+  }
+}
