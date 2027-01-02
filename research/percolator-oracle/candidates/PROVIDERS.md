@@ -36,8 +36,8 @@ Looked up on January 1, 2027. Most of these pages could not be opened from here,
 | Step | State |
 |---|---|
 | One hour, two free accounts, one server | done |
-| [24 hours](day/README.md), the same two accounts, one server | running until January 2, 16:00 UTC |
-| 24 hours from a [second server](day/plan-second.json) | planned for January 1, 16:30 UTC |
+| [24 hours](day/README.md), the same two accounts, one server | not finished: our machine restarted. **Running again on the owner's Mac until January 2, 19:07:56 UTC**, with its own plan |
+| 24 hours from a [second server](day/plan-second.json) | not finished, for the same reason |
 | Written answers about rights | the owner |
 | A key, or a subscription | the owner, after the answers |
 | 24 hours with the new source, reading only | after that |

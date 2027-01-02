@@ -1,0 +1,184 @@
+{
+ "schema": "crust/price-providers/v1",
+ "looked up": "2027-01-01",
+ "pages opened": 0,
+ "providers": {
+  "pyth": {
+   "free account on Solana today": {
+    "known": true,
+    "value": "yes, one",
+    "how": "measured",
+    "source": "../reading.json"
+   },
+   "fresh in the first hour": {
+    "known": true,
+    "value": "132 of 240 reads",
+    "how": "measured",
+    "source": "../receipt.json"
+   },
+   "stated speed": {
+    "known": true,
+    "value": "1 second in the cheapest plan",
+    "how": "search",
+    "source": "https://www.pyth.network/blog/the-pyth-core-upgrade"
+   },
+   "price": {
+    "known": true,
+    "value": "from $500 a month, Pro from $2,500",
+    "how": "search",
+    "source": "https://www.pyth.network/pricing"
+   },
+   "right to use": {
+    "known": true,
+    "value": "$500 plan: may be displayed, may not be passed on. Pro: limited",
+    "how": "search",
+    "source": "https://www.pyth.network/pricing"
+   },
+   "checkable on Solana": {
+    "known": true,
+    "value": "yes",
+    "how": "search",
+    "source": "https://docs.pyth.network/price-feeds/pro/integrate-as-consumer/svm"
+   },
+   "documented availability": {
+    "known": false,
+    "how": "none found"
+   }
+  },
+  "chainlink": {
+   "free account on Solana today": {
+    "known": true,
+    "value": "yes, one",
+    "how": "measured",
+    "source": "../reading.json"
+   },
+   "fresh in the first hour": {
+    "known": true,
+    "value": "36 of 240 reads",
+    "how": "measured",
+    "source": "../receipt.json"
+   },
+   "stated speed": {
+    "known": false,
+    "how": "none found"
+   },
+   "price": {
+    "known": false,
+    "how": "none found"
+   },
+   "right to use": {
+    "known": false,
+    "how": "none found"
+   },
+   "checkable on Solana": {
+    "known": true,
+    "value": "yes",
+    "how": "search",
+    "source": "https://docs.chain.link/data-streams/tutorials/solana-onchain-report-verification"
+   },
+   "documented availability": {
+    "known": false,
+    "how": "none found"
+   }
+  },
+  "switchboard": {
+   "free account on Solana today": {
+    "known": false,
+    "how": "none found"
+   },
+   "fresh in the first hour": {
+    "known": false,
+    "how": "none found"
+   },
+   "stated speed": {
+    "known": true,
+    "value": "10 seconds free, 450 ms in Pro, from its page for Sui",
+    "how": "search",
+    "source": "https://docs.switchboard.xyz/docs-by-chain/sui/surge"
+   },
+   "price": {
+    "known": true,
+    "value": "2 feeds free, Pro about $3,000 a month in their token",
+    "how": "search",
+    "source": "https://docs.switchboard.xyz/ai-agents-llms/surge-subscription-guide"
+   },
+   "right to use": {
+    "known": false,
+    "how": "none found"
+   },
+   "checkable on Solana": {
+    "known": true,
+    "value": "yes",
+    "how": "search",
+    "source": "https://docs.rs/switchboard-on-demand"
+   },
+   "documented availability": {
+    "known": false,
+    "how": "none found"
+   }
+  },
+  "redstone": {
+   "free account on Solana today": {
+    "known": false,
+    "how": "none found"
+   },
+   "fresh in the first hour": {
+    "known": false,
+    "how": "none found"
+   },
+   "stated speed": {
+    "known": false,
+    "how": "none found"
+   },
+   "price": {
+    "known": false,
+    "how": "none found"
+   },
+   "right to use": {
+    "known": false,
+    "how": "none found"
+   },
+   "checkable on Solana": {
+    "known": false,
+    "how": "none found"
+   },
+   "documented availability": {
+    "known": false,
+    "how": "none found"
+   }
+  },
+  "stork": {
+   "free account on Solana today": {
+    "known": false,
+    "how": "none found"
+   },
+   "fresh in the first hour": {
+    "known": false,
+    "how": "none found"
+   },
+   "stated speed": {
+    "known": false,
+    "how": "none found"
+   },
+   "price": {
+    "known": false,
+    "how": "none found"
+   },
+   "right to use": {
+    "known": false,
+    "how": "none found"
+   },
+   "checkable on Solana": {
+    "known": true,
+    "value": "yes, by the name of its crate",
+    "how": "search",
+    "source": "https://docs.rs/stork-solana-sdk"
+   },
+   "documented availability": {
+    "known": false,
+    "how": "none found"
+   }
+  }
+ },
+ "recommendation": "none until the 24 hours are complete and reviewed, and the rights are answered in writing"
+}

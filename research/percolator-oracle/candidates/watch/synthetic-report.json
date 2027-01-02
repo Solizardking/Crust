@@ -1,0 +1,2052 @@
+{
+ "schema": "crust/price-watch/v1",
+ "plan_sha256": "b971b4080480303f590c5d9af676bc8ce424392011e5bbd8d9b58c3d98bdb4de",
+ "log_sha256": "59cdea4b80485b9fabc0731d3253610d19b3664c1413dad91e8eb945dc7f6dc3",
+ "network": "5eykt4UsFv8P8NJdTREpY1vzqKqZKvdpKuc147dw2N9d",
+ "server": "SYNTHETIC, no server",
+ "began_unix": 2000000000,
+ "every_seconds": 15,
+ "as_of_unix": 2000014386,
+ "complete": true,
+ "result": "THE TIME IS OVER, NOT REVIEWED",
+ "rules": {
+  "most_age_seconds": 30,
+  "most_apart_bps": 50,
+  "sources_needed": 2
+ },
+ "all": {
+  "planned": 960,
+  "due": 960,
+  "made": 899,
+  "answered": 895,
+  "states": {
+   "two fresh prices that agree": 411,
+   "two fresh prices, too far apart": 6,
+   "only pyth fresh": 439,
+   "only chainlink fresh": 19,
+   "no fresh price": 20,
+   "no answer": 4,
+   "not made": 61,
+   "not due yet": 0
+  },
+  "percent of due": {
+   "answered": 93.2,
+   "pyth fresh": 89.2,
+   "chainlink fresh": 45.4,
+   "two fresh prices that agree": 42.8
+  }
+ },
+ "windows": [
+  {
+   "from_unix": 2000000000,
+   "planned": 240,
+   "due": 240,
+   "made": 200,
+   "answered": 198,
+   "states": {
+    "two fresh prices that agree": 100,
+    "two fresh prices, too far apart": 0,
+    "only pyth fresh": 98,
+    "only chainlink fresh": 0,
+    "no fresh price": 0,
+    "no answer": 2,
+    "not made": 40,
+    "not due yet": 0
+   },
+   "percent of due": {
+    "answered": 82.5,
+    "pyth fresh": 82.5,
+    "chainlink fresh": 41.7,
+    "two fresh prices that agree": 41.7
+   }
+  },
+  {
+   "from_unix": 2000003600,
+   "planned": 240,
+   "due": 240,
+   "made": 220,
+   "answered": 219,
+   "states": {
+    "two fresh prices that agree": 89,
+    "two fresh prices, too far apart": 0,
+    "only pyth fresh": 91,
+    "only chainlink fresh": 19,
+    "no fresh price": 20,
+    "no answer": 1,
+    "not made": 20,
+    "not due yet": 0
+   },
+   "percent of due": {
+    "answered": 91.2,
+    "pyth fresh": 75.0,
+    "chainlink fresh": 45.0,
+    "two fresh prices that agree": 37.1
+   }
+  },
+  {
+   "from_unix": 2000007200,
+   "planned": 240,
+   "due": 240,
+   "made": 239,
+   "answered": 238,
+   "states": {
+    "two fresh prices that agree": 108,
+    "two fresh prices, too far apart": 0,
+    "only pyth fresh": 130,
+    "only chainlink fresh": 0,
+    "no fresh price": 0,
+    "no answer": 1,
+    "not made": 1,
+    "not due yet": 0
+   },
+   "percent of due": {
+    "answered": 99.2,
+    "pyth fresh": 99.2,
+    "chainlink fresh": 45.0,
+    "two fresh prices that agree": 45.0
+   }
+  },
+  {
+   "from_unix": 2000010800,
+   "planned": 240,
+   "due": 240,
+   "made": 240,
+   "answered": 240,
+   "states": {
+    "two fresh prices that agree": 114,
+    "two fresh prices, too far apart": 6,
+    "only pyth fresh": 120,
+    "only chainlink fresh": 0,
+    "no fresh price": 0,
+    "no answer": 0,
+    "not made": 0,
+    "not due yet": 0
+   },
+   "percent of due": {
+    "answered": 100.0,
+    "pyth fresh": 100.0,
+    "chainlink fresh": 50.0,
+    "two fresh prices that agree": 47.5
+   }
+  }
+ ],
+ "gaps": {
+  "count": 206,
+  "longest_seconds": 930,
+  "list": [
+   {
+    "first": 2,
+    "last": 3,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 6,
+    "last": 7,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 10,
+    "last": 11,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 14,
+    "last": 15,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 18,
+    "last": 19,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 22,
+    "last": 23,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 26,
+    "last": 27,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 30,
+    "last": 31,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 34,
+    "last": 35,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 38,
+    "last": 39,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 42,
+    "last": 43,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 46,
+    "last": 47,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 50,
+    "last": 51,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "no answer": 2
+    }
+   },
+   {
+    "first": 54,
+    "last": 55,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 58,
+    "last": 59,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 62,
+    "last": 63,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 66,
+    "last": 67,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 70,
+    "last": 71,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 74,
+    "last": 75,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 78,
+    "last": 79,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 82,
+    "last": 83,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 86,
+    "last": 87,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 90,
+    "last": 91,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 94,
+    "last": 95,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 98,
+    "last": 99,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 102,
+    "last": 103,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 106,
+    "last": 107,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 110,
+    "last": 111,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 114,
+    "last": 115,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 118,
+    "last": 119,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 122,
+    "last": 123,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 126,
+    "last": 127,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 130,
+    "last": 131,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 134,
+    "last": 135,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 138,
+    "last": 139,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 142,
+    "last": 143,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 146,
+    "last": 147,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 150,
+    "last": 151,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 154,
+    "last": 155,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 158,
+    "last": 159,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 162,
+    "last": 163,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 166,
+    "last": 167,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 170,
+    "last": 171,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 174,
+    "last": 175,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 178,
+    "last": 179,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 182,
+    "last": 183,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 186,
+    "last": 187,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 190,
+    "last": 191,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 194,
+    "last": 195,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 198,
+    "last": 259,
+    "seconds": 930,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2,
+     "not made": 60
+    }
+   },
+   {
+    "first": 262,
+    "last": 263,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 266,
+    "last": 267,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 270,
+    "last": 271,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 274,
+    "last": 275,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 278,
+    "last": 279,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 282,
+    "last": 283,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 286,
+    "last": 287,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 290,
+    "last": 291,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 294,
+    "last": 295,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 298,
+    "last": 299,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 301,
+    "last": 339,
+    "seconds": 585,
+    "still open": false,
+    "states": {
+     "only chainlink fresh": 19,
+     "no fresh price": 20
+    }
+   },
+   {
+    "first": 342,
+    "last": 343,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 346,
+    "last": 347,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 350,
+    "last": 351,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 354,
+    "last": 355,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 358,
+    "last": 359,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 362,
+    "last": 363,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 366,
+    "last": 367,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 370,
+    "last": 371,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 374,
+    "last": 375,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 378,
+    "last": 379,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 382,
+    "last": 383,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 386,
+    "last": 387,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 390,
+    "last": 391,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 394,
+    "last": 395,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 398,
+    "last": 403,
+    "seconds": 90,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 5,
+     "no answer": 1
+    }
+   },
+   {
+    "first": 406,
+    "last": 407,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 410,
+    "last": 411,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 414,
+    "last": 415,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 418,
+    "last": 419,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 422,
+    "last": 423,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 426,
+    "last": 427,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 430,
+    "last": 431,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 434,
+    "last": 435,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 438,
+    "last": 439,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 442,
+    "last": 443,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 446,
+    "last": 447,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 450,
+    "last": 451,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 454,
+    "last": 455,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 458,
+    "last": 459,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 462,
+    "last": 463,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 466,
+    "last": 467,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 470,
+    "last": 471,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 474,
+    "last": 475,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 478,
+    "last": 479,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 482,
+    "last": 483,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 486,
+    "last": 487,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 490,
+    "last": 491,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 494,
+    "last": 495,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 498,
+    "last": 519,
+    "seconds": 330,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 22
+    }
+   },
+   {
+    "first": 522,
+    "last": 523,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 526,
+    "last": 527,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 530,
+    "last": 531,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 534,
+    "last": 535,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 538,
+    "last": 539,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 542,
+    "last": 543,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 546,
+    "last": 547,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 550,
+    "last": 551,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 554,
+    "last": 555,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 558,
+    "last": 559,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 562,
+    "last": 563,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 566,
+    "last": 567,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 570,
+    "last": 571,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 574,
+    "last": 575,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 578,
+    "last": 579,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 582,
+    "last": 583,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 586,
+    "last": 587,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 590,
+    "last": 591,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 594,
+    "last": 595,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 598,
+    "last": 599,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 602,
+    "last": 603,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 606,
+    "last": 607,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 610,
+    "last": 611,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 1,
+     "not made": 1
+    }
+   },
+   {
+    "first": 614,
+    "last": 615,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 618,
+    "last": 619,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 622,
+    "last": 623,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 626,
+    "last": 627,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 630,
+    "last": 631,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 634,
+    "last": 635,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 638,
+    "last": 639,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 642,
+    "last": 643,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 646,
+    "last": 647,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 650,
+    "last": 651,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 654,
+    "last": 655,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 658,
+    "last": 659,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 662,
+    "last": 663,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 666,
+    "last": 667,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 670,
+    "last": 671,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 674,
+    "last": 675,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 678,
+    "last": 679,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 682,
+    "last": 683,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 686,
+    "last": 687,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 690,
+    "last": 691,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 694,
+    "last": 695,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 698,
+    "last": 703,
+    "seconds": 90,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 5,
+     "no answer": 1
+    }
+   },
+   {
+    "first": 706,
+    "last": 707,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 710,
+    "last": 711,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 714,
+    "last": 715,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 718,
+    "last": 719,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 722,
+    "last": 723,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 726,
+    "last": 727,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 730,
+    "last": 731,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 734,
+    "last": 735,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 738,
+    "last": 739,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 742,
+    "last": 743,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 746,
+    "last": 747,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 750,
+    "last": 751,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 754,
+    "last": 755,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 758,
+    "last": 759,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 762,
+    "last": 763,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 766,
+    "last": 767,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 770,
+    "last": 771,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 774,
+    "last": 775,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 778,
+    "last": 779,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 782,
+    "last": 783,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 786,
+    "last": 787,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 790,
+    "last": 791,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 794,
+    "last": 795,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 798,
+    "last": 811,
+    "seconds": 210,
+    "still open": false,
+    "states": {
+     "two fresh prices, too far apart": 6,
+     "only pyth fresh": 8
+    }
+   },
+   {
+    "first": 814,
+    "last": 815,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 818,
+    "last": 819,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 822,
+    "last": 823,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 826,
+    "last": 827,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 830,
+    "last": 831,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 834,
+    "last": 835,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 838,
+    "last": 839,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 842,
+    "last": 843,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 846,
+    "last": 847,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 850,
+    "last": 851,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 854,
+    "last": 855,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 858,
+    "last": 859,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 862,
+    "last": 863,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 866,
+    "last": 867,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 870,
+    "last": 871,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 874,
+    "last": 875,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 878,
+    "last": 879,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 882,
+    "last": 883,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 886,
+    "last": 887,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 890,
+    "last": 891,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 894,
+    "last": 895,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 898,
+    "last": 899,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 902,
+    "last": 903,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 906,
+    "last": 907,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 910,
+    "last": 911,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 914,
+    "last": 915,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 918,
+    "last": 919,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 922,
+    "last": 923,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 926,
+    "last": 927,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 930,
+    "last": 931,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 934,
+    "last": 935,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 938,
+    "last": 939,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 942,
+    "last": 943,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 946,
+    "last": 947,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 950,
+    "last": 951,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 954,
+    "last": 955,
+    "seconds": 30,
+    "still open": false,
+    "states": {
+     "only pyth fresh": 2
+    }
+   },
+   {
+    "first": 958,
+    "last": 959,
+    "seconds": 30,
+    "still open": true,
+    "states": {
+     "only pyth fresh": 2
+    }
+   }
+  ]
+ },
+ "missed": {
+  "reads": 61,
+  "list": [
+   {
+    "first": 200,
+    "last": 259,
+    "reads": 60,
+    "why": "the watch was started again after it"
+   },
+   {
+    "first": 610,
+    "last": 610,
+    "reads": 1,
+    "why": "the watch was started again after it"
+   }
+  ]
+ },
+ "no_answer": {
+  "OSError": 3,
+  "TimeoutError": 1
+ },
+ "starts": 3,
+ "marks": 17,
+ "last_mark": {
+  "mark": "end",
+  "after": 959,
+  "at": 2000014386,
+  "plan": "b971b4080480303f590c5d9af676bc8ce424392011e5bbd8d9b58c3d98bdb4de",
+  "sha256": "27d7e3e7743db2ca3b1d7b96e00ead897df3702e9ca281b271bbfc6c8327e614"
+ },
+ "apart_bps_when_both_fresh": {
+  "values": 417,
+  "half": 0.19,
+  "95%": 13.37,
+  "most": 214.25,
+  "over the limit": 6
+ },
+ "confidence_bps": {
+  "pyth": {
+   "values": 895,
+   "half": 3.0,
+   "95%": 3.0,
+   "most": 3.0
+  },
+  "chainlink": "this source states none"
+ },
+ "what this does not show": [
+  "that the server told the truth: one server was asked, and its bytes are believed",
+  "that a provider signed it: no signature was checked",
+  "that a block with it was final",
+  "that a program would have received the price in time: this is what an account said, and no delivery"
+ ],
+ "market_may_open": false
+}
