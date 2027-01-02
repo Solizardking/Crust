@@ -1,0 +1,46 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "$id": "crust/proof-passport-source-bound/draft-1",
+ "title": "A proof passport that names its commit, its claim and who has checked it",
+ "description": "Draft. It adds fields to crust/proof-passport/draft-1 and changes none. A reader of draft-1 can ignore the new ones. The ID is the SHA-256 of the file.",
+ "type": "object",
+ "additionalProperties": false,
+ "required": ["schema", "extension", "kind", "source_sha256", "elf_sha256", "elf_bytes", "receipt_sha256", "recorded_toolchain", "recorded_network", "independent_replay", "proof_verified_by_passport", "security_review", "scope", "source", "proof_source_sha256", "theorems", "assumptions", "axioms", "checks_recorded_by_the_author", "replay_recorded_by_the_author", "not_covered"],
+ "$defs": {
+  "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+  "git": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+  "words": {"type": "string", "minLength": 1}
+ },
+ "properties": {
+  "schema": {"const": "crust/proof-passport/draft-1"},
+  "extension": {"const": "crust/proof-passport-source-bound/draft-1"},
+  "kind": {"$ref": "#/$defs/words"},
+  "source_sha256": {"$ref": "#/$defs/sha256"},
+  "elf_sha256": {"$ref": "#/$defs/sha256"},
+  "elf_bytes": {"type": "integer", "minimum": 1},
+  "receipt_sha256": {"$ref": "#/$defs/sha256"},
+  "recorded_toolchain": {"type": "object", "additionalProperties": {"type": "string"}, "required": ["lean", "crust", "compiler_sha256", "z3"]},
+  "recorded_network": {"const": "NOT RUN"},
+  "independent_replay": {"description": "Stays not_run in this file for ever. A review is a separate record that names this passport's ID.", "const": "not_run"},
+  "proof_verified_by_passport": {"const": false},
+  "security_review": {"const": "NOT AUDITED"},
+  "scope": {"$ref": "#/$defs/words"},
+  "source": {
+   "type": "object", "additionalProperties": false, "required": ["repository", "commit", "folder", "git_tree"],
+   "properties": {"repository": {"const": "https://github.com/Solizardking/Crust"}, "commit": {"$ref": "#/$defs/git"}, "folder": {"type": "string", "pattern": "^research/percolator-oracle/m[0-9]+$"}, "git_tree": {"$ref": "#/$defs/git"}}
+  },
+  "proof_source_sha256": {"description": "The Lean file. A statement uses definitions, and they are in that file.", "$ref": "#/$defs/sha256"},
+  "theorems": {
+   "type": "array", "minItems": 1,
+   "items": {"type": "object", "additionalProperties": false, "required": ["name", "statement"], "properties": {"name": {"$ref": "#/$defs/words"}, "statement": {"$ref": "#/$defs/words"}}}
+  },
+  "assumptions": {"$ref": "#/$defs/words"},
+  "axioms": {"type": "array", "uniqueItems": true, "items": {"enum": ["Classical.choice", "Quot.sound", "propext"]}},
+  "checks_recorded_by_the_author": {"description": "One state for each tool. not_run is never read as accepted.", "type": "object", "additionalProperties": {"enum": ["accepted", "proved", "not_run", "REFUSED"]}},
+  "replay_recorded_by_the_author": {
+   "type": "object", "additionalProperties": false, "required": ["receipt_sha256", "vm", "calls", "different"],
+   "properties": {"receipt_sha256": {"$ref": "#/$defs/sha256"}, "vm": {"$ref": "#/$defs/words"}, "calls": {"type": "integer", "minimum": 1}, "different": {"const": 0}}
+  },
+  "not_covered": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/words"}}
+ }
+}

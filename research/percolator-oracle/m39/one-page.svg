@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1240 760" role="img" aria-labelledby="t d" font-family="Inter,Segoe UI,Helvetica,Arial,sans-serif">
+<title id="t">M39 on one page: source, bytes, proof, replay, passport</title>
+<desc id="d">Five steps from the source to the passport. Everything was made and checked by the author. 2025 calls, 0 different. Nobody else has checked it yet, and it says nothing about Percolator's own program.</desc>
+<rect width="1240" height="760" fill="#000"/>
+<text x="40" y="66" font-size="32" font-weight="700" fill="#f4efe9">One small settlement, from its source to its passport</text>
+<text x="40" y="100" font-size="17" font-weight="400" fill="#b3aaa1">got = size × (to − from) ÷ 10²¹, rounded down, for every size and every two indexes of 64 bits. Made-up numbers, no money, no market.</text>
+<rect x="40" y="140" width="216" height="290" rx="14" fill="#0e0b09" stroke="#3a322b" stroke-width="1"/>
+<text x="58" y="174" font-size="17" font-weight="700" fill="#f4efe9">1  Source</text>
+<text x="58" y="212" font-size="15" font-weight="400" fill="#b3aaa1">settle_wide.crust</text><text x="58" y="235" font-size="15" font-weight="400" fill="#b3aaa1">one instruction,</text><text x="58" y="258" font-size="15" font-weight="400" fill="#b3aaa1">full 64-bit numbers,</text><text x="58" y="281" font-size="15" font-weight="400" fill="#b3aaa1">products of 128 bits</text><text x="58" y="304" font-size="15" font-weight="400" fill="#b3aaa1"></text><text x="58" y="327" font-size="15" font-weight="400" fill="#b3aaa1">sha256 51d31c076aab…</text>
+<line x1="58" y1="384" x2="238" y2="384" stroke="#3a322b"/>
+<text x="58" y="411" font-size="14" font-weight="600" fill="#ff7a33">made by us</text>
+<path d="M259 285 l10 0 m-5 -5 l5 5 l-5 5" stroke="#f4efe9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="276" y="140" width="216" height="290" rx="14" fill="#0e0b09" stroke="#3a322b" stroke-width="1"/>
+<text x="294" y="174" font-size="17" font-weight="700" fill="#f4efe9">2  Bytes</text>
+<text x="294" y="212" font-size="15" font-weight="400" fill="#b3aaa1">settle_wide.so</text><text x="294" y="235" font-size="15" font-weight="400" fill="#b3aaa1">1,784 bytes</text><text x="294" y="258" font-size="15" font-weight="400" fill="#b3aaa1">208 instructions</text><text x="294" y="281" font-size="15" font-weight="400" fill="#b3aaa1"></text><text x="294" y="304" font-size="15" font-weight="400" fill="#b3aaa1"></text><text x="294" y="327" font-size="15" font-weight="400" fill="#b3aaa1">sha256 5ef67c1bbbb7…</text>
+<line x1="294" y1="384" x2="474" y2="384" stroke="#3a322b"/>
+<text x="294" y="411" font-size="14" font-weight="600" fill="#ff7a33">the same on each build</text>
+<path d="M495 285 l10 0 m-5 -5 l5 5 l-5 5" stroke="#f4efe9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="512" y="140" width="216" height="290" rx="14" fill="#0e0b09" stroke="#ff7a33" stroke-width="2"/>
+<text x="530" y="174" font-size="17" font-weight="700" fill="#f4efe9">3  Scoped proof</text>
+<text x="530" y="212" font-size="15" font-weight="400" fill="#b3aaa1">11 theorems in Lean</text><text x="530" y="235" font-size="15" font-weight="400" fill="#b3aaa1">4 of 4 Lean checkers</text><text x="530" y="258" font-size="15" font-weight="400" fill="#b3aaa1">accept them,</text><text x="530" y="281" font-size="15" font-weight="400" fill="#b3aaa1">and Crust&#x27;s checker too</text><text x="530" y="304" font-size="15" font-weight="400" fill="#b3aaa1">13 of 13 mistakes</text><text x="530" y="327" font-size="15" font-weight="400" fill="#b3aaa1">are refused</text>
+<line x1="530" y1="384" x2="710" y2="384" stroke="#3a322b"/>
+<text x="530" y="411" font-size="14" font-weight="600" fill="#ff7a33">checked by the author</text>
+<path d="M731 285 l10 0 m-5 -5 l5 5 l-5 5" stroke="#f4efe9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="748" y="140" width="216" height="290" rx="14" fill="#0e0b09" stroke="#3a322b" stroke-width="1"/>
+<text x="766" y="174" font-size="17" font-weight="700" fill="#f4efe9">4  Local replay</text>
+<text x="766" y="212" font-size="15" font-weight="400" fill="#b3aaa1">2,025 calls in a</text><text x="766" y="235" font-size="15" font-weight="400" fill="#b3aaa1">local virtual machine</text><text x="766" y="258" font-size="15" font-weight="400" fill="#b3aaa1">0 different</text><text x="766" y="281" font-size="15" font-weight="400" fill="#b3aaa1">27 to 120 compute units</text><text x="766" y="304" font-size="15" font-weight="400" fill="#b3aaa1"></text><text x="766" y="327" font-size="15" font-weight="400" fill="#b3aaa1">no network</text>
+<line x1="766" y1="384" x2="946" y2="384" stroke="#3a322b"/>
+<text x="766" y="411" font-size="14" font-weight="600" fill="#ff7a33">run by the author</text>
+<path d="M967 285 l10 0 m-5 -5 l5 5 l-5 5" stroke="#f4efe9" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="984" y="140" width="216" height="290" rx="14" fill="#0e0b09" stroke="#3a322b" stroke-width="1"/>
+<text x="1002" y="174" font-size="17" font-weight="700" fill="#f4efe9">5  Passport</text>
+<text x="1002" y="212" font-size="15" font-weight="400" fill="#b3aaa1">names the commit,</text><text x="1002" y="235" font-size="15" font-weight="400" fill="#b3aaa1">the source, the bytes,</text><text x="1002" y="258" font-size="15" font-weight="400" fill="#b3aaa1">each statement and</text><text x="1002" y="281" font-size="15" font-weight="400" fill="#b3aaa1">what it rests on</text><text x="1002" y="304" font-size="15" font-weight="400" fill="#b3aaa1"></text><text x="1002" y="327" font-size="15" font-weight="400" fill="#b3aaa1">proves nothing itself</text>
+<line x1="1002" y1="384" x2="1182" y2="384" stroke="#3a322b"/>
+<text x="1002" y="411" font-size="14" font-weight="600" fill="#b28aff">waits for a reviewer</text>
+<rect x="40" y="470" width="360" height="200" rx="14" fill="#0e0b09" stroke="#3a322b"/><rect x="40" y="490" width="4" height="34" fill="#14f195"/>
+<text x="62" y="514" font-size="18" font-weight="700" fill="#f4efe9">What it proves</text><text x="62" y="550" font-size="15" font-weight="400" fill="#b3aaa1">These bytes put the right rounded number</text><text x="62" y="573" font-size="15" font-weight="400" fill="#b3aaa1">in the account, with its sign. Nothing</text><text x="62" y="596" font-size="15" font-weight="400" fill="#b3aaa1">overflows, and nothing else is changed.</text><text x="62" y="619" font-size="15" font-weight="400" fill="#b3aaa1">Upstream states the same formula for its</text><text x="62" y="642" font-size="15" font-weight="400" fill="#b3aaa1">wide settlement. Here it has 64 bits.</text>
+<rect x="440" y="470" width="360" height="200" rx="14" fill="#0e0b09" stroke="#3a322b"/><rect x="440" y="490" width="4" height="34" fill="#ff7a33"/>
+<text x="462" y="514" font-size="18" font-weight="700" fill="#f4efe9">What it does not prove</text><text x="462" y="550" font-size="15" font-weight="400" fill="#b3aaa1">Anything about Percolator&#x27;s own program.</text><text x="462" y="573" font-size="15" font-weight="400" fill="#b3aaa1">Funding, a position that stays in the account,</text><text x="462" y="596" font-size="15" font-weight="400" fill="#b3aaa1">fees, losses too large to pay, several assets.</text><text x="462" y="619" font-size="15" font-weight="400" fill="#b3aaa1">Who may call, a price, or a market.</text><text x="462" y="642" font-size="15" font-weight="400" fill="#b3aaa1">A real market stays NO-GO.</text>
+<rect x="840" y="470" width="360" height="200" rx="14" fill="#0e0b09" stroke="#3a322b"/><rect x="840" y="490" width="4" height="34" fill="#b28aff"/>
+<text x="862" y="514" font-size="18" font-weight="700" fill="#f4efe9">Who has checked it</text><text x="862" y="550" font-size="15" font-weight="400" fill="#b3aaa1">The author, on Linux x86-64.</text><text x="862" y="573" font-size="15" font-weight="400" fill="#b3aaa1">M38, again from a new clone:</text><text x="862" y="596" font-size="15" font-weight="400" fill="#b3aaa1">the same, 3,000 more calls, same author.</text><text x="862" y="619" font-size="15" font-weight="400" fill="#b3aaa1">Another person: NOT RUN</text><text x="862" y="642" font-size="15" font-weight="400" fill="#b3aaa1">On ARM64, in GitHub&#x27;s checks: NOT RUN</text>
+<text x="40" y="716" font-size="14" font-weight="400" fill="#b3aaa1">Crust, research/percolator-oracle/m39. Independent work, not by the Percolator or Solana teams, and not approved by them. Drawn from the receipts in this folder.</text>
+</svg>

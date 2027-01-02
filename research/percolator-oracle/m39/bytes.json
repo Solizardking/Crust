@@ -1,0 +1,77 @@
+{
+ "schema": "crust/percolator-oracle-m39-bytes/v1",
+ "program": {
+  "file": "settle_wide.so",
+  "sha256": "5ef67c1bbbb7004309add77233ff42bb1e35a651742d4c81e5dbad277e622378",
+  "bytes": 1784,
+  "instructions": 208,
+  "source": "settle_wide.crust",
+  "source_sha256": "51d31c076aab597eed3c5b0aec19c23ce0667a2c33d72f8b23d6745420932907"
+ },
+ "sha256": {
+  "m35/Schedules.lean": "c435098eb7eb8bdc4e1426c005ee7527261d464331110542bb93ea863fd8b034",
+  "m36/Widths.lean": "f904c9318bec510c4c6a7131db29dc7f5a981758a26ab959e2f5723b74b65e42",
+  "m39/Wide.lean": "4f5c392283bb1f6aedc026b68df546b614aaef5425f20325631b99e96a901592"
+ },
+ "theorems": [
+  "Crust.Wide.decoded",
+  "Crust.Wide.program_is",
+  "Crust.Wide.answer_exactly",
+  "Crust.Wide.signed_is_leans",
+  "Crust.Wide.settled_exactly",
+  "Crust.Wide.refused_changes_nothing",
+  "Crust.Wide.is_the_wide_way",
+  "Crust.Wide.calls_are_the_model",
+  "Crust.Wide.never_more",
+  "Crust.Wide.both_sides",
+  "Crust.Wide.sample_is_settled"
+ ],
+ "checkers": {
+  "lean": {
+   "status": "accepted",
+   "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "nanoda_bin": {
+   "status": "accepted",
+   "declarations": 2811
+  },
+  "con-ron": {
+   "status": "accepted",
+   "declarations": 2522
+  },
+  "leanchecker": {
+   "status": "accepted"
+  }
+ },
+ "crust's own checker": {
+  "status": "proved",
+  "what": "the bytes do what the source says",
+  "paths": 19,
+  "toolchain": {
+   "crust": "0.1.0",
+   "compiler_sha256": "63bf49eacf1e28fa1ce3f29caee7176578d1c07dfcacee14b7ce6757717390c6",
+   "z3": "5.5.0"
+  }
+ },
+ "mistakes, and where the proof fails": {
+  "the first division is by another number": "decoded",
+  "a shift is one bit too short": "decoded",
+  "the result goes to the wrong place": "decoded",
+  "adding became subtracting": "decoded",
+  "a loss is taken from another number": "decoded",
+  "a loss is rounded toward zero": "loss_exactly",
+  "a carry is forgotten": "loss_path",
+  "a divisor ten times as large": "shared_exactly",
+  "the account may belong to somebody else": "program_is",
+  "the account does not have to sign": "program_is",
+  "the sign is read one too late": "signed_is_leans",
+  "a call loses nothing to rounding": "never_more",
+  "a long and a short never lose": "both_sides"
+ },
+ "accepted although wrong": 0
+}

@@ -1,0 +1,81 @@
+{
+ "schema": "crust/percolator-oracle-recheck/v1",
+ "milestone": "m38",
+ "by": "Claude Code, the author's agent",
+ "role, as claimed": "author",
+ "counts as independent": "no: the same author",
+ "repository": "https://github.com/Solizardking/Crust",
+ "clone": "new and empty before",
+ "files changed by the checks": "none",
+ "where": {
+  "system": "Linux",
+  "machine": "x86_64",
+  "python": "3.13.18",
+  "lean": {
+   "says": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "sha256": "db7f559d05795e7af52e42bc966c90240a39dcb9712161c54c97afa546e20c00"
+  },
+  "nanoda": {
+   "says": "nanoda_bin 0.4.17",
+   "sha256": "8241c5e6baa29490aa118d382f97961b208ae730fdb96545c2abed74c9ece5a8"
+  },
+  "con-ron": {
+   "says": null,
+   "sha256": "4e5616d94374cae37324dad2594f6230c2bb2297240249fc78ff508f3bc5acef"
+  },
+  "leanchecker": {
+   "says": null,
+   "sha256": "2b2ff08805ace61c935b023f8114ac3f7f1d3bc79cb4e8c47ef7801a5af58798"
+  },
+  "leanexport": {
+   "says": null,
+   "sha256": "8298d4412a1f8986b5dbfd1d9925211778d8d320fc47b72040c8fdfdd5b603d5"
+  },
+  "z3-solver": "5.5.0.0",
+  "solders": "0.29.0"
+ },
+ "files": {
+  "commit": "cfd44f4648487f89440eb40b21bde66380361afc",
+  "git tree of the folder": "f36a38dcc75faddee7469ba08f0903f069c6a5c1",
+  "files that are the objects of the commit": 11,
+  "files that are as SHA256SUMS says": 10,
+  "sha256 of SHA256SUMS": "e7361b598c02cb9f996638c4b85834fa803779dd7d3ee977e9ca6892f0840c8a"
+ },
+ "program": {
+  "file": "settle_price.so",
+  "sha256": "219942320f76b8582c8bdb1e65a15c215c2b0ba8915099494c084bcb685bf62a",
+  "bytes": 568
+ },
+ "proof": {
+  "result": "THE SAME",
+  "sha256 made here": "56b946aa94f0f335cd0fae3e971f3f73ddb541f5381b4211f33a369965c1db35",
+  "sha256 published": "56b946aa94f0f335cd0fae3e971f3f73ddb541f5381b4211f33a369965c1db35",
+  "seconds": 45.1,
+  "checkers": {
+   "lean": "accepted",
+   "nanoda_bin": "accepted",
+   "con-ron": "accepted",
+   "leanchecker": "accepted"
+  }
+ },
+ "replay": {
+  "result": "THE SAME",
+  "sha256 made here": "d6bda4adf651dffe6c2c09385d8d3d759f90e17165fa5cfb6a1b3d354008cd1d",
+  "sha256 published": "d6bda4adf651dffe6c2c09385d8d3d759f90e17165fa5cfb6a1b3d354008cd1d",
+  "seconds": 9.6,
+  "checkers": null
+ },
+ "ordinary calls against reference.py": {
+  "result": "THE SAME",
+  "calls": 3000,
+  "equal to the reference": 3000,
+  "compute units, and how often": {
+   "36": 1509,
+   "37": 1491
+  }
+ },
+ "sha256 of the tools used": {
+  "recheck.py": "f57f015fa2efd72a25d856d91813e397bb46700b7572261d61cd612db3ef4878",
+  "reference.py": "ad6410186e87d37b1ebc407f997b7a4413b12e7b3be4691139cb58680e342cc0"
+ }
+}

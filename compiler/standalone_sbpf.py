@@ -8,6 +8,11 @@ Arguments, locals and intermediate values stay in registers r0 and r2-r9.
 Checked arithmetic (overflow, underflow, division by zero) returns error 2,
 except where interval analysis proves the check can never fail. The lowering
 does not depend on program names or on particular input values.
+
+If a program needs more registers than there are, it is lowered once more, with
+``careful``: a register is free again after the last read of its name, division
+by a constant narrows the interval, and powers of two up to 2^63 are shifts. A
+program that fits without that keeps exactly the bytes it always had.
 """
 from __future__ import annotations
 
@@ -53,9 +58,14 @@ class Val:
         self.reg, self.lo, self.hi, self.owned, self.name, self.cached = reg, lo, hi, owned, name, cached
 
 
+class OutOfRegisters(CompileError):
+    pass
+
+
 class StandaloneGen:
-    def __init__(self, program):
+    def __init__(self, program, careful=False):
         self.program = program
+        self.careful = careful
         self.asm = CallAsm()
         self.errors = {}
         self.free = list(POOL)
@@ -75,7 +85,7 @@ class StandaloneGen:
 
     def alloc(self):
         if not self.free:
-            raise CompileError("this standalone program needs more registers than sBPF has")
+            raise OutOfRegisters("this standalone program needs more registers than sBPF has")
         r = self.free.pop(0)
         if r == 0:
             self.r0_dirty = True
@@ -283,6 +293,15 @@ class StandaloneGen:
         self.live_out = saved
         self.nest -= 1
 
+    def forget(self, statement):
+        """Between two statements nothing is half done, so only names that are still read need a register."""
+        self.cache_clear()
+        needed = self.live_after | self.used(statement)
+        self.names = {name: reg for name, reg in self.names.items() if name in needed}
+        self.pinned = set(self.names.values())
+        self.free = [r for r in POOL if r not in self.pinned]
+        self.name_refs = {}
+
     def statements(self, body):
         for i, s in enumerate(body):
             self.live_after = set(self.live_out)
@@ -291,6 +310,8 @@ class StandaloneGen:
                 self.cache_clear()
             for later in body[i + 1:]:
                 self.used(later, self.live_after)
+            if self.careful:
+                self.forget(s)
             if isinstance(s, Require):
                 self.branch(s.expr, self.error(s.code), False)
                 self.learn(s.expr)
@@ -742,7 +763,23 @@ class StandaloneGen:
                 return Val(reg, lv.lo // right.value, lv.hi // right.value, True)
             self.asm.op(ANDI, reg, i=right.value - 1)
             return Val(reg, 0, min(lv.hi, right.value - 1), True)
-        lv = self.expr(left)
+        if self.careful and isinstance(right, A.IntLit) and _pow2(right.value) and op in ("/", "%", "*") and right.value <= 1 << 63:
+            bits = right.value.bit_length() - 1
+            lv = self.expr(left)
+            if op != "*" or lv.hi * right.value <= U64:
+                reg = self.clobber(lv, right)
+                self.release(lv, reg)
+                if op == "/":
+                    self.asm.op(RSHI, reg, i=bits)
+                    return Val(reg, lv.lo // right.value, lv.hi // right.value, True)
+                if op == "*":
+                    self.asm.op(LSHI, reg, i=bits)
+                    return Val(reg, lv.lo * right.value, lv.hi * right.value, True)
+                self.asm.op(LSHI, reg, i=64 - bits)
+                self.asm.op(RSHI, reg, i=64 - bits)
+                return Val(reg, 0, min(lv.hi, right.value - 1), True)
+        else:
+            lv = self.expr(left)
         reg = self.clobber(lv, right)
         bad = self.error(ERR_ARITHMETIC)
         llo, lhi = lv.lo, lv.hi
@@ -791,6 +828,8 @@ class StandaloneGen:
                     self.asm.jmp(JA, 0, 0, bad)
                 else:
                     self.asm.op(DIVI if op == "/" else MODI, reg, i=c)
+                    if self.careful and c > 0:
+                        return Val(reg, llo // c, lhi // c, True) if op == "/" else Val(reg, 0, min(lhi, c - 1), True)
                 return Val(reg, 0, lhi, True)
         rv = self.expr(right)
         rlo, rhi = rv.lo, rv.hi
@@ -845,4 +884,7 @@ class StandaloneGen:
 
 
 def compile_standalone(program):
-    return elf(StandaloneGen(program).build())
+    try:
+        return elf(StandaloneGen(program).build())
+    except OutOfRegisters:
+        return elf(StandaloneGen(program, careful=True).build())

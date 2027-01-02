@@ -1,0 +1,47 @@
+standalone program settle_wide;
+
+// The price part of one settlement, for study. Made-up numbers, no money, no market and no owner.
+// got = size * (to - from) / 10^21, rounded down, as a signed number in two's complement.
+// 10^21 is what Percolator divides by while nothing was cut from a side. The product needs 128 bits,
+// so it is made of four pieces of 32 bits and divided by 10^9, 10^6 and 10^6 one after the other.
+// A loss is rounded down too: -n / d is -1 - (n - 1) / d.
+
+account Leg {
+    got: u64,
+}
+
+instruction settle(leg: mut Leg, size: u64, from: u64, to: u64) {
+    if size == 0 {
+        leg.got = 0;
+    } else { if to >= from {
+        let gap = to - from;
+        let u = (size % 4294967296) * (gap % 4294967296);
+        let v = (size / 4294967296) * (gap % 4294967296) + u / 4294967296;
+        let w = (size % 4294967296) * (gap / 4294967296) + v % 4294967296;
+        let h = (size / 4294967296) * (gap / 4294967296) + v / 4294967296 + w / 4294967296;
+        let m = (h % 1000000000) * 4294967296 + w % 4294967296;
+        let l = (m % 1000000000) * 4294967296 + u % 4294967296;
+        let i = h / 1000000000;
+        let n = (i % 1000000) * 4294967296 + m / 1000000000;
+        let k = (n % 1000000) * 4294967296 + l / 1000000000;
+        let o = (i / 1000000) * 4294967296 + n / 1000000;
+        let q = (o / 1000000) * 4294967296 + ((o % 1000000) * 4294967296 + k / 1000000) / 1000000;
+        leg.got = q;
+    } else {
+        let less = size - 1;
+        let gap = from - to;
+        let c = gap - 1;
+        let u = (less % 4294967296) * (gap % 4294967296) + c % 4294967296;
+        let v = (less / 4294967296) * (gap % 4294967296) + u / 4294967296 + c / 4294967296;
+        let w = (less % 4294967296) * (gap / 4294967296) + v % 4294967296;
+        let h = (less / 4294967296) * (gap / 4294967296) + v / 4294967296 + w / 4294967296;
+        let m = (h % 1000000000) * 4294967296 + w % 4294967296;
+        let l = (m % 1000000000) * 4294967296 + u % 4294967296;
+        let i = h / 1000000000;
+        let n = (i % 1000000) * 4294967296 + m / 1000000000;
+        let k = (n % 1000000) * 4294967296 + l / 1000000000;
+        let o = (i / 1000000) * 4294967296 + n / 1000000;
+        let q = (o / 1000000) * 4294967296 + ((o % 1000000) * 4294967296 + k / 1000000) / 1000000;
+        leg.got = U64_MAX - q;
+    } }
+}

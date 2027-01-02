@@ -1,0 +1,89 @@
+{
+ "schema": "crust/proof-passport/draft-1",
+ "extension": "crust/proof-passport-source-bound/draft-1",
+ "kind": "percolator-m38",
+ "source_sha256": "8d1f190c05ccdc6c6d05d0ddf09d324105c0291e00fdbcc11dcb6024c84a104d",
+ "elf_sha256": "219942320f76b8582c8bdb1e65a15c215c2b0ba8915099494c084bcb685bf62a",
+ "elf_bytes": 568,
+ "receipt_sha256": "56b946aa94f0f335cd0fae3e971f3f73ddb541f5381b4211f33a369965c1db35",
+ "recorded_toolchain": {
+  "lean": "4.36.0",
+  "crust": "0.1.0",
+  "compiler_sha256": "08217709c7c448a2458c1d98d9e8a0b012fa8838c39df6c0b7890f48b3e80583",
+  "z3": "5.5.0"
+ },
+ "recorded_network": "NOT RUN",
+ "independent_replay": "not_run",
+ "proof_verified_by_passport": false,
+ "security_review": "NOT AUDITED",
+ "scope": "Which source, bytes, theorems and recorded results belong together at one commit. It is no proof, no statement about Percolator's program, and no right to anything.",
+ "source": {
+  "repository": "https://github.com/Solizardking/Crust",
+  "commit": "cfd44f4648487f89440eb40b21bde66380361afc",
+  "folder": "research/percolator-oracle/m38",
+  "git_tree": "f36a38dcc75faddee7469ba08f0903f069c6a5c1"
+ },
+ "proof_source_sha256": "0d54691238331252e4f6d0f47780811f7117fe13e09165843988f95efa2079f1",
+ "theorems": [
+  {
+   "name": "Crust.Bytes.decoded",
+   "statement": "theorem decoded : decodeAll 56 (elf.drop 120) = some text"
+  },
+  {
+   "name": "Crust.Bytes.program_is",
+   "statement": "theorem program_is (m : Mem) : execute elf m =\n    if Shape m then\n      match answer (word m 10360) (word m 10368) (word m 10376) (word m 10384) with\n      | .ok v => some (0, write m (BASE + 96) v)\n      | .error e => some (e, m)\n    else some (1, m)"
+  },
+  {
+   "name": "Crust.Bytes.paid_exactly",
+   "statement": "theorem paid_exactly (m m' : Mem) : execute elf m = some (0, m') ↔\n    Shape m ∧ Takes (word m 10368) (word m 10376) (word m 10384) ∧\n    ∃ v : UInt64, (v.toNat : Int) = should (word m 10360) (word m 10368) (word m 10376) (word m 10384) ∧ m' = write m (BASE + 96) v"
+  },
+  {
+   "name": "Crust.Bytes.refused_changes_nothing",
+   "statement": "theorem refused_changes_nothing (m : Mem) : ∃ r m', execute elf m = some (r, m') ∧ (r ≠ 0 → m' = m)"
+  },
+  {
+   "name": "Crust.Bytes.calls_are_the_model",
+   "statement": "theorem calls_are_the_model (size : UInt64) (v : UInt64) : ∀ (ms : List Mem) (had x : UInt64), Follows size had x ms v →\n    (v.toNat : Int) = (Schedules.run 1000000 ⟨size.toNat, x.toNat, 0, had.toNat⟩ (moments ms)).got"
+  },
+  {
+   "name": "Crust.Bytes.never_more",
+   "statement": "theorem never_more (size v : UInt64) : ∀ (ms : List Mem) (had x : UInt64), Follows size had x ms v →\n    1000000 * (v.toNat : Int) ≤ 1000000 * had.toNat + size.toNat * ((ends x ms).toNat - x.toNat) ∧\n    1000000 * (had.toNat : Int) + size.toNat * ((ends x ms).toNat - x.toNat) ≤ 1000000 * v.toNat + 999999 * ms.length"
+  },
+  {
+   "name": "Crust.Bytes.nobody_gains_together",
+   "statement": "theorem nobody_gains_together (way : Int) (all : List Seat) (even : sum (fun s => s.side * s.size.toNat) all = 0)\n    (played : ∀ s ∈ all, Follows s.size s.had s.first s.calls s.has ∧ ((ends s.first s.calls).toNat : Int) - s.first.toNat = s.side * way) :\n    sum (fun s => s.has.toNat) all ≤ sum (fun s => s.had.toNat) all"
+  },
+  {
+   "name": "Crust.Bytes.sample_is_paid",
+   "statement": "theorem sample_is_paid : (execute elf sample).map (fun r => (r.1, word r.2 96)) = some (0, 9)"
+  }
+ ],
+ "assumptions": "that this model of sBPF is right, that the runtime starts the text at its first instruction with the input where `Shape` says and the other registers at zero, and that the memory it reads is there. `vm.py` compares that with a real virtual machine, on many calls and not on all.",
+ "axioms": [
+  "Classical.choice",
+  "Quot.sound",
+  "propext"
+ ],
+ "checks_recorded_by_the_author": {
+  "lean": "accepted",
+  "nanoda_bin": "accepted",
+  "con-ron": "accepted",
+  "leanchecker": "accepted",
+  "crust_z3": "proved"
+ },
+ "replay_recorded_by_the_author": {
+  "receipt_sha256": "d6bda4adf651dffe6c2c09385d8d3d759f90e17165fa5cfb6a1b3d354008cd1d",
+  "vm": "LiteSVM in solders 0.29.0, in this process",
+  "calls": 1593,
+  "different": 0
+ },
+ "not_covered": [
+  "Percolator's own program, or any upstream Rust",
+  "funding",
+  "a position that stays in the account between calls",
+  "fees, liquidations and losses larger than the money",
+  "several assets",
+  "who may call",
+  "a market, a price or money"
+ ]
+}

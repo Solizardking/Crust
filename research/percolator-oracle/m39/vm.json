@@ -1,0 +1,48 @@
+{
+ "schema": "crust/percolator-oracle-m39-vm/v1",
+ "vm": "LiteSVM in solders 0.29.0, in this process",
+ "network": "NOT RUN",
+ "elf_sha256": "5ef67c1bbbb7004309add77233ff42bb1e35a651742d4c81e5dbad277e622378",
+ "sha256": {
+  "Wide.lean": "4f5c392283bb1f6aedc026b68df546b614aaef5425f20325631b99e96a901592",
+  "Replay.lean": "421e2e3603770aa49a355b5a3f7beba488e92fef2397b657ba15305a6daecad4",
+  "reference.py": "ad6410186e87d37b1ebc407f997b7a4413b12e7b3be4691139cb58680e342cc0",
+  "vm.py": "08ee207b57bdb5bfe0567cf55f8bbd4a399f5498f4ada91ea9b56a40ebe8cdc3"
+ },
+ "calls": 2025,
+ "different": 0,
+ "results": {
+  "0": 2012,
+  "1": 13
+ },
+ "calls with a wrong shape": [
+  "no account",
+  "two accounts",
+  "the account twice",
+  "not writable",
+  "does not sign",
+  "another owner",
+  "no data",
+  "7 bytes of data",
+  "16 bytes of data",
+  "no input",
+  "16 bytes of input",
+  "23 bytes of input",
+  "32 bytes of input"
+ ],
+ "gains": 697,
+ "losses": 934,
+ "nothing was rounded away": 180,
+ "compute units": {
+  "lowest": 27,
+  "a quarter below": 106,
+  "half below": 106,
+  "highest": 120,
+  "how often": {
+   "27": 74,
+   "106": 1004,
+   "120": 934
+  }
+ },
+ "independent": "no. The program, the reference and the input layout are by one author"
+}
