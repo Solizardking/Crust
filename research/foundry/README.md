@@ -104,6 +104,18 @@ books. A line that was written twice counts once. A last line that was cut off i
 written until the owner repairs it. A changed or missing line stops the reading. This was tested with files that were cut
 and changed, and not with a real power cut.
 
+The receipt names five files. The compiler, the SDKs and the bank below them are not among those, so there is a second
+passport beside the first: [`workbench-passport-2.json`](../../evidence/foundry/crust402/workbench-passport-2.json). It adds
+the exact source commit, the hash of the journal, and one line that says what was not verified. Its check unpacks that commit
+into an empty folder, runs the workbench that is in there, and compares every byte:
+
+```bash
+.venv/bin/python research/foundry/source_commit.py check evidence/foundry/crust402
+```
+
+It shows that this commit makes these files, and not that no other commit does. The first passport has not changed, and its
+ID is still found. A clone without that commit gets `NOT CHECKED` and the command that fetches it.
+
 This is not a payment service. It knows no network, no wallet and no person.
 
 ## Files
@@ -114,6 +126,7 @@ This is not a payment service. It knows no network, no wallet and no person.
 | [`bank.py`](bank.py) | One more System instruction for the Crust bank, for one case only |
 | [`PayOnce.lean`](PayOnce.lean), [`Replay.lean`](Replay.lean) | The model with its theorems, and the walk through the calls |
 | [`workbench.py`](workbench.py), [`pay.ts`](pay.ts) | Crust402 on one table, and the TypeScript side |
+| [`source_commit.py`](source_commit.py) | The second passport of the payment, with its source commit, and the check |
 | [`../../evidence/foundry`](../../evidence/foundry) | The recorded files, and the attempts that failed |
 | [`PLAN.md`](PLAN.md) | What is done, what blocks, and what the owner decides |
 | [`STORY.md`](STORY.md) | Drafts: demo scripts, a short post, and the Proof Challenge. Nothing is published |

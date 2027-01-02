@@ -13,8 +13,8 @@ export const find = (programs, text) => {
   return programs.filter((p) => { const all = [p.id, p.title, p.summary, p.group].join(' ').toLowerCase(); return words.every((w) => all.includes(w)); });
 };
 
-/** The kit of a passport ID, or null. An ID that is not a SHA-256 never matches. */
-export const lookup = (index, id) => /^[0-9a-f]{64}$/.test(id) ? Object.keys(index.kits).find((k) => index.kits[k].passport_id === id) ?? null : null;
+/** The kit of a passport ID, also of an earlier passport, or null. An ID that is not a SHA-256 never matches. */
+export const lookup = (index, id) => /^[0-9a-f]{64}$/.test(id) ? Object.keys(index.kits).find((k) => index.kits[k].passport_id === id || Object.hasOwn(index.kits[k].earlier ?? {}, id)) ?? null : null;
 
 export const hex = (buffer) => [...new Uint8Array(buffer)].map((b) => b.toString(16).padStart(2, '0')).join('');
 
@@ -125,12 +125,12 @@ if (typeof document !== 'undefined') {
       const search = h('input', {id: 'pass', autocomplete: 'off', spellcheck: 'false', placeholder: '64 letters and digits'}), answer = h('p', {role: 'status'});
       search.addEventListener('input', () => {
         const wanted = search.value.trim().toLowerCase(), found = lookup(data.index, wanted);
-        answer.textContent = !wanted ? '' : found ? `Found: ${found === 'pay_once' ? 'Pay each invoice once' : 'Crust402, simulated'}.` : 'No passport with this ID is here. That says nothing about the program.';
+        answer.textContent = !wanted ? '' : found ? `Found: ${found === 'pay_once' ? 'Pay each invoice once' : 'Crust402, simulated'}${data.index.kits[found].passport_id === wanted ? '' : ', an earlier passport. A newer one is here'}.` : 'No passport with this ID is here. That says nothing about the program.';
       });
       const files = Object.keys(data.index.kits[kit].files);
       return [h('h2', {}, 'The Proof Passport'), h('p', {}, 'A passport lists which files belong together. Its ID is the hash of the passport file, so a changed passport has another ID. It is a pointer to evidence, and not a proof by itself.'),
         h('div', {class: 'state'}, kit === 'crust402' ? chip(p.status, 'warn') : null, chip('Not audited', 'warn'), chip('No independent repeat yet', 'warn')),
-        facts([['Passport ID', code(id)], ['Program', code(p.elf_sha256)], ['Receipt', code(p.foundry?.receipt_sha256 ?? p.receipt_sha256)], ['What it says', p.scope]]),
+        facts([['Passport ID', code(id)], ['Program', code(p.elf_sha256)], ['Receipt', code(p.foundry?.receipt_sha256 ?? p.receipt_sha256)], ...(p.source ? [['Source commit', code(p.source.commit)]] : []), ['What it says', p.scope], ...(p.not_verified ? [['Not verified', p.not_verified]] : [])]),
         h('h3', {}, 'Every file'), h('p', {class: 'fine'}, 'Each hash is also a link to exactly this file. If the file ever changes, the old link finds nothing.'), hashRows(kit, files), h('div', {class: 'go'}, files.map((f) => save(kit, f, f))),
         h('h3', {}, 'Look up a passport'), h('div', {class: 'search'}, h('label', {for: 'pass'}, 'Passport ID'), search, answer),
         h('p', {class: 'fine'}, h('a', {href: 'https://crust.trade/proofs'}, 'All published passports'), ' · ', h('a', {href: 'https://crust.trade/evidence.html'}, 'Evidence'), ' · ', h('a', {href: 'https://benchmarks.crust.trade/'}, 'Benchmarks'), ' · ', h('a', {href: 'https://crust.trade/mcp-portal.html'}, 'Agent tools'))];
