@@ -24,6 +24,6 @@ Four short demos in a row, each from its exact commit, in about two minutes, one
 sh release/matrix/demo.sh /tmp/crust-demo
 ```
 
-More: [the validator](validator.md) and [the two speedups](speedups/README.md).
+More: [in which order the drafts fit together](merge-order.md), [the validator](validator.md) and [the two speedups](speedups/README.md).
 
 This page is written from `matrix.json`. Change that, then run `write`.

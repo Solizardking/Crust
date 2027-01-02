@@ -16,6 +16,18 @@ Zero differences here is not the same as "runs like Agave". A case that we do no
 
 **The three drafts fit together.** They were written apart from each other. Merged on top of main `1b43b79427ae` without a conflict (tree `1811e501c044`), all 112 tests of CV-17 pass. With the token program files of the crate solana-program-binaries 4.5.1 present, none is skipped.
 
+The seven receipts of this page in one form: [`validator.json`](validator.json). It says `null` where a receipt says nothing. `python3 release/matrix/validator_view.py check` compares it with the receipts.
+
+## Run it on your machine
+
+Linux and macOS, in about two minutes. It takes main and the three drafts at the exact commits above, in a new folder. No node starts, no wallet is used, and nothing is sent:
+
+```bash
+sh release/matrix/validator_local.sh /tmp/crust-validator
+```
+
+On Linux x86-64 it says `112 in 20 files`, `failed 0 files` and the tree `1811e501c044…`. **On a Mac it has NOT been run yet.** Please send `/tmp/crust-validator/report.txt` also when something fails.
+
 ## What a transaction on Devnet needs and we do not have
 
 Each of the 192 needs at least one of these 19 parts. The order is the one that opens the most transactions soonest.
@@ -47,6 +59,21 @@ Each of the 192 needs at least one of these 19 parts. The order is the one that 
 3. Blocks arrive from the network itself, not from an RPC server.
 4. It stays in step for days, and every difference stops it.
 5. Somebody else repeats it. The owner agrees to the machine and its cost.
+
+### For whoever runs such a node
+
+Nobody may start this before the owner agrees to the machine, its cost and the day. Then, in this order:
+
+- [ ] A new machine that holds no wallet, no vote key and no key of any other service
+- [ ] The program file, its commit and its SHA-256 written down. Nobody changes them during the run
+- [ ] Only reading: the program has no code that signs or sends, and the firewall lets nothing out but what reading needs
+- [ ] The snapshot's hash compared with a source that is not the one it came from
+- [ ] Each block: our bank hash beside the published one. **The first difference stops the node.** It is never skipped
+- [ ] A part that we do not support stops the node too, and is named
+- [ ] Stopped and started again on purpose, each day at another time. It has to go on from its own files
+- [ ] Every hour: how far behind it is, memory, disk, and how many blocks were compared. Hours without data are shown as missing
+- [ ] Seven days in a row without a difference, and then the same by somebody else
+- [ ] A finding about security goes to the maintainers in private, never into an issue
 
 ## Before any vote
 

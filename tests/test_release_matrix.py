@@ -6,6 +6,7 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "release/matrix"))
 import matrix  # noqa: E402
+import validator_view  # noqa: E402
 
 DATA = json.loads((matrix.HERE / "matrix.json").read_text())
 
@@ -53,6 +54,23 @@ class Matrix(unittest.TestCase):
         for now, data, word, old in (("a" * 40, b"old", "same commit", False), ("b" * 40, b"old", "newer commits, same file", False), ("b" * 40, b"new", "changed", True), ("b" * 40, None, "gone", True), ("", b"old", "no answer", True)):
             lines, found = matrix.heads(one, lambda ref: now, lambda *_: data)
             self.assertEqual((lines[0][:25].strip(), found), (word, old))
+
+    def test_the_view_of_the_validator_receipts(self):
+        saved = json.loads((matrix.HERE / "validator.json").read_text())
+        pins = {p["file"]: p for r in DATA["tracks"] for p in r["pins"]}
+        self.assertEqual({r["file"] for r in saved["receipts"]}, set(validator_view.WHERE))
+        for row in saved["receipts"]:
+            self.assertEqual({k: row[k] for k in ("commit", "sha256", "pull_request")}, {k: pins[row["file"]][k] for k in ("commit", "sha256", "pull_request")})
+            self.assertEqual((row["by_somebody_else"], row["public_network"], row["votes"]), ("NOT RUN", False, False))
+            for field in validator_view.FIELDS:
+                self.assertEqual(row[field] is None, field not in validator_view.WHERE[row["file"]][1], field)
+        self.assertEqual(saved["public_voting"], "DISABLED")
+
+    def test_the_merge_order_names_what_a_row_rests_on(self):
+        text = (matrix.HERE / "merge-order.md").read_text()
+        for pin in (p for r in DATA["tracks"] for p in r["pins"] if p["pull_request"] and p["pull_request"] >= 1422):
+            self.assertIn(f"/pull/{pin['pull_request']})", text)
+        self.assertIn("Nothing was merged", text)
 
     def test_the_validator_page_shows_the_numbers_that_are_checked(self):
         text = (matrix.HERE / "validator.md").read_text()

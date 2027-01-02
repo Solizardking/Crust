@@ -1,6 +1,6 @@
 {
  "schema": "crust/release-matrix/v1",
- "day": "2027-01-01",
+ "day": "2027-01-02",
  "hosted_checks": "NOT RUN: the account is locked because of a billing issue",
  "numbers": {
   "research/cv17/block-replay-receipt.json": {
@@ -157,10 +157,28 @@
      "commit": "c808fe59751dc3a1c47107816a9316552f6dffc1",
      "file": "research/percolator-oracle/m37/workloads.json",
      "sha256": "4c72774c79ceedd14902bcb5bba69a5d2d9132c87024b1ea46f20273ce575bbe"
+    },
+    {
+     "pull_request": 1461,
+     "commit": "cfd44f4648487f89440eb40b21bde66380361afc",
+     "file": "research/percolator-oracle/m38/bytes.json",
+     "sha256": "56b946aa94f0f335cd0fae3e971f3f73ddb541f5381b4211f33a369965c1db35"
+    },
+    {
+     "pull_request": 1463,
+     "commit": "3b7e0c775abef7cf6d11f692cbc30e2c8d553953",
+     "file": "research/percolator-oracle/m39/bytes.json",
+     "sha256": "107db763f78d83e167d072299abb4b941992bf2f1cc6f70ce3b553fcc4bec4e5"
+    },
+    {
+     "pull_request": 1463,
+     "commit": "3b7e0c775abef7cf6d11f692cbc30e2c8d553953",
+     "file": "research/percolator-oracle/m39/vm.json",
+     "sha256": "d9eb0a40883d3163ebaeb1006038b2d21aa0fda608d7e6a46e9de1e806b3cc29"
     }
    ],
-   "proof": "Lean: no way of cutting a settlement into steps makes money, on upstream's own model of its engine, if its code keeps three contracts. Not a proof about the compiled program",
-   "run": "Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories. In #1459, nine kinds of market: five settlements fit in one transaction on all of them, ten fail on two",
+   "proof": "Lean: no way of cutting a settlement into steps makes money, on upstream's own model of its engine, if its code keeps three contracts. Not a proof about the compiled program. Two small files of our own, the price part with 10^6 and with 10^21, are proved in Lean down to their bytes. They are not upstream's",
+   "run": "Compiled files for M27 (old and new) and upstream, in LiteSVM: 240 whole markets on each of two files, 720 runs with fees and funding, 1,080 runs of settlement. 0 different. The 720 runs are 480 different stories. In #1459, nine kinds of market: five settlements fit in one transaction on all of them, ten fail on two. The two small files: 1,593 and 2,025 calls, 0 different",
    "live": "One Devnet market with test tokens. It moves only the price: no trader has settled there",
    "blocker": "No second source that is fresh enough, no outside review of risk",
    "next": "Somebody else repeats #1440, #1445 and #1459 on ARM64",
@@ -187,9 +205,9 @@
    ],
    "proof": "The compiled gate beside its model, in the M30 receipt",
    "run": "One hour from one server: Pyth fresh in 132 of 240 readings, Chainlink in 36, both in 23",
-   "live": "A reading of 24 hours from #1448 runs on the owner's Mac until 2027-01-02 19:07:56 UTC. It has no result before that. An earlier try here was cut off by a restart",
+   "live": "A reading of 24 hours runs on the owner's Mac until 2027-01-02 19:07:56 UTC. It has no result before that. Its plan has the SHA-256 9678ad08d550… and is not in this repository yet. Two earlier tries here were cut off by a restart",
    "blocker": "Two sources together are fresh too rarely. The right to use a faster one is unknown",
-   "next": "Read the full day against the plan as it was written before, and the owner asks two providers",
+   "next": "After 2 January 19:07:56 UTC the owner makes the receipt on the Mac, and the full day is read against the plan as it was written before. The owner asks two providers",
    "local": "GO",
    "test": "HOLD",
    "real": "NO-GO",
@@ -481,10 +499,16 @@
      "commit": "ae6ca3f0ee7fe5ecc7bb8870a114536914926897",
      "file": "site/factory.json",
      "sha256": "8d54a1d01bcaad3513f52f27c4315157ac4dc5aaf41d2bef56f85ad98196fb7d"
+    },
+    {
+     "pull_request": 1460,
+     "commit": "188fe99b1645a23ac54bf2792a01e26e3760cf18",
+     "file": "evidence/foundry/crust402/workbench-passport-2.json",
+     "sha256": "7ec16e57ee536514c62d7156e94c5f227dbca34e7dd57957dc99edf2f557aacb"
     }
    ],
    "proof": "Z3: every rule stated in 25 programs, on their compiled bytes. Lean: 8 theorems about the model of one, pay_once",
-   "run": "19 of 25 replayed beside a second model, 6 have none yet. The Foundry made pay_once twice with the same bytes, and compared 4,204 accounts with Agave: 0 different",
+   "run": "19 of 25 replayed beside a second model, 6 have none yet. The Foundry made pay_once twice with the same bytes, and compared 4,204 accounts with Agave: 0 different. Its sample passport can now name the commit of its source",
    "live": "Not published. A page with recorded results that runs nothing",
    "blocker": "Nobody else has repeated these exact files. No security review",
    "next": "One person on a Mac and one on Linux run `tools/factory.py make`, and a maintainer accepts their receipts",
