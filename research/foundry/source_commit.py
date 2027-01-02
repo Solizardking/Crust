@@ -30,7 +30,10 @@ class NotChecked(Exception):
 
 
 def git(*asked, **more):
-    return subprocess.run(["git", "-C", str(ROOT), *asked], capture_output=True, **more)
+    try:
+        return subprocess.run(["git", "-C", str(ROOT), *asked], capture_output=True, **more)
+    except FileNotFoundError:
+        raise NotChecked("there is no Git here") from None
 
 
 def passport(folder, commit):
