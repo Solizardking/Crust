@@ -1,0 +1,22 @@
+standalone program settle_price;
+
+// One settlement of a made-up position, for study. No money, no market and no owner.
+// It is a calculator: the caller says what the position had, and the answer goes into `got`.
+// `from` and `to` are the price index before and now. A million index parts times size make
+// one atom. What is left over is always rounded against the position.
+
+account Leg {
+    got: u64,
+}
+
+instruction settle(leg: mut Leg, had: u64, size: u64, from: u64, to: u64) {
+    require size > 0;
+    require size <= 1000000000;
+    require from <= 1000000000;
+    require to <= 1000000000;
+    if to >= from {
+        leg.got = had + size * (to - from) / 1000000;
+    } else {
+        leg.got = had - (size * (from - to) + 999999) / 1000000;
+    }
+}
