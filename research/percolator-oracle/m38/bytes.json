@@ -1,0 +1,73 @@
+{
+ "schema": "crust/percolator-oracle-m38-bytes/v1",
+ "program": {
+  "file": "settle_price.so",
+  "sha256": "219942320f76b8582c8bdb1e65a15c215c2b0ba8915099494c084bcb685bf62a",
+  "bytes": 568,
+  "instructions": 56,
+  "source": "settle_price.crust",
+  "source_sha256": "8d1f190c05ccdc6c6d05d0ddf09d324105c0291e00fdbcc11dcb6024c84a104d"
+ },
+ "sha256": {
+  "m35/Schedules.lean": "c435098eb7eb8bdc4e1426c005ee7527261d464331110542bb93ea863fd8b034",
+  "m38/Bytes.lean": "0d54691238331252e4f6d0f47780811f7117fe13e09165843988f95efa2079f1"
+ },
+ "theorems": [
+  "Crust.Bytes.decoded",
+  "Crust.Bytes.program_is",
+  "Crust.Bytes.paid_exactly",
+  "Crust.Bytes.refused_changes_nothing",
+  "Crust.Bytes.calls_are_the_model",
+  "Crust.Bytes.never_more",
+  "Crust.Bytes.nobody_gains_together",
+  "Crust.Bytes.sample_is_paid"
+ ],
+ "checkers": {
+  "lean": {
+   "status": "accepted",
+   "version": "Lean (version 4.36.0, x86_64-unknown-linux-gnu, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)",
+   "axioms": [
+    "Classical.choice",
+    "Quot.sound",
+    "propext"
+   ]
+  },
+  "nanoda_bin": {
+   "status": "accepted",
+   "declarations": 2525
+  },
+  "con-ron": {
+   "status": "accepted",
+   "declarations": 2240
+  },
+  "leanchecker": {
+   "status": "accepted"
+  }
+ },
+ "crust's own checker": {
+  "status": "proved",
+  "what": "the bytes do what the source says",
+  "paths": 24,
+  "toolchain": {
+   "crust": "0.1.0",
+   "compiler_sha256": "08217709c7c448a2458c1d98d9e8a0b012fa8838c39df6c0b7890f48b3e80583",
+   "z3": "5.5.0"
+  }
+ },
+ "mistakes, and where the proof fails": {
+  "a loss takes one less to round up": "decoded",
+  "the sum goes to the wrong place": "decoded",
+  "adding became subtracting": "decoded",
+  "a check jumps one too far": "decoded",
+  "the last error has another number": "decoded",
+  "a loss is rounded toward zero": "answer_exactly",
+  "the account may belong to somebody else": "program_is",
+  "the account does not have to sign": "program_is",
+  "size may be zero": "answer_exactly",
+  "size may be one more": "answer_exactly",
+  "a debt is allowed": "program_is",
+  "a call loses nothing to rounding": "never_more",
+  "more longs than shorts": "nobody_gains_together"
+ },
+ "accepted although wrong": 0
+}

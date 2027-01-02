@@ -1,0 +1,42 @@
+{
+ "schema": "crust/percolator-oracle-m38-vm/v1",
+ "vm": "LiteSVM in solders 0.29.0, in this process",
+ "network": "NOT RUN",
+ "elf_sha256": "219942320f76b8582c8bdb1e65a15c215c2b0ba8915099494c084bcb685bf62a",
+ "sha256": {
+  "Bytes.lean": "0d54691238331252e4f6d0f47780811f7117fe13e09165843988f95efa2079f1",
+  "Replay.lean": "c998700a1cc0b219b2e9028955477fc71b31c3791a41b10a40d54ce6879b529c",
+  "vm.py": "4f027b63923af0b1950e92b4f5bcb44c4e2187f1d39f3019f839a77dc7d9bc98"
+ },
+ "calls": 1593,
+ "different": 0,
+ "results": {
+  "0": 1289,
+  "1": 13,
+  "2": 246,
+  "6000": 8,
+  "6001": 16,
+  "6002": 14,
+  "6003": 7
+ },
+ "calls with a wrong shape": [
+  "no account",
+  "two accounts",
+  "the account twice",
+  "not writable",
+  "does not sign",
+  "another owner",
+  "no data",
+  "7 bytes of data",
+  "16 bytes of data",
+  "no input",
+  "24 bytes of input",
+  "31 bytes of input",
+  "40 bytes of input"
+ ],
+ "compute units": {
+  "lowest": 27,
+  "highest": 37
+ },
+ "independent": "no. By the author, and the input layout is written down twice by the same hand"
+}
