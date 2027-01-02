@@ -1,4 +1,5 @@
 """Standalone raw ABI, bitwise operators, and generic standalone lowering."""
+import random
 import struct
 import unittest
 
@@ -6,6 +7,7 @@ from compiler import interp
 from compiler.errors import CompileError
 from compiler.program import idl, is_program, parse_program
 from compiler.program_sbpf import compile_program
+from compiler.standalone_sbpf import OutOfRegisters, StandaloneGen, elf
 from verify.exact import Machine, Path, W
 from verify.program import Bytes, prove_program
 
@@ -346,6 +348,48 @@ instruction calc(state: mut State, x: u64, y: u64) {
                 with self.assertRaises(CompileError):
                     generate_checked_module(mod, "BitwiseTest")
 
+    def test_bytes_stay_when_the_registers_are_enough(self):
+        """The careful second pass may only run when the first one finds no register."""
+        for body in ("state.result = x * y + z * v;", "let a = x * 4294967296; let b = a / 4294967296 + y % 65536; state.result = b + a;"):
+            program = parse_program(source(body))
+            self.assertEqual(compile_program(source(body)).elf, elf(StandaloneGen(program).build()))
+
+    def test_registers_are_used_again(self):
+        """A product of 128 bits in four pieces, divided by 10^9. More names than there are registers, but never that many at once."""
+        low = "4294967296"
+        steps = (("u", f"(x % {low}) * (y % {low})"), ("v", f"(x / {low}) * (y % {low}) + u / {low}"), ("w", f"(x % {low}) * (y / {low}) + v % {low}"),
+                 ("h", f"(x / {low}) * (y / {low}) + v / {low} + w / {low}"), ("m", f"(h % 1000000000) * {low} + w % {low}"),
+                 ("l", f"(m % 1000000000) * {low} + u % {low}"), ("i", "h / 1000000000"), ("n", f"(i % 1000000) * {low} + m / 1000000000"),
+                 ("k", f"(n % 1000000) * {low} + l / 1000000000"))
+        body = "".join(f"let {name} = {step}; " for name, step in steps)
+        src = f"""standalone program again;
+
+account State {{
+    result: u64,
+}}
+
+instruction calc(state: mut State, x: u64, y: u64) {{
+    {body}
+    if k > 9223372036854775808 {{
+        state.result = k - 9223372036854775808;
+    }} else {{
+        state.result = k % 9223372036854775808;
+    }}
+}}
+"""
+        with self.assertRaises(OutOfRegisters):
+            StandaloneGen(parse_program(src)).build()
+        rng = random.Random(39)
+        edge = (0, 1, 2**32 - 1, 2**32, 2**63, 2**64 - 1)
+        for x, y in [(x, y) for x in edge for y in edge] + [(rng.getrandbits(64), rng.getrandbits(64)) for _ in range(200)]:
+            want = x * y // 10**9 % (10**6 * 2**32)
+            self.assertEqual(replay_standalone(src, (x, y)), ("exit", 0, want), (x, y))
+        self.assertEqual(prove_program(src, compile_program(src))["status"], "proved")
+
+    def test_too_many_live_names_are_still_refused(self):
+        lets = "".join(f"let a{i} = x + {i}; " for i in range(12))
+        with self.assertRaisesRegex(CompileError, "more registers"):
+            compile_program(source(lets + "state.result = " + " + ".join(f"a{i}" for i in range(12)) + ";"))
 
 if __name__ == "__main__":
     unittest.main()
