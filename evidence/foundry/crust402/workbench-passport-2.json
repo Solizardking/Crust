@@ -1,0 +1,29 @@
+{
+ "schema": "crust/proof-passport/draft-1",
+ "kind": "crust402-workbench",
+ "status": "SIMULATED",
+ "receipt_sha256": "e44d3f001b3c70b97d244b0b8348e581d8a2e1d4f2d2df2994d67250ba5d95cd",
+ "elf_sha256": "d6e1035e151d75e70355afe8af21f5364631ba44d819657b44e61e1b27493bb4",
+ "invoice_sha256": "b16d0f631ff36d9b5ee2a6757a70c9ee5c2676a6a5052782390bb4dc7587d90b",
+ "model_sha256": "d847ec8d7d8d32a145853edf2ffb8b4daa4dee616f066cd670ed5bea8b6aea7c",
+ "recorded_theorems": [
+  "always",
+  "delivered_was_seen",
+  "never_over_the_permission",
+  "not_released_early",
+  "one_transfer_one_invoice",
+  "refusal_changes_nothing"
+ ],
+ "recorded_network": "NOT RUN",
+ "independent_replay": "not_run",
+ "proof_verified_by_passport": false,
+ "security_review": "NOT AUDITED",
+ "scope": "Which files and which made-up invoice belong together. It is no proof of a payment, and no promise that somebody was paid.",
+ "journal_sha256": "5300e11dd945c2571ffa5c58288d3b2dc6cf579e0190ec7b3951a9fdb0ea76f6",
+ "source": {
+  "repository": "https://github.com/Solizardking/Crust",
+  "commit": "9c13131a179f7e208d18113e4071e4bfe0c48b22"
+ },
+ "not_verified": "Everything is made up. No network, no signature and no funds were checked, because there are none. This is no proof of a payment.",
+ "earlier_passport_sha256": "dcce2dd7993a161aad07f06152c2cfe486a8ac33dea22a7223de68443d3126d3"
+}

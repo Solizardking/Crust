@@ -19,6 +19,7 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 sys.path[:0] = [str(ROOT / "sdk/python"), str(ROOT / "research/foundry")]
 import golden  # noqa: E402
+import source_commit  # noqa: E402
 import workbench  # noqa: E402
 from crust_sdk.app import SYSTEM_PROGRAM, AccountMeta, Instruction, address_bytes  # noqa: E402
 from research.cv14.m1.bank import Account, Transaction, Unsupported  # noqa: E402
@@ -137,11 +138,62 @@ class WorkbenchTests(unittest.TestCase):
             receipt = workbench.run(Path(folder))
             if receipt["sdk"]["instructions_compared"] == "NOT RUN":
                 self.skipTest("needs Node that reads TypeScript")
-            for file in foundry.KITS["crust402"]:
+            for file in source_commit.MADE:
                 self.assertEqual((Path(folder) / file).read_bytes(), (LAB / file).read_bytes(), file)
         books = receipt["books"]
         self.assertEqual(books["paid_says_the_program"], books["handed_over_or_settled"] + books["paid_but_for_no_invoice"])
         self.assertEqual([i["stage"] for i in receipt["invoices"]], [workbench.S.DELIVERED, workbench.S.RELEASED, workbench.S.WAITING])
+
+
+class SourceCommitTests(unittest.TestCase):
+    """The second passport names the commit, and that commit alone makes the same payment."""
+
+    def setUp(self):
+        self.folder = Path(self.enterContext(tempfile.TemporaryDirectory())) / "lab"
+        shutil.copytree(LAB, self.folder)
+        self.card = json.loads((LAB / source_commit.NAME).read_bytes())
+
+    def test_it_is_the_first_passport_and_four_more_things(self):
+        first = json.loads((LAB / "workbench-passport.json").read_bytes())
+        self.assertEqual({k: self.card[k] for k in first}, first)
+        self.assertEqual(set(self.card) - set(first), {"journal_sha256", "source", "not_verified", "earlier_passport_sha256"})
+        self.assertEqual(self.card, source_commit.passport(LAB, self.card["source"]["commit"]))
+
+    def test_that_commit_makes_the_same_files(self):
+        try:
+            self.assertEqual(source_commit.check(LAB), [])
+        except source_commit.NotChecked as why:
+            self.skipTest(str(why))
+
+    def test_a_changed_passport_is_named(self):
+        for key, value in (("journal_sha256", "0" * 64), ("not_verified", ""), ("independent_replay", "checked"), ("elf_sha256", "0" * 64)):
+            (self.folder / source_commit.NAME).write_text(json.dumps({**self.card, key: value}))
+            self.assertEqual(source_commit.check(self.folder), [source_commit.NAME], key)
+
+    def test_a_changed_story_is_named_also_with_new_hashes(self):
+        receipt = json.loads((self.folder / "workbench.json").read_bytes())
+        receipt["books"]["left"] += 1
+        raw = workbench.G.dump(receipt).encode()
+        (self.folder / "workbench.json").write_bytes(raw)
+        with self.assertRaises(ValueError):
+            source_commit.check(self.folder)
+        first = {**json.loads((self.folder / "workbench-passport.json").read_bytes()), "receipt_sha256": sha(raw)}
+        (self.folder / "workbench-passport.json").write_text(workbench.G.dump(first))
+        (self.folder / source_commit.NAME).write_text(workbench.G.dump(source_commit.passport(self.folder, self.card["source"]["commit"])))
+        try:
+            self.assertEqual(source_commit.check(self.folder), ["workbench.json", "workbench-passport.json"])
+        except source_commit.NotChecked as why:
+            self.skipTest(str(why))
+
+    def test_a_commit_that_is_not_here_is_no_answer(self):
+        (self.folder / source_commit.NAME).write_text(json.dumps(source_commit.passport(self.folder, "0" * 40)))
+        with self.assertRaises(source_commit.NotChecked):
+            source_commit.check(self.folder)
+
+    def test_only_a_whole_commit_name_counts(self):
+        for name in ("main", "9c13131a", "--output=x", "", self.card["source"]["commit"] + "\n", self.card["source"]["commit"].upper()):
+            with self.assertRaises(ValueError):
+                source_commit.passport(LAB, name)
 
 
 class AgentTests(unittest.TestCase):
@@ -173,6 +225,11 @@ class PageTests(unittest.TestCase):
                 status, body, _ = foundry.respond(f"/foundry/evidence/{kit}/{file}", True)
                 self.assertEqual((status, sha(body), len(body)), (200, said["sha256"], said["bytes"]), file)
             self.assertEqual(foundry.passport(row["passport_id"])["kit"], kit)
+            for id, file in row["earlier"].items():
+                self.assertEqual((foundry.passport(id)["kit"], foundry.passport(id)["passport"]), (kit, json.loads((foundry.EVIDENCE / kit / file).read_bytes())))
+
+    def test_the_first_payment_passport_is_still_found(self):
+        self.assertEqual(foundry.passport("dcce2dd7993a161aad07f06152c2cfe486a8ac33dea22a7223de68443d3126d3")["kit"], "crust402")
 
     def test_an_address_by_hash_gives_that_file_or_nothing(self):
         for kit in foundry.index()["kits"].values():
@@ -232,15 +289,15 @@ class PageTests(unittest.TestCase):
     @unittest.skipUnless(shutil.which("node"), "needs node")
     def test_the_words_for_each_state(self):
         code = f"""import {{STATES, state, find, lookup}} from {json.dumps((foundry.PAGE / 'foundry.js').as_uri())};
-const index = {{kits: {{a: {{passport_id: 'a'.repeat(64)}}}}}};
+const index = {{kits: {{a: {{passport_id: 'a'.repeat(64)}}, c: {{passport_id: 'd'.repeat(64), earlier: {{['c'.repeat(64)]: 'old.json'}}}}}}}};
 const p = [{{id: 'x', title: 'Pay', summary: 'an invoice', group: 'Money'}}];
 console.log(JSON.stringify([['checked', 'independent', 'verified', 'constructor', undefined, 'not_run', 'skipped', 'unsupported'].map(state), new Set(Object.values(STATES).map(([w]) => w)).size === Object.keys(STATES).length,
-  lookup(index, 'a'.repeat(64)), lookup(index, 'b'.repeat(64)), lookup(index, 'toString'), find(p, ' INVOICE pay').length, find(p, 'zebra').length, find(p, '').length]));"""
+  lookup(index, 'a'.repeat(64)), lookup(index, 'b'.repeat(64)), lookup(index, 'toString'), lookup(index, 'c'.repeat(64)), find(p, ' INVOICE pay').length, find(p, 'zebra').length, find(p, '').length]));"""
         done = subprocess.run(["node", "--input-type=module", "-e", code], capture_output=True, text=True, timeout=60)
         states, different, *rest = json.loads(done.stdout or self.fail(done.stderr))
         self.assertEqual([s[0] for s in states], ["Checked by the author", "Checked by somebody else", "Unknown", "Unknown", "Unknown", "Not run", "Skipped", "Unsupported"])
         self.assertEqual([s[0] for s in states if s[1] == "ok"], ["Checked by somebody else"])
-        self.assertEqual((different, rest), (True, ["a", None, None, 1, 0, 1]))
+        self.assertEqual((different, rest), (True, ["a", None, None, "c", 1, 0, 1]))
 
 
 if __name__ == "__main__":

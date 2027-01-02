@@ -15,8 +15,8 @@ TYPES = {".html": "text/html; charset=utf-8", ".js": "text/javascript; charset=u
          ".crust": "text/plain; charset=utf-8", ".so": "application/octet-stream", ".svg": "image/svg+xml", ".woff2": "font/woff2"}
 FILES = {"/foundry": PAGE / "index.html", "/foundry/foundry.js": PAGE / "foundry.js", "/foundry/foundry.css": PAGE / "foundry.css", "/foundry/tokens.css": SITE / "tokens.css", "/foundry/home.css": SITE / "home.css",
          "/foundry/favicon.svg": SITE / "brand/favicon.svg", "/foundry/fonts/inter.woff2": SITE / "fonts/inter.woff2", "/foundry/fonts/jetbrains-mono.woff2": SITE / "fonts/jetbrains-mono.woff2"}
-KITS = {"pay_once": ("pay_once.crust", "pay_once.so", "proof.json", "receipt.json", "passport.json", "measured.json"), "crust402": ("workbench.json", "workbench-passport.json", "journal.jsonl")}
-PASSPORTS = {"pay_once": "passport.json", "crust402": "workbench-passport.json"}
+KITS = {"pay_once": ("pay_once.crust", "pay_once.so", "proof.json", "receipt.json", "passport.json", "measured.json"), "crust402": ("workbench.json", "workbench-passport.json", "workbench-passport-2.json", "journal.jsonl")}
+PASSPORTS = {"pay_once": ("passport.json",), "crust402": ("workbench-passport-2.json", "workbench-passport.json")}     # the newest first. An earlier one is still found
 
 
 def _sha(data):
@@ -41,7 +41,8 @@ def index():
     held, kits = files(), {}
     for kit, names in KITS.items():
         at = f"/foundry/evidence/{kit}/"
-        kits[kit] = {"passport_id": _sha(held[at + PASSPORTS[kit]]), "passport": PASSPORTS[kit], "files": {f: {"sha256": _sha(held[at + f]), "bytes": len(held[at + f])} for f in names}}
+        newest, *earlier = PASSPORTS[kit]
+        kits[kit] = {"passport_id": _sha(held[at + newest]), "passport": newest, "earlier": {_sha(held[at + f]): f for f in earlier}, "files": {f: {"sha256": _sha(held[at + f]), "bytes": len(held[at + f])} for f in names}}
     catalog = json.loads(CATALOG.read_bytes())
     return {"schema": "crust/foundry-index/draft-1", "status": "preview", "kits": kits, "attempts": json.loads((EVIDENCE / "attempts.json").read_bytes())["attempts"],
             "catalog": {"revision": catalog["evidence_revision"], "license": "Apache-2.0", "target": "Solana sBPF", "programs": [{k: p.get(k) for k in ("id", "title", "summary", "group", "source_sha256", "elf_sha256", "elf_bytes", "reported_byte_rules", "reported_status")} for p in catalog["programs"]]}}
@@ -50,8 +51,9 @@ def index():
 def passport(wanted):
     """The passport with this ID, or None. The ID is the SHA-256 of its file."""
     for kit, row in index()["kits"].items():
-        if row["passport_id"] == wanted:
-            return {"id": wanted, "kit": kit, "passport": json.loads(files()[f"/foundry/evidence/{kit}/{row['passport']}"]), "proof_run_by_this_call": False}
+        file = {row["passport_id"]: row["passport"], **row["earlier"]}.get(wanted)
+        if file:
+            return {"id": wanted, "kit": kit, "passport": json.loads(files()[f"/foundry/evidence/{kit}/{file}"]), "proof_run_by_this_call": False}
     return None
 
 
