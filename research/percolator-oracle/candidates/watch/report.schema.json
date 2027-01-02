@@ -1,0 +1,600 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "crust/price-watch/v1",
+ "description": "What a dashboard may show about a price watch. null is never 0, and a page shows it as unknown.",
+ "type": "object",
+ "properties": {
+  "schema": {
+   "const": "crust/price-watch/v1"
+  },
+  "plan_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "log_sha256": {
+   "type": "string",
+   "pattern": "^[0-9a-f]{64}$"
+  },
+  "network": {
+   "type": "string"
+  },
+  "server": {
+   "type": "string"
+  },
+  "began_unix": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "every_seconds": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "as_of_unix": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "complete": {
+   "type": "boolean",
+   "description": "False until every planned read was due. Until then a page shows no percentage without the words NOT COMPLETE."
+  },
+  "result": {
+   "type": "string"
+  },
+  "rules": {
+   "type": "object",
+   "properties": {
+    "most_age_seconds": {
+     "const": 30
+    },
+    "most_apart_bps": {
+     "const": 50
+    },
+    "sources_needed": {
+     "const": 2
+    }
+   },
+   "required": [
+    "most_age_seconds",
+    "most_apart_bps",
+    "sources_needed"
+   ],
+   "additionalProperties": false
+  },
+  "all": {
+   "type": "object",
+   "properties": {
+    "planned": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "due": {
+     "type": "integer",
+     "minimum": 0,
+     "description": "Reads whose time had come. This is what every percentage is of."
+    },
+    "made": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "answered": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "states": {
+     "type": "object",
+     "properties": {
+      "two fresh prices that agree": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "two fresh prices, too far apart": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "only pyth fresh": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "only chainlink fresh": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "no fresh price": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "no answer": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "not made": {
+       "type": "integer",
+       "minimum": 0
+      },
+      "not due yet": {
+       "type": "integer",
+       "minimum": 0
+      }
+     },
+     "required": [
+      "two fresh prices that agree",
+      "two fresh prices, too far apart",
+      "only pyth fresh",
+      "only chainlink fresh",
+      "no fresh price",
+      "no answer",
+      "not made",
+      "not due yet"
+     ],
+     "additionalProperties": false,
+     "description": "Every planned read is in exactly one of these. Together they are `planned`."
+    },
+    "percent of due": {
+     "type": "object",
+     "properties": {
+      "answered": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "pyth fresh": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "chainlink fresh": {
+       "type": [
+        "number",
+        "null"
+       ]
+      },
+      "two fresh prices that agree": {
+       "type": [
+        "number",
+        "null"
+       ],
+       "description": "The only number that may stand in a headline, and only next to `due` and `complete`."
+      }
+     },
+     "required": [
+      "answered",
+      "pyth fresh",
+      "chainlink fresh",
+      "two fresh prices that agree"
+     ],
+     "additionalProperties": false
+    }
+   },
+   "required": [
+    "planned",
+    "due",
+    "made",
+    "answered",
+    "states",
+    "percent of due"
+   ],
+   "additionalProperties": false
+  },
+  "windows": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "from_unix": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "planned": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "due": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Reads whose time had come. This is what every percentage is of."
+     },
+     "made": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "answered": {
+      "type": "integer",
+      "minimum": 0
+     },
+     "states": {
+      "type": "object",
+      "properties": {
+       "two fresh prices that agree": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "two fresh prices, too far apart": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "only pyth fresh": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "only chainlink fresh": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "no fresh price": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "no answer": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "not made": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "not due yet": {
+        "type": "integer",
+        "minimum": 0
+       }
+      },
+      "required": [
+       "two fresh prices that agree",
+       "two fresh prices, too far apart",
+       "only pyth fresh",
+       "only chainlink fresh",
+       "no fresh price",
+       "no answer",
+       "not made",
+       "not due yet"
+      ],
+      "additionalProperties": false,
+      "description": "Every planned read is in exactly one of these. Together they are `planned`."
+     },
+     "percent of due": {
+      "type": "object",
+      "properties": {
+       "answered": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "pyth fresh": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "chainlink fresh": {
+        "type": [
+         "number",
+         "null"
+        ]
+       },
+       "two fresh prices that agree": {
+        "type": [
+         "number",
+         "null"
+        ],
+        "description": "The only number that may stand in a headline, and only next to `due` and `complete`."
+       }
+      },
+      "required": [
+       "answered",
+       "pyth fresh",
+       "chainlink fresh",
+       "two fresh prices that agree"
+      ],
+      "additionalProperties": false
+     }
+    },
+    "required": [
+     "from_unix",
+     "planned",
+     "due",
+     "made",
+     "answered",
+     "states",
+     "percent of due"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "gaps": {
+   "type": "object",
+   "properties": {
+    "count": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "longest_seconds": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "list": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "first": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "last": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "seconds": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "still open": {
+        "type": "boolean"
+       },
+       "states": {
+        "type": "object",
+        "additionalProperties": {
+         "type": "integer",
+         "minimum": 0
+        }
+       }
+      },
+      "required": [
+       "first",
+       "last",
+       "seconds",
+       "still open",
+       "states"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "count",
+    "longest_seconds",
+    "list"
+   ],
+   "additionalProperties": false,
+   "description": "Every stretch without two fresh prices that agree, whatever the reason."
+  },
+  "missed": {
+   "type": "object",
+   "properties": {
+    "reads": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "list": {
+     "type": "array",
+     "items": {
+      "type": "object",
+      "properties": {
+       "first": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "last": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "reads": {
+        "type": "integer",
+        "minimum": 0
+       },
+       "why": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "first",
+       "last",
+       "reads",
+       "why"
+      ],
+      "additionalProperties": false
+     }
+    }
+   },
+   "required": [
+    "reads",
+    "list"
+   ],
+   "additionalProperties": false,
+   "description": "Planned reads that our own watch did not make. They count against the result like all others."
+  },
+  "no_answer": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "integer",
+    "minimum": 0
+   }
+  },
+  "starts": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "marks": {
+   "type": "integer",
+   "minimum": 0
+  },
+  "last_mark": {
+   "type": [
+    "object",
+    "null"
+   ]
+  },
+  "apart_bps_when_both_fresh": {
+   "type": "object",
+   "properties": {
+    "values": {
+     "type": "integer",
+     "minimum": 0
+    },
+    "half": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "95%": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "most": {
+     "type": [
+      "number",
+      "null"
+     ]
+    },
+    "over the limit": {
+     "type": "integer",
+     "minimum": 0
+    }
+   },
+   "required": [
+    "values",
+    "half",
+    "95%",
+    "most",
+    "over the limit"
+   ],
+   "additionalProperties": false
+  },
+  "confidence_bps": {
+   "type": "object",
+   "properties": {
+    "pyth": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "values": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "half": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "95%": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "most": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "values",
+        "half",
+        "95%",
+        "most"
+       ],
+       "additionalProperties": false,
+       "description": "Of the reads that had such a value, and not of the whole time. Show `values` next to it."
+      },
+      {
+       "type": "string"
+      }
+     ]
+    },
+    "chainlink": {
+     "anyOf": [
+      {
+       "type": "object",
+       "properties": {
+        "values": {
+         "type": "integer",
+         "minimum": 0
+        },
+        "half": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "95%": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "most": {
+         "type": [
+          "number",
+          "null"
+         ]
+        }
+       },
+       "required": [
+        "values",
+        "half",
+        "95%",
+        "most"
+       ],
+       "additionalProperties": false,
+       "description": "Of the reads that had such a value, and not of the whole time. Show `values` next to it."
+      },
+      {
+       "type": "string"
+      }
+     ]
+    }
+   },
+   "required": [
+    "pyth",
+    "chainlink"
+   ],
+   "additionalProperties": false
+  },
+  "what this does not show": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   },
+   "description": "A page shows these lines. What an account said is no delivery to a program."
+  },
+  "market_may_open": {
+   "const": false,
+   "description": "No report opens a market."
+  }
+ },
+ "required": [
+  "schema",
+  "plan_sha256",
+  "log_sha256",
+  "network",
+  "server",
+  "began_unix",
+  "every_seconds",
+  "as_of_unix",
+  "complete",
+  "result",
+  "rules",
+  "all",
+  "windows",
+  "gaps",
+  "missed",
+  "no_answer",
+  "starts",
+  "marks",
+  "last_mark",
+  "apart_bps_when_both_fresh",
+  "confidence_bps",
+  "what this does not show",
+  "market_may_open"
+ ],
+ "additionalProperties": false
+}

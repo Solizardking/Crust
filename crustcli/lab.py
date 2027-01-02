@@ -98,7 +98,7 @@ def artifacts(root=ROOT, catalog=None):
         if path.startswith(SEPARATE_PROJECTS):
             continue
         kind = LEAN if path.endswith(".lean") else None
-        if path.endswith(".json") and "receipt" in path and not path.startswith("research/"):
+        if path.endswith(".json") and ("receipt" in path and not path.startswith("research/") or path.endswith("/gate/lean.json")):
             try:
                 receipt = json.loads((root / path).read_bytes())
                 kind = RECEIPT_KINDS.get(receipt.get("schema"))
